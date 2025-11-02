@@ -23,6 +23,101 @@
 
 ```
 
+## Mintaka Generation & Evaluation (migrated from `@Consistency`)
+
+This repo now includes the Mintaka-specific generation and evaluation pipeline migrated from `@Consistency` (excluding `agent/`). The following components were added under their original directory names for compatibility:
+
+- generateAnswers
+  - direct: `mintaka_direct.py`
+  - intermediate: `mintaka_intermediate.py`
+  - sequential: `mintaka_sequential.py`
+- consistencyEvaluation: `compare_mintaka.py`
+- createDsl: `convert_mintaka_to_dsl.py`
+- data/Mintaka
+  - dsl: `dsl-mintaka.json`
+  - raw: `mintaka_multihop_300.json`
+- models: `model_interface.py`
+- results
+  - generation: `mintaka_direct_gemini.json`, `mintaka_sequential_answers.json`
+  - evaluation: `mintaka_consistency_sequential_vs_direct.json`, `mintaka_correctness_sequential.json`
+- root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`, `run_correctness_wrapper.py`
+
+Note: `agent/` was intentionally not moved. `vertex-express.json` is not copied and is ignored via `.gitignore`.
+
+## Self-Ask full_decomposition pipeline (from `@qa-consistency`)
+
+The Self-Ask pipeline with the `full_decomposition` approach has been added under `model_generated_plan/`:
+
+- `model_generated_plan/main_selfask.py`
+- `model_generated_plan/agents/self_ask.py`
+- `model_generated_plan/evaluator.py`
+- `model_generated_plan/utils.py`
+- `model_generated_plan/data_loader.py`
+- `model_generated_plan/model_interface.py`
+
+Install dependencies (for Self-Ask pipeline and tooling):
+
+```bash
+pip install -r requirements.txt
+```
+
+Run Self-Ask full decomposition (example):
+
+```bash
+cd model_generated_plan
+python main_selfask.py --dataset mintaka --model_choice qwen --approach full_decomposition --max_examples 50
+```
+
+Note: The Self-Ask pipeline expects data loaders compatible with the dataset. Mintaka data is available under `data/Mintaka/`. If needed, adapt `data_loader.py` to point to Mintaka paths.
+
+## Mintaka pipelines quickstart
+
+Direct answer generation (Gemini/other configured model):
+
+```bash
+python generateAnswers/direct/mintaka_direct.py
+```
+
+Sequential (self-ask style) generation:
+
+```bash
+python generateAnswers/sequential/mintaka_sequential.py
+```
+
+Evaluate consistency between direct vs sequential:
+
+```bash
+python consistencyEvaluation/compare_mintaka.py
+```
+
+DSL conversion for Mintaka (if re-generating):
+
+```bash
+python createDsl/convert_mintaka_to_dsl.py
+```
+
+## Notes
+
+- `vertex-express.json` is intentionally git-ignored in this repository.
+- Scripts were copied without dataset-agnostic cleanup to preserve original behavior; adjust paths or flags as needed.
+
+### Vertex AI configuration
+
+Set credentials and project/region via environment variables (recommended):
+
+```bash
+export VERTEX_PROJECT_ID="your-gcp-project"
+export VERTEX_LOCATION="global"   # or e.g. us-central1, europe-west4
+# Either provide a service account key:
+export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account.json"
+# Or use Application Default Credentials:
+gcloud auth application-default login
+```
+
+The generation/evaluation scripts will automatically pick up these variables. Defaults:
+- `VERTEX_LOCATION`: falls back to `GOOGLE_CLOUD_REGION`, then `global`
+- `VERTEX_PROJECT_ID`: falls back to `GOOGLE_CLOUD_PROJECT`, then empty
+
 ## Datasets
 
 ### Raw Data
