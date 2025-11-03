@@ -16,7 +16,7 @@ from rouge_score import rouge_scorer
 
 
 # Import the shared prompt creation logic
-from prompts import create_base_system_prompt, create_direct_answer_prompt
+from prompts.mintaka.model_generated_plan_prompts import create_base_system_prompt, create_direct_answer_prompt
 
 @dataclass
 class QAStep:

@@ -16,6 +16,10 @@ import argparse
 from dotenv import load_dotenv
 import re
 from typing import Dict, List, Any, Tuple
+from prompts.mintaka.incremental_prompts import (
+    create_subquestion_system_prompt as inc_create_subquestion_system_prompt,
+    create_aggregation_system_prompt as inc_create_aggregation_system_prompt,
+)
 from openai import OpenAI
 from google.auth import default
 import google.auth.transport.requests
@@ -41,7 +45,7 @@ client = OpenAI(
 
 # ─────────── Model Configuration (same as intermediate) ───────────
 MODEL_NAME = "google/gemini-2.5-flash"
-TEMPERATURE = 0.3
+TEMPERATURE = 0.0
 TOP_P = 0.95
 
 # ────────────────────────────────────────────────────────────
@@ -235,7 +239,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
     qa_chain = []
 
     # Get system prompts
-    subq_system = create_subquestion_system_prompt()
+    subq_system = inc_create_subquestion_system_prompt()
 
     # ═══════════════════════════════════════════════════════
     # PHASE 1: Execute each subquestion sequentially
@@ -279,7 +283,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
 
 Now answer the original question: {top_level_question}"""
 
-    agg_system = create_aggregation_system_prompt()
+    agg_system = inc_create_aggregation_system_prompt()
     final_response = call_gemini(aggregation_prompt, agg_system)
 
     # Parse final response (similar to direct approach)
