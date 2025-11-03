@@ -13,6 +13,7 @@ import time
 import argparse
 from dotenv import load_dotenv
 from typing import Dict, List, Any
+from prompts.mintaka.assistive_prompts import create_system_prompt as assist_create_system_prompt, create_user_prompt as assist_create_user_prompt
 from openai import OpenAI
 from google.auth import default
 import google.auth.transport.requests
@@ -286,8 +287,9 @@ Follow the above prompt exactly."""
 
 def generate_answer(dsl: str) -> str:
     """Generate answer using DSL via Gemini."""
-    system_prompt = create_system_prompt()
-    user_prompt = create_user_prompt(dsl)
+    # Use updated prompt templates from prompts/mintaka
+    system_prompt = assist_create_system_prompt()
+    user_prompt = assist_create_user_prompt(dsl)
     
     try:
         response = client.chat.completions.create(
@@ -296,7 +298,7 @@ def generate_answer(dsl: str) -> str:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            temperature=0.3,
+            temperature=0.0,
             top_p=0.95
         )
         

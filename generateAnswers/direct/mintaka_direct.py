@@ -13,6 +13,7 @@ import time
 import argparse
 from dotenv import load_dotenv
 from typing import Dict, List, Any
+from prompts.mintaka.open_ended_prompts import create_prompt as oe_create_prompt, create_user_prompt as oe_create_user_prompt
 from openai import OpenAI
 from google.auth import default
 import google.auth.transport.requests
@@ -37,22 +38,8 @@ client = OpenAI(
     api_key=credentials.token
 )
 
-def create_system_prompt() -> str:
-    """Create the system prompt for direct question answering."""
-    return """You are a helpful question answering assistant. Your task is to answer complex questions provided by the user.
-
-Guidelines:
-- Generate a concise but complete answer to the question
-- You must always answer the question, even if your information is not up-to-date, please answer based on it
-- Provide factual, direct answers without unnecessary elaboration
-- If you're uncertain, still provide your best answer based on available information
-
-Output format:
-answer:
-[Your direct answer here]
-
-explanation:
-[Brief explanation of your reasoning]"""
+def create_system_prompt(reference_date: str = "2022-10-04") -> str:
+    return oe_create_prompt(reference_date)
 
 def generate_answer(question: str) -> Dict[str, str]:
     """Generate answer for a question using Gemini."""
@@ -63,9 +50,9 @@ def generate_answer(question: str) -> Dict[str, str]:
             model="google/gemini-2.5-flash",
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": question}
+                {"role": "user", "content": oe_create_user_prompt(question)}
             ],
-            temperature=0.3,
+            temperature=0.0,
             top_p=0.95
         )
         
