@@ -8,6 +8,7 @@ def create_prompt(reference_date: str = "2022-10-04", include_examples: bool = T
     blocks = [
         header,
         normalization_block(reference_date),
+        "Do not expose hidden reasoning. Never output <think> tags or similar thoughts.",
         concise_answer_rule(),
         "OUTPUT:\nanswer:\n<one line with only the normalized final answer>",
     ]

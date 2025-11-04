@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""Run Mintaka examples across four reasoning regimes with a shared vLLM model."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shlex
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+# Pin this script to GPU 1 unless the user explicitly overrides
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
+
+# Ensure repository root is on the import path when executed as a script
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
+
+from prompts.mintaka import open_ended_prompts as oe_prompts
+from prompts.mintaka import assistive_prompts
+from prompts.mintaka import incremental_prompts
+from utils.model_interface import VLLMModel
+from utils.vllm_server import launch_vllm_server
+
+try:
+    from generateAnswers.model_generated_plan.agents.self_ask import SelfAskAgent
+except ImportError as exc:  # pragma: no cover
+    raise ImportError("SelfAskAgent import failed; ensure dependencies are installed.") from exc
+
+
+TOP_P = 0.95
+TOP_K = 64
+TEMPERATURE = 0.0
+
+
+def strip_think_tags(text: str) -> str:
+    """Remove <think>...</think> blocks and standalone think tags."""
+    if not text:
+        return text
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"</?think>", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.strip()
+
+
+def load_examples(dataset_file: Path, limit: int) -> List[Dict[str, object]]:
+    data = json.loads(dataset_file.read_text())
+    return data[:limit] if limit else data
+
+
+def parse_open_ended_response(text: str) -> Tuple[str, str]:
+    answer, explanation, section = "", "", None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.lower().startswith("answer:"):
+            section = "answer"
+            answer = line.split(":", 1)[1].strip()
+        elif line.lower().startswith("explanation:"):
+            section = "explanation"
+            explanation = line.split(":", 1)[1].strip()
+        elif section == "answer" and line:
+            answer = f"{answer} {line}".strip()
+        elif section == "explanation" and line:
+            explanation = f"{explanation} {line}".strip()
+    if not answer:
+        answer = text.strip()
+    return answer.strip(), explanation.strip()
+
+
+def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
+    explanation, json_lines, section = "", [], None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("explanation:"):
+            section = "explanation"
+            explanation = line.split(":", 1)[1].strip()
+        elif line.startswith("intermediate_answers:"):
+            section = "json"
+            json_lines = []
+        elif section == "explanation" and line:
+            explanation = f"{explanation} {line}".strip()
+        elif section == "json" and line:
+            json_lines.append(line)
+
+    intermediate: Dict[str, str] = {}
+    json_blob = "\n".join(json_lines) if json_lines else ""
+    if not json_blob:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            json_blob = text[start : end + 1]
+
+    if json_blob:
+        json_blob = json_blob.replace("True", "true").replace("False", "false")
+        try:
+            intermediate = json.loads(json_blob)
+        except json.JSONDecodeError:
+            intermediate = {"error": "malformed_json", "raw": json_blob}
+
+    final_answer = extract_final_answer(intermediate)
+    return explanation.strip(), intermediate, final_answer
+
+
+def extract_final_answer(intermediate: Dict[str, str]) -> str:
+    if not intermediate or "error" in intermediate:
+        return ""
+    keys = [key for key in intermediate if key.startswith("answer_")]
+    if not keys:
+        # Fallback to the last value if the structure is unexpected
+        values = list(intermediate.values())
+        return values[-1] if values else ""
+    keys.sort(key=lambda item: int(item.split("_")[1]))
+    return str(intermediate[keys[-1]])
+
+
+def parse_final_response(text: str) -> Tuple[str, str]:
+    answer, explanation = parse_open_ended_response(text)
+    if answer:
+        return answer.strip(), explanation.strip()
+
+    match_answer = re.search(r"(?:final\s*answer|answer)\s*[:：]\s*(.+)", text, flags=re.IGNORECASE)
+    if match_answer:
+        answer = match_answer.group(1).strip()
+        remainder = text[match_answer.end():]
+        match_expl = re.search(r"explanation\s*[:：]\s*(.+)", remainder, flags=re.IGNORECASE)
+        if match_expl:
+            explanation = match_expl.group(1).strip()
+        else:
+            explanation = remainder.strip()
+        return answer, explanation
+
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if lines:
+        answer = lines[0]
+        explanation = " ".join(lines[1:]).strip()
+        return answer, explanation
+
+    return "", ""
+
+
+def parse_dsl(dsl_text: str) -> List[Tuple[str, str]]:
+    steps: List[Tuple[str, str]] = []
+    for raw_line in dsl_text.strip().splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        var_match = re.match(r"(\w+):\s*\w+\s*=", line)
+        if not var_match:
+            continue
+        var_name = var_match.group(1)
+        qa_match = re.search(r"qa_model\((.*)\)", line)
+        if not qa_match:
+            continue
+        args_text = qa_match.group(1)
+        string_match = re.match(r'"((?:[^"\\]|\\.)*)"\s*(?:,|$)', args_text)
+        if not string_match:
+            continue
+        question = string_match.group(1)
+        question = question.encode("utf-8").decode("unicode_escape")
+        steps.append((var_name, question))
+    return steps
+
+
+def replace_placeholders(question: str, answers: Dict[str, str]) -> str:
+    updated = question
+    for key, value in answers.items():
+        updated = updated.replace(f"{{{key}}}", value)
+    return updated
+
+
+def run_open_ended(model: VLLMModel, question: str) -> Dict[str, object]:
+    system_prompt = oe_prompts.create_prompt(reference_date="2022-10-04")
+    user_prompt = oe_prompts.create_user_prompt(question)
+    raw = model.generate_answer(
+        question,
+        system=system_prompt,
+        user=user_prompt,
+        temperature=TEMPERATURE,
+        top_p=TOP_P,
+        top_k=TOP_K,
+    )
+    cleaned = strip_think_tags(raw)
+    answer, explanation = parse_open_ended_response(cleaned)
+    return {
+        "answer": answer,
+        "explanation": explanation,
+        "raw_completion": cleaned,
+    }
+
+
+def run_assistive(model: VLLMModel, dsl: str) -> Dict[str, object]:
+    system_prompt = assistive_prompts.create_system_prompt(reference_date="2022-10-04")
+    user_prompt = assistive_prompts.create_user_prompt(dsl)
+    raw = model.generate_answer(
+        dsl,
+        system=system_prompt,
+        user=user_prompt,
+        temperature=TEMPERATURE,
+        top_p=TOP_P,
+        top_k=TOP_K,
+    )
+    cleaned = strip_think_tags(raw)
+    explanation, intermediate, final_answer = parse_assistive_response(cleaned)
+    return {
+        "final_answer": final_answer,
+        "explanation": explanation,
+        "intermediate_answers": intermediate,
+        "raw_completion": cleaned,
+    }
+
+
+def run_incremental(model: VLLMModel, question: str, dsl: str) -> Dict[str, object]:
+    steps = parse_dsl(dsl)
+    if not steps:
+        return {
+            "final_answer": "",
+            "explanation": "",
+            "intermediate_answers": {},
+            "qa_chain": [],
+            "aggregation_raw": "",
+        }
+
+    sub_system = incremental_prompts.create_subquestion_system_prompt(reference_date="2022-10-04")
+    answers: Dict[str, str] = {}
+    qa_chain: List[Dict[str, str]] = []
+
+    for var_name, template in steps:
+        resolved = replace_placeholders(template, answers)
+        sub_raw = model.generate_answer(
+            resolved,
+            system=sub_system,
+            user=resolved,
+            temperature=TEMPERATURE,
+            top_p=TOP_P,
+            top_k=TOP_K,
+        )
+        sub_clean = strip_think_tags(sub_raw)
+        answer = sub_clean
+        answers[var_name] = answer
+        qa_chain.append({"variable": var_name, "question": resolved, "answer": answer, "raw_completion": sub_clean})
+
+    reasoning_lines = [f"- {item['question']} → {item['answer']}" for item in qa_chain]
+    aggregation_prompt = (
+        "Based on the following reasoning chain:\n\n"
+        + "\n".join(reasoning_lines)
+        + f"\n\nNow answer the original question: {question}"
+    )
+
+    agg_system = incremental_prompts.create_aggregation_system_prompt(reference_date="2022-10-04")
+    aggregation_raw = model.generate_answer(
+        aggregation_prompt,
+        system=agg_system,
+        user=aggregation_prompt,
+        temperature=TEMPERATURE,
+        top_p=TOP_P,
+        top_k=TOP_K,
+    )
+    aggregation_clean = strip_think_tags(aggregation_raw)
+    final_answer, final_explanation = parse_final_response(aggregation_clean)
+
+    return {
+        "final_answer": (final_answer or extract_final_answer(answers)).strip(),
+        "explanation": final_explanation,
+        "intermediate_answers": answers,
+        "qa_chain": qa_chain,
+        "aggregation_raw": aggregation_clean,
+    }
+
+
+def run_model_generated(agent: SelfAskAgent, question: str) -> Dict[str, object]:
+    chain, final_answer = agent.generate_full_decomposition(question)
+    qa_chain = [
+        {"step": step.step_number, "question": step.question, "answer": step.answer}
+        for step in chain
+    ]
+    return {
+        "final_answer": final_answer,
+        "qa_chain": qa_chain,
+    }
+
+
+DEFAULT_MODELS = {
+    "qwen": "Qwen/Qwen3-8B",
+    "llama": "meta-llama/Llama-3.1-8B-Instruct",
+}
+
+
+def make_model_slug(model_choice: str, model_name: str) -> str:
+    base = model_choice or model_name
+    slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+    return slug or "model"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run Mintaka across four reasoning regimes with qwen3-8b")
+    parser.add_argument("--limit", type=int, default=10, help="Number of examples to process")
+    parser.add_argument(
+        "--dataset-file",
+        type=Path,
+        default=REPO_ROOT / "data" / "processed" / "mintaka" / "mintaka_dsl.json",
+        help="Path to Mintaka DSL dataset",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Output JSONL file (defaults to results/mintaka_<model>_regimes_sample.jsonl)",
+    )
+    parser.add_argument(
+        "--model-name",
+        default="Qwen/Qwen3-8B",
+        help="Model name to load with vLLM",
+    )
+    parser.add_argument(
+        "--model-choice",
+        choices=sorted(DEFAULT_MODELS.keys()),
+        default="qwen",
+        help="Preset model choice (overridden when --model-name is customized)",
+    )
+    parser.add_argument(
+        "--llama",
+        action="store_true",
+        help="Shortcut for selecting the llama preset",
+    )
+    parser.add_argument("--tensor-parallel-size", type=int, default=1, help="Tensor parallelism for vLLM")
+    parser.add_argument("--no-launch-vllm-server", action="store_true", help="Skip launching a local vLLM server")
+    parser.add_argument("--vllm-host", default=os.environ.get("VLLM_HOST", "127.0.0.1"), help="Host for the local vLLM server")
+    parser.add_argument("--vllm-port", type=int, default=int(os.environ.get("VLLM_PORT", 8000)), help="Port for the local vLLM server")
+    parser.add_argument(
+        "--vllm-base-url",
+        default=None,
+        help="Base URL for an existing vLLM OpenAI-compatible server (overrides host/port)",
+    )
+    parser.add_argument(
+        "--vllm-api-key",
+        default=None,
+        help="API key for the vLLM server (defaults to VLLM_API_KEY/OPENAI_API_KEY env vars)",
+    )
+    parser.add_argument(
+        "--vllm-chat-template",
+        default=os.environ.get("VLLM_CHAT_TEMPLATE"),
+        help="Optional chat template path passed to vLLM when launching locally",
+    )
+    parser.add_argument(
+        "--vllm-extra-args",
+        default=os.environ.get("VLLM_EXTRA_ARGS"),
+        help="Additional arguments for vLLM serve when launching locally (quoted string)",
+    )
+    parser.add_argument(
+        "--vllm-startup-timeout",
+        type=float,
+        default=float(os.environ.get("VLLM_STARTUP_TIMEOUT", 180.0)),
+        help="Seconds to wait for vLLM server startup when launching locally",
+    )
+    parser.add_argument(
+        "--vllm-max-model-len",
+        type=int,
+        default=(int(os.environ["VLLM_MAX_MODEL_LEN"]) if os.environ.get("VLLM_MAX_MODEL_LEN") else None),
+        help="Override max model length passed to vLLM serve when launching locally",
+    )
+    parser.add_argument(
+        "--vllm-gpu-mem-utilization",
+        type=float,
+        default=(float(os.environ["VLLM_GPU_MEMORY_UTILIZATION"]) if os.environ.get("VLLM_GPU_MEMORY_UTILIZATION") else None),
+        help="Override gpu_memory_utilization passed to vLLM serve when launching locally",
+    )
+    parser.add_argument("--max-selfask-steps", type=int, default=6, help="Maximum subquestions for model-generated plan")
+    return parser.parse_args()
+
+
+def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
+    model_slug = make_model_slug(args.model_choice, args.model_name)
+    if args.output is None:
+        default_name = f"mintaka_{model_slug}_regimes_sample.jsonl"
+        args.output = REPO_ROOT / "results" / default_name
+
+    examples = load_examples(args.dataset_file, args.limit)
+    if not examples:
+        raise ValueError(f"No examples found in {args.dataset_file}")
+
+    print(f"Loaded {len(examples)} Mintaka examples from {args.dataset_file}")
+    print(f"Selected model preset: {args.model_choice}")
+    if launching_server:
+        print(f"Using locally launched vLLM server at {args.vllm_base_url}")
+        if args.tensor_parallel_size > 1:
+            print(f"vLLM tensor parallel size: {args.tensor_parallel_size}")
+        if args.vllm_max_model_len:
+            print(f"vLLM max model length: {args.vllm_max_model_len}")
+        if args.vllm_gpu_mem_utilization:
+            print(f"vLLM gpu memory utilization: {args.vllm_gpu_mem_utilization}")
+    else:
+        print(f"Connecting to vLLM server at {args.vllm_base_url}")
+        if args.tensor_parallel_size != 1:
+            print("Note: tensor_parallel_size is ignored when connecting to an external vLLM server.")
+    print(f"vLLM model: {args.model_name}")
+    print(f"Output file: {args.output}")
+
+    model = VLLMModel(
+        model_name=args.model_name,
+        tensor_parallel_size=args.tensor_parallel_size,
+        base_url=args.vllm_base_url,
+        api_key=args.vllm_api_key,
+    )
+
+    selfask_agent = SelfAskAgent(
+        model,
+        max_steps=args.max_selfask_steps,
+        temperature=TEMPERATURE,
+        dataset="mintaka",
+        model_name=args.model_name,
+    )
+
+    output_records = []
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    if args.output.exists():
+        args.output.unlink()
+
+    for idx, example in enumerate(examples, start=1):
+        question = str(example.get("question", "")).strip()
+        dsl = str(example.get("dsl", ""))
+        example_id = str(example.get("id", f"example_{idx}"))
+        print(f"\n[{idx}/{len(examples)}] {example_id}: {question}")
+
+        open_ended = run_open_ended(model, question)
+        assistive = run_assistive(model, dsl)
+        incremental = run_incremental(model, question, dsl)
+        model_generated = run_model_generated(selfask_agent, question)
+
+        record = {
+            "id": example_id,
+            "question": question,
+            "gold_answer": example.get("answer"),
+            "regimes": {
+                "open_ended": open_ended,
+                "assistive": assistive,
+                "incremental": incremental,
+                "model_generated": model_generated,
+            },
+        }
+        output_records.append(record)
+        with args.output.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+
+    print(f"\nSaved {len(output_records)} evaluation records to {args.output}")
+
+
+def main() -> None:
+    args = parse_args()
+    if args.llama:
+        args.model_choice = "llama"
+
+    if args.model_name == DEFAULT_MODELS["qwen"]:
+        args.model_name = DEFAULT_MODELS.get(args.model_choice, DEFAULT_MODELS["qwen"])
+
+    if args.vllm_api_key is None:
+        args.vllm_api_key = os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
+    if args.vllm_max_model_len is None:
+        model_lower = args.model_name.lower()
+        if "olmo" in model_lower:
+            args.vllm_max_model_len = 4096
+        else:
+            args.vllm_max_model_len = 8192
+    if args.vllm_gpu_mem_utilization is None:
+        args.vllm_gpu_mem_utilization = 0.8
+
+    launching_server = not args.no_launch_vllm_server
+    if launching_server:
+        args.vllm_base_url = f"http://{args.vllm_host}:{args.vllm_port}/v1"
+        extra_args = shlex.split(args.vllm_extra_args) if args.vllm_extra_args else None
+        env_overrides = None
+        with launch_vllm_server(
+            args.model_name,
+            host=args.vllm_host,
+            port=args.vllm_port,
+            tensor_parallel_size=args.tensor_parallel_size,
+            chat_template=args.vllm_chat_template,
+            extra_args=extra_args,
+            env_overrides=env_overrides,
+            startup_timeout=args.vllm_startup_timeout,
+            max_model_len=args.vllm_max_model_len,
+            gpu_memory_utilization=args.vllm_gpu_mem_utilization,
+        ):
+            run_pipeline(args, launching_server=True)
+    else:
+        if args.vllm_base_url is None:
+            args.vllm_base_url = os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1")
+        run_pipeline(args, launching_server=False)
+
+
+if __name__ == "__main__":
+    main()

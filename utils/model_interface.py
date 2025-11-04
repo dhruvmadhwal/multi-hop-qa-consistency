@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Any, List, Optional
+from typing import Any, Dict, List, Optional
 
 import os
 from dotenv import load_dotenv
@@ -11,13 +11,6 @@ try:
     HF_AVAILABLE = True
 except Exception:
     HF_AVAILABLE = False
-
-try:
-    from vllm import LLM, SamplingParams
-    VLLM_AVAILABLE = True
-except Exception:
-    VLLM_AVAILABLE = False
-
 
 load_dotenv()  # Load environment variables from .env if present
 
@@ -103,9 +96,12 @@ class QwenModel(BaseModel):
 
     def generate_answer(self, question: str, **kwargs) -> str:
         temperature = kwargs.get("temperature", 0.2)
+        user_prompt = question
+        if not user_prompt.lstrip().startswith("/no_think"):
+            user_prompt = f"/no_think\n\n{user_prompt}"
         messages = [
             {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
-            {"role": "user", "content": f"{question}\n\n/no_think"}
+            {"role": "user", "content": user_prompt}
         ]
         text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         model_inputs = self.tokenizer([text], return_tensors="pt").to(self.model.device)
@@ -294,7 +290,8 @@ class HFChatModel(BaseModel):
         try:
             return self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         except Exception:
-            return f"{system + '\n\n' if system else ''}{user}"
+            prefix = (system + "\n\n") if system else ""
+            return prefix + user
 
     def generate_answer(self, question: str, **kwargs) -> str:
         system = kwargs.get("system")
@@ -316,53 +313,111 @@ class HFChatModel(BaseModel):
         return text.strip()
 
 
-if VLLM_AVAILABLE:
-    class VLLMModel(BaseModel):
-        def __init__(self, model_name: str, tensor_parallel_size: int = 1, **kwargs):
-            if "OLMo" in model_name:
-                max_model_len = 4096
-            else:
-                max_model_len = 8192
-            self.llm = LLM(model=model_name, max_model_len=max_model_len, gpu_memory_utilization=0.8,
-                           tensor_parallel_size=tensor_parallel_size,
-                           distributed_executor_backend="mp" if tensor_parallel_size > 1 else None,
-                           dtype="bfloat16", **kwargs)
-            self.model_name = model_name
-            self.tokenizer = self.llm.get_tokenizer()
+class VLLMModel(BaseModel):
+    """Wrapper that talks to a vLLM OpenAI-compatible server."""
 
-        def generate_answer(self, question: str, **kwargs) -> str:
-            temperature = kwargs.get("temperature", 0.2)
-            sampling_params = SamplingParams(
-                temperature=max(0.01, min(temperature, 1.0)),
-                top_p=kwargs.get("top_p", 0.9),
-                top_k=kwargs.get("top_k", 50),
-                max_tokens=kwargs.get("max_new_tokens", 256),
-                repetition_penalty=kwargs.get("repetition_penalty", 1.2)
-            )
-            if "OLMo" in self.model_name:
-                formatted_prompt = f"User: {question}"
+    def __init__(
+        self,
+        model_name: str,
+        *,
+        base_url: Optional[str] = None,
+        api_key: Optional[str] = None,
+        default_headers: Optional[Dict[str, str]] = None,
+        disable_thinking: bool = True,
+        tensor_parallel_size: int = 1,
+        **_: Any,
+    ):
+        del tensor_parallel_size  # kept for backwards compatibility with callers
+        self.model_name = model_name
+        self.base_url = (
+            base_url
+            or os.environ.get("VLLM_BASE_URL")
+            or os.environ.get("OPENAI_BASE_URL")
+            or "http://localhost:8000/v1"
+        )
+        self.api_key = api_key or os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
+        self.disable_thinking = disable_thinking
+        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key, default_headers=default_headers)
+
+    def _is_qwen(self) -> bool:
+        lower = self.model_name.lower()
+        return "qwen" in lower and "3" in lower
+
+    def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
+        if "messages" in kwargs and kwargs["messages"]:
+            return kwargs["messages"]
+
+        system_prompt = kwargs.get("system")
+        user_content = kwargs.get("user") or question
+
+        append_no_think = kwargs.get("append_no_think", True)
+        if self._is_qwen() and append_no_think and not user_content.lstrip().startswith("/no_think"):
+            user_content = f"/no_think\n\n{user_content}"
+
+        messages: List[Dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": user_content})
+        return messages
+
+    def _build_extra_body(self, kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        extra_body = dict(kwargs.get("extra_body", {}))
+
+        top_k = kwargs.get("top_k", 50)
+        if top_k is not None:
+            extra_body.setdefault("top_k", top_k)
+
+        repetition_penalty = kwargs.get("repetition_penalty", 1.2)
+        if repetition_penalty is not None:
+            extra_body.setdefault("repetition_penalty", repetition_penalty)
+
+        presence_penalty = kwargs.get("presence_penalty")
+        if presence_penalty is not None:
+            extra_body.setdefault("presence_penalty", presence_penalty)
+
+        frequency_penalty = kwargs.get("frequency_penalty")
+        if frequency_penalty is not None:
+            extra_body.setdefault("frequency_penalty", frequency_penalty)
+
+        if self._is_qwen() and self.disable_thinking:
+            chat_kwargs = dict(extra_body.get("chat_template_kwargs", {}))
+            chat_kwargs.setdefault("enable_thinking", False)
+            extra_body["chat_template_kwargs"] = chat_kwargs
+
+        return extra_body
+
+    def generate_answer(self, question: str, **kwargs) -> str:
+        temperature = max(0.0, kwargs.get("temperature", 0.2))
+        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 256))
+
+        prompt_override = kwargs.get("prompt")
+        if prompt_override is not None:
+            if isinstance(prompt_override, str):
+                messages = [{"role": "user", "content": prompt_override}]
             else:
-                if "Llama-3" in self.model_name:
-                    messages = [{"role": "user", "content": question}]
-                elif "Qwen" in self.model_name:
-                    messages = [
-                        {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
-                        {"role": "user", "content": f"{question}\n\n/no_think"}
-                    ]
-                elif any(k in self.model_name for k in ["gemma", "Mistral"]):
-                    messages = [{"role": "user", "content": question}]
-                else:
-                    messages = [{"role": "user", "content": question}]
-                formatted_prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-            outputs = self.llm.generate([formatted_prompt], sampling_params)
-            result = outputs[0].outputs[0].text.strip()
-            try:
-                from .utils import fix_qwen3_spacing
-                if "qwen3" in self.model_name.lower() or ("qwen" in self.model_name.lower() and "3" in self.model_name.lower()):
-                    result = fix_qwen3_spacing(result)
-            except Exception:
-                pass
-            return result
+                messages = prompt_override
+        else:
+            messages = self._build_messages(question, kwargs)
+        extra_body = self._build_extra_body(kwargs)
+
+        response = self.client.chat.completions.create(
+            model=self.model_name,
+            messages=messages,
+            temperature=max(0.01, min(temperature, 2.0)),
+            top_p=kwargs.get("top_p", 0.9),
+            max_tokens=max_tokens,
+            stop=kwargs.get("stop"),
+            extra_body=extra_body or None,
+        )
+
+        result = response.choices[0].message.content or ""
+        try:
+            from .utils import fix_qwen3_spacing
+            if self._is_qwen():
+                result = fix_qwen3_spacing(result)
+        except Exception:
+            pass
+        return result.strip()
 
 
 def get_model(model_choice: str, model_name: Optional[str] = None) -> BaseModel:

@@ -20,7 +20,8 @@ def create_system_prompt(reference_date: str = "2022-10-04", include_examples: b
         "- Order: Execute strictly in sequence (answer_1, answer_2, …). Later answers may reference earlier ones.\n"
         "- Outputs: Every answer_k MUST be a string.\n"
         "- Multi-item requests: If a step requires multiple items or aligned sets, return ONE string with items separated by semicolons in order (e.g., \"A; B; C\").\n"
-        "- Always answer: Provide a best answer even if uncertain; base it on widely known knowledge as of the reference date."
+        "- Always answer: Provide a best answer even if uncertain; base it on widely known knowledge as of the reference date.\n"
+        "- No hidden reasoning: Do not include <think> tags or deliberation text. Output only the required values."
     )
     norm = normalization_block(reference_date).replace(
         "NORMALIZATION (make answers easy to compare)",

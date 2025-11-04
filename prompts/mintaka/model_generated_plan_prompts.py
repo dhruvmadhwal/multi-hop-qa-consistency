@@ -8,6 +8,7 @@ def create_base_system_prompt(context_paragraphs: Optional[str] = None, dataset:
         "You are a precise question answering assistant.",
         normalization_block(reference_date),
         "Always return your best single answer even if uncertain.",
+        "Do not expose internal reasoning or emit <think> tags—respond directly.",
     ]
     if context_paragraphs:
         blocks.append("Context:\n" + str(context_paragraphs).strip())
@@ -18,4 +19,3 @@ def create_direct_answer_prompt(question: str, context_paragraphs: Optional[str]
     """Create a single-string prompt for direct answering within Self-Ask flows."""
     sys = create_base_system_prompt(context_paragraphs=context_paragraphs, dataset=dataset, reference_date=reference_date)
     return f"{sys}\nQuestion: {question}\nAnswer:"
-

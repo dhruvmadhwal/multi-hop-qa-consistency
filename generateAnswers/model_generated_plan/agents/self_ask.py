@@ -61,7 +61,9 @@ class SelfAskAgent:
     def _add_no_think_if_qwen3(self, prompt: str) -> str:
         """Add /no_think to prompt if using Qwen3 model."""
         if self._is_qwen3_model():
-            return f"{prompt}\n\n/no_think"
+            if prompt.lstrip().startswith("/no_think"):
+                return prompt
+            return f"/no_think\n\n{prompt}"
         return prompt
     
     def _clean_model_output(self, text: str) -> str:

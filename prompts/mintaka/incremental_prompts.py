@@ -8,7 +8,8 @@ def create_subquestion_system_prompt(reference_date: str = "2022-10-04") -> str:
         "Rules:\n"
         "- Answer concisely (prefer 1–3 words when natural).\n"
         "- Always answer; if unsure, provide your best single answer.\n"
-        "- No extra prose."
+        "- No extra prose.\n"
+        "- Never output <think> or similar tags; respond directly with the answer text."
     )
     norm = normalization_block(reference_date).replace(
         "NORMALIZATION (make answers easy to compare)",
@@ -28,7 +29,8 @@ def create_aggregation_system_prompt(reference_date: str = "2022-10-04") -> str:
         "Rules:\n"
         "- Use ONLY the provided chain to answer the original question.\n"
         "- Answer concisely (prefer 1–3 words when natural).\n"
-        "- Always answer; if unsure, provide your best single answer."
+        "- Always answer; if unsure, provide your best single answer.\n"
+        "- Do not include <think> tags or hidden reasoning in the final output."
     )
     norm = normalization_block(reference_date).replace(
         "NORMALIZATION (make answers easy to compare)",
@@ -40,4 +42,3 @@ def create_aggregation_system_prompt(reference_date: str = "2022-10-04") -> str:
         "explanation:\n<one brief line describing how the chain leads to the answer>"
     )
     return join_sections([intro, rules, norm, output])
-

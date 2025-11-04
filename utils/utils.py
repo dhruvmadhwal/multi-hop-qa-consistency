@@ -12,10 +12,10 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional, Tuple
 
 # Import model classes
-from model_interface import GPT4Model, LlamaModel, QwenModel, GemmaModel, OLMoModel
+from .model_interface import GPT4Model, LlamaModel, QwenModel, GemmaModel, OLMoModel
 
 try:
-    from model_interface import VLLMModel
+    from .model_interface import VLLMModel
 except ImportError:
     VLLMModel = None
 
@@ -101,9 +101,6 @@ def initialize_model(args: argparse.Namespace) -> Tuple[Any, str]:
     tensor_parallel_size = getattr(args, 'tensor_parallel_size', 1)
 
     if use_vllm:
-        if VLLMModel is None:
-            raise ImportError("vLLM is not installed. Please run `pip install vllm`.")
-        
         model_map = {
             'llama': args.llama_model_name,
             'qwen': args.qwen_model_name,
@@ -115,11 +112,19 @@ def initialize_model(args: argparse.Namespace) -> Tuple[Any, str]:
         if not model_name_for_vllm:
             raise ValueError(f"vLLM is not configured for model choice: {args.model_choice}")
 
-        print(f"Initializing vLLM with model: {model_name_for_vllm}")
+        base_url = getattr(args, "vllm_base_url", os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"))
+        api_key = getattr(args, "vllm_api_key", os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY")
+
+        print(f"Connecting to vLLM server at {base_url}")
+        print(f"Using model: {model_name_for_vllm}")
         model = VLLMModel(
             model_name=model_name_for_vllm,
-            tensor_parallel_size=tensor_parallel_size
+            tensor_parallel_size=tensor_parallel_size,
+            base_url=base_url,
+            api_key=api_key,
         )
+        if tensor_parallel_size != 1:
+            print("Note: tensor_parallel_size is ignored when connecting to an external vLLM server.")
         model_name_for_cache = model_name_for_vllm
 
     elif args.model_choice == 'gpt4':
@@ -292,6 +297,18 @@ def add_common_args(parser: argparse.ArgumentParser):
                         help="Model to use for making the choice")
     parser.add_argument("--use_vllm", action='store_true', help="Use VLLM for inference if available")
     parser.add_argument("--tensor_parallel_size", type=int, default=1, help="Number of GPUs for tensor parallelism with VLLM")
+    parser.add_argument(
+        "--vllm_base_url",
+        type=str,
+        default=os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1"),
+        help="Base URL for the shared vLLM OpenAI-compatible server",
+    )
+    parser.add_argument(
+        "--vllm_api_key",
+        type=str,
+        default=os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY",
+        help="API key for the vLLM server (defaults to VLLM_API_KEY/OPENAI_API_KEY env vars)",
+    )
 
     # Model name arguments
     parser.add_argument("--qwen_model_name", type=str, default="Qwen/Qwen3-8B", help="Name of the Qwen model to use")
