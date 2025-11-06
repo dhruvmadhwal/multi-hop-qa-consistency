@@ -2,7 +2,7 @@
   {
     "id": "3hop1__823336_228453_86925",
     "question": "What is the symbol of the Saints from the headquarters location of Ten High's manufacturer called?",
-    "dsl": "answer_1: str = qa_model(\"Who is the manufacturer of Ten High?\")\nanswer_2: str = qa_model(\"What is the headquarters location of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the {answer_2} saints symbol called?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Who is the manufacturer of Ten High?\")\nanswer_2: str = qa_model(\"What is the headquarters city of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the {answer_2} saints symbol called?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Ten High >> manufacturer",
       "#1 >> headquarters location",
@@ -12,35 +12,6 @@
       "Sazerac Company",
       "New Orleans",
       "fleur - de-lis"
-    ]
-  },
-  {
-    "id": "2hop__203985_524737",
-    "question": "In what league did Jose Miranda's team compete?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Jose Miranda?\")\nanswer_2: str = qa_model(\"What is the league of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Jose Miranda >> member of sports team",
-      "#1 >> league"
-    ],
-    "intermediate_answers": [
-      "Tucson Amigos",
-      "United Soccer League"
-    ]
-  },
-  {
-    "id": "3hop1__694534_160088_49779",
-    "question": "Who is the host of Who Wants to be a Millionaire in the country that MacGruder and Loud's creator is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the creator of MacGruder and Loud?\")\nanswer_2: str = qa_model(\"Which country is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the Who Wants to Be a Millionaire host in {answer_2}?\", answer_2=answer_2)"
-,
-    "intermediate_questions": [
-      "MacGruder and Loud >> creator",
-      "What nationality was #1 ?",
-      "#2 who wants to be a millionaire host"
-    ],
-    "intermediate_answers": [
-      "Aaron Spelling",
-      "an American",
-      "Chris Harrison"
     ]
   },
   {
@@ -57,26 +28,9 @@
     ]
   },
   {
-    "id": "4hop1__178366_229349_66759_75165",
-    "question": "There is a state A where Storm of the Century was filmed based on the book by the author who wrote a short story featuring the author of This Is My God. What is the population of state A?",
-    "dsl": "answer_1: str = qa_model(\"Who is the author of This Is My God: The Jewish Way of Life?\")\nanswer_2: str = qa_model(\"Who is the author of '{answer_1} Is Still Alive'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where was Storm of the Century filmed by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the population of the state of {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "This Is My God: The Jewish Way of Life >> author",
-      "#1 is Still Alive >> author",
-      "where was #2 storm of the century filmed",
-      "what is the population of the state of #3"
-    ],
-    "intermediate_answers": [
-      "Herman Wouk",
-      "Stephen King",
-      "Maine",
-      "1,335,907"
-    ]
-  },
-  {
     "id": "4hop1__525129_315334_131926_13165",
     "question": "What treaty ceded territory to the US extending west to body of water by the city where the Lots More Blues, Rags and Hollers performer was formed?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Lots More Blues, Rags and Hollers?\")\nanswer_2: str = qa_model(\"What is the location of formation of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Lots More Blues, Rags and Hollers?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Lots More Blues, Rags and Hollers >> performer",
       "#1 >> location of formation",
@@ -93,9 +47,9 @@
   {
     "id": "3hop1__783711_503371_21711",
     "question": "When was the Palau de la Generalitat in the city where Martin of the region where Urries is located constructed?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Urri\u00e9s located?\")\nanswer_2: str = qa_model(\"What was the place of death of Martin of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the Palau de la Generalitat in {answer_2} constructed?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Urriés located?\")\nanswer_2: str = qa_model(\"What was the city of death of Martin of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the Palau de la Generalitat in {answer_2} constructed?\", answer_2=answer_2)",
     "intermediate_questions": [
-      "Urri\u00e9s >> located in the administrative territorial entity",
+      "Urriés >> located in the administrative territorial entity",
       "Martin of #1 >> place of death",
       "When was the Palau de la Generalitat in #2 constructed?"
     ],
@@ -107,10 +61,10 @@
   },
   {
     "id": "4hop1__726675_508773_85832_745702",
-    "question": "Who is the child of the Italian navigator who explored the eastern coast of the continent C\u00e9sar Gaytan was born in for the English?",
-    "dsl": "answer_1: str = qa_model(\"What is the place of birth of C\u00e9sar Gaytan?\")\nanswer_2: str = qa_model(\"What is the continent of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the Italian navigator sailing for England that explored the eastern coast of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the child of {answer_3}?\", answer_3=answer_3)",
+    "question": "Who is the child of the Italian navigator who explored the eastern coast of the continent César Gaytan was born in for the English?",
+    "dsl": "answer_1: str = qa_model(\"What is the place of birth of César Gaytan?\")\nanswer_2: str = qa_model(\"What is the continent of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the Italian navigator sailing for England that explored the eastern coast of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the child of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
-      "C\u00e9sar Gaytan >> place of birth",
+      "César Gaytan >> place of birth",
       "#1 >> continent",
       "who was the italian navigator sailing for england that explored the eastern coast of #2",
       "#3 >> child"
@@ -120,21 +74,6 @@
       "North America",
       "John Cabot",
       "Sebastian Cabot"
-    ]
-  },
-  {
-    "id": "3hop1__747772_514761_594810",
-    "question": "What record label does the spouse of Heart Like Mine's performer belong to?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Heart Like Mine?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the record label of {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Heart Like Mine >> performer",
-      "#1 >> spouse",
-      "#2 >> record label"
-    ],
-    "intermediate_answers": [
-      "Miranda Lambert",
-      "Blake Shelton",
-      "Warner Bros. Records"
     ]
   },
   {
@@ -153,34 +92,6 @@
     ]
   },
   {
-    "id": "2hop__511296_577502",
-    "question": "Who married the actor from Terminator?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Terminator?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Terminator >> performer",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Arnold Schwarzenegger",
-      "Maria Shriver"
-    ]
-  },
-  {
-    "id": "3hop1__798544_514761_594810",
-    "question": "What record label does the spouse of the performer of Somethin' Bad belong to?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Somethin' Bad?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the record label of {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Somethin' Bad >> performer",
-      "#1 >> spouse",
-      "#2 >> record label"
-    ],
-    "intermediate_answers": [
-      "Miranda Lambert",
-      "Blake Shelton",
-      "Warner Bros. Records"
-    ]
-  },
-  {
     "id": "2hop__506099_20057",
     "question": "Who founded the organisation that owns Defective by Design?",
     "dsl": "answer_1: str = qa_model(\"What organisation owns Defective by Design?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
@@ -195,30 +106,15 @@
   },
   {
     "id": "2hop__135822_46621",
-    "question": "When was the star to which Solgr\u00e4nd is named after discovered to be the center of the solar system?",
-    "dsl": "answer_1: str = qa_model(\"What is Solgr\u00e4nd named after?\")\nanswer_2: str = qa_model(\"When was {answer_1} discovered to be the center of the solar system?\", answer_1=answer_1)",
+    "question": "When was the star to which Solgränd is named after discovered to be the center of the solar system?",
+    "dsl": "answer_1: str = qa_model(\"What is Solgränd named after?\")\nanswer_2: str = qa_model(\"When was {answer_1} discovered to be the center of the solar system?\", answer_1=answer_1)",
     "intermediate_questions": [
-      "What is Solgr\u00e4nd named after?",
+      "What is Solgränd named after?",
       "when was the #1 discovered to be the center of the solar system"
     ],
     "intermediate_answers": [
       "Sun",
       "as early as the 3rd century BC"
-    ]
-  },
-  {
-    "id": "3hop2__132957_52222_40768",
-    "question": "When did the maker of Acura Legend, the biggest automobile company in the world, and Nissan open US assembly plants?",
-    "dsl": "answer_1: str = qa_model(\"Who made Acura Legend?\")\nanswer_2: str = qa_model(\"What is the biggest automobile company in the world?\")\nanswer_3: str = qa_model(\"When did {answer_1}, {answer_2} and Nissan open US assembly plants?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "Who made Acura Legend?",
-      "what is the biggest automobile company in the world",
-      "When did #1 , #2 and Nissan open US assembly plants?"
-    ],
-    "intermediate_answers": [
-      "Honda",
-      "Toyota",
-      "1981"
     ]
   },
   {
@@ -250,49 +146,6 @@
     ]
   },
   {
-    "id": "3hop1__131820_59747_60748",
-    "question": "The largest city in the state where WEKL broadcasts had an historic battle that was fought when?",
-    "dsl": "answer_1: str = qa_model(\"Which state is WEKL located?\")\nanswer_2: str = qa_model(\"What is the largest city in {answer_1} by population?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did the battle of {answer_2} start and end?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Which state is WEKL located?",
-      "what is the largest city in #1 by population",
-      "when did the battle of #2 start and end"
-    ],
-    "intermediate_answers": [
-      "Georgia",
-      "Atlanta",
-      "July 22, 1864"
-    ]
-  },
-  {
-    "id": "2hop__499577_617190",
-    "question": "Who is the spouse of the child of Peter Andreas Heiberg?",
-    "dsl": "answer_1: str = qa_model(\"Who is the child of Peter Andreas Heiberg?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Peter Andreas Heiberg >> child",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Johan Ludvig Heiberg",
-      "Johanne Luise Heiberg"
-    ]
-  },
-  {
-    "id": "3hop1__158139_19788_15107",
-    "question": "What percentage of Eritrea adheres to the religion widely practiced where suicides by females are more common in young than old?",
-    "dsl": "answer_1: str = qa_model(\"Where do suicides by young females at a greater rate elderly females?\")\nanswer_2: str = qa_model(\"Which religion is widely practiced in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What percentage of Eritrea is estimated to adhere to {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Where do suicides by young females at a greater rate elderly females?",
-      "Which religion is widely practiced in #1 ?",
-      "What percentage of Eritrea is estimated to adhere to #2 ?"
-    ],
-    "intermediate_answers": [
-      "South-East Asia",
-      "Islam",
-      "48%"
-    ]
-  },
-  {
     "id": "2hop__837900_71701",
     "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
     "dsl": "answer_1: str = qa_model(\"In which city is New Plaza Stadium located?\")\nanswer_2: str = qa_model(\"What date did the Japanese get to {answer_1} and the rest of Guangdong province?\", answer_1=answer_1)",
@@ -306,23 +159,6 @@
     ]
   },
   {
-    "id": "4hop1__842143_153080_33897_81096",
-    "question": "Who won the Indy Car Race in the largest populated city of the state where the performer of Mingus Three is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Mingus Three?\")\nanswer_2: str = qa_model(\"What city is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the largest populated city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who won the Indy car race in {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "Mingus Three >> performer",
-      "What city is #1 from?",
-      "What is the largest populated city in #2 ?",
-      "who won the indy car race in #3"
-    ],
-    "intermediate_answers": [
-      "Charles Mingus",
-      "Arizona",
-      "Phoenix",
-      "Mario Andretti"
-    ]
-  },
-  {
     "id": "2hop__66_59409",
     "question": "Who was the artist that was featured in Beyonce's first solo album's lead single talking about in the song \"Cry\"?",
     "dsl": "answer_1: str = qa_model(\"Beyonce's first solo album in the U.S. with what artist in the lead single?\")\nanswer_2: str = qa_model(\"Who was {answer_1} talking about in the song Cry?\", answer_1=answer_1)",
@@ -333,21 +169,6 @@
     "intermediate_answers": [
       "Jay Z",
       "three different relationships he had in the past"
-    ]
-  },
-  {
-    "id": "3hop1__159728_91191_156667",
-    "question": "What was the name of the spouse of the first convert to the most prevalent religion in Jordan?",
-    "dsl": "answer_1: str = qa_model(\"What religion is discussed in this sentence?\")\nanswer_2: str = qa_model(\"Who was the first convert to the faith called {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2}'s spouse's name?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "What religion is discussed in this sentence?",
-      "who was the first convert to the faith called #1",
-      "What is #2 's spouse's name?"
-    ],
-    "intermediate_answers": [
-      "Islam",
-      "Ali",
-      "Khawlah bint Ja'far"
     ]
   },
   {
@@ -394,23 +215,6 @@
     ]
   },
   {
-    "id": "4hop1__88342_49853_128008_80286",
-    "question": "Who has the most hits in the league whose member team has the most wins of the championship series which proceeds the MVP award?",
-    "dsl": "answer_1: str = qa_model(\"When do they give out the mlb mvp award?\")\nanswer_2: str = qa_model(\"What team has the most {answer_1} titles?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who has the most hits in {answer_3} history?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "when do they give out the mlb mvp award",
-      "what team has the most #1 titles",
-      "Which is the league of #2 ?",
-      "who has the most hits in #3 history"
-    ],
-    "intermediate_answers": [
-      "after the World Series",
-      "the New York Yankees",
-      "Major League Baseball",
-      "Pete Rose"
-    ]
-  },
-  {
     "id": "2hop__852657_155922",
     "question": "Into what harbour does the river Lennox Bridge in Parramatta crosses flow?",
     "dsl": "answer_1: str = qa_model(\"What does Lennox Bridge, Parramatta cross?\")\nanswer_2: str = qa_model(\"What does {answer_1} flow into?\", answer_1=answer_1)",
@@ -437,13 +241,13 @@
       "Czechoslovakia",
       "the Army",
       "Yugoslavia",
-      "1943\u20131992"
+      "1943–1992"
     ]
   },
   {
     "id": "3hop1__586087_339990_54675",
     "question": "What mountains can you see from Portland, in the state with the county where McCauley Mountain is located?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is McCauley Mountain located?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What mountain can you see from Portland, {answer_2}?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"In what county is McCauley Mountain located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What mountain can you see from Portland, {answer_2}?\", answer_2=answer_2)",
     "intermediate_questions": [
       "McCauley Mountain >> located in the administrative territorial entity",
       "#1 >> located in the administrative territorial entity",
@@ -481,19 +285,6 @@
     "intermediate_answers": [
       "Edward G. Robinson",
       "American Academy of Dramatic Arts"
-    ]
-  },
-  {
-    "id": "2hop__711946_269414",
-    "question": "What record label is the performer who released All Your Faded Things on?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of All Your Faded Things?\")\nanswer_2: str = qa_model(\"What is the record label of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "All Your Faded Things >> performer",
-      "#1 >> record label"
-    ],
-    "intermediate_answers": [
-      "Anna Oxygen",
-      "Kill Rock Stars"
     ]
   },
   {
@@ -549,36 +340,6 @@
     ]
   },
   {
-    "id": "3hop1__516535_834494_34053",
-    "question": "What was the wettest year in the city that shares the same county as the ghost town Allen?",
-    "dsl": "answer_1: str = qa_model(\"What is the located in the administrative territorial entity of Allen?\")\nanswer_2: str = qa_model(\"What is the contains administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was {answer_2}'s wettest year?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Allen >> located in the administrative territorial entity",
-      "#1 >> contains administrative territorial entity",
-      "What was #2 's wettest year?"
-    ],
-    "intermediate_answers": [
-      "Pima County",
-      "Tucson",
-      "1905"
-    ]
-  },
-  {
-    "id": "3hop1__90327_73181_68042",
-    "question": "When did the majority party in the body which approves members of the Cabinet gain control of the House?",
-    "dsl": "answer_1: str = qa_model(\"Which body approves the members of the American cabinet?\")\nanswer_2: str = qa_model(\"What is the majority political party in the {answer_1} now?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did the {answer_2} gain control of the house?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "the members of american cabinet are appointed after the approval of",
-      "what is the majority political party in the #1 now",
-      "when did the #2 gain control of the house"
-    ],
-    "intermediate_answers": [
-      "Senate",
-      "Republicans",
-      "the 2010 election"
-    ]
-  },
-  {
     "id": "2hop__141365_417697",
     "question": "What is Mohamed Atta's car, manufactured by the company that includes Datsun, an instance of?",
     "dsl": "answer_1: str = qa_model(\"What company is Datsun part of?\")\nanswer_2: str = qa_model(\"What is Mohamed Atta's {answer_1} an instance of?\", answer_1=answer_1)",
@@ -594,7 +355,7 @@
   {
     "id": "2hop__273020_57594",
     "question": "What gun was used by Pollack's director in Westworld?",
-    "dsl": "answer_1: str = qa_model(\"Who is the producer of Pollock?\")\nanswer_2: str = qa_model(\"What gun does {answer_1} use in Westworld?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of Pollock?\")\nanswer_2: str = qa_model(\"What gun does {answer_1} use in Westworld?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Pollock >> producer",
       "what gun does #1 used in westworld"
@@ -620,7 +381,7 @@
   {
     "id": "3hop1__604991_339990_15538",
     "question": "When did the state that Frozen Run is located in reinstate the death penalty?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Frozen Run located?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} reinstate the death penalty?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"In what county is Frozen Run located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} reinstate the death penalty?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Frozen Run >> located in the administrative territorial entity",
       "#1 >> located in the administrative territorial entity",
@@ -663,26 +424,9 @@
     ]
   },
   {
-    "id": "4hop1__151650_5274_458768_33677",
-    "question": "When was the most recent Bicycle Friendly Community Award given to the city where the only group larger than the record label of Desde El Principio is headquartered?",
-    "dsl": "answer_1: str = qa_model(\"What was the record label of Desde El Principio?\")\nanswer_2: str = qa_model(\"What company is the only group larger than {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the headquarters location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"When was the most recent Bicycle Friendly Community Award given to {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "What was the record label of Desde El Principio?",
-      "What company is the only group larger than #1 ?",
-      "#2 >> headquarters location",
-      "When was the most recent Bicycle Friendly Community Award given to #3 ?"
-    ],
-    "intermediate_answers": [
-      "Sony Music Entertainment",
-      "Universal Music Group.",
-      "Santa Monica",
-      "2013"
-    ]
-  },
-  {
     "id": "4hop3__524186_219173_638950_72134",
     "question": "When did the city where Greenwood Laboratory School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
-    "dsl": "answer_1: str = qa_model(\"Who is the screenwriter of The Poor Boob?\")\nanswer_2: str = qa_model(\"What is the place of birth of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what administrative territorial entity is Greenwood Laboratory School located?\")\nanswer_4: str = qa_model(\"When did {answer_3} become the capital of {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who is the screenwriter of The Poor Boob?\")\nanswer_2: str = qa_model(\"Which state was {answer_1} born in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what administrative territorial entity is Greenwood Laboratory School located?\")\nanswer_4: str = qa_model(\"When did {answer_3} become the capital of {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_questions": [
       "The Poor Boob >> screenwriter",
       "#1 >> place of birth",
@@ -694,21 +438,6 @@
       "Illinois",
       "Springfield",
       "1839"
-    ]
-  },
-  {
-    "id": "3hop1__9285_5188_6375",
-    "question": "Who was the first person to control a spacecraft, from the country the top-ranking Warsaw Pact operatives came from, despite it being headquartered in the country called the nobilities commonwealth?",
-    "dsl": "answer_1: str = qa_model(\"What was the nobilities commonwealth?\")\nanswer_2: str = qa_model(\"Despite being headquartered in {answer_1}, the top-ranking operatives of the Warsaw Pact were from which country?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What first person from {answer_2} controlled their own spacecraft?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "What was the nobilities commonwealth?",
-      "Despite being headquartered in #1 , the top-ranking operatives of the Warsaw Pact were from which country?",
-      "What first person from the #2 controlled their own spacecraft?"
-    ],
-    "intermediate_answers": [
-      "Poland",
-      "the USSR",
-      "Gherman Titov"
     ]
   },
   {
@@ -809,19 +538,6 @@
     ]
   },
   {
-    "id": "2hop__365236_19320",
-    "question": "What worldwide ranking is held by Mario Pani's alma mater?",
-    "dsl": "answer_1: str = qa_model(\"What was Mario Pani educated at?\")\nanswer_2: str = qa_model(\"What worldwide ranking does {answer_1} hold?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Mario Pani >> educated at",
-      "What worldwide ranking does #1 hold?"
-    ],
-    "intermediate_answers": [
-      "UNAM",
-      "74th"
-    ]
-  },
-  {
     "id": "3hop1__726561_132457_51423",
     "question": "What is the name of the castle in the city where the performers of Born A Lion was formed?",
     "dsl": "answer_1: str = qa_model(\"Who is the performer of Born a Lion?\")\nanswer_2: str = qa_model(\"What city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the castle in {answer_2}?\", answer_2=answer_2)",
@@ -852,7 +568,7 @@
   {
     "id": "3hop1__458916_665330_51423",
     "question": "What is the name of the castle in the city where the performers of Spirit If.. became a band?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Spirit If...?\")\nanswer_2: str = qa_model(\"What is the location of formation of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the castle in {answer_2}?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Spirit If...?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the castle in {answer_2}?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Spirit If... >> performer",
       "#1 >> location of formation",
@@ -870,7 +586,7 @@
     "dsl": "answer_1: str = qa_model(\"Who is holding a knife in the Last Supper?\")\nanswer_2: str = qa_model(\"In what city is St. {answer_1}'s basilica and the head of the Catholic religion located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date did Governor of {answer_2} end?\", answer_2=answer_2)",
     "intermediate_questions": [
       "who is holding a knife in the last supper",
-      "st. #1 \u2019s basilica the head of the catholic religion is located in",
+      "st. #1 ’s basilica the head of the catholic religion is located in",
       "On what date did Governor of #2 end?"
     ],
     "intermediate_answers": [
@@ -897,25 +613,12 @@
     "question": "What undertaking included the person who discovered that the number of protons in each element's atoms is unique?",
     "dsl": "answer_1: str = qa_model(\"Who discovered that the number of protons for each element's atoms is unique?\")\nanswer_2: str = qa_model(\"What was {answer_1} a participant in?\", answer_1=answer_1)",
     "intermediate_questions": [
-      "who discovered that the number of protons for each element\u2019s atoms is unique",
+      "who discovered that the number of protons for each element’s atoms is unique",
       "#1 >> participant in"
     ],
     "intermediate_answers": [
       "James Chadwick",
       "Manhattan Project"
-    ]
-  },
-  {
-    "id": "2hop__779424_75487",
-    "question": "Who is the federal leader of the party that Pierre-Hugues Boisvenu is a member of?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of political party of Pierre-Hugues Boisvenu?\")\nanswer_2: str = qa_model(\"Who is the federal leader of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Pierre-Hugues Boisvenu >> member of political party",
-      "federal leader of #1"
-    ],
-    "intermediate_answers": [
-      "Conservative Party of Canada",
-      "Andrew Scheer"
     ]
   },
   {
@@ -929,21 +632,6 @@
     "intermediate_answers": [
       "Ernst Mach",
       "Charles University"
-    ]
-  },
-  {
-    "id": "3hop1__617062_127905_67954",
-    "question": "Who won the All-Star MVP for the league that the team that Jim Wilson plays for is a part of?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Jim Wilson?\")\nanswer_2: str = qa_model(\"What league was Cleveland {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who won the {answer_2} all-star mvp?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Jim Wilson >> member of sports team",
-      "What league was Cleveland #1 ?",
-      "who won the #2 all-star mvp"
-    ],
-    "intermediate_answers": [
-      "Indians",
-      "Major League Baseball",
-      "Alex Bregman"
     ]
   },
   {
@@ -987,23 +675,6 @@
     "intermediate_answers": [
       "Mel Gibson",
       "National Institute of Dramatic Art"
-    ]
-  },
-  {
-    "id": "4hop1__151650_5274_458768_33632",
-    "question": "What day is the Feast in the city where the headquarters of the only group larger than Desde El Principio's record label held on?",
-    "dsl": "answer_1: str = qa_model(\"What was the record label of Desde El Principio?\")\nanswer_2: str = qa_model(\"What company is the only group larger than {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the headquarters location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What day is the {answer_3} Feast held on?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "What was the record label of Desde El Principio?",
-      "What company is the only group larger than #1 ?",
-      "#2 >> headquarters location",
-      "What day is the #3 Feast held on?"
-    ],
-    "intermediate_answers": [
-      "Sony Music Entertainment",
-      "Universal Music Group.",
-      "Santa Monica",
-      "May 4"
     ]
   },
   {
@@ -1090,19 +761,6 @@
       "Nintendo Entertainment System",
       "NES",
       "five"
-    ]
-  },
-  {
-    "id": "2hop__56851_343058",
-    "question": "Who is the spouse of the actress who played the fairy god mother in Shrek 2?",
-    "dsl": "answer_1: str = qa_model(\"Who plays the fairy god mother in Shrek 2?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who plays the fairy god mother in shrek 2",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Jennifer Saunders",
-      "Adrian Edmondson"
     ]
   },
   {
@@ -1229,19 +887,6 @@
     ]
   },
   {
-    "id": "2hop__63002_461854",
-    "question": "Who is the spouse of the actress who plays Scarlett in Gone With the Wind?",
-    "dsl": "answer_1: str = qa_model(\"Who plays Scarlett on Gone with the Wind?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who plays scarlett on gone with the wind",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Vivien Leigh",
-      "Laurence Olivier"
-    ]
-  },
-  {
     "id": "2hop__35209_17335",
     "question": "When did the invader of the Archaemenid Empire in 334BC die?",
     "dsl": "answer_1: str = qa_model(\"Who invaded the Archaemenid Empire in 334BC?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
@@ -1255,46 +900,16 @@
     ]
   },
   {
-    "id": "2hop__71900_712629",
-    "question": "Who is the spouse of the longest reigning British monarch?",
-    "dsl": "answer_1: str = qa_model(\"Who has been the longest reigning British monarch?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who has been the longest reigning british monarch",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Elizabeth II",
-      "Philip Mountbatten"
-    ]
-  },
-  {
     "id": "2hop__421324_97805",
-    "question": "Which war did the operator of Finnish coastal defence ship V\u00e4in\u00e4m\u00f6inen serve in?",
-    "dsl": "answer_1: str = qa_model(\"Who is the operator of Finnish coastal defence ship V\u00e4in\u00e4m\u00f6inen?\")\nanswer_2: str = qa_model(\"Which war did {answer_1} serve in?\", answer_1=answer_1)",
+    "question": "Which war did the operator of Finnish coastal defence ship Väinämöinen serve in?",
+    "dsl": "answer_1: str = qa_model(\"Who is the operator of Finnish coastal defence ship Väinämöinen?\")\nanswer_2: str = qa_model(\"Which war did {answer_1} serve in?\", answer_1=answer_1)",
     "intermediate_questions": [
-      "Finnish coastal defence ship V\u00e4in\u00e4m\u00f6inen >> operator",
+      "Finnish coastal defence ship Väinämöinen >> operator",
       "Which war did #1 serve in?"
     ],
     "intermediate_answers": [
       "Finnish Navy",
       "Winter War"
-    ]
-  },
-  {
-    "id": "4hop1__726391_153080_33952_34053",
-    "question": "What was the wettest year in the second largest city of the state where the Oh Yeah performer is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Oh Yeah?\")\nanswer_2: str = qa_model(\"What city is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the second largest city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What was {answer_3}'s wettest year?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "Oh Yeah >> performer",
-      "What city is #1 from?",
-      "What is the second largest city in #2 ?",
-      "What was #3 's wettest year?"
-    ],
-    "intermediate_answers": [
-      "Charles Mingus",
-      "Arizona",
-      "Tucson",
-      "1905"
     ]
   },
   {
@@ -1350,19 +965,6 @@
     ]
   },
   {
-    "id": "2hop__32541_85460",
-    "question": "What is the median household income for people today of the same country as the witness to the Blitz?",
-    "dsl": "answer_1: str = qa_model(\"What witness wrote that these people are staunch to the bone and won't quit?\")\nanswer_2: str = qa_model(\"What is the average salary of a working {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "What witness wrote that these people are staunch to the bone and won't quit?",
-      "what is the average salary of a working #1"
-    ],
-    "intermediate_answers": [
-      "American",
-      "$59,039"
-    ]
-  },
-  {
     "id": "2hop__2416_53663",
     "question": "Where is the river that the engine pumped water from located in the world?",
     "dsl": "answer_1: str = qa_model(\"From what river did the engine pump water?\")\nanswer_2: str = qa_model(\"Where is {answer_1} located in the world?\", answer_1=answer_1)",
@@ -1393,7 +995,7 @@
   {
     "id": "2hop__363214_590899",
     "question": "The city that Psycho Donuts is located in is in which county?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Psycho Donuts located?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is {answer_1} located?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"In what city is Psycho Donuts located?\")\nanswer_2: str = qa_model(\"In what county is {answer_1} located?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Psycho Donuts >> located in the administrative territorial entity",
       "#1 >> located in the administrative territorial entity"
@@ -1421,7 +1023,7 @@
   {
     "id": "4hop1__638706_378185_282674_759393",
     "question": "What is the capital of the county that shares a border with the county where the band Tenement was formed?",
-    "dsl": "answer_1: str = qa_model(\"What is the location of formation of Tenement?\")\nanswer_2: str = qa_model(\"What is the administrative territorial entity that {answer_1} is located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Which city was the band Tenement formed?\")\nanswer_2: str = qa_model(\"Which city is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Tenement >> location of formation",
       "#1 >> located in the administrative territorial entity",
@@ -1466,7 +1068,7 @@
   {
     "id": "2hop__622308_61845",
     "question": "Who has played for West Ham Ajax and the team from the city where Malcolm Graham died?",
-    "dsl": "answer_1: str = qa_model(\"What is the place of death of Malcolm Graham?\")\nanswer_2: str = qa_model(\"Who has played for West Ham, Ajax and {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"What city did Malcolm Graham die in?\")\nanswer_2: str = qa_model(\"What football club is from {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who has played for West Ham, Ajax and {answer_2}?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Malcolm Graham >> place of death",
       "who has played for west ham ajax and #1"
@@ -1509,7 +1111,7 @@
   {
     "id": "4hop3__673447_132409_145082_35031",
     "question": "Among the top five largest urban areas in the state where Infest's performer was formed, where does Tammy Leitner's birth city rank?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Infest?\")\nanswer_2: str = qa_model(\"What city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was Tammy Leitner's city of birth?\")\nanswer_4: str = qa_model(\"In the top five largest urban areas in {answer_2}, where does {answer_3} rank?\", answer_2=answer_2, answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Infest?\")\nanswer_2: str = qa_model(\"What state was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was Tammy Leitner's city of birth?\")\nanswer_4: str = qa_model(\"What is the urban area that {answer_3} belongs to?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"In the top five largest urban areas in {answer_2}, where does {answer_4} rank?\", answer_2=answer_2, answer_4=answer_4)",
     "intermediate_questions": [
       "Infest >> performer",
       "What city was #1 formed in?",
@@ -1534,21 +1136,6 @@
     "intermediate_answers": [
       "East Prussia",
       "Russian troops"
-    ]
-  },
-  {
-    "id": "3hop1__71549_486583_84283",
-    "question": "Who owns the record label where Neil Young's co-singer on Four Strong Winds records?",
-    "dsl": "answer_1: str = qa_model(\"Who sang Four Strong Winds with Neil Young?\")\nanswer_2: str = qa_model(\"What is the record label of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the owner of {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "who sang four strong winds with neil young",
-      "#1 >> record label",
-      "who is the owner of #2"
-    ],
-    "intermediate_answers": [
-      "Nicolette Larson",
-      "Warner Bros. Records",
-      "Warner Music Group"
     ]
   },
   {
@@ -1592,23 +1179,6 @@
     "intermediate_answers": [
       "Minnesota Historical Society",
       "Minnesota History Center"
-    ]
-  },
-  {
-    "id": "4hop1__151903_5274_458768_33633",
-    "question": "When did the explorer reach the city where the only group larger than the record label of The Lost Trident Sessions is headquartered?",
-    "dsl": "answer_1: str = qa_model(\"Which was the record label for The Lost Trident Sessions?\")\nanswer_2: str = qa_model(\"What company is the only group larger than {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the headquarters location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What date did the explorer reach {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "Which was the record label for The Lost Trident Sessions?",
-      "What company is the only group larger than #1 ?",
-      "#2 >> headquarters location",
-      "What date did the explorer reach #3 ?"
-    ],
-    "intermediate_answers": [
-      "Sony Music Entertainment",
-      "Universal Music Group.",
-      "Santa Monica",
-      "August 3, 1769"
     ]
   },
   {
@@ -1683,36 +1253,6 @@
     ]
   },
   {
-    "id": "3hop1__9285_5188_86687",
-    "question": "When did the country the top-ranking Warsaw Pact operatives came from, despite it being headquartered in the country known as the nobilities commonwealth, agree to a unified Germany inside NATO?",
-    "dsl": "answer_1: str = qa_model(\"What was the nobilities commonwealth?\")\nanswer_2: str = qa_model(\"Despite being headquartered in {answer_1}, the top-ranking operatives of the Warsaw Pact were from which country?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} agree to a unified Germany inside of NATO?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "What was the nobilities commonwealth?",
-      "Despite being headquartered in #1 , the top-ranking operatives of the Warsaw Pact were from which country?",
-      "when did the #2 agree to a unified germany inside of nato"
-    ],
-    "intermediate_answers": [
-      "Poland",
-      "the USSR",
-      "May 1990"
-    ]
-  },
-  {
-    "id": "3hop1__617062_127905_89859",
-    "question": "When does the sport which has Jim Wilson's Cleveland team as a member start the regular season?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Jim Wilson?\")\nanswer_2: str = qa_model(\"What league was Cleveland {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When does {answer_2} start the regular season?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Jim Wilson >> member of sports team",
-      "What league was Cleveland #1 ?",
-      "when does #2 start the regular season"
-    ],
-    "intermediate_answers": [
-      "Indians",
-      "Major League Baseball",
-      "March 29, 2018"
-    ]
-  },
-  {
     "id": "4hop1__94201_642284_131926_13165",
     "question": "What treaty ceded territory to the US extending west to the body of water by the city where the designer of Southeast Library died?",
     "dsl": "answer_1: str = qa_model(\"The designer for Southeast Library was?\")\nanswer_2: str = qa_model(\"What is the place of death of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_3}?\", answer_3=answer_3)",
@@ -1777,7 +1317,7 @@
   {
     "id": "4hop1__344155_378185_282674_759393",
     "question": "What is the seat of the county sharing a border with the county with a town to which KRSU is licensed to broadcast?",
-    "dsl": "answer_1: str = qa_model(\"What is KRSU licensed to broadcast to?\")\nanswer_2: str = qa_model(\"What administrative territorial entity is {answer_1} located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is KRSU licensed to broadcast to?\")\nanswer_2: str = qa_model(\"What county is {answer_1} located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "KRSU >> licensed to broadcast to",
       "#1 >> located in the administrative territorial entity",
@@ -1789,19 +1329,6 @@
       "Outagamie County",
       "Brown County",
       "Green Bay"
-    ]
-  },
-  {
-    "id": "2hop__151750_141308",
-    "question": "What company is the record label of Magic Christian Music part of?",
-    "dsl": "answer_1: str = qa_model(\"What was the record label of Magic Christian Music?\")\nanswer_2: str = qa_model(\"What company is {answer_1} part of?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "What was the record label of Magic Christian Music?",
-      "What company is #1 part of?"
-    ],
-    "intermediate_answers": [
-      "Apple Records",
-      "Apple Corps"
     ]
   },
   {
@@ -1820,7 +1347,7 @@
   {
     "id": "4hop1__638706_765799_282674_759393",
     "question": "What is the seat of the county sharing a border with the county where Tenement was founded?",
-    "dsl": "answer_1: str = qa_model(\"What is the location of formation of Tenement?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the county where Tenement was founded?\")\nanswer_2: str = qa_model(\"What administrative territorial entity is {answer_1} located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Tenement >> location of formation",
       "#1 >> capital of",
@@ -1925,7 +1452,7 @@
   {
     "id": "4hop1__364476_439408_131976_90181",
     "question": "What is the deepest part of the ocean, near the state, where the county that holds the city of Winchester is found?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Winchester located?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the deepest part of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"In what county is Winchester located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the deepest part of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Winchester >> located in the administrative territorial entity",
       "#1 >> located in the administrative territorial entity",
@@ -1955,7 +1482,7 @@
   {
     "id": "2hop__231890_595414",
     "question": "Which county does Lloyd Dane's birthplace belong to?",
-    "dsl": "answer_1: str = qa_model(\"What is the place of birth of Lloyd Dane?\")\nanswer_2: str = qa_model(\"Which administrative territorial entity is {answer_1} located in?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"What is the place of birth of Lloyd Dane?\")\nanswer_2: str = qa_model(\"Which county is {answer_1} located in?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Lloyd Dane >> place of birth",
       "#1 >> located in the administrative territorial entity"
@@ -1968,7 +1495,7 @@
   {
     "id": "4hop3__547073_88460_30152_20999",
     "question": "How were people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Si Phan Don's country?",
-    "dsl": "answer_1: str = qa_model(\"What is the country of Si Phan Don?\")\nanswer_2: str = qa_model(\"What natural boundary lies between Thailand and {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?\")\nanswer_4: str = qa_model(\"How were the {answer_3} expelled from {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the country of Si Phan Don?\")\nanswer_2: str = qa_model(\"What country lies between Thailand and {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?\")\nanswer_4: str = qa_model(\"How were the {answer_3} expelled from {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_questions": [
       "Si Phan Don >> country",
       "what natural boundary lies between thailand and #1",
@@ -1980,21 +1507,6 @@
       "Myanmar",
       "the Portuguese",
       "The dynasty regrouped and defeated the Portuguese"
-    ]
-  },
-  {
-    "id": "3hop2__304722_667199_63959",
-    "question": "When was the last time the team that Malcolm Briggs was a member of beat the 1894-95 FA cup winner?",
-    "dsl": "answer_1: str = qa_model(\"Who was the winner of the 1894\u201395 FA Cup?\")\nanswer_2: str = qa_model(\"What is the member of sports team of Malcolm Briggs?\")\nanswer_3: str = qa_model(\"When was the last time {answer_2} beat {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "1894\u201395 FA Cup >> winner",
-      "Malcolm Briggs >> member of sports team",
-      "when was the last time #2 beat #1"
-    ],
-    "intermediate_answers": [
-      "Aston Villa",
-      "Birmingham City",
-      "1 December 2010"
     ]
   },
   {
@@ -2012,10 +1524,10 @@
   },
   {
     "id": "2hop__216959_204037",
-    "question": "Who is part of the band which performed Cherchez le Gar\u00e7on?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Cherchez le gar\u00e7on?\")\nanswer_2: str = qa_model(\"Who is part of {answer_1}?\", answer_1=answer_1)",
+    "question": "Who is part of the band which performed Cherchez le Garçon?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Cherchez le garçon?\")\nanswer_2: str = qa_model(\"Who is part of {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
-      "Cherchez le gar\u00e7on >> performer",
+      "Cherchez le garçon >> performer",
       "#1 >> has part"
     ],
     "intermediate_answers": [
@@ -2026,7 +1538,7 @@
   {
     "id": "3hop2__573858_613770_7713",
     "question": "How long had China Sunergy's headquarters location been the capitol city of the area where Guangling District was located?",
-    "dsl": "answer_1: str = qa_model(\"What is the headquarters location of China Sunergy?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is Guangling District located?\")\nanswer_3: str = qa_model(\"How long had {answer_1} been the capital city of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"What is the headquarters location of China Sunergy?\")\nanswer_2: str = qa_model(\"In what administrative territorial entity is Guangling District located?\")\nanswer_3: str = qa_model(\"In what administrative territorial entity is {answer_2} located?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"How long had {answer_1} been the capital city of {answer_3}?\", answer_1=answer_1, answer_3=answer_3)",
     "intermediate_questions": [
       "China Sunergy >> headquarters location",
       "Guangling District >> located in the administrative territorial entity",
@@ -2036,19 +1548,6 @@
       "Nanjing",
       "Yangzhou",
       "about 400 years"
-    ]
-  },
-  {
-    "id": "2hop__739909_807845",
-    "question": "What publisher was formed from the owner of the The Daily News?",
-    "dsl": "answer_1: str = qa_model(\"Who is the owner of The Daily News?\")\nanswer_2: str = qa_model(\"What is {answer_1} a part of?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "The Daily News >> owned by",
-      "#1 >> part of"
-    ],
-    "intermediate_answers": [
-      "MediaNews Group",
-      "Digital First Media"
     ]
   },
   {
@@ -2114,21 +1613,6 @@
     ]
   },
   {
-    "id": "3hop1__226638_538202_84283",
-    "question": "Who is the owner of the record label that Just Got Started Lovin' You's performer belong to?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Just Got Started Lovin' You?\")\nanswer_2: str = qa_model(\"What is the record label of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the owner of {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Just Got Started Lovin' You >> performer",
-      "#1 >> record label",
-      "who is the owner of #2"
-    ],
-    "intermediate_answers": [
-      "James Otto",
-      "Warner Bros. Records",
-      "Warner Music Group"
-    ]
-  },
-  {
     "id": "2hop__170341_43945",
     "question": "Why was Common Sense, by the same author as Rights of Man, an important work?",
     "dsl": "answer_1: str = qa_model(\"Who is the author of Rights of Man?\")\nanswer_2: str = qa_model(\"Why was Common Sense, which was written by {answer_1}, an important work?\", answer_1=answer_1)",
@@ -2139,19 +1623,6 @@
     "intermediate_answers": [
       "Thomas Paine",
       "crystallized the rebellious demand for independence from Great Britain"
-    ]
-  },
-  {
-    "id": "2hop__67956_463572",
-    "question": "What record label does the artist who sang you belong to me belong to?",
-    "dsl": "answer_1: str = qa_model(\"Who sang the song You Belong to Me?\")\nanswer_2: str = qa_model(\"What is the record label of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who sang the song you belong to me",
-      "#1 >> record label"
-    ],
-    "intermediate_answers": [
-      "Joni James",
-      "MGM Records"
     ]
   },
   {
@@ -2209,19 +1680,6 @@
     ]
   },
   {
-    "id": "2hop__803903_78606",
-    "question": "Who plays the wife of Big Stan's director in Grown Ups?",
-    "dsl": "answer_1: str = qa_model(\"Who is the director of Big Stan?\")\nanswer_2: str = qa_model(\"Who plays the wife of {answer_1} in Grown Ups?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Big Stan >> director",
-      "who plays #1 wife in grown ups"
-    ],
-    "intermediate_answers": [
-      "Rob Schneider",
-      "Joyce Van Patten"
-    ]
-  },
-  {
     "id": "2hop__487706_40501",
     "question": "How many refugees emigrated to the participant of Battle of Kentish Knock?",
     "dsl": "answer_1: str = qa_model(\"Who was the participant in the Battle of the Kentish Knock?\")\nanswer_2: str = qa_model(\"How many refugees emigrated to {answer_1}?\", answer_1=answer_1)",
@@ -2245,19 +1703,6 @@
     "intermediate_answers": [
       "Foshan",
       "November 5"
-    ]
-  },
-  {
-    "id": "2hop__70584_198548",
-    "question": "Who is the spouse of the person who played the sergeant major in We Were Soldiers?",
-    "dsl": "answer_1: str = qa_model(\"Who played the sergeant major in We Were Soldiers?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who played the sergeant major in we were soldiers",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Sam Elliott",
-      "Katharine Ross"
     ]
   },
   {
@@ -2310,7 +1755,7 @@
   {
     "id": "4hop1__726391_153080_33952_33939",
     "question": "In 1900, what was the population of the second largest city in the state where the Oh Yeah performer is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Oh Yeah?\")\nanswer_2: str = qa_model(\"What city is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the second largest city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What was {answer_3}'s population in 1900?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Oh Yeah?\")\nanswer_2: str = qa_model(\"What state is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the second largest city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What was {answer_3}'s population in 1900?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Oh Yeah >> performer",
       "What city is #1 from?",
@@ -2325,21 +1770,6 @@
     ]
   },
   {
-    "id": "3hop2__304722_740784_63959",
-    "question": "When was the last time Krystian Pearce's sports team beat the winner of the 1894-95 FA Cup?",
-    "dsl": "answer_1: str = qa_model(\"Who was the winner of the 1894\u201395 FA Cup?\")\nanswer_2: str = qa_model(\"What is the member of sports team of Krystian Pearce?\")\nanswer_3: str = qa_model(\"When was the last time {answer_2} beat {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "1894\u201395 FA Cup >> winner",
-      "Krystian Pearce >> member of sports team",
-      "when was the last time #2 beat #1"
-    ],
-    "intermediate_answers": [
-      "Aston Villa",
-      "Birmingham City",
-      "1 December 2010"
-    ]
-  },
-  {
     "id": "2hop__61752_54024",
     "question": "Who is the king that translated the Bible and was on the throne when MacBeth was written?",
     "dsl": "answer_1: str = qa_model(\"Who was on the throne when Macbeth was written?\")\nanswer_2: str = qa_model(\"Who is king {answer_1} who translated the bible?\", answer_1=answer_1)",
@@ -2350,51 +1780,6 @@
     "intermediate_answers": [
       "James I",
       "King James I of England"
-    ]
-  },
-  {
-    "id": "2hop__61924_712629",
-    "question": "Who is the spouse of the current queen of England?",
-    "dsl": "answer_1: str = qa_model(\"Who is the queen right now of England?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who is the queen right now of england",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Elizabeth II",
-      "Philip Mountbatten"
-    ]
-  },
-  {
-    "id": "4hop1__708184_153080_33897_81096",
-    "question": "Who won the Indy Car Race in the largest populated city of the state where the performer of The Black Saint and the Sinner Lady is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of The Black Saint and the Sinner Lady?\")\nanswer_2: str = qa_model(\"What city is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the largest populated city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who won the Indy Car Race in {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "The Black Saint and the Sinner Lady >> performer",
-      "What city is #1 from?",
-      "What is the largest populated city in #2 ?",
-      "who won the indy car race in #3"
-    ],
-    "intermediate_answers": [
-      "Charles Mingus",
-      "Arizona",
-      "Phoenix",
-      "Mario Andretti"
-    ]
-  },
-  {
-    "id": "3hop1__816887_127905_80286",
-    "question": "Who has the most hits in the league of the team that Dick Aylward plays for?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Dick Aylward?\")\nanswer_2: str = qa_model(\"What league was {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who has the most hits in {answer_2} history?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Dick Aylward >> member of sports team",
-      "What league was Cleveland #1 ?",
-      "who has the most hits in #2 history"
-    ],
-    "intermediate_answers": [
-      "Indians",
-      "Major League Baseball",
-      "Pete Rose"
     ]
   },
   {
@@ -2426,7 +1811,7 @@
   {
     "id": "2hop__25797_25839",
     "question": "What is the maximum amount of load that can be drawn by the device where 1.1 was the first widely used version?",
-    "dsl": "answer_1: str = qa_model(\"1.1 was the first widely used version of what?\")\nanswer_2: str = qa_model(\"What is the maximum amount of load a {answer_1} 1. and 2.0 device may draw?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"What was the device for which the first widely used version was 1.1?\")\nanswer_2: str = qa_model(\"What is the maximum amount of load a {answer_1} device may draw?\", answer_1=answer_1)",
     "intermediate_questions": [
       "1.1 was the first widely used version of what?",
       "What is the maximum amount of load a #1 1. and 2.0 device may draw?"
@@ -2434,23 +1819,6 @@
     "intermediate_answers": [
       "USB",
       "five unit loads"
-    ]
-  },
-  {
-    "id": "4hop1__130404_59747_211319_557671",
-    "question": "Which county shares a border with the county where the most populous city in the state where WDXQ can be found is located?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the state where WDXQ is located?\")\nanswer_2: str = qa_model(\"What is the largest city in {answer_1} by population?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What administrative territorial entity is {answer_2} located in?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What shares a border with {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "What is the name of the state where WDXQ is located?",
-      "what is the largest city in #1 by population",
-      "#2 >> located in the administrative territorial entity",
-      "#3 >> shares border with"
-    ],
-    "intermediate_answers": [
-      "Georgia",
-      "Atlanta",
-      "Montmorency County",
-      "Presque Isle County"
     ]
   },
   {
@@ -2464,19 +1832,6 @@
     "intermediate_answers": [
       "Abraham",
       "Keturah"
-    ]
-  },
-  {
-    "id": "2hop__50068_494136",
-    "question": "Who is the spouse of the person who played Father in I Can Only Imagine?",
-    "dsl": "answer_1: str = qa_model(\"Who played father in I Can Only Imagine?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who played father in i can only imagine",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Dennis Quaid",
-      "Meg Ryan"
     ]
   },
   {
@@ -2521,7 +1876,7 @@
   {
     "id": "2hop__137061_45752",
     "question": "Why does the place where Step Up Revolution takes place have a duck for a mascot?",
-    "dsl": "answer_1: str = qa_model(\"Which place is Step Up Revolution in?\")\nanswer_2: str = qa_model(\"Why does {answer_1} have a duck as their mascot?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Which city is Step Up Revolution set in?\")\nanswer_2: str = qa_model(\"Why does {answer_1} have a duck as their mascot?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Which place is Step Up Revolution in?",
       "why does #1 have a duck as their mascot"
@@ -2557,23 +1912,6 @@
     "intermediate_answers": [
       "Free Software Foundation",
       "Richard Stallman"
-    ]
-  },
-  {
-    "id": "4hop1__310029_153080_159767_81096",
-    "question": "Who won the Indy Car Race in the largest city and capital of the state where the performer of Jazz Portraits: Mingus in Wonderland is from?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Jazz Portraits: Mingus in Wonderland?\")\nanswer_2: str = qa_model(\"What city is {answer_1} from?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What city is both the largest city and the state capital of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who won the Indy Car Race in {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "Jazz Portraits: Mingus in Wonderland >> performer",
-      "What city is #1 from?",
-      "what city is both the largest city and the state capital of #2 ?",
-      "who won the indy car race in #3"
-    ],
-    "intermediate_answers": [
-      "Charles Mingus",
-      "Arizona",
-      "Phoenix",
-      "Mario Andretti"
     ]
   },
   {
@@ -2648,36 +1986,6 @@
     ]
   },
   {
-    "id": "3hop1__285585_538202_84283",
-    "question": "Who is the owner of the record label of the performer of Groovy Little Summer Song?",
-    "dsl": "answer_1: str = qa_model(\"Who is the performer of Groovy Little Summer Song?\")\nanswer_2: str = qa_model(\"What is the record label of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the owner of {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Groovy Little Summer Song >> performer",
-      "#1 >> record label",
-      "who is the owner of #2"
-    ],
-    "intermediate_answers": [
-      "James Otto",
-      "Warner Bros. Records",
-      "Warner Music Group"
-    ]
-  },
-  {
-    "id": "3hop1__163024_443779_52195",
-    "question": "Who is the president of the newly declared independent country that has a Commission of Truth and Friendship with the country where Ambelau is located?",
-    "dsl": "answer_1: str = qa_model(\"What is the country of Ambelau?\")\nanswer_2: str = qa_model(\"What is the country of the {answer_1}\u2013Timor Leste Commission of Truth and Friendship?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the president of the newly declared independent country {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Ambelau >> country",
-      "#1 \u2013Timor Leste Commission of Truth and Friendship >> country",
-      "who is the president of newly declared independent country #2"
-    ],
-    "intermediate_answers": [
-      "Indonesia",
-      "East Timor",
-      "Francisco Guterres"
-    ]
-  },
-  {
     "id": "2hop__530579_13529",
     "question": "When was the father of Diego Sinagra signed by Barcelona?",
     "dsl": "answer_1: str = qa_model(\"Who is the father of Diego Sinagra?\")\nanswer_2: str = qa_model(\"When was {answer_1} signed by Barcelona?\", answer_1=answer_1)",
@@ -2701,19 +2009,6 @@
     "intermediate_answers": [
       "Mac Miller",
       "March 11, 2011"
-    ]
-  },
-  {
-    "id": "2hop__6827_88924",
-    "question": "Who is the chairman of the company that bought FleetBoston Financial?",
-    "dsl": "answer_1: str = qa_model(\"Who bought FleetBoston Financial?\")\nanswer_2: str = qa_model(\"Who is the chairman of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Who bought FleetBoston Financial?",
-      "who is the chairman of #1"
-    ],
-    "intermediate_answers": [
-      "Bank of America",
-      "Brian Thomas Moynihan"
     ]
   },
   {
@@ -2753,21 +2048,6 @@
     "intermediate_answers": [
       "Maine",
       "5am"
-    ]
-  },
-  {
-    "id": "3hop2__222979_132628_40768",
-    "question": "When did the company that built VTEC, the owner of Scion, and Nissan open US Assembly plants?",
-    "dsl": "answer_1: str = qa_model(\"What company is Scion owned by?\")\nanswer_2: str = qa_model(\"What company built VTEC?\")\nanswer_3: str = qa_model(\"When did {answer_2}, {answer_1} and Nissan open US assembly plants?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "Scion >> owned by",
-      "What company built VTEC?",
-      "When did #2 , #1 and Nissan open US assembly plants?"
-    ],
-    "intermediate_answers": [
-      "Toyota",
-      "Honda",
-      "1981"
     ]
   },
   {
@@ -2816,7 +2096,7 @@
   {
     "id": "2hop__821197_368148",
     "question": "In which county is Southern Maryland Electric Cooperative headquartered?",
-    "dsl": "answer_1: str = qa_model(\"What is the headquarters location of Southern Maryland Electric Cooperative?\")\nanswer_2: str = qa_model(\"What administrative territorial entity is {answer_1} located in?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Which city is the headquarters of Southern Maryland Electric Cooperative locaated?\")\nanswer_2: str = qa_model(\"What county is {answer_1} located in?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Southern Maryland Electric Cooperative >> headquarters location",
       "#1 >> located in the administrative territorial entity"
@@ -2853,39 +2133,9 @@
     ]
   },
   {
-    "id": "4hop1__88342_49853_128008_92225",
-    "question": "When is opening day of the season of the league that the team that has the most titles from the competition they gave out MVP awards after?",
-    "dsl": "answer_1: str = qa_model(\"When do they give out the MLB MVP award?\")\nanswer_2: str = qa_model(\"What team has the most {answer_1} titles?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"When is opening day of {answer_3} season?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "when do they give out the mlb mvp award",
-      "what team has the most #1 titles",
-      "Which is the league of #2 ?",
-      "when is opening day of #3 season"
-    ],
-    "intermediate_answers": [
-      "after the World Series",
-      "the New York Yankees",
-      "Major League Baseball",
-      "March 29, 2018"
-    ]
-  },
-  {
-    "id": "2hop__663184_57816",
-    "question": "What is the U.S. News ranking of the law school at Bruce Nissen's employer?",
-    "dsl": "answer_1: str = qa_model(\"Who is the employer of Bruce Nissen?\")\nanswer_2: str = qa_model(\"What is the U.S. News law school ranking of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Bruce Nissen >> employer",
-      "#1 law school ranking us news"
-    ],
-    "intermediate_answers": [
-      "Florida International University",
-      "100"
-    ]
-  },
-  {
     "id": "3hop1__516535_834494_34088",
     "question": "Where are NASCAR races held in the city in the same county as Allen?",
-    "dsl": "answer_1: str = qa_model(\"What is the located in the administrative territorial entity of Allen?\")\nanswer_2: str = qa_model(\"What is the contains administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where does {answer_2} hold NASCAR races?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"What city in the same county as Allen holds NASCAR races?\")\nanswer_2: str = qa_model(\"Where in {answer_1} are NASCAR races held?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Allen >> located in the administrative territorial entity",
       "#1 >> contains administrative territorial entity",
@@ -2900,7 +2150,7 @@
   {
     "id": "3hop1__639955_834494_34099",
     "question": "How long are the council terms of the city that shares a county with Helvetia?",
-    "dsl": "answer_1: str = qa_model(\"What is the located in the administrative territorial entity of Helvetia?\")\nanswer_2: str = qa_model(\"What is the contains administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How long are {answer_2}'s city council terms?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Which county is Helvetia located in?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How long are {answer_2}'s city council terms?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Helvetia >> located in the administrative territorial entity",
       "#1 >> contains administrative territorial entity",
@@ -2940,49 +2190,6 @@
       "Nelvana",
       "Toronto",
       "Casa Loma"
-    ]
-  },
-  {
-    "id": "2hop__86689_728109",
-    "question": "What team drafted the winner of the NBA scoring title this year?",
-    "dsl": "answer_1: str = qa_model(\"Who won the NBA scoring title this year?\")\nanswer_2: str = qa_model(\"What team drafted {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who won the nba scoring title this year",
-      "#1 >> drafted by"
-    ],
-    "intermediate_answers": [
-      "James Harden",
-      "Oklahoma City Thunder"
-    ]
-  },
-  {
-    "id": "2hop__47808_198548",
-    "question": "Who is the wife of the actor of Grace's boyfriend in Frankie and Grace?",
-    "dsl": "answer_1: str = qa_model(\"Who plays Grace's boyfriend in Frankie and Grace?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who plays grace's boyfriend in frankie and grace",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Sam Elliott",
-      "Katharine Ross"
-    ]
-  },
-  {
-    "id": "4hop1__88342_49853_128008_87812",
-    "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
-    "dsl": "answer_1: str = qa_model(\"When do they give out the MLB MVP award?\")\nanswer_2: str = qa_model(\"What team has the most {answer_1} titles?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"When is opening day of {answer_3}?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "when do they give out the mlb mvp award",
-      "what team has the most #1 titles",
-      "Which is the league of #2 ?",
-      "when is opening day of #3"
-    ],
-    "intermediate_answers": [
-      "after the World Series",
-      "the New York Yankees",
-      "Major League Baseball",
-      "Thursday, March 29"
     ]
   },
   {
@@ -3048,9 +2255,9 @@
   {
     "id": "2hop__307719_121900",
     "question": "What college did the 2011 Australian Open - Men's Doubles winner go to?",
-    "dsl": "answer_1: str = qa_model(\"Who is the winner of the 2011 Australian Open \u2013 Men's Doubles?\")\nanswer_2: str = qa_model(\"What college did {answer_1} go to?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who is the winner of the 2011 Australian Open – Men's Doubles?\")\nanswer_2: str = qa_model(\"What college did {answer_1} go to?\", answer_1=answer_1)",
     "intermediate_questions": [
-      "2011 Australian Open \u2013 Men's Doubles >> winner",
+      "2011 Australian Open – Men's Doubles >> winner",
       "What college did #1 go to?"
     ],
     "intermediate_answers": [
@@ -3074,7 +2281,7 @@
   {
     "id": "4hop3__746868_88460_30152_20999",
     "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Muang Kasi's country?",
-    "dsl": "answer_1: str = qa_model(\"What is the country of Muang Kasi?\")\nanswer_2: str = qa_model(\"What natural boundary lies between Thailand and {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?\")\nanswer_4: str = qa_model(\"How were the {answer_3} expelled from {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the country of Muang Kasi?\")\nanswer_2: str = qa_model(\"What country lies between Thailand and {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"From whom did the Somali Muslim Ajuran Empire proclaim independence with new coins?\")\nanswer_4: str = qa_model(\"How were the {answer_3} expelled from {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_questions": [
       "Muang Kasi >> country",
       "what natural boundary lies between thailand and #1",
@@ -3091,7 +2298,7 @@
   {
     "id": "2hop__402530_774333",
     "question": "What other county does the county where Imperial is located share a border with?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Imperial located?\")\nanswer_2: str = qa_model(\"What does {answer_1} share a border with?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"In what county is Imperial located?\")\nanswer_2: str = qa_model(\"What county does {answer_1} share a border with?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Imperial >> located in the administrative territorial entity",
       "#1 >> shares border with"
@@ -3158,7 +2365,7 @@
   {
     "id": "3hop2__20335_82856_9331",
     "question": "What dissolved the privileges in Poland of the empire that helped the patriots during the Revolutionary War, the Kingdom that acquired some Thuringian territory in 1815, and the Habsburg Monarchy?",
-    "dsl": "answer_1: str = qa_model(\"Which kingdom acquired some Thuringian territory?\")\nanswer_2: str = qa_model(\"Who helped the patriots win the revolutionary war?\")\nanswer_3: str = qa_model(\"What dissolved the priveleges of {answer_2}, {answer_1} or Habsburg Monarchy?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Which kingdom acquired some Thuringian territory?\")\nanswer_2: str = qa_model(\"Who helped the patriots win the revolutionary war?\")\nanswer_3: str = qa_model(\"What dissolved the priveleges of {answer_2}, {answer_1} and the Habsburg Monarchy?\", answer_1=answer_1, answer_2=answer_2)",
     "intermediate_questions": [
       "Which kingdom acquired some Thuringian territory?",
       "who helped the patriots win the revolutionary war",
@@ -3321,24 +2528,9 @@
     ]
   },
   {
-    "id": "3hop1__604797_443779_52195",
-    "question": "who is the president of newly declared independent country which is the country of the country of Alabio \u2013Timor Leste Commission of Truth and Friendship?",
-    "dsl": "answer_1: str = qa_model(\"What is the country of Alabio?\")\nanswer_2: str = qa_model(\"What is the country of the {answer_1}\u2013Timor Leste Commission of Truth and Friendship?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the president of the newly declared independent country {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Alabio >> country",
-      "#1 \u2013Timor Leste Commission of Truth and Friendship >> country",
-      "who is the president of newly declared independent country #2"
-    ],
-    "intermediate_answers": [
-      "Indonesia",
-      "East Timor",
-      "Francisco Guterres"
-    ]
-  },
-  {
     "id": "4hop1__324759_765799_282674_759393",
     "question": "What is the capital of the county that shares a border with the county where the headquarters of Pierce Manufacturing is located?",
-    "dsl": "answer_1: str = qa_model(\"What is the headquarters location of Pierce Manufacturing?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Which city is the headquarters of Pierce Manufacturing located?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Pierce Manufacturing >> headquarters location",
       "#1 >> capital of",
@@ -3383,19 +2575,6 @@
     ]
   },
   {
-    "id": "2hop__95687_577502",
-    "question": "Who is the spouse of the leading actor in the film The 6th Day?",
-    "dsl": "answer_1: str = qa_model(\"Who featured in the film The 6th Day?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Who featured in the film The 6th Day?",
-      "#1 >> spouse"
-    ],
-    "intermediate_answers": [
-      "Arnold Schwarzenegger",
-      "Maria Shriver"
-    ]
-  },
-  {
     "id": "2hop__39063_212301",
     "question": "Who is the father of the man who conceived of the 'new' police?",
     "dsl": "answer_1: str = qa_model(\"Who came up with the concept of the 'new' police?\")\nanswer_2: str = qa_model(\"Who is the child of {answer_1}?\", answer_1=answer_1)",
@@ -3424,19 +2603,6 @@
     ]
   },
   {
-    "id": "2hop__442175_56873",
-    "question": "When did the team that Jamie Ward is a member of win the FA Cup?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Jamie Ward?\")\nanswer_2: str = qa_model(\"When did {answer_1} win the FA Cup?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Jamie Ward >> member of sports team",
-      "when did #1 win the fa cup"
-    ],
-    "intermediate_answers": [
-      "Nottingham Forest",
-      "1898 and 1959"
-    ]
-  },
-  {
     "id": "3hop2__103871_20335_9331",
     "question": "What dissolved the privileges in Poland of the empire where Tamar Abakelia was from, the Kingdom that acquired some Thuringian territory in 1815, and the Habsburg Monarchy?",
     "dsl": "answer_1: str = qa_model(\"Where was Tamar Abakelia from?\")\nanswer_2: str = qa_model(\"Which kingdom acquired some Thuringian territory?\")\nanswer_3: str = qa_model(\"What dissolved the priveleges of {answer_1}, {answer_2} or Habsburg Monarchy?\", answer_1=answer_1, answer_2=answer_2)",
@@ -3454,7 +2620,7 @@
   {
     "id": "4hop3__794915_466199_695123_72134",
     "question": "When did the town WIZE is licensed in become capitol of the state where Ward Township is located?",
-    "dsl": "answer_1: str = qa_model(\"What administrative territorial entity is Ward Township located in?\")\nanswer_2: str = qa_model(\"What administrative territorial entity is {answer_1} located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is WIZE licensed to broadcast to?\")\nanswer_4: str = qa_model(\"When did {answer_3} become the capital of {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What county is Ward Township located in?\")\nanswer_2: str = qa_model(\"What state is {answer_1} located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is WIZE licensed to broadcast to?\")\nanswer_4: str = qa_model(\"When did {answer_3} become the capital of {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_questions": [
       "Ward Township >> located in the administrative territorial entity",
       "#1 >> located in the administrative territorial entity",
@@ -3541,21 +2707,6 @@
     "intermediate_answers": [
       "William Steig",
       "Doctor De Soto"
-    ]
-  },
-  {
-    "id": "3hop1__131820_59747_48534",
-    "question": "Who is Grant Park, in the largest city by population in the state where WEKL is found, named after?",
-    "dsl": "answer_1: str = qa_model(\"Which state is WEKL located?\")\nanswer_2: str = qa_model(\"What is the largest city in {answer_1} by population?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is Grant Park in {answer_2} named after?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Which state is WEKL located?",
-      "what is the largest city in #1 by population",
-      "who is grant park in #2 named after"
-    ],
-    "intermediate_answers": [
-      "Georgia",
-      "Atlanta",
-      "Lemuel P. Grant, a successful engineer and businessman"
     ]
   },
   {
@@ -3662,7 +2813,7 @@
   {
     "id": "4hop1__399219_765799_282674_759393",
     "question": "What is the seat of the county sharing a border with the county in which Valley New School is located?",
-    "dsl": "answer_1: str = qa_model(\"What is the administrative territorial entity where Valley New School is located?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the county where Valley New School is located?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Valley New School >> located in the administrative territorial entity",
       "#1 >> capital of",
@@ -3722,7 +2873,7 @@
   {
     "id": "4hop1__199881_378185_282674_759393",
     "question": "What is the seat of the county sharing a border with the county in which Miller Electric is headquartered?",
-    "dsl": "answer_1: str = qa_model(\"What is the headquarters location of Miller Electric?\")\nanswer_2: str = qa_model(\"What is the administrative territorial entity that {answer_1} is located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the headquarters city of Miller Electric?\")\nanswer_2: str = qa_model(\"What is the county that {answer_1} is located in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Miller Electric >> headquarters location",
       "#1 >> located in the administrative territorial entity",
@@ -3750,41 +2901,9 @@
     ]
   },
   {
-    "id": "3hop1__106900_443779_52195",
-    "question": "Who is the president of the new country that jointly established a Commission of Truth and Friendship with the country that broadcasts Dahsyat?",
-    "dsl": "answer_1: str = qa_model(\"What is the country Dahsyat is from?\")\nanswer_2: str = qa_model(\"What is the country of the {answer_1}-Timor Leste Commission of Truth and Friendship?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the president of the newly declared independent country {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "What is the country Dahsyat is from?",
-      "#1 \u2013Timor Leste Commission of Truth and Friendship >> country",
-      "who is the president of newly declared independent country #2"
-    ],
-    "intermediate_answers": [
-      "Indonesia",
-      "East Timor",
-      "Francisco Guterres"
-    ]
-  },
-  {
-    "id": "4hop1__88342_75218_128008_67954",
-    "question": "Who won the All-Star MVP for the league that the team that has attended the competition where they give out the MLB MVP award after the most?",
-    "dsl": "answer_1: str = qa_model(\"When do they give out the MLB MVP award?\")\nanswer_2: str = qa_model(\"Who played in the most {answer_1} games?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who won the {answer_3} All-Star MVP?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "when do they give out the mlb mvp award",
-      "who played in the most #1 games",
-      "Which is the league of #2 ?",
-      "who won the #3 all-star mvp"
-    ],
-    "intermediate_answers": [
-      "after the World Series",
-      "the New York Yankees",
-      "Major League Baseball",
-      "Alex Bregman"
-    ]
-  },
-  {
     "id": "4hop1__408432_32392_823060_610794",
     "question": "In which county is the city sharing a border with the capitol of the state where WYFG is located?",
-    "dsl": "answer_1: str = qa_model(\"In which administrative territorial entity is WYFG located?\")\nanswer_2: str = qa_model(\"What city became the state capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"In which administrative territorial entity is {answer_3} located?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"In which state is WYFG located?\")\nanswer_2: str = qa_model(\"What city became the state capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"In which administrative territorial entity is {answer_3} located?\", answer_3=answer_3)",
     "intermediate_questions": [
       "WYFG >> located in the administrative territorial entity",
       "What city became the state capital of #1 ?",
@@ -3814,19 +2933,6 @@
     ]
   },
   {
-    "id": "2hop__433694_20273",
-    "question": "In what year did Margaret Knox's spouse pass away?",
-    "dsl": "answer_1: str = qa_model(\"Who is the spouse of Margaret Knox?\")\nanswer_2: str = qa_model(\"What year did {answer_1} past away?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Margaret Knox >> spouse",
-      "What year did #1 past away?"
-    ],
-    "intermediate_answers": [
-      "John Knox",
-      "1572"
-    ]
-  },
-  {
     "id": "3hop1__31995_24918_24939",
     "question": "The leader visiting where Steven Spielberg's grandparents are from met with whom on November 22?",
     "dsl": "answer_1: str = qa_model(\"Where were Steven Spielberg's granparents from?\")\nanswer_2: str = qa_model(\"Who visited the {answer_1} while the protests were taking place?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who met with {answer_2} on November 22?\", answer_2=answer_2)",
@@ -3842,22 +2948,9 @@
     ]
   },
   {
-    "id": "2hop__5190_64006",
-    "question": "By approximately what percentage did the Black Death reduce the population of the region that the Soviet Union feared invasion from?",
-    "dsl": "answer_1: str = qa_model(\"The Soviet Union feared invasion from which potential enemy?\")\nanswer_2: str = qa_model(\"As a result of the Black Death, it is estimated that the population of {answer_1} was reduced by what percentage?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "The Soviet Union feared invasion from which potential enemy?",
-      "as a result of the black death it is estimated that the population of #1 was reduced by"
-    ],
-    "intermediate_answers": [
-      "Western Europe",
-      "30% to 65%"
-    ]
-  },
-  {
     "id": "4hop1__473563_309800_355213_203322",
     "question": "Which county shares border with the county having the birth city of the director of Let the Good Times Roll?",
-    "dsl": "answer_1: str = qa_model(\"Who is the director of Let the Good Times Roll?\")\nanswer_2: str = qa_model(\"What is the place of birth of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the located in the administrative territorial entity of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What shares border with {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of Let the Good Times Roll?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} born in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the located in the administrative territorial entity of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What shares border with {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Let the Good Times Roll >> director",
       "#1 >> place of birth",
@@ -3932,60 +3025,6 @@
     ]
   },
   {
-    "id": "2hop__269659_722575",
-    "question": "What company owns the owner of National Observer?",
-    "dsl": "answer_1: str = qa_model(\"Who owns National Observer?\")\nanswer_2: str = qa_model(\"Who owns {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "National Observer >> owned by",
-      "#1 >> owned by"
-    ],
-    "intermediate_answers": [
-      "Dow Jones & Company",
-      "News Corp"
-    ]
-  },
-  {
-    "id": "2hop__706637_93362",
-    "question": "What is the movie starring Preity Zinta, Madhuri Dixit and the spouse of Kajol?",
-    "dsl": "answer_1: str = qa_model(\"Who is the spouse of Kajol?\")\nanswer_2: str = qa_model(\"What movie stars {answer_1}, Preity Zinta, and Madhuri Dixit?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Kajol >> spouse",
-      "#1 preity zinta and madhuri dixit movie"
-    ],
-    "intermediate_answers": [
-      "Ajay Devgan",
-      "Yeh Raaste Hain Pyaar Ke"
-    ]
-  },
-  {
-    "id": "3hop2__89854_36497_76291",
-    "question": "When did the majority party in the House of Representatives take control of the body which the President calls on for support in his USAF appointments?",
-    "dsl": "answer_1: str = qa_model(\"Who holds the majority in the House of Representatives?\")\nanswer_2: str = qa_model(\"Upon whom does the President call on for support in his appointments to the USAF?\")\nanswer_3: str = qa_model(\"When did {answer_1} take control of the {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "who hold the majority in the house of representatives",
-      "Upon whom does the President call on for support in his appointments to the USAF?",
-      "when did #1 take control of the #2"
-    ],
-    "intermediate_answers": [
-      "the Republicans",
-      "Senate",
-      "January 2015"
-    ]
-  },
-  {
-    "id": "2hop__668407_683671",
-    "question": "Who is the father of Empress Wang's husband?",
-    "dsl": "answer_1: str = qa_model(\"Who is the spouse of Empress Wang?\")\nanswer_2: str = qa_model(\"Who is the father of {answer_1}?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "Empress Wang >> spouse",
-      "#1 >> father"
-    ],
-    "intermediate_answers": [
-      "Yang Pu",
-      "Yang Xingmi"
-    ]
-  },
-  {
     "id": "3hop1__373866_5189_63702",
     "question": "When did the U.S. and the country in effective control of political and military functions of the group the People's Socialist Republic of Albania was a member of become allies?",
     "dsl": "answer_1: str = qa_model(\"What is the People's Socialist Republic of Albania a member of?\")\nanswer_2: str = qa_model(\"Which nation was in effective control of both political and military functions of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did the US and {answer_2} become allies?\", answer_2=answer_2)",
@@ -3998,21 +3037,6 @@
       "Warsaw Pact",
       "the USSR",
       "June 1941"
-    ]
-  },
-  {
-    "id": "3hop1__617062_127905_54974",
-    "question": "What is the farthest home run ever hit in the league where the team that Jim Wilson plays for?",
-    "dsl": "answer_1: str = qa_model(\"What is the member of sports team of Jim Wilson?\")\nanswer_2: str = qa_model(\"What league was the Cleveland {answer_1} in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the farthest home run ever hit in {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Jim Wilson >> member of sports team",
-      "What league was Cleveland #1 ?",
-      "what is the farthest home run ever hit in #2"
-    ],
-    "intermediate_answers": [
-      "Indians",
-      "Major League Baseball",
-      "about 575 feet"
     ]
   },
   {
@@ -4042,23 +3066,6 @@
     ]
   },
   {
-    "id": "4hop1__342858_131850_33952_34109",
-    "question": "What is the PBS station in the second largest city in the state where Yuma's Library District is located?",
-    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Yuma located?\")\nanswer_2: str = qa_model(\"Which state is {answer_1} Library District located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the second largest city in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is {answer_3}'s PBS station?\", answer_3=answer_3)",
-    "intermediate_questions": [
-      "Yuma >> located in the administrative territorial entity",
-      "Which state is #1 Library District located?",
-      "What is the second largest city in #2 ?",
-      "What is #3 's PBS station?"
-    ],
-    "intermediate_answers": [
-      "Yuma County",
-      "Arizona",
-      "Tucson",
-      "KUAT-TV 6"
-    ]
-  },
-  {
     "id": "3hop1__140855_2053_52946",
     "question": "When is Celebrity Big Brother coming to the network that, along with the original network of Then Came Bronson and ABC, is based in New York?",
     "dsl": "answer_1: str = qa_model(\"What was the original network of Then Came Bronson?\")\nanswer_2: str = qa_model(\"Along with ABC and {answer_1}, what other major broadcaster is based in New York?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When is Celebrity Big Brother coming to {answer_2}?\", answer_2=answer_2)",
@@ -4076,12 +3083,16 @@
   {
     "id": "2hop__70338_160040",
     "question": "Who is the guy defending this stuff from the book from which by the skin of your teeth originated?",
-    "dsl": "answer_1: str = qa_model(\"From which book does the phrase 'by the skin of your teeth' originate?\")\nfinal_answer: str = qa_model(\"In the book {answer_1}, who is the character defending himself and is associated with the origin of the phrase 'by the skin of your teeth'?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"From which book does the phrase 'by the skin of your teeth' originate?\")\nfinal_answer: str = qa_model(\"Who is the guy defending this stuff from the {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "where did by the skin of your teeth come from",
       "Who is the guy defending this stuff from the #1 ?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "from the Bible",
+      "Josh McDowell"
+    ]
   },
   {
     "id": "2hop__135652_669373",
@@ -4091,18 +3102,11 @@
       "What is Mach number named after?",
       "#1 >> employer"
     ],
-    "success": true
-  },
-  {
-    "id": "3hop2__304722_747004_63959",
-    "question": "When was the last time George Hollis's team beat the 1894-95 FA Cup winner?",
-    "dsl": "answer_1: str = qa_model(\"What team did George Hollis play for?\")\nanswer_2: str = qa_model(\"Who won the 1894-95 FA Cup?\")\nfinal_answer: str = qa_model(\"When was the last time George Hollis's team, {answer_1}, beat the 1894-95 FA Cup winner, {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "intermediate_questions": [
-      "1894–95 FA Cup >> winner",
-      "George Hollis >> member of sports team",
-      "when was the last time #2 beat #1"
-    ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Ernst Mach",
+      "Charles University"
+    ]
   },
   {
     "id": "2hop__87580_7298",
@@ -4112,7 +3116,11 @@
       "who played andy's brother in the office",
       "Along with #1 , what notable pop artist started out his career on adult contemporary radio?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Josh Groban",
+      "Michael Bublé"
+    ]
   },
   {
     "id": "2hop__283298_22402",
@@ -4122,7 +3130,11 @@
       "Marie Theres Fögen >> employer",
       "How many students attend #1 ?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "University of Zurich",
+      "nearly 25,000"
+    ]
   },
   {
     "id": "2hop__96410_47902",
@@ -4132,7 +3144,11 @@
       "The The Bourne Betrayal has what character?",
       "who is the actor who plays #1"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Jason Bourne",
+      "Matt Damon"
+    ]
   },
   {
     "id": "2hop__72686_83769",
@@ -4142,7 +3158,11 @@
       "who plays batman in the new justice league",
       "who did #1 play in dazed and confused"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Ben Affleck",
+      "Fred O'Bannion"
+    ]
   },
   {
     "id": "2hop__57543_158262",
@@ -4152,7 +3172,11 @@
       "who was the famous leader of the confederate military",
       "When did #1 end his fight in the Mexican-American war?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Jefferson Davis",
+      "1848"
+    ]
   },
   {
     "id": "4hop1__636860_49925_13759_736921",
@@ -4164,7 +3188,13 @@
       "Where did #2 preach a sermon on Marian devotion a month before his death?",
       "#3 >> located in the administrative territorial entity"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Catholic Church",
+      "Martin Luther",
+      "Wittenberg",
+      "Saxony-Anhalt"
+    ]
   },
   {
     "id": "2hop__613959_135844",
@@ -4174,17 +3204,11 @@
       "AvtoVAZ >> headquarters location",
       "Whom is #1 named after?"
     ],
-    "success": true
-  },
-  {
-    "id": "2hop__62823_654855",
-    "question": "What political party was the candidate who garnered a million votes during the 1920 election despite being in prison, a member of?",
-    "dsl": "answer_1: str = qa_model(\"Who was the candidate who garnered a million votes during the 1920 election despite being in prison?\")\nfinal_answer: str = qa_model(\"What political party was {answer_1} a member of?\", answer_1=answer_1)",
-    "intermediate_questions": [
-      "who garnered a million votes during the 1920 election despite being in prison",
-      "#1 >> member of political party"
-    ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Tolyatti",
+      "Palmiro Togliatti"
+    ]
   },
   {
     "id": "2hop__73615_42173",
@@ -4194,7 +3218,11 @@
       "who abolished the dual system of government in bengal",
       "When was #1 established?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "the British East India Company",
+      "1599"
+    ]
   },
   {
     "id": "2hop__496792_392646",
@@ -4204,17 +3232,11 @@
       "Battle of Brechin >> participant",
       "#1 >> instance of"
     ],
-    "success": true
-  },
-  {
-    "id": "2hop__95794_55227",
-    "question": "In Grown Ups, who is married to the actor who also starred in Here Comes the Boom?",
-    "dsl": "answer_1: str = qa_model(\"Which actor starred in both the movie Grown Ups and the movie Here Comes the Boom?\")\nanswer_2: str = qa_model(\"What character did the actor {answer_1} play in the movie Grown Ups?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"In the movie Grown Ups, who is married to the character {answer_2}?\", answer_2=answer_2)",
-    "intermediate_questions": [
-      "Who has acted in the film Here Comes the Boom?",
-      "who plays #1 wife in the movie grown ups"
-    ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Clan Gordon",
+      "Scottish clan"
+    ]
   },
   {
     "id": "3hop2__43892_23308_28343",
@@ -4225,7 +3247,12 @@
       "Which country is blamed for the Tripartite discussion to stagnate and fail?",
       "When did the #2 leave #1 ?"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Afghanistan",
+      "the Soviets",
+      "February 1989"
+    ]
   },
   {
     "id": "2hop__123104_77615",
@@ -4235,7 +3262,11 @@
       "What university did Paolo Manalo attend?",
       "when did the military instruction start in #1"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "University of the Philippines",
+      "1912"
+    ]
   },
   {
     "id": "2hop__734582_71302",
@@ -4245,6 +3276,1059 @@
       "The Good Shepherd >> director",
       "who does #1 play in the godfather"
     ],
-    "success": true
+    "success": true,
+    "intermediate_answers": [
+      "Robert De Niro",
+      "Vito Corleone"
+    ]
+  },
+  {
+    "id": "2hop__129721_40482",
+    "question": "From whom did the Huguenots in the state encompassing Zubly Cemetery purchase land from?",
+    "dsl": "answer_1: str = qa_model(\"In which state is Zubly Cemetery located?\")\nanswer_2: str = qa_model(\"From whom did the Huguenots in {answer_1} purchase land from?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "In which state is Zubly Cemetery located?",
+      "From whom did the Huguenots in #1 purchase land from?"
+    ],
+    "intermediate_answers": [
+      "South Carolina",
+      "Edmund Bellinger"
+    ]
+  },
+  {
+    "id": "2hop__144317_120065",
+    "question": "What year did the city were Hans-Joachim Merker was born end?",
+    "dsl": "answer_1: str = qa_model(\"What city was Hans-Joachim Merker born?\")\nanswer_2: str = qa_model(\"What year did {answer_1} end?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What city was Hans-Joachim Merker born?",
+      "What year did #1 end?"
+    ],
+    "intermediate_answers": [
+      "Merseburg",
+      "1738"
+    ]
+  },
+  {
+    "id": "2hop__145282_21711",
+    "question": "When was the Palau de la Generalitat constructed in the location where Paco Godia was born?",
+    "dsl": "answer_1: str = qa_model(\"Where was Paco Godia born?\")\nanswer_2: str = qa_model(\"When was the Palau de la Generalitat in {answer_1} constructed?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Where was Paco Godia born?",
+      "When was the Palau de la Generalitat in #1 constructed?"
+    ],
+    "intermediate_answers": [
+      "Barcelona",
+      "built in the 15th century"
+    ]
+  },
+  {
+    "id": "2hop__146919_29244",
+    "question": "What is the busiest airport in the city where Marcel Bich died?",
+    "dsl": "answer_1: str = qa_model(\"Where did Marcel Bich live when he died?\")\nanswer_2: str = qa_model(\"What is the busiest airport in {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Where did Marcel Bich live when he died?",
+      "What is the busiest airport in #1 ?"
+    ],
+    "intermediate_answers": [
+      "Paris",
+      "Charles de Gaulle Airport"
+    ]
+  },
+  {
+    "id": "2hop__147260_623159",
+    "question": "What territorial entity does the town where John the Hairy lived belong to?",
+    "dsl": "answer_1: str = qa_model(\"Where did John the Hairy live when he died?\")\nanswer_2: str = qa_model(\"What is the administrative territorial entity that {answer_1} is located in?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Where did John the Hairy live when he died?",
+      "#1 >> located in the administrative territorial entity"
+    ],
+    "intermediate_answers": [
+      "Rostov",
+      "Yaroslavl Oblast"
+    ]
+  },
+  {
+    "id": "2hop__153573_45901",
+    "question": "Who did the original voice for the character whose series Mickey's safari in Letterland is from?",
+    "dsl": "answer_1: str = qa_model(\"What series is Mickey's Safari in Letterland from?\")\nanswer_2: str = qa_model(\"Who did the original voice for {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What series is Mickey's Safari in Letterland from?",
+      "who did the original voice for #1"
+    ],
+    "intermediate_answers": [
+      "Mickey Mouse",
+      "Walt Disney"
+    ]
+  },
+  {
+    "id": "2hop__155781_155922",
+    "question": "What does the river that Darling Mills Creek turns into flow into?",
+    "dsl": "answer_1: str = qa_model(\"What river does Darling Mills Creek turn into?\")\nanswer_2: str = qa_model(\"What does {answer_1} flow into?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What river does Darling Mills Creek turn into?",
+      "What does #1 flow into?"
+    ],
+    "intermediate_answers": [
+      "Parramatta River",
+      "Sydney Harbour"
+    ]
+  },
+  {
+    "id": "2hop__156702_51769",
+    "question": "What is the life expectancy of the type of retriever named after the body of water the Patuxent River turns into?",
+    "dsl": "answer_1: str = qa_model(\"What river does Patuxent River turn into?\")\nanswer_2: str = qa_model(\"What is the life expectancy of a {answer_1} retriever?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What river does Patuxent River turn into?",
+      "what is the life expectancy of a #1 retriever"
+    ],
+    "intermediate_answers": [
+      "Chesapeake Bay",
+      "average lifespan at 9.4 years"
+    ]
+  },
+  {
+    "id": "2hop__157498_127908",
+    "question": "What league does the team that uses Dick's Sporting Goods Park play for?",
+    "dsl": "answer_1: str = qa_model(\"What team uses Dick's Sporting Goods Park?\")\nanswer_2: str = qa_model(\"What league was {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What team uses Dick's Sporting Goods Park?",
+      "What league was #1 ?"
+    ],
+    "intermediate_answers": [
+      "Colorado Rapids",
+      "Major League Soccer"
+    ]
+  },
+  {
+    "id": "2hop__159903_154896",
+    "question": "In what year did the insurgency start in the part of the country it is about?",
+    "dsl": "answer_1: str = qa_model(\"What part of the country is it about?\")\nanswer_2: str = qa_model(\"What year did {answer_1} insurgency start?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "What part of the country is it about?",
+      "What year did #1 insurgency start?"
+    ],
+    "intermediate_answers": [
+      "South Yemen",
+      "27 April 2009"
+    ]
+  },
+  {
+    "id": "2hop__195917_575657",
+    "question": "In what county is William W. Blair's birthplace located?",
+    "dsl": "answer_1: str = qa_model(\"What city was William W. Blair born in?\")\nanswer_2: str = qa_model(\"What is the countythat {answer_1} is located in?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "William W. Blair >> place of birth",
+      "#1 >> located in the administrative territorial entity"
+    ],
+    "intermediate_answers": [
+      "Holley",
+      "Orleans County"
+    ]
+  },
+  {
+    "id": "2hop__310456_846599",
+    "question": "Who is the child of the person who followed Tihomir of Serbia?",
+    "dsl": "answer_1: str = qa_model(\"Who was Tihomir of Serbia followed by?\")\nanswer_2: str = qa_model(\"Who is the child of {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Tihomir of Serbia >> followed by",
+      "#1 >> child"
+    ],
+    "intermediate_answers": [
+      "Stefan Nemanja",
+      "Saint Sava"
+    ]
+  },
+  {
+    "id": "2hop__34495_85544",
+    "question": "How many games does the team play that had the most champion league wins between 1992 and 2013?",
+    "dsl": "answer_1: str = qa_model(\"Which league had the most Champions League wins between 1992 and 2013?\")\nanswer_2: str = qa_model(\"How many games do {answer_1} teams play?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Which league had the most Champions League wins between 1992 and 2013?",
+      "how many games do #1 teams play"
+    ],
+    "intermediate_answers": [
+      "La Liga",
+      "38"
+    ]
+  },
+  {
+    "id": "2hop__450608_373421",
+    "question": "What is the county where Ukmergė District Municipality is located one of?",
+    "dsl": "answer_1: str = qa_model(\"What county is Ukmergė District Municipality located in?\")\nanswer_2: str = qa_model(\"What is the instance of {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Ukmergė District Municipality >> located in the administrative territorial entity",
+      "#1 >> instance of"
+    ],
+    "intermediate_answers": [
+      "Vilnius County",
+      "counties of Lithuania"
+    ]
+  },
+  {
+    "id": "2hop__455158_247871",
+    "question": "What county is the NRHEG High School located in?",
+    "dsl": "answer_1: str = qa_model(\"What city is NRHEG High School located in?\")\nanswer_2: str = qa_model(\"What county is {answer_1} located in?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "NRHEG High School >> located in the administrative territorial entity",
+      "#1 >> located in the administrative territorial entity"
+    ],
+    "intermediate_answers": [
+      "New Richland",
+      "Waseca County"
+    ]
+  },
+  {
+    "id": "2hop__47071_162399",
+    "question": "When did the person who launched the Bardoli Satyagraha on 4th february 1928 die?",
+    "dsl": "answer_1: str = qa_model(\"who launched the bardoli satyagraha on 4th february 1928\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "who launched the bardoli satyagraha on 4th february 1928",
+      "When did #1 die?"
+    ],
+    "intermediate_answers": [
+      "Vallabhbhai Patel",
+      "15 December 1950"
+    ]
+  },
+  {
+    "id": "2hop__475808_74481",
+    "question": "In The Godfather Part II, who did the producer of Mistress play?",
+    "dsl": "answer_1: str = qa_model(\"Who is the producer of Mistress?\")\nanswer_2: str = qa_model(\"Who did {answer_1} play in The Godfather Part II?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "Mistress >> producer",
+      "who did #1 play in godfather 2"
+    ],
+    "intermediate_answers": [
+      "Robert De Niro",
+      "Vito Corleone"
+    ]
+  },
+  {
+    "id": "2hop__50199_59409",
+    "question": "Who was the person talking at the beginning of Thriller by Fall Out Boy talking about in Song Cry?",
+    "dsl": "answer_1: str = qa_model(\"Who is talking at the beginning of Thriller by Fall Out Boy?\")\nanswer_2: str = qa_model(\"Who was {answer_1} talking about in Song Cry?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "who is talking at the beginning of thriller by fall out boy",
+      "who was #1 talking about in song cry"
+    ],
+    "intermediate_answers": [
+      "Jay - Z",
+      "three different relationships he had in the past"
+    ]
+  },
+  {
+    "id": "2hop__54651_169233",
+    "question": "What award did the singer of Never Had a Friend Like Me in Aladdin receive?",
+    "dsl": "answer_1: str = qa_model(\"Who sings Never Had a Friend Like Me in Aladdin?\")\nanswer_2: str = qa_model(\"What award did {answer_1} receive?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "who sings never had a friend like me aladdin",
+      "#1 >> award received"
+    ],
+    "intermediate_answers": [
+      "Robin Williams",
+      "Academy Award for Best Supporting Actor"
+    ]
+  },
+  {
+    "id": "2hop__640262_122868",
+    "question": "What university did the author of 1967: The Last Good Year attend?",
+    "dsl": "answer_1: str = qa_model(\"Who is the author of 1967: The Last Good Year?\")\nanswer_2: str = qa_model(\"What is the university where {answer_1} went?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "1967: The Last Good Year >> author",
+      "What is the university where #1 went?"
+    ],
+    "intermediate_answers": [
+      "Pierre Berton",
+      "University of British Columbia"
+    ]
+  },
+  {
+    "id": "2hop__726717_610238",
+    "question": "What is the network which National Cycle Route 57 is part of an example of?",
+    "dsl": "answer_1: str = qa_model(\"What is National Cycle Route 57 part of?\")\nanswer_2: str = qa_model(\"What is {answer_1} an instance of?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "National Cycle Route 57 >> part of",
+      "#1 >> instance of"
+    ],
+    "intermediate_answers": [
+      "National Cycle Network",
+      "national cycling route network"
+    ]
+  },
+  {
+    "id": "2hop__76402_653666",
+    "question": "Who is the mother of the founder of Mormonism?",
+    "dsl": "answer_1: str = qa_model(\"Who founded the Mormon faith in New York?\")\nanswer_2: str = qa_model(\"Who is the mother of {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "who founded the mormon faith in new york",
+      "#1 >> mother"
+    ],
+    "intermediate_answers": [
+      "Joseph Smith",
+      "Lucy Mack Smith"
+    ]
+  },
+  {
+    "id": "2hop__787538_31270",
+    "question": "How many miles between the city where West Creek High School is located in TN and Nashville?",
+    "dsl": "answer_1: str = qa_model(\"What is the located in the administrative territorial entity of West Creek High School?\")\nanswer_2: str = qa_model(\"What distance in miles is {answer_1}, TN from Nashville?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "West Creek High School >> located in the administrative territorial entity",
+      "What distance in miles is #1 , TN from Nashville?"
+    ],
+    "intermediate_answers": [
+      "Clarksville",
+      "45"
+    ]
+  },
+  {
+    "id": "2hop__80070_89752",
+    "question": "What is the largest state in the region where the Handmaid's Tale takes place?",
+    "dsl": "answer_1: str = qa_model(\"Where is Handmaid's Tale supposed to take place?\")\nanswer_2: str = qa_model(\"What is the largest state in {answer_1}?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "where is handmaid's tale supposed to take place",
+      "what is the largest state in #1"
+    ],
+    "intermediate_answers": [
+      "New England",
+      "Maine"
+    ]
+  },
+  {
+    "id": "2hop__814671_82341",
+    "question": "In what region of Florida is WMOP located?",
+    "dsl": "answer_1: str = qa_model(\"What location is WMOP licensed to broadcast to?\")\nanswer_2: str = qa_model(\"Where is {answer_1} in the state of Florida?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "WMOP >> licensed to broadcast to",
+      "where is #1 in the state of florida"
+    ],
+    "intermediate_answers": [
+      "Ocala",
+      "in Northern Florida"
+    ]
+  },
+  {
+    "id": "2hop__81825_49084",
+    "question": "Who plays the character that took the sword out of the stone in once upon a time?",
+    "dsl": "answer_1: str = qa_model(\"Who took the sword out of the stone?\")\nanswer_2: str = qa_model(\"Who plays {answer_1} in Once Upon a Time?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "who took the sword out of the stone",
+      "who plays #1 in once upon a time"
+    ],
+    "intermediate_answers": [
+      "Arthur",
+      "Liam Thomas Garrigan"
+    ]
+  },
+  {
+    "id": "2hop__92385_2072",
+    "question": "What is the public library system called in the place where the Cosbys live in New York?",
+    "dsl": "answer_1: str = qa_model(\"Where did the Cosbys live in New York?\")\nanswer_2: str = qa_model(\"What is {answer_1}'s public library system called?\", answer_1=answer_1)",
+    "intermediate_questions": [
+      "where did the cosbys live in new york",
+      "What is #1 's public library system called?"
+    ],
+    "intermediate_answers": [
+      "in Brooklyn",
+      "Brooklyn Public Library"
+    ]
+  },
+  {
+    "id": "3hop1__102087_214799_259594",
+    "question": "What is the three letter abbreviation for the country, which maintains border troops, that claims Bernd Baumgart as a citizen?",
+    "dsl": "answer_1: str = qa_model(\"Of which country is Bernd Baumgart a citizen?\")\nanswer_2: str = qa_model(\"What is the country of the Literature of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the country of the Border Troops of {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Of which country is Bernd Baumgart a citizen?",
+      "Literature of #1 >> country",
+      "Border Troops of #2 >> country"
+    ],
+    "intermediate_answers": [
+      "East Germany",
+      "German Democratic Republic",
+      "GDR"
+    ]
+  },
+  {
+    "id": "3hop1__103890_10659_83548",
+    "question": "Who led the movement against communism, in the country where, along with the nation that Ágnes Konkoly is from, many expelled French Jews relocated to?",
+    "dsl": "answer_1: str = qa_model(\"Where was Ágnes Konkoly from?\")\nanswer_2: str = qa_model(\"Along with {answer_1}, where did many expelled French Jews relocate to?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who led the movement against communism in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Where was Ágnes Konkoly from?",
+      "Along with #1 , where did many expelled French Jews relocate to?",
+      "in #2 the movement against communism was led by"
+    ],
+    "intermediate_answers": [
+      "Hungary",
+      "Poland",
+      "Lech Wałęsa"
+    ]
+  },
+  {
+    "id": "3hop1__104237_214799_259594",
+    "question": "What is the abbreviated form of the name of the country where Alfred Kurella hails from?",
+    "dsl": "answer_1: str = qa_model(\"Which country is Alfred Kurella from?\")\nanswer_2: str = qa_model(\"What is the country of Literature of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the country of the Border Troops of {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Which country is Alfred Kurella from?",
+      "Literature of #1 >> country",
+      "Border Troops of #2 >> country"
+    ],
+    "intermediate_answers": [
+      "East Germany",
+      "German Democratic Republic",
+      "GDR"
+    ]
+  },
+  {
+    "id": "3hop1__104996_160713_77246",
+    "question": "What is the meaning of the word that is also a majority religion in the area that became India when the country that release Ankahi was created in Arabic dictionary?",
+    "dsl": "answer_1: str = qa_model(\"What country released Ankahi?\")\nanswer_2: str = qa_model(\"What was the majority religion in the area of British India that become India when {answer_1} was created?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the meaning of {answer_2} in arabic dictionary?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "What country released Ankahi?",
+      "What was the majority religion in the area of British India that become India when #1 was created?",
+      "what is the meaning of #2 in arabic dictionary"
+    ],
+    "intermediate_answers": [
+      "Pakistan",
+      "Hindu",
+      "the country of India"
+    ]
+  },
+  {
+    "id": "3hop1__106864_160713_77246",
+    "question": "What is the meaning in the Arabic Dictionary of the word for the majority religion in the area of British India that became India when Bedari's country was created?",
+    "dsl": "answer_1: str = qa_model(\"What is the country Bedari is from?\")\nanswer_2: str = qa_model(\"What was the majority religion in the area of British India that become India when {answer_1} was created?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the meaning of {answer_2} in arabic dictionary?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "What is the country Bedari is from?",
+      "What was the majority religion in the area of British India that become India when #1 was created?",
+      "what is the meaning of #2 in arabic dictionary"
+    ],
+    "intermediate_answers": [
+      "Pakistan",
+      "Hindu",
+      "the country of India"
+    ]
+  },
+  {
+    "id": "3hop1__108062_720914_41132",
+    "question": "How many times did plague occur in the place where La Bella's artist died?",
+    "dsl": "answer_1: str = qa_model(\"Who developed La Bella?\")\nanswer_2: str = qa_model(\"What is the place of death of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many times did plague occur in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who developed La Bella?",
+      "#1 >> place of death",
+      "How many times did plague occur in #2 ?"
+    ],
+    "intermediate_answers": [
+      "Titian",
+      "Venice",
+      "22"
+    ]
+  },
+  {
+    "id": "3hop1__120881_2053_5289",
+    "question": "What label was bought in the UK by the other major New York broadcast that is in addition to ABC, and the one who released Stand Against Fear?",
+    "dsl": "answer_1: str = qa_model(\"Who released Stand Against Fear?\")\nanswer_2: str = qa_model(\"Along with ABC and {answer_1}, what other major broadcaster is based in New York?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What label was bought by {answer_2} in the UK?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who released Stand Against Fear?",
+      "Along with ABC and #1 , what other major broadcaster is based in New York?",
+      "What lable was bought by #2 in the UK?"
+    ],
+    "intermediate_answers": [
+      "NBC",
+      "CBS",
+      "Oriole Records."
+    ]
+  },
+  {
+    "id": "3hop1__140786_2053_52946",
+    "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+    "dsl": "answer_1: str = qa_model(\"Where can you find the show Just Men!?\")\nanswer_2: str = qa_model(\"Along with ABC and {answer_1}, what other major broadcaster is based in New York?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When is Celebrity Big Brother coming to {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Where can you find the show Just Men!?",
+      "Along with ABC and #1 , what other major broadcaster is based in New York?",
+      "when is celebrity big brother coming to #2"
+    ],
+    "intermediate_answers": [
+      "NBC",
+      "CBS",
+      "February 7, 2018"
+    ]
+  },
+  {
+    "id": "3hop1__140994_2053_52946",
+    "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the network which broadcasted Hello, Larry?, is the other major broadcaster based in NY?",
+    "dsl": "answer_1: str = qa_model(\"Which channel broadcast Hello, Larry?\")\nanswer_2: str = qa_model(\"Along with ABC and {answer_1}, what other major broadcaster is based in New York?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When is Celebrity Big Brother coming to {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Which channel broadcast Hello, Larry?",
+      "Along with ABC and #1 , what other major broadcaster is based in New York?",
+      "when is celebrity big brother coming to #2"
+    ],
+    "intermediate_answers": [
+      "NBC",
+      "CBS",
+      "February 7, 2018"
+    ]
+  },
+  {
+    "id": "3hop1__161433_33952_33939",
+    "question": "In 1900, what was the population of the second largest city, in the state that the cross-border transactions committee focuses on?",
+    "dsl": "answer_1: str = qa_model(\"In what state is the committee focusing?\")\nanswer_2: str = qa_model(\"What is the second largest city in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was {answer_2}'s population in 1900?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "In what state is the committee focusing?",
+      "What is the second largest city in #1 ?",
+      "What was #2 's population in 1900?"
+    ],
+    "intermediate_answers": [
+      "Arizona",
+      "Tucson",
+      "7,531"
+    ]
+  },
+  {
+    "id": "3hop1__312146_720914_41132",
+    "question": "How many times did plague occur in the place where Vanity's creator died?",
+    "dsl": "answer_1: str = qa_model(\"Who is the creator of Vanity?\")\nanswer_2: str = qa_model(\"What is the place of death of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many times did plague occur in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Vanity >> creator",
+      "#1 >> place of death",
+      "How many times did plague occur in #2 ?"
+    ],
+    "intermediate_answers": [
+      "Titian",
+      "Venice",
+      "22"
+    ]
+  },
+  {
+    "id": "3hop1__354480_834494_34109",
+    "question": "What is the administrative territorial entity that contains the location of Eric Marcus Municipal Airport PBS station?",
+    "dsl": "answer_1: str = qa_model(\"What county is Eric Marcus Municipal Airport located in?\")\nanswer_2: str = qa_model(\"What is the capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2}'s PBS station?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Eric Marcus Municipal Airport >> location",
+      "#1 >> contains administrative territorial entity",
+      "What is #2 's PBS station?"
+    ],
+    "intermediate_answers": [
+      "Pima County",
+      "Tucson",
+      "KUAT-TV 6"
+    ]
+  },
+  {
+    "id": "3hop1__401538_132457_51423",
+    "question": "What is the name of the castle in the city where the performer of We Sweat Blood formed?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of We Sweat Blood?\")\nanswer_2: str = qa_model(\"What city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the castle in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "We Sweat Blood >> performer",
+      "What city was #1 formed in?",
+      "what is the name of the castle in #2"
+    ],
+    "intermediate_answers": [
+      "Danko Jones",
+      "Toronto",
+      "Casa Loma"
+    ]
+  },
+  {
+    "id": "3hop1__415141_42197_18397",
+    "question": "Where did the leader who argued that the country of citizenship of Vladimir Ageev had become an imperialist power, declare that he would intervene in the Korean conflict?",
+    "dsl": "answer_1: str = qa_model(\"What is the country of citizenship of Vladimir Ageev?\")\nanswer_2: str = qa_model(\"Who argued that the {answer_1} had itself become an imperialist power?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where did {answer_2} declare that he would intervene in the Korean conflict?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Vladimir Ageev >> country of citizenship",
+      "Who argued that the #1 had itself become an imperialist power?",
+      "Where did #2 declare that he would intervene in the Korean conflict?"
+    ],
+    "intermediate_answers": [
+      "USSR",
+      "Mao Zedong",
+      "the Politburo"
+    ]
+  },
+  {
+    "id": "3hop1__418091_15840_36014",
+    "question": "What was Nintendo's limit on games per developer per year on the gaming platform with a three letter abbreviation that the game Bigfoot was on?",
+    "dsl": "answer_1: str = qa_model(\"What is the platform of Bigfoot?\")\nanswer_2: str = qa_model(\"What is the abbreviation of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was Nintendo's limit on games per developer per year on the {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Bigfoot >> platform",
+      "What is the abbreviation of #1 ?",
+      "What was Nintendo's limit on games per developer per year on the #2 ?"
+    ],
+    "intermediate_answers": [
+      "Nintendo Entertainment System",
+      "NES",
+      "five"
+    ]
+  },
+  {
+    "id": "3hop1__49236_89752_54221",
+    "question": "What time do alcohol sales begin in the largest state of the region where the fictional Gilead is located in The Handmaid's Tale?",
+    "dsl": "answer_1: str = qa_model(\"Where is Gilead located in The Handmaid's Tale?\")\nanswer_2: str = qa_model(\"What is the largest state in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How early can you buy alcohol in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "where is gilead located in the handmaid's tale",
+      "what is the largest state in #1",
+      "how early can you buy alcohol in #2"
+    ],
+    "intermediate_answers": [
+      "New England",
+      "Maine",
+      "5am"
+    ]
+  },
+  {
+    "id": "3hop1__602329_792411_51423",
+    "question": "What is the name of the castle in the birth city of the performer who recorded A Day in the Life?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of A Day in the Life?\")\nanswer_2: str = qa_model(\"What is the place of birth of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the castle in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "A Day in the Life >> performer",
+      "#1 >> place of birth",
+      "what is the name of the castle in #2"
+    ],
+    "intermediate_answers": [
+      "Jane Siberry",
+      "Toronto",
+      "Casa Loma"
+    ]
+  },
+  {
+    "id": "3hop1__694534_160088_85460",
+    "question": "What is the average salary of a working person of the same nationality as MacGruder and Loud's creator?",
+    "dsl": "answer_1: str = qa_model(\"Who is the creator of MacGruder and Loud?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the average salary of a working {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "MacGruder and Loud >> creator",
+      "What nationality was #1 ?",
+      "what is the average salary of a working #2"
+    ],
+    "intermediate_answers": [
+      "Aaron Spelling",
+      "an American",
+      "$59,039"
+    ]
+  },
+  {
+    "id": "3hop1__759384_42197_18397",
+    "question": "Where did the person who argued that the country that Mark Fradkin is a citizen of had become an imperialist power declare he would intervene in the Korean conflict?",
+    "dsl": "answer_1: str = qa_model(\"What is the country of citizenship of Mark Fradkin?\")\nanswer_2: str = qa_model(\"Who argued that the {answer_1} had itself become an imperialist power?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where did {answer_2} declare that he would intervene in the Korean conflict?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Mark Fradkin >> country of citizenship",
+      "Who argued that the #1 had itself become an imperialist power?",
+      "Where did #2 declare that he would intervene in the Korean conflict?"
+    ],
+    "intermediate_answers": [
+      "USSR",
+      "Mao Zedong",
+      "the Politburo"
+    ]
+  },
+  {
+    "id": "3hop1__796649_720914_41132",
+    "question": "How many times did the plague occur in the city where Flora's painter died?",
+    "dsl": "answer_1: str = qa_model(\"Who is the creator of Flora?\")\nanswer_2: str = qa_model(\"What is the place of death of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many times did plague occur in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Flora >> creator",
+      "#1 >> place of death",
+      "How many times did plague occur in #2 ?"
+    ],
+    "intermediate_answers": [
+      "Titian",
+      "Venice",
+      "22"
+    ]
+  },
+  {
+    "id": "3hop1__857_846_7769",
+    "question": "How many square miles is the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+    "dsl": "answer_1: str = qa_model(\"Who was the edict addressed to?\")\nanswer_2: str = qa_model(\"Where did the Yongle Emperor greet {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How large is {answer_2}, in miles?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who was the edict addressed to?",
+      "Where did the Yongle Emperor greet the #1 ?",
+      "How large is #2 , in miles?"
+    ],
+    "intermediate_answers": [
+      "the Karmapa",
+      "Nanjing",
+      "2,548 sq mi"
+    ]
+  },
+  {
+    "id": "3hop1__857_846_7798",
+    "question": "What was the overwhelming ethnic majority in the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+    "dsl": "answer_1: str = qa_model(\"Who was the edict addressed to?\")\nanswer_2: str = qa_model(\"Where did the Yongle Emperor greet the {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the overwhelming ethnic majority in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who was the edict addressed to?",
+      "Where did the Yongle Emperor greet the #1 ?",
+      "What is the overwhelming ethnic majority in #2 ?"
+    ],
+    "intermediate_answers": [
+      "the Karmapa",
+      "Nanjing",
+      "Han nationality"
+    ]
+  },
+  {
+    "id": "3hop1__857_846_7821",
+    "question": "How many miles of highways are in the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+    "dsl": "answer_1: str = qa_model(\"Who was the edict addressed to?\")\nanswer_2: str = qa_model(\"Where did the Yongle Emperor greet the {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many miles of highways are in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who was the edict addressed to?",
+      "Where did the Yongle Emperor greet the #1 ?",
+      "How many miles of highways are in #2 ?"
+    ],
+    "intermediate_answers": [
+      "the Karmapa",
+      "Nanjing",
+      "140 mi"
+    ]
+  },
+  {
+    "id": "3hop1__857_846_7872",
+    "question": "What is the name of the football club from the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+    "dsl": "answer_1: str = qa_model(\"Who was the edict addressed to?\")\nanswer_2: str = qa_model(\"Where did the Yongle Emperor greet the {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the football club in {answer_2}?\", answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who was the edict addressed to?",
+      "Where did the Yongle Emperor greet the #1 ?",
+      "What is the name of the football club in #2 ?"
+    ],
+    "intermediate_answers": [
+      "the Karmapa",
+      "Nanjing",
+      "Jiangsu Sainty"
+    ]
+  },
+  {
+    "id": "3hop2__132957_132968_40768",
+    "question": "When did the maker of Acura Legend, the company that makes Daihatsu Charmant, and Nissan open US assembly plants?",
+    "dsl": "answer_1: str = qa_model(\"Who made Acura Legend?\")\nanswer_2: str = qa_model(\"What company made Daihatsu Charmant?\")\nanswer_3: str = qa_model(\"When did {answer_1}, {answer_2} and Nissan open US assembly plants?\", answer_1=answer_1, answer_2=answer_2)",
+    "intermediate_questions": [
+      "Who made Acura Legend?",
+      "What company made Daihatsu Charmant?",
+      "When did #1 , #2 and Nissan open US assembly plants?"
+    ],
+    "intermediate_answers": [
+      "Honda",
+      "Toyota",
+      "1981"
+    ]
+  },
+  {
+    "id": "4hop1__105688_17130_70784_61381",
+    "question": "The country that Eyal Golan is from lies within a certain region. When was the area that lies immediately to the north of that region established?",
+    "dsl": "answer_1: str = qa_model(\"Which was the country for Eyal Golan?\")\nanswer_2: str = qa_model(\"Where is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What region lies immediately to the north of {answer_2} and the Persian Gulf?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"When was {answer_3} established?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Which was the country for Eyal Golan?",
+      "Where is #1 located?",
+      "what region lies immediately to the north of #2 and the persian gulf",
+      "when was #3 established"
+    ],
+    "intermediate_answers": [
+      "Israel",
+      "Middle East",
+      "Kingdom of Saudi Arabia",
+      "1932"
+    ]
+  },
+  {
+    "id": "4hop1__130480_53706_795904_580996",
+    "question": "What shares a border with the city where someone worked who went to the state where Atwell Mill Grove is located during the gold rush?",
+    "dsl": "answer_1: str = qa_model(\"What state is Atwell Mill Grove located?\")\nanswer_2: str = qa_model(\"Who went to {answer_1} during the gold rush?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the work location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What shares a border with {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "What state is Atwell Mill Grove located?",
+      "someone who went to #1 during the gold rush",
+      "#2 >> work location",
+      "#3 >> shares border with"
+    ],
+    "intermediate_answers": [
+      "California",
+      "Samuel Brannan",
+      "Sacramento",
+      "Rio Linda"
+    ]
+  },
+  {
+    "id": "4hop1__13170_32392_823060_610794",
+    "question": "In which county is the city sharing a border with the capitol of the first state to formally secede?",
+    "dsl": "answer_1: str = qa_model(\"What was the first state to formally secede?\")\nanswer_2: str = qa_model(\"What city became the state capital of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What city shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"In what county is {answer_3} located?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "What was the first state to formally secede?",
+      "What city became the state capital of #1 ?",
+      "#2 >> shares border with",
+      "#3 >> located in the administrative territorial entity"
+    ],
+    "intermediate_answers": [
+      "South Carolina",
+      "Columbia",
+      "Forest Acres",
+      "Richland County"
+    ]
+  },
+  {
+    "id": "4hop1__146971_698949_157828_162309",
+    "question": "When did the country that has the same co-official language as that of the movie about the city where Petar Trifunović died send an independent team to the Olympics?",
+    "dsl": "answer_1: str = qa_model(\"What city did Petar Trifunović live when he died?\")\nanswer_2: str = qa_model(\"What is the original language of film or TV show of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2} is the co-official language of what country?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"When did {answer_3} first attend the Olympics games as an independent team?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "What city did Petar Trifunović live when he died?",
+      "#1 >> original language of film or TV show",
+      "#2 is the co-official language of what country?",
+      "When did #3 first attend the Olympics games as an independent team?"
+    ],
+    "intermediate_answers": [
+      "Belgrade",
+      "Serbian",
+      "Kosovo",
+      "2016"
+    ]
+  },
+  {
+    "id": "4hop1__158877_53706_795904_580996",
+    "question": "What shares a border with the city where the person who went to the state where Baskin-Robbins was founded during the gold rush works?",
+    "dsl": "answer_1: str = qa_model(\"In which state was Baskin-Robbins founded?\")\nanswer_2: str = qa_model(\"Who went to {answer_1} during the gold rush?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the work location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What shares a border with {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "In which state was Baskin-Robbins founded?",
+      "someone who went to #1 during the gold rush",
+      "#2 >> work location",
+      "#3 >> shares border with"
+    ],
+    "intermediate_answers": [
+      "California",
+      "Samuel Brannan",
+      "Sacramento",
+      "Rio Linda"
+    ]
+  },
+  {
+    "id": "4hop1__199362_765799_282674_759393",
+    "question": "What is the seat of the county sharing a border with the county whose seat is the city WAPL is licensed to broadcast to?",
+    "dsl": "answer_1: str = qa_model(\"What city is WAPL licensed to broadcast to?\")\nanswer_2: str = qa_model(\"What county is {answer_1} the capital of?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "WAPL >> licensed to broadcast to",
+      "#1 >> capital of",
+      "#2 >> shares border with",
+      "#3 >> capital"
+    ],
+    "intermediate_answers": [
+      "Appleton",
+      "Outagamie County",
+      "Brown County",
+      "Green Bay"
+    ]
+  },
+  {
+    "id": "4hop1__199881_765799_282674_759393",
+    "question": "What is the seat of the county sharing a border with the county where Miller Electric is headquartered?",
+    "dsl": "answer_1: str = qa_model(\"Which city is the headquarters of Miller Electric located?\")\nanswer_2: str = qa_model(\"What county is {answer_1} the capital of?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county does {answer_2} share a border with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Miller Electric >> headquarters location",
+      "#1 >> capital of",
+      "#2 >> shares border with",
+      "#3 >> capital"
+    ],
+    "intermediate_answers": [
+      "Appleton",
+      "Outagamie County",
+      "Brown County",
+      "Green Bay"
+    ]
+  },
+  {
+    "id": "4hop1__21282_692112_214799_259594",
+    "question": "What is the abbreviation for Angela Merkel's original home country that once had border troops called the Deutsche Grenzpolizei?",
+    "dsl": "answer_1: str = qa_model(\"Which German chancellor was criticized by The Sun?\")\nanswer_2: str = qa_model(\"What is the country of citizenship of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the country of the Literature of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the country of the Border Troops of {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Which German chancellor was criticized by The Sun?",
+      "#1 >> country of citizenship",
+      "Literature of #2 >> country",
+      "Border Troops of #3 >> country"
+    ],
+    "intermediate_answers": [
+      "Angela Merkel",
+      "East Germany",
+      "German Democratic Republic",
+      "GDR"
+    ]
+  },
+  {
+    "id": "4hop1__58323_375563_161848_67585",
+    "question": "How many stars are on the flag of the nation that first participated in the 1952 Olympics, located near the citizen country of the author of the 2005 novel Thief?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the book Thief?\")\nanswer_2: str = qa_model(\"What is the country of citizenship of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What country located near {answer_2} was a first time participant in the 1952 Olympics?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"How many stars feature on the flag of {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "who wrote the book thief soon to appear as a film",
+      "#1 >> country of citizenship",
+      "What country located near #2 was a first time participant in these games?",
+      "how many stars feature on the flag of #3"
+    ],
+    "intermediate_answers": [
+      "Markus Zusak",
+      "Australia",
+      "New Zealand",
+      "four"
+    ]
+  },
+  {
+    "id": "4hop1__707078_378185_282674_759393",
+    "question": "What is the capital of the county that shares a border with the county that contains the birthplace of Erik Jensen?",
+    "dsl": "answer_1: str = qa_model(\"What is the place of birth of Erik Jensen?\")\nanswer_2: str = qa_model(\"What is the located in the administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Erik Jensen >> place of birth",
+      "#1 >> located in the administrative territorial entity",
+      "#2 >> shares border with",
+      "#3 >> capital"
+    ],
+    "intermediate_answers": [
+      "Appleton",
+      "Outagamie County",
+      "Brown County",
+      "Green Bay"
+    ]
+  },
+  {
+    "id": "4hop1__76111_624859_355213_203322",
+    "question": "What county shares a border with the county where the singer of Hungry Eyes from the movie Dirty Dancing was born?",
+    "dsl": "answer_1: str = qa_model(\"Who sings the song Hungry Eyes in the movie Dirty Dancing?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} born in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county is {answer_2} located in?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What county does {answer_3} share a border with?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "who sings the song hungry eyes in the movie dirty dancing",
+      "#1 >> place of birth",
+      "#2 >> located in the administrative territorial entity",
+      "#3 >> shares border with"
+    ],
+    "intermediate_answers": [
+      "Eric Carmen",
+      "Cleveland",
+      "Rowan County",
+      "Cabarrus County"
+    ]
+  },
+  {
+    "id": "4hop1__767417_624859_355213_203322",
+    "question": "What county shares a border with the county where the performer of Change of Heart was born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Change of Heart?\")\nanswer_2: str = qa_model(\"What is the city of birth of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which county is {answer_2} located in?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which county shares border with {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Change of Heart >> performer",
+      "#1 >> place of birth",
+      "#2 >> located in the administrative territorial entity",
+      "#3 >> shares border with"
+    ],
+    "intermediate_answers": [
+      "Eric Carmen",
+      "Cleveland",
+      "Rowan County",
+      "Cabarrus County"
+    ]
+  },
+  {
+    "id": "4hop2__161324_14670_8987_8974",
+    "question": "The military group of which the Air Defense Artillery is a branch was unprepared for the invasion of the territory the Nazis occupied. The country of this group was the only communist country to have an embassy where?",
+    "dsl": "answer_1: str = qa_model(\"What territory did the Nazi occupy?\")\nanswer_2: str = qa_model(\"The Air Defense Artillery is a branch of what?\")\nanswer_3: str = qa_model(\"What {answer_2} was unprepared for the invasion of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3} was the only communist country to have an embassy where?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "What territory did the Nazi occupy?",
+      "The Air Defense Artillery is a branch of what?",
+      "What #2 was unprepared for the invasion of #1 ?",
+      "#3 was the only communist country to have an embassy where?"
+    ],
+    "intermediate_answers": [
+      "Czechoslovakia",
+      "the Army",
+      "Yugoslavia",
+      "Alfredo Stroessner's Paraguay"
+    ]
+  },
+  {
+    "id": "4hop2__161602_426860_88460_20999",
+    "question": "How were the Portuguese expelled from the country that is a natural boundary between the country that hosted the tournament and the country That Dam is located?",
+    "dsl": "answer_1: str = qa_model(\"Who hosted the tournament?\")\nanswer_2: str = qa_model(\"What is the country of That Dam?\")\nanswer_3: str = qa_model(\"What natural boundary lies between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How were the Portuguese expelled from {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Who hosted the tournament?",
+      "That Dam >> country",
+      "what natural boundary lies between #1 and #2",
+      "How were the Portuguese expelled from #3 ?"
+    ],
+    "intermediate_answers": [
+      "Thailand",
+      "Laos",
+      "Myanmar",
+      "The dynasty regrouped and defeated the Portuguese"
+    ]
+  },
+  {
+    "id": "4hop2__161602_426860_88460_21057",
+    "question": "During British rule, what wood product was produced primarily in the country between the country that hosted the tournament and the country where That Dam is from?",
+    "dsl": "answer_1: str = qa_model(\"Who hosted the tournament?\")\nanswer_2: str = qa_model(\"What is the country of That Dam?\")\nanswer_3: str = qa_model(\"What natural boundary lies between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"What wood product was produced primarily in {answer_3} during British rule?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Who hosted the tournament?",
+      "That Dam >> country",
+      "what natural boundary lies between #1 and #2",
+      "What wood product was produced primarily in #3 during British rule ?"
+    ],
+    "intermediate_answers": [
+      "Thailand",
+      "Laos",
+      "Myanmar",
+      "75% of the world's teak"
+    ]
+  },
+  {
+    "id": "4hop2__161602_474028_88460_18966",
+    "question": "Who brought the language Hokkien to the country on the natural boundary between the country that hosted the tournament and the country where A Don is from?",
+    "dsl": "answer_1: str = qa_model(\"Who hosted the tournament?\")\nanswer_2: str = qa_model(\"What is the country of A Don?\")\nanswer_3: str = qa_model(\"What natural boundary lies between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"Who brought the language Hokkien to {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Who hosted the tournament?",
+      "A Don >> country",
+      "what natural boundary lies between #1 and #2",
+      "Who brought the language Hokkien to #3 ?"
+    ],
+    "intermediate_answers": [
+      "Thailand",
+      "Laos",
+      "Myanmar",
+      "Han Chinese emigrants"
+    ]
+  },
+  {
+    "id": "4hop2__161602_474028_88460_86452",
+    "question": "When did Burma change its name to the country that is the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+    "dsl": "answer_1: str = qa_model(\"Who hosted the tournament?\")\nanswer_2: str = qa_model(\"What is the country of A Don?\")\nanswer_3: str = qa_model(\"What natural boundary lies between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"When did Burma change its name to {answer_3}?\", answer_3=answer_3)",
+    "intermediate_questions": [
+      "Who hosted the tournament?",
+      "A Don >> country",
+      "what natural boundary lies between #1 and #2",
+      "when did burma change its name to #3"
+    ],
+    "intermediate_answers": [
+      "Thailand",
+      "Laos",
+      "Myanmar",
+      "1989"
+    ]
+  },
+  {
+    "id": "4hop3__373573_132409_223216_35031",
+    "question": "The band Pathology formed in a city whose urban area ranks where by size among the urban areas of the state where the Still Swingin' song's band formed?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Still Swingin'?\")\nanswer_2: str = qa_model(\"What city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the location of formation of Pathology?\")\nanswer_4: str = qa_model(\"In the top five largest urban areas in {answer_2}, where does {answer_3} rank?\", answer_2=answer_2, answer_3=answer_3)",
+    "intermediate_questions": [
+      "Still Swingin' >> performer",
+      "What city was #1 formed in?",
+      "Pathology >> location of formation",
+      "In the top five largest urban areas in #2 , where does #3 rank?"
+    ],
+    "intermediate_answers": [
+      "Papa Roach",
+      "California",
+      "San Diego",
+      "third-largest"
+    ]
+  },
+  {
+    "id": "4hop3__519729_88460_30152_20999",
+    "question": "How were the people from whom the new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the country between Thailand and Tham Non's country?",
+    "dsl": "answer_1: str = qa_model(\"What is the country of Tham Non?\")\nanswer_2: str = qa_model(\"What natural boundary lies between Thailand and {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?\")\nanswer_4: str = qa_model(\"How were {answer_3} expelled from {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "intermediate_questions": [
+      "Tham Non >> country",
+      "what natural boundary lies between thailand and #1",
+      "New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?",
+      "How were the #3 expelled from #2 ?"
+    ],
+    "intermediate_answers": [
+      "Laos",
+      "Myanmar",
+      "the Portuguese",
+      "The dynasty regrouped and defeated the Portuguese"
+    ]
   }
 ]
