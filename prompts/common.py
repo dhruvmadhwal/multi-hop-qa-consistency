@@ -57,8 +57,6 @@ def format_assistive_examples(examples: List[Dict[str, Any]]) -> str:
             lines.append(f"  \"{k}\": \"{v}\"{comma}")
         lines.append("}")
     return "\n".join(lines).rstrip()
-<<<<<<< Updated upstream
-=======
 
 
 def multiple_answer() -> str:
@@ -72,4 +70,3 @@ def multiple_answer() -> str:
     If a question has multiple valid answers, return one string with items separated by semicolons: A; B; C.
     If a later question uses an answer_k that is semicolon-separated and naturally applies to each item, answer for each item separately in the same order and return a semicolon-separated list of aligned results.
 """.strip()
->>>>>>> Stashed changes
