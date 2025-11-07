@@ -57,3 +57,19 @@ def format_assistive_examples(examples: List[Dict[str, Any]]) -> str:
             lines.append(f"  \"{k}\": \"{v}\"{comma}")
         lines.append("}")
     return "\n".join(lines).rstrip()
+<<<<<<< Updated upstream
+=======
+
+
+def multiple_answer() -> str:
+    """
+    Instruction to: 
+    1. produce multiple answers separated by semicolons
+    2. Broadcast in the same order in the DSL
+    """
+    return """
+    MULTI ITEM ANSWERS & PROPAGATION:
+    If a question has multiple valid answers, return one string with items separated by semicolons: A; B; C.
+    If a later question uses an answer_k that is semicolon-separated and naturally applies to each item, answer for each item separately in the same order and return a semicolon-separated list of aligned results.
+""".strip()
+>>>>>>> Stashed changes
