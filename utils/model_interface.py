@@ -343,6 +343,22 @@ class VLLMModel(BaseModel):
         lower = self.model_name.lower()
         return "qwen" in lower and "3" in lower
 
+    def _supports_thinking_flag(self) -> bool:
+        """Return True for Qwen variants that support chat_template_kwargs.enable_thinking.
+
+        Known to be supported by Qwen3 and Qwen2.5 series when served via vLLM.
+        """
+        lower = self.model_name.lower()
+        return ("qwen" in lower) and ("3" in lower or "2.5" in lower)
+
+    def _needs_qwen_spacing_fix(self) -> bool:
+        """Qwen3 specific spacing artifact observed with some vLLM versions.
+
+        Keep the fix scoped to Qwen3 to avoid over-correcting other models.
+        """
+        lower = self.model_name.lower()
+        return "qwen3" in lower
+
     def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
         if "messages" in kwargs and kwargs["messages"]:
             return kwargs["messages"]
@@ -375,7 +391,7 @@ class VLLMModel(BaseModel):
         if frequency_penalty is not None:
             extra_body.setdefault("frequency_penalty", frequency_penalty)
 
-        if self._is_qwen() and self.disable_thinking:
+        if self._supports_thinking_flag() and self.disable_thinking:
             chat_kwargs = dict(extra_body.get("chat_template_kwargs", {}))
             chat_kwargs.setdefault("enable_thinking", False)
             extra_body["chat_template_kwargs"] = chat_kwargs
@@ -409,7 +425,7 @@ class VLLMModel(BaseModel):
         result = response.choices[0].message.content or ""
         try:
             from .utils import fix_qwen3_spacing
-            if self._is_qwen():
+            if self._needs_qwen_spacing_fix():
                 result = fix_qwen3_spacing(result)
         except Exception:
             pass
