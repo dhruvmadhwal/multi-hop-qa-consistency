@@ -1,4 +1,4 @@
-from prompts.common import normalization_block, join_sections, format_assistive_examples
+from prompts.common import shared_guidelines, join_sections, format_assistive_examples
 from prompts.mintaka.fewshots import assistive_examples
 
 
@@ -7,7 +7,8 @@ def create_system_prompt(reference_date: str = "2022-10-04", include_examples: b
 
     Uses shared normalization/formatting rules and a per-setup few-shot bank.
     """
-    intro = "You will be given a short Python-flavored DSL and must execute it step by step to produce intermediate answers."
+    guidelines = shared_guidelines(reference_date)
+    intro = guidelines + "\n\nYou will be given a short Python-flavored DSL and must execute it step by step to produce intermediate answers."
     signature = "Function signature (conceptual):\ndef qa_model(question: str, **kwargs) -> str"
     form_block = (
         "Each line has the form:\n"
@@ -19,14 +20,9 @@ def create_system_prompt(reference_date: str = "2022-10-04", include_examples: b
         "EXECUTION RULES\n"
         "- Order: Execute strictly in sequence (answer_1, answer_2, …). Later answers may reference earlier ones.\n"
         "- Outputs: Every answer_k MUST be a string.\n"
-        "- Multi-item requests: If a step requires multiple items or aligned sets, return ONE string with items separated by semicolons in order (e.g., \"A; B; C\").\n"
-        "- Always answer: Provide a best answer even if uncertain; base it on widely known knowledge as of the reference date.\n"
-        "- No hidden reasoning: Do not include <think> tags or deliberation text. Output only the required values."
+        '- Multi-item requests: If a step requires multiple items or aligned sets, return ONE string with items separated by semicolons in order (e.g., "A; B; C").\n'
+        "- Concision: values only—no extra prose; no terminal period."
     )
-    norm = normalization_block(reference_date).replace(
-        "NORMALIZATION (make answers easy to compare)",
-        "NORMALIZATION FOR EVERY answer_k",
-    ) + "\n- Concision: values only—no extra prose; no terminal period."
 
     output_fmt = (
         "OUTPUT:\n"
@@ -34,7 +30,7 @@ def create_system_prompt(reference_date: str = "2022-10-04", include_examples: b
         "{\n  \"answer_1\": \"<value>\",\n  \"answer_2\": \"<value>\",\n  ...\n}"
     )
 
-    lines = [intro, form_block, signature, rules, norm, output_fmt]
+    lines = [intro, form_block, signature, rules, output_fmt]
     if include_examples:
         examples = assistive_examples()[:max_examples]
         lines.append(format_assistive_examples(examples))

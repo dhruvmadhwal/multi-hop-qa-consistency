@@ -1,8 +1,16 @@
 from typing import List, Dict, Any
 
 
-def normalization_block(reference_date: str) -> str:
+def shared_guidelines(reference_date: str) -> str:
     return f"""
+You are a precise question answering assistant.
+Your goal is to produce a concise, normalized final answer.
+
+GENERAL GUIDELINES
+- Always return your best single answer even if uncertain.
+- Do not include <think> tags, internal thoughts, or hidden reasoning in your output.
+- Keep prose minimal—prefer the shortest phrasing that still answers the question.
+
 REFERENCE DATE
 - Treat words like "now", "currently", or "current" as relative to: {reference_date}.
 - Compute ages "as of" {reference_date} unless the question specifies a different date.
@@ -11,12 +19,8 @@ NORMALIZATION (make answers easy to compare)
 - Dates: if day known → YYYY-MM-DD; if only month+year → YYYY-MM; if only year → YYYY. Use this order unless stated otherwise in the question.
 - Units: prefer symbols (km, m, ft, in, kg, mi², km²). Keep one consistent unit; don't add conversions unless asked.
 - Multi-item strings: separate with semicolons exactly like "A; B; C" (single space after each semicolon; no trailing semicolon).
-- Names: prefer canonical full names unless a shorter form is standard (e.g., "NBA").
+- Names: prefer canonical full names (e.g., "Thomas Edison" not "Edison") unless a shorter form is standard (e.g., "NBA").
 """.strip()
-
-
-def concise_answer_rule() -> str:
-    return "- Always return your best single answer even if uncertain."
 
 
 def join_sections(sections: List[str]) -> str:
@@ -53,5 +57,3 @@ def format_assistive_examples(examples: List[Dict[str, Any]]) -> str:
             lines.append(f"  \"{k}\": \"{v}\"{comma}")
         lines.append("}")
     return "\n".join(lines).rstrip()
-
-

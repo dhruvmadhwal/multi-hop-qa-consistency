@@ -350,10 +350,6 @@ class VLLMModel(BaseModel):
         system_prompt = kwargs.get("system")
         user_content = kwargs.get("user") or question
 
-        append_no_think = kwargs.get("append_no_think", True)
-        if self._is_qwen() and append_no_think and not user_content.lstrip().startswith("/no_think"):
-            user_content = f"/no_think\n\n{user_content}"
-
         messages: List[Dict[str, str]] = []
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
