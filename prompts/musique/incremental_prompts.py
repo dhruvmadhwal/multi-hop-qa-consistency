@@ -16,7 +16,7 @@ def create_subquestion_system_prompt(reference_date: str = "2022-10-04") -> str:
         "Normalization:",
     )
     multi_answer =  ( 
-        "MULTI ITEM ANSWERS:",
+        "MULTI ITEM ANSWERS:"
         "If a question has multiple valid answers, return one string with items separated by semicolons: A; B; C."
     )
     output = "Output:\n[Only the answer text]"
