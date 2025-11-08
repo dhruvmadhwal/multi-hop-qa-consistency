@@ -50,7 +50,7 @@ MODEL_NAME = None
 TEMPERATURE = 0.0
 TOP_P = 0.95
 
-def setup_gemini():
+def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
     """Setup Gemini client"""
     global client, MODEL_NAME
     location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
@@ -67,8 +67,8 @@ def setup_gemini():
         base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
         api_key=credentials.token
     )
-    MODEL_NAME = "google/gemini-2.5-flash"
-    print("Gemini client initialized")
+    MODEL_NAME = model_name
+    print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str):
     """Setup HuggingFace model"""
@@ -362,7 +362,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
             'qa_chain': []
         }
 
-    print(f"  Parsed {len(steps)} steps from DSL")
+
 
     # Storage
     answers_cache = {}
@@ -375,7 +375,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
     # PHASE 1: Execute each subquestion sequentially
     # ═══════════════════════════════════════════════════════
     for i, (var_name, question_template) in enumerate(steps, 1):
-        print(f"  Step {i}/{len(steps)} ({var_name}): {question_template[:60]}...")
+
 
         # Check if any placeholders refer to multi-answer variables
         placeholder_vars = re.findall(r'\{(\w+)\}', question_template)
@@ -389,7 +389,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
         
         if multi_answer_handling_needed:
             # Handle multiple answers: make separate calls for each combination
-            print(f"    → Handling multiple answers for {var_name}")
+
             
             # Get all multi-answer variables and their individual values
             multi_vars = {}
@@ -420,7 +420,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
                     # Replace placeholders for this specific combination
                     resolved_question = replace_placeholders(question_template, temp_cache)
                     
-                    print(f"      Sub-call {j+1}/{len(individual_vals)}: {resolved_question[:50]}...")
+
                     
                     # Call Gemini for this specific question
                     answer = call_gemini(resolved_question, subq_system)
@@ -433,14 +433,14 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
                     
                     collected_answers.append(answer)
                     
-                    print(f"        → {answer[:40]}...")
+
                     
                     # Small delay between calls
                     time.sleep(0.3)
                 
                 # Combine all collected answers
                 final_answer = join_multiple_answers(collected_answers)
-                print(f"    Combined answer: {final_answer[:60]}...")
+
                 
                 # Store the combined answer and create qa_chain entry
                 answers_cache[var_name] = final_answer
@@ -457,12 +457,12 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
             # Single answer handling (standard case)
             resolved_question = replace_placeholders(question_template, answers_cache)
             
-            print(f"    → Single call: {resolved_question[:50]}...")
+
             
             # Call Gemini for this subquestion
             answer = call_gemini(resolved_question, subq_system)
             
-            print(f"      → {answer[:40]}...")
+
             
             # Guardrail: Check if this answer has too many parts
             try:
@@ -485,7 +485,7 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
     # ═══════════════════════════════════════════════════════
     # PHASE 2: Final aggregation with full reasoning chain
     # ═══════════════════════════════════════════════════════
-    print(f"  Final aggregation with {len(qa_chain)} reasoning steps...")
+
 
     # Build reasoning chain text
     reasoning_parts = []
@@ -506,30 +506,25 @@ Now answer the original question: {top_level_question}"""
     agg_system = create_aggregation_system_prompt()
     final_response = call_gemini(aggregation_prompt, agg_system)
 
-    # Parse final response (no explanation as per user request)
+    # Extract final answer after "answer:" line
     final_answer = ""
-    final_explanation = ""
-
-    lines = final_response.split('\n')
-    current_section = None
-
-    for line in lines:
-        line_stripped = line.strip()
-        if line_stripped.lower().startswith('answer:'):
-            current_section = 'answer'
-            final_answer = line_stripped.split(':', 1)[1].strip() if ':' in line_stripped else ""
-        elif line_stripped.lower().startswith('explanation:'):
-            current_section = None  # Skip explanation as requested
-        elif current_section == 'answer' and line_stripped:
-            final_answer += " " + line_stripped if final_answer else line_stripped
-
-    print(f"  Final answer: {final_answer[:60]}...")
+    for line in final_response.split('\n'):
+        line = line.strip()
+        if line.lower().startswith('answer:'):
+            final_answer = line.split(':', 1)[1].strip() if ':' in line else ""
+            break
+    
+    # Fallback to last line if no "answer:" found
+    if not final_answer:
+        lines = [line.strip() for line in final_response.split('\n') if line.strip()]
+        final_answer = lines[-1] if lines else ""
 
     return {
         'final_answer': final_answer.strip(),
         'intermediate_answers': answers_cache,
         'qa_chain': qa_chain,
-        'reasoning_chain_text': reasoning_text
+        'reasoning_chain_text': reasoning_text,
+        'raw_response': final_response
     }
 
 
@@ -558,7 +553,7 @@ def main():
     parser.add_argument('--backend', '-b', choices=['gemini', 'huggingface'],
                         help='Model backend to use (gemini or huggingface)')
     parser.add_argument('--model-name', '-m',
-                        help='HuggingFace model name (only used with --backend huggingface)')
+                        help='Model name: For HuggingFace, the model identifier. For Gemini, options like google/gemini-2.5-flash, google/gemini-1.5-pro (default: google/gemini-2.5-flash)')
     parser.add_argument('--cuda-device', '-c',
                         help='CUDA device(s) to use for HuggingFace models (e.g., "0" or "0,1")')
 
@@ -569,7 +564,8 @@ def main():
     
     # Setup model based on backend
     if args.backend == "gemini":
-        setup_gemini()
+        gemini_model = args.model_name if args.model_name else "google/gemini-2.5-flash"
+        setup_gemini(gemini_model)
     elif args.backend == "huggingface":
         setup_huggingface(args.model_name, args.cuda_device)
     else:
@@ -641,9 +637,9 @@ def main():
                 'question': item['question'],
                 'dsl': item['dsl'],
                 'final_answer': final_answer,
-                'explanation': '',  # Removed explanation as requested
                 'intermediate_answers': result['intermediate_answers'],
                 'qa_chain': result['qa_chain'],
+                'raw_response': result.get('raw_response', ''),
                 'success': success,
                 'model': MODEL_NAME,
                 'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
@@ -675,9 +671,9 @@ def main():
                 'question': item['question'],
                 'dsl': item['dsl'],
                 'final_answer': '',
-                'explanation': '',
                 'intermediate_answers': {},
                 'qa_chain': [],
+                'raw_response': '',
                 'success': False,
                 'error': str(e),
                 'error_type': type(e).__name__,

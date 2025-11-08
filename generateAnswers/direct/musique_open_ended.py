@@ -35,10 +35,11 @@ client = None
 model = None
 tokenizer = None
 model_backend = None
+MODEL_NAME = None
 
-def setup_gemini():
+def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
     """Setup Gemini client"""
-    global client
+    global client, MODEL_NAME
     location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
     project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
     cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
@@ -53,7 +54,8 @@ def setup_gemini():
         base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
         api_key=credentials.token
     )
-    print("Gemini client initialized")
+    MODEL_NAME = model_name
+    print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str = "0"):
     """Setup HuggingFace model"""
@@ -101,7 +103,7 @@ def generate_answer_gemini(question: str) -> Dict[str, str]:
     
     try:
         response = client.chat.completions.create(
-            model="google/gemini-2.5-flash",
+            model=MODEL_NAME,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": oe_create_user_prompt(question)}
@@ -113,23 +115,23 @@ def generate_answer_gemini(question: str) -> Dict[str, str]:
         response_text = response.choices[0].message.content.strip()
         response_text = clean_thinking_from_response(response_text)
         
-        # Parse the response to extract answer
+        # Extract answer after "answer:" line  
         answer = ""
-        
-        lines = response_text.split('\n')
-        current_section = None
-        
-        for line in lines:
+        for line in response_text.split('\n'):
             line = line.strip()
             if line.lower().startswith('answer:'):
-                current_section = 'answer'
                 answer = line.split(':', 1)[1].strip() if ':' in line else ""
-            elif current_section == 'answer' and line:
-                answer += " " + line if answer else line
+                break
+        
+        # Fallback to last line if no "answer:" found
+        if not answer:
+            lines = [line.strip() for line in response_text.split('\n') if line.strip()]
+            answer = lines[-1] if lines else ""
         
         return {
             "answer": answer.strip(),
-            "model": "gemini-2.5-flash"
+            "raw_response": response_text,
+            "model": MODEL_NAME
         }
         
     except Exception as e:
@@ -181,22 +183,22 @@ def generate_answer_huggingface(question: str) -> Dict[str, str]:
         response_text = tokenizer.decode(generated, skip_special_tokens=True).strip()
         response_text = clean_thinking_from_response(response_text)
         
-        # Parse the response to extract answer
+        # Extract answer after "answer:" line
         answer = ""
-        
-        lines = response_text.split('\n')
-        current_section = None
-        
-        for line in lines:
+        for line in response_text.split('\n'):
             line = line.strip()
             if line.lower().startswith('answer:'):
-                current_section = 'answer'
                 answer = line.split(':', 1)[1].strip() if ':' in line else ""
-            elif current_section == 'answer' and line:
-                answer += " " + line if answer else line
+                break
+        
+        # Fallback to last line if no "answer:" found
+        if not answer:
+            lines = [line.strip() for line in response_text.split('\n') if line.strip()]
+            answer = lines[-1] if lines else ""
         
         return {
             "answer": answer.strip(),
+            "raw_response": response_text,
             "model": os.path.basename(model.config._name_or_path)
         }
         
@@ -236,7 +238,7 @@ def main():
     parser.add_argument('--backend', '-b', choices=['gemini', 'huggingface'], default='gemini', 
                         help='Model backend to use (gemini or huggingface)')
     parser.add_argument('--model-name', '-m',
-                        help='HuggingFace model name (only used with --backend huggingface)')
+                        help='Model name: For HuggingFace, the model identifier. For Gemini, options like google/gemini-2.5-flash, google/gemini-1.5-pro (default: google/gemini-2.5-flash)')
     parser.add_argument('--cuda-device', '-c',
                         help='CUDA device(s) to use for HuggingFace models (e.g., "0" or "0,1")')
     
@@ -247,7 +249,8 @@ def main():
     
     # Setup model based on backend
     if args.backend == "gemini":
-        setup_gemini()
+        gemini_model = args.model_name if args.model_name else "google/gemini-2.5-flash"
+        setup_gemini(gemini_model)
     elif args.backend == "huggingface":
         setup_huggingface(args.model_name, args.cuda_device)
     else:
@@ -305,7 +308,9 @@ def main():
                 'question': question,
                 'expected_answer': expected_answer,
                 'answer': response['answer'],
-                'model': response['model'],
+                'raw_response': response.get('raw_response', ''),
+                'success': True,
+                'model': response.get('model', MODEL_NAME),
                 'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
             }
             
@@ -326,6 +331,26 @@ def main():
                 save_results(results, args.output)
         else:
             print(f"Failed to generate response for {item_id}")
+            
+            # Add failed result with success: false
+            result = {
+                'id': item_id,
+                'question': question,
+                'expected_answer': expected_answer,
+                'answer': 'Error: Failed to generate response',
+                'raw_response': response.get('raw_response', '') if response else '',
+                'success': False,
+                'model': response.get('model', MODEL_NAME) if response else MODEL_NAME,
+                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+            }
+            
+            # Include any additional fields from the original item
+            for key in item:
+                if key not in ['id', 'question', 'answer']:
+                    result[key] = item[key]
+            
+            results.append(result)
+            processed_ids.add(item_id)
         
         # Add a small delay to avoid rate limiting
         time.sleep(0.5)

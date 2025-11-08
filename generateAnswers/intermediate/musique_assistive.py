@@ -40,10 +40,11 @@ client = None
 model = None
 tokenizer = None
 model_backend = None
+MODEL_NAME = None
 
-def setup_gemini():
+def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
     """Setup Gemini client"""
-    global client
+    global client, MODEL_NAME
     location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
     project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
     cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
@@ -58,7 +59,8 @@ def setup_gemini():
         base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
         api_key=credentials.token
     )
-    print("Gemini client initialized")
+    MODEL_NAME = model_name
+    print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str):
     """Setup HuggingFace model"""
@@ -120,7 +122,7 @@ def generate_answer_gemini(dsl: str) -> str:
     
     try:
         response = client.chat.completions.create(
-            model="google/gemini-2.5-flash",
+            model=MODEL_NAME,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
@@ -205,65 +207,34 @@ def generate_answer(dsl: str) -> str:
         raise ValueError(f"Unknown model backend: {model_backend}")
 
 def parse_response(response_text: str) -> Dict[str, Any]:
-    """Parse the assistive approach structured response into components."""
+    """Parse the JSON output from intermediate_answers section."""
     if not response_text:
-        return None
+        return {"error": "empty_response"}
     
     try:
+        # Find intermediate_answers: section and extract JSON
         lines = response_text.strip().split('\n')
-        result = {
-            'explanation': '',
-            'intermediate_answers': {}
-        }
-        
-        current_section = None
         json_lines = []
+        capturing = False
         
         for line in lines:
-            line = line.strip()
-            
-            if line.startswith('explanation:'):
-                current_section = 'explanation'
-                result['explanation'] = line.replace('explanation:', '').strip()
-            elif line.startswith('intermediate_answers:'):
-                current_section = 'intermediate_answers'
-                json_lines = []
-            elif current_section == 'explanation' and line:
-                result['explanation'] += ' ' + line
-            elif current_section == 'intermediate_answers' and line:
+            if line.strip().startswith('intermediate_answers:'):
+                capturing = True
+                continue
+            elif capturing and line.strip():
                 json_lines.append(line)
         
-        # Parse JSON with robust error handling
         if json_lines:
             json_text = '\n'.join(json_lines)
-            # Fix Python-style booleans to JSON-style
             json_text = json_text.replace('True', 'true').replace('False', 'false')
-            try:
-                result['intermediate_answers'] = json.loads(json_text)
-            except json.JSONDecodeError as e:
-                print(f"JSON decode error: {e}")
-                print(f"Problematic JSON text: {json_text}")
-                # Try to fix common JSON issues
-                try:
-                    import re
-                    # Remove trailing commas and fix common issues
-                    fixed_json = re.sub(r',\s*}', '}', json_text)
-                    fixed_json = re.sub(r',\s*]', ']', fixed_json)
-                    result['intermediate_answers'] = json.loads(fixed_json)
-                    print("Fixed JSON parsing with cleanup")
-                except Exception as fix_e:
-                    print(f"Could not fix JSON: {fix_e}")
-                    result['intermediate_answers'] = {"error": "parsing_failed", "raw_text": json_text}
-
-            except Exception as e:
-                print(f"Unexpected JSON parsing error: {e}")
-                result['intermediate_answers'] = {"error": "parsing_failed", "raw_text": json_text}
+            return json.loads(json_text)
         
-        return result
+        return {"error": "no_json_found"}
         
+    except json.JSONDecodeError:
+        return {"error": "json_parse_failed"}
     except Exception as e:
-        print(f"Error parsing response: {e}")
-        return None
+        return {"error": str(e)}
 
 def get_final_answer(intermediate_answers: Dict[str, Any]) -> Any:
     """Extract the final answer from intermediate answers."""
@@ -305,7 +276,7 @@ def main():
     parser.add_argument('--backend', '-b', choices=['gemini', 'huggingface'],  
                         help='Model backend to use (gemini or huggingface)')
     parser.add_argument('--model-name', '-m',
-                        help='HuggingFace model name (only used with --backend huggingface)')
+                        help='Model name: For HuggingFace, the model identifier. For Gemini, options like google/gemini-2.5-flash, google/gemini-1.5-pro (default: google/gemini-2.5-flash)')
     parser.add_argument('--cuda-device', '-c',
                         help='CUDA device(s) to use for HuggingFace models (e.g., "0" or "0,1")')
     
@@ -316,7 +287,8 @@ def main():
     
     # Setup model based on backend
     if args.backend == "gemini":
-        setup_gemini()
+        gemini_model = args.model_name if args.model_name else "google/gemini-2.5-flash"
+        setup_gemini(gemini_model)
     elif args.backend == "huggingface":
         setup_huggingface(args.model_name, args.cuda_device)
     else:
@@ -371,18 +343,18 @@ def main():
             
             if response:
                 # Parse the response
-                parsed_result = parse_response(response)
+                intermediate_answers = parse_response(response)
                 
-                if parsed_result:
+                if intermediate_answers:
                     # Extract final answer
-                    final_answer = get_final_answer(parsed_result['intermediate_answers'])
+                    final_answer = get_final_answer(intermediate_answers)
                     
                     # Mark as successful if we got valid results
-                    success = bool(parsed_result['intermediate_answers']) and 'error' not in parsed_result['intermediate_answers']
+                    success = bool(intermediate_answers) and 'error' not in intermediate_answers
                     
                     # Get model name based on backend
                     if model_backend == "gemini":
-                        model_name = "gemini-2.5-flash"
+                        model_name = MODEL_NAME
                     else:
                         model_name = os.path.basename(model.config._name_or_path)
                     
@@ -390,12 +362,14 @@ def main():
                         'id': item.get('id', f'item_{start_index + i}'),
                         'model': model_name,
                         'question': item.get('question', ''),
-                        'dsl': item['dsl'],
+                        'dsl_string': item['dsl'],
                         'final_answer': final_answer,
-                        'explanation': '',  # Remove explanation as per user's previous request
-                        'intermediate_answers': parsed_result['intermediate_answers'],
+                        'intermediate_answers': intermediate_answers,  # Model-generated answers (dict)
+                        'gold_intermediate_answers': item.get('intermediate_answers', []),  # Gold answers from input (array)
+                        'raw_response': response,
                         'success': success,
-                        'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+                        'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+                        'intermediate_questions': item.get('intermediate_questions', [])
                     })
                     
                     print(f"Generated final answer: {final_answer}")
@@ -404,7 +378,7 @@ def main():
                     print(f"Failed to parse response for {item.get('id', f'item_{i}')}")
                     # Get model name based on backend
                     if model_backend == "gemini":
-                        model_name = "gemini-2.5-flash"
+                        model_name = MODEL_NAME
                     else:
                         model_name = os.path.basename(model.config._name_or_path)
                     # Store failed result
@@ -412,20 +386,22 @@ def main():
                         'id': item.get('id', f'item_{start_index + i}'),
                         'model': model_name,
                         'question': item.get('question', ''),
-                        'dsl': item['dsl'],
+                        'dsl_string': item['dsl'],
                         'final_answer': '',
-                        'explanation': '',
                         'intermediate_answers': {},
+                        'gold_intermediate_answers': item.get('intermediate_answers', []),
+                        'raw_response': response if response else '',
                         'success': False,
                         'error': 'Failed to parse response',
                         'error_type': 'ParseError',
-                        'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+                        'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+                        'intermediate_questions': item.get('intermediate_questions', [])
                     })
             else:
                 print(f"Failed to generate response for {item.get('id', f'item_{i}')}")
                 # Get model name based on backend
                 if model_backend == "gemini":
-                    model_name = "gemini-2.5-flash"
+                    model_name = MODEL_NAME
                 else:
                     model_name = os.path.basename(model.config._name_or_path)
                 # Store failed result
@@ -433,21 +409,23 @@ def main():
                     'id': item.get('id', f'item_{start_index + i}'),
                     'model': model_name,
                     'question': item.get('question', ''),
-                    'dsl': item['dsl'],
+                    'dsl_string': item['dsl'],
                     'final_answer': '',
-                    'explanation': '',
                     'intermediate_answers': {},
+                    'gold_intermediate_answers': item.get('intermediate_answers', []),
+                    'raw_response': '',
                     'success': False,
                     'error': 'Failed to generate response',
                     'error_type': 'GenerationError',
-                    'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+                    'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+                    'intermediate_questions': item.get('intermediate_questions', [])
                 })
                 
         except Exception as e:
             print(f"Exception while processing {item.get('id', f'item_{i}')}: {e}")
             # Get model name based on backend
             if model_backend == "gemini":
-                model_name = "gemini-2.5-flash"
+                model_name = MODEL_NAME
             else:
                 model_name = os.path.basename(model.config._name_or_path)
             # Store failed result with exception details
@@ -455,14 +433,16 @@ def main():
                 'id': item.get('id', f'item_{start_index + i}'),
                 'model': model_name,
                 'question': item.get('question', ''),
-                'dsl': item['dsl'],
+                'dsl_string': item['dsl'],
                 'final_answer': '',
-                'explanation': '',
                 'intermediate_answers': {},
+                'gold_intermediate_answers': item.get('intermediate_answers', []),
+                'raw_response': '',
                 'success': False,
                 'error': str(e),
                 'error_type': type(e).__name__,
-                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+                'intermediate_questions': item.get('intermediate_questions', [])
             })
         
         # Save every 10 items
