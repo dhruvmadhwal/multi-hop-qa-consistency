@@ -1068,7 +1068,7 @@
   {
     "id": "2hop__622308_61845",
     "question": "Who has played for West Ham Ajax and the team from the city where Malcolm Graham died?",
-    "dsl": "answer_1: str = qa_model(\"What city did Malcolm Graham die in?\")\nanswer_2: str = qa_model(\"What football club is from {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who has played for West Ham, Ajax and {answer_2}?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"What city did Malcolm Graham die in?\")\nanswer_2: str = qa_model(\"What is the biggest football club is from {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who has played for West Ham, Ajax and {answer_2}?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Malcolm Graham >> place of death",
       "who has played for west ham ajax and #1"
@@ -1302,7 +1302,7 @@
   {
     "id": "3hop1__108881_720914_41132",
     "question": "How many times did plague occur in the place where the creator of The Worship of Venus died?",
-    "dsl": "answer_1: str = qa_model(\"Who is the creator of The Worship of Venus?\")\nanswer_2: str = qa_model(\"What is the place of death of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many times did plague occur in {answer_2}?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Who is the creator of The Worship of Venus?\")\nanswer_2: str = qa_model(\"Which city did {answer_1} die in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many times did plague occur in {answer_2}?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Who is the creator of The Worship of Venus?",
       "#1 >> place of death",
@@ -1418,7 +1418,7 @@
   {
     "id": "4hop1__83058_53706_795904_580996",
     "question": "What area shares a border, with the city that was the work location of an individual, who went to the U.S. state with a Mediterranean climate, during the Gold Rush?",
-    "dsl": "answer_1: str = qa_model(\"What states in the US have a Mediterranean climate?\")\nanswer_2: str = qa_model(\"Who went to {answer_1} during the gold rush?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the work location of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What does {answer_3} share a border with?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What state in the US have a Mediterranean climate?\")\nanswer_2: str = qa_model(\"Who went to {answer_1} during the gold rush?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the city where {answer_2} works?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What does {answer_3} share a border with?\", answer_3=answer_3)",
     "intermediate_questions": [
       "what states in the us have a mediterranean climate",
       "someone who went to #1 during the gold rush",
@@ -2483,7 +2483,7 @@
   {
     "id": "3hop1__639955_834494_34109",
     "question": "What is the PBS station of the city in the same county as Helvetia?",
-    "dsl": "answer_1: str = qa_model(\"What is the located in the administrative territorial entity of Helvetia?\")\nanswer_2: str = qa_model(\"What is the contains administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2}'s PBS station?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"What county is Helvetia in?\")\nanswer_2: str = qa_model(\"What is the capital city of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2}'s PBS station?\", answer_2=answer_2)",
     "intermediate_questions": [
       "Helvetia >> located in the administrative territorial entity",
       "#1 >> contains administrative territorial entity",
@@ -4164,7 +4164,7 @@
   {
     "id": "4hop1__707078_378185_282674_759393",
     "question": "What is the capital of the county that shares a border with the county that contains the birthplace of Erik Jensen?",
-    "dsl": "answer_1: str = qa_model(\"What is the place of birth of Erik Jensen?\")\nanswer_2: str = qa_model(\"What is the located in the administrative territorial entity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What shares border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What is the city of birth of Erik Jensen?\")\nanswer_2: str = qa_model(\"{answer_1} is the capital of which county?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What county shares a border with {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the capital of {answer_3}?\", answer_3=answer_3)",
     "intermediate_questions": [
       "Erik Jensen >> place of birth",
       "#1 >> located in the administrative territorial entity",
@@ -4215,7 +4215,7 @@
   {
     "id": "4hop2__161324_14670_8987_8974",
     "question": "The military group of which the Air Defense Artillery is a branch was unprepared for the invasion of the territory the Nazis occupied. The country of this group was the only communist country to have an embassy where?",
-    "dsl": "answer_1: str = qa_model(\"What territory did the Nazi occupy?\")\nanswer_2: str = qa_model(\"The Air Defense Artillery is a branch of what?\")\nanswer_3: str = qa_model(\"What {answer_2} was unprepared for the invasion of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3} was the only communist country to have an embassy where?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"What eastern european territory did the Nazi occupy?\")\nanswer_2: str = qa_model(\"The Air Defense Artillery is a branch of what defense force?\")\nanswer_3: str = qa_model(\"What {answer_2} was unprepared for the invasion of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3} was the only communist country to have an embassy where?\", answer_3=answer_3)",
     "intermediate_questions": [
       "What territory did the Nazi occupy?",
       "The Air Defense Artillery is a branch of what?",

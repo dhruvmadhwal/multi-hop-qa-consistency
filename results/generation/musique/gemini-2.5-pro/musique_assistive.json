@@ -1,0 +1,480 @@
+[
+  {
+    "id": "3hop1__823336_228453_86925",
+    "model": "google/gemini-2.5-pro",
+    "question": "What is the symbol of the Saints from the headquarters location of Ten High's manufacturer called?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the manufacturer of Ten High?\")\nanswer_2: str = qa_model(\"What is the headquarters city of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the {answer_2} saints symbol called?\", answer_2=answer_2)",
+    "final_answer": "Fleur-de-lis",
+    "intermediate_answers": {
+      "answer_1": "Sazerac Company",
+      "answer_2": "New Orleans",
+      "answer_3": "Fleur-de-lis"
+    },
+    "gold_intermediate_answers": [
+      "Sazerac Company",
+      "New Orleans",
+      "fleur - de-lis"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Sazerac Company\",\n  \"answer_2\": \"New Orleans\",\n  \"answer_3\": \"Fleur-de-lis\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 18:25:23",
+    "intermediate_questions": [
+      "Ten High >> manufacturer",
+      "#1 >> headquarters location",
+      "what is the #2 saints symbol called"
+    ]
+  },
+  {
+    "id": "2hop__55966_162341",
+    "model": "google/gemini-2.5-pro",
+    "question": "What kind of recognition did the actor who played the game maker in hunger games receive?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played the game maker in Hunger Games?\")\nanswer_2: str = qa_model(\"What recognition did {answer_1} receive?\", answer_1=answer_1)",
+    "final_answer": "National Board of Review Award for Best Breakthrough Performance",
+    "intermediate_answers": {
+      "answer_1": "Wes Bentley",
+      "answer_2": "National Board of Review Award for Best Breakthrough Performance"
+    },
+    "gold_intermediate_answers": [
+      "Philip Seymour Hoffman",
+      "nominated for an Academy Award for Best Supporting Actor"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Wes Bentley\",\n  \"answer_2\": \"National Board of Review Award for Best Breakthrough Performance\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 18:26:16",
+    "intermediate_questions": [
+      "who played the game maker in hunger games",
+      "#1 received what recognition?"
+    ]
+  },
+  {
+    "id": "4hop1__525129_315334_131926_13165",
+    "model": "google/gemini-2.5-pro",
+    "question": "What treaty ceded territory to the US extending west to body of water by the city where the Lots More Blues, Rags and Hollers performer was formed?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the performer of Lots More Blues, Rags and Hollers?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "Treaty of Paris",
+    "intermediate_answers": {
+      "answer_1": "Koerner, Ray & Glover",
+      "answer_2": "Minneapolis",
+      "answer_3": "Mississippi River",
+      "answer_4": "Treaty of Paris"
+    },
+    "gold_intermediate_answers": [
+      "Koerner, Ray & Glover",
+      "Minneapolis",
+      "Mississippi River",
+      "Treaty of Paris"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Koerner, Ray & Glover\",\n  \"answer_2\": \"Minneapolis\",\n  \"answer_3\": \"Mississippi River\",\n  \"answer_4\": \"Treaty of Paris\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 18:27:03",
+    "intermediate_questions": [
+      "Lots More Blues, Rags and Hollers >> performer",
+      "#1 >> location of formation",
+      "Which is the body of water by #2 ?",
+      "What treaty ceded territory to the US extending west to #3 ?"
+    ]
+  },
+  {
+    "id": "3hop1__783711_503371_21711",
+    "model": "google/gemini-2.5-pro",
+    "question": "When was the Palau de la Generalitat in the city where Martin of the region where Urries is located constructed?",
+    "dsl_string": "answer_1: str = qa_model(\"In what administrative territorial entity is Urri\u00e9s located?\")\nanswer_2: str = qa_model(\"What was the city of death of Martin of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the Palau de la Generalitat in {answer_2} constructed?\", answer_2=answer_2)",
+    "final_answer": "1403",
+    "intermediate_answers": {
+      "answer_1": "Aragon",
+      "answer_2": "Barcelona",
+      "answer_3": "1403"
+    },
+    "gold_intermediate_answers": [
+      "Aragon",
+      "Barcelona",
+      "built in the 15th century"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Aragon\",\n  \"answer_2\": \"Barcelona\",\n  \"answer_3\": \"1403\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 18:28:02",
+    "intermediate_questions": [
+      "Urri\u00e9s >> located in the administrative territorial entity",
+      "Martin of #1 >> place of death",
+      "When was the Palau de la Generalitat in #2 constructed?"
+    ]
+  },
+  {
+    "id": "4hop1__726675_508773_85832_745702",
+    "model": "google/gemini-2.5-pro",
+    "question": "Who is the child of the Italian navigator who explored the eastern coast of the continent C\u00e9sar Gaytan was born in for the English?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the place of birth of C\u00e9sar Gaytan?\")\nanswer_2: str = qa_model(\"What is the continent of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the Italian navigator sailing for England that explored the eastern coast of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the child of {answer_3}?\", answer_3=answer_3)",
+    "final_answer": {
+      "answer_1": "Mexico City",
+      "answer_2": "North America",
+      "answer_3": "John Cabot",
+      "answer_4": "Sebastian Cabot"
+    },
+    "intermediate_answers": {
+      "intermediate_answers": {
+        "answer_1": "Mexico City",
+        "answer_2": "North America",
+        "answer_3": "John Cabot",
+        "answer_4": "Sebastian Cabot"
+      }
+    },
+    "gold_intermediate_answers": [
+      "Guadalajara",
+      "North America",
+      "John Cabot",
+      "Sebastian Cabot"
+    ],
+    "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Mexico City\",\n    \"answer_2\": \"North America\",\n    \"answer_3\": \"John Cabot\",\n    \"answer_4\": \"Sebastian Cabot\"\n  }\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 18:28:37",
+    "intermediate_questions": [
+      "C\u00e9sar Gaytan >> place of birth",
+      "#1 >> continent",
+      "who was the italian navigator sailing for england that explored the eastern coast of #2",
+      "#3 >> child"
+    ]
+  },
+  {
+    "id": "3hop1__673934_831637_91775",
+    "model": "google/gemini-2.5-pro",
+    "question": "What does seal stand for in the operator of list of destroyer classes of the operator of the USS Kajeruna seals?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the operator of USS Kajeruna?\")\nanswer_2: str = qa_model(\"Who is the operator of the list of destroyer classes of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does seal stand for in {answer_2} seals?\", answer_2=answer_2)",
+    "final_answer": "Sea, Air, and Land",
+    "intermediate_answers": {
+      "answer_1": "United States Navy",
+      "answer_2": "United States Navy",
+      "answer_3": "Sea, Air, and Land"
+    },
+    "gold_intermediate_answers": [
+      "United States Navy",
+      "U.S. Navy",
+      "Sea, Air, and Land"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"United States Navy\",\n  \"answer_2\": \"United States Navy\",\n  \"answer_3\": \"Sea, Air, and Land\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:19:05",
+    "intermediate_questions": [
+      "USS Kajeruna >> operator",
+      "list of destroyer classes of #1 >> operator",
+      "what does seal stand for in #2 seals"
+    ]
+  },
+  {
+    "id": "2hop__506099_20057",
+    "model": "google/gemini-2.5-pro",
+    "question": "Who founded the organisation that owns Defective by Design?",
+    "dsl_string": "answer_1: str = qa_model(\"What organisation owns Defective by Design?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Richard Stallman",
+    "intermediate_answers": {
+      "answer_1": "Free Software Foundation",
+      "answer_2": "Richard Stallman"
+    },
+    "gold_intermediate_answers": [
+      "Free Software Foundation",
+      "Richard Stallman"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Free Software Foundation\",\n  \"answer_2\": \"Richard Stallman\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:19:21",
+    "intermediate_questions": [
+      "Defective by Design >> owned by",
+      "Who founded #1 ?"
+    ]
+  },
+  {
+    "id": "2hop__135822_46621",
+    "model": "google/gemini-2.5-pro",
+    "question": "When was the star to which Solgr\u00e4nd is named after discovered to be the center of the solar system?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Solgr\u00e4nd named after?\")\nanswer_2: str = qa_model(\"When was {answer_1} discovered to be the center of the solar system?\", answer_1=answer_1)",
+    "final_answer": "1543",
+    "intermediate_answers": {
+      "answer_1": "The Sun",
+      "answer_2": "1543"
+    },
+    "gold_intermediate_answers": [
+      "Sun",
+      "as early as the 3rd century BC"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Sun\",\n  \"answer_2\": \"1543\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:19:58",
+    "intermediate_questions": [
+      "What is Solgr\u00e4nd named after?",
+      "when was the #1 discovered to be the center of the solar system"
+    ]
+  },
+  {
+    "id": "2hop__95970_456836",
+    "model": "google/gemini-2.5-pro",
+    "question": "Where was the person who acted in the film Sous les pieds des femmes born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who starsin the film Sous les pieds des femmes?\")\nanswer_2: str = qa_model(\"What is the place of birth of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Tunis",
+    "intermediate_answers": {
+      "answer_1": "Claudia Cardinale",
+      "answer_2": "Tunis"
+    },
+    "gold_intermediate_answers": [
+      "Claudia Cardinale",
+      "La Goulette"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Claudia Cardinale\",\n  \"answer_2\": \"Tunis\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:20:49",
+    "intermediate_questions": [
+      "Who has acted in the film Sous les pieds des femmes?",
+      "#1 >> place of birth"
+    ]
+  },
+  {
+    "id": "3hop1__390673_228453_10972",
+    "model": "google/gemini-2.5-pro",
+    "question": "When did the headquarters city of Kentucky Tavern's manufacturer elect its first black mayor?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the manufacturer of Kentucky Tavern?\")\nanswer_2: str = qa_model(\"What is the headquarters location of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} elect its first black Mayor?\", answer_2=answer_2)",
+    "final_answer": "1977-11-12",
+    "intermediate_answers": {
+      "answer_1": "Sazerac Company",
+      "answer_2": "New Orleans",
+      "answer_3": "1977-11-12"
+    },
+    "gold_intermediate_answers": [
+      "Sazerac Company",
+      "New Orleans",
+      "1970s"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Sazerac Company\",\n  \"answer_2\": \"New Orleans\",\n  \"answer_3\": \"1977-11-12\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:21:36",
+    "intermediate_questions": [
+      "Kentucky Tavern >> manufacturer",
+      "#1 >> headquarters location",
+      "When did #2 elect it's first black Mayor?"
+    ]
+  },
+  {
+    "id": "2hop__837900_71701",
+    "model": "google/gemini-2.5-pro",
+    "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+    "dsl_string": "answer_1: str = qa_model(\"In which city is New Plaza Stadium located?\")\nanswer_2: str = qa_model(\"What date did the Japanese get to {answer_1} and the rest of Guangdong province?\", answer_1=answer_1)",
+    "final_answer": "1938-10-21",
+    "intermediate_answers": {
+      "answer_1": "Foshan",
+      "answer_2": "1938-10-21"
+    },
+    "gold_intermediate_answers": [
+      "Foshan",
+      "November 5"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Foshan\",\n  \"answer_2\": \"1938-10-21\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:22:32",
+    "intermediate_questions": [
+      "New Plaza Stadium >> located in the administrative territorial entity",
+      "what year did the japanese get to #1 and the rest of guangdong province"
+    ]
+  },
+  {
+    "id": "2hop__66_59409",
+    "model": "google/gemini-2.5-pro",
+    "question": "Who was the artist that was featured in Beyonce's first solo album's lead single talking about in the song \"Cry\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Beyonce's first solo album in the U.S. with what artist in the lead single?\")\nanswer_2: str = qa_model(\"Who was {answer_1} talking about in the song Cry?\", answer_1=answer_1)",
+    "final_answer": "His ex-girlfriend",
+    "intermediate_answers": {
+      "answer_1": "Jay-Z",
+      "answer_2": "His ex-girlfriend"
+    },
+    "gold_intermediate_answers": [
+      "Jay Z",
+      "three different relationships he had in the past"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Jay-Z\",\n  \"answer_2\": \"His ex-girlfriend\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:23:22",
+    "intermediate_questions": [
+      "Beyonce's first solo album in the U.S. with what artist in the lead single?",
+      "who was #1 talking about in song cry"
+    ]
+  },
+  {
+    "id": "4hop1__88342_75218_128008_48717",
+    "model": "google/gemini-2.5-pro",
+    "question": "Who was second pick in the 1999 draft of the league that has a competition where they give out the MLB MVP award after it?",
+    "dsl_string": "answer_1: str = qa_model(\"When do they give out the MLB MVP award?\")\nanswer_2: str = qa_model(\"Who played in the most {answer_1} games?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who was the second pick in the 1999 {answer_3} draft?\", answer_3=answer_3)",
+    "final_answer": "Eric Munson",
+    "intermediate_answers": {
+      "answer_1": "World Series",
+      "answer_2": "Yogi Berra",
+      "answer_3": "American League",
+      "answer_4": "Eric Munson"
+    },
+    "gold_intermediate_answers": [
+      "after the World Series",
+      "the New York Yankees",
+      "Major League Baseball",
+      "Josh Beckett"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"World Series\",\n  \"answer_2\": \"Yogi Berra\",\n  \"answer_3\": \"American League\",\n  \"answer_4\": \"Eric Munson\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:24:52",
+    "intermediate_questions": [
+      "when do they give out the mlb mvp award",
+      "who played in the most #1 games",
+      "Which is the league of #2 ?",
+      "who was the second pick in the 1999 #3 draft"
+    ]
+  },
+  {
+    "id": "2hop__776377_857193",
+    "model": "google/gemini-2.5-pro",
+    "question": "What is the mouth of watercourse for the body of water where Bartram's Covered Bridge is located?",
+    "dsl_string": "answer_1: str = qa_model(\"What does Bartram's Covered Bridge cross?\")\nanswer_2: str = qa_model(\"What is the mouth of the watercourse of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": {
+      "answer_1": "Crum Creek",
+      "answer_2": "Delaware River"
+    },
+    "intermediate_answers": {
+      "intermediate_answers": {
+        "answer_1": "Crum Creek",
+        "answer_2": "Delaware River"
+      }
+    },
+    "gold_intermediate_answers": [
+      "Crum Creek",
+      "Delaware River"
+    ],
+    "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Crum Creek\",\n    \"answer_2\": \"Delaware River\"\n  }\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:25:28",
+    "intermediate_questions": [
+      "Bartram's Covered Bridge >> crosses",
+      "#1 >> mouth of the watercourse"
+    ]
+  },
+  {
+    "id": "2hop__821368_14251",
+    "model": "google/gemini-2.5-pro",
+    "question": "What line by a cast member of Doing His Bit is believed to have started the archie nickname?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the main cast member of Doing His Bit?\")\nanswer_2: str = qa_model(\"What {answer_1} line is believed to have started the archie nickname?\", answer_1=answer_1)",
+    "final_answer": "Archibald, certainly not!",
+    "intermediate_answers": {
+      "answer_1": "George Robey",
+      "answer_2": "Archibald, certainly not!"
+    },
+    "gold_intermediate_answers": [
+      "George Robey",
+      "\"Archibald, certainly not!\""
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"George Robey\",\n  \"answer_2\": \"Archibald, certainly not!\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:34:22",
+    "intermediate_questions": [
+      "Doing His Bit >> cast member",
+      "What #1 line is believed to have started the archie nickname?"
+    ]
+  },
+  {
+    "id": "2hop__852657_155922",
+    "model": "google/gemini-2.5-pro",
+    "question": "Into what harbour does the river Lennox Bridge in Parramatta crosses flow?",
+    "dsl_string": "answer_1: str = qa_model(\"What does Lennox Bridge, Parramatta cross?\")\nanswer_2: str = qa_model(\"What does {answer_1} flow into?\", answer_1=answer_1)",
+    "final_answer": "Port Jackson",
+    "intermediate_answers": {
+      "answer_1": "Parramatta River",
+      "answer_2": "Port Jackson"
+    },
+    "gold_intermediate_answers": [
+      "Parramatta River",
+      "Sydney Harbour"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Parramatta River\",\n  \"answer_2\": \"Port Jackson\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:34:57",
+    "intermediate_questions": [
+      "Lennox Bridge, Parramatta >> crosses",
+      "What does #1 flow into?"
+    ]
+  },
+  {
+    "id": "4hop2__5206_14670_8987_8529",
+    "model": "google/gemini-2.5-pro",
+    "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+    "dsl_string": "answer_1: str = qa_model(\"Which country did the Pact conquer?\")\nanswer_2: str = qa_model(\"The Air Defense Artillery is a branch of what?\")\nanswer_3: str = qa_model(\"What {answer_2} was unprepared for the invasion of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"When was the word \\\"Slavs\\\" used in the national anthem of {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "1945",
+    "intermediate_answers": {
+      "answer_1": "Yugoslavia",
+      "answer_2": "Army",
+      "answer_3": "Royal Yugoslav Army",
+      "answer_4": "1945"
+    },
+    "gold_intermediate_answers": [
+      "Czechoslovakia",
+      "the Army",
+      "Yugoslavia",
+      "1943\u20131992"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Yugoslavia\",\n  \"answer_2\": \"Army\",\n  \"answer_3\": \"Royal Yugoslav Army\",\n  \"answer_4\": \"1945\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:37:20",
+    "intermediate_questions": [
+      "Which country did the Pact conquer?",
+      "The Air Defense Artillery is a branch of what?",
+      "What #2 was unprepared for the invasion of #1 ?",
+      "When was the word \"Slavs\" used in the national anthem of #3 ?"
+    ]
+  },
+  {
+    "id": "3hop1__586087_339990_54675",
+    "model": "google/gemini-2.5-pro",
+    "question": "What mountains can you see from Portland, in the state with the county where McCauley Mountain is located?",
+    "dsl_string": "answer_1: str = qa_model(\"In what county is McCauley Mountain located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What mountain can you see from Portland, {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "Mount Hood",
+    "intermediate_answers": {
+      "answer_1": "Douglas County",
+      "answer_2": "Oregon",
+      "answer_3": "Mount Hood"
+    },
+    "gold_intermediate_answers": [
+      "Columbia County",
+      "Oregon",
+      "Tualatin Mountains"
+    ],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Douglas County\",\n  \"answer_2\": \"Oregon\",\n  \"answer_3\": \"Mount Hood\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:38:26",
+    "intermediate_questions": [
+      "McCauley Mountain >> located in the administrative territorial entity",
+      "#1 >> located in the administrative territorial entity",
+      "what mountain can you see from portland #2"
+    ]
+  },
+  {
+    "id": "3hop1__152880_131926_13165",
+    "model": "google/gemini-2.5-pro",
+    "question": "What treaty ceded territory to the US extending west to the body of water by the city Astronautalis is from?",
+    "dsl_string": "answer_1: str = qa_model(\"What city is Astronautalis from?\")\nanswer_2: str = qa_model(\"Which is the body of water by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_2}?\", answer_2=answer_2)",
+    "final_answer": {
+      "answer_1": "Jacksonville",
+      "answer_2": "Atlantic Ocean",
+      "answer_3": "Treaty of Paris"
+    },
+    "intermediate_answers": {
+      "intermediate_answers": {
+        "answer_1": "Jacksonville",
+        "answer_2": "Atlantic Ocean",
+        "answer_3": "Treaty of Paris"
+      }
+    },
+    "gold_intermediate_answers": [
+      "Minneapolis",
+      "Mississippi River",
+      "Treaty of Paris"
+    ],
+    "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Jacksonville\",\n    \"answer_2\": \"Atlantic Ocean\",\n    \"answer_3\": \"Treaty of Paris\"\n  }\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-08 19:39:19",
+    "intermediate_questions": [
+      "What city is Astronautalis from?",
+      "Which is the body of water by #1 ?",
+      "What treaty ceded territory to the US extending west to #2 ?"
+    ]
+  }
+]

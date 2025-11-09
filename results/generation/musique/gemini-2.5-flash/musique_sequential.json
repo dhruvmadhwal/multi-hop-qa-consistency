@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "3hop1__823336_228453_86925",
+    "question": "What is the symbol of the Saints from the headquarters location of Ten High's manufacturer called?",
+    "dsl": "answer_1: str = qa_model(\"Who is the manufacturer of Ten High?\")\nanswer_2: str = qa_model(\"What is the headquarters city of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the {answer_2} saints symbol called?\", answer_2=answer_2)",
+    "final_answer": "No specific symbol found.",
+    "explanation": "",
+    "intermediate_answers": [
+      "Sazerac Company",
+      "New Orleans",
+      "fleur - de-lis"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the manufacturer of Ten High?",
+        "answer": "Barton 1792 Distillery",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the headquarters city of Barton 1792 Distillery?",
+        "answer": "Bardstown",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the Bardstown saints symbol called?",
+        "answer": "No specific symbol found.",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:02:50",
+    "intermediate_questions": [
+      "Ten High >> manufacturer",
+      "#1 >> headquarters location",
+      "what is the #2 saints symbol called"
+    ]
+  },
+  {
+    "id": "2hop__55966_162341",
+    "question": "What kind of recognition did the actor who played the game maker in hunger games receive?",
+    "dsl": "answer_1: str = qa_model(\"Who played the game maker in Hunger Games?\")\nanswer_2: str = qa_model(\"What recognition did {answer_1} receive?\", answer_1=answer_1)",
+    "final_answer": "Young Hollywood Award",
+    "explanation": "",
+    "intermediate_answers": [
+      "Philip Seymour Hoffman",
+      "nominated for an Academy Award for Best Supporting Actor"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who played the game maker in Hunger Games?",
+        "answer": "Wes Bentley",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What recognition did Wes Bentley receive?",
+        "answer": "Young Hollywood Award",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:03:00",
+    "intermediate_questions": [
+      "who played the game maker in hunger games",
+      "#1 received what recognition?"
+    ]
+  },
+  {
+    "id": "4hop1__525129_315334_131926_13165",
+    "question": "What treaty ceded territory to the US extending west to body of water by the city where the Lots More Blues, Rags and Hollers performer was formed?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Lots More Blues, Rags and Hollers?\")\nanswer_2: str = qa_model(\"Which city was {answer_1} formed in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the body of water by {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "Treaty of Paris (1783)",
+    "explanation": "",
+    "intermediate_answers": [
+      "Koerner, Ray & Glover",
+      "Minneapolis",
+      "Mississippi River",
+      "Treaty of Paris"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the performer of Lots More Blues, Rags and Hollers?",
+        "answer": "Dave Van Ronk",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Which city was Dave Van Ronk formed in?",
+        "answer": "Brooklyn",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "Which is the body of water by Brooklyn?",
+        "answer": "New York Bay",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "What treaty ceded territory to the US extending west to New York Bay?",
+        "answer": "Treaty of Paris (1783)",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:03:24",
+    "intermediate_questions": [
+      "Lots More Blues, Rags and Hollers >> performer",
+      "#1 >> location of formation",
+      "Which is the body of water by #2 ?",
+      "What treaty ceded territory to the US extending west to #3 ?"
+    ]
+  },
+  {
+    "id": "3hop1__783711_503371_21711",
+    "question": "When was the Palau de la Generalitat in the city where Martin of the region where Urries is located constructed?",
+    "dsl": "answer_1: str = qa_model(\"In what administrative territorial entity is Urri\u00e9s located?\")\nanswer_2: str = qa_model(\"What was the city of death of Martin of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the Palau de la Generalitat in {answer_2} constructed?\", answer_2=answer_2)",
+    "final_answer": "15th century",
+    "explanation": "",
+    "intermediate_answers": [
+      "Aragon",
+      "Barcelona",
+      "built in the 15th century"
+    ],
+    "qa_chain": [
+      {
+        "question": "In what administrative territorial entity is Urri\u00e9s located?",
+        "answer": "Aragon",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What was the city of death of Martin of Aragon?",
+        "answer": "Barcelona",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "When was the Palau de la Generalitat in Barcelona constructed?",
+        "answer": "15th century",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:03:37",
+    "intermediate_questions": [
+      "Urri\u00e9s >> located in the administrative territorial entity",
+      "Martin of #1 >> place of death",
+      "When was the Palau de la Generalitat in #2 constructed?"
+    ]
+  },
+  {
+    "id": "4hop1__726675_508773_85832_745702",
+    "question": "Who is the child of the Italian navigator who explored the eastern coast of the continent C\u00e9sar Gaytan was born in for the English?",
+    "dsl": "answer_1: str = qa_model(\"What is the place of birth of C\u00e9sar Gaytan?\")\nanswer_2: str = qa_model(\"What is the continent of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the Italian navigator sailing for England that explored the eastern coast of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the child of {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "Ludovico Cabot; Sebastian Cabot; Sancto Cabot",
+    "explanation": "",
+    "intermediate_answers": [
+      "Guadalajara",
+      "North America",
+      "John Cabot",
+      "Sebastian Cabot"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the place of birth of C\u00e9sar Gaytan?",
+        "answer": "Mexico City",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the continent of Mexico City?",
+        "answer": "North America",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the Italian navigator sailing for England that explored the eastern coast of North America?",
+        "answer": "John Cabot",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the child of John Cabot?",
+        "answer": "Ludovico Cabot; Sebastian Cabot; Sancto Cabot",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:03:45",
+    "intermediate_questions": [
+      "C\u00e9sar Gaytan >> place of birth",
+      "#1 >> continent",
+      "who was the italian navigator sailing for england that explored the eastern coast of #2",
+      "#3 >> child"
+    ]
+  },
+  {
+    "id": "3hop1__673934_831637_91775",
+    "question": "What does seal stand for in the operator of list of destroyer classes of the operator of the USS Kajeruna seals?",
+    "dsl": "answer_1: str = qa_model(\"Who is the operator of USS Kajeruna?\")\nanswer_2: str = qa_model(\"Who is the operator of the list of destroyer classes of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What does seal stand for in {answer_2} seals?\", answer_2=answer_2)",
+    "final_answer": "Marine mammal",
+    "explanation": "",
+    "intermediate_answers": [
+      "United States Navy",
+      "U.S. Navy",
+      "Sea, Air, and Land"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the operator of USS Kajeruna?",
+        "answer": "United Federation of Planets Starfleet",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the operator of the list of destroyer classes of United Federation of Planets Starfleet?",
+        "answer": "Fictional",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What does seal stand for in Fictional seals?",
+        "answer": "Marine mammal",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:04:21",
+    "intermediate_questions": [
+      "USS Kajeruna >> operator",
+      "list of destroyer classes of #1 >> operator",
+      "what does seal stand for in #2 seals"
+    ]
+  },
+  {
+    "id": "2hop__506099_20057",
+    "question": "Who founded the organisation that owns Defective by Design?",
+    "dsl": "answer_1: str = qa_model(\"What organisation owns Defective by Design?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Richard Stallman",
+    "explanation": "",
+    "intermediate_answers": [
+      "Free Software Foundation",
+      "Richard Stallman"
+    ],
+    "qa_chain": [
+      {
+        "question": "What organisation owns Defective by Design?",
+        "answer": "Free Software Foundation",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who founded Free Software Foundation?",
+        "answer": "Richard Stallman",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:04:25",
+    "intermediate_questions": [
+      "Defective by Design >> owned by",
+      "Who founded #1 ?"
+    ]
+  },
+  {
+    "id": "2hop__135822_46621",
+    "question": "When was the star to which Solgr\u00e4nd is named after discovered to be the center of the solar system?",
+    "dsl": "answer_1: str = qa_model(\"What is Solgr\u00e4nd named after?\")\nanswer_2: str = qa_model(\"When was {answer_1} discovered to be the center of the solar system?\", answer_1=answer_1)",
+    "final_answer": "1543",
+    "explanation": "",
+    "intermediate_answers": [
+      "Sun",
+      "as early as the 3rd century BC"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is Solgr\u00e4nd named after?",
+        "answer": "Sun",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was Sun discovered to be the center of the solar system?",
+        "answer": "1543",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:04:31",
+    "intermediate_questions": [
+      "What is Solgr\u00e4nd named after?",
+      "when was the #1 discovered to be the center of the solar system"
+    ]
+  },
+  {
+    "id": "3hop1__390673_228453_10972",
+    "question": "When did the headquarters city of Kentucky Tavern's manufacturer elect its first black mayor?",
+    "dsl": "answer_1: str = qa_model(\"Who is the manufacturer of Kentucky Tavern?\")\nanswer_2: str = qa_model(\"What is the headquarters location of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} elect its first black Mayor?\", answer_2=answer_2)",
+    "final_answer": "Metairie does not have a mayor",
+    "explanation": "",
+    "intermediate_answers": [
+      "Sazerac Company",
+      "New Orleans",
+      "1970s"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the manufacturer of Kentucky Tavern?",
+        "answer": "Sazerac Company",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the headquarters location of Sazerac Company?",
+        "answer": "Metairie, Louisiana",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Metairie, Louisiana elect its first black Mayor?",
+        "answer": "Metairie does not have a mayor",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:04:49",
+    "intermediate_questions": [
+      "Kentucky Tavern >> manufacturer",
+      "#1 >> headquarters location",
+      "When did #2 elect it's first black Mayor?"
+    ]
+  },
+  {
+    "id": "2hop__837900_71701",
+    "question": "What date did the Japanese get to the city where New Plaza Stadium is located, and the rest of the Guangdong province?",
+    "dsl": "answer_1: str = qa_model(\"In which city is New Plaza Stadium located?\")\nanswer_2: str = qa_model(\"What date did the Japanese get to {answer_1} and the rest of Guangdong province?\", answer_1=answer_1)",
+    "final_answer": "1938-10-12",
+    "explanation": "",
+    "intermediate_answers": [
+      "Foshan",
+      "November 5"
+    ],
+    "qa_chain": [
+      {
+        "question": "In which city is New Plaza Stadium located?",
+        "answer": "La Plata",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What date did the Japanese get to La Plata and the rest of Guangdong province?",
+        "answer": "1938-10-12",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:11",
+    "intermediate_questions": [
+      "New Plaza Stadium >> located in the administrative territorial entity",
+      "what year did the japanese get to #1 and the rest of guangdong province"
+    ]
+  },
+  {
+    "id": "2hop__66_59409",
+    "question": "Who was the artist that was featured in Beyonce's first solo album's lead single talking about in the song \"Cry\"?",
+    "dsl": "answer_1: str = qa_model(\"Beyonce's first solo album in the U.S. with what artist in the lead single?\")\nanswer_2: str = qa_model(\"Who was {answer_1} talking about in the song Cry?\", answer_1=answer_1)",
+    "final_answer": "Beyonc\u00e9 Knowles",
+    "explanation": "",
+    "intermediate_answers": [
+      "Jay Z",
+      "three different relationships he had in the past"
+    ],
+    "qa_chain": [
+      {
+        "question": "Beyonce's first solo album in the U.S. with what artist in the lead single?",
+        "answer": "Jay-Z",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was Jay-Z talking about in the song Cry?",
+        "answer": "Beyonc\u00e9 Knowles",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:14",
+    "intermediate_questions": [
+      "Beyonce's first solo album in the U.S. with what artist in the lead single?",
+      "who was #1 talking about in song cry"
+    ]
+  },
+  {
+    "id": "4hop1__88342_75218_128008_48717",
+    "question": "Who was second pick in the 1999 draft of the league that has a competition where they give out the MLB MVP award after it?",
+    "dsl": "answer_1: str = qa_model(\"When do they give out the MLB MVP award?\")\nanswer_2: str = qa_model(\"Who played in the most {answer_1} games?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which is the league of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who was the second pick in the 1999 {answer_3} draft?\", answer_3=answer_3)",
+    "final_answer": "Patrik \u0160tefan",
+    "explanation": "",
+    "intermediate_answers": [
+      "after the World Series",
+      "the New York Yankees",
+      "Major League Baseball",
+      "Josh Beckett"
+    ],
+    "qa_chain": [
+      {
+        "question": "When do they give out the MLB MVP award?",
+        "answer": "November",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who played in the most November games?",
+        "answer": "Gordie Howe",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "Which is the league of Gordie Howe?",
+        "answer": "NHL",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the second pick in the 1999 NHL draft?",
+        "answer": "Patrik \u0160tefan",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:36",
+    "intermediate_questions": [
+      "when do they give out the mlb mvp award",
+      "who played in the most #1 games",
+      "Which is the league of #2 ?",
+      "who was the second pick in the 1999 #3 draft"
+    ]
+  },
+  {
+    "id": "2hop__776377_857193",
+    "question": "What is the mouth of watercourse for the body of water where Bartram's Covered Bridge is located?",
+    "dsl": "answer_1: str = qa_model(\"What does Bartram's Covered Bridge cross?\")\nanswer_2: str = qa_model(\"What is the mouth of the watercourse of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Conestoga River",
+    "explanation": "",
+    "intermediate_answers": [
+      "Crum Creek",
+      "Delaware River"
+    ],
+    "qa_chain": [
+      {
+        "question": "What does Bartram's Covered Bridge cross?",
+        "answer": "Strasburg Creek",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the mouth of the watercourse of Strasburg Creek?",
+        "answer": "Conestoga River",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:44",
+    "intermediate_questions": [
+      "Bartram's Covered Bridge >> crosses",
+      "#1 >> mouth of the watercourse"
+    ]
+  },
+  {
+    "id": "2hop__821368_14251",
+    "question": "What line by a cast member of Doing His Bit is believed to have started the archie nickname?",
+    "dsl": "answer_1: str = qa_model(\"Who is the main cast member of Doing His Bit?\")\nanswer_2: str = qa_model(\"What {answer_1} line is believed to have started the archie nickname?\", answer_1=answer_1)",
+    "final_answer": "Here come the Archies!",
+    "explanation": "",
+    "intermediate_answers": [
+      "George Robey",
+      "\"Archibald, certainly not!\""
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the main cast member of Doing His Bit?",
+        "answer": "George Jessel",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What George Jessel line is believed to have started the archie nickname?",
+        "answer": "Here come the Archies!",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:49",
+    "intermediate_questions": [
+      "Doing His Bit >> cast member",
+      "What #1 line is believed to have started the archie nickname?"
+    ]
+  },
+  {
+    "id": "2hop__852657_155922",
+    "question": "Into what harbour does the river Lennox Bridge in Parramatta crosses flow?",
+    "dsl": "answer_1: str = qa_model(\"What does Lennox Bridge, Parramatta cross?\")\nanswer_2: str = qa_model(\"What does {answer_1} flow into?\", answer_1=answer_1)",
+    "final_answer": "Sydney Harbour",
+    "explanation": "",
+    "intermediate_answers": [
+      "Parramatta River",
+      "Sydney Harbour"
+    ],
+    "qa_chain": [
+      {
+        "question": "What does Lennox Bridge, Parramatta cross?",
+        "answer": "Parramatta River",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What does Parramatta River flow into?",
+        "answer": "Sydney Harbour",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:05:55",
+    "intermediate_questions": [
+      "Lennox Bridge, Parramatta >> crosses",
+      "What does #1 flow into?"
+    ]
+  },
+  {
+    "id": "4hop2__5206_14670_8987_8529",
+    "question": "When was \"Slavs\" used in the national anthem of the country whose military having the Air Defense Artillery was unprepared for the invasion of the country conquered by the Pact?",
+    "dsl": "answer_1: str = qa_model(\"Which country did the Pact conquer?\")\nanswer_2: str = qa_model(\"The Air Defense Artillery is a branch of what?\")\nanswer_3: str = qa_model(\"What {answer_2} was unprepared for the invasion of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"When was the word \\\"Slavs\\\" used in the national anthem of {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "Never",
+    "explanation": "",
+    "intermediate_answers": [
+      "Czechoslovakia",
+      "the Army",
+      "Yugoslavia",
+      "1943\u20131992"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which country did the Pact conquer?",
+        "answer": "Poland",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "The Air Defense Artillery is a branch of what?",
+        "answer": "United States Army",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What United States Army was unprepared for the invasion of Poland?",
+        "answer": "None",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "When was the word \"Slavs\" used in the national anthem of None?",
+        "answer": "Never",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:06:17",
+    "intermediate_questions": [
+      "Which country did the Pact conquer?",
+      "The Air Defense Artillery is a branch of what?",
+      "What #2 was unprepared for the invasion of #1 ?",
+      "When was the word \"Slavs\" used in the national anthem of #3 ?"
+    ]
+  },
+  {
+    "id": "3hop1__586087_339990_54675",
+    "question": "What mountains can you see from Portland, in the state with the county where McCauley Mountain is located?",
+    "dsl": "answer_1: str = qa_model(\"In what county is McCauley Mountain located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What mountain can you see from Portland, {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "Chautauqua Hills",
+    "explanation": "",
+    "intermediate_answers": [
+      "Columbia County",
+      "Oregon",
+      "Tualatin Mountains"
+    ],
+    "qa_chain": [
+      {
+        "question": "In what county is McCauley Mountain located?",
+        "answer": "Herkimer County",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In what state is Herkimer County located?",
+        "answer": "New York",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What mountain can you see from Portland, New York?",
+        "answer": "Chautauqua Hills",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:06:22",
+    "intermediate_questions": [
+      "McCauley Mountain >> located in the administrative territorial entity",
+      "#1 >> located in the administrative territorial entity",
+      "what mountain can you see from portland #2"
+    ]
+  },
+  {
+    "id": "3hop1__152880_131926_13165",
+    "question": "What treaty ceded territory to the US extending west to the body of water by the city Astronautalis is from?",
+    "dsl": "answer_1: str = qa_model(\"What city is Astronautalis from?\")\nanswer_2: str = qa_model(\"Which is the body of water by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What treaty ceded territory to the US extending west to {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "Adams-On\u00eds Treaty; Treaty of Paris (1783)",
+    "explanation": "",
+    "intermediate_answers": [
+      "Minneapolis",
+      "Mississippi River",
+      "Treaty of Paris"
+    ],
+    "qa_chain": [
+      {
+        "question": "What city is Astronautalis from?",
+        "answer": "Jacksonville",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Which is the body of water by Jacksonville?",
+        "answer": "St. Johns River; Atlantic Ocean",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What treaty ceded territory to the US extending west to {answer_2}?",
+        "resolved_questions": [
+          "What treaty ceded territory to the US extending west to St. Johns River?",
+          "What treaty ceded territory to the US extending west to Atlantic Ocean?"
+        ],
+        "individual_answers": [
+          "Adams-On\u00eds Treaty",
+          "Treaty of Paris (1783)"
+        ],
+        "answer": "Adams-On\u00eds Treaty; Treaty of Paris (1783)",
+        "variable": "answer_3",
+        "multi_answer": true
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:06:51",
+    "intermediate_questions": [
+      "What city is Astronautalis from?",
+      "Which is the body of water by #1 ?",
+      "What treaty ceded territory to the US extending west to #2 ?"
+    ]
+  },
+  {
+    "id": "2hop__96177_121319",
+    "question": "Where did the star of Dark Hazard study?",
+    "dsl": "answer_1: str = qa_model(\"Who was the star of Dark Hazard?\")\nanswer_2: str = qa_model(\"Where did {answer_1} study or work?\", answer_1=answer_1)",
+    "final_answer": "University of Southern California",
+    "explanation": "",
+    "intermediate_answers": [
+      "Edward G. Robinson",
+      "American Academy of Dramatic Arts"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the star of Dark Hazard?",
+        "answer": "Michael T. Weiss",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where did Michael T. Weiss study or work?",
+        "answer": "University of Southern California; Steppenwolf Theatre Company",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:06:58",
+    "intermediate_questions": [
+      "Who was the star of Dark Hazard?",
+      "Where did #1 study or work?"
+    ]
+  },
+  {
+    "id": "2hop__95878_88628",
+    "question": "Who did the actor in Advernture's End play in True Grit?",
+    "dsl": "answer_1: str = qa_model(\"Who stars in the film Adventure's End?\")\nanswer_2: str = qa_model(\"Who did {answer_1} play in True Grit?\", answer_1=answer_1)",
+    "final_answer": "Rooster Cogburn; Meyer",
+    "explanation": "",
+    "intermediate_answers": [
+      "John Wayne",
+      "U.S. Marshal Rooster Cogburn"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who stars in the film Adventure's End?",
+        "answer": "John Wayne; Diana Gibson; Sigrid Gurie",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who did {answer_1} play in True Grit?",
+        "resolved_questions": [
+          "Who did John Wayne play in True Grit?",
+          "Who did Diana Gibson play in True Grit?",
+          "Who did Sigrid Gurie play in True Grit?"
+        ],
+        "individual_answers": [
+          "Rooster Cogburn",
+          "Meyer",
+          "Not applicable"
+        ],
+        "answer": "Rooster Cogburn; Meyer; Not applicable",
+        "variable": "answer_2",
+        "multi_answer": true
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:09",
+    "intermediate_questions": [
+      "Who has acted in the film Adventure's End?",
+      "who did #1 play in true grit"
+    ]
+  },
+  {
+    "id": "2hop__359312_18803",
+    "question": "MV Miralda's owner announced it was in the process of doing what in April 2010?",
+    "dsl": "answer_1: str = qa_model(\"Who is MV Miralda owned by?\")\nanswer_2: str = qa_model(\"{answer_1} announced it was in the process of doing what in April 2010?\", answer_1=answer_1)",
+    "final_answer": "restructuring",
+    "explanation": "",
+    "intermediate_answers": [
+      "Shell",
+      "trying to find a potential buyer for all of its operations in Finland"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is MV Miralda owned by?",
+        "answer": "Miralda Shipping Inc.",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Miralda Shipping Inc. announced it was in the process of doing what in April 2010?",
+        "answer": "restructuring",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:12",
+    "intermediate_questions": [
+      "MV Miralda >> owned by",
+      "#1 announced it was in the process of doing what in April 2010?"
+    ]
+  },
+  {
+    "id": "2hop__811015_3300",
+    "question": "What season was the performer of Blue Skies on?",
+    "dsl": "answer_1: str = qa_model(\"Who is the performer of Blue Skies?\")\nanswer_2: str = qa_model(\"Which season was {answer_1} on?\", answer_1=answer_1)",
+    "final_answer": "1947-1948",
+    "explanation": "",
+    "intermediate_answers": [
+      "Diana DeGarmo",
+      "season three"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the performer of Blue Skies?",
+        "answer": "Al Jolson",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Which season was Al Jolson on?",
+        "answer": "1947-1948",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:27",
+    "intermediate_questions": [
+      "Blue Skies >> performer",
+      "Which season was #1 on?"
+    ]
+  },
+  {
+    "id": "2hop__87953_17335",
+    "question": "When did the winner of the Battle between Poras and Sikander die?",
+    "dsl": "answer_1: str = qa_model(\"Who won the battle between Poras and Sikander?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "323 BC",
+    "explanation": "",
+    "intermediate_answers": [
+      "Alexander the Great",
+      "323 BC"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who won the battle between Poras and Sikander?",
+        "answer": "Sikander",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Sikander die?",
+        "answer": "323 BC",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:31",
+    "intermediate_questions": [
+      "who won the battle between poras and sikander",
+      "When did #1 die?"
+    ]
+  },
+  {
+    "id": "2hop__141365_417697",
+    "question": "What is Mohamed Atta's car, manufactured by the company that includes Datsun, an instance of?",
+    "dsl": "answer_1: str = qa_model(\"What company is Datsun part of?\")\nanswer_2: str = qa_model(\"What is Mohamed Atta's {answer_1} an instance of?\", answer_1=answer_1)",
+    "final_answer": "Car",
+    "explanation": "",
+    "intermediate_answers": [
+      "Nissan",
+      "Nissan Altima"
+    ],
+    "qa_chain": [
+      {
+        "question": "What company is Datsun part of?",
+        "answer": "Nissan",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is Mohamed Atta's Nissan an instance of?",
+        "answer": "Car",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:37",
+    "intermediate_questions": [
+      "What company is Datsun part of?",
+      "Mohamed Atta's #1 >> instance of"
+    ]
+  },
+  {
+    "id": "2hop__273020_57594",
+    "question": "What gun was used by Pollack's director in Westworld?",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of Pollock?\")\nanswer_2: str = qa_model(\"What gun does {answer_1} use in Westworld?\", answer_1=answer_1)",
+    "final_answer": "Colt 1873 Single Action Army",
+    "explanation": "",
+    "intermediate_answers": [
+      "Ed Harris",
+      "LeMat revolver"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the director of Pollock?",
+        "answer": "Ed Harris",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What gun does Ed Harris use in Westworld?",
+        "answer": "Colt 1873 Single Action Army",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:40",
+    "intermediate_questions": [
+      "Pollock >> producer",
+      "what gun does #1 used in westworld"
+    ]
+  },
+  {
+    "id": "2hop__35137_22943",
+    "question": "Where did the author of The Canon of Medicine think Venus was in relation to the sun?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote The Canon of Medicine?\")\nanswer_2: str = qa_model(\"Where did {answer_1} think Venus was in relation to the sun?\", answer_1=answer_1)",
+    "final_answer": "Below the Sun",
+    "explanation": "",
+    "intermediate_answers": [
+      "Avicenna",
+      "below the Sun"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who wrote The Canon of Medicine?",
+        "answer": "Avicenna",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where did Avicenna think Venus was in relation to the sun?",
+        "answer": "Below the Sun",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:45",
+    "intermediate_questions": [
+      "Who wrote The Canon of Medicine?",
+      "Where did #1 think Venus was in relation to the sun?"
+    ]
+  },
+  {
+    "id": "3hop1__604991_339990_15538",
+    "question": "When did the state that Frozen Run is located in reinstate the death penalty?",
+    "dsl": "answer_1: str = qa_model(\"In what US county is Frozen Run located?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2} reinstate the death penalty?\", answer_2=answer_2)",
+    "final_answer": "1978-09-13",
+    "explanation": "",
+    "intermediate_answers": [
+      "Columbia County",
+      "Oregon",
+      "1984"
+    ],
+    "qa_chain": [
+      {
+        "question": "In what US county is Frozen Run located?",
+        "answer": "Schuylkill County",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In what state is Schuylkill County located?",
+        "answer": "Pennsylvania",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Pennsylvania reinstate the death penalty?",
+        "answer": "1978-09-13",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:50",
+    "intermediate_questions": [
+      "Frozen Run >> located in the administrative territorial entity",
+      "#1 >> located in the administrative territorial entity",
+      "When did #2 reinstate the death penalty?"
+    ]
+  },
+  {
+    "id": "2hop__25788_25839",
+    "question": "What is the maximum load drawn by the device that was designed to standardize connection of computer peripherals?",
+    "dsl": "answer_1: str = qa_model(\"What was designed to standardize the connection of computer peripherals?\")\nanswer_2: str = qa_model(\"What is the maximum amount of load a {answer_1} 1. and 2.0 device may draw?\", answer_1=answer_1)",
+    "final_answer": "500 mA",
+    "explanation": "",
+    "intermediate_answers": [
+      "USB",
+      "five unit loads"
+    ],
+    "qa_chain": [
+      {
+        "question": "What was designed to standardize the connection of computer peripherals?",
+        "answer": "USB",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the maximum amount of load a USB 1. and 2.0 device may draw?",
+        "answer": "500 mA",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:07:54",
+    "intermediate_questions": [
+      "What was designed to standardize the connection of computer peripherals?",
+      "What is the maximum amount of load a #1 1. and 2.0 device may draw?"
+    ]
+  },
+  {
+    "id": "4hop1__58323_375563_161848_28750",
+    "question": "Where was Popper's academic appointment in the country near the country of citizenship of the person who wrote The Book Thief?",
+    "dsl": "answer_1: str = qa_model(\"who wrote the book thief soon to appear as a film\")\nanswer_2: str = qa_model(\"What is the country of citizenship of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What country located near {answer_2} was a first time participant in these games?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Where was Popper's academic appointment in {answer_3}?\", answer_3=answer_3)",
+    "final_answer": "Nowhere",
+    "explanation": "",
+    "intermediate_answers": [
+      "Markus Zusak",
+      "Australia",
+      "New Zealand",
+      "Canterbury University College of the University of New Zealand"
+    ],
+    "qa_chain": [
+      {
+        "question": "who wrote the book thief soon to appear as a film",
+        "answer": "Markus Zusak",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the country of citizenship of Markus Zusak?",
+        "answer": "Australia",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What country located near Australia was a first time participant in these games?",
+        "answer": "East Timor",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was Popper's academic appointment in East Timor?",
+        "answer": "Nowhere",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:08:12",
+    "intermediate_questions": [
+      "who wrote the book thief soon to appear as a film",
+      "#1 >> country of citizenship",
+      "What country located near #2 was a first time participant in these games?",
+      "Where was Popper's academic appointment in #3 ?"
+    ]
+  },
+  {
+    "id": "4hop3__524186_219173_638950_72134",
+    "question": "When did the city where Greenwood Laboratory School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the screenwriter of The Poor Boob?\")\nanswer_2: str = qa_model(\"Which state was {answer_1} born in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what administrative territorial entity is Greenwood Laboratory School located?\")\nanswer_4: str = qa_model(\"When did {answer_3} become the capital of {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "final_answer": "Never",
+    "explanation": "",
+    "intermediate_answers": [
+      "Margaret Mayo",
+      "Illinois",
+      "Springfield",
+      "1839"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the screenwriter of The Poor Boob?",
+        "answer": "George Marion Jr.",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Which state was George Marion Jr. born in?",
+        "answer": "Massachusetts",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "In what administrative territorial entity is Greenwood Laboratory School located?",
+        "answer": "Missouri",
+        "variable": "answer_3",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Missouri become the capital of Massachusetts?",
+        "answer": "Never",
+        "variable": "answer_4",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:08:21",
+    "intermediate_questions": [
+      "The Poor Boob >> screenwriter",
+      "#1 >> place of birth",
+      "Greenwood Laboratory School >> located in the administrative territorial entity",
+      "when did #3 become the capital of #2"
+    ]
+  },
+  {
+    "id": "2hop__59612_42429",
+    "question": "When did the French and Indian War end on the continent where London Broil comes from?",
+    "dsl": "answer_1: str = qa_model(\"Where does the London broil cut come from?\")\nanswer_2: str = qa_model(\"When did the {answer_1} French and Indian War end?\", answer_1=answer_1)",
+    "final_answer": "1763-02-10",
+    "explanation": "",
+    "intermediate_answers": [
+      "North American",
+      "10 February 1763"
+    ],
+    "qa_chain": [
+      {
+        "question": "Where does the London broil cut come from?",
+        "answer": "Flank steak; Top round steak",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did the {answer_1} French and Indian War end?",
+        "resolved_questions": [
+          "When did the Flank steak French and Indian War end?",
+          "When did the Top round steak French and Indian War end?"
+        ],
+        "individual_answers": [
+          "1763-02-10",
+          "1763"
+        ],
+        "answer": "1763-02-10; 1763",
+        "variable": "answer_2",
+        "multi_answer": true
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:08:41",
+    "intermediate_questions": [
+      "where does the london broil cut come from",
+      "When did the #1 French and Indian War end?"
+    ]
+  },
+  {
+    "id": "2hop__133116_533882",
+    "question": "What company resulted from a merger in 1961 involving the builder of the Martin BM?",
+    "dsl": "answer_1: str = qa_model(\"What company makes Martin BM?\")\nanswer_2: str = qa_model(\"What was {answer_1} followed by?\", answer_1=answer_1)",
+    "final_answer": "C.F. Martin & Company",
+    "explanation": "",
+    "intermediate_answers": [
+      "Glenn L. Martin Company",
+      "Martin Marietta"
+    ],
+    "qa_chain": [
+      {
+        "question": "What company makes Martin BM?",
+        "answer": "Martin Guitar",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What was Martin Guitar followed by?",
+        "answer": "C.F. Martin & Company",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:09:13",
+    "intermediate_questions": [
+      "What company makes Martin BM?",
+      "#1 >> followed by"
+    ]
+  },
+  {
+    "id": "2hop__496961_554601",
+    "question": "What's the place of birth of the former member of The Sunnyboys?",
+    "dsl": "answer_1: str = qa_model(\"Who has part of The Sunnyboys?\")\nanswer_2: str = qa_model(\"What is the place of birth of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Unknown",
+    "explanation": "",
+    "intermediate_answers": [
+      "Jeremy Oxley",
+      "Kingscliff"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who has part of The Sunnyboys?",
+        "answer": "Jeremy Oxley; Peter Oxley; Richard Burgman; Bil Bilson",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the place of birth of {answer_1}?",
+        "resolved_questions": [
+          "What is the place of birth of Jeremy Oxley?",
+          "What is the place of birth of Peter Oxley?",
+          "What is the place of birth of Richard Burgman?",
+          "What is the place of birth of Bil Bilson?"
+        ],
+        "individual_answers": [
+          "Sydney",
+          "Sydney",
+          "New York City",
+          "Unknown"
+        ],
+        "answer": "Sydney; Sydney; New York City; Unknown",
+        "variable": "answer_2",
+        "multi_answer": true
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:09:48",
+    "intermediate_questions": [
+      "The Sunnyboys >> has part",
+      "#1 >> place of birth"
+    ]
+  },
+  {
+    "id": "2hop__58168_38663",
+    "question": "What was the percentage that the Dow Jones fell when the US had the highest unemployment rate?",
+    "dsl": "answer_1: str = qa_model(\"When did the US have the highest unemployment rate?\")\nanswer_2: str = qa_model(\"What was the percentage the Dow Jones fell in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "0%",
+    "explanation": "",
+    "intermediate_answers": [
+      "the Great Depression",
+      "54.7%"
+    ],
+    "qa_chain": [
+      {
+        "question": "When did the US have the highest unemployment rate?",
+        "answer": "1933",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What was the percentage the Dow Jones fell in 1933?",
+        "answer": "0%",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-07 13:09:55",
+    "intermediate_questions": [
+      "when did the us have the highest unemployment rate",
+      "What was the percentage the Dow Jones fell in #1 ?"
+    ]
+  }
+]
