@@ -27,7 +27,7 @@ from utils.model_interface import VLLMModel
 from utils.vllm_server import launch_vllm_server
 
 try:
-    from generateAnswers.model_generated_plan.agents.self_ask import SelfAskAgent
+    from generate_answers.model_generated_plan.agents.self_ask import SelfAskAgent
 except ImportError as exc:  # pragma: no cover
     raise ImportError("SelfAskAgent import failed; ensure dependencies are installed.") from exc
 

@@ -5,7 +5,7 @@ Sequential One-by-One Execution for Mintaka Dataset
 Approach: Feed subquestions ONE BY ONE with placeholder replacement,
           then perform FINAL AGGREGATION with full Q&A chain.
 
-Follows structure from: generateAnswers/intermediate/mintaka_intermediate.py
+Follows structure from: generate_answers/assistive/mintaka_assistive.py
 """
 
 import json
@@ -34,7 +34,7 @@ cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
 if cred_path:
     os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
 
-# ─────────── Client Setup (same as intermediate) ───────────
+# ─────────── Client Setup (same as assistive) ───────────
 credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
 credentials.refresh(google.auth.transport.requests.Request())
 

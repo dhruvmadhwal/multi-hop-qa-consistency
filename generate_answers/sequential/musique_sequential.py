@@ -6,7 +6,7 @@ Approach: Feed subquestions ONE BY ONE with placeholder replacement,
           handling multiple answers separated by semicolons (a1; a2; a3),
           then perform FINAL AGGREGATION with full Q&A chain.
 
-Based on: generateAnswers/sequential/mintaka_sequential.py
+Based on: generate_answers/sequential/mintaka_sequential.py
 Enhanced for: Musique dataset with multiple answer support
 """
 

@@ -3,7 +3,7 @@
 Generate answers for Mintaka questions using Gemini API.
 
 This script takes questions from dsl-mintaka.json and generates
-direct answers using the Gemini 2.5 Flash API.
+open-ended answers using the Gemini 2.5 Flash API.
 """
 
 import json

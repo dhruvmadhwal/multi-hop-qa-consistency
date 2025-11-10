@@ -25,22 +25,24 @@
 
 ## Mintaka Generation & Evaluation (migrated from `@Consistency`)
 
-This repo now includes the Mintaka-specific generation and evaluation pipeline migrated from `@Consistency` (excluding `agent/`). The following components were added under their original directory names for compatibility:
+This repo now includes the Mintaka-specific generation and evaluation pipeline migrated from `@Consistency` (excluding `agent/`). The following components were added under snake_case directory names for compatibility:
 
-- generateAnswers
-  - direct: `mintaka_direct.py`
-  - intermediate: `mintaka_intermediate.py`
+- generate_answers
+  - open_ended: `mintaka_open_ended.py`
+  - assistive: `mintaka_assistive.py`
   - sequential: `mintaka_sequential.py`
-- consistencyEvaluation: `compare_mintaka.py`
+- consistency_evaluation: `compare_mintaka.py`
 - createDsl: `convert_mintaka_to_dsl.py`
 - data/Mintaka
   - dsl: `dsl-mintaka.json`
   - raw: `mintaka_multihop_300.json`
 - models: `model_interface.py`
 - results
-  - generation: `mintaka_direct_gemini.json`, `mintaka_sequential_answers.json`
-  - evaluation: `mintaka_consistency_sequential_vs_direct.json`, `mintaka_correctness_sequential.json`
+  - generation: `mintaka_open_ended_gemini.json`, `mintaka_sequential_answers.json`
+  - evaluation: `mintaka_consistency_sequential_vs_open_ended.json`, `mintaka_correctness_sequential.json`
 - root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`, `run_correctness_wrapper.py`
+
+The former `direct` regime has been renamed to `open_ended`, and the previous `intermediate` regime to `assistive` to align with their prompting styles.
 
 Note: `agent/` was intentionally not moved. `vertex-express.json` is not copied and is ignored via `.gitignore`.
 
@@ -72,22 +74,22 @@ Note: The Self-Ask pipeline expects data loaders compatible with the dataset. Mi
 
 ## Mintaka pipelines quickstart
 
-Direct answer generation (Gemini/other configured model):
+Open-ended answer generation (Gemini/other configured model):
 
 ```bash
-python generateAnswers/direct/mintaka_direct.py
+python generate_answers/open_ended/mintaka_open_ended.py
 ```
 
 Sequential (self-ask style) generation:
 
 ```bash
-python generateAnswers/sequential/mintaka_sequential.py
+python generate_answers/sequential/mintaka_sequential.py
 ```
 
-Evaluate consistency between direct vs sequential:
+Evaluate consistency between open-ended vs sequential:
 
 ```bash
-python consistencyEvaluation/compare_mintaka.py
+python consistency_evaluation/compare_mintaka.py
 ```
 
 DSL conversion for Mintaka (if re-generating):
