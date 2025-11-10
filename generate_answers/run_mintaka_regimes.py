@@ -9,6 +9,7 @@ import os
 import re
 import shlex
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -171,6 +172,12 @@ def replace_placeholders(question: str, answers: Dict[str, str]) -> str:
     return updated
 
 
+def write_generation_file(path: Path, records: List[Dict[str, object]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(records, f, indent=2)
+
+
 def run_open_ended(model: VLLMModel, question: str) -> Dict[str, object]:
     system_prompt = oe_prompts.create_prompt(reference_date="2022-10-04")
     user_prompt = oe_prompts.create_user_prompt(question)
@@ -290,8 +297,11 @@ DEFAULT_MODELS = {
 
 
 def make_model_slug(model_choice: str, model_name: str) -> str:
-    base = model_choice or model_name
+    """Match the slug layout used by standalone Mintaka scripts (model-based)."""
+    base = model_name or model_choice or ""
     slug = re.sub(r"[^a-z0-9]+", "-", base.lower()).strip("-")
+    if not slug and model_choice:
+        slug = re.sub(r"[^a-z0-9]+", "-", model_choice.lower()).strip("-")
     return slug or "model"
 
 
@@ -399,6 +409,8 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
     print(f"vLLM model: {args.model_name}")
     print(f"Output file: {args.output}")
 
+    regime_dir = REPO_ROOT / "results" / "generation" / "mintaka" / model_slug
+
     model = VLLMModel(
         model_name=args.model_name,
         tensor_parallel_size=args.tensor_parallel_size,
@@ -419,6 +431,11 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
     if args.output.exists():
         args.output.unlink()
 
+    open_ended_records: List[Dict[str, object]] = []
+    assistive_records: List[Dict[str, object]] = []
+    sequential_records: List[Dict[str, object]] = []
+    model_generated_records: List[Dict[str, object]] = []
+
     for idx, example in enumerate(examples, start=1):
         question = str(example.get("question", "")).strip()
         dsl = str(example.get("dsl", ""))
@@ -429,6 +446,84 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
         assistive = run_assistive(model, dsl)
         incremental = run_incremental(model, question, dsl)
         model_generated = run_model_generated(selfask_agent, question)
+
+        timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        expected_answer = example.get("answer", "")
+        steps = parse_dsl(dsl) if dsl else []
+        intermediate_questions = [template for _, template in steps]
+
+        open_payload = open_ended or {}
+        assistive_payload = assistive or {}
+        incremental_payload = incremental or {}
+        model_generated_payload = model_generated or {}
+
+        open_ended_records.append(
+            {
+                "id": example_id,
+                "question": question,
+                "expected_answer": expected_answer,
+                "answer": open_payload.get("answer", "").strip(),
+                "raw_response": open_payload.get("raw_completion", ""),
+                "success": bool(open_payload.get("answer")),
+                "model": args.model_name,
+                "timestamp": timestamp,
+            }
+        )
+
+        assistive_records.append(
+            {
+                "id": example_id,
+                "model": args.model_name,
+                "question": question,
+                "dsl_string": dsl,
+                "final_answer": assistive_payload.get("final_answer", "").strip(),
+                "intermediate_answers": assistive_payload.get("intermediate_answers", {}),
+                "gold_intermediate_answers": [],
+                "raw_response": assistive_payload.get("raw_completion", ""),
+                "success": bool(assistive_payload.get("final_answer")),
+                "timestamp": timestamp,
+                "intermediate_questions": intermediate_questions,
+            }
+        )
+
+        intermediate_answers_dict = incremental_payload.get("intermediate_answers", {})
+        ordered_answers = [intermediate_answers_dict.get(var, "") for var, _ in steps] if steps else list(intermediate_answers_dict.values())
+        qa_chain_entries = [
+            {
+                "question": item.get("question", ""),
+                "answer": item.get("answer", ""),
+                "variable": item.get("variable"),
+                "multi_answer": False,
+            }
+            for item in incremental_payload.get("qa_chain", [])
+        ]
+        sequential_records.append(
+            {
+                "id": example_id,
+                "question": question,
+                "dsl": dsl,
+                "final_answer": incremental_payload.get("final_answer", "").strip(),
+                "explanation": incremental_payload.get("explanation", ""),
+                "intermediate_answers": ordered_answers,
+                "qa_chain": qa_chain_entries,
+                "success": bool(incremental_payload.get("final_answer")),
+                "model": args.model_name,
+                "timestamp": timestamp,
+                "intermediate_questions": intermediate_questions,
+            }
+        )
+
+        model_generated_records.append(
+            {
+                "id": example_id,
+                "question": question,
+                "final_answer": model_generated_payload.get("final_answer", "").strip(),
+                "qa_chain": model_generated_payload.get("qa_chain", []),
+                "model": args.model_name,
+                "timestamp": timestamp,
+                "success": bool(model_generated_payload.get("final_answer")),
+            }
+        )
 
         record = {
             "id": example_id,
@@ -446,6 +541,10 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
             f.write(json.dumps(record) + "\n")
 
     print(f"\nSaved {len(output_records)} evaluation records to {args.output}")
+    write_generation_file(regime_dir / "mintaka_open_ended.json", open_ended_records)
+    write_generation_file(regime_dir / "mintaka_assistive.json", assistive_records)
+    write_generation_file(regime_dir / "mintaka_sequential.json", sequential_records)
+    write_generation_file(regime_dir / "mintaka_model_generated.json", model_generated_records)
 
 
 def main() -> None:

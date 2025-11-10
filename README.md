@@ -86,6 +86,14 @@ Sequential (self-ask style) generation:
 python generate_answers/sequential/mintaka_sequential.py
 ```
 
+End-to-end regimes sweep (open-ended, assistive, sequential, model-generated). This script now mirrors the per-regime
+file layout used for MuSiQue, writing `mintaka_open_ended.json`, `mintaka_assistive.json`, `mintaka_sequential.json`,
+and `mintaka_model_generated.json` under `results/generation/mintaka/<model>/` in addition to the legacy combined JSONL:
+
+```bash
+python generate_answers/run_mintaka_regimes.py --model-choice qwen --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8000/v1
+```
+
 Evaluate consistency between open-ended vs sequential:
 
 ```bash
@@ -143,4 +151,3 @@ Naming convention for processed DSL files:
 HotpotQA and CRAG DSLs are generated using the same pipeline as Fanout
 and were synced from `Consistency/createDsl` outputs to match this
 convention.
-

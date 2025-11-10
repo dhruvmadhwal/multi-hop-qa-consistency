@@ -1,0 +1,192 @@
+[
+  {
+    "id": "bccd1dde",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "When was the director of Slumdog Millionaire born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed the movie Slumdog Millionaire?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1956-10-22",
+    "intermediate_answers": {
+      "answer_1": "Danny Boyle",
+      "answer_2": "1956-10-22"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Danny Boyle\",\n  \"answer_2\": \"1956-10-22\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:07:48",
+    "intermediate_questions": [
+      "Who directed the movie Slumdog Millionaire?",
+      "When was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "85c0b1fb",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "When was the director of Pulp Fiction born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed the movie 'Pulp Fiction'?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1963-03-27",
+    "intermediate_answers": {
+      "answer_1": "Quentin Tarantino",
+      "answer_2": "1963-03-27"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Quentin Tarantino\",\n  \"answer_2\": \"1963-03-27\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:07:52",
+    "intermediate_questions": [
+      "Who directed the movie 'Pulp Fiction'?",
+      "When was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "a1bee914",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How many kids does the lead actress of Silence of the Lambs have?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the lead actress in the movie 'Silence of the Lambs'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\n\"answer_1\": \"Jodie Foster\",\n\"answer_2\": \"2\"\n}\nNote: This information might change over time so please verify before using."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "To find the solution we need to follow these steps:\n\n1. Find who the lead actress in the movie 'The Silence of the Lambs' is.\n2. Determine how many children she has.\n\nFirst let's determine who the lead actress in the movie 'The Silence of the Lambs' is.\n\n```python\nanswer_1: str = qa_model(\"Who is the lead actress in the movie 'Silence of the Lambs'?\")\n```\n\nNow that we know Jodie Foster played the role of Clarice Starling, let's calculate her number of children.\n\n```python\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=\"Jodie Foster\")\n```\nHowever since our previous response contained an error where we used incorrect quotes around the title of the movie, here is what should actually happen when you run both lines together:\n\n\nintermediate_answers:\n{\n  \"answer_1\": \"Jodie Foster\",\n  \"answer_2\": \"2\"\n}\n \nNote: This information might change over time so please verify before using.",
+    "success": false,
+    "timestamp": "2025-11-10 20:08:00",
+    "intermediate_questions": [
+      "Who is the lead actress in the movie 'Silence of the Lambs'?",
+      "How many children does {answer_1} have?"
+    ]
+  },
+  {
+    "id": "e1d742c2",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How many kids does the lead actress of A Few Good Men have?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the lead actress in the movie 'A Few Good Men'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "3",
+    "intermediate_answers": {
+      "answer_1": "Demi Moore",
+      "answer_2": "3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Demi Moore\",\n  \"answer_2\": \"3\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:08:05",
+    "intermediate_questions": [
+      "Who is the lead actress in the movie 'A Few Good Men'?",
+      "How many children does {answer_1} have?"
+    ]
+  },
+  {
+    "id": "48e38631",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How many actors played Sonny in Big Daddy?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played the character Sonny in the movie Big Daddy?\")\nanswer_2: str = qa_model(\"How many actors are in the group '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{answer_1}'?\", answer_1=answer_1)\n```\nNow let us combine these code snippets together:\n\n\n```python\nintermediate_answers={\n  \"answer_1\": \"Adam Sandler\",\n  \"answer_2\": \"1\"\n}"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "To find the solution we need to break down the problem into steps:\n\nStep 1: Find who played the role 'Sonny' in the movie 'Big Daddy'.\n\n```python\nanswer_1: str = qa_model(\"Who played the character Sonny in the movie Big Daddy?\")\n```\n\nStep 2: Determine how many actors are part of Adam Sandler's acting group which includes Adam Sandler himself.\n\n\n```python\nanswer_2: str = qa_model(\"How many actors are in the group '{answer_1}'?\", answer_1=answer_1)\n```\nNow let us combine these code snippets together:\n\n\n```python\nintermediate_answers={\n  \"answer_1\": \"Adam Sandler\",\n  \"answer_2\": \"1\"\n}\nprint(intermediate_answers)\n```\n\nThe result shows there is only one person named Adam Sandler in his own acting group.",
+    "success": false,
+    "timestamp": "2025-11-10 20:08:14",
+    "intermediate_questions": [
+      "Who played the character Sonny in the movie Big Daddy?",
+      "How many actors are in the group '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "6821b3e2",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Where did the actress who was the main star in Eat Pray Love go to college?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the main star in the movie 'Eat Pray Love'?\")\nanswer_2: str = qa_model(\"Where did {answer_1} go to college?\", answer_1=answer_1)",
+    "final_answer": "Barnard College",
+    "intermediate_answers": {
+      "answer_1": "Julia Roberts",
+      "answer_2": "Barnard College"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Julia Roberts\",\n  \"answer_2\": \"Barnard College\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:08:17",
+    "intermediate_questions": [
+      "Who was the main star in the movie 'Eat Pray Love'?",
+      "Where did {answer_1} go to college?"
+    ]
+  },
+  {
+    "id": "421971a8",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Where is that actor that plays Peter Parker in the MCU from?",
+    "dsl_string": "answer_1: str = qa_model(\"Who plays Peter Parker in the MCU?\")\nanswer_2: str = qa_model(\"Where is {answer_1} from?\", answer_1=answer_1)",
+    "final_answer": "Kingdom of Fife, Scotland",
+    "intermediate_answers": {
+      "answer_1": "Tom Holland",
+      "answer_2": "Kingdom of Fife, Scotland"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Tom Holland\",\n  \"answer_2\": \"Kingdom of Fife, Scotland\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:08:22",
+    "intermediate_questions": [
+      "Who plays Peter Parker in the MCU?",
+      "Where is {answer_1} from?"
+    ]
+  },
+  {
+    "id": "4ad6bafd",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How many children did the actor who played Don Vito Corleone in Godfather have?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played Don Vito Corleone in The Godfather?\")\nanswer_2: str = qa_model(\"How many children did {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "9",
+    "intermediate_answers": {
+      "answer_1": "Marlon Brando",
+      "answer_2": "9"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Marlon Brando\",\n  \"answer_2\": \"9\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:08:27",
+    "intermediate_questions": [
+      "Who played Don Vito Corleone in The Godfather?",
+      "How many children did {answer_1} have?"
+    ]
+  },
+  {
+    "id": "bd85813c",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How old is the director of Spider-Man Homecoming?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the director of 'Spider-Man: Homecoming'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{answer_1}"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "To compute the age correctly we need an exact birthdate which isn't provided here so I'll assume you want me to find Jon Watts' current age on October 4th, 2022.\n\n```python\nanswer_1: str = qa_model(\"Who is the director of Spider-Man: Homecoming?\")\nanswer_2: int = qa_model(\"{answer_1}'s age as of 2022-10-04.\", answer_1=answer_1)\n```\n\nHowever since `qa_model` returns a string type, let's modify our code slightly:\n\n```python\nfrom datetime import datetime\n\n# Assuming get_age function exists\ndef get_age(birth_year):\n    today = datetime(2022, 10, 4)\n    birth_date = datetime(today.year - (today.year - birth_year), today.month, today.day)\n    \n    # Calculate age based on whether birthday already occurred this year\n    if today > birth_date:\n        years_diff = today.year - birth_date.year\n    else:\n        years_diff = today.year - birth_date.year - 1\n    \n    return years_diff\n\nanswer_1: str = qa_model(\"Who is the director of Spider-Man: Homecoming?\")\nbirth_year = int(qa_model(\"In",
+    "success": false,
+    "timestamp": "2025-11-10 20:08:35",
+    "intermediate_questions": [
+      "Who is the director of 'Spider-Man: Homecoming'?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "6edaabbb",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How many children does the director of Inception have?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the director of the movie 'Inception'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "two",
+    "intermediate_answers": {
+      "answer_1": "Christopher Nolan",
+      "answer_2": "two"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Christopher Nolan\",\n  \"answer_2\": \"two\"\n}",
+    "success": true,
+    "timestamp": "2025-11-10 20:08:39",
+    "intermediate_questions": [
+      "Who is the director of the movie 'Inception'?",
+      "How many children does {answer_1} have?"
+    ]
+  }
+]
