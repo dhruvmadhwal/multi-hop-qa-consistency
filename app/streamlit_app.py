@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -7,10 +8,11 @@ import streamlit as st
 
 # --- Constants (hardcoded for Mintaka + Gemini for now) ---
 BASE_DIR = Path("/home/antonxue/david/Consistency")
+DEFAULT_MODEL_SLUG = os.environ.get("MINTAKA_STREAMLIT_MODEL", "gemini-2.5-flash")
 
 PATH_DSL_DATASET = BASE_DIR / "data/Mintaka/dsl/dsl-mintaka.json"
-PATH_GENERATION_OPEN_ENDED = BASE_DIR / "results/generation/mintaka_open_ended_gemini.json"
-PATH_GENERATION_SEQUENTIAL = BASE_DIR / "results/generation/mintaka_sequential_answers.json"
+PATH_GENERATION_OPEN_ENDED = BASE_DIR / "results/generation/mintaka" / DEFAULT_MODEL_SLUG / "mintaka_open_ended.json"
+PATH_GENERATION_SEQUENTIAL = BASE_DIR / "results/generation/mintaka" / DEFAULT_MODEL_SLUG / "mintaka_sequential.json"
 PATH_EVAL_CONSISTENCY_OPEN_ENDED = BASE_DIR / "results/evaluation/mintaka_consistency_sequential_vs_open_ended.json"
 PATH_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
 
@@ -307,5 +309,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 

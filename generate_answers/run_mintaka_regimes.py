@@ -285,6 +285,7 @@ def run_model_generated(agent: SelfAskAgent, question: str) -> Dict[str, object]
 DEFAULT_MODELS = {
     "qwen": "Qwen/Qwen3-8B",
     "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "gemma": "google/gemma-3-4b-it",
 }
 
 
@@ -295,7 +296,7 @@ def make_model_slug(model_choice: str, model_name: str) -> str:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run Mintaka across four reasoning regimes with qwen3-8b")
+    parser = argparse.ArgumentParser(description="Run Mintaka across four reasoning regimes with vLLM-backed models")
     parser.add_argument("--limit", type=int, default=10, help="Number of examples to process")
     parser.add_argument(
         "--dataset-file",
@@ -311,8 +312,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model-name",
-        default="Qwen/Qwen3-8B",
-        help="Model name to load with vLLM",
+        default=None,
+        help="Model name to load with vLLM (defaults per --model-choice)",
     )
     parser.add_argument(
         "--model-choice",
@@ -452,7 +453,7 @@ def main() -> None:
     if args.llama:
         args.model_choice = "llama"
 
-    if args.model_name == DEFAULT_MODELS["qwen"]:
+    if args.model_name is None:
         args.model_name = DEFAULT_MODELS.get(args.model_choice, DEFAULT_MODELS["qwen"])
 
     if args.vllm_api_key is None:

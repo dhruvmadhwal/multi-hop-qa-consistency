@@ -38,7 +38,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
   - raw: `mintaka_multihop_300.json`
 - models: `model_interface.py`
 - results
-  - generation: `mintaka_open_ended_gemini.json`, `mintaka_sequential_answers.json`
+  - generation: `mintaka/<model>/mintaka_open_ended.json`, `mintaka/<model>/mintaka_sequential.json`
   - evaluation: `mintaka_consistency_sequential_vs_open_ended.json`, `mintaka_correctness_sequential.json`
 - root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`, `run_correctness_wrapper.py`
 
@@ -143,5 +143,4 @@ Naming convention for processed DSL files:
 HotpotQA and CRAG DSLs are generated using the same pipeline as Fanout
 and were synced from `Consistency/createDsl` outputs to match this
 convention.
-
 

@@ -6,17 +6,24 @@ This script takes questions from dsl-mintaka.json and generates
 open-ended answers using the Gemini 2.5 Flash API.
 """
 
+import argparse
 import json
 import os
 import sys
 import time
-import argparse
-from dotenv import load_dotenv
+import re
+from pathlib import Path
 from typing import Dict, List, Any
-from prompts.mintaka.open_ended_prompts import create_prompt as oe_create_prompt, create_user_prompt as oe_create_user_prompt
-from openai import OpenAI
+
+from dotenv import load_dotenv
 from google.auth import default
 import google.auth.transport.requests
+from openai import OpenAI
+
+from prompts.mintaka.open_ended_prompts import (
+    create_prompt as oe_create_prompt,
+    create_user_prompt as oe_create_user_prompt,
+)
 
 load_dotenv()  # Load environment variables from .env if present
 
@@ -35,8 +42,29 @@ credentials.refresh(auth_req)
 
 client = OpenAI(
     base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-    api_key=credentials.token
+    api_key=credentials.token,
 )
+MODEL_NAME = os.environ.get("MINTAKA_MODEL_NAME", "google/gemini-2.5-flash")
+
+
+def slugify_model_name(model_name: str) -> str:
+    """Convert model names to filesystem-friendly slugs."""
+    slug = re.sub(r"[^a-z0-9]+", "-", model_name.lower()).strip("-")
+    return slug or "model"
+
+
+def default_output_path(model_name: str) -> Path:
+    """Compute the default output path under results/generation/mintaka/<model>/."""
+    repo_root = Path(__file__).resolve().parents[2]
+    model_slug = slugify_model_name(model_name)
+    return (
+        repo_root
+        / "results"
+        / "generation"
+        / "mintaka"
+        / model_slug
+        / "mintaka_open_ended.json"
+    )
 
 def create_system_prompt(reference_date: str = "2022-10-04") -> str:
     return oe_create_prompt(reference_date)
@@ -47,13 +75,13 @@ def generate_answer(question: str) -> Dict[str, str]:
     
     try:
         response = client.chat.completions.create(
-            model="google/gemini-2.5-flash",
+            model=MODEL_NAME,
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": oe_create_user_prompt(question)}
+                {"role": "user", "content": oe_create_user_prompt(question)},
             ],
             temperature=0.0,
-            top_p=0.95
+            top_p=0.95,
         )
         
         response_text = response.choices[0].message.content.strip()
@@ -81,7 +109,7 @@ def generate_answer(question: str) -> Dict[str, str]:
         return {
             "answer": answer.strip(),
             "explanation": explanation.strip(),
-            "model": "gemini-2.5-flash"
+            "model": MODEL_NAME,
         }
         
     except Exception as e:
@@ -91,17 +119,24 @@ def generate_answer(question: str) -> Dict[str, str]:
 
 def save_results(results, output_file, is_final=False):
     """Save results to file with proper formatting"""
-    with open(output_file, 'w') as f:
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open('w') as f:
         json.dump(results, f, indent=2)
     if is_final:
-        print(f"Final save: {len(results)} generated answers to {output_file}")
+        print(f"Final save: {len(results)} generated answers to {output_path}")
     else:
-        print(f"Checkpoint save: {len(results)} answers saved to {output_file}")
+        print(f"Checkpoint save: {len(results)} answers saved to {output_path}")
 
 def main():
     parser = argparse.ArgumentParser(description='Generate answers for Mintaka questions using Gemini')
     parser.add_argument('--input', '-i', default=None, help='Input JSON file with Mintaka questions')
-    parser.add_argument('--output', '-o', default='mintaka-model-answers.json', help='Output JSON file for generated answers') 
+    parser.add_argument('--output', '-o', default=None, help='Output JSON file for generated answers')
+    parser.add_argument(
+        '--model-name',
+        default=os.environ.get("MINTAKA_MODEL_NAME", "google/gemini-2.5-flash"),
+        help='Model name to call via Vertex AI (default: google/gemini-2.5-flash)',
+    )
     parser.add_argument('--limit', '-l', type=int, help='Process only first N items')
     parser.add_argument('--resume', '-r', action='store_true', help='Resume from existing output file')
     
@@ -114,6 +149,12 @@ def main():
         candidate1 = os.path.join(repo_root, 'data', 'processed', 'mintaka', 'mintaka_dsl.json')
         candidate2 = os.path.join(repo_root, 'data', 'Mintaka', 'dsl', 'dsl-mintaka.json')
         args.input = candidate1 if os.path.exists(candidate1) else candidate2
+
+    global MODEL_NAME
+    MODEL_NAME = args.model_name
+
+    output_path = Path(args.output) if args.output else default_output_path(MODEL_NAME)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Load data
     print(f"Loading questions from {args.input}...")
@@ -128,8 +169,8 @@ def main():
     results = []
     processed_ids = set()
     
-    if args.resume and os.path.exists(args.output):
-        with open(args.output, 'r') as f:
+    if args.resume and output_path.exists():
+        with output_path.open('r') as f:
             results = json.load(f)
         processed_ids = {str(item.get('id')) for item in results}
         print(f"Resuming from existing file with {len(results)} items")
@@ -186,7 +227,7 @@ def main():
             
             # Save every 10 items
             if processed_count % 10 == 0:
-                save_results(results, args.output)
+                save_results(results, output_path)
         else:
             print(f"Failed to generate response for {item_id}")
         
@@ -194,7 +235,7 @@ def main():
         time.sleep(0.5)
     
     # Final save
-    save_results(results, args.output, is_final=True)
+    save_results(results, output_path, is_final=True)
     
     # Print summary
     success_count = len(results)
@@ -204,9 +245,8 @@ def main():
     print(f"Processing complete!")
     print(f"Total questions processed: {total_to_process}")
     print(f"Successful responses: {success_count} ({success_rate:.2f}%)")
-    print(f"Results saved to: {args.output}")
+    print(f"Results saved to: {output_path}")
     print("=" * 80)
 
 if __name__ == "__main__":
     main()
-

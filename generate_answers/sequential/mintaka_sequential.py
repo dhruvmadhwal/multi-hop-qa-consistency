@@ -8,14 +8,16 @@ Approach: Feed subquestions ONE BY ONE with placeholder replacement,
 Follows structure from: generate_answers/assistive/mintaka_assistive.py
 """
 
+import argparse
 import json
 import os
+import re
 import sys
 import time
-import argparse
-from dotenv import load_dotenv
-import re
+from pathlib import Path
 from typing import Dict, List, Any, Tuple
+
+from dotenv import load_dotenv
 from prompts.mintaka.incremental_prompts import (
     create_subquestion_system_prompt as inc_create_subquestion_system_prompt,
     create_aggregation_system_prompt as inc_create_aggregation_system_prompt,
@@ -44,9 +46,34 @@ client = OpenAI(
 )
 
 # ─────────── Model Configuration (same as intermediate) ───────────
-MODEL_NAME = "google/gemini-2.5-flash"
+MODEL_NAME = os.environ.get("MINTAKA_MODEL_NAME", "google/gemini-2.5-flash")
 TEMPERATURE = 0.0
 TOP_P = 0.95
+
+
+def slugify_model_name(model_name: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", model_name.lower()).strip("-")
+    return slug or "model"
+
+
+def default_input_path() -> Path:
+    repo_root = Path(__file__).resolve().parents[2]
+    candidate1 = repo_root / "data" / "processed" / "mintaka" / "mintaka_dsl.json"
+    candidate2 = repo_root / "data" / "Mintaka" / "dsl" / "dsl-mintaka.json"
+    return candidate1 if candidate1.exists() else candidate2
+
+
+def default_output_path(model_name: str) -> Path:
+    repo_root = Path(__file__).resolve().parents[2]
+    model_slug = slugify_model_name(model_name)
+    return (
+        repo_root
+        / "results"
+        / "generation"
+        / "mintaka"
+        / model_slug
+        / "mintaka_sequential.json"
+    )
 
 # ────────────────────────────────────────────────────────────
 # PROMPT DEFINITIONS
@@ -323,29 +350,44 @@ Now answer the original question: {top_level_question}"""
 
 def save_results(results, output_file, is_final=False):
     """Save results to file - REUSED from Dhruv's structure"""
-    with open(output_file, 'w') as f:
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open('w') as f:
         json.dump(results, f, indent=2)
     if is_final:
-        print(f"Final save: {len(results)} answers to {output_file}")
+        print(f"Final save: {len(results)} answers to {output_path}")
     else:
         print(f"Checkpoint: {len(results)} answers saved")
 
 
 def main():
     parser = argparse.ArgumentParser(description='Sequential execution for Mintaka')
-    parser.add_argument('--input', '-i', required=True,
-                       help='Input JSON file with DSL (e.g., dsl-musique.json)')
-    parser.add_argument('--output', '-o', required=True,
-                       help='Output JSON file for generated answers')
+    parser.add_argument('--input', '-i',
+                       help='Input JSON file with DSL (defaults to processed Mintaka DSL)')
+    parser.add_argument('--output', '-o',
+                       help='Output JSON file for generated answers (defaults under results/generation)')
     parser.add_argument('--limit', '-l', type=int,
                        help='Process only first N items')
     parser.add_argument('--resume', '-r', action='store_true',
                        help='Resume from existing output file')
+    parser.add_argument('--model-name',
+                       default=os.environ.get("MINTAKA_MODEL_NAME", "google/gemini-2.5-flash"),
+                       help='Model name to call via Vertex AI (default: google/gemini-2.5-flash)')
 
     args = parser.parse_args()
 
+    global MODEL_NAME
+    MODEL_NAME = args.model_name
+
+    input_path = Path(args.input) if args.input else default_input_path()
+    if input_path is None or not input_path.exists():
+        raise FileNotFoundError("Could not locate Mintaka DSL file. Provide --input explicitly.")
+
+    output_path = Path(args.output) if args.output else default_output_path(MODEL_NAME)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
     # Load data
-    with open(args.input, 'r') as f:
+    with input_path.open('r') as f:
         data = json.load(f)
 
     if args.limit:
@@ -354,8 +396,8 @@ def main():
     # Check if resuming from existing file (MATCH Dhruv's pattern)
     results = []
     start_index = 0
-    if args.resume and os.path.exists(args.output):
-        with open(args.output, 'r') as f:
+    if args.resume and output_path.exists():
+        with output_path.open('r') as f:
             results = json.load(f)
         processed_ids = {item['id'] for item in results}
         start_index = len(results)
@@ -406,7 +448,7 @@ def main():
 
             # Save every 10 items (MATCH Dhruv's pattern)
             if processed_count % 10 == 0:
-                save_results(results, args.output)
+                save_results(results, output_path)
 
         except Exception as e:
             print(f"Failed to generate response for {item['id']}: {e}")
@@ -414,7 +456,7 @@ def main():
             traceback.print_exc()
 
     # Final save
-    save_results(results, args.output, is_final=True)
+    save_results(results, output_path, is_final=True)
 
 
 if __name__ == '__main__':
