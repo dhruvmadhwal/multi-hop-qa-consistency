@@ -74,25 +74,74 @@ Note: The Self-Ask pipeline expects data loaders compatible with the dataset. Mi
 
 ## Mintaka pipelines quickstart
 
-Open-ended answer generation (Gemini/other configured model):
+- **Open-ended (Gemini / Vertex AI)**  
+  ```bash
+  python generate_answers/open_ended/mintaka_open_ended.py
+  ```
+
+- **Sequential (Gemini / Vertex AI)**  
+  ```bash
+  python generate_answers/sequential/mintaka_sequential.py
+  ```
+
+- **End-to-end regimes (open_ended, assistive, sequential, model_generated)**  
+  `run_mintaka_regimes.py` writes both the combined JSONL and the per-regime files (matching the MuSiQue layout) under `results/generation/mintaka/<model>/`.
+
+### Running regimes with local vLLM servers
+
+To use local vLLM servers, start one per model (example GPU layout):
 
 ```bash
-python generate_answers/open_ended/mintaka_open_ended.py
+# Llama-3.1-8B
+CUDA_VISIBLE_DEVICES=0 vllm serve meta-llama/Llama-3.1-8B-Instruct \
+  --host 127.0.0.1 --port 8000 \
+  --max-model-len 8192
+
+# Qwen3-8B
+CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen3-8B \
+  --host 127.0.0.1 --port 8001 \
+  --max-model-len 8192 \
+  --gpu-memory-utilization 0.85
+
+# Gemma-3-4B-IT
+CUDA_VISIBLE_DEVICES=2 vllm serve google/gemma-3-4b-it \
+  --host 127.0.0.1 --port 8002 \
+  --max-model-len 8192 \
+  --gpu-memory-utilization 0.85
 ```
 
-Sequential (self-ask style) generation:
+Once the servers are up, run the regimes sweep for each model (300 Mintaka examples):
 
 ```bash
-python generate_answers/sequential/mintaka_sequential.py
+# Llama-3.1-8B
+python generate_answers/run_mintaka_regimes.py \
+  --limit 300 \
+  --model-name meta-llama/Llama-3.1-8B-Instruct \
+  --model-choice llama \
+  --no-launch-vllm-server \
+  --vllm-base-url http://127.0.0.1:8000/v1 \
+  --output results/generation/mintaka/meta-llama-llama-3-1-8b-instruct/mintaka_regimes_sample.jsonl
+
+# Qwen3-8B
+python generate_answers/run_mintaka_regimes.py \
+  --limit 300 \
+  --model-name Qwen/Qwen3-8B \
+  --model-choice qwen \
+  --no-launch-vllm-server \
+  --vllm-base-url http://127.0.0.1:8001/v1 \
+  --output results/generation/mintaka/qwen-qwen3-8b/mintaka_regimes_sample.jsonl
+
+# Gemma-3-4B-IT
+python generate_answers/run_mintaka_regimes.py \
+  --limit 300 \
+  --model-name google/gemma-3-4b-it \
+  --model-choice gemma \
+  --no-launch-vllm-server \
+  --vllm-base-url http://127.0.0.1:8002/v1 \
+  --output results/generation/mintaka/google-gemma-3-4b-it/mintaka_regimes_sample.jsonl
 ```
 
-End-to-end regimes sweep (open-ended, assistive, sequential, model-generated). This script now mirrors the per-regime
-file layout used for MuSiQue, writing `mintaka_open_ended.json`, `mintaka_assistive.json`, `mintaka_sequential.json`,
-and `mintaka_model_generated.json` under `results/generation/mintaka/<model>/` in addition to the legacy combined JSONL:
-
-```bash
-python generate_answers/run_mintaka_regimes.py --model-choice qwen --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8000/v1
-```
+### Evaluation & DSL utilities
 
 Evaluate consistency between open-ended vs sequential:
 

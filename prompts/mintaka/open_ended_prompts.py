@@ -4,7 +4,13 @@ from prompts.mintaka.fewshots import open_ended_examples
 
 def create_prompt(reference_date: str = "2022-10-04", include_examples: bool = True, max_examples: int = 12) -> str:
     """Create the system prompt for direct question answering (Mintaka consistency study)."""
+    header = (
+        "You are a precise question answering assistant.\n"
+        "Always answer the question; if unsure, provide your best single answer.\n"
+        "Do not expose hidden reasoning or use <think> tags."
+    )
     blocks = [
+        header,
         shared_guidelines(reference_date),
         "OUTPUT:\nanswer:\n<one line with only the normalized final answer>",
     ]
