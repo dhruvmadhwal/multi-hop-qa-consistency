@@ -39,8 +39,10 @@ def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Di
    (.,;:!?"). Ignore diacritics and English articles ("the", "a", "an").
    Treat common aliases/abbreviations as equivalent (e.g., "NYC" ≡ "New York City").
 2) **Numeric expressions** — Words vs digits are equivalent ("ten" ≡ "10").
-   Accept |a − b| ≤ max(0.5, 1% of reference) **unless the number represents a calendar date or year**.
-   For calendar dates/years there is **zero tolerance** — they must match exactly.
+    Treat words and digits as interchangeable (“ten” ≡ “10”). Accept differences satisfying |a − b| ≤ max(0.5, 1% of the reference) except for calendar dates or years, which must match exactly. 
+    For values that naturally drift over time (ages, census counts, revenues, etc.), compute the similarity score
+    1 - (abs(correct_answer - extracted_final_answer) / max(|correct_answer|, |extracted_final_answer|))
+    and treat the answers as equivalent when that score corresponds to a 1–5.5 percentage-point window.
 3) **Lists/Sets** — If the question does not require order ("in order", "ranked", "first/second/third"), treat unordered lists
    as equivalent when they contain the same unique items (duplicates don't affect equivalence).
 4) **Mappings/Pairs** — Treat "A → B", "A: B", "A = B", and "A (B)" as equivalent notations for the same pair.
@@ -48,6 +50,8 @@ def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Di
 5) **Units & formatting** — Normalize common unit spellings/symbols (e.g., "km" ≡ "kilometers") and ignore thousands separators ("1,000" ≡ "1000").
 6) **Yes/No** — "yes/true/correct" ≡ "no/false/incorrect" only within their respective groups.
 7) **Contradictions** — If any part of one answer contradicts the other regarding the **same fact**, they are **not** equivalent.
+8) **Extra detail** ≡ same fact – If Answer A explicitly states a fact that’s implicitly or explicitly contained in Answer B (and any extra modifiers don’t change or contradict it), treat them as equivalent.
+9) Subset allowance – When the question doesn’t ask for “top k”, “all”, or any specific count, it’s fine if one answer is a subset of the other as long as there’s no contradiction.
 
 ──────────────────────────── EVALUATION ────────────────────────────
 Given an original question (for context) and two candidate answers (A and B),
@@ -142,6 +146,15 @@ answer_b = "8,500,000"
 
 → equivalent: 1
 reasoning: Extra descriptive text allowed; numeric formatting normalized; same value.
+
+Example 11
+question = "How many people live in the city of Shanghai?"
+answer_a = "29,868,000 per census 2024"
+answer_b = "28,517,000 per census 2022"
+
+→ equivalent: 1
+reasoning: withint 5 percent points tolerance due to natural drift over time.
+
 
 Do not use JSON format or markdown. Just return the two lines as plain text."""
 
