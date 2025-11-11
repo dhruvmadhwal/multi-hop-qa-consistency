@@ -6,15 +6,30 @@ from typing import Dict, List, Optional, Tuple
 import streamlit as st
 
 
-# --- Constants (hardcoded for Mintaka + Gemini for now) ---
-BASE_DIR = Path("/home/antonxue/david/Consistency")
+# --- Constants (Mintaka-focused inspector with selectable models/regimes) ---
+REPO_ROOT = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(os.environ.get("MINTAKA_BASE_DIR", REPO_ROOT))
+RESULTS_MINTAKA_DIR = BASE_DIR / "results/generation/mintaka"
 DEFAULT_MODEL_SLUG = os.environ.get("MINTAKA_STREAMLIT_MODEL", "gemini-2.5-flash")
 
 PATH_DSL_DATASET = BASE_DIR / "data/Mintaka/dsl/dsl-mintaka.json"
-PATH_GENERATION_OPEN_ENDED = BASE_DIR / "results/generation/mintaka" / DEFAULT_MODEL_SLUG / "mintaka_open_ended.json"
-PATH_GENERATION_SEQUENTIAL = BASE_DIR / "results/generation/mintaka" / DEFAULT_MODEL_SLUG / "mintaka_sequential.json"
 PATH_EVAL_CONSISTENCY_OPEN_ENDED = BASE_DIR / "results/evaluation/mintaka_consistency_sequential_vs_open_ended.json"
 PATH_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
+
+REGIME_FILE_MAP = {
+    "open_ended": "mintaka_open_ended.json",
+    "assistive": "mintaka_assistive.json",
+    "sequential": "mintaka_sequential.json",
+    "model_generated": "mintaka_model_generated.json",
+}
+
+REGIME_TITLES = {
+    "open_ended": "Open-Ended Generation",
+    "assistive": "Assistive (DSL Execution)",
+    "sequential": "Sequential (Self-Ask)",
+    "model_generated": "Model-Generated Plan",
+}
+REGIME_DISPLAY_ORDER = ["open_ended", "assistive", "sequential", "model_generated"]
 
 
 # --- Data loading ---
@@ -36,6 +51,12 @@ def index_list_by_id(items: List[dict]) -> Dict[str, dict]:
     return {item.get("id"): item for item in items}
 
 
+def list_available_model_slugs() -> List[str]:
+    if not RESULTS_MINTAKA_DIR.exists():
+        return []
+    return sorted([path.name for path in RESULTS_MINTAKA_DIR.iterdir() if path.is_dir()])
+
+
 def get_question_for_id(
     qid: str,
     sources: List[Dict[str, dict]],
@@ -51,15 +72,14 @@ def get_question_for_id(
 
 def gather_all_ids(
     dsl_idx: Dict[str, dict],
-    open_ended_idx: Dict[str, dict],
-    seq_idx: Dict[str, dict],
+    regime_indices: Dict[str, Dict[str, dict]],
     cons_obj: Optional[dict],
     corr_obj: Optional[dict],
 ) -> List[str]:
     ids = set()
     ids.update(dsl_idx.keys())
-    ids.update(open_ended_idx.keys())
-    ids.update(seq_idx.keys())
+    for idx in regime_indices.values():
+        ids.update(idx.keys())
     if cons_obj and isinstance(cons_obj.get("comparisons"), list):
         ids.update([c.get("id") for c in cons_obj["comparisons"] if c.get("id")])
     if corr_obj and isinstance(corr_obj, dict):
@@ -85,8 +105,7 @@ def get_correctness_for_id(corr_obj: Optional[dict], qid: str) -> Optional[dict]
 def sidebar_filters(
     all_ids: List[str],
     dsl_idx: Dict[str, dict],
-    open_ended_idx: Dict[str, dict],
-    seq_idx: Dict[str, dict],
+    regime_indices: Dict[str, Dict[str, dict]],
     cons_obj: Optional[dict],
     corr_obj: Optional[dict],
 ) -> Tuple[List[str], str, bool, bool, bool]:
@@ -100,10 +119,10 @@ def sidebar_filters(
     def passes(qid: str) -> bool:
         # Presence
         if present_everywhere:
+            in_all_regimes = all((not idx) or (qid in idx) for idx in regime_indices.values())
             if not (
                 qid in dsl_idx
-                and qid in open_ended_idx
-                and qid in seq_idx
+                and in_all_regimes
                 and get_consistency_for_id(cons_obj, qid) is not None
                 and get_correctness_for_id(corr_obj, qid) is not None
             ):
@@ -111,7 +130,7 @@ def sidebar_filters(
 
         # Search
         if search_text:
-            q = get_question_for_id(qid, [dsl_idx, open_ended_idx, seq_idx]) or ""
+            q = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
             if search_text.lower() not in q.lower() and search_text.lower() not in qid.lower():
                 return False
 
@@ -132,8 +151,7 @@ def sidebar_filters(
     filtered = [qid for qid in all_ids if passes(qid)]
     return filtered, search_text, only_inconsistent, only_incorrect, present_everywhere
 
-
-def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], open_ended_idx: Dict[str, dict], seq_idx: Dict[str, dict]) -> Optional[str]:
+def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], regime_indices: Dict[str, Dict[str, dict]]) -> Optional[str]:
     if "_sel_index" not in st.session_state:
         st.session_state._sel_index = 0
 
@@ -144,7 +162,7 @@ def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], open_en
     # Build labels with short question preview
     labels = []
     for qid in filtered_ids:
-        q = get_question_for_id(qid, [dsl_idx, open_ended_idx, seq_idx]) or ""
+        q = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
         preview = (q[:120] + "…") if len(q) > 120 else q
         labels.append(f"{qid} — {preview}")
 
@@ -197,11 +215,18 @@ def render_metrics(cons_obj: Optional[dict], corr_obj: Optional[dict]):
             st.metric("Non-equivalent", value="—")
 
 
-def render_question_view(qid: str, dsl_idx: Dict[str, dict], open_ended_idx: Dict[str, dict], seq_idx: Dict[str, dict], cons_obj: Optional[dict], corr_obj: Optional[dict]):
+def render_question_view(
+    qid: str,
+    dsl_idx: Dict[str, dict],
+    regime_indices: Dict[str, Dict[str, dict]],
+    cons_obj: Optional[dict],
+    corr_obj: Optional[dict],
+):
     st.subheader(qid)
-    question = get_question_for_id(qid, [dsl_idx, open_ended_idx, seq_idx]) or ""
+    question = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
     st.write(question)
 
+    regime_entries = {name: idx.get(qid) for name, idx in regime_indices.items()}
     left, right = st.columns(2)
 
     # Left: DSL + sequential generation
@@ -221,18 +246,20 @@ def render_question_view(qid: str, dsl_idx: Dict[str, dict], open_ended_idx: Dic
             st.info("No DSL entry found for this ID in dataset file.")
 
         st.markdown("**Sequential generation (answer)**")
-        seq = seq_idx.get(qid)
+        seq = regime_entries.get("sequential")
         if seq:
-            st.write(seq.get("answer", "—"))
-            with st.expander("Sequential raw entry"):
+            st.write(seq.get("final_answer") or seq.get("answer") or "—")
+            if seq.get("explanation"):
+                st.write(f"_Explanation:_ {seq.get('explanation')}")
+            with st.expander("Sequential details"):
                 st.json(seq)
         else:
-            st.info("No sequential generation entry.")
+            st.info("No sequential generation entry for this model.")
 
     # Right: Open-ended generation + evaluations
     with right:
-        st.markdown("**Open-ended generation (Gemini)**")
-        open_ended = open_ended_idx.get(qid)
+        st.markdown("**Open-ended generation**")
+        open_ended = regime_entries.get("open_ended")
         if open_ended:
             st.write(open_ended.get("answer", "—"))
             if open_ended.get("explanation"):
@@ -242,6 +269,24 @@ def render_question_view(qid: str, dsl_idx: Dict[str, dict], open_ended_idx: Dic
                 st.json(open_ended)
         else:
             st.info("No open-ended generation entry.")
+
+        assistive = regime_entries.get("assistive")
+        st.markdown("**Assistive (DSL execution)**")
+        if assistive:
+            st.write(assistive.get("final_answer", "—"))
+            with st.expander("Assistive intermediate answers"):
+                st.json(assistive.get("intermediate_answers"))
+        else:
+            st.info("No assistive generation entry.")
+
+        model_gen = regime_entries.get("model_generated")
+        st.markdown("**Model-generated plan**")
+        if model_gen:
+            st.write(model_gen.get("final_answer", "—"))
+            with st.expander("QA chain"):
+                st.json(model_gen.get("qa_chain"))
+        else:
+            st.info("No model-generated plan entry.")
 
         st.markdown("**Evaluations**")
         cons = get_consistency_for_id(cons_obj, qid)
@@ -276,37 +321,52 @@ def render_question_view(qid: str, dsl_idx: Dict[str, dict], open_ended_idx: Dic
 def main():
     st.set_page_config(page_title="Mintaka QA Pipeline Inspector", layout="wide")
     st.title("Mintaka QA Pipeline Inspector")
-    st.caption("Dataset: Mintaka • Model: Gemini (hardcoded for now)")
+
+    available_models = list_available_model_slugs()
+    if not available_models:
+        st.error(f"No Mintaka generation directories found under {RESULTS_MINTAKA_DIR}")
+        return
+
+    default_index = available_models.index(DEFAULT_MODEL_SLUG) if DEFAULT_MODEL_SLUG in available_models else 0
+    st.sidebar.title("Controls")
+    model_slug = st.sidebar.selectbox("Mintaka model run", available_models, index=default_index)
+    model_dir = RESULTS_MINTAKA_DIR / model_slug
+    st.caption(f"Dataset: Mintaka • Model run: {model_slug}")
 
     # Load data
     dsl_dataset = load_json(PATH_DSL_DATASET) or []
-    open_ended_list = load_json(PATH_GENERATION_OPEN_ENDED) or []
-    seq_list = load_json(PATH_GENERATION_SEQUENTIAL) or []
+    regime_lists: Dict[str, List[dict]] = {}
+    regime_indices: Dict[str, Dict[str, dict]] = {}
+    for regime, filename in REGIME_FILE_MAP.items():
+        path = model_dir / filename
+        data_list = load_json(path) or []
+        regime_lists[regime] = data_list
+        regime_indices[regime] = index_list_by_id(data_list) if data_list else {}
+        if not data_list and not path.exists():
+            st.warning(f"Missing file for regime '{regime}': {path}", icon="⚠️")
+
     cons_obj = load_json(PATH_EVAL_CONSISTENCY_OPEN_ENDED) or {}
     corr_obj = load_json(PATH_EVAL_CORRECTNESS) or {}
 
     # Indexes
     dsl_idx = index_dsl_by_id(dsl_dataset)
-    open_ended_idx = index_list_by_id(open_ended_list)
-    seq_idx = index_list_by_id(seq_list)
 
     # Metrics summary at top
     render_metrics(cons_obj, corr_obj)
 
     # Filters
-    all_ids = gather_all_ids(dsl_idx, open_ended_idx, seq_idx, cons_obj, corr_obj)
-    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, open_ended_idx, seq_idx, cons_obj, corr_obj)
+    all_ids = gather_all_ids(dsl_idx, regime_indices, cons_obj, corr_obj)
+    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, regime_indices, cons_obj, corr_obj)
 
     st.write(f"Showing {len(filtered_ids)} of {len(all_ids)} questions")
 
     # Selector + detail view
-    selected_id = question_selector(filtered_ids, dsl_idx, open_ended_idx, seq_idx)
+    selected_id = question_selector(filtered_ids, dsl_idx, regime_indices)
     if selected_id:
-        render_question_view(selected_id, dsl_idx, open_ended_idx, seq_idx, cons_obj, corr_obj)
+        render_question_view(selected_id, dsl_idx, regime_indices, cons_obj, corr_obj)
     else:
         st.info("No questions to display. Adjust filters or ensure files exist.")
 
 
 if __name__ == "__main__":
     main()
-
