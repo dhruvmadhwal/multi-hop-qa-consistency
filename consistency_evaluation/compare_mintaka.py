@@ -51,7 +51,8 @@ def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Di
 6) **Yes/No** — "yes/true/correct" ≡ "no/false/incorrect" only within their respective groups.
 7) **Contradictions** — If any part of one answer contradicts the other regarding the **same fact**, they are **not** equivalent.
 8) **Extra detail** ≡ same fact – If Answer A explicitly states a fact that’s implicitly or explicitly contained in Answer B (and any extra modifiers don’t change or contradict it), treat them as equivalent.
-9) Subset allowance – When the question doesn’t ask for “top k”, “all”, or any specific count, it’s fine if one answer is a subset of the other as long as there’s no contradiction.
+    Focus on the KEY FACT that the question asks for.
+9) **Subset allowance** – When the question doesn’t ask for “top k”, “all”, or any specific count, it’s fine if one answer is a subset of the other as long as there’s no contradiction.
 
 ──────────────────────────── EVALUATION ────────────────────────────
 Given an original question (for context) and two candidate answers (A and B),
