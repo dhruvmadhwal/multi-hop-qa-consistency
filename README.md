@@ -32,6 +32,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
   - assistive: `mintaka_assistive.py`
   - sequential: `mintaka_sequential.py`
 - consistency_evaluation: `compare_mintaka.py`
+- consistency_evaluation helpers: `run_mintaka_consistency.py`
 - correctness_evaluation: `mintaka_correctness.py`
 - createDsl: `convert_mintaka_to_dsl.py`
 - data/Mintaka
@@ -167,6 +168,13 @@ Evaluate consistency between two Mintaka regimes for the *same model* (this exam
 python consistency_evaluation/compare_mintaka.py \
   --file_a results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json \
   --file_b results/generation/mintaka/gemini-2.5-flash/mintaka_open_ended.json
+```
+
+Or evaluate every available regime for a model (assistive, sequential, model-generated) against its open-ended outputs with one command:
+
+```bash
+python consistency_evaluation/run_mintaka_consistency.py \
+  --model gemini-2.5-flash
 ```
 
 Run correctness (string-eval) scoring for a specific regime (defaults derive the model slug/regime from `--answers`):
