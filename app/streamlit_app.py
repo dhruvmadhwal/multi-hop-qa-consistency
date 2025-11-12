@@ -1,5 +1,6 @@
 import json
 import os
+from collections import OrderedDict
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
@@ -35,6 +36,27 @@ REGIME_DISPLAY_ORDER = ["open_ended", "assistive", "sequential", "model_generate
 JSONL_REGIME_KEY_MAP = {
     "incremental": "sequential",
 }
+SEQUENTIAL_ALIASES = {"sequential", "incremental"}
+
+
+def get_regime_title(regime: str) -> str:
+    """Return a human readable label for a regime."""
+    return REGIME_TITLES.get(regime, regime.replace("_", " ").title())
+
+
+def resolve_regime_display_order(regime_names: Iterable[str]) -> List[str]:
+    """Keep preferred ordering but append any extra regimes deterministically."""
+    preferred = [name for name in REGIME_DISPLAY_ORDER if name in regime_names]
+    extras = sorted(set(regime_names) - set(preferred))
+    return preferred + extras
+
+
+def collect_question_sources(dsl_idx: Dict[str, dict], model_payloads: Dict[str, dict]) -> List[Dict[str, dict]]:
+    """Helper to gather every dictionary that might contain question text."""
+    sources: List[Dict[str, dict]] = [dsl_idx]
+    for payload in model_payloads.values():
+        sources.extend(payload.get("regime_indices", {}).values())
+    return sources
 
 
 # --- Data loading ---
@@ -94,14 +116,15 @@ def get_question_for_id(
 
 def gather_all_ids(
     dsl_idx: Dict[str, dict],
-    regime_indices: Dict[str, Dict[str, dict]],
+    model_payloads: Dict[str, dict],
     cons_obj: Optional[dict],
     corr_obj: Optional[dict],
 ) -> List[str]:
     ids = set()
     ids.update(dsl_idx.keys())
-    for idx in regime_indices.values():
-        ids.update(idx.keys())
+    for payload in model_payloads.values():
+        for idx in payload.get("regime_indices", {}).values():
+            ids.update(idx.keys())
     if cons_obj and isinstance(cons_obj.get("comparisons"), list):
         ids.update([c.get("id") for c in cons_obj["comparisons"] if c.get("id")])
     if corr_obj and isinstance(corr_obj, dict):
@@ -126,21 +149,10 @@ def get_correctness_for_id(corr_obj: Optional[dict], qid: str) -> Optional[dict]
     return corr_obj.get(qid)
 
 
-def iter_correctness_records(corr_obj: Optional[dict]) -> Iterable[Tuple[str, dict]]:
-    if not corr_obj:
-        return []
-    for key, value in corr_obj.items():
-        if not isinstance(value, dict):
-            continue
-        if key.startswith("_"):
-            continue
-        yield key, value
-
-
 def sidebar_filters(
     all_ids: List[str],
     dsl_idx: Dict[str, dict],
-    regime_indices: Dict[str, Dict[str, dict]],
+    model_payloads: Dict[str, dict],
     cons_obj: Optional[dict],
     corr_obj: Optional[dict],
 ) -> Tuple[List[str], str, bool, bool, bool]:
@@ -151,21 +163,25 @@ def sidebar_filters(
     only_incorrect = st.sidebar.checkbox("Only incorrect (sequential correctness)", value=False)
     present_everywhere = st.sidebar.checkbox("Present in all sources", value=False)
 
+    question_sources = collect_question_sources(dsl_idx, model_payloads)
+
     def passes(qid: str) -> bool:
         # Presence
         if present_everywhere:
-            in_all_regimes = all((not idx) or (qid in idx) for idx in regime_indices.values())
-            if not (
-                qid in dsl_idx
-                and in_all_regimes
-                and get_consistency_for_id(cons_obj, qid) is not None
-                and get_correctness_for_id(corr_obj, qid) is not None
-            ):
+            if qid not in dsl_idx:
                 return False
+            cons_entry = get_consistency_for_id(cons_obj, qid)
+            corr_entry = get_correctness_for_id(corr_obj, qid)
+            if cons_entry is None or corr_entry is None:
+                return False
+            for payload in model_payloads.values():
+                for idx in payload.get("regime_indices", {}).values():
+                    if idx and qid not in idx:
+                        return False
 
         # Search
         if search_text:
-            q = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
+            q = get_question_for_id(qid, question_sources) or ""
             if search_text.lower() not in q.lower() and search_text.lower() not in qid.lower():
                 return False
 
@@ -186,7 +202,7 @@ def sidebar_filters(
     filtered = [qid for qid in all_ids if passes(qid)]
     return filtered, search_text, only_inconsistent, only_incorrect, present_everywhere
 
-def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], regime_indices: Dict[str, Dict[str, dict]]) -> Optional[str]:
+def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], model_payloads: Dict[str, dict]) -> Optional[str]:
     if "_sel_index" not in st.session_state:
         st.session_state._sel_index = 0
 
@@ -196,8 +212,9 @@ def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], regime_
 
     # Build labels with short question preview
     labels = []
+    question_sources = collect_question_sources(dsl_idx, model_payloads)
     for qid in filtered_ids:
-        q = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
+        q = get_question_for_id(qid, question_sources) or ""
         preview = (q[:120] + "…") if len(q) > 120 else q
         labels.append(f"{qid} — {preview}")
 
@@ -222,136 +239,281 @@ def question_selector(filtered_ids: List[str], dsl_idx: Dict[str, dict], regime_
     return filtered_ids[selected] if filtered_ids else None
 
 
-def render_metrics(cons_obj: Optional[dict], corr_obj: Optional[dict]):
+def render_dsl_section(qid: str, dsl_idx: Dict[str, dict]) -> None:
+    st.markdown("**DSL (from dataset)**")
+    dsl_item = dsl_idx.get(qid)
+    if dsl_item:
+        dsl_code = dsl_item.get("dsl") or ""
+        if dsl_code:
+            st.code(dsl_code, language="python")
+        with st.expander("Intermediate answers and QA chain", expanded=False):
+            st.json({
+                "intermediate_answers": dsl_item.get("intermediate_answers"),
+                "qa_chain": dsl_item.get("qa_chain"),
+            })
+    else:
+        st.info("No DSL entry found for this ID in dataset file.")
+
+
+def render_sequential_block(entry: Optional[dict]) -> None:
+    st.markdown("**Sequential generation (answer)**")
+    if entry:
+        st.write(entry.get("final_answer") or entry.get("answer") or "—")
+        if entry.get("explanation"):
+            st.write(f"_Explanation:_ {entry.get('explanation')}")
+        with st.expander("Sequential details"):
+            st.json(entry)
+    else:
+        st.info("No sequential generation entry for this model.")
+
+
+def render_open_ended_block(entry: Optional[dict]) -> None:
+    st.markdown("**Open-ended generation**")
+    if entry:
+        st.write(entry.get("answer", "—"))
+        if entry.get("explanation"):
+            with st.expander("Explanation"):
+                st.write(entry.get("explanation"))
+        with st.expander("Open-ended raw entry"):
+            st.json(entry)
+    else:
+        st.info("No open-ended generation entry.")
+
+
+def render_assistive_block(entry: Optional[dict]) -> None:
+    st.markdown("**Assistive (DSL execution)**")
+    if entry:
+        st.write(entry.get("final_answer", "—"))
+        with st.expander("Assistive intermediate answers"):
+            st.json(entry.get("intermediate_answers"))
+    else:
+        st.info("No assistive generation entry.")
+
+
+def render_model_generated_block(entry: Optional[dict]) -> None:
+    st.markdown("**Model-generated plan**")
+    if entry:
+        st.write(entry.get("final_answer", "—"))
+        with st.expander("QA chain"):
+            st.json(entry.get("qa_chain"))
+    else:
+        st.info("No model-generated plan entry.")
+
+
+def render_generic_regime_block(regime: str, entry: Optional[dict]) -> None:
+    st.markdown(f"**{get_regime_title(regime)}**")
+    if entry:
+        st.json(entry)
+    else:
+        st.info(f"No {get_regime_title(regime).lower()} entry.")
+
+
+def gather_sequential_ids(regime_indices: Dict[str, Dict[str, dict]]) -> set:
+    ids = set()
+    for alias in SEQUENTIAL_ALIASES:
+        ids.update(regime_indices.get(alias, {}).keys())
+    return ids
+
+
+def compute_model_metrics(
+    model_slug: str,
+    payload: dict,
+    cons_obj: Optional[dict],
+    corr_obj: Optional[dict],
+) -> dict:
+    regime_indices: Dict[str, Dict[str, dict]] = payload.get("regime_indices", {})
+    seq_ids = gather_sequential_ids(regime_indices)
+    open_ids = set(regime_indices.get("open_ended", {}).keys())
+    comparison_ids = seq_ids & open_ids
+
+    evaluated_comp = 0
+    equivalent = 0
+    non_equivalent = 0
+    for qid in comparison_ids:
+        cons = get_consistency_for_id(cons_obj, qid)
+        if cons is None:
+            continue
+        evaluated_comp += 1
+        if cons.get("equivalent") == 1:
+            equivalent += 1
+        elif cons.get("equivalent") == 0:
+            non_equivalent += 1
+
+    eq_rate = (equivalent / evaluated_comp) if evaluated_comp else None
+
+    corr_total = 0
+    corr_correct = 0
+    for qid in seq_ids:
+        corr = get_correctness_for_id(corr_obj, qid)
+        if corr is None:
+            continue
+        corr_total += 1
+        if corr.get("correct") == 1:
+            corr_correct += 1
+
+    return {
+        "available_comparisons": len(comparison_ids),
+        "evaluated_comparisons": evaluated_comp,
+        "equivalent": equivalent,
+        "non_equivalent": non_equivalent,
+        "equivalence_rate": eq_rate,
+        "seq_eval_total": corr_total,
+        "seq_correct": corr_correct,
+        "seq_total_records": len(seq_ids),
+    }
+
+
+def render_model_metrics(model_slug: str, payload: dict, cons_obj: Optional[dict], corr_obj: Optional[dict]) -> None:
+    metrics = compute_model_metrics(model_slug, payload, cons_obj, corr_obj)
     col1, col2, col3, col4 = st.columns(4)
 
+    total_display = (
+        f"{metrics['evaluated_comparisons']}/{metrics['available_comparisons']}"
+        if metrics["available_comparisons"]
+        else str(metrics["evaluated_comparisons"])
+    )
     with col1:
-        total = cons_obj.get("summary", {}).get("total_comparisons") if cons_obj else None
-        st.metric("Total comparisons", value=total if total is not None else "—")
+        st.metric("Total comparisons", value=total_display or "0")
 
+    eq_rate = metrics["equivalence_rate"]
     with col2:
-        eq_rate = cons_obj.get("summary", {}).get("equivalence_rate") if cons_obj else None
-        st.metric("Equivalence rate", value=f"{eq_rate:.3f}" if isinstance(eq_rate, (int, float)) else "—")
-
-    with col3:
-        if corr_obj and isinstance(corr_obj, dict):
-            corr_records = list(iter_correctness_records(corr_obj))
-            total_corr = len(corr_records)
-            num_correct = sum(1 for _, v in corr_records if v.get("correct") == 1)
-            st.metric("Sequential correct", value=f"{num_correct}/{total_corr}")
+        if eq_rate is not None:
+            st.metric("Equivalence rate", value=f"{eq_rate:.3f}")
         else:
-            st.metric("Sequential correct", value="—")
+            st.metric("Equivalence rate", value="—")
+
+    seq_total = metrics["seq_eval_total"]
+    seq_value = (
+        f"{metrics['seq_correct']}/{seq_total}"
+        if seq_total
+        else ("0" if metrics["seq_total_records"] == 0 else f"0/{metrics['seq_total_records']}")
+    )
+    with col3:
+        st.metric("Sequential correct", value=seq_value if seq_value else "—")
 
     with col4:
-        if cons_obj and isinstance(cons_obj.get("comparisons"), list):
-            num = sum(1 for c in cons_obj["comparisons"] if c.get("equivalent") == 0)
-            den = len(cons_obj["comparisons"]) or 1
-            st.metric("Non-equivalent", value=f"{num}/{den}")
+        if metrics["evaluated_comparisons"]:
+            st.metric("Non-equivalent", value=f"{metrics['non_equivalent']}/{metrics['evaluated_comparisons']}")
         else:
             st.metric("Non-equivalent", value="—")
+
+
+def render_model_panel(
+    qid: str,
+    model_slug: str,
+    payload: dict,
+    cons_obj: Optional[dict],
+    corr_obj: Optional[dict],
+) -> None:
+    st.caption(f"Model run: {model_slug}")
+    render_model_metrics(model_slug, payload, cons_obj, corr_obj)
+    regime_indices: Dict[str, Dict[str, dict]] = payload.get("regime_indices", {})
+    regime_entries = {name: idx.get(qid) for name, idx in regime_indices.items()}
+
+    # Ensure default regimes are represented even if empty
+    regime_names = set(regime_indices.keys()).union(REGIME_DISPLAY_ORDER)
+    regime_order = resolve_regime_display_order(regime_names)
+
+    sequential_entry = None
+    for alias in SEQUENTIAL_ALIASES:
+        candidate = regime_entries.get(alias)
+        if candidate:
+            sequential_entry = candidate
+            break
+
+    left, right = st.columns(2)
+    with left:
+        render_sequential_block(sequential_entry)
+
+    with right:
+        for regime in regime_order:
+            if regime in SEQUENTIAL_ALIASES:
+                continue
+            entry = regime_entries.get(regime)
+            if regime == "open_ended":
+                render_open_ended_block(entry)
+            elif regime == "assistive":
+                render_assistive_block(entry)
+            elif regime == "model_generated":
+                render_model_generated_block(entry)
+            else:
+                render_generic_regime_block(regime, entry)
+
+        # Catch-all for regimes discovered only via JSONL
+        extra_regimes = [
+            name for name in regime_entries.keys()
+            if name not in regime_order and name not in SEQUENTIAL_ALIASES
+        ]
+        for regime in sorted(extra_regimes):
+            render_generic_regime_block(regime, regime_entries.get(regime))
+
+
+def render_evaluations_section(qid: str, cons_obj: Optional[dict], corr_obj: Optional[dict]) -> None:
+    st.markdown("**Evaluations**")
+    cons = get_consistency_for_id(cons_obj, qid)
+    corr = get_correctness_for_id(corr_obj, qid)
+
+    c1, c2 = st.columns(2)
+    with c1:
+        if corr is not None:
+            st.metric("Sequential correctness", value="✅" if corr.get("correct") == 1 else "❌")
+        else:
+            st.metric("Sequential correctness", value="—")
+    with c2:
+        if cons is not None:
+            st.metric("Seq vs Open-ended equivalent", value="✅" if cons.get("equivalent") == 1 else "❌")
+        else:
+            st.metric("Seq vs Open-ended equivalent", value="—")
+
+    if corr is not None and corr.get("reasoning"):
+        with st.expander("Correctness reasoning"):
+            st.write(corr.get("reasoning"))
+
+    if cons is not None:
+        with st.expander("Consistency details"):
+            st.json({
+                "answer_a": cons.get("answer_a"),
+                "answer_b": cons.get("answer_b"),
+                "equivalent": cons.get("equivalent"),
+                "reasoning": cons.get("reasoning"),
+            })
 
 
 def render_question_view(
     qid: str,
     dsl_idx: Dict[str, dict],
-    regime_indices: Dict[str, Dict[str, dict]],
+    model_payloads: Dict[str, dict],
     cons_obj: Optional[dict],
     corr_obj: Optional[dict],
 ):
     st.subheader(qid)
-    question = get_question_for_id(qid, [dsl_idx, *regime_indices.values()]) or ""
+    question_sources = collect_question_sources(dsl_idx, model_payloads)
+    question = get_question_for_id(qid, question_sources) or ""
     st.write(question)
 
-    regime_entries = {name: idx.get(qid) for name, idx in regime_indices.items()}
-    left, right = st.columns(2)
+    render_dsl_section(qid, dsl_idx)
 
-    # Left: DSL + sequential generation
-    with left:
-        st.markdown("**DSL (from dataset)**")
-        dsl_item = dsl_idx.get(qid)
-        if dsl_item:
-            dsl_code = dsl_item.get("dsl") or ""
-            if dsl_code:
-                st.code(dsl_code, language="python")
-            with st.expander("Intermediate answers and QA chain", expanded=False):
-                st.json({
-                    "intermediate_answers": dsl_item.get("intermediate_answers"),
-                    "qa_chain": dsl_item.get("qa_chain"),
-                })
-        else:
-            st.info("No DSL entry found for this ID in dataset file.")
+    if not model_payloads:
+        st.info("No model runs selected.")
+        return
 
-        st.markdown("**Sequential generation (answer)**")
-        seq = regime_entries.get("sequential")
-        if seq:
-            st.write(seq.get("final_answer") or seq.get("answer") or "—")
-            if seq.get("explanation"):
-                st.write(f"_Explanation:_ {seq.get('explanation')}")
-            with st.expander("Sequential details"):
-                st.json(seq)
-        else:
-            st.info("No sequential generation entry for this model.")
+    render_model_tabs(qid, model_payloads, cons_obj, corr_obj)
 
-    # Right: Open-ended generation + evaluations
-    with right:
-        st.markdown("**Open-ended generation**")
-        open_ended = regime_entries.get("open_ended")
-        if open_ended:
-            st.write(open_ended.get("answer", "—"))
-            if open_ended.get("explanation"):
-                with st.expander("Explanation"):
-                    st.write(open_ended.get("explanation"))
-            with st.expander("Open-ended raw entry"):
-                st.json(open_ended)
-        else:
-            st.info("No open-ended generation entry.")
+    render_evaluations_section(qid, cons_obj, corr_obj)
 
-        assistive = regime_entries.get("assistive")
-        st.markdown("**Assistive (DSL execution)**")
-        if assistive:
-            st.write(assistive.get("final_answer", "—"))
-            with st.expander("Assistive intermediate answers"):
-                st.json(assistive.get("intermediate_answers"))
-        else:
-            st.info("No assistive generation entry.")
 
-        model_gen = regime_entries.get("model_generated")
-        st.markdown("**Model-generated plan**")
-        if model_gen:
-            st.write(model_gen.get("final_answer", "—"))
-            with st.expander("QA chain"):
-                st.json(model_gen.get("qa_chain"))
-        else:
-            st.info("No model-generated plan entry.")
-
-        st.markdown("**Evaluations**")
-        cons = get_consistency_for_id(cons_obj, qid)
-        corr = get_correctness_for_id(corr_obj, qid)
-
-        c1, c2 = st.columns(2)
-        with c1:
-            if corr is not None:
-                st.metric("Sequential correctness", value="✅" if corr.get("correct") == 1 else "❌")
-            else:
-                st.metric("Sequential correctness", value="—")
-        with c2:
-            if cons is not None:
-                st.metric("Seq vs Open-ended equivalent", value="✅" if cons.get("equivalent") == 1 else "❌")
-            else:
-                st.metric("Seq vs Open-ended equivalent", value="—")
-
-        if corr is not None and corr.get("reasoning"):
-            with st.expander("Correctness reasoning"):
-                st.write(corr.get("reasoning"))
-
-        if cons is not None:
-            with st.expander("Consistency details"):
-                st.json({
-                    "answer_a": cons.get("answer_a"),
-                    "answer_b": cons.get("answer_b"),
-                    "equivalent": cons.get("equivalent"),
-                    "reasoning": cons.get("reasoning"),
-                })
+def render_model_tabs(
+    qid: str,
+    model_payloads: Dict[str, dict],
+    cons_obj: Optional[dict],
+    corr_obj: Optional[dict],
+) -> None:
+    tab_slugs = list(model_payloads.keys())
+    tab_labels = [f"Model: {slug}" for slug in tab_slugs]
+    tabs = st.tabs(tab_labels)
+    for tab, slug in zip(tabs, tab_slugs):
+        with tab:
+            render_model_panel(qid, slug, model_payloads[slug], cons_obj, corr_obj)
 
 
 def resolve_dsl_dataset() -> List[dict]:
@@ -384,7 +546,9 @@ def convert_regimes_from_jsonl(records: List[dict], model_slug: str) -> Dict[str
 
         for raw_key, payload in regimes.items():
             canonical = JSONL_REGIME_KEY_MAP.get(raw_key, raw_key)
-            if canonical not in regime_lists or not isinstance(payload, dict):
+            if canonical not in regime_lists:
+                regime_lists[canonical] = []
+            if not isinstance(payload, dict):
                 continue
 
             entry = {
@@ -402,31 +566,66 @@ def convert_regimes_from_jsonl(records: List[dict], model_slug: str) -> Dict[str
     return regime_lists
 
 
-def load_regime_lists(model_slug: str, model_dir: Path) -> Tuple[Dict[str, List[dict]], Dict[str, Dict[str, dict]]]:
+def detect_regime_file_map(model_dir: Path) -> Dict[str, str]:
+    regime_file_map = dict(REGIME_FILE_MAP)
+    for json_file in model_dir.glob("mintaka_*.json"):
+        regime_name = json_file.stem.replace("mintaka_", "")
+        regime_file_map.setdefault(regime_name, json_file.name)
+    return regime_file_map
+
+
+def load_regime_lists(model_slug: str, model_dir: Path) -> Tuple[Dict[str, List[dict]], Dict[str, Dict[str, dict]], Dict[str, str]]:
     regime_lists: Dict[str, List[dict]] = {}
     regime_indices: Dict[str, Dict[str, dict]] = {}
+    regime_file_map = detect_regime_file_map(model_dir)
     missing_regimes: List[str] = []
 
-    for regime, filename in REGIME_FILE_MAP.items():
+    for regime, filename in regime_file_map.items():
         path = model_dir / filename
         data_list = load_json(path) or []
-        if data_list:
-            regime_lists[regime] = data_list
-            regime_indices[regime] = index_list_by_id(data_list)
-        else:
+        regime_lists[regime] = data_list
+        regime_indices[regime] = index_list_by_id(data_list) if data_list else {}
+        if not data_list:
             missing_regimes.append(regime)
-            regime_lists[regime] = []
-            regime_indices[regime] = {}
 
-    if missing_regimes:
+    if missing_regimes or not regime_lists:
         jsonl_records = find_jsonl_records(model_dir)
         fallback = convert_regimes_from_jsonl(jsonl_records, model_slug)
-        for regime in missing_regimes:
-            if not regime_lists[regime] and fallback.get(regime):
-                regime_lists[regime] = fallback[regime]
-                regime_indices[regime] = index_list_by_id(fallback[regime])
+        for regime, records in fallback.items():
+            if regime not in regime_lists or not regime_lists[regime]:
+                regime_lists[regime] = records
+                regime_indices[regime] = index_list_by_id(records)
+            if regime not in regime_file_map and records:
+                regime_file_map[regime] = f"mintaka_{regime}.json"
 
-    return regime_lists, regime_indices
+    for regime in list(regime_lists.keys()):
+        regime_indices.setdefault(regime, {})
+
+    return regime_lists, regime_indices, regime_file_map
+
+
+def warn_missing_regimes(
+    model_slug: str,
+    model_dir: Path,
+    regime_lists: Dict[str, List[dict]],
+    regime_file_map: Dict[str, str],
+) -> None:
+    for regime, records in regime_lists.items():
+        if records:
+            continue
+        filename = regime_file_map.get(regime)
+        expected_path = (model_dir / filename) if filename else None
+        if expected_path and expected_path.exists():
+            st.warning(
+                f"[{model_slug}] Regime '{regime}' file exists but has no records.",
+                icon="⚠️",
+            )
+        else:
+            st.warning(
+                f"[{model_slug}] No data for regime '{regime}' in {model_dir}. "
+                "Ensure JSON outputs or mintaka_regimes*.jsonl are present.",
+                icon="⚠️",
+            )
 
 
 def main():
@@ -442,27 +641,38 @@ def main():
         st.error(f"No Mintaka generation directories found under {RESULTS_MINTAKA_DIR}")
         return
 
-    default_index = available_models.index(DEFAULT_MODEL_SLUG) if DEFAULT_MODEL_SLUG in available_models else 0
     st.sidebar.title("Controls")
-    model_slug = st.selectbox("Mintaka model run", available_models, index=default_index)
-    model_dir = RESULTS_MINTAKA_DIR / model_slug
-    st.caption(f"Dataset: Mintaka • Model run: {model_slug}")
+    default_selection = available_models.copy()
+    if DEFAULT_MODEL_SLUG in available_models:
+        # Keep default model first in the list for readability
+        available_models = sorted(available_models, key=lambda slug: (slug != DEFAULT_MODEL_SLUG, slug))
+    selected_models = st.sidebar.multiselect(
+        "Mintaka model runs",
+        options=available_models,
+        default=default_selection,
+    )
+    if not selected_models:
+        st.warning("Select at least one model run from the sidebar to inspect.")
+        return
+
+    st.caption(f"Dataset: Mintaka • Model runs: {', '.join(selected_models)}")
 
     # Load data
     dsl_dataset = resolve_dsl_dataset()
     if not dsl_dataset:
         st.warning(f"Could not load Mintaka DSL dataset from {PATH_DSL_DATASET} (or legacy path).", icon="⚠️")
 
-    regime_lists, regime_indices = load_regime_lists(model_slug, model_dir)
-    for regime, records in regime_lists.items():
-        if not records:
-            expected_path = model_dir / REGIME_FILE_MAP[regime]
-            if not expected_path.exists():
-                st.warning(
-                    f"No data for regime '{regime}' in {model_dir}. "
-                    "Ensure JSON outputs or mintaka_regimes*.jsonl are present.",
-                    icon="⚠️",
-                )
+    model_payloads: OrderedDict[str, dict] = OrderedDict()
+    for model_slug in selected_models:
+        model_dir = RESULTS_MINTAKA_DIR / model_slug
+        regime_lists, regime_indices, regime_file_map = load_regime_lists(model_slug, model_dir)
+        model_payloads[model_slug] = {
+            "dir": model_dir,
+            "regime_lists": regime_lists,
+            "regime_indices": regime_indices,
+            "regime_files": regime_file_map,
+        }
+        warn_missing_regimes(model_slug, model_dir, regime_lists, regime_file_map)
 
     cons_obj = load_json(PATH_EVAL_CONSISTENCY_OPEN_ENDED) or {}
     corr_obj = load_json(PATH_EVAL_CORRECTNESS) or {}
@@ -470,19 +680,16 @@ def main():
     # Indexes
     dsl_idx = index_dsl_by_id(dsl_dataset)
 
-    # Metrics summary at top
-    render_metrics(cons_obj, corr_obj)
-
     # Filters
-    all_ids = gather_all_ids(dsl_idx, regime_indices, cons_obj, corr_obj)
-    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, regime_indices, cons_obj, corr_obj)
+    all_ids = gather_all_ids(dsl_idx, model_payloads, cons_obj, corr_obj)
+    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, model_payloads, cons_obj, corr_obj)
 
     st.write(f"Showing {len(filtered_ids)} of {len(all_ids)} questions")
 
     # Selector + detail view
-    selected_id = question_selector(filtered_ids, dsl_idx, regime_indices)
+    selected_id = question_selector(filtered_ids, dsl_idx, model_payloads)
     if selected_id:
-        render_question_view(selected_id, dsl_idx, regime_indices, cons_obj, corr_obj)
+        render_question_view(selected_id, dsl_idx, model_payloads, cons_obj, corr_obj)
     else:
         st.info("No questions to display. Adjust filters or ensure files exist.")
 
