@@ -289,11 +289,50 @@ def run_model_generated(agent: SelfAskAgent, question: str) -> Dict[str, object]
     }
 
 
-DEFAULT_MODELS = {
+PRIMARY_MODEL_CHOICES = [
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "qwen3-8b",
+    "llama-3.1-8b-instruct",
+    "gemma-3-4b-it",
+    "mistralai/mistral-7b-instruct-v0.3",
+    "llama-3.3-70b-instruct",
+    "qwen-2.5-72b-instruct",
+]
+
+MODEL_PRESETS = {
+    # Gemini (Vertex) presets
+    "gemini": "google/gemini-2.5-flash",
+    "gemini-2.5-flash": "google/gemini-2.5-flash",
+    "gemini-2.5-pro": "google/gemini-2.5-pro",
+    "gemini-pro": "google/gemini-2.5-pro",
+    # Qwen family
     "qwen": "Qwen/Qwen3-8B",
+    "qwen3-8b": "Qwen/Qwen3-8B",
+    "qwen-3-8b": "Qwen/Qwen3-8B",
+    "qwen-2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
+    "qwen2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
+    # Llama family
     "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "llama-3.1-8b-instruct": "meta-llama/Llama-3.1-8B-Instruct",
+    "llama-3.3-70b-instruct": "meta-llama/Llama-3.3-70B-Instruct",
+    # Gemma
     "gemma": "google/gemma-3-4b-it",
+    "gemma-3-4b-it": "google/gemma-3-4b-it",
+    # Mistral
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3",
+    "mistralai/mistral-7b-instruct-v0.3": "mistralai/Mistral-7B-Instruct-v0.3",
 }
+
+
+def normalize_model_choice(choice: str) -> str:
+    """Normalize user-provided model choices for preset lookup."""
+    if not choice:
+        return ""
+    normalized = choice.strip().lower()
+    normalized = normalized.replace("_", "-")
+    normalized = re.sub(r"\s+", "-", normalized)
+    return normalized
 
 
 def make_model_slug(model_choice: str, model_name: str) -> str:
@@ -327,9 +366,13 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--model-choice",
-        choices=sorted(DEFAULT_MODELS.keys()),
-        default="qwen",
-        help="Preset model choice (overridden when --model-name is customized)",
+        default="qwen3-8b",
+        help=(
+            "Preset model choice (default: %(default)s). "
+            "Supported presets include: "
+            + ", ".join(PRIMARY_MODEL_CHOICES)
+            + ". Legacy aliases like 'qwen', 'llama', 'gemma', and 'mistral' remain available."
+        ),
     )
     parser.add_argument(
         "--llama",
@@ -552,8 +595,25 @@ def main() -> None:
     if args.llama:
         args.model_choice = "llama"
 
-    if args.model_name is None:
-        args.model_name = DEFAULT_MODELS.get(args.model_choice, DEFAULT_MODELS["qwen"])
+    normalized_choice = normalize_model_choice(args.model_choice or "")
+    preset_name = MODEL_PRESETS.get(normalized_choice)
+
+    if preset_name is None and args.model_name is None:
+        raise ValueError(
+            f"Unsupported model choice '{args.model_choice}'. "
+            f"Supported presets: {', '.join(PRIMARY_MODEL_CHOICES)} "
+            f"(plus legacy aliases like qwen/llama/gemma/mistral)."
+        )
+
+    if args.model_name is None and preset_name:
+        args.model_name = preset_name
+
+    if preset_name is not None:
+        # Use normalized key for downstream slug/printing consistency
+        args.model_choice = normalized_choice or args.model_choice
+    else:
+        # Preserve user input for slugging when using a fully custom model name
+        args.model_choice = args.model_choice or "custom"
 
     if args.vllm_api_key is None:
         args.vllm_api_key = os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"

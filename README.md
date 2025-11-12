@@ -32,6 +32,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
   - assistive: `mintaka_assistive.py`
   - sequential: `mintaka_sequential.py`
 - consistency_evaluation: `compare_mintaka.py`
+- correctness_evaluation: `mintaka_correctness.py`
 - createDsl: `convert_mintaka_to_dsl.py`
 - data/Mintaka
   - dsl: `dsl-mintaka.json`
@@ -40,7 +41,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
 - results
   - generation: `mintaka/<model>/mintaka_open_ended.json`, `mintaka/<model>/mintaka_sequential.json`
   - evaluation: `mintaka_consistency_sequential_vs_open_ended.json`, `mintaka_correctness_sequential.json`
-- root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`, `run_correctness_wrapper.py`
+- root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`
 
 The former `direct` regime has been renamed to `open_ended`, and the previous `intermediate` regime to `assistive` to align with their prompting styles.
 
@@ -108,6 +109,12 @@ CUDA_VISIBLE_DEVICES=2 vllm serve google/gemma-3-4b-it \
   --host 127.0.0.1 --port 8002 \
   --max-model-len 8192 \
   --gpu-memory-utilization 0.85
+
+# Mistral-7B-Instruct
+CUDA_VISIBLE_DEVICES=3 vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
+  --host 127.0.0.1 --port 8003 \
+  --max-model-len 8192 \
+  --gpu-memory-utilization 0.85
 ```
 
 Once the servers are up, run the regimes sweep for each model (300 Mintaka examples):
@@ -139,7 +146,18 @@ python generate_answers/run_mintaka_regimes.py \
   --no-launch-vllm-server \
   --vllm-base-url http://127.0.0.1:8002/v1 \
   --output results/generation/mintaka/google-gemma-3-4b-it/mintaka_regimes_sample.jsonl
+
+# Mistral-7B-Instruct
+python generate_answers/run_mintaka_regimes.py \
+  --limit 300 \
+  --model-name mistralai/Mistral-7B-Instruct-v0.3 \
+  --model-choice mistral \
+  --no-launch-vllm-server \
+  --vllm-base-url http://127.0.0.1:8003/v1 \
+  --output results/generation/mintaka/mistralai-mistral-7b-instruct-v0.3/mintaka_regimes_sample.jsonl
 ```
+
+Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
 
 ### Evaluation & DSL utilities
 
@@ -147,6 +165,15 @@ Evaluate consistency between open-ended vs sequential:
 
 ```bash
 python consistency_evaluation/compare_mintaka.py
+```
+
+Run correctness (string-eval) scoring for Mintaka sequential answers:
+
+```bash
+python correctness_evaluation/mintaka_correctness.py \
+  --answers results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json \
+  --dsl data/processed/mintaka/mintaka_dsl.json \
+  --output results/evaluation/mintaka_correctness_sequential.json
 ```
 
 DSL conversion for Mintaka (if re-generating):
