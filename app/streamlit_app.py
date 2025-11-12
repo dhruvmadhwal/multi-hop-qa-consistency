@@ -1,7 +1,7 @@
 import json
 import os
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 import streamlit as st
 
@@ -9,10 +9,12 @@ import streamlit as st
 # --- Constants (Mintaka-focused inspector with selectable models/regimes) ---
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_DIR = Path(os.environ.get("MINTAKA_BASE_DIR", REPO_ROOT))
-RESULTS_MINTAKA_DIR = BASE_DIR / "results/generation/mintaka"
+RESULTS_DIR = BASE_DIR / "results"
+RESULTS_MINTAKA_DIR = RESULTS_DIR / "generation/mintaka"
 DEFAULT_MODEL_SLUG = os.environ.get("MINTAKA_STREAMLIT_MODEL", "gemini-2.5-flash")
 
-PATH_DSL_DATASET = BASE_DIR / "data/Mintaka/dsl/dsl-mintaka.json"
+PATH_DSL_DATASET = BASE_DIR / "data/processed/mintaka/mintaka_dsl.json"
+LEGACY_DSL_PATH = BASE_DIR / "data/Mintaka/dsl/dsl-mintaka.json"
 PATH_EVAL_CONSISTENCY_OPEN_ENDED = BASE_DIR / "results/evaluation/mintaka_consistency_sequential_vs_open_ended.json"
 PATH_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
 
@@ -30,6 +32,9 @@ REGIME_TITLES = {
     "model_generated": "Model-Generated Plan",
 }
 REGIME_DISPLAY_ORDER = ["open_ended", "assistive", "sequential", "model_generated"]
+JSONL_REGIME_KEY_MAP = {
+    "incremental": "sequential",
+}
 
 
 # --- Data loading ---
@@ -49,6 +54,23 @@ def index_dsl_by_id(dsl_list: List[dict]) -> Dict[str, dict]:
 @st.cache_data(show_spinner=False)
 def index_list_by_id(items: List[dict]) -> Dict[str, dict]:
     return {item.get("id"): item for item in items}
+
+
+@st.cache_data(show_spinner=False)
+def load_jsonl(path: Path) -> List[dict]:
+    if not path.exists():
+        return []
+    records: List[dict] = []
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return records
 
 
 def list_available_model_slugs() -> List[str]:
@@ -83,7 +105,7 @@ def gather_all_ids(
     if cons_obj and isinstance(cons_obj.get("comparisons"), list):
         ids.update([c.get("id") for c in cons_obj["comparisons"] if c.get("id")])
     if corr_obj and isinstance(corr_obj, dict):
-        ids.update(corr_obj.keys())
+        ids.update([k for k in corr_obj.keys() if k and not str(k).startswith("_")])
     return sorted([i for i in ids if i])
 
 
@@ -99,7 +121,20 @@ def get_consistency_for_id(cons_obj: Optional[dict], qid: str) -> Optional[dict]
 def get_correctness_for_id(corr_obj: Optional[dict], qid: str) -> Optional[dict]:
     if not corr_obj or not isinstance(corr_obj, dict):
         return None
+    if qid.startswith("_"):
+        return None
     return corr_obj.get(qid)
+
+
+def iter_correctness_records(corr_obj: Optional[dict]) -> Iterable[Tuple[str, dict]]:
+    if not corr_obj:
+        return []
+    for key, value in corr_obj.items():
+        if not isinstance(value, dict):
+            continue
+        if key.startswith("_"):
+            continue
+        yield key, value
 
 
 def sidebar_filters(
@@ -200,8 +235,9 @@ def render_metrics(cons_obj: Optional[dict], corr_obj: Optional[dict]):
 
     with col3:
         if corr_obj and isinstance(corr_obj, dict):
-            total_corr = len(corr_obj)
-            num_correct = sum(1 for v in corr_obj.values() if v.get("correct") == 1)
+            corr_records = list(iter_correctness_records(corr_obj))
+            total_corr = len(corr_records)
+            num_correct = sum(1 for _, v in corr_records if v.get("correct") == 1)
             st.metric("Sequential correct", value=f"{num_correct}/{total_corr}")
         else:
             st.metric("Sequential correct", value="—")
@@ -318,8 +354,87 @@ def render_question_view(
                 })
 
 
+def resolve_dsl_dataset() -> List[dict]:
+    if PATH_DSL_DATASET.exists():
+        return load_json(PATH_DSL_DATASET) or []
+    if LEGACY_DSL_PATH.exists():
+        return load_json(LEGACY_DSL_PATH) or []
+    return []
+
+
+def find_jsonl_records(model_dir: Path) -> List[dict]:
+    jsonl_files = sorted(model_dir.glob("mintaka*_regimes*.jsonl"))
+    records: List[dict] = []
+    for file in jsonl_files:
+        records.extend(load_jsonl(file))
+    return records
+
+
+def convert_regimes_from_jsonl(records: List[dict], model_slug: str) -> Dict[str, List[dict]]:
+    regime_lists = {regime: [] for regime in REGIME_FILE_MAP}
+    if not records:
+        return regime_lists
+
+    for rec in records:
+        qid = rec.get("id")
+        question = rec.get("question")
+        regimes = rec.get("regimes", {})
+        if not qid or not isinstance(regimes, dict):
+            continue
+
+        for raw_key, payload in regimes.items():
+            canonical = JSONL_REGIME_KEY_MAP.get(raw_key, raw_key)
+            if canonical not in regime_lists or not isinstance(payload, dict):
+                continue
+
+            entry = {
+                "id": qid,
+                "question": question,
+                "model": model_slug,
+            }
+            entry.update(payload)
+
+            if "raw_response" not in entry and entry.get("raw_completion"):
+                entry["raw_response"] = entry["raw_completion"]
+
+            regime_lists[canonical].append(entry)
+
+    return regime_lists
+
+
+def load_regime_lists(model_slug: str, model_dir: Path) -> Tuple[Dict[str, List[dict]], Dict[str, Dict[str, dict]]]:
+    regime_lists: Dict[str, List[dict]] = {}
+    regime_indices: Dict[str, Dict[str, dict]] = {}
+    missing_regimes: List[str] = []
+
+    for regime, filename in REGIME_FILE_MAP.items():
+        path = model_dir / filename
+        data_list = load_json(path) or []
+        if data_list:
+            regime_lists[regime] = data_list
+            regime_indices[regime] = index_list_by_id(data_list)
+        else:
+            missing_regimes.append(regime)
+            regime_lists[regime] = []
+            regime_indices[regime] = {}
+
+    if missing_regimes:
+        jsonl_records = find_jsonl_records(model_dir)
+        fallback = convert_regimes_from_jsonl(jsonl_records, model_slug)
+        for regime in missing_regimes:
+            if not regime_lists[regime] and fallback.get(regime):
+                regime_lists[regime] = fallback[regime]
+                regime_indices[regime] = index_list_by_id(fallback[regime])
+
+    return regime_lists, regime_indices
+
+
 def main():
-    st.set_page_config(page_title="Mintaka QA Pipeline Inspector", layout="wide")
+    st.set_page_config(
+        page_title="Mintaka QA Pipeline Inspector",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
     st.title("Mintaka QA Pipeline Inspector")
 
     available_models = list_available_model_slugs()
@@ -329,21 +444,25 @@ def main():
 
     default_index = available_models.index(DEFAULT_MODEL_SLUG) if DEFAULT_MODEL_SLUG in available_models else 0
     st.sidebar.title("Controls")
-    model_slug = st.sidebar.selectbox("Mintaka model run", available_models, index=default_index)
+    model_slug = st.selectbox("Mintaka model run", available_models, index=default_index)
     model_dir = RESULTS_MINTAKA_DIR / model_slug
     st.caption(f"Dataset: Mintaka • Model run: {model_slug}")
 
     # Load data
-    dsl_dataset = load_json(PATH_DSL_DATASET) or []
-    regime_lists: Dict[str, List[dict]] = {}
-    regime_indices: Dict[str, Dict[str, dict]] = {}
-    for regime, filename in REGIME_FILE_MAP.items():
-        path = model_dir / filename
-        data_list = load_json(path) or []
-        regime_lists[regime] = data_list
-        regime_indices[regime] = index_list_by_id(data_list) if data_list else {}
-        if not data_list and not path.exists():
-            st.warning(f"Missing file for regime '{regime}': {path}", icon="⚠️")
+    dsl_dataset = resolve_dsl_dataset()
+    if not dsl_dataset:
+        st.warning(f"Could not load Mintaka DSL dataset from {PATH_DSL_DATASET} (or legacy path).", icon="⚠️")
+
+    regime_lists, regime_indices = load_regime_lists(model_slug, model_dir)
+    for regime, records in regime_lists.items():
+        if not records:
+            expected_path = model_dir / REGIME_FILE_MAP[regime]
+            if not expected_path.exists():
+                st.warning(
+                    f"No data for regime '{regime}' in {model_dir}. "
+                    "Ensure JSON outputs or mintaka_regimes*.jsonl are present.",
+                    icon="⚠️",
+                )
 
     cons_obj = load_json(PATH_EVAL_CONSISTENCY_OPEN_ENDED) or {}
     corr_obj = load_json(PATH_EVAL_CORRECTNESS) or {}
