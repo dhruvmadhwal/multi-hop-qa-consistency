@@ -7,7 +7,7 @@ import argparse
 import json
 import os
 from pathlib import Path
-from typing import Dict, Any, Iterable, Tuple
+from typing import Dict, Any, Iterable, Optional, Tuple
 
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -20,7 +20,15 @@ load_dotenv()  # Allow users to configure Vertex creds via .env
 BASE_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_DSL = BASE_DIR / "data/processed/mintaka/mintaka_dsl.json"
 DEFAULT_ANSWERS = BASE_DIR / "results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json"
-DEFAULT_OUTPUT = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
+EVAL_BASE_DIR = BASE_DIR / "results" / "evaluation" / "mintaka"
+
+REGIME_FILENAME_MAP = {
+    "open_ended": "mintaka_open_ended.json",
+    "assistive": "mintaka_assistive.json",
+    "sequential": "mintaka_sequential.json",
+    "model_generated": "mintaka_model_generated.json",
+}
+REGIME_CHOICES = sorted(REGIME_FILENAME_MAP.keys())
 
 # ─────────── Model configuration ───────────
 MODEL_NAME = os.environ.get("CORRECTNESS_MODEL_NAME", "google/gemini-2.5-flash")
@@ -142,7 +150,10 @@ def extract_prediction(answer_obj: Dict[str, Any]) -> str:
 
 
 def run_correctness_eval(
-    answers_path: Path, dsl_path: Path, output_path: Path, client: OpenAI
+    answers_path: Path,
+    dsl_path: Path,
+    output_path: Path,
+    client: OpenAI,
 ) -> Tuple[int, int]:
     """Evaluate Mintaka sequential answers against DSL gold answers."""
     print(f"Loading answers from {answers_path}")
@@ -251,6 +262,32 @@ def run_correctness_eval(
     return total_scored, total_correct
 
 
+def infer_model_slug(path: Path) -> Optional[str]:
+    """Infer the Mintaka model slug from a path under results/generation/mintaka."""
+    parts = path.parts
+    for idx in range(len(parts) - 3):
+        if parts[idx] == "results" and parts[idx + 1] == "generation" and parts[idx + 2] == "mintaka":
+            return parts[idx + 3]
+    return None
+
+
+def infer_regime_from_filename(path: Path) -> Optional[str]:
+    filename = path.name
+    for regime, regime_file in REGIME_FILENAME_MAP.items():
+        if filename == regime_file:
+            return regime
+    if filename.startswith("mintaka_") and filename.endswith(".json"):
+        token = filename[len("mintaka_") : -len(".json")]
+        if token in REGIME_CHOICES:
+            return token
+    return None
+
+
+def default_output_path(model_slug: str, regime: str) -> Path:
+    safe_regime = regime.replace("-", "_")
+    return EVAL_BASE_DIR / model_slug / f"mintaka_{safe_regime}_correctness.json"
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Evaluate Mintaka predictions against DSL gold answers using the Consistency correctness rubric."
@@ -273,16 +310,43 @@ def parse_args() -> argparse.Namespace:
         "-o",
         "--output",
         type=Path,
-        default=DEFAULT_OUTPUT,
-        help=f"Destination for correctness judgments (default: {DEFAULT_OUTPUT})",
+        default=None,
+        help="Destination for correctness judgments. "
+        "If omitted, derived as results/evaluation/mintaka/<model>/mintaka_<regime>_correctness.json.",
+    )
+    parser.add_argument(
+        "--model-slug",
+        type=str,
+        default=None,
+        help="Mintaka model slug (defaults to inference from the answers path).",
+    )
+    parser.add_argument(
+        "--regime",
+        type=str,
+        choices=REGIME_CHOICES,
+        default=None,
+        help="Generation regime represented by the answers file (defaults to inferring from filename).",
     )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    model_slug = args.model_slug or infer_model_slug(args.answers.resolve())
+    if not model_slug:
+        raise RuntimeError(
+            "Could not infer model slug from answers path. Specify --model-slug explicitly."
+        )
+    regime = args.regime or infer_regime_from_filename(args.answers)
+    if not regime:
+        raise RuntimeError(
+            "Could not determine generation regime from answers filename. "
+            "Use --regime to provide one of: {}".format(", ".join(REGIME_CHOICES))
+        )
+
+    output_path = args.output or default_output_path(model_slug, regime)
     client = build_vertex_client()
-    run_correctness_eval(args.answers, args.dsl, args.output, client)
+    run_correctness_eval(args.answers, args.dsl, output_path, client)
 
 
 if __name__ == "__main__":

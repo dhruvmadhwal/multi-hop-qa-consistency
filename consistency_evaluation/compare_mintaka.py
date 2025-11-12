@@ -1,13 +1,15 @@
+import argparse
 import json
 import os
 import sys
 import time
-import argparse
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
 from dotenv import load_dotenv
-from typing import Dict, List, Any, Optional
-from openai import OpenAI
 from google.auth import default
 import google.auth.transport.requests
+from openai import OpenAI
 
 load_dotenv()  # Load environment variables from .env if present
 
@@ -27,6 +29,16 @@ client = OpenAI(
     base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
     api_key=credentials.token
 )
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+EVAL_BASE_DIR = BASE_DIR / "results" / "evaluation" / "mintaka"
+REGIME_FILENAME_MAP = {
+    "open_ended": "mintaka_open_ended.json",
+    "assistive": "mintaka_assistive.json",
+    "sequential": "mintaka_sequential.json",
+    "model_generated": "mintaka_model_generated.json",
+}
+REGIME_CHOICES = sorted(REGIME_FILENAME_MAP.keys())
 
 def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Dict[str, Any]:
     """Compare two answers using the pairwise equivalence prompt."""
@@ -319,18 +331,49 @@ def save_comparison_results(results: List[Dict], output_file: str, equivalent_co
         'comparisons': results
     }
     
-    with open(output_file, 'w') as f:
+    output_path = Path(output_file)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open('w') as f:
         json.dump(output_data, f, indent=2)
     
     status = "Final" if is_final else "Checkpoint"
     print(f"{status} save: {total_count} comparisons, {equivalent_count} equivalent ({equivalence_rate:.1%})")
 
+def infer_model_slug(path: Path) -> Optional[str]:
+    parts = path.parts
+    for idx in range(len(parts) - 3):
+        if parts[idx] == "results" and parts[idx + 1] == "generation" and parts[idx + 2] == "mintaka":
+            return parts[idx + 3]
+    return None
+
+
+def infer_regime_from_filename(path: Path) -> Optional[str]:
+    filename = path.name
+    for regime, regime_file in REGIME_FILENAME_MAP.items():
+        if filename == regime_file:
+            return regime
+    if filename.startswith("mintaka_") and filename.endswith(".json"):
+        token = filename[len("mintaka_") : -len(".json")]
+        if token in REGIME_CHOICES:
+            return token
+    return None
+
+
+def default_output_path(model_slug: str, regime_a: str, regime_b: str) -> Path:
+    safe_a = regime_a.replace("-", "_")
+    safe_b = regime_b.replace("-", "_")
+    return EVAL_BASE_DIR / model_slug / f"mintaka_{safe_a}_vs_{safe_b}_consistency.json"
+
+
 def main():
     parser = argparse.ArgumentParser(description='Compare answers from two different models/settings')
     parser.add_argument('--file_a', '-a', required=True, help='First answers JSON file')
     parser.add_argument('--file_b', '-b', required=True, help='Second answers JSON file')
-    parser.add_argument('--output', '-o', required=True, help='Output JSON file for comparison results')
+    parser.add_argument('--output', '-o', help='Output JSON file for comparison results')
     parser.add_argument('--limit', '-l', type=int, help='Limit number of comparisons')
+    parser.add_argument('--model-slug', type=str, help='Mintaka model slug (inferred from --file_a if omitted)')
+    parser.add_argument('--regime-a', choices=REGIME_CHOICES, help='Regime name for --file_a (inferred if omitted)')
+    parser.add_argument('--regime-b', choices=REGIME_CHOICES, help='Regime name for --file_b (inferred if omitted)')
     
     args = parser.parse_args()
     
@@ -342,9 +385,24 @@ def main():
     if not os.path.exists(args.file_b):
         print(f"Error: File {args.file_b} does not exist")
         sys.exit(1)
+
+    model_slug = args.model_slug or infer_model_slug(Path(args.file_a).resolve())
+    if not model_slug:
+        raise RuntimeError(
+            "Could not infer model slug from --file_a. Specify --model-slug explicitly."
+        )
+    regime_a = args.regime_a or infer_regime_from_filename(Path(args.file_a))
+    regime_b = args.regime_b or infer_regime_from_filename(Path(args.file_b))
+    if not regime_a or not regime_b:
+        raise RuntimeError(
+            "Could not infer regimes from filenames. "
+            f"Provide --regime-a/--regime-b with one of: {', '.join(REGIME_CHOICES)}"
+        )
+
+    output_path = args.output or default_output_path(model_slug, regime_a, regime_b)
     
     # Run comparison
-    compare_answer_sets(args.file_a, args.file_b, args.output, args.limit)
+    compare_answer_sets(args.file_a, args.file_b, str(output_path), args.limit)
 
 if __name__ == "__main__":
     main()

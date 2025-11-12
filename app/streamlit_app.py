@@ -2,7 +2,7 @@ import json
 import os
 from collections import OrderedDict
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 import streamlit as st
 
@@ -16,8 +16,9 @@ DEFAULT_MODEL_SLUG = os.environ.get("MINTAKA_STREAMLIT_MODEL", "gemini-2.5-flash
 
 PATH_DSL_DATASET = BASE_DIR / "data/processed/mintaka/mintaka_dsl.json"
 LEGACY_DSL_PATH = BASE_DIR / "data/Mintaka/dsl/dsl-mintaka.json"
-PATH_EVAL_CONSISTENCY_OPEN_ENDED = BASE_DIR / "results/evaluation/mintaka_consistency_sequential_vs_open_ended.json"
-PATH_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
+EVAL_MINTAKA_DIR = RESULTS_DIR / "evaluation/mintaka"
+LEGACY_EVAL_CONSISTENCY = BASE_DIR / "results/evaluation/mintaka_consistency_sequential_vs_open_ended.json"
+LEGACY_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_sequential.json"
 
 REGIME_FILE_MAP = {
     "open_ended": "mintaka_open_ended.json",
@@ -117,44 +118,41 @@ def get_question_for_id(
 def gather_all_ids(
     dsl_idx: Dict[str, dict],
     model_payloads: Dict[str, dict],
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
+    cons_lookup: Optional[Dict[str, dict]],
+    corr_lookup: Optional[Dict[str, dict]],
 ) -> List[str]:
     ids = set()
     ids.update(dsl_idx.keys())
     for payload in model_payloads.values():
         for idx in payload.get("regime_indices", {}).values():
             ids.update(idx.keys())
-    if cons_obj and isinstance(cons_obj.get("comparisons"), list):
-        ids.update([c.get("id") for c in cons_obj["comparisons"] if c.get("id")])
-    if corr_obj and isinstance(corr_obj, dict):
-        ids.update([k for k in corr_obj.keys() if k and not str(k).startswith("_")])
+    if cons_lookup:
+        ids.update(cons_lookup.keys())
+    if corr_lookup:
+        ids.update([k for k in corr_lookup.keys() if k and not str(k).startswith("_")])
     return sorted([i for i in ids if i])
 
 
-def get_consistency_for_id(cons_obj: Optional[dict], qid: str) -> Optional[dict]:
-    if not cons_obj or not isinstance(cons_obj.get("comparisons"), list):
+def get_consistency_for_id(cons_lookup: Optional[Dict[str, dict]], qid: str) -> Optional[dict]:
+    if not cons_lookup:
         return None
-    # Build an index once and cache in session
-    if "_cons_idx" not in st.session_state:
-        st.session_state._cons_idx = {c.get("id"): c for c in cons_obj["comparisons"] if c.get("id")}
-    return st.session_state._cons_idx.get(qid)
+    return cons_lookup.get(qid)
 
 
-def get_correctness_for_id(corr_obj: Optional[dict], qid: str) -> Optional[dict]:
-    if not corr_obj or not isinstance(corr_obj, dict):
+def get_correctness_for_id(corr_lookup: Optional[Dict[str, dict]], qid: str) -> Optional[dict]:
+    if not corr_lookup:
         return None
     if qid.startswith("_"):
         return None
-    return corr_obj.get(qid)
+    return corr_lookup.get(qid)
 
 
 def sidebar_filters(
     all_ids: List[str],
     dsl_idx: Dict[str, dict],
     model_payloads: Dict[str, dict],
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
+    cons_lookup: Optional[Dict[str, dict]],
+    corr_lookup: Optional[Dict[str, dict]],
 ) -> Tuple[List[str], str, bool, bool, bool]:
     st.sidebar.header("Filters")
 
@@ -170,8 +168,8 @@ def sidebar_filters(
         if present_everywhere:
             if qid not in dsl_idx:
                 return False
-            cons_entry = get_consistency_for_id(cons_obj, qid)
-            corr_entry = get_correctness_for_id(corr_obj, qid)
+            cons_entry = get_consistency_for_id(cons_lookup, qid)
+            corr_entry = get_correctness_for_id(corr_lookup, qid)
             if cons_entry is None or corr_entry is None:
                 return False
             for payload in model_payloads.values():
@@ -187,13 +185,13 @@ def sidebar_filters(
 
         # Consistency
         if only_inconsistent:
-            c = get_consistency_for_id(cons_obj, qid)
+            c = get_consistency_for_id(cons_lookup, qid)
             if not c or c.get("equivalent") == 1:
                 return False
 
         # Correctness
         if only_incorrect:
-            k = get_correctness_for_id(corr_obj, qid)
+            k = get_correctness_for_id(corr_lookup, qid)
             if not k or k.get("correct") == 1:
                 return False
 
@@ -318,8 +316,8 @@ def gather_sequential_ids(regime_indices: Dict[str, Dict[str, dict]]) -> set:
 def compute_model_metrics(
     model_slug: str,
     payload: dict,
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
+    consistency_lookup: Dict[str, dict],
+    correctness_lookup: Dict[str, dict],
 ) -> dict:
     regime_indices: Dict[str, Dict[str, dict]] = payload.get("regime_indices", {})
     seq_ids = gather_sequential_ids(regime_indices)
@@ -330,7 +328,7 @@ def compute_model_metrics(
     equivalent = 0
     non_equivalent = 0
     for qid in comparison_ids:
-        cons = get_consistency_for_id(cons_obj, qid)
+        cons = consistency_lookup.get(qid) if consistency_lookup else None
         if cons is None:
             continue
         evaluated_comp += 1
@@ -344,7 +342,7 @@ def compute_model_metrics(
     corr_total = 0
     corr_correct = 0
     for qid in seq_ids:
-        corr = get_correctness_for_id(corr_obj, qid)
+        corr = correctness_lookup.get(qid) if correctness_lookup else None
         if corr is None:
             continue
         corr_total += 1
@@ -363,8 +361,13 @@ def compute_model_metrics(
     }
 
 
-def render_model_metrics(model_slug: str, payload: dict, cons_obj: Optional[dict], corr_obj: Optional[dict]) -> None:
-    metrics = compute_model_metrics(model_slug, payload, cons_obj, corr_obj)
+def render_model_metrics(
+    model_slug: str,
+    payload: dict,
+    consistency_lookup: Dict[str, dict],
+    correctness_lookup: Dict[str, dict],
+) -> None:
+    metrics = compute_model_metrics(model_slug, payload, consistency_lookup, correctness_lookup)
     col1, col2, col3, col4 = st.columns(4)
 
     total_display = (
@@ -402,11 +405,13 @@ def render_model_panel(
     qid: str,
     model_slug: str,
     payload: dict,
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
 ) -> None:
     st.caption(f"Model run: {model_slug}")
-    render_model_metrics(model_slug, payload, cons_obj, corr_obj)
+    correctness_regime, correctness_lookup = get_preferred_correctness(payload)
+    consistency_pair, consistency_bundle = get_preferred_consistency(payload)
+    consistency_lookup = consistency_bundle.get("records", {})
+
+    render_model_metrics(model_slug, payload, consistency_lookup, correctness_lookup)
     regime_indices: Dict[str, Dict[str, dict]] = payload.get("regime_indices", {})
     regime_entries = {name: idx.get(qid) for name, idx in regime_indices.items()}
 
@@ -447,23 +452,48 @@ def render_model_panel(
         for regime in sorted(extra_regimes):
             render_generic_regime_block(regime, regime_entries.get(regime))
 
+    render_model_evaluation_details(
+        qid,
+        correctness_lookup,
+        consistency_lookup,
+        correctness_regime=correctness_regime,
+        consistency_pair=consistency_pair,
+    )
 
-def render_evaluations_section(qid: str, cons_obj: Optional[dict], corr_obj: Optional[dict]) -> None:
+
+def render_model_evaluation_details(
+    qid: str,
+    correctness_lookup: Dict[str, dict],
+    consistency_lookup: Dict[str, dict],
+    correctness_regime: Optional[str] = None,
+    consistency_pair: Optional[Tuple[str, str]] = None,
+) -> None:
     st.markdown("**Evaluations**")
-    cons = get_consistency_for_id(cons_obj, qid)
-    corr = get_correctness_for_id(corr_obj, qid)
+    corr = get_correctness_for_id(correctness_lookup, qid) if correctness_lookup else None
+    cons = get_consistency_for_id(consistency_lookup, qid) if consistency_lookup else None
+
+    corr_label = (
+        f"{get_regime_title(correctness_regime)} correctness"
+        if correctness_regime and correctness_regime in REGIME_TITLES
+        else "Regime correctness"
+    )
+    if consistency_pair:
+        regime_a, regime_b = consistency_pair
+        cons_label = f"{get_regime_title(regime_a)} vs {get_regime_title(regime_b)}"
+    else:
+        cons_label = "Consistency"
 
     c1, c2 = st.columns(2)
     with c1:
         if corr is not None:
-            st.metric("Sequential correctness", value="✅" if corr.get("correct") == 1 else "❌")
+            st.metric(corr_label, value="✅" if corr.get("correct") == 1 else "❌")
         else:
-            st.metric("Sequential correctness", value="—")
+            st.metric(corr_label, value="—")
     with c2:
         if cons is not None:
-            st.metric("Seq vs Open-ended equivalent", value="✅" if cons.get("equivalent") == 1 else "❌")
+            st.metric(cons_label, value="✅" if cons.get("equivalent") == 1 else "❌")
         else:
-            st.metric("Seq vs Open-ended equivalent", value="—")
+            st.metric(cons_label, value="—")
 
     if corr is not None and corr.get("reasoning"):
         with st.expander("Correctness reasoning"):
@@ -483,8 +513,6 @@ def render_question_view(
     qid: str,
     dsl_idx: Dict[str, dict],
     model_payloads: Dict[str, dict],
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
 ):
     st.subheader(qid)
     question_sources = collect_question_sources(dsl_idx, model_payloads)
@@ -497,23 +525,19 @@ def render_question_view(
         st.info("No model runs selected.")
         return
 
-    render_model_tabs(qid, model_payloads, cons_obj, corr_obj)
-
-    render_evaluations_section(qid, cons_obj, corr_obj)
+    render_model_tabs(qid, model_payloads)
 
 
 def render_model_tabs(
     qid: str,
     model_payloads: Dict[str, dict],
-    cons_obj: Optional[dict],
-    corr_obj: Optional[dict],
 ) -> None:
     tab_slugs = list(model_payloads.keys())
     tab_labels = [f"Model: {slug}" for slug in tab_slugs]
     tabs = st.tabs(tab_labels)
     for tab, slug in zip(tabs, tab_slugs):
         with tab:
-            render_model_panel(qid, slug, model_payloads[slug], cons_obj, corr_obj)
+            render_model_panel(qid, slug, model_payloads[slug])
 
 
 def resolve_dsl_dataset() -> List[dict]:
@@ -564,6 +588,111 @@ def convert_regimes_from_jsonl(records: List[dict], model_slug: str) -> Dict[str
             regime_lists[canonical].append(entry)
 
     return regime_lists
+
+
+def parse_correctness_regime_from_name(filename: str) -> Optional[str]:
+    if not (filename.startswith("mintaka_") and filename.endswith("_correctness.json")):
+        return None
+    return filename[len("mintaka_") : -len("_correctness.json")]
+
+
+def parse_consistency_pair_from_name(filename: str) -> Optional[Tuple[str, str]]:
+    if not (filename.startswith("mintaka_") and filename.endswith("_consistency.json")):
+        return None
+    body = filename[len("mintaka_") : -len("_consistency.json")]
+    if "_vs_" not in body:
+        return None
+    regime_a, regime_b = body.split("_vs_", 1)
+    if not regime_a or not regime_b:
+        return None
+    return regime_a, regime_b
+
+
+def load_correctness_lookup(path: Path) -> Dict[str, dict]:
+    data = load_json(path) or {}
+    if isinstance(data, dict):
+        return {str(k): v for k, v in data.items() if isinstance(v, dict)}
+    return {}
+
+
+def load_consistency_bundle(path: Path) -> Dict[str, Any]:
+    data = load_json(path) or {}
+    comparisons = data.get("comparisons") or []
+    summary = data.get("summary") or {}
+    records = {str(item.get("id")): item for item in comparisons if item.get("id")}
+    return {"summary": summary, "records": records}
+
+
+def load_model_evaluations(model_slug: str) -> Dict[str, Any]:
+    eval_dir = EVAL_MINTAKA_DIR / model_slug
+    evaluations: Dict[str, Any] = {
+        "correctness": {},
+        "consistency": {},
+    }
+
+    if eval_dir.exists():
+        for path in eval_dir.glob("mintaka_*_correctness.json"):
+            regime = parse_correctness_regime_from_name(path.name)
+            if regime:
+                evaluations["correctness"][regime] = load_correctness_lookup(path)
+        for path in eval_dir.glob("mintaka_*_vs_*_consistency.json"):
+            pair = parse_consistency_pair_from_name(path.name)
+            if pair:
+                evaluations["consistency"][pair] = load_consistency_bundle(path)
+
+    if not evaluations["correctness"] and LEGACY_EVAL_CORRECTNESS.exists():
+        evaluations["correctness"]["sequential"] = load_correctness_lookup(LEGACY_EVAL_CORRECTNESS)
+
+    if not evaluations["consistency"] and LEGACY_EVAL_CONSISTENCY.exists():
+        evaluations["consistency"][("sequential", "open_ended")] = load_consistency_bundle(
+            LEGACY_EVAL_CONSISTENCY
+        )
+
+    return evaluations
+
+
+def aggregate_correctness_payloads(model_payloads: Dict[str, dict]) -> Dict[str, dict]:
+    combined: Dict[str, dict] = {}
+    for payload in model_payloads.values():
+        correctness = payload.get("evaluations", {}).get("correctness", {})
+        for lookup in correctness.values():
+            for qid, record in lookup.items():
+                prev = combined.get(qid)
+                if not prev or (prev.get("correct") == 1 and record.get("correct") == 0):
+                    combined[qid] = record
+    return combined
+
+
+def aggregate_consistency_payloads(model_payloads: Dict[str, dict]) -> Dict[str, dict]:
+    combined: Dict[str, dict] = {}
+    for payload in model_payloads.values():
+        consistency = payload.get("evaluations", {}).get("consistency", {})
+        for bundle in consistency.values():
+            records = bundle.get("records", {})
+            for qid, record in records.items():
+                combined.setdefault(qid, record)
+    return combined
+
+
+def get_preferred_correctness(payload: dict) -> Tuple[Optional[str], Dict[str, dict]]:
+    correctness = payload.get("evaluations", {}).get("correctness", {})
+    if not correctness:
+        return None, {}
+    if "sequential" in correctness:
+        return "sequential", correctness["sequential"]
+    regime, lookup = next(iter(correctness.items()))
+    return regime, lookup
+
+
+def get_preferred_consistency(payload: dict) -> Tuple[Optional[Tuple[str, str]], Dict[str, Any]]:
+    consistency = payload.get("evaluations", {}).get("consistency", {})
+    if not consistency:
+        return None, {"summary": {}, "records": {}}
+    for candidate in [("sequential", "open_ended"), ("open_ended", "sequential")]:
+        if candidate in consistency:
+            return candidate, consistency[candidate]
+    key, bundle = next(iter(consistency.items()))
+    return key, bundle
 
 
 def detect_regime_file_map(model_dir: Path) -> Dict[str, str]:
@@ -671,25 +800,26 @@ def main():
             "regime_lists": regime_lists,
             "regime_indices": regime_indices,
             "regime_files": regime_file_map,
+            "evaluations": load_model_evaluations(model_slug),
         }
         warn_missing_regimes(model_slug, model_dir, regime_lists, regime_file_map)
 
-    cons_obj = load_json(PATH_EVAL_CONSISTENCY_OPEN_ENDED) or {}
-    corr_obj = load_json(PATH_EVAL_CORRECTNESS) or {}
+    cons_lookup = aggregate_consistency_payloads(model_payloads)
+    corr_lookup = aggregate_correctness_payloads(model_payloads)
 
     # Indexes
     dsl_idx = index_dsl_by_id(dsl_dataset)
 
     # Filters
-    all_ids = gather_all_ids(dsl_idx, model_payloads, cons_obj, corr_obj)
-    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, model_payloads, cons_obj, corr_obj)
+    all_ids = gather_all_ids(dsl_idx, model_payloads, cons_lookup, corr_lookup)
+    filtered_ids, *_ = sidebar_filters(all_ids, dsl_idx, model_payloads, cons_lookup, corr_lookup)
 
     st.write(f"Showing {len(filtered_ids)} of {len(all_ids)} questions")
 
     # Selector + detail view
     selected_id = question_selector(filtered_ids, dsl_idx, model_payloads)
     if selected_id:
-        render_question_view(selected_id, dsl_idx, model_payloads, cons_obj, corr_obj)
+        render_question_view(selected_id, dsl_idx, model_payloads)
     else:
         st.info("No questions to display. Adjust filters or ensure files exist.")
 

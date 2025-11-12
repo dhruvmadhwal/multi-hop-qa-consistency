@@ -40,7 +40,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
 - models: `model_interface.py`
 - results
   - generation: `mintaka/<model>/mintaka_open_ended.json`, `mintaka/<model>/mintaka_sequential.json`
-  - evaluation: `mintaka_consistency_sequential_vs_open_ended.json`, `mintaka_correctness_sequential.json`
+  - evaluation: `mintaka/<model>/mintaka_<regime>_correctness.json`, `mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`
 - root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`
 
 The former `direct` regime has been renamed to `open_ended`, and the previous `intermediate` regime to `assistive` to align with their prompting styles.
@@ -161,20 +161,24 @@ Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemi
 
 ### Evaluation & DSL utilities
 
-Evaluate consistency between open-ended vs sequential:
+Evaluate consistency between two Mintaka regimes for the *same model* (this example compares sequential vs open-ended for Gemini):
 
 ```bash
-python consistency_evaluation/compare_mintaka.py
+python consistency_evaluation/compare_mintaka.py \
+  --file_a results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json \
+  --file_b results/generation/mintaka/gemini-2.5-flash/mintaka_open_ended.json
 ```
 
-Run correctness (string-eval) scoring for Mintaka sequential answers:
+Run correctness (string-eval) scoring for a specific regime (defaults derive the model slug/regime from `--answers`):
 
 ```bash
 python correctness_evaluation/mintaka_correctness.py \
   --answers results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json \
-  --dsl data/processed/mintaka/mintaka_dsl.json \
-  --output results/evaluation/mintaka_correctness_sequential.json
+  --dsl data/processed/mintaka/mintaka_dsl.json
 ```
+
+Both commands now write to `results/evaluation/mintaka/<model>/mintaka_<regime>_correctness.json`
+and `results/evaluation/mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`, respectively.
 
 DSL conversion for Mintaka (if re-generating):
 
