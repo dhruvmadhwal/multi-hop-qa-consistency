@@ -17,57 +17,34 @@ from dotenv import load_dotenv
 from typing import Dict, List, Any, Optional
 
 # Add the repository root to Python path to find the prompts module
-repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, repo_root)
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
 
 from prompts.musique.assistive_prompts import create_system_prompt as assist_create_system_prompt, create_user_prompt as assist_create_user_prompt
-from openai import OpenAI
-from google.auth import default
-import google.auth.transport.requests
 
-# HuggingFace imports (optional)
-try:
-    from transformers import AutoTokenizer, AutoModelForCausalLM
-    import torch
-    HF_AVAILABLE = True
-except ImportError:
-    HF_AVAILABLE = False
+# Import model interface
+sys.path.insert(0, os.path.join(REPO_ROOT, 'utils'))
+from model_interface import VertexModel, HFChatModel
 
 load_dotenv()  # Load environment variables from .env if present
 
 # Global variables for model backend
-client = None
-model = None
-tokenizer = None
+model_instance = None
 model_backend = None
 MODEL_NAME = None
 
 def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
-    """Setup Gemini client"""
-    global client, MODEL_NAME
-    location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-    project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-    cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-    if cred_path:
-        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
+    """Setup Gemini client using model interface"""
+    global model_instance, MODEL_NAME
     
-    credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-    auth_req = google.auth.transport.requests.Request()
-    credentials.refresh(auth_req)
-    
-    client = OpenAI(
-        base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-        api_key=credentials.token
-    )
     MODEL_NAME = model_name
+    model_instance = VertexModel(model_name=model_name)
     print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str):
-    """Setup HuggingFace model"""
-    global model, tokenizer
-    
-    if not HF_AVAILABLE:
-        raise ImportError("HuggingFace transformers not available. Install with: pip install transformers torch")
+    """Setup HuggingFace model using model interface"""
+    global model_instance, MODEL_NAME
     
     # Set CUDA device
     os.environ["CUDA_VISIBLE_DEVICES"] = cuda_device
@@ -75,164 +52,74 @@ def setup_huggingface(model_name: str, cuda_device: str):
     print(f"Loading HuggingFace model: {model_name}")
     print(f"Using CUDA device: {cuda_device}")
     
-    tokenizer = AutoTokenizer.from_pretrained(
-        model_name,
-        trust_remote_code=True,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
-    )
-    
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub"),
-        device_map="auto",
-        torch_dtype="auto",
-        trust_remote_code=True
-    )
+    cache_dir = os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
+    MODEL_NAME = model_name
+    model_instance = HFChatModel(model_name=model_name, cache_dir=cache_dir)
     
     print("HuggingFace model loaded successfully!")
 
-def clean_thinking_from_response(response: str) -> str:
-    """
-    Remove <think> tags from LLM response.
-    
-    Args:
-        response: Raw LLM response text
-        
-    Returns:
-        Cleaned response with <think> tags removed
-    """
-    import re
-    
-    # Remove <think> and <thinking> tags (case insensitive)
-    response = re.sub(r'<think>.*?</think>', '', response, flags=re.IGNORECASE | re.DOTALL)
-    response = re.sub(r'<thinking>.*?</thinking>', '', response, flags=re.IGNORECASE | re.DOTALL)
-    
-    # Clean up any extra whitespace left by tag removal
-    response = re.sub(r'\n\s*\n', '\n', response)  # Remove double newlines
-    response = response.strip()
-    
-    return response
-
-def generate_answer_gemini(dsl: str) -> str:
-    """Generate answer using DSL via Gemini with assistive approach."""
-    global client
-    # Use assistive prompt templates from prompts/musique
-    system_prompt = assist_create_system_prompt()
-    user_prompt = assist_create_user_prompt(dsl)
-    
-    try:
-        response = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
-            temperature=0.0,
-            top_p=0.95
-        )
-        
-        response_text = response.choices[0].message.content.strip()
-        
-        # Clean up thinking tags
-        cleaned_response = clean_thinking_from_response(response_text)
-        
-        return cleaned_response
-        
-    except Exception as e:
-        print(f"Error generating response: {e}")
-        return None
-
-def generate_answer_huggingface(dsl: str) -> str:
-    """Generate answer using DSL via HuggingFace model with assistive approach."""
-    global model, tokenizer
-    
-    if model is None or tokenizer is None:
-        raise Exception("HuggingFace model not loaded. Call setup_huggingface() first.")
-    
-    # Use assistive prompt templates from prompts/musique
-    system_prompt = assist_create_system_prompt()
-    user_prompt = assist_create_user_prompt(dsl)
-    
-    try:
-        # Format messages
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
-        
-        # Apply chat template
-        text = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True
-        )
-        
-        # Tokenize
-        inputs = tokenizer([text], return_tensors="pt")
-        device = next(model.parameters()).device
-        inputs = {k: v.to(device) for k, v in inputs.items()}
-        
-        # Generate
-        with torch.no_grad():
-            output_ids = model.generate(
-                **inputs,
-                max_new_tokens=2048,
-                temperature=0.0,
-                do_sample=False,
-                pad_token_id=tokenizer.eos_token_id
-            )
-        
-        # Decode response
-        generated = output_ids[0][len(inputs["input_ids"][0]):].tolist()
-        response_text = tokenizer.decode(generated, skip_special_tokens=True).strip()
-        
-        # Clean up thinking tags
-        cleaned_response = clean_thinking_from_response(response_text)
-        
-        return cleaned_response
-        
-    except Exception as e:
-        print(f"Error generating response: {e}")
-        return None
-
 def generate_answer(dsl: str) -> str:
-    """Generate answer using the configured backend"""
-    global model_backend
+    """Generate answer using model interface with assistive approach."""
+    global model_instance, MODEL_NAME
     
-    if model_backend == "gemini":
-        return generate_answer_gemini(dsl)
-    elif model_backend == "huggingface":
-        return generate_answer_huggingface(dsl)
-    else:
-        raise ValueError(f"Unknown model backend: {model_backend}")
+    if model_instance is None:
+        return None
+    
+    # Use assistive prompt templates from prompts/musique
+    system_prompt = assist_create_system_prompt()
+    user_prompt = assist_create_user_prompt(dsl)
+    
+    try:
+        response_text = model_instance.generate_answer(
+            question=user_prompt,
+            system=system_prompt,
+            temperature=0.0,
+            top_p=0.95,
+            top_k=64,
+            max_new_tokens=2048
+        )
+        
+        return response_text
+        
+    except Exception as e:
+        print(f"Error generating response: {e}")
+        return None
 
 def parse_response(response_text: str) -> Dict[str, Any]:
-    """Parse the JSON output from intermediate_answers section."""
+    """Parse the JSON output - expects entire response to be a single valid JSON object."""
     if not response_text:
         return {"error": "empty_response"}
     
     try:
-        # Find intermediate_answers: section and extract JSON
-        lines = response_text.strip().split('\n')
-        json_lines = []
-        capturing = False
+        # Clean the response text
+        cleaned_text = response_text.strip()
         
-        for line in lines:
-            if line.strip().startswith('intermediate_answers:'):
-                capturing = True
-                continue
-            elif capturing and line.strip():
-                json_lines.append(line)
+        # Check for markdown code block markers and extract JSON
+        if '```' in cleaned_text:
+            # Extract content between triple backticks
+            lines = cleaned_text.split('\n')
+            json_lines = []
+            in_code_block = False
+            
+            for line in lines:
+                if line.strip().startswith('```'):
+                    # Toggle code block state, skip the marker line
+                    in_code_block = not in_code_block
+                    continue
+                elif in_code_block:
+                    json_lines.append(line)
+            
+            if json_lines:
+                cleaned_text = '\n'.join(json_lines)
         
-        if json_lines:
-            json_text = '\n'.join(json_lines)
-            json_text = json_text.replace('True', 'true').replace('False', 'false')
-            return json.loads(json_text)
+        # Handle Python-style boolean values
+        cleaned_text = cleaned_text.replace('True', 'true').replace('False', 'false')
         
-        return {"error": "no_json_found"}
+        # Parse as JSON
+        return json.loads(cleaned_text)
         
-    except json.JSONDecodeError:
-        return {"error": "json_parse_failed"}
+    except json.JSONDecodeError as e:
+        return {"error": f"json_parse_failed: {str(e)}"}
     except Exception as e:
         return {"error": str(e)}
 
@@ -352,11 +239,8 @@ def main():
                     # Mark as successful if we got valid results
                     success = bool(intermediate_answers) and 'error' not in intermediate_answers
                     
-                    # Get model name based on backend
-                    if model_backend == "gemini":
-                        model_name = MODEL_NAME
-                    else:
-                        model_name = os.path.basename(model.config._name_or_path)
+                    # Get model name
+                    model_name = MODEL_NAME
                     
                     results.append({
                         'id': item.get('id', f'item_{start_index + i}'),
@@ -376,11 +260,8 @@ def main():
                     
                 else:
                     print(f"Failed to parse response for {item.get('id', f'item_{i}')}")
-                    # Get model name based on backend
-                    if model_backend == "gemini":
-                        model_name = MODEL_NAME
-                    else:
-                        model_name = os.path.basename(model.config._name_or_path)
+                    # Get model name
+                    model_name = MODEL_NAME
                     # Store failed result
                     results.append({
                         'id': item.get('id', f'item_{start_index + i}'),
@@ -399,11 +280,8 @@ def main():
                     })
             else:
                 print(f"Failed to generate response for {item.get('id', f'item_{i}')}")
-                # Get model name based on backend
-                if model_backend == "gemini":
-                    model_name = MODEL_NAME
-                else:
-                    model_name = os.path.basename(model.config._name_or_path)
+                # Get model name
+                model_name = MODEL_NAME
                 # Store failed result
                 results.append({
                     'id': item.get('id', f'item_{start_index + i}'),
@@ -423,11 +301,8 @@ def main():
                 
         except Exception as e:
             print(f"Exception while processing {item.get('id', f'item_{i}')}: {e}")
-            # Get model name based on backend
-            if model_backend == "gemini":
-                model_name = MODEL_NAME
-            else:
-                model_name = os.path.basename(model.config._name_or_path)
+            # Get model name
+            model_name = MODEL_NAME
             # Store failed result with exception details
             results.append({
                 'id': item.get('id', f'item_{start_index + i}'),

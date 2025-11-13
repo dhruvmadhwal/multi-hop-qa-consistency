@@ -328,14 +328,29 @@ class GeminiVertexModel(BaseModel):
 
 
 class HFChatModel(BaseModel):
-    def __init__(self, model_name: str):
+    def __init__(self, model_name: str, cache_dir: Optional[str] = None):
         if not HF_AVAILABLE:
             raise ImportError("Transformers not available. Install transformers + torch.")
         self.model_name = model_name
-        self.tokenizer = AutoModelForCausalLM if False else AutoTokenizer.from_pretrained(model_name)
+        
+        # Use cache_dir from env if not provided
+        if cache_dir is None:
+            cache_dir = os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
+        
+        self.tokenizer = AutoTokenizer.from_pretrained(
+            model_name,
+            trust_remote_code=True,
+            cache_dir=cache_dir
+        )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
-        load_args: dict[str, Any] = {"torch_dtype": torch.bfloat16, "device_map": "auto"}
+        
+        load_args: dict[str, Any] = {
+            "torch_dtype": torch.bfloat16,
+            "device_map": "auto",
+            "trust_remote_code": True,
+            "cache_dir": cache_dir
+        }
         try:
             load_args["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
         except Exception:
@@ -354,24 +369,71 @@ class HFChatModel(BaseModel):
             return prefix + user
 
     def generate_answer(self, question: str, **kwargs) -> str:
+        """Generate answer using HuggingFace model.
+        
+        Args:
+            question: The question/prompt text (can be user message only)
+            **kwargs: Optional parameters
+                - system: System prompt/instructions
+                - temperature: Sampling temperature (default: 0.0)
+                - top_p: Nucleus sampling parameter (default: 0.95)
+                - top_k: Top-k sampling parameter (default: 64)
+                - max_new_tokens: Maximum tokens to generate (default: 512)
+        """
         system = kwargs.get("system")
-        temperature = max(0.01, min(kwargs.get("temperature", 0.2), 1.0))
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
+        max_new_tokens = kwargs.get("max_new_tokens", 512)
+        
+        # Apply chat template with system prompt if provided
         prompt = self.apply_chat_template(question, system)
         inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+        
+        # Ensure temperature is valid (slightly above 0 for stability)
+        if temperature <= 0.0:
+            temperature = 0.01
+        temperature = max(0.01, min(temperature, 1.0))
+        
         gen_kwargs = {
-            "max_new_tokens": kwargs.get("max_new_tokens", 256),
+            "max_new_tokens": max_new_tokens,
             "repetition_penalty": kwargs.get("repetition_penalty", 1.2),
             "pad_token_id": self.tokenizer.eos_token_id,
             "eos_token_id": self.tokenizer.eos_token_id,
             "temperature": temperature,
-            "do_sample": temperature > 0.0,
-            "top_p": kwargs.get("top_p", 0.9),
-            "top_k": kwargs.get("top_k", 50),
+            "do_sample": temperature > 0.01,
+            "top_p": top_p,
+            "top_k": top_k,
         }
-        outputs = self.model.generate(**inputs, **gen_kwargs)
-        text = self.tokenizer.decode(outputs[0], skip_special_tokens=True)
+        
+        try:
+            outputs = self.model.generate(**inputs, **gen_kwargs)
+        except RuntimeError as e:
+            if "CUDA error" in str(e) or "out of memory" in str(e).lower():
+                print(f"⚠️  CUDA error, attempting recovery...")
+                import torch
+                torch.cuda.empty_cache()
+                try:
+                    # Retry with reduced batch or no sampling
+                    gen_kwargs["do_sample"] = False
+                    outputs = self.model.generate(**inputs, **gen_kwargs)
+                except RuntimeError as e2:
+                    print(f"⚠️  HuggingFace generation error: {e2}")
+                    return "Error: Unable to generate answer"
+            else:
+                raise e
+        
+        # Decode and extract only the generated portion
+        generated_ids = outputs[0][len(inputs["input_ids"][0]):]
+        text = self.tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
+        
+        # Clean thinking tags if present
+        import re
+        text = re.sub(r'<think>.*?</think>\s*', '', text, flags=re.DOTALL)
+        text = re.sub(r'<thinking>.*?</thinking>\s*', '', text, flags=re.DOTALL)
+        text = re.sub(r'\n\s*\n', '\n', text)
+        
         return text.strip()
-
 
 class VLLMModel(BaseModel):
     """Wrapper that talks to a vLLM OpenAI-compatible server."""
@@ -506,6 +568,125 @@ def get_model(model_choice: str, model_name: Optional[str] = None) -> BaseModel:
         }[mc]
         return HFChatModel(name)
     raise ValueError(f"Unknown model_choice: {model_choice}")
+
+
+class VertexModel(BaseModel):
+    def __init__(self, model_name: str = "google/gemini-2.5-flash", max_retries: int = 3):
+        from google.auth import default
+        from google.auth.transport.requests import Request
+
+        self.model_name = model_name
+        self._request = Request()
+        self.max_retries = max(1, max_retries)
+        location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
+        project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
+        if not project_id:
+            raise RuntimeError("Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT for GeminiVertexModel.")
+        cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+        if cred_path:
+            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
+        credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        self.credentials = credentials
+        self.base_url = f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi"
+        self.client = None
+        self._refresh_client()
+
+    def _refresh_client(self) -> None:
+        self.credentials.refresh(self._request)
+        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token)
+
+    def _ensure_client(self) -> None:
+        if not self.credentials.valid or self.credentials.expired:
+            self._refresh_client()
+
+    def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
+        if "messages" in kwargs and kwargs["messages"]:
+            return kwargs["messages"]
+
+        system_prompt = kwargs.get("system")
+        user_content = kwargs.get("user") or question
+
+        messages: List[Dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": user_content})
+        return messages
+
+    @staticmethod
+    def _extract_text(message: Any) -> str:
+        if not message:
+            return ""
+        content = getattr(message, "content", "")
+        if isinstance(content, list):
+            parts: List[str] = []
+            for item in content:
+                if isinstance(item, dict):
+                    parts.append(item.get("text", "") or "")
+                else:
+                    text = getattr(item, "text", None)
+                    parts.append(text or str(item))
+            return "".join(parts).strip()
+        if isinstance(content, str):
+            return content.strip()
+        return str(content or "").strip()
+
+    def generate_answer(self, question: str, **kwargs) -> str:
+        """Generate answer using Gemini Vertex AI.
+        
+        Args:
+            question: The question/prompt text (can be user message only)
+            **kwargs: Optional parameters
+                - system: System prompt/instructions
+                - temperature: Sampling temperature (default: 0.0)
+                - top_p: Nucleus sampling parameter (default: 0.95)
+                - top_k: Top-k sampling parameter (default: 64)
+                - max_new_tokens: Maximum tokens to generate (default: 512)
+        """
+        last_error: Optional[Exception] = None
+        text: str = ""
+        
+        # Extract parameters with defaults
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
+        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 512))
+        
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                self._ensure_client()
+                messages = self._build_messages(question, kwargs)
+
+                # Build extra_body with top_k
+                extra_body = {}
+                if top_k is not None:
+                    extra_body["top_k"] = top_k
+
+                response = self.client.chat.completions.create(
+                    model=self.model_name,
+                    messages=messages,
+                    temperature=max(0.0, temperature),
+                    top_p=top_p,
+                    max_tokens=max_tokens,
+                    stop=kwargs.get("stop"),
+                    extra_body=extra_body if extra_body else None,
+                )
+                message = response.choices[0].message if response.choices else None
+                text = self._extract_text(message)
+                if text:
+                    # Clean thinking tags if present
+                    import re
+                    text = re.sub(r'<think>.*?</think>\s*', '', text, flags=re.DOTALL)
+                    text = re.sub(r'<thinking>.*?</thinking>\s*', '', text, flags=re.DOTALL)
+                    text = re.sub(r'\n\s*\n', '\n', text)
+                    return text.strip()
+                print(f"⚠️  Gemini empty response (attempt {attempt}/{self.max_retries}). Retrying...")
+            except Exception as exc:
+                last_error = exc
+                print(f"⚠️  Gemini API error (attempt {attempt}/{self.max_retries}): {exc}")
+                self._refresh_client()
+        if last_error:
+            print(f"⚠️  Gemini exhausted retries: {last_error}")
+        return text
 
 
 # Backwards compatibility alias for modules that expect GeminiModel

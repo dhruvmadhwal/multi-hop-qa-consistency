@@ -15,10 +15,10 @@ def open_ended_examples() -> List[Dict[str, str]]:
             "q": "Which river flows through the capital of the country where the Great Pyramid of Giza is located?",
             "answer": "Nile",
         },
-        {
-            "q": "In which county is the city that borders the capital of the state where Fort Sumter is located across the Congaree River?",
-            "answer": "Lexington County; Lexington County",
-        },
+        # {
+        #     "q": "In which county is the city that borders the capital of the state where Fort Sumter is located across the Congaree River?",
+        #     "answer": "Lexington County; Lexington County",
+        # },
         {
             "q": "Which is older: the founder of Amazon or the founder of Facebook?",
             "answer": "Jeff Bezos",

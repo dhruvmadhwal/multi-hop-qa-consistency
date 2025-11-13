@@ -25,24 +25,15 @@ from prompts.musique.incremental_prompts import (
     create_subquestion_system_prompt,
     create_aggregation_system_prompt,
 )
-from openai import OpenAI
-from google.auth import default
-import google.auth.transport.requests
 
-# HuggingFace imports (optional)
-try:
-    from transformers import AutoTokenizer, AutoModelForCausalLM
-    import torch
-    HF_AVAILABLE = True
-except ImportError:
-    HF_AVAILABLE = False
+# Import model interface
+sys.path.insert(0, os.path.join(REPO_ROOT, 'utils'))
+from model_interface import VertexModel, HFChatModel
 
 load_dotenv()  # Load environment variables from .env if present
 
 # Global variables for model backend
-client = None
-model = None
-tokenizer = None
+model_instance = None
 model_backend = None
 MODEL_NAME = None
 
@@ -51,31 +42,16 @@ TEMPERATURE = 0.0
 TOP_P = 0.95
 
 def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
-    """Setup Gemini client"""
-    global client, MODEL_NAME
-    location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-    project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-    cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-    if cred_path:
-        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
+    """Setup Gemini client using model interface"""
+    global model_instance, MODEL_NAME
     
-    credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-    auth_req = google.auth.transport.requests.Request()
-    credentials.refresh(auth_req)
-    
-    client = OpenAI(
-        base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-        api_key=credentials.token
-    )
     MODEL_NAME = model_name
+    model_instance = VertexModel(model_name=model_name)
     print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str):
-    """Setup HuggingFace model"""
-    global model, tokenizer, MODEL_NAME
-    
-    if not HF_AVAILABLE:
-        raise ImportError("HuggingFace transformers not available. Install with: pip install transformers torch")
+    """Setup HuggingFace model using model interface"""
+    global model_instance, MODEL_NAME
     
     # Set CUDA device
     os.environ["CUDA_VISIBLE_DEVICES"] = cuda_device
@@ -83,21 +59,10 @@ def setup_huggingface(model_name: str, cuda_device: str):
     print(f"Loading HuggingFace model: {model_name}")
     print(f"Using CUDA device: {cuda_device}")
     
-    tokenizer = AutoTokenizer.from_pretrained(
-        model_name,
-        trust_remote_code=True,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
-    )
-    
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub"),
-        device_map="auto",
-        torch_dtype="auto",
-        trust_remote_code=True
-    )
-    
+    cache_dir = os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
     MODEL_NAME = model_name
+    model_instance = HFChatModel(model_name=model_name, cache_dir=cache_dir)
+    
     print("HuggingFace model loaded successfully!")
 
 # ────────────────────────────────────────────────────────────
@@ -189,7 +154,7 @@ def split_multiple_answers(answer_text: str) -> List[str]:
     answers = [ans.strip() for ans in answer_text.split(';') if ans.strip()]
     
     # Guardrail: Check if number of answers exceeds limit
-    if len(answers) > 10:
+    if len(answers) > 12:
         raise ValueError(f"Too many answers found: {len(answers)} answers (limit: 10). Answers: {answers[:3]}...")
     
     return answers
@@ -213,71 +178,43 @@ def join_multiple_answers(answers: List[str]) -> str:
 # ────────────────────────────────────────────────────────────
 
 def call_gemini_api(user_prompt: str, system_prompt: str) -> str:
-    """Call Gemini using OpenAI client pointing to Vertex AI."""
-    global client
+    """Call Gemini using model interface."""
+    global model_instance
+    
     try:
-        response = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
+        response_text = model_instance.generate_answer(
+            question=user_prompt,
+            system=system_prompt,
             temperature=TEMPERATURE,
-            top_p=TOP_P
+            top_p=TOP_P,
+            top_k=64
         )
-        raw_response = response.choices[0].message.content.strip()
-        cleaned_response = clean_thinking_from_response(raw_response)
-        return cleaned_response
+        return response_text
+        
     except Exception as e:
-        print(f"Error calling Gemini: {e}")
-        time.sleep(1)
+        print(f"API Error: {e}")
         return "Error: Unable to generate answer"
 
 def call_huggingface_api(user_prompt: str, system_prompt: str) -> str:
-    """Call HuggingFace model for generation."""
-    global model, tokenizer
+    """Call HuggingFace model using model interface."""
+    global model_instance
     
-    if model is None or tokenizer is None:
-        raise Exception("HuggingFace model not loaded. Call setup_huggingface() first.")
+    if model_instance is None:
+        return "Error: HuggingFace model not loaded"
     
     try:
-        # Format messages
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
-        
-        # Apply chat template
-        text = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True
+        response_text = model_instance.generate_answer(
+            question=user_prompt,
+            system=system_prompt,
+            temperature=TEMPERATURE,
+            top_p=TOP_P,
+            top_k=64,
+            max_new_tokens=512
         )
-        
-        # Tokenize
-        inputs = tokenizer([text], return_tensors="pt")
-        device = next(model.parameters()).device
-        inputs = {k: v.to(device) for k, v in inputs.items()}
-        
-        # Generate
-        with torch.no_grad():
-            output_ids = model.generate(
-                **inputs,
-                max_new_tokens=2048,
-                temperature=TEMPERATURE if TEMPERATURE > 0 else 0.01,  # Avoid 0.0
-                do_sample=TEMPERATURE > 0,
-                pad_token_id=tokenizer.eos_token_id
-            )
-        
-        # Decode response
-        generated = output_ids[0][len(inputs["input_ids"][0]):].tolist()
-        raw_response = tokenizer.decode(generated, skip_special_tokens=True).strip()
-        cleaned_response = clean_thinking_from_response(raw_response)
-        return cleaned_response
+        return response_text
         
     except Exception as e:
-        print(f"Error calling HuggingFace model: {e}")
-        time.sleep(1)
+        print(f"HuggingFace Error: {e}")
         return "Error: Unable to generate answer"
 
 def call_gemini(user_prompt: str, system_prompt: str) -> str:
@@ -299,30 +236,6 @@ def call_gemini(user_prompt: str, system_prompt: str) -> str:
         return call_huggingface_api(user_prompt, system_prompt)
     else:
         raise ValueError(f"Unknown model backend: {model_backend}")
-
-
-def clean_thinking_from_response(response: str) -> str:
-    """
-    Remove <think> tags from LLM response.
-    
-    Args:
-        response: Raw LLM response text
-        
-    Returns:
-        Cleaned response with <think> tags removed
-    """
-    import re
-    
-    # Remove <think> and <thinking> tags (case insensitive)
-    response = re.sub(r'<think>.*?</think>', '', response, flags=re.IGNORECASE | re.DOTALL)
-    response = re.sub(r'<thinking>.*?</thinking>', '', response, flags=re.IGNORECASE | re.DOTALL)
-    
-    # Clean up any extra whitespace left by tag removal
-    response = re.sub(r'\n\s*\n', '\n', response)  # Remove double newlines
-    response = response.strip()
-    
-    return response
-
 
 # ────────────────────────────────────────────────────────────
 # SEQUENTIAL EXECUTION LOGIC WITH MULTIPLE ANSWERS
@@ -359,7 +272,8 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
             'final_answer': 'Error: No steps in DSL',
             'final_explanation': '',
             'intermediate_answers': {},
-            'qa_chain': []
+            'qa_chain': [],
+            'raw_response': ''
         }
 
 

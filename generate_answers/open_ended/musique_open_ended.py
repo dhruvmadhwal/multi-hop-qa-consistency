@@ -15,54 +15,36 @@ import argparse
 import re
 from dotenv import load_dotenv
 from typing import Dict, List, Any, Optional
-from prompts.musique.open_ended_prompts import create_prompt as oe_create_prompt, create_user_prompt as oe_create_user_prompt
-from openai import OpenAI
-from google.auth import default
-import google.auth.transport.requests
 
-# HuggingFace imports (optional)
-try:
-    from transformers import AutoTokenizer, AutoModelForCausalLM
-    import torch
-    HF_AVAILABLE = True
-except ImportError:
-    HF_AVAILABLE = False
+# Add repo root to path
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from prompts.musique.open_ended_prompts import create_prompt as oe_create_prompt, create_user_prompt as oe_create_user_prompt
+
+# Import model interface
+sys.path.insert(0, os.path.join(REPO_ROOT, 'utils'))
+from model_interface import VertexModel, HFChatModel
 
 load_dotenv()  # Load environment variables from .env if present
 
 # Global variables for model backend
-client = None
-model = None
-tokenizer = None
+model_instance = None
 model_backend = None
 MODEL_NAME = None
 
 def setup_gemini(model_name: str = "google/gemini-2.5-flash"):
-    """Setup Gemini client"""
-    global client, MODEL_NAME
-    location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-    project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-    cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-    if cred_path:
-        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
+    """Setup Gemini client using model interface"""
+    global model_instance, MODEL_NAME
     
-    credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-    auth_req = google.auth.transport.requests.Request()
-    credentials.refresh(auth_req)
-    
-    client = OpenAI(
-        base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-        api_key=credentials.token
-    )
     MODEL_NAME = model_name
+    model_instance = VertexModel(model_name=model_name)
     print(f"Gemini client initialized with model: {model_name}")
 
 def setup_huggingface(model_name: str, cuda_device: str = "0"):
-    """Setup HuggingFace model"""
-    global model, tokenizer
-    
-    if not HF_AVAILABLE:
-        raise ImportError("HuggingFace transformers not available. Install with: pip install transformers torch")
+    """Setup HuggingFace model using model interface"""
+    global model_instance, MODEL_NAME
     
     # Set CUDA device
     os.environ["CUDA_VISIBLE_DEVICES"] = cuda_device
@@ -70,50 +52,34 @@ def setup_huggingface(model_name: str, cuda_device: str = "0"):
     print(f"Loading HuggingFace model: {model_name}")
     print(f"Using CUDA device: {cuda_device}")
     
-    tokenizer = AutoTokenizer.from_pretrained(
-        model_name,
-        trust_remote_code=True,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
-    )
-    
-    model = AutoModelForCausalLM.from_pretrained(
-        model_name,
-        cache_dir=os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub"),
-        device_map="auto",
-        torch_dtype="auto",
-        trust_remote_code=True
-    )
+    cache_dir = os.environ.get("HF_CACHE_DIR", "/mnt/shared/shared_hf_home/hub")
+    MODEL_NAME = model_name
+    model_instance = HFChatModel(model_name=model_name, cache_dir=cache_dir)
     
     print("HuggingFace model loaded successfully!")
 
 def create_system_prompt(reference_date: str = "2022-10-04") -> str:
     return oe_create_prompt(reference_date)
 
-def clean_thinking_from_response(response_text: str) -> str:
-    """Remove thinking tags and their content from response"""
-    response_text = re.sub(r'<think>.*?</think>\s*', '', response_text, flags=re.DOTALL)
-    response_text = re.sub(r'<thinking>.*?</thinking>\s*', '', response_text, flags=re.DOTALL)
-    response_text = re.sub(r'\n\s*\n', '\n', response_text)
-    return response_text.strip()
-
-def generate_answer_gemini(question: str) -> Dict[str, str]:
-    """Generate open-ended answer for a question using Gemini."""
-    global client
+def generate_answer(question: str) -> Dict[str, str]:
+    """Generate open-ended answer using model interface."""
+    global model_instance, MODEL_NAME
+    
+    if model_instance is None:
+        return None
+    
     system_prompt = create_system_prompt()
+    user_prompt = oe_create_user_prompt(question)
     
     try:
-        response = client.chat.completions.create(
-            model=MODEL_NAME,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": oe_create_user_prompt(question)}
-            ],
+        response_text = model_instance.generate_answer(
+            question=user_prompt,
+            system=system_prompt,
             temperature=0.0,
-            top_p=0.95
+            top_p=0.95,
+            top_k=64,
+            max_new_tokens=2048
         )
-        
-        response_text = response.choices[0].message.content.strip()
-        response_text = clean_thinking_from_response(response_text)
         
         # Extract answer after "answer:" line  
         answer = ""
@@ -138,85 +104,6 @@ def generate_answer_gemini(question: str) -> Dict[str, str]:
         print(f"Error: {e}")
         time.sleep(1)  # Rate limiting
         return None
-
-def generate_answer_huggingface(question: str) -> Dict[str, str]:
-    """Generate open-ended answer for a question using HuggingFace model."""
-    global model, tokenizer
-    
-    if model is None or tokenizer is None:
-        raise Exception("HuggingFace model not loaded. Call setup_huggingface() first.")
-    
-    system_prompt = create_system_prompt()
-    user_prompt = oe_create_user_prompt(question)
-    
-    try:
-        # Format messages
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
-        
-        # Apply chat template
-        text = tokenizer.apply_chat_template(
-            messages,
-            tokenize=False,
-            add_generation_prompt=True
-        )
-        
-        # Tokenize
-        inputs = tokenizer([text], return_tensors="pt")
-        device = next(model.parameters()).device
-        inputs = {k: v.to(device) for k, v in inputs.items()}
-        
-        # Generate
-        with torch.no_grad():
-            output_ids = model.generate(
-                **inputs,
-                max_new_tokens=2048,
-                temperature=0.0,
-                do_sample=False,
-                pad_token_id=tokenizer.eos_token_id
-            )
-        
-        # Decode response
-        generated = output_ids[0][len(inputs["input_ids"][0]):].tolist()
-        response_text = tokenizer.decode(generated, skip_special_tokens=True).strip()
-        response_text = clean_thinking_from_response(response_text)
-        
-        # Extract answer after "answer:" line
-        answer = ""
-        for line in response_text.split('\n'):
-            line = line.strip()
-            if line.lower().startswith('answer:'):
-                answer = line.split(':', 1)[1].strip() if ':' in line else ""
-                break
-        
-        # Fallback to last line if no "answer:" found
-        if not answer:
-            lines = [line.strip() for line in response_text.split('\n') if line.strip()]
-            answer = lines[-1] if lines else ""
-        
-        return {
-            "answer": answer.strip(),
-            "raw_response": response_text,
-            "model": os.path.basename(model.config._name_or_path)
-        }
-        
-    except Exception as e:
-        print(f"Error: {e}")
-        time.sleep(1)
-        return None
-
-def generate_answer(question: str) -> Dict[str, str]:
-    """Generate answer using the configured backend"""
-    global model_backend
-    
-    if model_backend == "gemini":
-        return generate_answer_gemini(question)
-    elif model_backend == "huggingface":
-        return generate_answer_huggingface(question)
-    else:
-        raise ValueError(f"Unknown model backend: {model_backend}")
 
 def save_results(results, output_file, is_final=False):
     """Save results to file with proper formatting"""
