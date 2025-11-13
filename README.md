@@ -34,6 +34,7 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
 - consistency_evaluation: `compare_mintaka.py`
 - consistency_evaluation helpers: `run_mintaka_consistency.py`
 - correctness_evaluation: `mintaka_correctness.py`
+- correctness_evaluation helpers: `run_mintaka_correctness.py`
 - createDsl: `convert_mintaka_to_dsl.py`
 - data/Mintaka
   - dsl: `dsl-mintaka.json`
@@ -183,6 +184,13 @@ Run correctness (string-eval) scoring for a specific regime (defaults derive the
 python correctness_evaluation/mintaka_correctness.py \
   --answers results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json \
   --dsl data/processed/mintaka/mintaka_dsl.json
+```
+
+Or score every available regime for a model in one pass:
+
+```bash
+python correctness_evaluation/run_mintaka_correctness.py \
+  --model gemini-2.5-flash
 ```
 
 Both commands now write to `results/evaluation/mintaka/<model>/mintaka_<regime>_correctness.json`
