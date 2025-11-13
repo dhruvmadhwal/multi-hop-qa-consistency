@@ -236,35 +236,95 @@ class GemmaModel(BaseModel):
 
 
 class GeminiVertexModel(BaseModel):
-    def __init__(self, model_name: str = "google/gemini-2.5-flash"):
+    def __init__(self, model_name: str = "google/gemini-2.5-flash", max_retries: int = 3):
         from google.auth import default
         from google.auth.transport.requests import Request
+
         self.model_name = model_name
+        self._request = Request()
+        self.max_retries = max(1, max_retries)
         location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
         project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
+        if not project_id:
+            raise RuntimeError("Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT for GeminiVertexModel.")
         cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
         if cred_path:
             os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
         credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-        credentials.refresh(Request())
-        self.client = openai.OpenAI(
-            base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-            api_key=credentials.token
-        )
+        self.credentials = credentials
+        self.base_url = f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi"
+        self.client = None
+        self._refresh_client()
+
+    def _refresh_client(self) -> None:
+        self.credentials.refresh(self._request)
+        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token)
+
+    def _ensure_client(self) -> None:
+        if not self.credentials.valid or self.credentials.expired:
+            self._refresh_client()
+
+    def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
+        if "messages" in kwargs and kwargs["messages"]:
+            return kwargs["messages"]
+
+        system_prompt = kwargs.get("system")
+        user_content = kwargs.get("user") or question
+
+        messages: List[Dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": user_content})
+        return messages
+
+    @staticmethod
+    def _extract_text(message: Any) -> str:
+        if not message:
+            return ""
+        content = getattr(message, "content", "")
+        if isinstance(content, list):
+            parts: List[str] = []
+            for item in content:
+                if isinstance(item, dict):
+                    parts.append(item.get("text", "") or "")
+                else:
+                    text = getattr(item, "text", None)
+                    parts.append(text or str(item))
+            return "".join(parts).strip()
+        if isinstance(content, str):
+            return content.strip()
+        return str(content or "").strip()
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.3)
-        try:
-            response = self.client.chat.completions.create(
-                model=self.model_name,
-                messages=[{"role": "user", "content": question}],
-                temperature=temperature,
-                top_p=0.95
-            )
-            return response.choices[0].message.content.strip()
-        except Exception as e:
-            print(f"⚠️  Gemini API error: {e}")
-            return f"Unable to generate answer: {str(e)}"
+        last_error: Optional[Exception] = None
+        text: str = ""
+        for attempt in range(1, self.max_retries + 1):
+            try:
+                self._ensure_client()
+                temperature = max(0.0, kwargs.get("temperature", 0.2))
+                max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 512))
+                messages = self._build_messages(question, kwargs)
+
+                response = self.client.chat.completions.create(
+                    model=self.model_name,
+                    messages=messages,
+                    temperature=max(0.01, min(temperature, 1.0)),
+                    top_p=kwargs.get("top_p", 0.95),
+                    max_tokens=max_tokens,
+                    stop=kwargs.get("stop"),
+                )
+                message = response.choices[0].message if response.choices else None
+                text = self._extract_text(message)
+                if text:
+                    return text
+                print(f"⚠️  Gemini empty response (attempt {attempt}/{self.max_retries}). Retrying...")
+            except Exception as exc:
+                last_error = exc
+                print(f"⚠️  Gemini API error (attempt {attempt}/{self.max_retries}): {exc}")
+                self._refresh_client()
+        if last_error:
+            print(f"⚠️  Gemini exhausted retries: {last_error}")
+        return text
 
 
 class HFChatModel(BaseModel):
@@ -446,3 +506,7 @@ def get_model(model_choice: str, model_name: Optional[str] = None) -> BaseModel:
         }[mc]
         return HFChatModel(name)
     raise ValueError(f"Unknown model_choice: {model_choice}")
+
+
+# Backwards compatibility alias for modules that expect GeminiModel
+GeminiModel = GeminiVertexModel

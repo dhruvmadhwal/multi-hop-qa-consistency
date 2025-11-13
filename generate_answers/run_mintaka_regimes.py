@@ -24,7 +24,7 @@ if str(REPO_ROOT) not in sys.path:
 from prompts.mintaka import open_ended_prompts as oe_prompts
 from prompts.mintaka import assistive_prompts
 from prompts.mintaka import incremental_prompts
-from utils.model_interface import VLLMModel
+from utils.model_interface import BaseModel, GeminiVertexModel, VLLMModel
 from utils.vllm_server import launch_vllm_server
 
 try:
@@ -36,6 +36,13 @@ except ImportError as exc:  # pragma: no cover
 TOP_P = 0.95
 TOP_K = 64
 TEMPERATURE = 0.0
+
+GEMINI_MODEL_CHOICES = {
+    "gemini",
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-pro",
+}
 
 
 def strip_think_tags(text: str) -> str:
@@ -178,7 +185,7 @@ def write_generation_file(path: Path, records: List[Dict[str, object]]) -> None:
         json.dump(records, f, indent=2)
 
 
-def run_open_ended(model: VLLMModel, question: str) -> Dict[str, object]:
+def run_open_ended(model: BaseModel, question: str) -> Dict[str, object]:
     system_prompt = oe_prompts.create_prompt(reference_date="2022-10-04")
     user_prompt = oe_prompts.create_user_prompt(question)
     raw = model.generate_answer(
@@ -198,7 +205,7 @@ def run_open_ended(model: VLLMModel, question: str) -> Dict[str, object]:
     }
 
 
-def run_assistive(model: VLLMModel, dsl: str) -> Dict[str, object]:
+def run_assistive(model: BaseModel, dsl: str) -> Dict[str, object]:
     system_prompt = assistive_prompts.create_system_prompt(reference_date="2022-10-04")
     user_prompt = assistive_prompts.create_user_prompt(dsl)
     raw = model.generate_answer(
@@ -219,7 +226,7 @@ def run_assistive(model: VLLMModel, dsl: str) -> Dict[str, object]:
     }
 
 
-def run_incremental(model: VLLMModel, question: str, dsl: str) -> Dict[str, object]:
+def run_incremental(model: BaseModel, question: str, dsl: str) -> Dict[str, object]:
     steps = parse_dsl(dsl)
     if not steps:
         return {
@@ -437,7 +444,9 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
 
     print(f"Loaded {len(examples)} Mintaka examples from {args.dataset_file}")
     print(f"Selected model preset: {args.model_choice}")
-    if launching_server:
+    if getattr(args, "use_vertex", False):
+        print("Using Vertex AI endpoint for Gemini model.")
+    elif launching_server:
         print(f"Using locally launched vLLM server at {args.vllm_base_url}")
         if args.tensor_parallel_size > 1:
             print(f"vLLM tensor parallel size: {args.tensor_parallel_size}")
@@ -445,21 +454,24 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
             print(f"vLLM max model length: {args.vllm_max_model_len}")
         if args.vllm_gpu_mem_utilization:
             print(f"vLLM gpu memory utilization: {args.vllm_gpu_mem_utilization}")
-    else:
+    elif not args.use_vertex:
         print(f"Connecting to vLLM server at {args.vllm_base_url}")
         if args.tensor_parallel_size != 1:
             print("Note: tensor_parallel_size is ignored when connecting to an external vLLM server.")
-    print(f"vLLM model: {args.model_name}")
+    print(f"Model: {args.model_name}")
     print(f"Output file: {args.output}")
 
     regime_dir = REPO_ROOT / "results" / "generation" / "mintaka" / model_slug
 
-    model = VLLMModel(
-        model_name=args.model_name,
-        tensor_parallel_size=args.tensor_parallel_size,
-        base_url=args.vllm_base_url,
-        api_key=args.vllm_api_key,
-    )
+    if getattr(args, "use_vertex", False):
+        model: BaseModel = GeminiVertexModel(model_name=args.model_name)
+    else:
+        model = VLLMModel(
+            model_name=args.model_name,
+            tensor_parallel_size=args.tensor_parallel_size,
+            base_url=args.vllm_base_url,
+            api_key=args.vllm_api_key,
+        )
 
     selfask_agent = SelfAskAgent(
         model,
@@ -478,6 +490,14 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
     assistive_records: List[Dict[str, object]] = []
     sequential_records: List[Dict[str, object]] = []
     model_generated_records: List[Dict[str, object]] = []
+
+    checkpoint_interval = 10
+
+    def flush_partial():
+        write_generation_file(regime_dir / "mintaka_open_ended.json", open_ended_records)
+        write_generation_file(regime_dir / "mintaka_assistive.json", assistive_records)
+        write_generation_file(regime_dir / "mintaka_sequential.json", sequential_records)
+        write_generation_file(regime_dir / "mintaka_model_generated.json", model_generated_records)
 
     for idx, example in enumerate(examples, start=1):
         question = str(example.get("question", "")).strip()
@@ -583,6 +603,9 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
         with args.output.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
 
+        if idx % checkpoint_interval == 0:
+            flush_partial()
+
     print(f"\nSaved {len(output_records)} evaluation records to {args.output}")
     write_generation_file(regime_dir / "mintaka_open_ended.json", open_ended_records)
     write_generation_file(regime_dir / "mintaka_assistive.json", assistive_records)
@@ -615,7 +638,11 @@ def main() -> None:
         # Preserve user input for slugging when using a fully custom model name
         args.model_choice = args.model_choice or "custom"
 
-    if args.vllm_api_key is None:
+    args.use_vertex = normalized_choice in GEMINI_MODEL_CHOICES
+    if args.use_vertex:
+        args.no_launch_vllm_server = True
+
+    if args.vllm_api_key is None and not args.use_vertex:
         args.vllm_api_key = os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
     if args.vllm_max_model_len is None:
         model_lower = args.model_name.lower()
@@ -626,7 +653,7 @@ def main() -> None:
     if args.vllm_gpu_mem_utilization is None:
         args.vllm_gpu_mem_utilization = 0.8
 
-    launching_server = not args.no_launch_vllm_server
+    launching_server = not (args.no_launch_vllm_server or args.use_vertex)
     if launching_server:
         args.vllm_base_url = f"http://{args.vllm_host}:{args.vllm_port}/v1"
         extra_args = shlex.split(args.vllm_extra_args) if args.vllm_extra_args else None
