@@ -69,10 +69,43 @@ def default_output_path(model_name: str) -> Path:
 def create_system_prompt(reference_date: str = "2022-10-04") -> str:
     return oe_create_prompt(reference_date)
 
+
+def strip_think_tags(text: str) -> str:
+    """Remove <think> traces for parity with regimes pipeline."""
+    if not text:
+        return text
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"</?think>", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.strip()
+
+
+def parse_open_ended_response(text: str) -> Dict[str, str]:
+    """Extract answer/explanation sections from the model response."""
+    answer, explanation, section = "", "", None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.lower().startswith("answer:"):
+            section = "answer"
+            answer = line.split(":", 1)[1].strip()
+        elif line.lower().startswith("explanation:"):
+            section = "explanation"
+            explanation = line.split(":", 1)[1].strip()
+        elif section == "answer" and line:
+            answer = f"{answer} {line}".strip()
+        elif section == "explanation" and line:
+            explanation = f"{explanation} {line}".strip()
+    if not answer:
+        answer = text.strip()
+    return {
+        "answer": answer.strip(),
+        "explanation": explanation.strip(),
+    }
+
+
 def generate_answer(question: str) -> Dict[str, str]:
     """Generate answer for a question using Gemini."""
     system_prompt = create_system_prompt()
-    
+
     try:
         response = client.chat.completions.create(
             model=MODEL_NAME,
@@ -83,39 +116,17 @@ def generate_answer(question: str) -> Dict[str, str]:
             temperature=0.0,
             top_p=0.95,
         )
-        
+
         response_text = response.choices[0].message.content.strip()
-        
-        # Parse the response to extract answer and explanation
-        answer = ""
-        explanation = ""
-        
-        lines = response_text.split('\n')
-        current_section = None
-        
-        for line in lines:
-            line = line.strip()
-            if line.lower().startswith('answer:'):
-                current_section = 'answer'
-                answer = line.split(':', 1)[1].strip() if ':' in line else ""
-            elif line.lower().startswith('explanation:'):
-                current_section = 'explanation'
-                explanation = line.split(':', 1)[1].strip() if ':' in line else ""
-            elif current_section == 'answer' and line:
-                answer += " " + line if answer else line
-            elif current_section == 'explanation' and line:
-                explanation += " " + line if explanation else line
-        
-        return {
-            "answer": answer.strip(),
-            "explanation": explanation.strip(),
-            "model": MODEL_NAME,
-        }
-        
+        cleaned = strip_think_tags(response_text)
+        parsed = parse_open_ended_response(cleaned)
+        parsed["raw_completion"] = cleaned
+        return parsed
+
     except Exception as e:
         print(f"Error: {e}")
         time.sleep(1)  # Rate limiting
-        return None
+        return {}
 
 def save_results(results, output_file, is_final=False):
     """Save results to file with proper formatting"""
@@ -201,36 +212,28 @@ def main():
         
         # Generate answer
         response = generate_answer(question)
+        answer_text = (response.get('answer') or '').strip()
+        record = {
+            'id': item_id,
+            'question': question,
+            'expected_answer': expected_answer,
+            'answer': answer_text,
+            'raw_response': response.get('raw_completion', ''),
+            'success': bool(answer_text),
+            'model': MODEL_NAME,
+            'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+        }
+        results.append(record)
+        processed_ids.add(item_id)
         
-        if response and response.get('answer'):
-            result = {
-                'id': item_id,
-                'question': question,
-                'expected_answer': expected_answer,
-                'answer': response['answer'],
-                'explanation': response['explanation'],
-                'model': 'gemini-2.5-flash',
-                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
-            }
-            
-            # Include any additional fields from the original item
-            for key in item:
-                if key not in ['id', 'question', 'answer']:
-                    result[key] = item[key]
-            
-            results.append(result)
-            processed_ids.add(item_id)
-            
-            print(f"Generated answer: {response['answer']}")
-            print(f"Expected answer: {expected_answer}")
-            print("-" * 80)
-            
-            # Save every 10 items
-            if processed_count % 10 == 0:
-                save_results(results, output_path)
-        else:
-            print(f"Failed to generate response for {item_id}")
+        print(f"Generated answer: {answer_text}")
+        print(f"Expected answer: {expected_answer}")
+        print("-" * 80)
         
+        # Save every 10 items
+        if processed_count % 10 == 0:
+            save_results(results, output_path)
+
         # Add a small delay to avoid rate limiting
         time.sleep(0.5)
     
@@ -238,7 +241,7 @@ def main():
     save_results(results, output_path, is_final=True)
     
     # Print summary
-    success_count = len(results)
+    success_count = sum(1 for r in results if r.get('success'))
     success_rate = (success_count / total_to_process) * 100 if total_to_process > 0 else 0
     
     print("\n" + "=" * 80)

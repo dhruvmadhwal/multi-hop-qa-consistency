@@ -287,7 +287,8 @@ def execute_dsl_sequential(dsl: str, top_level_question: str) -> Dict[str, Any]:
         qa_chain.append({
             'question': resolved_question,
             'answer': answer,
-            'variable': var_name
+            'variable': var_name,
+            'multi_answer': False
         })
 
         # Small delay to avoid rate limits
@@ -432,17 +433,31 @@ def main():
                     answer_keys.sort(key=lambda x: int(x.split('_')[1]))
                     final_answer = result['intermediate_answers'][answer_keys[-1]]
 
-            # Store result (MATCH intermediate structure exactly)
+            steps = parse_dsl(item['dsl'])
+            intermediate_questions = [template for _, template in steps]
+            intermediate_answers_dict = result['intermediate_answers']
+            ordered_answers = [intermediate_answers_dict.get(var, "") for var, _ in steps] if steps else list(intermediate_answers_dict.values())
+            qa_chain_entries = [
+                {
+                    'question': entry.get('question', ''),
+                    'answer': entry.get('answer', ''),
+                    'variable': entry.get('variable'),
+                    'multi_answer': bool(entry.get('multi_answer', False))
+                }
+                for entry in result['qa_chain']
+            ]
             results.append({
                 'id': item['id'],
                 'question': item['question'],
                 'dsl': item['dsl'],
                 'final_answer': final_answer,
                 'explanation': result['final_explanation'],
-                'intermediate_answers': result['intermediate_answers'],
-                'qa_chain': result['qa_chain'],  # Additional field for sequential approach
+                'intermediate_answers': ordered_answers,
+                'qa_chain': qa_chain_entries,
+                'success': bool(final_answer),
                 'model': MODEL_NAME,
-                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S')
+                'timestamp': time.strftime('%Y-%m-%d %H:%M:%S'),
+                'intermediate_questions': intermediate_questions
             })
             processed_count += 1
 

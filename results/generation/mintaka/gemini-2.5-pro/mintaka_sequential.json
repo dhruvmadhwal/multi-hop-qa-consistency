@@ -1,0 +1,2578 @@
+[
+  {
+    "id": "6a3369b8",
+    "question": "How old was George W Bush's father when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who is the father of George W. Bush?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when he died?\", answer_1=answer_1)",
+    "final_answer": "94",
+    "explanation": "The provided reasoning identifies George W. Bush's father as George H. W. Bush and then states he was 94 when he died.",
+    "intermediate_answers": [
+      "George H. W. Bush",
+      "94"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the father of George W. Bush?",
+        "answer": "George H. W. Bush",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was George H. W. Bush when he died?",
+        "answer": "94",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:10:13",
+    "intermediate_questions": [
+      "Who is the father of George W. Bush?",
+      "How old was {answer_1} when he died?"
+    ]
+  },
+  {
+    "id": "eda78dda",
+    "question": "How old is the lead singer of Aerosmith?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead singer of Aerosmith?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "74",
+    "explanation": "The reasoning chain first identifies the lead singer of Aerosmith and then provides his age.",
+    "intermediate_answers": [
+      "Steven Tyler",
+      "74"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the lead singer of Aerosmith?",
+        "answer": "Steven Tyler",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Steven Tyler?",
+        "answer": "74",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:10:40",
+    "intermediate_questions": [
+      "Who is the lead singer of Aerosmith?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "c20af019",
+    "question": "When was the director of Titanic born?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the movie 'Titanic'?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1954-08-16",
+    "explanation": "The",
+    "intermediate_answers": [
+      "James Cameron",
+      "1954-08-16"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who directed the movie 'Titanic'?",
+        "answer": "James Cameron",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was James Cameron born?",
+        "answer": "1954-08-16",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:11:11",
+    "intermediate_questions": [
+      "Who directed the movie 'Titanic'?",
+      "When was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "6b65199c",
+    "question": "What is the date of birth of the first president of India?",
+    "dsl": "answer_1: str = qa_model(\"Who was the first president of India?\")\nanswer_2: str = qa_model(\"What is the date of birth of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "1884-12-03",
+    "explanation": "The reasoning chain first identifies the first president of India as Rajendra Prasad and then provides his date of birth.",
+    "intermediate_answers": [
+      "Rajendra Prasad",
+      "1884-12-03"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the first president of India?",
+        "answer": "Rajendra Prasad",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the date of birth of Rajendra Prasad?",
+        "answer": "1884-12-03",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:11:37",
+    "intermediate_questions": [
+      "Who was the first president of India?",
+      "What is the date of birth of {answer_1}?"
+    ]
+  },
+  {
+    "id": "1c572c13",
+    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
+    "dsl": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
+    "final_answer": "Neil O'Donnell",
+    "explanation": "The reasoning chain directly answers the question.",
+    "intermediate_answers": [
+      "Neil O'Donnell"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
+        "answer": "Neil O'Donnell",
+        "variable": "answer_1",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:12:16",
+    "intermediate_questions": [
+      "Which quarterback had the most passing yards in Super Bowl XXX?"
+    ]
+  },
+  {
+    "id": "bd1c9600",
+    "question": "Who is the love interest of Luigi's twin brother?",
+    "dsl": "answer_1: str = qa_model(\"Who is Luigi's twin brother?\")\nanswer_2: str = qa_model(\"Who is the love interest of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Princess Peach",
+    "explanation": "The reasoning chain first identifies Luigi's twin brother as Mario, and then states that Mario's love interest is Princess Peach.",
+    "intermediate_answers": [
+      "Mario",
+      "Princess Peach"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is Luigi's twin brother?",
+        "answer": "Mario",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the love interest of Mario?",
+        "answer": "Princess Peach",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:12:55",
+    "intermediate_questions": [
+      "Who is Luigi's twin brother?",
+      "Who is the love interest of {answer_1}?"
+    ]
+  },
+  {
+    "id": "b4aadf92",
+    "question": "What was the home city of the author of The Trial?",
+    "dsl": "answer_1: str = qa_model(\"Who is the author of the book 'The Trial'?\")\nanswer_2: str = qa_model(\"What was the home city of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Prague",
+    "explanation": "The reasoning chain first identifies the author of 'The Trial' as Franz Kafka and then identifies his home city as Prague.",
+    "intermediate_answers": [
+      "Franz Kafka",
+      "Prague"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the author of the book 'The Trial'?",
+        "answer": "Franz Kafka",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What was the home city of Franz Kafka?",
+        "answer": "Prague",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:13:25",
+    "intermediate_questions": [
+      "Who is the author of the book 'The Trial'?",
+      "What was the home city of {answer_1}?"
+    ]
+  },
+  {
+    "id": "7e554842",
+    "question": "How long did the longest serving mayor serve in New York?",
+    "dsl": "answer_1: str = qa_model(\"Who was the longest serving mayor of New York City?\")\nanswer_2: str = qa_model(\"How long did {answer_1} serve as mayor of New York?\", answer_1=answer_1)",
+    "final_answer": "12 years",
+    "explanation": "The reasoning chain identifies the four longest-serving mayors of New York City and states that each served for 12 years.",
+    "intermediate_answers": [
+      "Fiorello La Guardia; Robert F. Wagner Jr.; Ed Koch; Michael Bloomberg",
+      "12 years; 12 years; 12 years; 12 years"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the longest serving mayor of New York City?",
+        "answer": "Fiorello La Guardia; Robert F. Wagner Jr.; Ed Koch; Michael Bloomberg",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How long did Fiorello La Guardia; Robert F. Wagner Jr.; Ed Koch; Michael Bloomberg serve as mayor of New York?",
+        "answer": "12 years; 12 years; 12 years; 12 years",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:14:03",
+    "intermediate_questions": [
+      "Who was the longest serving mayor of New York City?",
+      "How long did {answer_1} serve as mayor of New York?"
+    ]
+  },
+  {
+    "id": "9a123681",
+    "question": "When was the fifth game in the original Mega Man series released in the U.S.?",
+    "dsl": "answer_1: str = qa_model(\"What is the fifth game in the original Mega Man series?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released in the U.S.?\", answer_1=answer_1)",
+    "final_answer": "1992-12",
+    "explanation": "The reasoning chain first identifies the fifth game in the original Mega Man series as \"Mega Man 5\" and then provides its U.S. release date.",
+    "intermediate_answers": [
+      "Mega Man 5",
+      "1992-12"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the fifth game in the original Mega Man series?",
+        "answer": "Mega Man 5",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was 'Mega Man 5' released in the U.S.?",
+        "answer": "1992-12",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:14:39",
+    "intermediate_questions": [
+      "What is the fifth game in the original Mega Man series?",
+      "When was '{answer_1}' released in the U.S.?"
+    ]
+  },
+  {
+    "id": "3c79e320",
+    "question": "What is the name of the kingdom that the love interest to Luigi's younger brother rules over?",
+    "dsl": "answer_1: str = qa_model(\"Who is Luigi's brother?\")\nanswer_2: str = qa_model(\"Who is the love interest of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What kingdom does {answer_2} rule over?\", answer_2=answer_2)",
+    "final_answer": "Mushroom Kingdom",
+    "explanation": "The reasoning chain establishes that Luigi's brother is",
+    "intermediate_answers": [
+      "Mario",
+      "Princess Peach",
+      "Mushroom Kingdom"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is Luigi's brother?",
+        "answer": "Mario",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the love interest of Mario?",
+        "answer": "Princess Peach",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "What kingdom does Princess Peach rule over?",
+        "answer": "Mushroom Kingdom",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:15:15",
+    "intermediate_questions": [
+      "Who is Luigi's brother?",
+      "Who is the love interest of {answer_1}?",
+      "What kingdom does {answer_2} rule over?"
+    ]
+  },
+  {
+    "id": "c11196a0",
+    "question": "Who played Dr Gonzo in the movie based on Fear and Loathing in Las Vegas?",
+    "dsl": "answer_1: str = qa_model(\"What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?\")\nanswer_2: str = qa_model(\"Who played Dr Gonzo in the movie '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Benicio del Toro",
+    "explanation": "The reasoning chain first identifies the film adaptation of the book and then identifies the actor who played Dr. Gonzo in that film.",
+    "intermediate_answers": [
+      "Fear and Loathing in Las Vegas",
+      "Benicio del Toro"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?",
+        "answer": "Fear and Loathing in Las Vegas",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who played Dr Gonzo in the movie 'Fear and Loathing in Las Vegas'?",
+        "answer": "Benicio del Toro",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:15:44",
+    "intermediate_questions": [
+      "What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?",
+      "Who played Dr Gonzo in the movie '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "168f5d6c",
+    "question": "What is Tifa Lockheart's childhood friend's first weapon called?",
+    "dsl": "answer_1: str = qa_model(\"Who is Tifa Lockhart's childhood friend?\")\nanswer_2: str = qa_model(\"What is {answer_1}'s first weapon?\", answer_1=answer_1)",
+    "final_answer": "Buster Sword",
+    "explanation": "The reasoning chain first identifies Tifa Lockhart's childhood friend as Cloud Strife and then identifies Cloud Strife's first weapon as the Buster Sword.",
+    "intermediate_answers": [
+      "Cloud Strife",
+      "Buster Sword"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is Tifa Lockhart's childhood friend?",
+        "answer": "Cloud Strife",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is Cloud Strife's first weapon?",
+        "answer": "Buster Sword",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:16:19",
+    "intermediate_questions": [
+      "Who is Tifa Lockhart's childhood friend?",
+      "What is {answer_1}'s first weapon?"
+    ]
+  },
+  {
+    "id": "0016e212",
+    "question": "When was the guitarist of Aerosmith born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the guitarist of Aerosmith?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1950-09-10; 1952-0",
+    "explanation": "",
+    "intermediate_answers": [
+      "Joe Perry; Brad Whitford",
+      "1950-09-10; 1952-02-23"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the guitarist of Aerosmith?",
+        "answer": "Joe Perry; Brad Whitford",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was Joe Perry; Brad Whitford born?",
+        "answer": "1950-09-10; 1952-02-23",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:17:02",
+    "intermediate_questions": [
+      "Who is the guitarist of Aerosmith?",
+      "When was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "3823137d",
+    "question": "What is the name of the dead river that flows through the capital city of India?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital city of India?\")\nanswer_2: str = qa_model(\"What is the name of the dead river that flows through {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Yamuna River",
+    "explanation": "The reasoning chain first identifies the capital of India as New Delhi and then names the dead river that flows through that city.",
+    "intermediate_answers": [
+      "New Delhi",
+      "Yamuna River"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the capital city of India?",
+        "answer": "New Delhi",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the name of the dead river that flows through New Delhi?",
+        "answer": "Yamuna River",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:17:35",
+    "intermediate_questions": [
+      "What is the capital city of India?",
+      "What is the name of the dead river that flows through {answer_1}?"
+    ]
+  },
+  {
+    "id": "f1a5e729",
+    "question": "How many kids does the lead actress of Emma have?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead actress in the movie 'Emma'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "0",
+    "explanation": "The provided reasoning identifies the lead actress of 'Emma' as Anya Taylor-Joy and then states the number of children she has.",
+    "intermediate_answers": [
+      "Anya Taylor-Joy",
+      "0"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the lead actress in the movie 'Emma'?",
+        "answer": "Anya Taylor-Joy",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How many children does Anya Taylor-Joy have?",
+        "answer": "0",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:18:14",
+    "intermediate_questions": [
+      "Who is the lead actress in the movie 'Emma'?",
+      "How many children does {answer_1} have?"
+    ]
+  },
+  {
+    "id": "afc0cfc2",
+    "question": "Who was the head coach of the team that won the NBA Championship in 2020?",
+    "dsl": "answer_1: str = qa_model(\"Which team won the 2020 NBA Championship?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} in 2020?\", answer_1=answer_1)",
+    "final_answer": "Frank Vogel",
+    "explanation": "The reasoning chain first identifies the Los Angeles Lakers as the 2020 NBA Champions and then names their head coach.",
+    "intermediate_answers": [
+      "Los Angeles Lakers",
+      "Frank Vogel"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which team won the 2020 NBA Championship?",
+        "answer": "Los Angeles Lakers",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the head coach of the Los Angeles Lakers in 2020?",
+        "answer": "Frank Vogel",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:18:44",
+    "intermediate_questions": [
+      "Which team won the 2020 NBA Championship?",
+      "Who was the head coach of the {answer_1} in 2020?"
+    ]
+  },
+  {
+    "id": "bde0f41a",
+    "question": "What party did the president belong to who intervened in the Korean War?",
+    "dsl": "answer_1: str = qa_model(\"Which US president intervened in the Korean War?\")\nanswer_2: str = qa_model(\"What political party did {answer_1} belong to?\", answer_1=answer_1)",
+    "final_answer": "Democratic Party",
+    "explanation": "The reasoning chain first identifies the US president who intervened in the Korean War as Harry S. Truman and then states his political party.",
+    "intermediate_answers": [
+      "Harry S. Truman",
+      "Democratic Party"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which US president intervened in the Korean War?",
+        "answer": "Harry S. Truman",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What political party did Harry S. Truman belong to?",
+        "answer": "Democratic Party",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:19:15",
+    "intermediate_questions": [
+      "Which US president intervened in the Korean War?",
+      "What political party did {answer_1} belong to?"
+    ]
+  },
+  {
+    "id": "d9a7bed4",
+    "question": "In what year did the novelization for the first Star Wars prequel release?",
+    "dsl": "answer_1: str = qa_model(\"What is the first Star Wars prequel movie?\")\nanswer_2: str = qa_model(\"In what year was the novelization for the movie '{answer_1}' released?\", answer_1=answer_1)",
+    "final_answer": "1999",
+    "explanation": "The reasoning chain first identifies the first Star Wars prequel movie and then finds the release year of its corresponding novelization.",
+    "intermediate_answers": [
+      "Star Wars: Episode I \u2013 The Phantom Menace",
+      "1999"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the first Star Wars prequel movie?",
+        "answer": "Star Wars: Episode I \u2013 The Phantom Menace",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In what year was the novelization for the movie 'Star Wars: Episode I \u2013 The Phantom Menace' released?",
+        "answer": "1999",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:19:46",
+    "intermediate_questions": [
+      "What is the first Star Wars prequel movie?",
+      "In what year was the novelization for the movie '{answer_1}' released?"
+    ]
+  },
+  {
+    "id": "c18486eb",
+    "question": "What is the name of the U.S. state with the biggest volcano?",
+    "dsl": "answer_1: str = qa_model(\"What is the biggest volcano in the U.S.?\")\nanswer_2: str = qa_model(\"In which U.S. state is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Hawaii",
+    "explanation": "The reasoning chain first identifies the largest volcano in the U.S. (Mauna Loa) and then determines the state in which it is located (Hawaii).",
+    "intermediate_answers": [
+      "Mauna Loa",
+      "Hawaii"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the biggest volcano in the U.S.?",
+        "answer": "Mauna Loa",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In which U.S. state is Mauna Loa located?",
+        "answer": "Hawaii",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:20:34",
+    "intermediate_questions": [
+      "What is the biggest volcano in the U.S.?",
+      "In which U.S. state is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "ed23da84",
+    "question": "When did the author who wrote Oliver Twist die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the book 'Oliver Twist'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "1870-06-09",
+    "explanation": "The reasoning chain first identifies the author of 'Oliver Twist' as Charles Dickens and then provides his date of death.",
+    "intermediate_answers": [
+      "Charles Dickens",
+      "1870-06-09"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who wrote the book 'Oliver Twist'?",
+        "answer": "Charles Dickens",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Charles Dickens die?",
+        "answer": "1870-06-09",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:21:02",
+    "intermediate_questions": [
+      "Who wrote the book 'Oliver Twist'?",
+      "When did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "6a65e36f",
+    "question": "Who was the point guard of the team that won the NBA Finals in 2008?",
+    "dsl": "answer_1: str = qa_model(\"Which team won the 2008 NBA Finals?\")\nanswer_2: str = qa_model(\"Who was the point guard for the {answer_1} in 2008?\", answer_1=answer_1)",
+    "final_answer": "Rajon Rondo",
+    "explanation": "The reasoning chain first identifies the Boston Celtics as the 2008 NBA Finals winner and then names Rajon Rondo as their point guard.",
+    "intermediate_answers": [
+      "Boston Celtics",
+      "Rajon Rondo"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which team won the 2008 NBA Finals?",
+        "answer": "Boston Celtics",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the point guard for the Boston Celtics in 2008?",
+        "answer": "Rajon Rondo",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:21:33",
+    "intermediate_questions": [
+      "Which team won the 2008 NBA Finals?",
+      "Who was the point guard for the {answer_1} in 2008?"
+    ]
+  },
+  {
+    "id": "a5730760",
+    "question": "When did the author who wrote Ulysses die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the book 'Ulysses'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "1941-01-13",
+    "explanation": "The reasoning chain first identifies the author of 'Ulysses' as James Joyce and then provides his date of death.",
+    "intermediate_answers": [
+      "James Joyce",
+      "1941-01-13"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who wrote the book 'Ulysses'?",
+        "answer": "James Joyce",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did James Joyce die?",
+        "answer": "1941-01-13",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:22:01",
+    "intermediate_questions": [
+      "Who wrote the book 'Ulysses'?",
+      "When did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "f46f9461",
+    "question": "What is the name of the state where the biggest dam in the USA is located?",
+    "dsl": "answer_1: str = qa_model(\"What is the biggest dam in the USA?\")\nanswer_2: str = qa_model(\"In which state is the {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "California",
+    "explanation": "The reasoning chain first identifies the largest dam in the USA and then determines the state in which it is located.",
+    "intermediate_answers": [
+      "Oroville Dam",
+      "California"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the biggest dam in the USA?",
+        "answer": "Oroville Dam",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In which state is the Oroville Dam located?",
+        "answer": "California",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:22:38",
+    "intermediate_questions": [
+      "What is the biggest dam in the USA?",
+      "In which state is the {answer_1} located?"
+    ]
+  },
+  {
+    "id": "83fe7be2",
+    "question": "What developer created the game that won The Game Awards 2018 Game of the Year award?",
+    "dsl": "answer_1: str = qa_model(\"Which game won The Game Awards 2018 Game of the Year award?\")\nanswer_2: str = qa_model(\"What developer created the game '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Santa Monica Studio",
+    "explanation": "The reasoning chain first identifies the game that won the 2018 Game of the Year award and then identifies the developer of that game.",
+    "intermediate_answers": [
+      "God of War",
+      "Santa Monica Studio"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which game won The Game Awards 2018 Game of the Year award?",
+        "answer": "God of War",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What developer created the game 'God of War'?",
+        "answer": "Santa Monica Studio",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:23:09",
+    "intermediate_questions": [
+      "Which game won The Game Awards 2018 Game of the Year award?",
+      "What developer created the game '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "d09fa446",
+    "question": "Who is the winning head coach of all time in the league that features Tom Brady as a player?",
+    "dsl": "answer_1: str = qa_model(\"In which league does Tom Brady play?\")\nanswer_2: str = qa_model(\"Who is the winningest head coach of all time in the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Don Shula",
+    "explanation": "The reasoning chain identifies Tom Brady's league as the National Football League and then identifies the winningest head coach in that league's history.",
+    "intermediate_answers": [
+      "National Football League",
+      "Don Shula"
+    ],
+    "qa_chain": [
+      {
+        "question": "In which league does Tom Brady play?",
+        "answer": "National Football League",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the winningest head coach of all time in the National Football League?",
+        "answer": "Don Shula",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:23:54",
+    "intermediate_questions": [
+      "In which league does Tom Brady play?",
+      "Who is the winningest head coach of all time in the {answer_1}?"
+    ]
+  },
+  {
+    "id": "90dd6ba6",
+    "question": "Who was the wife of the shortest-serving U.S. president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the shortest-serving U.S. president?\")\nanswer_2: str = qa_model(\"Who was the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Anna Tuthill Symmes Harrison",
+    "explanation": "The reasoning chain first identifies the shortest-serving U.S. president and then names his wife.",
+    "intermediate_answers": [
+      "William Henry Harrison",
+      "Anna Tuthill Symmes Harrison"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the shortest-serving U.S. president?",
+        "answer": "William Henry Harrison",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the wife of William Henry Harrison?",
+        "answer": "Anna Tuthill Symmes Harrison",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:24:27",
+    "intermediate_questions": [
+      "Who was the shortest-serving U.S. president?",
+      "Who was the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "c25ca16b",
+    "question": "How old was the singer of \"All Along the Watchtower\" when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who is the singer of the famous cover of 'All Along the Watchtower'?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when he died?\", answer_1=answer_1)",
+    "final_answer": "27",
+    "explanation": "The reasoning chain identifies the singer of the famous cover of \"All Along the Watchtower\" as Jimi Hendrix and then provides his age at death.",
+    "intermediate_answers": [
+      "Jimi Hendrix",
+      "27"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the singer of the famous cover of 'All Along the Watchtower'?",
+        "answer": "Jimi Hendrix",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was Jimi Hendrix when he died?",
+        "answer": "27",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:24:58",
+    "intermediate_questions": [
+      "Who is the singer of the famous cover of 'All Along the Watchtower'?",
+      "How old was {answer_1} when he died?"
+    ]
+  },
+  {
+    "id": "bb6aa601",
+    "question": "Who was the wife of the 38th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 38th US president?\")\nanswer_2: str = qa_model(\"Who was the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Betty Ford",
+    "explanation": "The provided reasoning identifies the 38th US president as Gerald Ford and then identifies his wife as Betty Ford.",
+    "intermediate_answers": [
+      "Gerald Ford",
+      "Betty Ford"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 38th US president?",
+        "answer": "Gerald Ford",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the wife of Gerald Ford?",
+        "answer": "Betty Ford",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:25:25",
+    "intermediate_questions": [
+      "Who was the 38th US president?",
+      "Who was the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "4ded8418",
+    "question": "What's the tallest building in the state where Yosemite National Park is located?",
+    "dsl": "answer_1: str = qa_model(\"In which state is Yosemite National Park located?\")\nanswer_2: str = qa_model(\"What is the tallest building in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Wilshire Grand Center",
+    "explanation": "The provided reasoning identifies California as the state where Yosemite National Park is located and then names the Wilshire Grand Center as the tallest building in that state.",
+    "intermediate_answers": [
+      "California",
+      "Wilshire Grand Center"
+    ],
+    "qa_chain": [
+      {
+        "question": "In which state is Yosemite National Park located?",
+        "answer": "California",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the tallest building in California?",
+        "answer": "Wilshire Grand Center",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:25:57",
+    "intermediate_questions": [
+      "In which state is Yosemite National Park located?",
+      "What is the tallest building in {answer_1}?"
+    ]
+  },
+  {
+    "id": "5e25e816",
+    "question": "Where was the singer of Call Me Maybe born?",
+    "dsl": "answer_1: str = qa_model(\"Who sang the song 'Call Me Maybe'?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Mission, British Columbia",
+    "explanation": "The provided reasoning chain first identifies the singer of \"Call Me Maybe\" and then provides their birthplace.",
+    "intermediate_answers": [
+      "Carly Rae Jepsen",
+      "Mission, British Columbia"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who sang the song 'Call Me Maybe'?",
+        "answer": "Carly Rae Jepsen",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was Carly Rae Jepsen born?",
+        "answer": "Mission, British Columbia",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:26:28",
+    "intermediate_questions": [
+      "Who sang the song 'Call Me Maybe'?",
+      "Where was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "c3e5e7b8",
+    "question": "In what country was the author of the book that won the first Newbery Medal born?",
+    "dsl": "answer_1: str = qa_model(\"Which book won the first Newbery Medal?\")\nanswer_2: str = qa_model(\"Who is the author of the book '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what country was {answer_2} born?\", answer_2=answer_2)",
+    "final_answer": "Netherlands",
+    "explanation": "The reasoning chain identifies the first Newbery Medal-winning book, its author, and finally the author's country of birth.",
+    "intermediate_answers": [
+      "The Story of Mankind",
+      "Hendrik Willem van Loon",
+      "Netherlands"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which book won the first Newbery Medal?",
+        "answer": "The Story of Mankind",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the author of the book 'The Story of Mankind'?",
+        "answer": "Hendrik Willem van Loon",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "In what country was Hendrik Willem van Loon born?",
+        "answer": "Netherlands",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:27:03",
+    "intermediate_questions": [
+      "Which book won the first Newbery Medal?",
+      "Who is the author of the book '{answer_1}'?",
+      "In what country was {answer_2} born?"
+    ]
+  },
+  {
+    "id": "b5dc8995",
+    "question": "How many children does the director of Alice in Wonderland have?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the movie 'Alice in Wonderland'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "final_answer": "2",
+    "explanation": "The reasoning chain first identifies the director of 'Alice in Wonderland' as Tim Burton and then states that he has two children.",
+    "intermediate_answers": [
+      "Tim Burton",
+      "2"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who directed the movie 'Alice in Wonderland'?",
+        "answer": "Tim Burton",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How many children does Tim Burton have?",
+        "answer": "2",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:27:39",
+    "intermediate_questions": [
+      "Who directed the movie 'Alice in Wonderland'?",
+      "How many children does {answer_1} have?"
+    ]
+  },
+  {
+    "id": "2b204b39",
+    "question": "What female character debuted in the second game of the Street Fighter series?",
+    "dsl": "answer_1: str = qa_model(\"What is the second game in the Street Fighter series?\")\nanswer_2: str = qa_model(\"What female character debuted in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Chun-Li",
+    "explanation": "The reasoning chain identifies the second Street Fighter game and then names the female character who debuted in that game.",
+    "intermediate_answers": [
+      "Street Fighter II: The World Warrior",
+      "Chun-Li"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the second game in the Street Fighter series?",
+        "answer": "Street Fighter II: The World Warrior",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What female character debuted in 'Street Fighter II: The World Warrior'?",
+        "answer": "Chun-Li",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:28:11",
+    "intermediate_questions": [
+      "What is the second game in the Street Fighter series?",
+      "What female character debuted in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "a0f63db0",
+    "question": "How old was the last emperor of Rome when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the last emperor of Rome?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when he died?\", answer_1=answer_1)",
+    "final_answer": "Unknown, but at least 42",
+    "explanation": "The reasoning chain identifies the",
+    "intermediate_answers": [
+      "Romulus Augustulus",
+      "Unknown, but at least 42"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the last emperor of Rome?",
+        "answer": "Romulus Augustulus",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was Romulus Augustulus when he died?",
+        "answer": "Unknown, but at least 42",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:28:59",
+    "intermediate_questions": [
+      "Who was the last emperor of Rome?",
+      "How old was {answer_1} when he died?"
+    ]
+  },
+  {
+    "id": "bc1f9c3f",
+    "question": "Where was the lead guitarist of Guns N' Roses born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead guitarist of Guns N' Roses?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Hampstead, London, England",
+    "explanation": "The reasoning chain first identifies the lead guitarist of Guns N' Roses as Slash and then states his birthplace.",
+    "intermediate_answers": [
+      "Slash",
+      "Hampstead, London, England"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the lead guitarist of Guns N' Roses?",
+        "answer": "Slash",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was Slash born?",
+        "answer": "Hampstead, London, England",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:29:42",
+    "intermediate_questions": [
+      "Who is the lead guitarist of Guns N' Roses?",
+      "Where was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "a9db545b",
+    "question": "Who was the vice president of the 40th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 40th US president?\")\nanswer_2: str = qa_model(\"Who was the vice president of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "George H. W. Bush",
+    "explanation": "The reasoning chain first identifies the 40th US president as Ronald Reagan and then identifies his vice president.",
+    "intermediate_answers": [
+      "Ronald Reagan",
+      "George H. W. Bush"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 40th US president?",
+        "answer": "Ronald Reagan",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the vice president of Ronald Reagan?",
+        "answer": "George H. W. Bush",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:30:09",
+    "intermediate_questions": [
+      "Who was the 40th US president?",
+      "Who was the vice president of {answer_1}?"
+    ]
+  },
+  {
+    "id": "d890595a",
+    "question": "Where was the director of Metropolis born?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the film Metropolis?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Vienna, Austria",
+    "explanation": "The reasoning chain first identifies the director of Metropolis as Fritz Lang and then provides his birthplace.",
+    "intermediate_answers": [
+      "Fritz Lang",
+      "Vienna, Austria"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who directed the film Metropolis?",
+        "answer": "Fritz Lang",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was Fritz Lang born?",
+        "answer": "Vienna, Austria",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:30:38",
+    "intermediate_questions": [
+      "Who directed the film Metropolis?",
+      "Where was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "61bfab8c",
+    "question": "How old was the 16th president of the United States when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 16th president of the United States?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when he died?\", answer_1=answer_1)",
+    "final_answer": "56 years old",
+    "explanation": "The reasoning chain first identifies the 16th president as Abraham Lincoln and then provides his age at death.",
+    "intermediate_answers": [
+      "Abraham Lincoln",
+      "56 years old"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 16th president of the United States?",
+        "answer": "Abraham Lincoln",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was Abraham Lincoln when he died?",
+        "answer": "56 years old",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:31:06",
+    "intermediate_questions": [
+      "Who was the 16th president of the United States?",
+      "How old was {answer_1} when he died?"
+    ]
+  },
+  {
+    "id": "db3375e8",
+    "question": "Exactly how old is the oldest river in the United States?",
+    "dsl": "answer_1: str = qa_model(\"What is the oldest river in the United States?\")\nanswer_2: str = qa_model(\"How old is the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Between 10 million and 360 million years",
+    "explanation": "The provided reasoning identifies the oldest river in the United States and then states its estimated age range.",
+    "intermediate_answers": [
+      "New River",
+      "Between 10 million and 360 million years"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the oldest river in the United States?",
+        "answer": "New River",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is the New River?",
+        "answer": "Between 10 million and 360 million years",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:31:51",
+    "intermediate_questions": [
+      "What is the oldest river in the United States?",
+      "How old is the {answer_1}?"
+    ]
+  },
+  {
+    "id": "655db184",
+    "question": "Who was the pitcher for the winning team in the first World Series?",
+    "dsl": "answer_1: str = qa_model(\"Which team won the first World Series?\")\nanswer_2: str = qa_model(\"Who was the pitcher for the {answer_1} in the first World Series?\", answer_1=answer_1)",
+    "final_answer": "Cy Young",
+    "explanation": "The reasoning chain first identifies the winning team of the first World Series and then names the pitcher for that team.",
+    "intermediate_answers": [
+      "Boston Americans",
+      "Cy Young"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which team won the first World Series?",
+        "answer": "Boston Americans",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the pitcher for the Boston Americans in the first World Series?",
+        "answer": "Cy Young",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:32:30",
+    "intermediate_questions": [
+      "Which team won the first World Series?",
+      "Who was the pitcher for the {answer_1} in the first World Series?"
+    ]
+  },
+  {
+    "id": "6f62ab02",
+    "question": "How old is the current manager of the New York Mets?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current manager of the New York Mets?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "66",
+    "explanation": "The reasoning chain first identifies the current manager of the New York Mets and then determines their age.",
+    "intermediate_answers": [
+      "Buck Showalter",
+      "66"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the current manager of the New York Mets?",
+        "answer": "Buck Showalter",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Buck Showalter?",
+        "answer": "66",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:33:05",
+    "intermediate_questions": [
+      "Who is the current manager of the New York Mets?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "1be89328",
+    "question": "Who was US president during the Great Depression?",
+    "dsl": "answer_1: str = qa_model(\"What years did the Great Depression take place?\")\nanswer_2: str = qa_model(\"Who was the US president during {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Herbert Hoover; Franklin D. Roosevelt",
+    "explanation": "The reasoning chain identifies the years of",
+    "intermediate_answers": [
+      "1929\u20131939",
+      "Herbert Hoover; Franklin D. Roosevelt"
+    ],
+    "qa_chain": [
+      {
+        "question": "What years did the Great Depression take place?",
+        "answer": "1929\u20131939",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the US president during 1929\u20131939?",
+        "answer": "Herbert Hoover; Franklin D. Roosevelt",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:33:41",
+    "intermediate_questions": [
+      "What years did the Great Depression take place?",
+      "Who was the US president during {answer_1}?"
+    ]
+  },
+  {
+    "id": "286d66d0",
+    "question": "Who was the last wife of the main character featured in the Last Samurai?",
+    "dsl": "answer_1: str = qa_model(\"Who is the main character in the movie 'The Last Samurai'?\")\nanswer_2: str = qa_model(\"Who was the last wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Taka",
+    "explanation": "The reasoning chain first identifies the main character of 'The Last Samurai' as Nathan Algren and then identifies his last wife as Taka.",
+    "intermediate_answers": [
+      "Nathan Algren",
+      "Taka"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the main character in the movie 'The Last Samurai'?",
+        "answer": "Nathan Algren",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the last wife of Nathan Algren?",
+        "answer": "Taka",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:34:21",
+    "intermediate_questions": [
+      "Who is the main character in the movie 'The Last Samurai'?",
+      "Who was the last wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "8c40b893",
+    "question": "How old is the quarterback of the Buffalo Bills?",
+    "dsl": "answer_1: str = qa_model(\"Who is the quarterback of the Buffalo Bills?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "26",
+    "explanation": "The reasoning chain first identifies the quarterback for the Buffalo Bills and then provides his age.",
+    "intermediate_answers": [
+      "Josh Allen",
+      "26"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the quarterback of the Buffalo Bills?",
+        "answer": "Josh Allen",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Josh Allen?",
+        "answer": "26",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:34:55",
+    "intermediate_questions": [
+      "Who is the quarterback of the Buffalo Bills?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "30880c95",
+    "question": "When did the director of Avengers divorce his wife?",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of the movie 'The Avengers'?\")\nanswer_2: str = qa_model(\"When did {answer_1} divorce his wife?\", answer_1=answer_1)",
+    "final_answer": "2016",
+    "explanation": "The provided reasoning identifies the director of 'The Avengers' as Joss Whedon and then states the year of his divorce.",
+    "intermediate_answers": [
+      "Joss Whedon",
+      "2016"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the director of the movie 'The Avengers'?",
+        "answer": "Joss Whedon",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Joss Whedon divorce his wife?",
+        "answer": "2016",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:35:25",
+    "intermediate_questions": [
+      "Who is the director of the movie 'The Avengers'?",
+      "When did {answer_1} divorce his wife?"
+    ]
+  },
+  {
+    "id": "2d8e2766",
+    "question": "How old is the director of Parasite?",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of the movie 'Parasite'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "53",
+    "explanation": "The provided reasoning chain first identifies the director of 'Parasite' as Bong Joon-ho and then states his age.",
+    "intermediate_answers": [
+      "Bong Joon-ho",
+      "53"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the director of the movie 'Parasite'?",
+        "answer": "Bong Joon-ho",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Bong Joon-ho?",
+        "answer": "53",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:36:02",
+    "intermediate_questions": [
+      "Who is the director of the movie 'Parasite'?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "91ecebc6",
+    "question": "Who directed the movie that was also based on the first Star Wars book?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie based on the first Star Wars book?\")\nanswer_2: str = qa_model(\"Who directed the movie '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "George Lucas",
+    "explanation": "The reasoning chain first identifies the movie based on the first Star Wars book as \"Star Wars: Episode IV \u2013 A New Hope\" and then identifies its director.",
+    "intermediate_answers": [
+      "Star Wars: Episode IV \u2013 A New Hope",
+      "George Lucas"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the name of the movie based on the first Star Wars book?",
+        "answer": "Star Wars: Episode IV \u2013 A New Hope",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who directed the movie 'Star Wars: Episode IV \u2013 A New Hope'?",
+        "answer": "George Lucas",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:36:41",
+    "intermediate_questions": [
+      "What is the name of the movie based on the first Star Wars book?",
+      "Who directed the movie '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "513f3181",
+    "question": "What is the oldest monument in the capital of France?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of France?\")\nanswer_2: str = qa_model(\"What is the oldest monument in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Luxor Obelisk",
+    "explanation": "The reasoning chain first identifies the capital of France as Paris and then finds the oldest monument within that city.",
+    "intermediate_answers": [
+      "Paris",
+      "Luxor Obelisk"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "Paris",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the oldest monument in Paris?",
+        "answer": "Luxor Obelisk",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:37:19",
+    "intermediate_questions": [
+      "What is the capital of France?",
+      "What is the oldest monument in {answer_1}?"
+    ]
+  },
+  {
+    "id": "7c9fbf32",
+    "question": "What is the tallest building in the capital of Texas?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of Texas?\")\nanswer_2: str = qa_model(\"What is the tallest building in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Sixth and Guadalupe",
+    "explanation": "The reasoning chain first identifies the capital of Texas and then finds the tallest building in that city.",
+    "intermediate_answers": [
+      "Austin",
+      "Sixth and Guadalupe"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the capital of Texas?",
+        "answer": "Austin",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the tallest building in Austin?",
+        "answer": "Sixth and Guadalupe",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:38:02",
+    "intermediate_questions": [
+      "What is the capital of Texas?",
+      "What is the tallest building in {answer_1}?"
+    ]
+  },
+  {
+    "id": "42dc16aa",
+    "question": "Who is the AI companion of the protagonist of Halo: Combat Evolved?",
+    "dsl": "answer_1: str = qa_model(\"Who is the protagonist of Halo: Combat Evolved?\")\nanswer_2: str = qa_model(\"Who is the AI companion of {answer_1} in Halo: Combat Evolved?\", answer_1=answer_1)",
+    "final_answer": "Cortana",
+    "explanation": "The reasoning chain first identifies the protagonist of Halo: Combat Evolved and then identifies that character's AI companion.",
+    "intermediate_answers": [
+      "Master Chief Petty Officer John-117",
+      "Cortana"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the protagonist of Halo: Combat Evolved?",
+        "answer": "Master Chief Petty Officer John-117",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the AI companion of Master Chief Petty Officer John-117 in Halo: Combat Evolved?",
+        "answer": "Cortana",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:38:34",
+    "intermediate_questions": [
+      "Who is the protagonist of Halo: Combat Evolved?",
+      "Who is the AI companion of {answer_1} in Halo: Combat Evolved?"
+    ]
+  },
+  {
+    "id": "456c8029",
+    "question": "How many times has the lead singer of the Rolling Stones been married?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead singer of the Rolling Stones?\")\nanswer_2: str = qa_model(\"How many times has {answer_1} been married?\", answer_1=answer_1)",
+    "final_answer": "1",
+    "explanation": "The reasoning chain identifies the lead singer of the Rolling Stones as Mick Jagger and then states that he has been married once.",
+    "intermediate_answers": [
+      "Mick Jagger",
+      "1"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the lead singer of the Rolling Stones?",
+        "answer": "Mick Jagger",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How many times has Mick Jagger been married?",
+        "answer": "1",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:39:15",
+    "intermediate_questions": [
+      "Who is the lead singer of the Rolling Stones?",
+      "How many times has {answer_1} been married?"
+    ]
+  },
+  {
+    "id": "9ac70118",
+    "question": "How old was the youngest U.S. president when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the youngest U.S. president?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when he died?\", answer_1=answer_1)",
+    "final_answer": "60 years old",
+    "explanation": "The provided reasoning identifies the youngest U.S. president as Theodore Roosevelt and then states he was 60 years old when he died.",
+    "intermediate_answers": [
+      "Theodore Roosevelt",
+      "60 years old"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the youngest U.S. president?",
+        "answer": "Theodore Roosevelt",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was Theodore Roosevelt when he died?",
+        "answer": "60 years old",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:39:53",
+    "intermediate_questions": [
+      "Who was the youngest U.S. president?",
+      "How old was {answer_1} when he died?"
+    ]
+  },
+  {
+    "id": "100a940f",
+    "question": "Who was the first president after the war that ended slavery in the U.S., not including the incumbent?",
+    "dsl": "answer_1: str = qa_model(\"Who was the U.S. president at the end of the American Civil War?\")\nanswer_2: str = qa_model(\"Who was the U.S. president after {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Andrew Johnson",
+    "explanation": "The reasoning chain identifies the president at the end",
+    "intermediate_answers": [
+      "Abraham Lincoln",
+      "Andrew Johnson"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the U.S. president at the end of the American Civil War?",
+        "answer": "Abraham Lincoln",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the U.S. president after Abraham Lincoln?",
+        "answer": "Andrew Johnson",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:40:26",
+    "intermediate_questions": [
+      "Who was the U.S. president at the end of the American Civil War?",
+      "Who was the U.S. president after {answer_1}?"
+    ]
+  },
+  {
+    "id": "1429b85a",
+    "question": "In the original NES Castlevania, who is the boss of the level after the one with the giant bat?",
+    "dsl": "answer_1: str = qa_model(\"In the original NES Castlevania, what level has the giant bat as a boss?\")\nanswer_2: str = qa_model(\"In the original NES Castlevania, what is the level after {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the boss of {answer_2} in the original NES Castlevania?\", answer_2=answer_2)",
+    "final_answer": "Medusa",
+    "explanation": "The reasoning chain identifies the level with the giant bat as Level 1, determines the next level is Level 2, and then names the boss of Level 2.",
+    "intermediate_answers": [
+      "Level 1",
+      "Level 2",
+      "Medusa"
+    ],
+    "qa_chain": [
+      {
+        "question": "In the original NES Castlevania, what level has the giant bat as a boss?",
+        "answer": "Level 1",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In the original NES Castlevania, what is the level after Level 1?",
+        "answer": "Level 2",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the boss of Level 2 in the original NES Castlevania?",
+        "answer": "Medusa",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:41:09",
+    "intermediate_questions": [
+      "In the original NES Castlevania, what level has the giant bat as a boss?",
+      "In the original NES Castlevania, what is the level after {answer_1}?",
+      "Who is the boss of {answer_2} in the original NES Castlevania?"
+    ]
+  },
+  {
+    "id": "e6fb1f57",
+    "question": "Who was the 40th US president's VP?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 40th US president?\")\nanswer_2: str = qa_model(\"Who was the Vice President for {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "George H. W. Bush",
+    "explanation": "The reasoning chain first identifies the 40th US president as Ronald Reagan and then identifies his vice president.",
+    "intermediate_answers": [
+      "Ronald Reagan",
+      "George H. W. Bush"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 40th US president?",
+        "answer": "Ronald Reagan",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the Vice President for Ronald Reagan?",
+        "answer": "George H. W. Bush",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:41:37",
+    "intermediate_questions": [
+      "Who was the 40th US president?",
+      "Who was the Vice President for {answer_1}?"
+    ]
+  },
+  {
+    "id": "16e73f4d",
+    "question": "How old is the current head coach of the New England Patriots?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current head coach of the New England Patriots?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "70",
+    "explanation": "The reasoning chain first identifies the current head coach of the New England Patriots and then provides his age.",
+    "intermediate_answers": [
+      "Bill Belichick",
+      "70"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the current head coach of the New England Patriots?",
+        "answer": "Bill Belichick",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Bill Belichick?",
+        "answer": "70",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:42:07",
+    "intermediate_questions": [
+      "Who is the current head coach of the New England Patriots?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "00823c3a",
+    "question": "Who was the wife of the 35th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 35th US president?\")\nanswer_2: str = qa_model(\"Who was the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Jacqueline Kennedy Onassis",
+    "explanation": "The reasoning chain first identifies the 35th US president as John F. Kennedy and then identifies his wife.",
+    "intermediate_answers": [
+      "John F. Kennedy",
+      "Jacqueline Kennedy Onassis"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 35th US president?",
+        "answer": "John F. Kennedy",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the wife of John F. Kennedy?",
+        "answer": "Jacqueline Kennedy Onassis",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:42:45",
+    "intermediate_questions": [
+      "Who was the 35th US president?",
+      "Who was the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "25441950",
+    "question": "Who was the wife of the 27th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 27th US president?\")\nanswer_2: str = qa_model(\"Who was the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Helen Herron Taft",
+    "explanation": "The reasoning chain first identifies the 27th US president as William Howard Taft and then identifies his wife.",
+    "intermediate_answers": [
+      "William Howard Taft",
+      "Helen Herron Taft"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 27th US president?",
+        "answer": "William Howard Taft",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the wife of William Howard Taft?",
+        "answer": "Helen Herron Taft",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:43:12",
+    "intermediate_questions": [
+      "Who was the 27th US president?",
+      "Who was the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "ab026d77",
+    "question": "Where was the author of The Lord of the Rings born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the author of 'The Lord of the Rings'?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Bloemfontein, Orange Free State",
+    "explanation": "The reasoning chain first identifies the author of 'The Lord of the Rings' and then provides their birthplace.",
+    "intermediate_answers": [
+      "J.R.R. Tolkien",
+      "Bloemfontein, Orange Free State"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the author of 'The Lord of the Rings'?",
+        "answer": "J.R.R. Tolkien",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was J.R.R. Tolkien born?",
+        "answer": "Bloemfontein, Orange Free State",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:43:51",
+    "intermediate_questions": [
+      "Who is the author of 'The Lord of the Rings'?",
+      "Where was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "0b061676",
+    "question": "In what city was the author of the second book to win the Franz Kafka Prize born?",
+    "dsl": "answer_1: str = qa_model(\"Who was the second recipient of the Franz Kafka Prize?\")\nanswer_2: str = qa_model(\"In what city was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Prague",
+    "explanation": "The reasoning chain identifies the second recipient of the",
+    "intermediate_answers": [
+      "Ivan Kl\u00edma",
+      "Prague"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the second recipient of the Franz Kafka Prize?",
+        "answer": "Ivan Kl\u00edma",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In what city was Ivan Kl\u00edma born?",
+        "answer": "Prague",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:44:28",
+    "intermediate_questions": [
+      "Who was the second recipient of the Franz Kafka Prize?",
+      "In what city was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "88f04611",
+    "question": "What's the name of the father of the director of Star Wars?",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of the movie 'Star Wars'?\")\nanswer_2: str = qa_model(\"What is the name of the father of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "George Walton Lucas Sr.",
+    "explanation": "The reasoning chain first identifies the director of 'Star Wars' as George Lucas and then provides the name of his father.",
+    "intermediate_answers": [
+      "George Lucas",
+      "George Walton Lucas Sr."
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the director of the movie 'Star Wars'?",
+        "answer": "George Lucas",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the name of the father of George Lucas?",
+        "answer": "George Walton Lucas Sr.",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:45:04",
+    "intermediate_questions": [
+      "Who is the director of the movie 'Star Wars'?",
+      "What is the name of the father of {answer_1}?"
+    ]
+  },
+  {
+    "id": "ac27f0ef",
+    "question": "How tall is the singer of \"Buddy Holly\"?",
+    "dsl": "answer_1: str = qa_model(\"Who is the singer of the song 'Buddy Holly'?\")\nanswer_2: str = qa_model(\"How tall is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "5'6\"",
+    "explanation": "The reasoning chain identifies Weezer as the band",
+    "intermediate_answers": [
+      "Weezer",
+      "Rivers Cuomo: 5'6\"; Brian Bell: 5'10\"; Scott Shriner"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the singer of the song 'Buddy Holly'?",
+        "answer": "Weezer",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How tall is Weezer?",
+        "answer": "Rivers Cuomo: 5'6\"; Brian Bell: 5'10\"; Scott Shriner",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:45:47",
+    "intermediate_questions": [
+      "Who is the singer of the song 'Buddy Holly'?",
+      "How tall is {answer_1}?"
+    ]
+  },
+  {
+    "id": "78a31f7a",
+    "question": "What is the current coach's name of the team that has won the most NCAA Division I Baseball Championships?",
+    "dsl": "answer_1: str = qa_model(\"Which team has won the most NCAA Division I Baseball Championships?\")\nanswer_2: str = qa_model(\"Who is the current coach of the {answer_1} baseball team?\", answer_1=answer_1)",
+    "final_answer": "Andy Stankiewicz",
+    "explanation": "The reasoning chain identifies the University of Southern California as the team with the most championships and then provides the name of their current coach.",
+    "intermediate_answers": [
+      "University of Southern California",
+      "Andy Stankiewicz"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which team has won the most NCAA Division I Baseball Championships?",
+        "answer": "University of Southern California",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the current coach of the University of Southern California baseball team?",
+        "answer": "Andy Stankiewicz",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:46:25",
+    "intermediate_questions": [
+      "Which team has won the most NCAA Division I Baseball Championships?",
+      "Who is the current coach of the {answer_1} baseball team?"
+    ]
+  },
+  {
+    "id": "113d3038",
+    "question": "How old was the last king of France when he was executed in 1793?",
+    "dsl": "answer_1: str = qa_model(\"Who was the king of France executed in 1793?\")\nanswer_2: str = qa_model(\"How old was {answer_1} in 1793?\", answer_1=answer_1)",
+    "final_answer": "38",
+    "explanation": "The reasoning chain identifies the king executed in 1793 as Louis XVI and then provides his age at the time of his execution.",
+    "intermediate_answers": [
+      "Louis XVI",
+      "38"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the king of France executed in 1793?",
+        "answer": "Louis XVI",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old was Louis XVI in 1793?",
+        "answer": "38",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:47:02",
+    "intermediate_questions": [
+      "Who was the king of France executed in 1793?",
+      "How old was {answer_1} in 1793?"
+    ]
+  },
+  {
+    "id": "8451615c",
+    "question": "When was the second Super Smash Bros released?",
+    "dsl": "answer_1: str = qa_model(\"What is the second game in the Super Smash Bros. series?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "final_answer": "2001-11-21",
+    "explanation": "The reasoning chain first identifies the second game in the Super Smash Bros. series and then provides its release date.",
+    "intermediate_answers": [
+      "Super Smash Bros. Melee",
+      "2001-11-21"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the second game in the Super Smash Bros. series?",
+        "answer": "Super Smash Bros. Melee",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was 'Super Smash Bros. Melee' released?",
+        "answer": "2001-11-21",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:47:33",
+    "intermediate_questions": [
+      "What is the second game in the Super Smash Bros. series?",
+      "When was '{answer_1}' released?"
+    ]
+  },
+  {
+    "id": "01af35b8",
+    "question": "How old is the current coach of the New England Patriots?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current coach of the New England Patriots?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "70",
+    "explanation": "The reasoning chain first identifies the current coach of the New England Patriots and then provides his age.",
+    "intermediate_answers": [
+      "Bill Belichick",
+      "70"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the current coach of the New England Patriots?",
+        "answer": "Bill Belichick",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How old is Bill Belichick?",
+        "answer": "70",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:48:08",
+    "intermediate_questions": [
+      "Who is the current coach of the New England Patriots?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "3548d16e",
+    "question": "When was the second game in the God of War series released?",
+    "dsl": "answer_1: str = qa_model(\"What is the second game in the God of War series?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "final_answer": "2007-03-13",
+    "explanation": "The reasoning chain identifies the second game in the God of War series and then provides its release date.",
+    "intermediate_answers": [
+      "God of War II",
+      "2007-03-13"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the second game in the God of War series?",
+        "answer": "God of War II",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When was 'God of War II' released?",
+        "answer": "2007-03-13",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:48:38",
+    "intermediate_questions": [
+      "What is the second game in the God of War series?",
+      "When was '{answer_1}' released?"
+    ]
+  },
+  {
+    "id": "4af81c8c",
+    "question": "Which awards was the latest Animal Crossing game nominated for at The Game Awards 2020?",
+    "dsl": "answer_1: str = qa_model(\"What is the latest Animal Crossing game?\")\nanswer_2: str = qa_model(\"Which awards was '{answer_1}' nominated for at The Game Awards 2020?\", answer_1=answer_1)",
+    "final_answer": "Game of the Year; Best Family; Best Multiplayer",
+    "explanation": "The reasoning chain",
+    "intermediate_answers": [
+      "Animal Crossing: New Horizons",
+      "Game of the Year; Best Family; Best Multiplayer"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the latest Animal Crossing game?",
+        "answer": "Animal Crossing: New Horizons",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Which awards was 'Animal Crossing: New Horizons' nominated for at The Game Awards 2020?",
+        "answer": "Game of the Year; Best Family; Best Multiplayer",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:49:15",
+    "intermediate_questions": [
+      "What is the latest Animal Crossing game?",
+      "Which awards was '{answer_1}' nominated for at The Game Awards 2020?"
+    ]
+  },
+  {
+    "id": "7d62890c",
+    "question": "Who directed the movie that's based on the fourth Twilight book?",
+    "dsl": "answer_1: str = qa_model(\"What is the title of the fourth Twilight book?\")\nanswer_2: str = qa_model(\"What is the movie based on the book '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who directed the movie '{answer_2}'?\", answer_2=answer_2)",
+    "final_answer": "Bill Condon",
+    "explanation": "The reasoning chain first identifies the fourth Twilight book, then the movies based on it, and finally the director of those movies.",
+    "intermediate_answers": [
+      "Breaking Dawn",
+      "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
+      "Bill Condon"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the title of the fourth Twilight book?",
+        "answer": "Breaking Dawn",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What is the movie based on the book 'Breaking Dawn'?",
+        "answer": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
+        "variable": "answer_2",
+        "multi_answer": false
+      },
+      {
+        "question": "Who directed the movie 'The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2'?",
+        "answer": "Bill Condon",
+        "variable": "answer_3",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:49:56",
+    "intermediate_questions": [
+      "What is the title of the fourth Twilight book?",
+      "What is the movie based on the book '{answer_1}'?",
+      "Who directed the movie '{answer_2}'?"
+    ]
+  },
+  {
+    "id": "2b7aada8",
+    "question": "Who was the US president when Lehman Brothers went bankrupt?",
+    "dsl": "answer_1: str = qa_model(\"When did Lehman Brothers go bankrupt?\")\nanswer_2: str = qa_model(\"Who was the US president on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "George W. Bush",
+    "explanation": "The reasoning chain first identifies the date of Lehman Brothers' bankruptcy and then determines who was the US president on that date.",
+    "intermediate_answers": [
+      "2008-09-15",
+      "George W. Bush"
+    ],
+    "qa_chain": [
+      {
+        "question": "When did Lehman Brothers go bankrupt?",
+        "answer": "2008-09-15",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the US president on 2008-09-15?",
+        "answer": "George W. Bush",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:50:26",
+    "intermediate_questions": [
+      "When did Lehman Brothers go bankrupt?",
+      "Who was the US president on {answer_1}?"
+    ]
+  },
+  {
+    "id": "249c69f3",
+    "question": "Who was the wife of the 21st president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 21st president of the United States?\")\nanswer_2: str = qa_model(\"Who was the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Ellen Lewis Herndon Arthur",
+    "explanation": "The reasoning chain first identifies the 21st U.S. president and then identifies his wife.",
+    "intermediate_answers": [
+      "Chester A. Arthur",
+      "Ellen Lewis Herndon Arthur"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 21st president of the United States?",
+        "answer": "Chester A. Arthur",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the wife of Chester A. Arthur?",
+        "answer": "Ellen Lewis Herndon Arthur",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:51:02",
+    "intermediate_questions": [
+      "Who was the 21st president of the United States?",
+      "Who was the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "986b6ca6",
+    "question": "How many main pyramids are there in the capital city of Mexico?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital city of Mexico?\")\nanswer_2: str = qa_model(\"How many main pyramids are there in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "1",
+    "explanation": "The reasoning chain identifies the capital of Mexico as Mexico City and then states the number of main pyramids in that city.",
+    "intermediate_answers": [
+      "Mexico City",
+      "1"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the capital city of Mexico?",
+        "answer": "Mexico City",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "How many main pyramids are there in Mexico City?",
+        "answer": "1",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:51:40",
+    "intermediate_questions": [
+      "What is the capital city of Mexico?",
+      "How many main pyramids are there in {answer_1}?"
+    ]
+  },
+  {
+    "id": "5bfe714a",
+    "question": "Where was the actress who played Hermonie born?",
+    "dsl": "answer_1: str = qa_model(\"Which actress played the character Hermione Granger?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "Paris, France",
+    "explanation": "The provided reasoning identifies the actress as Emma Watson and then states her birthplace.",
+    "intermediate_answers": [
+      "Emma Watson",
+      "Paris, France"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which actress played the character Hermione Granger?",
+        "answer": "Emma Watson",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where was Emma Watson born?",
+        "answer": "Paris, France",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:52:11",
+    "intermediate_questions": [
+      "Which actress played the character Hermione Granger?",
+      "Where was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "cbc5ec09",
+    "question": "When did the author who wrote Gone with the Wind die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the book 'Gone with the Wind'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "1949-08-16",
+    "explanation": "The reasoning chain first identifies the author of 'Gone with the Wind' and then provides the date of their death.",
+    "intermediate_answers": [
+      "Margaret Mitchell",
+      "1949-08-16"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who wrote the book 'Gone with the Wind'?",
+        "answer": "Margaret Mitchell",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "When did Margaret Mitchell die?",
+        "answer": "1949-08-16",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:52:36",
+    "intermediate_questions": [
+      "Who wrote the book 'Gone with the Wind'?",
+      "When did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "f7dcfbde",
+    "question": "In what year did the author of Romeo and Juliet die?",
+    "dsl": "answer_1: str = qa_model(\"Who is the author of 'Romeo and Juliet'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "1616",
+    "explanation": "The reasoning chain first identifies the author of \"Romeo and Juliet\" as William Shakespeare and then provides his death year.",
+    "intermediate_answers": [
+      "William Shakespeare",
+      "1616"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who is the author of 'Romeo and Juliet'?",
+        "answer": "William Shakespeare",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "In what year did William Shakespeare die?",
+        "answer": "1616",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:53:04",
+    "intermediate_questions": [
+      "Who is the author of 'Romeo and Juliet'?",
+      "In what year did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "f54d1a2f",
+    "question": "What are the tallest buildings in the capital city of Malaysia?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital city of Malaysia?\")\nanswer_2: str = qa_model(\"What are the tallest buildings in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Merdeka 118; Petronas Towers; The Exchange 106",
+    "explanation": "The reasoning chain first identifies the capital of Malaysia and then lists the tallest buildings within that city.",
+    "intermediate_answers": [
+      "Kuala Lumpur",
+      "Merdeka 118; Petronas Towers; The Exchange 106"
+    ],
+    "qa_chain": [
+      {
+        "question": "What is the capital city of Malaysia?",
+        "answer": "Kuala Lumpur",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "What are the tallest buildings in Kuala Lumpur?",
+        "answer": "Merdeka 118; Petronas Towers; The Exchange 106",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:53:46",
+    "intermediate_questions": [
+      "What is the capital city of Malaysia?",
+      "What are the tallest buildings in {answer_1}?"
+    ]
+  },
+  {
+    "id": "92244aa2",
+    "question": "Who is the wife of the 45th president of the United States?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 45th president of the United States?\")\nanswer_2: str = qa_model(\"Who is the wife of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Melania Trump",
+    "explanation": "The reasoning chain first identifies the 45th president of the United States and then identifies his wife.",
+    "intermediate_answers": [
+      "Donald Trump",
+      "Melania Trump"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who was the 45th president of the United States?",
+        "answer": "Donald Trump",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who is the wife of Donald Trump?",
+        "answer": "Melania Trump",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:54:13",
+    "intermediate_questions": [
+      "Who was the 45th president of the United States?",
+      "Who is the wife of {answer_1}?"
+    ]
+  },
+  {
+    "id": "bf207389",
+    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
+    "dsl": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
+    "final_answer": "The Demolished Man",
+    "explanation": "The reasoning chain directly states that \"The Demolished Man\" won the first Hugo Award for Best Novel.",
+    "intermediate_answers": [
+      "The Demolished Man"
+    ],
+    "qa_chain": [
+      {
+        "question": "What book won the first Hugo Award for Best Novel?",
+        "answer": "The Demolished Man",
+        "variable": "answer_1",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:54:47",
+    "intermediate_questions": [
+      "What book won the first Hugo Award for Best Novel?"
+    ]
+  },
+  {
+    "id": "d61d1f4e",
+    "question": "Where is the actor who played Bane in The Dark Knight Rises from?",
+    "dsl": "answer_1: str = qa_model(\"Who played Bane in The Dark Knight Rises?\")\nanswer_2: str = qa_model(\"Where is {answer_1} from?\", answer_1=answer_1)",
+    "final_answer": "Hammersmith, London, England",
+    "explanation": "The reasoning chain first identifies the actor who played Bane as Tom Hardy and then provides his place of origin.",
+    "intermediate_answers": [
+      "Tom Hardy",
+      "Hammersmith, London, England"
+    ],
+    "qa_chain": [
+      {
+        "question": "Who played Bane in The Dark Knight Rises?",
+        "answer": "Tom Hardy",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Where is Tom Hardy from?",
+        "answer": "Hammersmith, London, England",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:55:24",
+    "intermediate_questions": [
+      "Who played Bane in The Dark Knight Rises?",
+      "Where is {answer_1} from?"
+    ]
+  },
+  {
+    "id": "d8abcbe1",
+    "question": "Who was the quarterback of the team that won Super Bowl 30?",
+    "dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the quarterback for the {answer_1} in Super Bowl 30?\", answer_1=answer_1)",
+    "final_answer": "Troy Aikman",
+    "explanation": "The provided reasoning chain first identifies the winner of Super Bowl 30 and then names the quarterback for that team.",
+    "intermediate_answers": [
+      "Dallas Cowboys",
+      "Troy Aikman"
+    ],
+    "qa_chain": [
+      {
+        "question": "Which team won Super Bowl 30?",
+        "answer": "Dallas Cowboys",
+        "variable": "answer_1",
+        "multi_answer": false
+      },
+      {
+        "question": "Who was the quarterback for the Dallas Cowboys in Super Bowl 30?",
+        "answer": "Troy Aikman",
+        "variable": "answer_2",
+        "multi_answer": false
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-14 00:55:53",
+    "intermediate_questions": [
+      "Which team won Super Bowl 30?",
+      "Who was the quarterback for the {answer_1} in Super Bowl 30?"
+    ]
+  }
+]

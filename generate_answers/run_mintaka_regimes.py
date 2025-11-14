@@ -11,7 +11,7 @@ import shlex
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Set
 
 # Pin this script to GPU 1 unless the user explicitly overrides
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
@@ -57,6 +57,50 @@ def strip_think_tags(text: str) -> str:
 def load_examples(dataset_file: Path, limit: int) -> List[Dict[str, object]]:
     data = json.loads(dataset_file.read_text())
     return data[:limit] if limit else data
+
+
+def load_regime_records(path: Path) -> List[Dict[str, object]]:
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Failed to parse existing regime file {path}: {exc}") from exc
+    if not isinstance(data, list):
+        raise ValueError(f"Expected list data in {path}, found {type(data).__name__}")
+    return data
+
+
+def find_existing_output_file(regime_dir: Path) -> Path | None:
+    if not regime_dir.exists():
+        return None
+    candidates = sorted(
+        (path for path in regime_dir.glob("*.jsonl") if path.is_file()),
+        key=lambda item: item.stat().st_mtime,
+        reverse=True,
+    )
+    return candidates[0] if candidates else None
+
+
+def load_processed_ids(output_path: Path) -> Set[str]:
+    processed: Set[str] = set()
+    if not output_path or not output_path.exists():
+        return processed
+    with output_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            try:
+                record = json.loads(stripped)
+            except json.JSONDecodeError:
+                print(f"Warning: skipping malformed line in {output_path}: {stripped[:80]}")
+                continue
+            record_id = record.get("id")
+            if record_id is None:
+                continue
+            processed.add(str(record_id))
+    return processed
 
 
 def parse_open_ended_response(text: str) -> Tuple[str, str]:
@@ -429,11 +473,17 @@ def parse_args() -> argparse.Namespace:
         help="Override gpu_memory_utilization passed to vLLM serve when launching locally",
     )
     parser.add_argument("--max-selfask-steps", type=int, default=6, help="Maximum subquestions for model-generated plan")
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing output/regime files instead of starting over",
+    )
     return parser.parse_args()
 
 
 def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
     model_slug = make_model_slug(args.model_choice, args.model_name)
+    output_provided = args.output is not None
     if args.output is None:
         default_name = f"mintaka_{model_slug}_regimes_sample.jsonl"
         args.output = REPO_ROOT / "results" / default_name
@@ -458,10 +508,64 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
         print(f"Connecting to vLLM server at {args.vllm_base_url}")
         if args.tensor_parallel_size != 1:
             print("Note: tensor_parallel_size is ignored when connecting to an external vLLM server.")
+    regime_root = REPO_ROOT / "results" / "generation" / "mintaka"
+    regime_dir = regime_root / model_slug
+    regime_dir.mkdir(parents=True, exist_ok=True)
+
+    resume_enabled = bool(getattr(args, "resume", False))
+    original_output_path = args.output
+    candidate_dirs = [regime_dir]
+    choice_name = (args.model_choice or "").strip()
+    if choice_name:
+        choice_dir = regime_root / choice_name
+        if choice_dir not in candidate_dirs:
+            candidate_dirs.append(choice_dir)
+    legacy_slug = make_model_slug(args.model_choice, "")
+    if legacy_slug:
+        legacy_dir = regime_root / legacy_slug
+        if legacy_dir not in candidate_dirs:
+            candidate_dirs.append(legacy_dir)
+
+    if resume_enabled and not args.output.exists():
+        discovered = None
+        for candidate in candidate_dirs:
+            discovered = find_existing_output_file(candidate)
+            if discovered is not None:
+                regime_dir = candidate
+                break
+        if discovered is not None:
+            args.output = discovered
+            print(
+                f"Resume requested but output file {original_output_path} not found. "
+                f"Using existing file {args.output} instead."
+            )
+        elif output_provided:
+            print(f"Resume requested, but specified output file {args.output} does not exist yet.")
+    regime_dir.mkdir(parents=True, exist_ok=True)
+
     print(f"Model: {args.model_name}")
     print(f"Output file: {args.output}")
 
-    regime_dir = REPO_ROOT / "results" / "generation" / "mintaka" / model_slug
+    processed_ids = load_processed_ids(args.output) if resume_enabled else set()
+    resume_offset = len(processed_ids)
+    if resume_enabled:
+        if resume_offset:
+            print(f"Resume enabled: found {resume_offset} completed examples in {args.output}")
+        else:
+            print("Resume enabled but no prior examples found; starting fresh.")
+
+    total_examples = len(examples)
+    remaining_examples = total_examples
+    if resume_enabled and processed_ids:
+        remaining_examples = sum(
+            1
+            for idx, example in enumerate(examples, start=1)
+            if str(example.get("id", f"example_{idx}")) not in processed_ids
+        )
+        print(f"Remaining examples to process: {remaining_examples}")
+        if remaining_examples == 0:
+            print("All requested examples already processed; nothing to do.")
+            return
 
     if getattr(args, "use_vertex", False):
         model: BaseModel = GeminiVertexModel(model_name=args.model_name)
@@ -483,13 +587,23 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
 
     output_records = []
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    if args.output.exists():
+    if args.output.exists() and not resume_enabled:
         args.output.unlink()
 
-    open_ended_records: List[Dict[str, object]] = []
-    assistive_records: List[Dict[str, object]] = []
-    sequential_records: List[Dict[str, object]] = []
-    model_generated_records: List[Dict[str, object]] = []
+    def maybe_load_records(filename: str) -> List[Dict[str, object]]:
+        path = regime_dir / filename
+        return load_regime_records(path) if resume_enabled else []
+
+    open_ended_records: List[Dict[str, object]] = maybe_load_records("mintaka_open_ended.json")
+    assistive_records: List[Dict[str, object]] = maybe_load_records("mintaka_assistive.json")
+    sequential_records: List[Dict[str, object]] = maybe_load_records("mintaka_sequential.json")
+    model_generated_records: List[Dict[str, object]] = maybe_load_records("mintaka_model_generated.json")
+    if resume_enabled:
+        print(
+            "Existing regime entries -> "
+            f"open_ended: {len(open_ended_records)}, assistive: {len(assistive_records)}, "
+            f"sequential: {len(sequential_records)}, model_generated: {len(model_generated_records)}"
+        )
 
     checkpoint_interval = 10
 
@@ -503,7 +617,11 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
         question = str(example.get("question", "")).strip()
         dsl = str(example.get("dsl", ""))
         example_id = str(example.get("id", f"example_{idx}"))
-        print(f"\n[{idx}/{len(examples)}] {example_id}: {question}")
+        if resume_enabled and example_id in processed_ids:
+            continue
+
+        progress_index = resume_offset + len(output_records) + 1
+        print(f"\n[{progress_index}/{total_examples}] {example_id}: {question}")
 
         open_ended = run_open_ended(model, question)
         assistive = run_assistive(model, dsl)
@@ -606,7 +724,10 @@ def run_pipeline(args: argparse.Namespace, launching_server: bool) -> None:
         if idx % checkpoint_interval == 0:
             flush_partial()
 
-    print(f"\nSaved {len(output_records)} evaluation records to {args.output}")
+    new_records = len(output_records)
+    print(f"\nSaved {new_records} new evaluation records to {args.output}")
+    if resume_enabled:
+        print(f"Total records available after resume: {resume_offset + new_records}")
     write_generation_file(regime_dir / "mintaka_open_ended.json", open_ended_records)
     write_generation_file(regime_dir / "mintaka_assistive.json", assistive_records)
     write_generation_file(regime_dir / "mintaka_sequential.json", sequential_records)
