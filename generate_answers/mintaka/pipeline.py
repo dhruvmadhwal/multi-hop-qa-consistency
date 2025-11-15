@@ -165,6 +165,23 @@ def replace_placeholders(question: str, answers: Dict[str, str]) -> str:
     return updated
 
 
+def split_multi_answers(answer_text: str) -> List[str]:
+    """Split semicolon-separated answers into individual pieces."""
+    if answer_text is None:
+        return [""]
+    if ";" not in answer_text:
+        return [answer_text.strip()]
+    parts = [part.strip() for part in answer_text.split(";") if part.strip()]
+    if len(parts) > 12:
+        raise ValueError(f"Too many answers found ({len(parts)}). Limit is 12.")
+    return parts or [answer_text.strip()]
+
+
+def join_multi_answers(answers: Sequence[str]) -> str:
+    """Join multiple answers with a normalized semicolon separator."""
+    return "; ".join(part.strip() for part in answers if part.strip())
+
+
 class MintakaRegimeRunner:
     """Execute each Mintaka reasoning regime using a shared model."""
 
@@ -235,24 +252,89 @@ class MintakaRegimeRunner:
 
         sub_system = create_incremental_subquestion_system_prompt(reference_date=self.reference_date)
         answers: Dict[str, str] = {}
-        qa_chain: List[Dict[str, str]] = []
+        qa_chain: List[Dict[str, object]] = []
 
         for var_name, template in steps:
-            resolved = replace_placeholders(template, answers)
-            sub_raw = self.model.generate_answer(
-                resolved,
-                system=sub_system,
-                user=resolved,
-                temperature=self.temperature,
-                top_p=self.top_p,
-                top_k=self.top_k,
+            placeholder_vars = re.findall(r"{(\w+)}", template)
+            multi_answer_needed = any(
+                (placeholder in answers and ";" in answers[placeholder])
+                for placeholder in placeholder_vars
             )
-            sub_clean = strip_think_tags(sub_raw)
-            answer = sub_clean
-            answers[var_name] = answer
-            qa_chain.append({"variable": var_name, "question": resolved, "answer": answer, "raw_completion": sub_clean})
 
-        reasoning_lines = [f"- {item['question']} → {item['answer']}" for item in qa_chain]
+            if multi_answer_needed:
+                multi_vars: Dict[str, List[str]] = {}
+                for placeholder in placeholder_vars:
+                    if placeholder in answers:
+                        parts = split_multi_answers(answers[placeholder])
+                        if len(parts) > 1:
+                            multi_vars[placeholder] = parts
+                if not multi_vars:
+                    multi_answer_needed = False
+
+            if multi_answer_needed:
+                first_multi_var = next(iter(multi_vars))
+                individual_values = multi_vars[first_multi_var]
+                resolved_questions: List[str] = []
+                individual_answers: List[str] = []
+
+                for value in individual_values:
+                    temp_answers = dict(answers)
+                    temp_answers[first_multi_var] = value
+                    resolved = replace_placeholders(template, temp_answers)
+                    sub_raw = self.model.generate_answer(
+                        resolved,
+                        system=sub_system,
+                        user=resolved,
+                        temperature=self.temperature,
+                        top_p=self.top_p,
+                        top_k=self.top_k,
+                    )
+                    sub_clean = strip_think_tags(sub_raw)
+                    split_multi_answers(sub_clean)
+                    resolved_questions.append(resolved)
+                    individual_answers.append(sub_clean)
+
+                combined_answer = join_multi_answers(individual_answers) or ""
+                answers[var_name] = combined_answer
+                qa_chain.append(
+                    {
+                        "variable": var_name,
+                        "question": template,
+                        "answer": combined_answer,
+                        "raw_completion": combined_answer,
+                        "multi_answer": True,
+                        "resolved_questions": resolved_questions,
+                        "individual_answers": individual_answers,
+                    }
+                )
+            else:
+                resolved = replace_placeholders(template, answers)
+                sub_raw = self.model.generate_answer(
+                    resolved,
+                    system=sub_system,
+                    user=resolved,
+                    temperature=self.temperature,
+                    top_p=self.top_p,
+                    top_k=self.top_k,
+                )
+                sub_clean = strip_think_tags(sub_raw)
+                answers[var_name] = sub_clean
+                qa_chain.append(
+                    {
+                        "variable": var_name,
+                        "question": resolved,
+                        "answer": sub_clean,
+                        "raw_completion": sub_clean,
+                        "multi_answer": False,
+                    }
+                )
+
+        reasoning_lines = []
+        for item in qa_chain:
+            if item.get("multi_answer"):
+                reasoning_lines.append(f"- {item['question']} → {item['answer']} (multi-answer)")
+            else:
+                reasoning_lines.append(f"- {item['question']} → {item['answer']}")
         aggregation_prompt = (
             "Based on the following reasoning chain:\n\n"
             + "\n".join(reasoning_lines)
@@ -496,15 +578,18 @@ class MintakaGenerationPipeline:
         if "incremental" in regime_payloads:
             payload = regime_payloads["incremental"]
             intermediate_answers_dict = payload.get("intermediate_answers", {})
-            qa_chain_entries = [
-                {
-                    "question": item.get("question", ""),
-                    "answer": item.get("answer", ""),
-                    "variable": item.get("variable"),
-                    "multi_answer": False,
-                }
-                for item in payload.get("qa_chain", [])
-            ]
+            qa_chain_entries = []
+            for item in payload.get("qa_chain", []):
+                qa_chain_entries.append(
+                    {
+                        "question": item.get("question", ""),
+                        "answer": item.get("answer", ""),
+                        "variable": item.get("variable"),
+                        "multi_answer": bool(item.get("multi_answer")),
+                        "resolved_questions": item.get("resolved_questions", []),
+                        "individual_answers": item.get("individual_answers", []),
+                    }
+                )
             self.regime_records["incremental"].append(
                 {
                     "id": example_id,

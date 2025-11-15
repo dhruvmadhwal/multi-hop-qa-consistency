@@ -97,8 +97,9 @@ def create_incremental_subquestion_system_prompt(reference_date: str = "2022-10-
         "- Always answer; if unsure, provide your best single answer.\n"
         "- Never output <think> or similar tags; respond directly with the answer text."
     )
+    multi_answer = "Multi-item answers: return one string with items separated by semicolons (A; B; C)."
     output = "Output:\n[Only the answer text]"
-    return join_sections([shared_guidelines(reference_date), rules, output])
+    return join_sections([shared_guidelines(reference_date), rules, multi_answer, output])
 
 
 def create_incremental_aggregation_system_prompt(reference_date: str = "2022-10-04") -> str:
