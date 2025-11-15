@@ -12,8 +12,7 @@ GENERAL GUIDELINES
 - Keep prose minimal—prefer the shortest phrasing that still answers the question.
 
 REFERENCE DATE
-- Treat words like "now", "currently", or "current" as relative to: {reference_date}.
-- Compute ages "as of" {reference_date} unless the question specifies a different date.
+- Treat all time-relative terms (e.g., "now", "currently") and age calculations as referring to {reference_date} unless the question specifies another date.
 
 NORMALIZATION (make answers easy to compare)
 - Dates: if day known → YYYY-MM-DD; if only month+year → YYYY-MM; if only year → YYYY. Use this order unless stated otherwise in the question.
@@ -57,4 +56,3 @@ def format_assistive_examples(examples: List[Dict[str, Any]]) -> str:
             lines.append(f"  \"{k}\": \"{v}\"{comma}")
         lines.append("}")
     return "\n".join(lines).rstrip()
-

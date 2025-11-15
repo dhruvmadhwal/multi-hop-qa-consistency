@@ -1,0 +1,575 @@
+"""Shared Mintaka regime execution utilities."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+
+from prompts.mintaka.prompts import (
+    create_assistive_system_prompt,
+    create_assistive_user_prompt,
+    create_incremental_aggregation_system_prompt,
+    create_incremental_subquestion_system_prompt,
+    create_open_ended_system_prompt,
+    create_open_ended_user_prompt,
+)
+from utils.model_interface import BaseModel
+
+from .config import (
+    DEFAULT_CHECKPOINT_INTERVAL,
+    DEFAULT_DATASET_PATH,
+    DEFAULT_RESULTS_ROOT,
+    REFERENCE_DATE,
+    TEMPERATURE,
+    TOP_K,
+    TOP_P,
+)
+
+
+REGIME_FILENAMES = {
+    "open_ended": "mintaka_open_ended.json",
+    "assistive": "mintaka_assistive.json",
+    "incremental": "mintaka_sequential.json",
+    "model_generated": "mintaka_model_generated.json",
+}
+
+REGIME_ORDER = tuple(REGIME_FILENAMES.keys())
+
+
+def strip_think_tags(text: str) -> str:
+    """Remove <think>...</think> blocks and standalone think tags."""
+    if not text:
+        return text
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    cleaned = re.sub(r"</?think>", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.strip()
+
+
+def load_examples(dataset_file: Path, limit: Optional[int]) -> List[Dict[str, object]]:
+    data = json.loads(dataset_file.read_text())
+    return data[:limit] if limit else data
+
+
+def parse_open_ended_response(text: str) -> str:
+    answer, section = "", None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.lower().startswith("answer:"):
+            section = "answer"
+            answer = line.split(":", 1)[1].strip()
+        elif section == "answer" and line:
+            answer = f"{answer} {line}".strip()
+    if not answer:
+        answer = text.strip()
+    return answer.strip()
+
+
+def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
+    explanation, json_lines, section = "", [], None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if line.lower().startswith("explanation:"):
+            section = "explanation"
+            explanation = line.split(":", 1)[1].strip()
+        elif line.lower().startswith("intermediate_answers:"):
+            section = "json"
+            json_lines = []
+        elif section == "explanation" and line:
+            explanation = f"{explanation} {line}".strip()
+        elif section == "json" and line:
+            json_lines.append(line)
+
+    intermediate: Dict[str, str] = {}
+    json_blob = "\n".join(json_lines) if json_lines else ""
+    if not json_blob:
+        start = text.find("{")
+        end = text.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            json_blob = text[start : end + 1]
+
+    if json_blob:
+        sanitized = json_blob.replace("True", "true").replace("False", "false")
+        try:
+            intermediate = json.loads(sanitized)
+        except json.JSONDecodeError:
+            intermediate = {"error": "malformed_json", "raw": json_blob}
+
+    final_answer = extract_final_answer(intermediate)
+    return explanation.strip(), intermediate, final_answer.strip()
+
+
+def extract_final_answer(intermediate: Dict[str, str]) -> str:
+    if not intermediate or "error" in intermediate:
+        return ""
+    keys = [key for key in intermediate if key.startswith("answer_") and key.split("_")[-1].isdigit()]
+    if not keys:
+        values = list(intermediate.values())
+        return values[-1] if values else ""
+    keys.sort(key=lambda item: int(item.split("_")[1]))
+    return str(intermediate[keys[-1]])
+
+
+def parse_final_response(text: str) -> Tuple[str, str]:
+    answer = parse_open_ended_response(text)
+    if answer:
+        return answer.strip(), ""
+
+    match_answer = re.search(r"(?:final\s*answer|answer)\s*[:：]\s*(.+)", text, flags=re.IGNORECASE)
+    if match_answer:
+        answer = match_answer.group(1).strip()
+        remainder = text[match_answer.end() :]
+        match_expl = re.search(r"explanation\s*[:：]\s*(.+)", remainder, flags=re.IGNORECASE)
+        explanation = match_expl.group(1).strip() if match_expl else remainder.strip()
+        return answer, explanation
+
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if lines:
+        answer = lines[0]
+        explanation = " ".join(lines[1:]).strip()
+        return answer, explanation
+
+    return "", ""
+
+
+def parse_dsl(dsl_text: str) -> List[Tuple[str, str]]:
+    steps: List[Tuple[str, str]] = []
+    for raw_line in dsl_text.strip().splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        var_match = re.match(r"(\w+):\s*\w+\s*=", line)
+        if not var_match:
+            continue
+        var_name = var_match.group(1)
+        qa_match = re.search(r"qa_model\((.*)\)", line)
+        if not qa_match:
+            continue
+        args_text = qa_match.group(1)
+        string_match = re.match(r'"((?:[^"\\]|\\.)*)"\s*(?:,|$)', args_text)
+        if not string_match:
+            continue
+        question = string_match.group(1)
+        question = question.encode("utf-8").decode("unicode_escape")
+        steps.append((var_name, question))
+    return steps
+
+
+def replace_placeholders(question: str, answers: Dict[str, str]) -> str:
+    updated = question
+    for key, value in answers.items():
+        updated = updated.replace(f"{{{key}}}", value)
+    return updated
+
+
+class MintakaRegimeRunner:
+    """Execute each Mintaka reasoning regime using a shared model."""
+
+    def __init__(
+        self,
+        model: BaseModel,
+        *,
+        reference_date: str = REFERENCE_DATE,
+        temperature: float = TEMPERATURE,
+        top_p: float = TOP_P,
+        top_k: int = TOP_K,
+        selfask_agent: Optional[object] = None,
+    ):
+        self.model = model
+        self.reference_date = reference_date
+        self.temperature = temperature
+        self.top_p = top_p
+        self.top_k = top_k
+        self.selfask_agent = selfask_agent
+
+    def run_open_ended(self, question: str) -> Dict[str, object]:
+        system_prompt = create_open_ended_system_prompt(reference_date=self.reference_date)
+        user_prompt = create_open_ended_user_prompt(question)
+        raw = self.model.generate_answer(
+            question,
+            system=system_prompt,
+            user=user_prompt,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            top_k=self.top_k,
+        )
+        cleaned = strip_think_tags(raw)
+        answer = parse_open_ended_response(cleaned)
+        return {"answer": answer, "raw_completion": cleaned}
+
+    def run_assistive(self, dsl: str) -> Dict[str, object]:
+        if not dsl.strip():
+            return {"final_answer": "", "explanation": "", "intermediate_answers": {}, "raw_completion": ""}
+        system_prompt = create_assistive_system_prompt(reference_date=self.reference_date)
+        user_prompt = create_assistive_user_prompt(dsl)
+        raw = self.model.generate_answer(
+            dsl,
+            system=system_prompt,
+            user=user_prompt,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            top_k=self.top_k,
+        )
+        cleaned = strip_think_tags(raw)
+        explanation, intermediate, final_answer = parse_assistive_response(cleaned)
+        return {
+            "final_answer": final_answer,
+            "explanation": explanation,
+            "intermediate_answers": intermediate,
+            "raw_completion": cleaned,
+        }
+
+    def run_incremental(self, question: str, dsl: str) -> Dict[str, object]:
+        steps = parse_dsl(dsl)
+        if not steps:
+            return {
+                "final_answer": "",
+                "explanation": "",
+                "intermediate_answers": {},
+                "qa_chain": [],
+                "aggregation_raw": "",
+            }
+
+        sub_system = create_incremental_subquestion_system_prompt(reference_date=self.reference_date)
+        answers: Dict[str, str] = {}
+        qa_chain: List[Dict[str, str]] = []
+
+        for var_name, template in steps:
+            resolved = replace_placeholders(template, answers)
+            sub_raw = self.model.generate_answer(
+                resolved,
+                system=sub_system,
+                user=resolved,
+                temperature=self.temperature,
+                top_p=self.top_p,
+                top_k=self.top_k,
+            )
+            sub_clean = strip_think_tags(sub_raw)
+            answer = sub_clean
+            answers[var_name] = answer
+            qa_chain.append({"variable": var_name, "question": resolved, "answer": answer, "raw_completion": sub_clean})
+
+        reasoning_lines = [f"- {item['question']} → {item['answer']}" for item in qa_chain]
+        aggregation_prompt = (
+            "Based on the following reasoning chain:\n\n"
+            + "\n".join(reasoning_lines)
+            + f"\n\nNow answer the original question: {question}"
+        )
+
+        agg_system = create_incremental_aggregation_system_prompt(reference_date=self.reference_date)
+        aggregation_raw = self.model.generate_answer(
+            aggregation_prompt,
+            system=agg_system,
+            user=aggregation_prompt,
+            temperature=self.temperature,
+            top_p=self.top_p,
+            top_k=self.top_k,
+        )
+        aggregation_clean = strip_think_tags(aggregation_raw)
+        final_answer, final_explanation = parse_final_response(aggregation_clean)
+
+        return {
+            "final_answer": (final_answer or extract_final_answer(answers)).strip(),
+            "explanation": final_explanation,
+            "intermediate_answers": answers,
+            "qa_chain": qa_chain,
+            "aggregation_raw": aggregation_clean,
+        }
+
+    def run_model_generated(self, question: str) -> Dict[str, object]:
+        if not self.selfask_agent:
+            raise RuntimeError("SelfAsk agent not provided but model_generated regime requested.")
+        chain, final_answer = self.selfask_agent.generate_full_decomposition(question)
+        qa_chain = [
+            {"step": step.step_number if hasattr(step, "step_number") else idx + 1, "question": step.question, "answer": step.answer}
+            for idx, step in enumerate(chain)
+        ]
+        return {"final_answer": final_answer, "qa_chain": qa_chain}
+
+
+@dataclass
+class MintakaGenerationConfig:
+    model: BaseModel
+    model_name: str
+    regimes: Sequence[str]
+    dataset_file: Path = DEFAULT_DATASET_PATH
+    limit: Optional[int] = None
+    resume: bool = False
+    output_dir: Path = DEFAULT_RESULTS_ROOT
+    checkpoint_interval: int = DEFAULT_CHECKPOINT_INTERVAL
+    combined_output_path: Optional[Path] = None
+    reference_date: str = REFERENCE_DATE
+    temperature: float = TEMPERATURE
+    top_p: float = TOP_P
+    top_k: int = TOP_K
+    selfask_agent: Optional[object] = None
+    regime_output_paths: Optional[Dict[str, Path]] = None
+    examples: Optional[List[Dict[str, object]]] = None
+
+
+class MintakaGenerationPipeline:
+    """Coordinate dataset iteration, regime execution, and result persistence."""
+
+    def __init__(self, config: MintakaGenerationConfig):
+        self.config = config
+        ordered = []
+        for regime in REGIME_ORDER:
+            if regime in config.regimes:
+                ordered.append(regime)
+        extras = [r for r in config.regimes if r not in ordered]
+        self.regimes: List[str] = ordered + extras
+        if not self.regimes:
+            raise ValueError("At least one regime must be specified.")
+
+        self.runner = MintakaRegimeRunner(
+            config.model,
+            reference_date=config.reference_date,
+            temperature=config.temperature,
+            top_p=config.top_p,
+            top_k=config.top_k,
+            selfask_agent=config.selfask_agent,
+        )
+
+        self.output_dir = config.output_dir
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+
+        self.regime_records: Dict[str, List[Dict[str, object]]] = {}
+        self._load_existing_records()
+        self.processed_ids = self._load_processed_ids()
+
+        self.combined_output_path = config.combined_output_path
+        if self.combined_output_path:
+            self.combined_output_path.parent.mkdir(parents=True, exist_ok=True)
+            if self.combined_output_path.exists() and not config.resume:
+                self.combined_output_path.unlink()
+
+    # ------------------------------------------------------------------ helpers
+    def _load_existing_records(self) -> None:
+        for regime in self.regimes:
+            path = self._regime_path(regime)
+            if self.config.resume and path.exists():
+                try:
+                    data = json.loads(path.read_text())
+                except json.JSONDecodeError as exc:
+                    raise ValueError(f"Failed to parse existing regime file {path}: {exc}") from exc
+                if not isinstance(data, list):
+                    raise ValueError(f"Expected list data in {path}, found {type(data).__name__}")
+                self.regime_records[regime] = data
+            else:
+                self.regime_records[regime] = []
+
+    def _load_processed_ids(self) -> set[str]:
+        if not self.config.resume:
+            return set()
+        if self.combined_output_path and self.combined_output_path.exists():
+            ids: set[str] = set()
+            with self.combined_output_path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        record = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    record_id = record.get("id")
+                    if record_id:
+                        ids.add(str(record_id))
+            if ids:
+                return ids
+
+        intersection: Optional[set[str]] = None
+        for records in self.regime_records.values():
+            current_ids = {str(item.get("id")) for item in records if item.get("id") is not None}
+            if intersection is None:
+                intersection = current_ids
+            else:
+                intersection &= current_ids
+        return intersection or set()
+
+    # ------------------------------------------------------------------- pipeline
+    def run(self) -> int:
+        examples = self.config.examples or load_examples(self.config.dataset_file, self.config.limit)
+        if not examples:
+            raise ValueError(f"No examples found in {self.config.dataset_file}")
+
+        processed_ids = self.processed_ids
+        resume_offset = len(processed_ids)
+
+        total_examples = len(examples)
+        new_records = 0
+        for idx, example in enumerate(examples, start=1):
+            question = str(example.get("question", "")).strip()
+            dsl = str(example.get("dsl", ""))
+            example_id = str(example.get("id", f"example_{idx}"))
+            if example_id in processed_ids:
+                continue
+
+            progress_index = resume_offset + new_records + 1
+            print(f"\n[{progress_index}/{total_examples}] {example_id}: {question}")
+
+            timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+            steps = parse_dsl(dsl) if dsl else []
+            intermediate_questions = [template for _, template in steps]
+
+            regime_payloads: Dict[str, Dict[str, object]] = {}
+            for regime in self.regimes:
+                if regime == "open_ended":
+                    regime_payloads[regime] = self.runner.run_open_ended(question)
+                elif regime == "assistive":
+                    regime_payloads[regime] = self.runner.run_assistive(dsl)
+                elif regime == "incremental":
+                    regime_payloads[regime] = self.runner.run_incremental(question, dsl)
+                elif regime == "model_generated":
+                    regime_payloads[regime] = self.runner.run_model_generated(question)
+                else:
+                    raise ValueError(f"Unsupported regime '{regime}' requested.")
+
+            self._append_regime_records(
+                example,
+                regime_payloads,
+                timestamp=timestamp,
+                intermediate_questions=intermediate_questions,
+            )
+            self._write_combined_record(example, regime_payloads)
+
+            new_records += 1
+            if new_records % self.config.checkpoint_interval == 0:
+                self._flush_regime_files()
+
+        self._flush_regime_files()
+        if self.config.resume and new_records:
+            print(f"Total records available after resume: {resume_offset + new_records}")
+        return new_records
+
+    # -------------------------------------------------------------- record utils
+    def _append_regime_records(
+        self,
+        example: Dict[str, object],
+        regime_payloads: Dict[str, Dict[str, object]],
+        *,
+        timestamp: str,
+        intermediate_questions: List[str],
+    ) -> None:
+        example_id = str(example.get("id"))
+        question = str(example.get("question", ""))
+        dsl = str(example.get("dsl", ""))
+        expected_answer = example.get("answer", "")
+
+        if "open_ended" in regime_payloads:
+            payload = regime_payloads["open_ended"]
+            self.regime_records["open_ended"].append(
+                {
+                    "id": example_id,
+                    "question": question,
+                    "expected_answer": expected_answer,
+                    "answer": payload.get("answer", "").strip(),
+                    "raw_response": payload.get("raw_completion", ""),
+                    "success": bool(payload.get("answer")),
+                    "model": self.config.model_name,
+                    "timestamp": timestamp,
+                }
+            )
+
+        if "assistive" in regime_payloads:
+            payload = regime_payloads["assistive"]
+            self.regime_records["assistive"].append(
+                {
+                    "id": example_id,
+                    "model": self.config.model_name,
+                    "question": question,
+                    "dsl_string": dsl,
+                    "final_answer": payload.get("final_answer", "").strip(),
+                    "explanation": payload.get("explanation", ""),
+                    "intermediate_answers": payload.get("intermediate_answers", {}),
+                    "gold_intermediate_answers": [],
+                    "raw_response": payload.get("raw_completion", ""),
+                    "success": bool(payload.get("final_answer")),
+                    "timestamp": timestamp,
+                    "intermediate_questions": intermediate_questions,
+                }
+            )
+
+        if "incremental" in regime_payloads:
+            payload = regime_payloads["incremental"]
+            intermediate_answers_dict = payload.get("intermediate_answers", {})
+            qa_chain_entries = [
+                {
+                    "question": item.get("question", ""),
+                    "answer": item.get("answer", ""),
+                    "variable": item.get("variable"),
+                    "multi_answer": False,
+                }
+                for item in payload.get("qa_chain", [])
+            ]
+            self.regime_records["incremental"].append(
+                {
+                    "id": example_id,
+                    "question": question,
+                    "dsl_string": dsl,
+                    "final_answer": payload.get("final_answer", "").strip(),
+                    "intermediate_answers": intermediate_answers_dict,
+                    "raw_response": payload.get("aggregation_raw", ""),
+                    "qa_chain": qa_chain_entries,
+                    "success": bool(payload.get("final_answer")),
+                    "model": self.config.model_name,
+                    "timestamp": timestamp,
+                    "intermediate_questions": intermediate_questions,
+                }
+            )
+
+        if "model_generated" in regime_payloads:
+            payload = regime_payloads["model_generated"]
+            self.regime_records["model_generated"].append(
+                {
+                    "id": example_id,
+                    "question": question,
+                    "final_answer": payload.get("final_answer", "").strip(),
+                    "qa_chain": payload.get("qa_chain", []),
+                    "model": self.config.model_name,
+                    "timestamp": timestamp,
+                    "success": bool(payload.get("final_answer")),
+                }
+            )
+
+    def _write_combined_record(self, example: Dict[str, object], regime_payloads: Dict[str, Dict[str, object]]) -> None:
+        if not self.combined_output_path:
+            return
+        record = {
+            "id": example.get("id"),
+            "question": example.get("question"),
+            "gold_answer": example.get("answer"),
+            "regimes": regime_payloads,
+        }
+        with self.combined_output_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+
+    def _regime_path(self, regime: str) -> Path:
+        overrides = self.config.regime_output_paths or {}
+        path = overrides.get(regime)
+        if path is not None:
+            return Path(path)
+        filename = REGIME_FILENAMES.get(regime)
+        if not filename:
+            raise ValueError(f"No filename registered for regime '{regime}'")
+        return self.output_dir / filename
+
+    def _flush_regime_files(self) -> None:
+        for regime in self.regime_records:
+            path = self._regime_path(regime)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("w", encoding="utf-8") as f:
+                json.dump(self.regime_records[regime], f, indent=2)
+
+
+__all__ = [
+    "MintakaGenerationConfig",
+    "MintakaGenerationPipeline",
+    "MintakaRegimeRunner",
+    "load_examples",
+    "parse_dsl",
+    "strip_think_tags",
+]
