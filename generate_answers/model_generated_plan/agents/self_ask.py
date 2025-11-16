@@ -10,13 +10,10 @@ No complex regex parsing - just clean LLM interactions.
 """
 
 import re
+from importlib import import_module
 from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass
 from rouge_score import rouge_scorer
-
-
-# Import the shared prompt creation logic
-from prompts.mintaka.prompts import create_model_generated_base_prompt, create_model_generated_direct_prompt
 
 @dataclass
 class QAStep:
@@ -47,6 +44,16 @@ class SelfAskAgent:
         self.temperature = temperature
         self.dataset = dataset
         self.model_name = model_name
+        self._create_base_prompt, self._create_direct_prompt = self._load_prompt_creators(dataset)
+
+    def _load_prompt_creators(self, dataset: str):
+        """Load dataset-specific prompt factories with Mintaka fallback."""
+        module_name = f"prompts.{dataset}.prompts"
+        try:
+            module = import_module(module_name)
+        except ModuleNotFoundError:
+            module = import_module("prompts.mintaka.prompts")
+        return module.create_model_generated_base_prompt, module.create_model_generated_direct_prompt
         
     def _is_qwen3_model(self) -> bool:
         """Check if the model is a Qwen3 model that needs /no_think."""
@@ -143,7 +150,7 @@ class SelfAskAgent:
         """Generate an answer with robustness checks and retry logic."""
         
         # Base prompt creation with dataset-specific formatting
-        prompt = create_model_generated_direct_prompt(question, context_paragraphs=context, dataset=self.dataset)
+        prompt = self._create_direct_prompt(question, context_paragraphs=context, dataset=self.dataset)
         
         # For subsequent attempts, add instructions to avoid uncertainty
         if attempt > 1:
@@ -196,7 +203,7 @@ IMPORTANT: This is attempt #{attempt}. Please provide a specific, factual answer
             Tuple of (chain of QA steps, final answer)
         """
         # Step 1: Generate upfront decomposition
-        base_prompt = create_model_generated_base_prompt(context_paragraphs=context, dataset=self.dataset)
+        base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
         decomp_prompt = f"""{base_prompt}I need to break down this complex question into simpler subquestions that I can answer step by step.
 
 Question: {question}
@@ -255,7 +262,7 @@ List the specific subquestions I need to answer to solve this completely (one pe
         for i, subquestion in enumerate(subquestions[:self.max_steps]):
             # Generate answer for this subquestion with context from previous answers
             # Use the shared system prompt, but add the accumulated info
-            sub_prompt_base = create_model_generated_base_prompt(context_paragraphs=context, dataset=self.dataset)
+            sub_prompt_base = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
 
             if accumulated_info:
                 full_prompt = f"""Information from previous subquestions:
@@ -317,7 +324,7 @@ IMPORTANT: Please provide a specific, factual answer to this subquestion. Do not
         chain = []
         current_info = ""
         seen_questions = set()  # Track questions to prevent repetition
-        base_prompt = create_model_generated_base_prompt(context_paragraphs=context, dataset=self.dataset)
+        base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
 
         for step in range(self.max_steps):
             # Use model-specific prompting strategies
@@ -647,7 +654,7 @@ Choose Option 1 or Option 2. Give NOTHING ELSE."""
 
         accumulated_info = "\n".join([f"- {qa.question} → {qa.answer}" for qa in reasoning_steps])
         
-        base_prompt = create_model_generated_base_prompt(context_paragraphs=context, dataset=self.dataset)
+        base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
         
         # Add format enforcement based on question type
         format_instruction = self._get_format_instruction(original_question)
@@ -708,7 +715,7 @@ Provide ONLY the JSON list:"""
         
         for i, subquestion in enumerate(gold_subquestions):
             # Use the shared prompt creation function for consistency
-            base_prompt = create_model_generated_base_prompt(context_paragraphs=context, dataset=self.dataset)
+            base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
             subq_prompt = f"{base_prompt}Question: {subquestion}\nAnswer:"
             
             if accumulated_info:

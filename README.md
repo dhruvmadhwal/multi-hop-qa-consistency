@@ -198,6 +198,87 @@ python correctness_evaluation/run_mintaka_correctness.py \
 Both commands now write to `results/correctness/mintaka/<model>/mintaka_<regime>_correctness.json`
 and `results/consistency/mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`, respectively.
 
+## HotpotQA Generation & Evaluation
+
+HotpotQA now mirrors the Mintaka tooling 1:1. Every regime, prompt, and evaluation helper lives under a parallel `hotpotqa` folder, writes to `results/**/hotpotqa/...`, and defaults to the processed DSL file at `data/processed/hotpotqa/hotpotqa_dsl.json`.
+
+- **Generation entrypoints**
+  - Open-ended: `python generate_answers/open_ended/hotpotqa_open_ended.py`
+  - Assistive DSL executor: `python generate_answers/assistive/hotpotqa_assistive.py`
+  - Sequential/incremental: `python generate_answers/sequential/hotpotqa_sequential.py`
+  - Self-Ask / model-generated plan: `python generate_answers/model_generated_plan/hotpotqa_model_generated.py`
+  - All regimes at once (writes combined JSONL + per-regime files):  
+    ```bash
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 200 \
+      --model-choice qwen3-8b \
+      --model-name Qwen/Qwen3-8B
+    ```
+  - Example sweep commands (mirroring the Mintaka setup):
+    ```bash
+    # Llama-3.1-8B
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 300 \
+      --model-name meta-llama/Llama-3.1-8B-Instruct \
+      --model-choice llama \
+      --no-launch-vllm-server \
+      --vllm-base-url http://127.0.0.1:8000/v1 \
+      --output results/generation/hotpotqa/meta-llama-llama-3-1-8b-instruct/hotpotqa_regimes_sample.jsonl
+
+    # Qwen3-8B
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 300 \
+      --model-name Qwen/Qwen3-8B \
+      --model-choice qwen \
+      --no-launch-vllm-server \
+      --vllm-base-url http://127.0.0.1:8001/v1 \
+      --output results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_regimes_sample.jsonl
+
+    # Gemma-3-4B-IT
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 300 \
+      --model-name google/gemma-3-4b-it \
+      --model-choice gemma \
+      --no-launch-vllm-server \
+      --vllm-base-url http://127.0.0.1:8002/v1 \
+      --output results/generation/hotpotqa/google-gemma-3-4b-it/hotpotqa_regimes_sample.jsonl
+
+    # Gemini-2.5-Flash (Vertex)
+    python generate_answers/run_hotpotqa_regimes.py \
+      --model-choice gemini-2.5-flash \
+      --no-launch-vllm-server \
+      --limit 300 \
+      --output results/generation/hotpotqa/gemini-2.5-flash/hotpotqa_regimes_full.jsonl
+
+    # Gemini-2.5-Pro (Vertex)
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 300 \
+      --model-choice gemini-2.5-pro \
+      --model-name google/gemini-2.5-pro
+    ```
+
+- **Consistency comparisons**  
+  Pairwise:  
+  ```bash
+  python consistency_evaluation/compare_hotpotqa.py \
+    --file_a results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_sequential.json \
+    --file_b results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_open_ended.json
+  ```
+  Batch vs open-ended: `python consistency_evaluation/run_hotpotqa_consistency.py --model qwen-qwen3-8b`
+
+- **Correctness (string-eval) scoring**  
+  Single regime:  
+  ```bash
+  python correctness_evaluation/hotpotqa_correctness.py \
+    --answers results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_sequential.json
+  ```
+  Batch all regimes: `python correctness_evaluation/run_hotpotqa_correctness.py --model qwen-qwen3-8b`
+
+- **One-shot evaluation helper**  
+  `python run_hotpotqa_evaluations.py --model qwen-qwen3-8b --run-correctness` runs both consistency (assistive/sequential/model-generated vs open-ended) and all requested correctness regimes.
+
+Outputs land in `results/correctness/hotpotqa/<model>/hotpotqa_<regime>_correctness.json` and `results/consistency/hotpotqa/<model>/hotpotqa_<regime_a>_vs_<regime_b>_consistency.json`.
+
 To run the end-to-end evaluation pipeline (consistency plus optional correctness) for a model slug:
 
 ```bash

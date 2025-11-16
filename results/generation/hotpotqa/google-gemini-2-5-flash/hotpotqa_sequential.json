@@ -1,0 +1,682 @@
+[
+  {
+    "id": "5a7a06935542990198eaf050",
+    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
+    "final_answer": "Arthur's Magazine explanation: The start dates of both magazines were compared to determine which one began earlier.",
+    "intermediate_answers": {
+      "answer_1": "1844",
+      "answer_2": "1989"
+    },
+    "raw_response": "answer:\nArthur's Magazine\n\nexplanation:\nThe start dates of both magazines were compared to determine which one began earlier.",
+    "qa_chain": [
+      {
+        "question": "When was Arthur's Magazine started?",
+        "answer": "1844",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "When was First for Women magazine started?",
+        "answer": "1989",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:49:48",
+    "intermediate_questions": [
+      "When was Arthur's Magazine started?",
+      "When was First for Women magazine started?"
+    ]
+  },
+  {
+    "id": "5a879ab05542996e4f30887e",
+    "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
+    "dsl_string": "answer_1: str = qa_model(\"What hotel company is the Oberoi family part of?\")\nanswer_2: str = qa_model(\"In what city is the head office of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Delhi explanation: The Oberoi family is part of Oberoi Hotels & Resorts, whose head office is in Delhi.",
+    "intermediate_answers": {
+      "answer_1": "Oberoi Hotels & Resorts",
+      "answer_2": "Delhi"
+    },
+    "raw_response": "answer:\nDelhi\n\nexplanation:\nThe Oberoi family is part of Oberoi Hotels & Resorts, whose head office is in Delhi.",
+    "qa_chain": [
+      {
+        "question": "What hotel company is the Oberoi family part of?",
+        "answer": "Oberoi Hotels & Resorts",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what city is the head office of Oberoi Hotels & Resorts?",
+        "answer": "Delhi",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:49:56",
+    "intermediate_questions": [
+      "What hotel company is the Oberoi family part of?",
+      "In what city is the head office of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8d7341554299441c6b9fe5",
+    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
+    "final_answer": "Richard Nixon explanation: The chain directly states who Matt Groening named Milhouse after.",
+    "intermediate_answers": {
+      "answer_1": "Richard Nixon"
+    },
+    "raw_response": "answer:\nRichard Nixon\n\nexplanation:\nThe chain directly states who Matt Groening named Milhouse after.",
+    "qa_chain": [
+      {
+        "question": "Who did Matt Groening name the Simpsons character Milhouse after?",
+        "answer": "Richard Nixon",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:01",
+    "intermediate_questions": [
+      "Who did Matt Groening name the Simpsons character Milhouse after?"
+    ]
+  },
+  {
+    "id": "5a82171f5542990a1d231f4a",
+    "question": " What nationality was James Henry Miller's wife?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was James Henry Miller's wife?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "American explanation: The wife's name was identified, and then her nationality was stated.",
+    "intermediate_answers": {
+      "answer_1": "Mary Elizabeth Miller",
+      "answer_2": "American"
+    },
+    "raw_response": "answer:\nAmerican\n\nexplanation:\nThe wife's name was identified, and then her nationality was stated.",
+    "qa_chain": [
+      {
+        "question": "Who was James Henry Miller's wife?",
+        "answer": "Mary Elizabeth Miller",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What nationality was Mary Elizabeth Miller?",
+        "answer": "American",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:07",
+    "intermediate_questions": [
+      "Who was James Henry Miller's wife?",
+      "What nationality was {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a84dd955542997b5ce3ff79",
+    "question": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+    "dsl_string": "answer_1: str = qa_model(\"What chemical is Cadmium Chloride slightly soluble in?\")\nanswer_2: str = qa_model(\"What is {answer_1} also called?\", answer_1=answer_1)",
+    "final_answer": "Methyl alcohol; Wood alcohol explanation: The chemical Cadmium Chloride is slightly soluble in is Methanol, which is also called Methyl alcohol or Wood alcohol.",
+    "intermediate_answers": {
+      "answer_1": "Methanol",
+      "answer_2": "Methyl alcohol; Wood alcohol"
+    },
+    "raw_response": "answer:\nMethyl alcohol; Wood alcohol\n\nexplanation:\nThe chemical Cadmium Chloride is slightly soluble in is Methanol, which is also called Methyl alcohol or Wood alcohol.",
+    "qa_chain": [
+      {
+        "question": "What chemical is Cadmium Chloride slightly soluble in?",
+        "answer": "Methanol",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is Methanol also called?",
+        "answer": "Methyl alcohol; Wood alcohol",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:19",
+    "intermediate_questions": [
+      "What chemical is Cadmium Chloride slightly soluble in?",
+      "What is {answer_1} also called?"
+    ]
+  },
+  {
+    "id": "5a7e36045542991319bc9440",
+    "question": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grand Slam titles did Henri Leconte win?\")\nanswer_2: str = qa_model(\"How many Grand Slam titles did Jonathan Stark win?\")\nanswer_3: str = qa_model(\"Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Jonathan Stark explanation: The chain directly compares the Grand Slam titles of the two players and identifies the one with more.",
+    "intermediate_answers": {
+      "answer_1": "1",
+      "answer_2": "2",
+      "answer_3": "Jonathan Stark"
+    },
+    "raw_response": "answer:\nJonathan Stark\n\nexplanation:\nThe chain directly compares the Grand Slam titles of the two players and identifies the one with more.",
+    "qa_chain": [
+      {
+        "question": "How many Grand Slam titles did Henri Leconte win?",
+        "answer": "1",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "How many Grand Slam titles did Jonathan Stark win?",
+        "answer": "2",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which tennis player won more Grand Slam titles, Henri Leconte who won 1 or Jonathan Stark who won 2?",
+        "answer": "Jonathan Stark",
+        "variable": "answer_3",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:30",
+    "intermediate_questions": [
+      "How many Grand Slam titles did Henri Leconte win?",
+      "How many Grand Slam titles did Jonathan Stark win?",
+      "Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?"
+    ]
+  },
+  {
+    "id": "5adf44985542993a75d2646d",
+    "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the world's seventh-largest country?\")\nanswer_2: str = qa_model(\"Which genus of moth in {answer_1} contains only one species?\", answer_1=answer_1)",
+    "final_answer": "Attacus explanation: The seventh-largest country was identified, and then a genus of moth with only one species in that country was found.",
+    "intermediate_answers": {
+      "answer_1": "India",
+      "answer_2": "Attacus"
+    },
+    "raw_response": "answer:\nAttacus\n\nexplanation:\nThe seventh-largest country was identified, and then a genus of moth with only one species in that country was found.",
+    "qa_chain": [
+      {
+        "question": "What is the world's seventh-largest country?",
+        "answer": "India",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which genus of moth in India contains only one species?",
+        "answer": "Attacus",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:38",
+    "intermediate_questions": [
+      "What is the world's seventh-largest country?",
+      "Which genus of moth in {answer_1} contains only one species?"
+    ]
+  },
+  {
+    "id": "5a832c3455429954d2e2ec41",
+    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+    "dsl_string": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
+    "final_answer": "Badr Hari explanation: The provided chain directly identifies the kickboxer described in the question.",
+    "intermediate_answers": {
+      "answer_1": "Badr Hari"
+    },
+    "raw_response": "answer:\nBadr Hari\n\nexplanation:\nThe provided chain directly identifies the kickboxer described in the question.",
+    "qa_chain": [
+      {
+        "question": "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?",
+        "answer": "Badr Hari",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:50:53",
+    "intermediate_questions": [
+      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
+    ]
+  },
+  {
+    "id": "5a7d0db955429909bec76924",
+    "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What television series was 'House of Anubis' based on?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} first air?\", answer_1=answer_1)",
+    "final_answer": "2006 explanation: The original series, Het Huis Anubis, first aired in 2006.",
+    "intermediate_answers": {
+      "answer_1": "Het Huis Anubis",
+      "answer_2": "2006"
+    },
+    "raw_response": "answer:\n2006\n\nexplanation:\nThe original series, Het Huis Anubis, first aired in 2006.",
+    "qa_chain": [
+      {
+        "question": "What television series was 'House of Anubis' based on?",
+        "answer": "Het Huis Anubis",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year did Het Huis Anubis first air?",
+        "answer": "2006",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:51:10",
+    "intermediate_questions": [
+      "What television series was 'House of Anubis' based on?",
+      "In what year did {answer_1} first air?"
+    ]
+  },
+  {
+    "id": "5a89372855429951533612e6",
+    "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+    "dsl_string": "answer_1: str = qa_model(\"At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?\")\nanswer_2: str = qa_model(\"What is the length of the {answer_1} track?\", answer_1=answer_1)",
+    "final_answer": "6.213 km explanation: The track was identified, and its length was then provided.",
+    "intermediate_answers": {
+      "answer_1": "Mount Panorama Circuit",
+      "answer_2": "6.213 km"
+    },
+    "raw_response": "answer:\n6.213 km\n\nexplanation:\nThe track was identified, and its length was then provided.",
+    "qa_chain": [
+      {
+        "question": "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+        "answer": "Mount Panorama Circuit",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is the length of the Mount Panorama Circuit track?",
+        "answer": "6.213 km",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:51:16",
+    "intermediate_questions": [
+      "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+      "What is the length of the {answer_1} track?"
+    ]
+  },
+  {
+    "id": "5abd90545542996e802b47d7",
+    "question": "Fast Cars, Danger, Fire and Knives includes guest appearances from which hip hop record executive?",
+    "dsl_string": "answer_1: str = qa_model(\"Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?\")\nanswer_2: str = qa_model(\"Which of the following is a hip hop record executive: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "None explanation: The guest on the album is identified, and then it's stated that this person is not a hip hop record executive.",
+    "intermediate_answers": {
+      "answer_1": "Mike Patton",
+      "answer_2": "No"
+    },
+    "raw_response": "answer:\nNone\nexplanation:\nThe guest on the album is identified, and then it's stated that this person is not a hip hop record executive.",
+    "qa_chain": [
+      {
+        "question": "Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?",
+        "answer": "Mike Patton",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which of the following is a hip hop record executive: Mike Patton?",
+        "answer": "No",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:51:22",
+    "intermediate_questions": [
+      "Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?",
+      "Which of the following is a hip hop record executive: {answer_1}?"
+    ]
+  },
+  {
+    "id": "5aba66c855429939ce03dcdb",
+    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the narrator of the TV series 'Frontier'?\")\nanswer_2: str = qa_model(\"Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?\", question=\"Who starred in the film 'Gunmen from Laredo' that was also {answer_1}?\", answer_1=answer",
+    "final_answer": "Jason Momoa explanation: The chain identifies Jason Momoa as the narrator of '",
+    "intermediate_answers": {
+      "answer_1": "Jason Momoa"
+    },
+    "raw_response": "answer: Jason Momoa\n\nexplanation: The chain identifies Jason Momoa as the narrator of '",
+    "qa_chain": [
+      {
+        "question": "Who was the narrator of the TV series 'Frontier'?",
+        "answer": "Jason Momoa",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:51:42",
+    "intermediate_questions": [
+      "Who was the narrator of the TV series 'Frontier'?"
+    ]
+  },
+  {
+    "id": "5a7722d655429966f1a36c99",
+    "question": "Where did the form of music played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt originate?",
+    "dsl_string": "answer_1: str = qa_model(\"What form of music do Die Rh\u00f6ner S\u00e4uw\u00e4ntzt play?\")\nanswer_2: str = qa_model(\"Where did the music form {answer_1} originate?\", answer_1=answer_1)",
+    "final_answer": "Germany; Austria; Switzerland explanation: The music form played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt is Volksmusik, which originated in Germany, Austria, and Switzerland.",
+    "intermediate_answers": {
+      "answer_1": "Volksmusik",
+      "answer_2": "Germany; Austria; Switzerland"
+    },
+    "raw_response": "answer: Germany; Austria; Switzerland\n\nexplanation: The music form played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt is Volksmusik, which originated in Germany, Austria, and Switzerland.",
+    "qa_chain": [
+      {
+        "question": "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+        "answer": "Volksmusik",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Where did the music form Volksmusik originate?",
+        "answer": "Germany; Austria; Switzerland",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:51:56",
+    "intermediate_questions": [
+      "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+      "Where did the music form {answer_1} originate?"
+    ]
+  },
+  {
+    "id": "5ade025e5542997dc790711e",
+    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
+    "dsl_string": "answer_1: str = qa_model(\"In which American football game was Malcolm Smith named Most Valuable Player?\")",
+    "final_answer": "Super Bowl XLVIII explanation: The reasoning chain directly answers the question.",
+    "intermediate_answers": {
+      "answer_1": "Super Bowl XLVIII"
+    },
+    "raw_response": "answer:\nSuper Bowl XLVIII\n\nexplanation:\nThe reasoning chain directly answers the question.",
+    "qa_chain": [
+      {
+        "question": "In which American football game was Malcolm Smith named Most Valuable Player?",
+        "answer": "Super Bowl XLVIII",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:03",
+    "intermediate_questions": [
+      "In which American football game was Malcolm Smith named Most Valuable Player?"
+    ]
+  },
+  {
+    "id": "5ab381b155429969a97a816b",
+    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
+    "dsl_string": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
+    "final_answer": "US 60 explanation: The chain identifies US 60 as Midland Trail,",
+    "intermediate_answers": {
+      "answer_1": "US 60",
+      "answer_2": "I-10"
+    },
+    "raw_response": "answer: US 60\n\nexplanation: The chain identifies US 60 as Midland Trail,",
+    "qa_chain": [
+      {
+        "question": "What U.S. Highway is also known as Midland Trail?",
+        "answer": "US 60",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What road does US 60 give access to?",
+        "answer": "I-10",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:09",
+    "intermediate_questions": [
+      "What U.S. Highway is also known as Midland Trail?",
+      "What road does {answer_1} give access to?"
+    ]
+  },
+  {
+    "id": "5ae0d91e55429924de1b7198",
+    "question": "The 1988 American comedy film, The Great Outdoors, starred a four-time Academy Award nominee, who received a star on the Hollywood Walk of Fame in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} receive a star on the Hollywood Walk of Fame?\", answer_1=answer_1)",
+    "final_answer": "2006 explanation: The first step identified the nominee, and the second step provided the year they received a star on the Hollywood Walk of Fame.",
+    "intermediate_answers": {
+      "answer_1": "Annette Bening",
+      "answer_2": "2006"
+    },
+    "raw_response": "answer:\n2006\n\nexplanation:\nThe first step identified the nominee, and the second step provided the year they received a star on the Hollywood Walk of Fame.",
+    "qa_chain": [
+      {
+        "question": "Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?",
+        "answer": "Annette Bening",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year did Annette Bening receive a star on the Hollywood Walk of Fame?",
+        "answer": "2006",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:18",
+    "intermediate_questions": [
+      "Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?",
+      "In what year did {answer_1} receive a star on the Hollywood Walk of Fame?"
+    ]
+  },
+  {
+    "id": "5ac2a5d455429921a00ab01b",
+    "question": "What are the names of the current members of  American heavy metal band who wrote the music for  Hurt Locker The Musical? ",
+    "dsl_string": "answer_1: str = qa_model(\"Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?\")\nanswer_2: str = qa_model(\"Who are the current members of the band {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "N/A explanation: The reasoning chain indicates that the musical and the band are fictional, thus there are no members.",
+    "intermediate_answers": {
+      "answer_1": "Fictional musical",
+      "answer_2": "N/A"
+    },
+    "raw_response": "answer:\nN/A\n\nexplanation:\nThe reasoning chain indicates that the musical and the band are fictional, thus there are no members.",
+    "qa_chain": [
+      {
+        "question": "Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?",
+        "answer": "Fictional musical",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Who are the current members of the band Fictional musical?",
+        "answer": "N/A",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:30",
+    "intermediate_questions": [
+      "Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?",
+      "Who are the current members of the band {answer_1}?"
+    ]
+  },
+  {
+    "id": "5adc1309554299438c868d3b",
+    "question": "Human Error\" is the season finale of the third season of a tv show that aired on what network?",
+    "dsl_string": "answer_1: str = qa_model(\"What TV show is the episode 'Human Error' the season finale of the third season of?\")\nanswer_2: str = qa_model(\"What network did the TV show {answer_1} air on?\", answer_1=answer_1)",
+    "final_answer": "UPN explanation: The TV show was identified, and then its network was found.",
+    "intermediate_answers": {
+      "answer_1": "Star Trek: Enterprise",
+      "answer_2": "UPN"
+    },
+    "raw_response": "answer:\nUPN\n\nexplanation:\nThe TV show was identified, and then its network was found.",
+    "qa_chain": [
+      {
+        "question": "What TV show is the episode 'Human Error' the season finale of the third season of?",
+        "answer": "Star Trek: Enterprise",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What network did the TV show Star Trek: Enterprise air on?",
+        "answer": "UPN",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:39",
+    "intermediate_questions": [
+      "What TV show is the episode 'Human Error' the season finale of the third season of?",
+      "What network did the TV show {answer_1} air on?"
+    ]
+  },
+  {
+    "id": "5a83168855429966c78a6b2e",
+    "question": "Dua Lipa, an English singer, songwriter and model, the album spawned the number-one single \"New Rules\" is a song by English singer Dua Lipa from her eponymous debut studio album, released in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Dua Lipa's debut studio album?\")\nanswer_2: str = qa_model(\"In what year was the album {answer_1} released?\", answer_1=answer_1)",
+    "final_answer": "2017 explanation: The chain identifies the album and its release year.",
+    "intermediate_answers": {
+      "answer_1": "Dua Lipa",
+      "answer_2": "2017"
+    },
+    "raw_response": "answer:\n2017\n\nexplanation:\nThe chain identifies the album and its release year.",
+    "qa_chain": [
+      {
+        "question": "What is the name of Dua Lipa's debut studio album?",
+        "answer": "Dua Lipa",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year was the album Dua Lipa released?",
+        "answer": "2017",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:48",
+    "intermediate_questions": [
+      "What is the name of Dua Lipa's debut studio album?",
+      "In what year was the album {answer_1} released?"
+    ]
+  },
+  {
+    "id": "5ab698885542995eadef002a",
+    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
+    "dsl_string": "answer_1: str = qa_model(\"Of which state was Catherine Cortez Masto the 32nd Attorney General?\")",
+    "final_answer": "Nevada explanation: The reasoning chain directly states the state where Catherine Cortez Masto served as the 32nd Attorney General.",
+    "intermediate_answers": {
+      "answer_1": "Nevada"
+    },
+    "raw_response": "answer:\nNevada\n\nexplanation:\nThe reasoning chain directly states the state where Catherine Cortez Masto served as the 32nd Attorney General.",
+    "qa_chain": [
+      {
+        "question": "Of which state was Catherine Cortez Masto the 32nd Attorney General?",
+        "answer": "Nevada",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-flash",
+    "timestamp": "2025-11-16 07:52:54",
+    "intermediate_questions": [
+      "Of which state was Catherine Cortez Masto the 32nd Attorney General?"
+    ]
+  }
+]

@@ -1,0 +1,795 @@
+[
+  {
+    "id": "5a7a06935542990198eaf050",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
+    "final_answer": "{answer_1};{answer_2}",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1992",
+      "answer_2": "1989",
+      "answer_3": "{answer_1};{answer_2}"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1992\",\n  \"answer_2\": \"1989\",\n  \"answer_3\": \"{answer_1};{answer_2}\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:48:57",
+    "intermediate_questions": [
+      "When was Arthur's Magazine started?",
+      "When was First for Women magazine started?"
+    ]
+  },
+  {
+    "id": "5a879ab05542996e4f30887e",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
+    "dsl_string": "answer_1: str = qa_model(\"What hotel company is the Oberoi family part of?\")\nanswer_2: str = qa_model(\"In what city is the head office of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Gurgaon",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Oberoi Group",
+      "answer_2": "Gurgaon"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Oberoi Group\",\n  \"answer_2\": \"Gurgaon\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:02",
+    "intermediate_questions": [
+      "What hotel company is the Oberoi family part of?",
+      "In what city is the head office of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8d7341554299441c6b9fe5",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
+    "final_answer": "Barney Miller's detective partner, Milbourne James",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Barney Miller's detective partner, Milbourne James"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Barney Miller's detective partner, Milbourne James\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:05",
+    "intermediate_questions": [
+      "Who did Matt Groening name the Simpsons character Milhouse after?"
+    ]
+  },
+  {
+    "id": "5a82171f5542990a1d231f4a",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": " What nationality was James Henry Miller's wife?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was James Henry Miller's wife?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "American",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dorothy Kilgallen",
+      "answer_2": "American"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Dorothy Kilgallen\",\n  \"answer_2\": \"American\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:10",
+    "intermediate_questions": [
+      "Who was James Henry Miller's wife?",
+      "What nationality was {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a84dd955542997b5ce3ff79",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+    "dsl_string": "answer_1: str = qa_model(\"What chemical is Cadmium Chloride slightly soluble in?\")\nanswer_2: str = qa_model(\"What is {answer_1} also called?\", answer_1=answer_1)",
+    "final_answer": "Cadmium chloride hydrate",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Water",
+      "answer_2": "Cadmium chloride hydrate"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Water\",\n  \"answer_2\": \"Cadmium chloride hydrate\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:14",
+    "intermediate_questions": [
+      "What chemical is Cadmium Chloride slightly soluble in?",
+      "What is {answer_1} also called?"
+    ]
+  },
+  {
+    "id": "5a7e36045542991319bc9440",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grand Slam titles did Henri Leconte win?\")\nanswer_2: str = qa_model(\"How many Grand Slam titles did Jonathan Stark win?\")\nanswer_3: str = qa_model(\"Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Neither Henri Leconte nor Jonathan Stark won any Grand Slam titles.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "0",
+      "answer_2": "0",
+      "answer_3": "Neither Henri Leconte nor Jonathan Stark won any Grand Slam titles."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"0\",\n  \"answer_2\": \"0\",\n  \"answer_3\": \"Neither Henri Leconte nor Jonathan Stark won any Grand Slam titles.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:18",
+    "intermediate_questions": [
+      "How many Grand Slam titles did Henri Leconte win?",
+      "How many Grand Slam titles did Jonathan Stark win?",
+      "Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?"
+    ]
+  },
+  {
+    "id": "5adf44985542993a75d2646d",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the world's seventh-largest country?\")\nanswer_2: str = qa_model(\"Which genus of moth in {answer_1} contains only one species?\", answer_1=answer_1)",
+    "final_answer": "Noctua; however, Noctua is found outside Canada too.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Canada",
+      "answer_2": "Noctua; however, Noctua is found outside Canada too."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Canada\",\n  \"answer_2\": \"Noctua; however, Noctua is found outside Canada too.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:28",
+    "intermediate_questions": [
+      "What is the world's seventh-largest country?",
+      "Which genus of moth in {answer_1} contains only one species?"
+    ]
+  },
+  {
+    "id": "5a832c3455429954d2e2ec41",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+    "dsl_string": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
+    "final_answer": "Artur Kyshenko",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Artur Kyshenko"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Artur Kyshenko\"}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:34",
+    "intermediate_questions": [
+      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
+    ]
+  },
+  {
+    "id": "5a7d0db955429909bec76924",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What television series was 'House of Anubis' based on?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} first air?\", answer_1=answer_1)",
+    "final_answer": "1982",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Mysterious Cities of Gold",
+      "answer_2": "1982"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Mysterious Cities of Gold\",\n  \"answer_2\": \"1982\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:49",
+    "intermediate_questions": [
+      "What television series was 'House of Anubis' based on?",
+      "In what year did {answer_1} first air?"
+    ]
+  },
+  {
+    "id": "5a89372855429951533612e6",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+    "dsl_string": "answer_1: str = qa_model(\"At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?\")\nanswer_2: str = qa_model(\"What is the length of the {answer_1} track?\", answer_1=answer_1)",
+    "final_answer": "6.213 km",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Mount Panorama Circuit",
+      "answer_2": "6.213 km"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Mount Panorama Circuit\",\n  \"answer_2\": \"6.213 km\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:49:52",
+    "intermediate_questions": [
+      "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+      "What is the length of the {answer_1} track?"
+    ]
+  },
+  {
+    "id": "5abd90545542996e802b47d7",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Fast Cars, Danger, Fire and Knives includes guest appearances from which hip hop record executive?",
+    "dsl_string": "answer_1: str = qa_model(\"Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?\")\nanswer_2: str = qa_model(\"Which of the following is a hip hop record executive: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "All of them.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Ice Cube; Snoop Dogg; Warren G; Nate Dogg; Butch Cassidy; E-40; MC Hammer; Redman; Method Man; LL Cool J; Ice-T; DMX; Busta Rhymes; Ludacris; Xzibit; Fat Joe; Ja Rule; Nelly; Chingy; Petey Pablo; Lil' Kim; Eve; Missy Elliott; Ginuwine; Baby Bash; Frankie J; Young Buck; The Game; Obie Trice; D12; Eminem's manager Paul Rosenberg also appeared.",
+      "answer_2": "All of them."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Ice Cube; Snoop Dogg; Warren G; Nate Dogg; Butch Cassidy; E-40; MC Hammer; Redman; Method Man; LL Cool J; Ice-T; DMX; Busta Rhymes; Ludacris; Xzibit; Fat Joe; Ja Rule; Nelly; Chingy; Petey Pablo; Lil' Kim; Eve; Missy Elliott; Ginuwine; Baby Bash; Frankie J; Young Buck; The Game; Obie Trice; D12; Eminem's manager Paul Rosenberg also appeared.\",\n  \"answer_2\": \"All of them.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:06",
+    "intermediate_questions": [
+      "Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?",
+      "Which of the following is a hip hop record executive: {answer_1}?"
+    ]
+  },
+  {
+    "id": "5aba66c855429939ce03dcdb",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the narrator of the TV series 'Frontier'?\")\nanswer_2: str = qa_model(\"Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?\", question=\"Who starred in the film 'Gunmen from Laredo' that was also {answer_1}?\", answer_1=answer",
+    "final_answer": "Yul Brynner",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jason Momoa",
+      "answer_2": "Yul Brynner"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Jason Momoa\",\n  \"answer_2\": \"Yul Brynner\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:13",
+    "intermediate_questions": [
+      "Who was the narrator of the TV series 'Frontier'?"
+    ]
+  },
+  {
+    "id": "5a7722d655429966f1a36c99",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Where did the form of music played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt originate?",
+    "dsl_string": "answer_1: str = qa_model(\"What form of music do Die Rh\u00f6ner S\u00e4uw\u00e4ntzt play?\")\nanswer_2: str = qa_model(\"Where did the music form {answer_1} originate?\", answer_1=answer_1)",
+    "final_answer": "Switzerland",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Alpine folk music",
+      "answer_2": "Switzerland"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Alpine folk music\",\n  \"answer_2\": \"Switzerland\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:17",
+    "intermediate_questions": [
+      "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+      "Where did the music form {answer_1} originate?"
+    ]
+  },
+  {
+    "id": "5ade025e5542997dc790711e",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
+    "dsl_string": "answer_1: str = qa_model(\"In which American football game was Malcolm Smith named Most Valuable Player?\")",
+    "final_answer": "Super Bowl XLVIII",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Super Bowl XLVIII"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Super Bowl XLVIII\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:24",
+    "intermediate_questions": [
+      "In which American football game was Malcolm Smith named Most Valuable Player?"
+    ]
+  },
+  {
+    "id": "5ab381b155429969a97a816b",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
+    "dsl_string": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
+    "final_answer": "Interstate 64",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "U.S. Route 60",
+      "answer_2": "Interstate 64"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"U.S. Route 60\",\n  \"answer_2\": \"Interstate 64\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:30",
+    "intermediate_questions": [
+      "What U.S. Highway is also known as Midland Trail?",
+      "What road does {answer_1} give access to?"
+    ]
+  },
+  {
+    "id": "5ae0d91e55429924de1b7198",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "The 1988 American comedy film, The Great Outdoors, starred a four-time Academy Award nominee, who received a star on the Hollywood Walk of Fame in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} receive a star on the Hollywood Walk of Fame?\", answer_1=answer_1)",
+    "final_answer": "1998",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dan Aykroyd",
+      "answer_2": "1998"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Dan Aykroyd\",\n  \"answer_2\": \"1998\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:37",
+    "intermediate_questions": [
+      "Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?",
+      "In what year did {answer_1} receive a star on the Hollywood Walk of Fame?"
+    ]
+  },
+  {
+    "id": "5ac2a5d455429921a00ab01b",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "What are the names of the current members of  American heavy metal band who wrote the music for  Hurt Locker The Musical? ",
+    "dsl_string": "answer_1: str = qa_model(\"Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?\")\nanswer_2: str = qa_model(\"Who are the current members of the band {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "No information available.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "None",
+      "answer_2": "No information available."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"None\",\n  \"answer_2\": \"No information available.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:40",
+    "intermediate_questions": [
+      "Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?",
+      "Who are the current members of the band {answer_1}?"
+    ]
+  },
+  {
+    "id": "5adc1309554299438c868d3b",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Human Error\" is the season finale of the third season of a tv show that aired on what network?",
+    "dsl_string": "answer_1: str = qa_model(\"What TV show is the episode 'Human Error' the season finale of the third season of?\")\nanswer_2: str = qa_model(\"What network did the TV show {answer_1} air on?\", answer_1=answer_1)",
+    "final_answer": "ABC",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Good Doctor",
+      "answer_2": "ABC"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"The Good Doctor\",\n  \"answer_2\": \"ABC\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:50:49",
+    "intermediate_questions": [
+      "What TV show is the episode 'Human Error' the season finale of the third season of?",
+      "What network did the TV show {answer_1} air on?"
+    ]
+  },
+  {
+    "id": "5a83168855429966c78a6b2e",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Dua Lipa, an English singer, songwriter and model, the album spawned the number-one single \"New Rules\" is a song by English singer Dua Lipa from her eponymous debut studio album, released in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Dua Lipa's debut studio album?\")\nanswer_2: str = qa_model(\"In what year was the album {answer_1} released?\", answer_1=answer_1)",
+    "final_answer": "2017",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dua Lipa",
+      "answer_2": "2017"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Dua Lipa\",\n  \"answer_2\": \"2017\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:07",
+    "intermediate_questions": [
+      "What is the name of Dua Lipa's debut studio album?",
+      "In what year was the album {answer_1} released?"
+    ]
+  },
+  {
+    "id": "5ab698885542995eadef002a",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
+    "dsl_string": "answer_1: str = qa_model(\"Of which state was Catherine Cortez Masto the 32nd Attorney General?\")",
+    "final_answer": "Nevada",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Nevada"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Nevada\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:10",
+    "intermediate_questions": [
+      "Of which state was Catherine Cortez Masto the 32nd Attorney General?"
+    ]
+  },
+  {
+    "id": "5ab345db55429969a97a8122",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
+    "dsl_string": "answer_1: str = qa_model(\"Which drug store company is Warren Bryant the CEO of?\")\nanswer_2: str = qa_model(\"In which state is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Rhode Island",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "CVS Health",
+      "answer_2": "Rhode Island"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"CVS Health\",\n  \"answer_2\": \"Rhode Island\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:13",
+    "intermediate_questions": [
+      "Which drug store company is Warren Bryant the CEO of?",
+      "In which state is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5adf732a5542993a75d264e9",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which  American politician did Donahue replaced ",
+    "dsl_string": "answer_1: str = qa_model(\"Which American politician did Donahue replace?\")",
+    "final_answer": "John Henry Fulton",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "John Henry Fulton"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"John Henry Fulton\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:24",
+    "intermediate_questions": [
+      "Which American politician did Donahue replace?"
+    ]
+  },
+  {
+    "id": "5ac2a912554299218029dae8",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which band was founded first, Hole, the rock band that Courtney Love was a frontwoman of, or The Wolfhounds?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the band Hole founded?\")\nanswer_2: str = qa_model(\"When was the band The Wolfhounds founded?\")\nanswer_3: str = qa_model(\"Which band was founded first: Hole, founded in {answer_1}, or The Wolfhounds, founded in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "The Wolfhounds, founded in 1983",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1990",
+      "answer_2": "1983",
+      "answer_3": "The Wolfhounds, founded in 1983"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1990\",\n  \"answer_2\": \"1983\",\n  \"answer_3\": \"The Wolfhounds, founded in 1983\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:29",
+    "intermediate_questions": [
+      "When was the band Hole founded?",
+      "When was the band The Wolfhounds founded?",
+      "Which band was founded first: Hole, founded in {answer_1}, or The Wolfhounds, founded in {answer_2}?"
+    ]
+  },
+  {
+    "id": "5a7272eb5542997f827839d7",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "How old is the female main protagonist of Catching Fire?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the female main protagonist of 'Catching Fire'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "16",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Katniss Everdeen",
+      "answer_2": "16"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Katniss Everdeen\",\n  \"answer_2\": \"16\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:33",
+    "intermediate_questions": [
+      "Who is the female main protagonist of 'Catching Fire'?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ac2c3545542990b17b1548b",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Chang Ucchin was born in korea during a time that ended with the conclusion of what? ",
+    "dsl_string": "answer_1: str = qa_model(\"What historical period was Chang Ucchin born in?\")\nanswer_2: str = qa_model(\"What event concluded the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Korean War",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "20th century",
+      "answer_2": "Korean War"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"20th century\",\n  \"answer_2\": \"Korean War\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:38",
+    "intermediate_questions": [
+      "What historical period was Chang Ucchin born in?",
+      "What event concluded the {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae3b4d05542992f92d82349",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Who is the director of the 2003 film which has scenes in it filmed at the Quality Cafe in Los Angeles?",
+    "dsl_string": "answer_1: str = qa_model(\"Which 2003 film had scenes filmed at the Quality Cafe in Los Angeles?\")\nanswer_2: str = qa_model(\"Who is the director of the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Todd Phillips",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Old School",
+      "answer_2": "Todd Phillips"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Old School\",\n  \"answer_2\": \"Todd Phillips\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:41",
+    "intermediate_questions": [
+      "Which 2003 film had scenes filmed at the Quality Cafe in Los Angeles?",
+      "Who is the director of the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a76a401554299373536012b",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "New Faces of 1952 is a musical revue with songs and comedy skits, it helped jump start the career of which young performer, and American actress?",
+    "dsl_string": "answer_1: str = qa_model(\"Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?\")",
+    "final_answer": "Carol Lawrence",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Carol Lawrence"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Carol Lawrence\"}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:46",
+    "intermediate_questions": [
+      "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?"
+    ]
+  },
+  {
+    "id": "5ae3918b5542994393b9e709",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Were Pavel Urysohn and Leonid Levin known for the same type of work?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of work is Pavel Urysohn known for?\")\nanswer_2: str = qa_model(\"What type of work is Leonid Levin known for?\")\nanswer_3: str = qa_model(\"Is {answer_1} the same type of work as {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Topology",
+      "answer_2": "Computer science; Cryptography",
+      "answer_3": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Topology\",\n  \"answer_2\": \"Computer science; Cryptography\",\n  \"answer_3\": \"No\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:49",
+    "intermediate_questions": [
+      "What type of work is Pavel Urysohn known for?",
+      "What type of work is Leonid Levin known for?",
+      "Is {answer_1} the same type of work as {answer_2}?"
+    ]
+  },
+  {
+    "id": "5a8efd3c55429918e830d179",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Are both The New Pornographers and Kings of Leon American rock bands?",
+    "dsl_string": "answer_1: str = qa_model(\"Is the band The New Pornographers an American rock band?\")\nanswer_2: str = qa_model(\"Is the band Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"Given that the answer to 'Is The New Pornographers an American rock band?' is {answer_1} and the",
+    "final_answer": "The New Pornographers is not an American rock band because they were formed in Vancouver, Canada.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No",
+      "answer_2": "Yes",
+      "answer_3": "The New Pornographers is not an American rock band because they were formed in Vancouver, Canada."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"No\",\n  \"answer_2\": \"Yes\",\n  \"answer_3\": \"The New Pornographers is not an American rock band because they were formed in Vancouver, Canada.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:53",
+    "intermediate_questions": [
+      "Is the band The New Pornographers an American rock band?",
+      "Is the band Kings of Leon an American rock band?"
+    ]
+  },
+  {
+    "id": "5a8b63755542997f31a41cfe",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "750 7th Avenue and 101 Park Avenue, are located in which city?",
+    "dsl_string": "answer_1: str = qa_model(\"In which city is 750 7th Avenue located?\")\nanswer_2: str = qa_model(\"In which city is 101 Park Avenue located?\")",
+    "final_answer": "New York City",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "New York City",
+      "answer_2": "New York City"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"New York City\",\n  \"answer_2\": \"New York City\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:51:57",
+    "intermediate_questions": [
+      "In which city is 750 7th Avenue located?",
+      "In which city is 101 Park Avenue located?"
+    ]
+  },
+  {
+    "id": "5ac15df95542994d76dccded",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which actress played the part of fictitious character Kimberly Ann Hart, in the franchise built around a live action superhero television series taking much of its footage from the Japanese tokusatsu 'Super Sentai'?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the franchise built around a live action superhero television series that takes much of its footage from the Japanese tokusatsu 'Super Sentai'?\")\nanswer_2: str = qa_model(\"Which actress played the part of Kimberly Ann Hart in the {answer_1} franchise?\", answer_1=answer_1)",
+    "final_answer": "Amy Jo Johnson",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Power Rangers",
+      "answer_2": "Amy Jo Johnson"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Power Rangers\",\n  \"answer_2\": \"Amy Jo Johnson\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:03",
+    "intermediate_questions": [
+      "What is the name of the franchise built around a live action superhero television series that takes much of its footage from the Japanese tokusatsu 'Super Sentai'?",
+      "Which actress played the part of Kimberly Ann Hart in the {answer_1} franchise?"
+    ]
+  },
+  {
+    "id": "5a7a02235542996c55b2dcd3",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Who was born first, Pablo Trapero or Aleksander Ford?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Pablo Trapero born?\")\nanswer_2: str = qa_model(\"When was Aleksander Ford born?\")\nanswer_3: str = qa_model(\"Who was born first, the person born on {answer_1} or the person born on {answer_2}?\", answer_1=answer_1, answer_2",
+    "final_answer": "{answer_1};{answer_2}",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1959",
+      "answer_2": "1908",
+      "answer_3": "{answer_1};{answer_2}"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1959\",\n  \"answer_2\": \"1908\",\n  \"answer_3\": \"{answer_1};{answer_2}\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:08",
+    "intermediate_questions": [
+      "When was Pablo Trapero born?",
+      "When was Aleksander Ford born?"
+    ]
+  },
+  {
+    "id": "5ac061ab554299294b218fac",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Are Jane and First for Women both women's magazines?",
+    "dsl_string": "answer_1: str = qa_model(\"Is Jane a women's magazine?\")\nanswer_2: str = qa_model(\"Is First for Women a women's magazine?\")",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Yes",
+      "answer_2": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Yes\",\n  \"answer_2\": \"Yes\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:12",
+    "intermediate_questions": [
+      "Is Jane a women's magazine?",
+      "Is First for Women a women's magazine?"
+    ]
+  },
+  {
+    "id": "5ab5a2f85542997d4ad1f197",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "What profession does Nicholas Ray and Elia Kazan have in common?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the profession of Nicholas Ray?\")\nanswer_2: str = qa_model(\"What is the profession of Elia Kazan?\")",
+    "final_answer": "Theatre and film director",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Film director",
+      "answer_2": "Theatre and film director"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Film director\",\n  \"answer_2\": \"Theatre and film director\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:15",
+    "intermediate_questions": [
+      "What is the profession of Nicholas Ray?",
+      "What is the profession of Elia Kazan?"
+    ]
+  },
+  {
+    "id": "5abd7ca05542993062266cab",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Where is the company that purchased Aixam based in?",
+    "dsl_string": "answer_1: str = qa_model(\"Which company purchased Aixam?\")\nanswer_2: str = qa_model(\"Where is {answer_1} based?\", answer_1=answer_1)",
+    "final_answer": "France",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Peugeot",
+      "answer_2": "France"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Peugeot\",\n  \"answer_2\": \"France\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:18",
+    "intermediate_questions": [
+      "Which company purchased Aixam?",
+      "Where is {answer_1} based?"
+    ]
+  },
+  {
+    "id": "5a8ce5c7554299441c6b9f64",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the documentary 'Adam Clayton Powell' about?\")\nanswer_2: str = qa_model(\"What is the documentary 'The Saimaa Gesture' about?\")\nanswer_3: str = qa_model(\"Which documentary is about Finnish rock groups: 'Adam Clayton Powell' which is about {answer_1}, or 'The Saim",
+    "final_answer": "'The Saimaa Gesture'",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "a biography of Adam Clayton Powell Jr.",
+      "answer_2": "about the endangered Saimaa seal population's unique behavior",
+      "answer_3": "'The Saimaa Gesture'"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"a biography of Adam Clayton Powell Jr.\",\n  \"answer_2\": \"about the endangered Saimaa seal population's unique behavior\",\n  \"answer_3\": \"'The Saimaa Gesture'\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:21",
+    "intermediate_questions": [
+      "What is the documentary 'Adam Clayton Powell' about?",
+      "What is the documentary 'The Saimaa Gesture' about?"
+    ]
+  },
+  {
+    "id": "5a81ff1d554299676cceb1c3",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Who was inducted into the Rock and Roll Hall of Fame, David Lee Roth or Cia Berg?",
+    "dsl_string": "answer_1: str = qa_model(\"Was David Lee Roth inducted into the Rock and Roll Hall of Fame?\")\nanswer_2: str = qa_model(\"Was Cia Berg inducted into the Rock and Roll Hall of Fame?\")",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Yes",
+      "answer_2": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Yes\",\n  \"answer_2\": \"No\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:27",
+    "intermediate_questions": [
+      "Was David Lee Roth inducted into the Rock and Roll Hall of Fame?",
+      "Was Cia Berg inducted into the Rock and Roll Hall of Fame?"
+    ]
+  },
+  {
+    "id": "5ae732685542991e8301cbc3",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "Zimbabwe's Guwe Secondary School has a sister school in what New York cunty?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the sister school of Zimbabwe's Guwe Secondary School in New York?\")\nanswer_2: str = qa_model(\"In what New York county is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "No result found.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No result found.",
+      "answer_2": "No result found."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"No result found.\",\n  \"answer_2\": \"No result found.\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:32",
+    "intermediate_questions": [
+      "What is the sister school of Zimbabwe's Guwe Secondary School in New York?",
+      "In what New York county is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5a8a2ebc5542996c9b8d5e33",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "The Royal Commission into Drug Trafficking (1977\u20131979) or Woodward Royal Commission was a royal commission initiated by the New South Wales Government to investigate drug trafficking in New South Wales, Australia, especially links between the New South Wales Police and Mafia, The Honoured Society, is a Calabrian 'Ndrangheta criminal confederation, started in Melbourne and currently active in all of which country?  ",
+    "dsl_string": "answer_1: str = qa_model(\"In which country is The Honoured Society currently active?\")",
+    "final_answer": "Italy",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Italy"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Italy\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:37",
+    "intermediate_questions": [
+      "In which country is The Honoured Society currently active?"
+    ]
+  },
+  {
+    "id": "5add28c85542992ae4cec4be",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "question": "The 337th Flight Test Squadron (337 FLTS) was most recently part of the 46th Test Wing and based at McClellan Air Force Base, a former United States Air Force base located in the North Highlands area of Sacramento County, in which US state?",
+    "dsl_string": "answer_1: str = qa_model(\"In which US state is Sacramento County located?\")",
+    "final_answer": "California",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "California"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"California\"\n}",
+    "success": true,
+    "timestamp": "2025-11-16 07:52:47",
+    "intermediate_questions": [
+      "In which US state is Sacramento County located?"
+    ]
+  }
+]
