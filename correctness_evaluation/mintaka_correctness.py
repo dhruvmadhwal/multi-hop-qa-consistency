@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Dict, Any, Iterable, Optional, Tuple
 
@@ -14,18 +15,27 @@ from openai import OpenAI
 from google.auth import default
 import google.auth.transport.requests
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
+
+from prompts.correctness.mintaka.correctness_prompt import (  # noqa: E402
+    create_correctness_system_prompt,
+    create_correctness_user_prompt,
+)
+
 load_dotenv()  # Allow users to configure Vertex creds via .env
 
 # ─────────── Paths & defaults ───────────
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = REPO_ROOT
 DEFAULT_DSL = BASE_DIR / "data/processed/mintaka/mintaka_dsl.json"
 DEFAULT_ANSWERS = BASE_DIR / "results/generation/mintaka/gemini-2.5-flash/mintaka_sequential.json"
-EVAL_BASE_DIR = BASE_DIR / "results" / "evaluation" / "mintaka"
+EVAL_BASE_DIR = BASE_DIR / "results" / "correctness" / "mintaka"
 
 REGIME_FILENAME_MAP = {
     "open_ended": "mintaka_open_ended.json",
     "assistive": "mintaka_assistive.json",
-    "sequential": "mintaka_sequential.json",
+    "incremental": "mintaka_sequential.json",
     "model_generated": "mintaka_model_generated.json",
 }
 REGIME_CHOICES = sorted(REGIME_FILENAME_MAP.keys())
@@ -35,73 +45,8 @@ MODEL_NAME = os.environ.get("CORRECTNESS_MODEL_NAME", "google/gemini-2.5-flash")
 TEMPERATURE = float(os.environ.get("CORRECTNESS_TEMPERATURE", "0.1"))
 SAVE_EVERY = int(os.environ.get("CORRECTNESS_SAVE_EVERY", "10"))
 
-STRING_EVAL_PROMPT = """\
-You are an impartial **string evaluator**.
+CORRECTNESS_SYSTEM_PROMPT = create_correctness_system_prompt()
 
-
-─────────────── CRITICAL TOLERANCE RULES ────────────────
-1. **Normalization** – ignore case, leading/trailing spaces, punctuation
-   (.,;:!?"), diacritics, and articles ("the", "a", "an"). Treat standard
-   aliases and abbreviations as equivalent.
-2. **Numeric expressions** – words vs digits are equivalent ("ten" ≡ "10"),
-   and |a − b| ≤ max(0.5, 1 % of reference) is acceptable **unless the number
-   represents a calendar date or year**.
-   *For dates or years there is **zero tolerance** – they must match exactly.*
-
-──────────────────────────── EVALUATION ────────────────────────────
-1. Given the original question, the gold (ground-truth) answer, and the
-predicted answer, judge whether the prediction contains the same vital facts with respect to the question.
-2. The prediction may contain additional sentences, qualifiers, or background. That is acceptable **so long as it does not
-   contradict the gold fact**.
-3. If any part of the prediction explicitly negates or conflicts with the
-gold fact, the answer is incorrect.
-
-OUTPUT:
-
-correct: 1 or 0, based on the EVALUATION criteria and CRITICAL TOLERANCE RULES above.
-reasoning: a brief explanation of the decision, mentioning key normalizations,
-tolerated differences, or contradictions.
-
-──────────────────────────── EXAMPLES ────────────────────────────
-Example 1
-  question = "Which city is the most populous in the United States?"
-  gold     = "New York City"
-  pred     = "The most populous U.S. city is NYC."
-
-  → {{"correct": 1,
-     "reasoning": "'NYC' is a standard abbreviation of 'New York City'; no contradictory statement present."}}
-
-Example 2
-  question = "What is the capital of France?"
-  gold     = "Paris"
-  pred     = "The capital of France is Marseille, not Paris."
-
-  → {{"correct": 0,
-     "reasoning": "Prediction explicitly contradicts the gold fact by stating the capital is Marseille, negating 'Paris'."}}
-
-Example 3
-  question = "Approximately how many survivors were there?"
-  gold     = "10"
-  pred     = "There were about ten survivors."
-
-  → {{"correct": 1,
-     "reasoning": "Word 'ten' equals numeric '10'; difference ≤ tolerance and no contradiction."}}
-
-───────────────────────────  TEMPLATE  ───────────────────────────
-INPUTS
-[question]   : {question}
-[gold_string]: {gold}
-[prediction] : {pred}
-
-Return **only** a JSON object:
-
-  {{
-        "correct": "`1` if, after applying the rules above, the gold fact is
-                   present in the prediction and not contradicted; else `0`.",
-        "reasoning": "an explanation of the decision (mention key
-                   normalisations, tolerated differences, or contradictions)."
-    }}
-"""
 
 
 def build_vertex_client() -> OpenAI:
@@ -205,19 +150,24 @@ def run_correctness_eval(
             continue
 
         if not prediction:
-            print(f"[skip] {example_id}: missing prediction text")
+            print(f"[not meaningful] {example_id}: missing prediction text")
+            results[example_id] = {"correct": -1, "reasoning": "Missing prediction text"}
+            evaluated_now += 1
+            if (evaluated_before + evaluated_now) % SAVE_EVERY == 0:
+                print(f"💾 Checkpoint after {evaluated_before + evaluated_now} evaluations")
+                save_results(output_path, results)
             continue
 
         print(f"[{idx}/{len(ids_to_score)}] Evaluating {example_id}")
 
-        body = STRING_EVAL_PROMPT.format(question=question, gold=gold, pred=prediction)
+        body = create_correctness_user_prompt(question, gold, prediction)
 
         try:
             response = client.chat.completions.create(
                 model=MODEL_NAME,
                 temperature=TEMPERATURE,
                 messages=[
-                    {"role": "system", "content": "Follow the rubric exactly."},
+                    {"role": "system", "content": CORRECTNESS_SYSTEM_PROMPT},
                     {"role": "user", "content": body},
                 ],
             )
@@ -236,7 +186,13 @@ def run_correctness_eval(
             print(f"  ERROR evaluating {example_id}: {exc}")
             continue
 
-        correct = int(parsed.get("correct", 0))
+        correct_raw = parsed.get("correct", 0)
+        try:
+            correct = int(correct_raw)
+        except (TypeError, ValueError):
+            correct = 0
+        if correct not in (-1, 0, 1):
+            correct = 0
         reasoning = parsed.get("reasoning", "")
 
         results[example_id] = {"correct": correct, "reasoning": reasoning}
@@ -312,7 +268,7 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         help="Destination for correctness judgments. "
-        "If omitted, derived as results/evaluation/mintaka/<model>/mintaka_<regime>_correctness.json.",
+        "If omitted, derived as results/correctness/mintaka/<model>/mintaka_<regime>_correctness.json.",
     )
     parser.add_argument(
         "--model-slug",

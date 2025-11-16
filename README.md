@@ -44,6 +44,8 @@ This repo now includes the Mintaka-specific generation and evaluation pipeline m
   - generation: `mintaka/<model>/mintaka_open_ended.json`, `mintaka/<model>/mintaka_sequential.json`
   - evaluation: `mintaka/<model>/mintaka_<regime>_correctness.json`, `mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`
 - root scripts: `run_sequential_generation.sh`, `run_evaluations.sh`
+- prompts: `mintaka/prompts.py` assistive system prompt now enforces JSON-only replies (mirrors MuSiQue formatting to reduce malformed outputs).
+- generate_answers: `mintaka/pipeline.py` assistive parser now strips code fences and normalizes JSON before parsing (aligns with MuSiQue sanitization to cut `malformed_json` errors).
 
 The former `direct` regime has been renamed to `open_ended`, and the previous `intermediate` regime to `assistive` to align with their prompting styles.
 
@@ -193,8 +195,14 @@ python correctness_evaluation/run_mintaka_correctness.py \
   --model gemini-2.5-flash
 ```
 
-Both commands now write to `results/evaluation/mintaka/<model>/mintaka_<regime>_correctness.json`
-and `results/evaluation/mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`, respectively.
+Both commands now write to `results/correctness/mintaka/<model>/mintaka_<regime>_correctness.json`
+and `results/consistency/mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consistency.json`, respectively.
+
+To run the end-to-end evaluation pipeline (consistency plus optional correctness) for a model slug:
+
+```bash
+python run_mintaka_evaluations.py --model gemini-2.5-flash --run-correctness
+```
 
 DSL conversion for Mintaka (if re-generating):
 

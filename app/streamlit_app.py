@@ -12,6 +12,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 BASE_DIR = Path(os.environ.get("MINTAKA_BASE_DIR", REPO_ROOT))
 RESULTS_DIR = BASE_DIR / "results"
 RESULTS_MINTAKA_DIR = RESULTS_DIR / "generation/mintaka"
+CONSISTENCY_RESULTS_DIR = RESULTS_DIR / "consistency/mintaka"
+CORRECTNESS_RESULTS_DIR = RESULTS_DIR / "correctness/mintaka"
 DEFAULT_MODEL_SLUG = os.environ.get("MINTAKA_STREAMLIT_MODEL", "gemini-2.5-flash")
 
 PATH_DSL_DATASET = BASE_DIR / "data/processed/mintaka/mintaka_dsl.json"
@@ -23,21 +25,21 @@ LEGACY_EVAL_CORRECTNESS = BASE_DIR / "results/evaluation/mintaka_correctness_seq
 REGIME_FILE_MAP = {
     "open_ended": "mintaka_open_ended.json",
     "assistive": "mintaka_assistive.json",
-    "sequential": "mintaka_sequential.json",
+    "incremental": "mintaka_sequential.json",
     "model_generated": "mintaka_model_generated.json",
 }
 
 REGIME_TITLES = {
     "open_ended": "Open-Ended Generation",
     "assistive": "Assistive (DSL Execution)",
-    "sequential": "Sequential (Self-Ask)",
+    "incremental": "Incremental (Self-Ask)",
     "model_generated": "Model-Generated Plan",
 }
-REGIME_DISPLAY_ORDER = ["open_ended", "assistive", "sequential", "model_generated"]
+REGIME_DISPLAY_ORDER = ["open_ended", "assistive", "incremental", "model_generated"]
 JSONL_REGIME_KEY_MAP = {
-    "incremental": "sequential",
+    "sequential": "incremental",
 }
-SEQUENTIAL_ALIASES = {"sequential", "incremental"}
+INCREMENTAL_ALIASES = {"incremental", "sequential"}
 
 
 def get_regime_title(regime: str) -> str:
@@ -157,8 +159,8 @@ def sidebar_filters(
     st.sidebar.header("Filters")
 
     search_text = st.sidebar.text_input("Search in question or ID")
-    only_inconsistent = st.sidebar.checkbox("Only inconsistent (seq vs open-ended)", value=False)
-    only_incorrect = st.sidebar.checkbox("Only incorrect (sequential correctness)", value=False)
+    only_inconsistent = st.sidebar.checkbox("Only inconsistent (incremental vs open-ended)", value=False)
+    only_incorrect = st.sidebar.checkbox("Only incorrect (incremental correctness)", value=False)
     present_everywhere = st.sidebar.checkbox("Present in all sources", value=False)
 
     question_sources = collect_question_sources(dsl_idx, model_payloads)
@@ -253,16 +255,16 @@ def render_dsl_section(qid: str, dsl_idx: Dict[str, dict]) -> None:
         st.info("No DSL entry found for this ID in dataset file.")
 
 
-def render_sequential_block(entry: Optional[dict]) -> None:
-    st.markdown("**Sequential generation (answer)**")
+def render_incremental_block(entry: Optional[dict]) -> None:
+    st.markdown("**Incremental generation (answer)**")
     if entry:
         st.write(entry.get("final_answer") or entry.get("answer") or "—")
         if entry.get("explanation"):
             st.write(f"_Explanation:_ {entry.get('explanation')}")
-        with st.expander("Sequential details"):
+        with st.expander("Incremental details"):
             st.json(entry)
     else:
-        st.info("No sequential generation entry for this model.")
+        st.info("No incremental generation entry for this model.")
 
 
 def render_open_ended_block(entry: Optional[dict]) -> None:
@@ -306,9 +308,9 @@ def render_generic_regime_block(regime: str, entry: Optional[dict]) -> None:
         st.info(f"No {get_regime_title(regime).lower()} entry.")
 
 
-def gather_sequential_ids(regime_indices: Dict[str, Dict[str, dict]]) -> set:
+def gather_incremental_ids(regime_indices: Dict[str, Dict[str, dict]]) -> set:
     ids = set()
-    for alias in SEQUENTIAL_ALIASES:
+    for alias in INCREMENTAL_ALIASES:
         ids.update(regime_indices.get(alias, {}).keys())
     return ids
 
@@ -320,9 +322,9 @@ def compute_model_metrics(
     correctness_lookup: Dict[str, dict],
 ) -> dict:
     regime_indices: Dict[str, Dict[str, dict]] = payload.get("regime_indices", {})
-    seq_ids = gather_sequential_ids(regime_indices)
+    incremental_ids = gather_incremental_ids(regime_indices)
     open_ids = set(regime_indices.get("open_ended", {}).keys())
-    comparison_ids = seq_ids & open_ids
+    comparison_ids = incremental_ids & open_ids
 
     evaluated_comp = 0
     equivalent = 0
@@ -341,7 +343,7 @@ def compute_model_metrics(
 
     corr_total = 0
     corr_correct = 0
-    for qid in seq_ids:
+    for qid in incremental_ids:
         corr = correctness_lookup.get(qid) if correctness_lookup else None
         if corr is None:
             continue
@@ -355,9 +357,9 @@ def compute_model_metrics(
         "equivalent": equivalent,
         "non_equivalent": non_equivalent,
         "equivalence_rate": eq_rate,
-        "seq_eval_total": corr_total,
-        "seq_correct": corr_correct,
-        "seq_total_records": len(seq_ids),
+        "inc_eval_total": corr_total,
+        "inc_correct": corr_correct,
+        "inc_total_records": len(incremental_ids),
     }
 
 
@@ -385,14 +387,14 @@ def render_model_metrics(
         else:
             st.metric("Equivalence rate", value="—")
 
-    seq_total = metrics["seq_eval_total"]
-    seq_value = (
-        f"{metrics['seq_correct']}/{seq_total}"
-        if seq_total
-        else ("0" if metrics["seq_total_records"] == 0 else f"0/{metrics['seq_total_records']}")
+    inc_total = metrics["inc_eval_total"]
+    inc_value = (
+        f"{metrics['inc_correct']}/{inc_total}"
+        if inc_total
+        else ("0" if metrics["inc_total_records"] == 0 else f"0/{metrics['inc_total_records']}")
     )
     with col3:
-        st.metric("Sequential correct", value=seq_value if seq_value else "—")
+        st.metric("Incremental correct", value=inc_value if inc_value else "—")
 
     with col4:
         if metrics["evaluated_comparisons"]:
@@ -419,20 +421,20 @@ def render_model_panel(
     regime_names = set(regime_indices.keys()).union(REGIME_DISPLAY_ORDER)
     regime_order = resolve_regime_display_order(regime_names)
 
-    sequential_entry = None
-    for alias in SEQUENTIAL_ALIASES:
+    incremental_entry = None
+    for alias in INCREMENTAL_ALIASES:
         candidate = regime_entries.get(alias)
         if candidate:
-            sequential_entry = candidate
+            incremental_entry = candidate
             break
 
     left, right = st.columns(2)
     with left:
-        render_sequential_block(sequential_entry)
+        render_incremental_block(incremental_entry)
 
     with right:
         for regime in regime_order:
-            if regime in SEQUENTIAL_ALIASES:
+            if regime in INCREMENTAL_ALIASES:
                 continue
             entry = regime_entries.get(regime)
             if regime == "open_ended":
@@ -447,7 +449,7 @@ def render_model_panel(
         # Catch-all for regimes discovered only via JSONL
         extra_regimes = [
             name for name in regime_entries.keys()
-            if name not in regime_order and name not in SEQUENTIAL_ALIASES
+            if name not in regime_order and name not in INCREMENTAL_ALIASES
         ]
         for regime in sorted(extra_regimes):
             render_generic_regime_block(regime, regime_entries.get(regime))
@@ -624,27 +626,55 @@ def load_consistency_bundle(path: Path) -> Dict[str, Any]:
 
 
 def load_model_evaluations(model_slug: str) -> Dict[str, Any]:
-    eval_dir = EVAL_MINTAKA_DIR / model_slug
     evaluations: Dict[str, Any] = {
         "correctness": {},
         "consistency": {},
     }
 
-    if eval_dir.exists():
-        for path in eval_dir.glob("mintaka_*_correctness.json"):
+    corr_dir = CORRECTNESS_RESULTS_DIR / model_slug
+    if corr_dir.exists():
+        for path in corr_dir.glob("mintaka_*_correctness.json"):
             regime = parse_correctness_regime_from_name(path.name)
             if regime:
-                evaluations["correctness"][regime] = load_correctness_lookup(path)
-        for path in eval_dir.glob("mintaka_*_vs_*_consistency.json"):
+                canonical = "incremental" if regime == "sequential" else regime
+                evaluations["correctness"][canonical] = load_correctness_lookup(path)
+
+    cons_dir = CONSISTENCY_RESULTS_DIR / model_slug
+    if cons_dir.exists():
+        for path in cons_dir.glob("mintaka_*_vs_*_consistency.json"):
             pair = parse_consistency_pair_from_name(path.name)
             if pair:
-                evaluations["consistency"][pair] = load_consistency_bundle(path)
+                regime_a, regime_b = pair
+                canonical_pair = (
+                    "incremental" if regime_a == "sequential" else regime_a,
+                    "incremental" if regime_b == "sequential" else regime_b,
+                )
+                evaluations["consistency"][canonical_pair] = load_consistency_bundle(path)
+
+    legacy_dir = EVAL_MINTAKA_DIR / model_slug
+    if legacy_dir.exists():
+        if not evaluations["correctness"]:
+            for path in legacy_dir.glob("mintaka_*_correctness.json"):
+                regime = parse_correctness_regime_from_name(path.name)
+                if regime:
+                    canonical = "incremental" if regime == "sequential" else regime
+                    evaluations["correctness"][canonical] = load_correctness_lookup(path)
+        if not evaluations["consistency"]:
+            for path in legacy_dir.glob("mintaka_*_vs_*_consistency.json"):
+                pair = parse_consistency_pair_from_name(path.name)
+                if pair:
+                    regime_a, regime_b = pair
+                    canonical_pair = (
+                        "incremental" if regime_a == "sequential" else regime_a,
+                        "incremental" if regime_b == "sequential" else regime_b,
+                    )
+                    evaluations["consistency"][canonical_pair] = load_consistency_bundle(path)
 
     if not evaluations["correctness"] and LEGACY_EVAL_CORRECTNESS.exists():
-        evaluations["correctness"]["sequential"] = load_correctness_lookup(LEGACY_EVAL_CORRECTNESS)
+        evaluations["correctness"]["incremental"] = load_correctness_lookup(LEGACY_EVAL_CORRECTNESS)
 
     if not evaluations["consistency"] and LEGACY_EVAL_CONSISTENCY.exists():
-        evaluations["consistency"][("sequential", "open_ended")] = load_consistency_bundle(
+        evaluations["consistency"][("incremental", "open_ended")] = load_consistency_bundle(
             LEGACY_EVAL_CONSISTENCY
         )
 
@@ -678,8 +708,10 @@ def get_preferred_correctness(payload: dict) -> Tuple[Optional[str], Dict[str, d
     correctness = payload.get("evaluations", {}).get("correctness", {})
     if not correctness:
         return None, {}
-    if "sequential" in correctness:
-        return "sequential", correctness["sequential"]
+    for key in ("incremental", "sequential"):
+        if key in correctness:
+            canonical = "incremental"
+            return canonical, correctness[key]
     regime, lookup = next(iter(correctness.items()))
     return regime, lookup
 
@@ -688,7 +720,7 @@ def get_preferred_consistency(payload: dict) -> Tuple[Optional[Tuple[str, str]],
     consistency = payload.get("evaluations", {}).get("consistency", {})
     if not consistency:
         return None, {"summary": {}, "records": {}}
-    for candidate in [("sequential", "open_ended"), ("open_ended", "sequential")]:
+    for candidate in [("incremental", "open_ended"), ("open_ended", "incremental")]:
         if candidate in consistency:
             return candidate, consistency[candidate]
     key, bundle = next(iter(consistency.items()))

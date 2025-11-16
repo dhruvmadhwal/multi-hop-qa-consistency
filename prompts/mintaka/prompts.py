@@ -71,9 +71,14 @@ def create_assistive_system_prompt(
         "- Do not include <think> tags or hidden reasoning—output only the requested values."
     )
     output_fmt = (
-        "OUTPUT:\n"
-        "intermediate_answers:\n"
-        "{\n  \"answer_1\": \"<value>\",\n  \"answer_2\": \"<value>\",\n  ...\n}"
+        "OUTPUT FORMAT (MANDATORY)\n\n"
+        "Your entire reply MUST be a single valid JSON object:\n\n"
+        "{\n"
+        '  "answer_1": "<value>",\n'
+        '  "answer_2": "<value>",\n'
+        "  ...\n"
+        "}\n"
+        "Do not add prefixes, explanations, or extra text before or after the JSON."
     )
 
     lines = [intro, form_block, signature, rules, output_fmt]

@@ -68,6 +68,50 @@ def parse_open_ended_response(text: str) -> str:
     return answer.strip()
 
 
+def _sanitize_json_candidate(text: str) -> Optional[str]:
+    """Return a cleaned JSON string extracted from the given text."""
+    if not text:
+        return None
+
+    cleaned = text.strip()
+    if not cleaned:
+        return None
+
+    # If the response includes fenced code blocks, extract the interior.
+    if "```" in cleaned:
+        lines = cleaned.splitlines()
+        inside_block = False
+        block_lines: List[str] = []
+        for raw_line in lines:
+            line = raw_line.strip()
+            if line.startswith("```"):
+                inside_block = not inside_block
+                continue
+            if inside_block:
+                block_lines.append(raw_line)
+        if block_lines:
+            cleaned = "\n".join(block_lines).strip()
+        else:
+            cleaned = cleaned.replace("```", "")
+
+    # Trim to the first/last braces if present.
+    if "{" in cleaned and "}" in cleaned:
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start >= 0 and end > start:
+            cleaned = cleaned[start : end + 1]
+    else:
+        return None
+
+    sanitized = (
+        cleaned.replace("True", "true")
+        .replace("False", "false")
+        .replace("None", "null")
+    ).strip()
+
+    return sanitized if sanitized else None
+
+
 def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
     explanation, json_lines, section = "", [], None
     for raw_line in text.splitlines():
@@ -97,6 +141,40 @@ def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
             intermediate = json.loads(sanitized)
         except json.JSONDecodeError:
             intermediate = {"error": "malformed_json", "raw": json_blob}
+
+    # Attempt additional sanitization strategies similar to MuSiQue parsing.
+    if not intermediate or ("error" in intermediate and intermediate.get("error") == "malformed_json"):
+        candidates: List[str] = []
+        # First try the full response.
+        sanitized_full = _sanitize_json_candidate(text)
+        if sanitized_full:
+            candidates.append(sanitized_full)
+        # Then the extracted blob from above.
+        sanitized_blob = _sanitize_json_candidate(json_blob) if json_blob else None
+        if sanitized_blob:
+            candidates.append(sanitized_blob)
+        # Finally, the joined json_lines if present.
+        if json_lines:
+            sanitized_lines = _sanitize_json_candidate("\n".join(json_lines))
+            if sanitized_lines:
+                candidates.append(sanitized_lines)
+
+        parse_error: Optional[Exception] = None
+        for candidate in candidates:
+            try:
+                intermediate = json.loads(candidate)
+                parse_error = None
+                break
+            except json.JSONDecodeError as exc:
+                parse_error = exc
+
+        if parse_error is not None or not intermediate:
+            raw_payload = candidates[-1] if candidates else (json_blob or text)
+            intermediate = {
+                "error": "malformed_json",
+                "raw": raw_payload,
+                "error_detail": str(parse_error) if parse_error else "unable_to_parse",
+            }
 
     final_answer = extract_final_answer(intermediate)
     return explanation.strip(), intermediate, final_answer.strip()
@@ -254,6 +332,9 @@ class MintakaRegimeRunner:
         answers: Dict[str, str] = {}
         qa_chain: List[Dict[str, object]] = []
 
+        overflow_detected = False
+        overflow_message = ""
+
         for var_name, template in steps:
             placeholder_vars = re.findall(r"{(\w+)}", template)
             multi_answer_needed = any(
@@ -265,7 +346,23 @@ class MintakaRegimeRunner:
                 multi_vars: Dict[str, List[str]] = {}
                 for placeholder in placeholder_vars:
                     if placeholder in answers:
-                        parts = split_multi_answers(answers[placeholder])
+                        try:
+                            parts = split_multi_answers(answers[placeholder])
+                        except ValueError as exc:
+                            print(
+                                f"⚠️ Too many items for placeholder '{placeholder}' "
+                                f"in question '{template}'. Marking as unanswerable: {exc}"
+                            )
+                            overflow_message = (
+                                "Suppressed multi-answer expansion: model produced more than 12 items."
+                            )
+                            answers[placeholder] = ""
+                            for item in qa_chain:
+                                if item.get("variable") == placeholder:
+                                    item["answer"] = ""
+                                    item["raw_completion"] = ""
+                            overflow_detected = True
+                            parts = []
                         if len(parts) > 1:
                             multi_vars[placeholder] = parts
                 if not multi_vars:
@@ -290,7 +387,19 @@ class MintakaRegimeRunner:
                         top_k=self.top_k,
                     )
                     sub_clean = strip_think_tags(sub_raw)
-                    split_multi_answers(sub_clean)
+                    if ";" in sub_clean:
+                        try:
+                            split_multi_answers(sub_clean)
+                        except ValueError as exc:
+                            print(
+                                f"⚠️ Subquestion produced too many answers for '{resolved}'. "
+                                f"Marking as empty: {exc}"
+                            )
+                            overflow_message = (
+                                "Suppressed multi-answer expansion: model produced more than 12 items."
+                            )
+                            overflow_detected = True
+                            sub_clean = ""
                     resolved_questions.append(resolved)
                     individual_answers.append(sub_clean)
 
@@ -318,6 +427,19 @@ class MintakaRegimeRunner:
                     top_k=self.top_k,
                 )
                 sub_clean = strip_think_tags(sub_raw)
+                if ";" in sub_clean:
+                    try:
+                        split_multi_answers(sub_clean)
+                    except ValueError as exc:
+                        print(
+                            f"⚠️ Answer contained too many items for '{resolved}'. "
+                            f"Marking as empty: {exc}"
+                        )
+                        overflow_message = (
+                            "Suppressed multi-answer expansion: model produced more than 12 items."
+                        )
+                        overflow_detected = True
+                        sub_clean = ""
                 answers[var_name] = sub_clean
                 qa_chain.append(
                     {
@@ -335,6 +457,15 @@ class MintakaRegimeRunner:
                 reasoning_lines.append(f"- {item['question']} → {item['answer']} (multi-answer)")
             else:
                 reasoning_lines.append(f"- {item['question']} → {item['answer']}")
+        if overflow_detected:
+            return {
+                "final_answer": "",
+                "explanation": overflow_message,
+                "intermediate_answers": answers,
+                "qa_chain": qa_chain,
+                "aggregation_raw": "",
+            }
+
         aggregation_prompt = (
             "Based on the following reasoning chain:\n\n"
             + "\n".join(reasoning_lines)
@@ -418,15 +549,15 @@ class MintakaGenerationPipeline:
         self.output_dir = config.output_dir
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
-        self.regime_records: Dict[str, List[Dict[str, object]]] = {}
-        self._load_existing_records()
-        self.processed_ids = self._load_processed_ids()
-
         self.combined_output_path = config.combined_output_path
         if self.combined_output_path:
             self.combined_output_path.parent.mkdir(parents=True, exist_ok=True)
             if self.combined_output_path.exists() and not config.resume:
                 self.combined_output_path.unlink()
+
+        self.regime_records: Dict[str, List[Dict[str, object]]] = {}
+        self._load_existing_records()
+        self.processed_ids = self._load_processed_ids()
 
     # ------------------------------------------------------------------ helpers
     def _load_existing_records(self) -> None:

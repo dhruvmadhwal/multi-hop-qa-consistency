@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-from typing import Iterable, List
+from typing import Iterable, List, Optional
+
+from openai import OpenAI
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
@@ -15,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
 from consistency_evaluation.compare_mintaka import (  # noqa: E402
     REGIME_FILENAME_MAP,
     REGIME_CHOICES,
+    build_vertex_client,
     compare_answer_sets,
     default_output_path,
 )
@@ -40,7 +43,13 @@ def existing_regimes(model_dir: Path, regimes: Iterable[str]) -> List[str]:
     return available
 
 
-def run_comparisons(model_slug: str, regimes: Iterable[str], limit: int | None) -> None:
+def run_comparisons(
+    model_slug: str,
+    regimes: Iterable[str],
+    limit: Optional[int],
+    *,
+    client: Optional[OpenAI] = None,
+) -> None:
     model_dir = RESULTS_MINTAKA_DIR / model_slug
     if not model_dir.exists():
         raise FileNotFoundError(f"Model directory not found: {model_dir}")
@@ -54,12 +63,15 @@ def run_comparisons(model_slug: str, regimes: Iterable[str], limit: int | None) 
         print(f"No regimes to compare for {model_slug}. Nothing to do.")
         return
 
+    if client is None:
+        client = build_vertex_client()
+
     print(f"Running Mintaka consistency comparisons for {model_slug}")
     for regime in targets:
         regime_path = resolve_generation_file(model_dir, regime)
         output_path = default_output_path(model_slug, regime, "open_ended")
         print(f"  • {regime}: {regime_path.name} ↔ {open_ended_path.name}")
-        compare_answer_sets(str(regime_path), str(open_ended_path), str(output_path), limit)
+        compare_answer_sets(client, str(regime_path), str(open_ended_path), str(output_path), limit)
 
 
 def parse_args() -> argparse.Namespace:
@@ -76,7 +88,7 @@ def parse_args() -> argparse.Namespace:
         nargs="+",
         choices=[reg for reg in REGIME_CHOICES if reg != "open_ended"],
         default=None,
-        help="Subset of regimes to compare against open-ended (default: assistive, sequential, model_generated).",
+        help="Subset of regimes to compare against open-ended (default: assistive, incremental, model_generated).",
     )
     parser.add_argument(
         "--limit",

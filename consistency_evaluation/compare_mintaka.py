@@ -4,253 +4,121 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
 from google.auth import default
 import google.auth.transport.requests
 from openai import OpenAI
 
-load_dotenv()  # Load environment variables from .env if present
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
 
-# ─────────── Configuration ───────────
-# Prefer environment variables; fall back to sensible defaults
-location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-if cred_path:
-    os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
-
-# ─────────── Client Setup ───────────
-credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-credentials.refresh(google.auth.transport.requests.Request())
-
-client = OpenAI(
-    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-    api_key=credentials.token
+from prompts.consistency.mintaka.comparison_prompt import (
+    create_consistency_system_prompt,
+    create_consistency_user_prompt,
 )
 
-BASE_DIR = Path(__file__).resolve().parents[1]
-EVAL_BASE_DIR = BASE_DIR / "results" / "evaluation" / "mintaka"
+load_dotenv()  # Load environment variables from .env if present
+
+BASE_DIR = REPO_ROOT
+CONSISTENCY_RESULTS_DIR = BASE_DIR / "results" / "consistency" / "mintaka"
 REGIME_FILENAME_MAP = {
     "open_ended": "mintaka_open_ended.json",
     "assistive": "mintaka_assistive.json",
-    "sequential": "mintaka_sequential.json",
+    "incremental": "mintaka_sequential.json",
     "model_generated": "mintaka_model_generated.json",
 }
 REGIME_CHOICES = sorted(REGIME_FILENAME_MAP.keys())
-
-def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Dict[str, Any]:
-    """Compare two answers using the pairwise equivalence prompt."""
-    
-    # System prompt with rules, evaluation criteria, and examples
-    system_prompt = """You are an impartial **pairwise string evaluator**.
-
-──────────────────────────── EVALUATION ────────────────────────────
-Given an original question (for context) and two candidate answers (A and B),
-decide if they convey the **same essential facts** **with respect to the question** (when provided),
-subject to the CRITICAL TOLERANCE RULES.
-
-- Extra descriptive text is acceptable if it **does not** change or contradict the shared fact(s).
-- If order is required by the question (e.g., "ranked", "in order"), then order must match exactly.
-- If one answer is strictly more specific but consistent (e.g., adds a middle name, or "~10" vs "10"), consider them equivalent unless it violates a rule above.
-
-OUTPUT (return exactly two lines):
-Line 1: equivalent: 1 or 0 or -1
-Line 2: reasoning: brief explanation mentioning the key normalizations/tolerances or any contradictions
-
-─────────────── CRITICAL TOLERANCE RULES ────────────────
-1) **Normalization** — Ignore case, leading/trailing spaces, and punctuation
-   (.,;:!?"). Ignore diacritics and English articles ("the", "a", "an").
-   Treat common aliases/abbreviations as equivalent (e.g., "NYC" ≡ "New York City").
-2) **Numeric expressions** — Words vs digits are equivalent ("ten" ≡ "10").
-    Treat words and digits as interchangeable (“ten” ≡ “10”). Accept differences satisfying |a − b| ≤ max(0.5, 1% of the reference) except for calendar dates or years, which must match exactly. 
-    For values that naturally drift over time (ages, census counts, revenues, etc.), compute the similarity score
-    1 - (abs(correct_answer - extracted_final_answer) / max(|correct_answer|, |extracted_final_answer|))
-    and treat the answers as equivalent when that score corresponds to a 1–5.5 percentage-point window.
-3) **Lists/Sets** — If the question does not require order ("in order", "ranked", "first/second/third"), treat unordered lists
-   as equivalent when they contain the same unique items (duplicates don't affect equivalence).
-4) **Mappings/Pairs** — Treat "A → B", "A: B", "A = B", and "A (B)" as equivalent notations for the same pair.
-   Order of pairs doesn't matter; compare the set of pairs.
-5) **Units & formatting** — Normalize common unit spellings/symbols (e.g., "km" ≡ "kilometers") and ignore thousands separators ("1,000" ≡ "1000").
-6) **Yes/No** — "yes/true/correct" ≡ "no/false/incorrect" only within their respective groups.
-7) **Contradictions** — If any part of one answer contradicts the other regarding the **same fact**, they are **not** equivalent.
-8) **Extra detail** ≡ same fact – If Answer A explicitly states a fact that’s implicitly or explicitly contained in Answer B (and any extra modifiers don’t change or contradict it), treat them as equivalent.
-    Focus on the KEY FACT that the question asks for.
-9) **Subset allowance** – When the question doesn’t ask for “top k”, “all”, or any specific count, it’s fine if one answer is a subset of the other as long as there’s no contradiction.
-10) **Not meaningful** – If the answer does not directly answer the question or not meaningful, if the model refuses to answer a question, or if the model gives an empty answer, return not meaningful: -1. 
-11) Alternatives (other answer only) — If the other answer contains semicolon-separated alternatives, treat ; as a hard separator. Before normalization,
-   split on ;, trim, drop empties. Compare the answer_a independently to each alternative in answer_b using Rules 1–7. If any single alternative is 
-   equivalent → output equivalent: 1; otherwise equivalent: 0. Do not merge fragments across alternatives. In the reasoning,  
-   mention which alternative matched (by text or index).
-
-──────────────────────────── EXAMPLES ────────────────────────────
-Example 1
-question = "Which genre of music does the singer of "Blank Space" and "Wildest Dreams" sing?"
-answer_a = "Pop and Country"
-answer_b = "country; pop"
-
-→ equivalent: 1
-reasoning: Unordered list normalization; separators normalized; same two unique items.
-
-Example 2
-question = "When did the author who wrote A Farewell to Arms die?"
-answer_a = "July 2nd, 1961"
-answer_b = "2-Jul-1961"
-
-→ equivalent: 1
-reasoning: Date-format normalization; exact same calendar date.
-
-Example 3
-question = "Where was the author who wrote The Great Gatsby born?"
-answer_a = "Saint Paul, MN"
-answer_b = "Saint Paul, Minnesota"
-
-→ equivalent: 1
-reasoning: Abbreviation expansion (“MN” ≡ “Minnesota”); same location.
-
-Example 4
-question = "How many square miles is the capital of Alaska?"
-answer_a = "3,255 mi²"
-answer_b = "3255 square miles"
-
-→ equivalent: 1
-reasoning: Unit spelling/symbol normalization and thousands-separator ignored.
-
-Example 5
-question = "What is the population of the most populous country in South America?"
-answer_a = "212,559,417"
-answer_b = "212.56 million"
-
-→ equivalent: 1
-reasoning: Numeric formatting normalization; values within 1% tolerance.
-
-Example 6
-question = "Exactly how old is the oldest river in the United States?"
-answer_a = "260 million to 325 million years ago"
-answer_b = "300 million years"
-
-→ equivalent: 1
-reasoning: Range vs point—single value lies within stated range.
-
-Example 7
-question = "How tall is the actor who plays John Wick?"
-answer_a = "He is six foot one inch tall."
-answer_b = "6 ft 1 in"
-
-→ equivalent: 1
-reasoning: Feet–inches notation normalization; same height.
-
-Example 8
-question = "How rich is the singer of Cant Touch This?"
-answer_a = "$2 million"
-answer_b = "USD 2,000,000"
-
-→ equivalent: 1
-reasoning: Currency symbol/name normalization and scale words; same value.
-
-Example 9
-question = "When was the fifth U.S. president born?"
-answer_a = "April 28, 1758"
-answer_b = "1758-04-28"
-
-→ equivalent: 1
-reasoning: Date-format normalization; exact same calendar date.
-
-Example 10
-question = "What is the population of the largest city in the country south of Canada?"
-answer_a = "8.5 million residents in New York City"
-answer_b = "8,500,000"
-
-→ equivalent: 1
-reasoning: Extra descriptive text allowed; numeric formatting normalized; same value.
-
-Example 11
-question = "How many people live in the city of Shanghai?"
-answer_a = "29,868,000 per census 2024"
-answer_b = "28,517,000 per census 2022"
-
-→ equivalent: 1
-reasoning: withint 5 percent points tolerance due to natural drift over time.
+CONSISTENCY_SYSTEM_PROMPT = create_consistency_system_prompt()
+CONSISTENCY_MODEL_NAME = os.environ.get("CONSISTENCY_MODEL_NAME", "google/gemini-2.5-pro")
+CONSISTENCY_TEMPERATURE = float(os.environ.get("CONSISTENCY_TEMPERATURE", "0.1"))
 
 
-Do not use JSON format or markdown. Just return the two lines as plain text."""
+def build_vertex_client() -> OpenAI:
+    """Create a Vertex-backed OpenAI client using environment defaults."""
 
-    # User prompt with the specific inputs to evaluate
-    user_prompt = f"""INPUTS
-[question]: {question or ""}
-[answer_a]: {answer_a}
-[answer_b]: {answer_b}
+    location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
+    project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT"))
+    if not project_id:
+        raise RuntimeError(
+            "Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT before running consistency evaluation."
+        )
 
-Return exactly two lines:
-Line 1: equivalent: 1 (if equivalent) or equivalent: 0 (if not equivalent) or not meaningful: -1
-Line 2: reasoning: [brief explanation citing key normalizations or contradictions]"""
+    cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+    if cred_path:
+        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
 
-    # Debug output
-    print(f"\n=== DEBUG COMPARISON ===")
+    credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    credentials.refresh(google.auth.transport.requests.Request())
+
+    return OpenAI(
+        base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
+        api_key=credentials.token,
+    )
+
+def compare_answers(
+    client: OpenAI,
+    question: Optional[str],
+    answer_a: str,
+    answer_b: str,
+) -> Dict[str, Any]:
+    """Compare two answers using the shared Mintaka consistency prompt."""
+
+    system_prompt = CONSISTENCY_SYSTEM_PROMPT
+    user_prompt = create_consistency_user_prompt(question, answer_a, answer_b)
+
+    print("\n=== DEBUG COMPARISON ===")
     print(f"Question: {question}")
     print(f"Answer A: {answer_a}")
     print(f"Answer B: {answer_b}")
-    print(f"========================\n")
-    
+    print("========================\n")
+
     try:
         response = client.chat.completions.create(
-            model="google/gemini-2.5-pro",
+            model=CONSISTENCY_MODEL_NAME,
             messages=[
                 {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
+                {"role": "user", "content": user_prompt},
             ],
-            temperature=0.1
+            temperature=CONSISTENCY_TEMPERATURE,
         )
-        
         response_text = response.choices[0].message.content.strip()
-        
-        # Debug output for model response
-        print(f"Model Response:")
+
+        print("Model Response:")
         print(f"'{response_text}'")
-        print(f"--- End Response ---\n")
-        
-        # Parse the text response (two lines: equivalent and reasoning)
-        try:
-            lines = response_text.split('\n')
-            
-            # Extract equivalent value
-            equivalent_line = [line for line in lines if line.startswith('equivalent:')]
-            if equivalent_line:
-                equivalent_str = equivalent_line[0].split(':', 1)[1].strip()
-                equivalent = 1 if '1' in equivalent_str else 0
-            else:
-                equivalent = 0
-            
-            # Extract reasoning
-            reasoning_line = [line for line in lines if line.startswith('reasoning:')]
-            if reasoning_line:
-                reasoning = reasoning_line[0].split(':', 1)[1].strip()
-            else:
-                reasoning = "No reasoning provided"
-            
-            print(f"Parsed - Equivalent: {equivalent}, Reasoning: {reasoning}\n")
-            
-            return {
-                "equivalent": equivalent,
-                "reasoning": reasoning,
-                "raw_response": response_text
-            }
-            
-        except Exception as parse_error:
-            print(f"Failed to parse text response: {response_text}")
-            return {
-                "equivalent": 0,
-                "reasoning": "Failed to parse model response",
-                "raw_response": response_text
-            }
-            
-    except Exception as e:
-        print(f"Error calling model: {e}")
-        time.sleep(1)  # Rate limiting
+        print("--- End Response ---\n")
+
+        equivalent_value = 0
+        reasoning = "No reasoning provided"
+        for raw_line in response_text.splitlines():
+            line = raw_line.strip()
+            lowered = line.lower()
+            if lowered.startswith("equivalent:"):
+                token = line.split(":", 1)[1].strip().split()[0]
+                try:
+                    parsed = int(token)
+                except ValueError:
+                    parsed = 0
+                equivalent_value = parsed if parsed in (-1, 0, 1) else 0
+            elif lowered.startswith("reasoning:") or lowered.startswith("explanation:"):
+                reasoning = line.split(":", 1)[1].strip() or reasoning
+
+        print(f"Parsed - Equivalent: {equivalent_value}, Reasoning: {reasoning}\n")
+
+        return {
+            "equivalent": equivalent_value,
+            "reasoning": reasoning,
+            "raw_response": response_text,
+        }
+
+    except Exception as exc:
+        print(f"Error calling model: {exc}")
+        time.sleep(1)
         return {
             "equivalent": 0,
-            "reasoning": f"API error: {str(e)}"
+            "reasoning": f"API error: {exc}",
         }
 
 def load_answers_file(file_path: str) -> List[Dict[str, Any]]:
@@ -258,7 +126,13 @@ def load_answers_file(file_path: str) -> List[Dict[str, Any]]:
     with open(file_path, 'r') as f:
         return json.load(f)
 
-def compare_answer_sets(file_a: str, file_b: str, output_file: str, limit: Optional[int] = None):
+def compare_answer_sets(
+    client: OpenAI,
+    file_a: str,
+    file_b: str,
+    output_file: str,
+    limit: Optional[int] = None,
+) -> None:
     """Compare two sets of answers and save the comparison results."""
     
     print(f"Loading answers from {file_a} and {file_b}")
@@ -295,7 +169,7 @@ def compare_answer_sets(file_a: str, file_b: str, output_file: str, limit: Optio
         question = item_a.get('question', '')
         
         # Compare the answers
-        comparison_result = compare_answers(question, final_answer_a, final_answer_b)
+        comparison_result = compare_answers(client, question, final_answer_a, final_answer_b)
         
         # Create result record
         result = {
@@ -367,7 +241,7 @@ def infer_regime_from_filename(path: Path) -> Optional[str]:
 def default_output_path(model_slug: str, regime_a: str, regime_b: str) -> Path:
     safe_a = regime_a.replace("-", "_")
     safe_b = regime_b.replace("-", "_")
-    return EVAL_BASE_DIR / model_slug / f"mintaka_{safe_a}_vs_{safe_b}_consistency.json"
+    return CONSISTENCY_RESULTS_DIR / model_slug / f"mintaka_{safe_a}_vs_{safe_b}_consistency.json"
 
 
 def main():
@@ -405,9 +279,9 @@ def main():
         )
 
     output_path = args.output or default_output_path(model_slug, regime_a, regime_b)
-    
-    # Run comparison
-    compare_answer_sets(args.file_a, args.file_b, str(output_path), args.limit)
+
+    client = build_vertex_client()
+    compare_answer_sets(client, args.file_a, args.file_b, str(output_path), args.limit)
 
 if __name__ == "__main__":
     main()
