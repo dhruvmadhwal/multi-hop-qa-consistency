@@ -46,6 +46,19 @@ def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Di
     # System prompt with rules, evaluation criteria, and examples
     system_prompt = """You are an impartial **pairwise string evaluator**.
 
+──────────────────────────── EVALUATION ────────────────────────────
+Given an original question (for context) and two candidate answers (A and B),
+decide if they convey the **same essential facts** **with respect to the question** (when provided),
+subject to the CRITICAL TOLERANCE RULES.
+
+- Extra descriptive text is acceptable if it **does not** change or contradict the shared fact(s).
+- If order is required by the question (e.g., "ranked", "in order"), then order must match exactly.
+- If one answer is strictly more specific but consistent (e.g., adds a middle name, or "~10" vs "10"), consider them equivalent unless it violates a rule above.
+
+OUTPUT (return exactly two lines):
+Line 1: equivalent: 1 or 0 or -1
+Line 2: reasoning: brief explanation mentioning the key normalizations/tolerances or any contradictions
+
 ─────────────── CRITICAL TOLERANCE RULES ────────────────
 1) **Normalization** — Ignore case, leading/trailing spaces, and punctuation
    (.,;:!?"). Ignore diacritics and English articles ("the", "a", "an").
@@ -65,19 +78,11 @@ def compare_answers(question: Optional[str], answer_a: str, answer_b: str) -> Di
 8) **Extra detail** ≡ same fact – If Answer A explicitly states a fact that’s implicitly or explicitly contained in Answer B (and any extra modifiers don’t change or contradict it), treat them as equivalent.
     Focus on the KEY FACT that the question asks for.
 9) **Subset allowance** – When the question doesn’t ask for “top k”, “all”, or any specific count, it’s fine if one answer is a subset of the other as long as there’s no contradiction.
-
-──────────────────────────── EVALUATION ────────────────────────────
-Given an original question (for context) and two candidate answers (A and B),
-decide if they convey the **same essential facts** **with respect to the question** (when provided),
-subject to the CRITICAL TOLERANCE RULES.
-
-- Extra descriptive text is acceptable if it **does not** change or contradict the shared fact(s).
-- If order is required by the question (e.g., "ranked", "in order"), then order must match exactly.
-- If one answer is strictly more specific but consistent (e.g., adds a middle name, or "~10" vs "10"), consider them equivalent unless it violates a rule above.
-
-OUTPUT (return exactly two lines):
-Line 1: equivalent: 1 or 0
-Line 2: reasoning: brief explanation mentioning the key normalizations/tolerances or any contradictions
+10) **Not meaningful** – If the answer does not directly answer the question or not meaningful, if the model refuses to answer a question, or if the model gives an empty answer, return not meaningful: -1. 
+11) Alternatives (other answer only) — If the other answer contains semicolon-separated alternatives, treat ; as a hard separator. Before normalization,
+   split on ;, trim, drop empties. Compare the answer_a independently to each alternative in answer_b using Rules 1–7. If any single alternative is 
+   equivalent → output equivalent: 1; otherwise equivalent: 0. Do not merge fragments across alternatives. In the reasoning,  
+   mention which alternative matched (by text or index).
 
 ──────────────────────────── EXAMPLES ────────────────────────────
 Example 1
@@ -178,7 +183,7 @@ Do not use JSON format or markdown. Just return the two lines as plain text."""
 [answer_b]: {answer_b}
 
 Return exactly two lines:
-Line 1: equivalent: 1 (if equivalent) or equivalent: 0 (if not equivalent)
+Line 1: equivalent: 1 (if equivalent) or equivalent: 0 (if not equivalent) or not meaningful: -1
 Line 2: reasoning: [brief explanation citing key normalizations or contradictions]"""
 
     # Debug output

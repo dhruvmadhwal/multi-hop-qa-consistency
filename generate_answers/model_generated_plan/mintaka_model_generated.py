@@ -29,7 +29,7 @@ DEFAULT_FILENAME = "mintaka_model_generated.json"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate Mintaka model-generated plan outputs")
     add_shared_generation_args(parser)
-    parser.add_argument("--max-selfask-steps", type=int, default=6, help="Maximum steps for the Self-Ask agent")
+    parser.add_argument("--max-selfask-steps", type=int, default=8, help="Maximum steps for the Self-Ask agent")
     return parser.parse_args()
 
 
