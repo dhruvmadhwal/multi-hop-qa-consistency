@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "5a7a06935542990198eaf050",
+    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
+    "final_answer": "Arthur's Magazine explanation: The earlier start date indicates that Arthur's Magazine was started before First for Women.",
+    "intermediate_answers": {
+      "answer_1": "1887-04-01",
+      "answer_2": "1987-04-01"
+    },
+    "raw_response": "answer: Arthur's Magazine\n\nexplanation: The earlier start date indicates that Arthur's Magazine was started before First for Women.",
+    "qa_chain": [
+      {
+        "question": "When was Arthur's Magazine started?",
+        "answer": "1887-04-01",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "When was First for Women magazine started?",
+        "answer": "1987-04-01",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:16",
+    "intermediate_questions": [
+      "When was Arthur's Magazine started?",
+      "When was First for Women magazine started?"
+    ]
+  },
+  {
+    "id": "5a879ab05542996e4f30887e",
+    "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
+    "dsl_string": "answer_1: str = qa_model(\"What hotel company is the Oberoi family part of?\")\nanswer_2: str = qa_model(\"In what city is the head office of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "New Delhi",
+    "intermediate_answers": {
+      "answer_1": "The Oberoi family is part of The Oberoi Group.",
+      "answer_2": "New Delhi"
+    },
+    "raw_response": "New Delhi",
+    "qa_chain": [
+      {
+        "question": "What hotel company is the Oberoi family part of?",
+        "answer": "The Oberoi family is part of The Oberoi Group.",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what city is the head office of The Oberoi family is part of The Oberoi Group.?",
+        "answer": "New Delhi",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:22",
+    "intermediate_questions": [
+      "What hotel company is the Oberoi family part of?",
+      "In what city is the head office of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8d7341554299441c6b9fe5",
+    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
+    "final_answer": "Robert Milburn Hague",
+    "intermediate_answers": {
+      "answer_1": "Robert Milburn Hague"
+    },
+    "raw_response": "Robert Milburn Hague",
+    "qa_chain": [
+      {
+        "question": "Who did Matt Groening name the Simpsons character Milhouse after?",
+        "answer": "Robert Milburn Hague",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:24",
+    "intermediate_questions": [
+      "Who did Matt Groening name the Simpsons character Milhouse after?"
+    ]
+  },
+  {
+    "id": "5a82171f5542990a1d231f4a",
+    "question": " What nationality was James Henry Miller's wife?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was James Henry Miller's wife?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "American",
+    "intermediate_answers": {
+      "answer_1": "Mary Elizabeth Miller",
+      "answer_2": "American"
+    },
+    "raw_response": "American",
+    "qa_chain": [
+      {
+        "question": "Who was James Henry Miller's wife?",
+        "answer": "Mary Elizabeth Miller",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What nationality was Mary Elizabeth Miller?",
+        "answer": "American",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:29",
+    "intermediate_questions": [
+      "Who was James Henry Miller's wife?",
+      "What nationality was {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a84dd955542997b5ce3ff79",
+    "question": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+    "dsl_string": "answer_1: str = qa_model(\"What chemical is Cadmium Chloride slightly soluble in?\")\nanswer_2: str = qa_model(\"What is {answer_1} also called?\", answer_1=answer_1)",
+    "final_answer": "Hydrogen Oxide",
+    "intermediate_answers": {
+      "answer_1": "Water",
+      "answer_2": "Hydrogen Oxide"
+    },
+    "raw_response": "Hydrogen Oxide",
+    "qa_chain": [
+      {
+        "question": "What chemical is Cadmium Chloride slightly soluble in?",
+        "answer": "Water",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is Water also called?",
+        "answer": "Hydrogen Oxide",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:33",
+    "intermediate_questions": [
+      "What chemical is Cadmium Chloride slightly soluble in?",
+      "What is {answer_1} also called?"
+    ]
+  },
+  {
+    "id": "5a7e36045542991319bc9440",
+    "question": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grand Slam titles did Henri Leconte win?\")\nanswer_2: str = qa_model(\"How many Grand Slam titles did Jonathan Stark win?\")\nanswer_3: str = qa_model(\"Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Neither has won any Grand Slam titles.",
+    "intermediate_answers": {
+      "answer_1": "0",
+      "answer_2": "0",
+      "answer_3": "Neither has won any Grand Slam titles."
+    },
+    "raw_response": "Neither has won any Grand Slam titles.",
+    "qa_chain": [
+      {
+        "question": "How many Grand Slam titles did Henri Leconte win?",
+        "answer": "0",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "How many Grand Slam titles did Jonathan Stark win?",
+        "answer": "0",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which tennis player won more Grand Slam titles, Henri Leconte who won 0 or Jonathan Stark who won 0?",
+        "answer": "Neither has won any Grand Slam titles.",
+        "variable": "answer_3",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:36",
+    "intermediate_questions": [
+      "How many Grand Slam titles did Henri Leconte win?",
+      "How many Grand Slam titles did Jonathan Stark win?",
+      "Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?"
+    ]
+  },
+  {
+    "id": "5adf44985542993a75d2646d",
+    "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the world's seventh-largest country?\")\nanswer_2: str = qa_model(\"Which genus of moth in {answer_1} contains only one species?\", answer_1=answer_1)",
+    "final_answer": "Genus Catocala (Puss Moth)",
+    "intermediate_answers": {
+      "answer_1": "India",
+      "answer_2": "Catocala (Puss Moth)"
+    },
+    "raw_response": "Genus Catocala (Puss Moth)",
+    "qa_chain": [
+      {
+        "question": "What is the world's seventh-largest country?",
+        "answer": "India",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which genus of moth in India contains only one species?",
+        "answer": "Catocala (Puss Moth)",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:40",
+    "intermediate_questions": [
+      "What is the world's seventh-largest country?",
+      "Which genus of moth in {answer_1} contains only one species?"
+    ]
+  },
+  {
+    "id": "5a832c3455429954d2e2ec41",
+    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+    "dsl_string": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
+    "final_answer": "Semmy Schilt",
+    "intermediate_answers": {
+      "answer_1": "Semmy Schilt"
+    },
+    "raw_response": "Semmy Schilt",
+    "qa_chain": [
+      {
+        "question": "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?",
+        "answer": "Semmy Schilt",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:49",
+    "intermediate_questions": [
+      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
+    ]
+  },
+  {
+    "id": "5a7d0db955429909bec76924",
+    "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What television series was 'House of Anubis' based on?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} first air?\", answer_1=answer_1)",
+    "final_answer": "2009",
+    "intermediate_answers": {
+      "answer_1": "House of Anubis is based on Dutch TV series Het Huis Anubis (The House of Anubis).",
+      "answer_2": "2009-08-05"
+    },
+    "raw_response": "2009",
+    "qa_chain": [
+      {
+        "question": "What television series was 'House of Anubis' based on?",
+        "answer": "House of Anubis is based on Dutch TV series Het Huis Anubis (The House of Anubis).",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year did House of Anubis is based on Dutch TV series Het Huis Anubis (The House of Anubis). first air?",
+        "answer": "2009-08-05",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:26:57",
+    "intermediate_questions": [
+      "What television series was 'House of Anubis' based on?",
+      "In what year did {answer_1} first air?"
+    ]
+  },
+  {
+    "id": "5a89372855429951533612e6",
+    "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+    "dsl_string": "answer_1: str = qa_model(\"At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?\")\nanswer_2: str = qa_model(\"What is the length of the {answer_1} track?\", answer_1=answer_1)",
+    "final_answer": "6.213 km explanation: The race was at Mount Panorama Circuit, whose length is 6.213 km.",
+    "intermediate_answers": {
+      "answer_1": "Mount Panorama Circuit",
+      "answer_2": "6.213 km"
+    },
+    "raw_response": "answer: 6.213 km\n\nexplanation: The race was at Mount Panorama Circuit, whose length is 6.213 km.",
+    "qa_chain": [
+      {
+        "question": "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+        "answer": "Mount Panorama Circuit",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is the length of the Mount Panorama Circuit track?",
+        "answer": "6.213 km",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:02",
+    "intermediate_questions": [
+      "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+      "What is the length of the {answer_1} track?"
+    ]
+  },
+  {
+    "id": "5abd90545542996e802b47d7",
+    "question": "Fast Cars, Danger, Fire and Knives includes guest appearances from which hip hop record executive?",
+    "dsl_string": "answer_1: str = qa_model(\"Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?\")\nanswer_2: str = qa_model(\"Which of the following is a hip hop record executive: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "No hip hop record executive, according to the provided information.",
+    "intermediate_answers": {
+      "answer_1": "Iggy Pop; Peaches; Nick Zinner",
+      "answer_2": "False; Not applicable; Nick Zinner is not a hip hop record executive."
+    },
+    "raw_response": "No hip hop record executive, according to the provided information.",
+    "qa_chain": [
+      {
+        "question": "Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?",
+        "answer": "Iggy Pop; Peaches; Nick Zinner",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which of the following is a hip hop record executive: {answer_1}?",
+        "answer": "False; Not applicable; Nick Zinner is not a hip hop record executive.",
+        "variable": "answer_2",
+        "multi_answer": true,
+        "resolved_questions": [
+          "Which of the following is a hip hop record executive: Iggy Pop?",
+          "Which of the following is a hip hop record executive: Peaches?",
+          "Which of the following is a hip hop record executive: Nick Zinner?"
+        ],
+        "individual_answers": [
+          "False",
+          "Not applicable",
+          "Nick Zinner is not a hip hop record executive."
+        ]
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:13",
+    "intermediate_questions": [
+      "Who made guest appearances on the album 'Fast Cars, Danger, Fire and Knives'?",
+      "Which of the following is a hip hop record executive: {answer_1}?"
+    ]
+  },
+  {
+    "id": "5aba66c855429939ce03dcdb",
+    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the narrator of the TV series 'Frontier'?\")\nanswer_2: str = qa_model(\"Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?\", question=\"Who starred in the film 'Gunmen from Laredo' that was also {answer_1}?\", answer_1=answer",
+    "final_answer": "No gunmen from Laredo were narrators in Frontier, as they are characters in different shows.",
+    "intermediate_answers": {
+      "answer_1": "Jason Momoa"
+    },
+    "raw_response": "No gunmen from Laredo were narrators in Frontier, as they are characters in different shows.",
+    "qa_chain": [
+      {
+        "question": "Who was the narrator of the TV series 'Frontier'?",
+        "answer": "Jason Momoa",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:17",
+    "intermediate_questions": [
+      "Who was the narrator of the TV series 'Frontier'?"
+    ]
+  },
+  {
+    "id": "5a7722d655429966f1a36c99",
+    "question": "Where did the form of music played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt originate?",
+    "dsl_string": "answer_1: str = qa_model(\"What form of music do Die Rh\u00f6ner S\u00e4uw\u00e4ntzt play?\")\nanswer_2: str = qa_model(\"Where did the music form {answer_1} originate?\", answer_1=answer_1)",
+    "final_answer": "South Germany",
+    "intermediate_answers": {
+      "answer_1": "Traditional German folk music",
+      "answer_2": "South Germany"
+    },
+    "raw_response": "South Germany",
+    "qa_chain": [
+      {
+        "question": "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+        "answer": "Traditional German folk music",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Where did the music form Traditional German folk music originate?",
+        "answer": "South Germany",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:23",
+    "intermediate_questions": [
+      "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+      "Where did the music form {answer_1} originate?"
+    ]
+  },
+  {
+    "id": "5ade025e5542997dc790711e",
+    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
+    "dsl_string": "answer_1: str = qa_model(\"In which American football game was Malcolm Smith named Most Valuable Player?\")",
+    "final_answer": "Super Bowl XLVIII",
+    "intermediate_answers": {
+      "answer_1": "Super Bowl XLVIII"
+    },
+    "raw_response": "Super Bowl XLVIII",
+    "qa_chain": [
+      {
+        "question": "In which American football game was Malcolm Smith named Most Valuable Player?",
+        "answer": "Super Bowl XLVIII",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:28",
+    "intermediate_questions": [
+      "In which American football game was Malcolm Smith named Most Valuable Player?"
+    ]
+  },
+  {
+    "id": "5ab381b155429969a97a816b",
+    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
+    "dsl_string": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
+    "final_answer": "US-60 (provides access to various roads); specific access to Zilpo Road cannot be determined without additional context about the location.",
+    "intermediate_answers": {
+      "answer_1": "US-60",
+      "answer_2": "US-60 provides access to multiple roads depending on its location; examples include I-70, I-40, and US-50."
+    },
+    "raw_response": "US-60 (provides access to various roads); specific access to Zilpo Road cannot be determined without additional context about the location.",
+    "qa_chain": [
+      {
+        "question": "What U.S. Highway is also known as Midland Trail?",
+        "answer": "US-60",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What road does US-60 give access to?",
+        "answer": "US-60 provides access to multiple roads depending on its location; examples include I-70, I-40, and US-50.",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:30",
+    "intermediate_questions": [
+      "What U.S. Highway is also known as Midland Trail?",
+      "What road does {answer_1} give access to?"
+    ]
+  },
+  {
+    "id": "5ae0d91e55429924de1b7198",
+    "question": "The 1988 American comedy film, The Great Outdoors, starred a four-time Academy Award nominee, who received a star on the Hollywood Walk of Fame in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} receive a star on the Hollywood Walk of Fame?\", answer_1=answer_1)",
+    "final_answer": "1987",
+    "intermediate_answers": {
+      "answer_1": "John Candy",
+      "answer_2": "1987-05-24"
+    },
+    "raw_response": "1987",
+    "qa_chain": [
+      {
+        "question": "Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?",
+        "answer": "John Candy",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year did John Candy receive a star on the Hollywood Walk of Fame?",
+        "answer": "1987-05-24",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:33",
+    "intermediate_questions": [
+      "Who was the four-time Academy Award nominee who starred in the 1988 film 'The Great Outdoors'?",
+      "In what year did {answer_1} receive a star on the Hollywood Walk of Fame?"
+    ]
+  },
+  {
+    "id": "5ac2a5d455429921a00ab01b",
+    "question": "What are the names of the current members of  American heavy metal band who wrote the music for  Hurt Locker The Musical? ",
+    "dsl_string": "answer_1: str = qa_model(\"Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?\")\nanswer_2: str = qa_model(\"Who are the current members of the band {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Dee Snider; Jay Jay French; Mark Mendoza; Mike Portnoy; James \"Jay Jay\" French Jr.; Al Evezey explanation: From the provided reasoning chain, we know that Twisted Sister wrote the music for 'Hurt Locker The Musical', and the current members of Twisted Sister are listed.",
+    "intermediate_answers": {
+      "answer_1": "Twisted Sister",
+      "answer_2": "Dee Snider; Jay Jay French; Mark Mendoza; Mike Portnoy; James \"Jay Jay\" French Jr.; Al Evezey"
+    },
+    "raw_response": "answer: Dee Snider; Jay Jay French; Mark Mendoza; Mike Portnoy; James \"Jay Jay\" French Jr.; Al Evezey\n\nexplanation: From the provided reasoning chain, we know that Twisted Sister wrote the music for 'Hurt Locker The Musical', and the current members of Twisted Sister are listed.",
+    "qa_chain": [
+      {
+        "question": "Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?",
+        "answer": "Twisted Sister",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Who are the current members of the band Twisted Sister?",
+        "answer": "Dee Snider; Jay Jay French; Mark Mendoza; Mike Portnoy; James \"Jay Jay\" French Jr.; Al Evezey",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:37",
+    "intermediate_questions": [
+      "Which American heavy metal band wrote the music for 'Hurt Locker The Musical'?",
+      "Who are the current members of the band {answer_1}?"
+    ]
+  },
+  {
+    "id": "5adc1309554299438c868d3b",
+    "question": "Human Error\" is the season finale of the third season of a tv show that aired on what network?",
+    "dsl_string": "answer_1: str = qa_model(\"What TV show is the episode 'Human Error' the season finale of the third season of?\")\nanswer_2: str = qa_model(\"What network did the TV show {answer_1} air on?\", answer_1=answer_1)",
+    "final_answer": "Netflix",
+    "intermediate_answers": {
+      "answer_1": "Black Mirror",
+      "answer_2": "Netflix"
+    },
+    "raw_response": "Netflix",
+    "qa_chain": [
+      {
+        "question": "What TV show is the episode 'Human Error' the season finale of the third season of?",
+        "answer": "Black Mirror",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What network did the TV show Black Mirror air on?",
+        "answer": "Netflix",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:43",
+    "intermediate_questions": [
+      "What TV show is the episode 'Human Error' the season finale of the third season of?",
+      "What network did the TV show {answer_1} air on?"
+    ]
+  },
+  {
+    "id": "5a83168855429966c78a6b2e",
+    "question": "Dua Lipa, an English singer, songwriter and model, the album spawned the number-one single \"New Rules\" is a song by English singer Dua Lipa from her eponymous debut studio album, released in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Dua Lipa's debut studio album?\")\nanswer_2: str = qa_model(\"In what year was the album {answer_1} released?\", answer_1=answer_1)",
+    "final_answer": "2016",
+    "intermediate_answers": {
+      "answer_1": "\"Dua Lipa\"; [no album specified as debut studio album in question]",
+      "answer_2": "2016; I cannot determine which specific album you are asking about without more context. Please specify the name of the album for an accurate response."
+    },
+    "raw_response": "2016",
+    "qa_chain": [
+      {
+        "question": "What is the name of Dua Lipa's debut studio album?",
+        "answer": "\"Dua Lipa\"; [no album specified as debut studio album in question]",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year was the album {answer_1} released?",
+        "answer": "2016; I cannot determine which specific album you are asking about without more context. Please specify the name of the album for an accurate response.",
+        "variable": "answer_2",
+        "multi_answer": true,
+        "resolved_questions": [
+          "In what year was the album \"Dua Lipa\" released?",
+          "In what year was the album [no album specified as debut studio album in question] released?"
+        ],
+        "individual_answers": [
+          "2016",
+          "I cannot determine which specific album you are asking about without more context. Please specify the name of the album for an accurate response."
+        ]
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:49",
+    "intermediate_questions": [
+      "What is the name of Dua Lipa's debut studio album?",
+      "In what year was the album {answer_1} released?"
+    ]
+  },
+  {
+    "id": "5ab698885542995eadef002a",
+    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
+    "dsl_string": "answer_1: str = qa_model(\"Of which state was Catherine Cortez Masto the 32nd Attorney General?\")",
+    "final_answer": "Never served as Attorney General at the federal level.",
+    "intermediate_answers": {
+      "answer_1": "Catherine Cortez Masto was never the Attorney General at the federal level. She served as a U.S. Senator from Nevada."
+    },
+    "raw_response": "Never served as Attorney General at the federal level.",
+    "qa_chain": [
+      {
+        "question": "Of which state was Catherine Cortez Masto the 32nd Attorney General?",
+        "answer": "Catherine Cortez Masto was never the Attorney General at the federal level. She served as a U.S. Senator from Nevada.",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:53",
+    "intermediate_questions": [
+      "Of which state was Catherine Cortez Masto the 32nd Attorney General?"
+    ]
+  },
+  {
+    "id": "5ab345db55429969a97a8122",
+    "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
+    "dsl_string": "answer_1: str = qa_model(\"Which drug store company is Warren Bryant the CEO of?\")\nanswer_2: str = qa_model(\"In which state is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Illinois",
+    "intermediate_answers": {
+      "answer_1": "Walgreens Boots Alliance",
+      "answer_2": "Illinois"
+    },
+    "raw_response": "Illinois",
+    "qa_chain": [
+      {
+        "question": "Which drug store company is Warren Bryant the CEO of?",
+        "answer": "Walgreens Boots Alliance",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In which state is Walgreens Boots Alliance located?",
+        "answer": "Illinois",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:27:56",
+    "intermediate_questions": [
+      "Which drug store company is Warren Bryant the CEO of?",
+      "In which state is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5adf732a5542993a75d264e9",
+    "question": "Which  American politician did Donahue replaced ",
+    "dsl_string": "answer_1: str = qa_model(\"Which American politician did Donahue replace?\")",
+    "final_answer": "Phil Donahue replaced Joe Pyne.\n\nExplanation: This answer comes from the last step in the reasoning chain where it was determined that Phil Donahue replaced Joe Pyne on The Phil Donahue Show.",
+    "intermediate_answers": {
+      "answer_1": "Phil Donahue replaced Joe Pyne on The Phil Donahue Show."
+    },
+    "raw_response": "Phil Donahue replaced Joe Pyne.\n\nExplanation: This answer comes from the last step in the reasoning chain where it was determined that Phil Donahue replaced Joe Pyne on The Phil Donahue Show.",
+    "qa_chain": [
+      {
+        "question": "Which American politician did Donahue replace?",
+        "answer": "Phil Donahue replaced Joe Pyne on The Phil Donahue Show.",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:00",
+    "intermediate_questions": [
+      "Which American politician did Donahue replace?"
+    ]
+  },
+  {
+    "id": "5ac2a912554299218029dae8",
+    "question": "Which band was founded first, Hole, the rock band that Courtney Love was a frontwoman of, or The Wolfhounds?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the band Hole founded?\")\nanswer_2: str = qa_model(\"When was the band The Wolfhounds founded?\")\nanswer_3: str = qa_model(\"Which band was founded first: Hole, founded in {answer_1}, or The Wolfhounds, founded in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "The Wolfhounds",
+    "intermediate_answers": {
+      "answer_1": "1989-06-24",
+      "answer_2": "1986-04-01",
+      "answer_3": "The Wolfhounds, founded in 1986-04-01"
+    },
+    "raw_response": "The Wolfhounds",
+    "qa_chain": [
+      {
+        "question": "When was the band Hole founded?",
+        "answer": "1989-06-24",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "When was the band The Wolfhounds founded?",
+        "answer": "1986-04-01",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which band was founded first: Hole, founded in 1989-06-24, or The Wolfhounds, founded in 1986-04-01?",
+        "answer": "The Wolfhounds, founded in 1986-04-01",
+        "variable": "answer_3",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:03",
+    "intermediate_questions": [
+      "When was the band Hole founded?",
+      "When was the band The Wolfhounds founded?",
+      "Which band was founded first: Hole, founded in {answer_1}, or The Wolfhounds, founded in {answer_2}?"
+    ]
+  },
+  {
+    "id": "5a7272eb5542997f827839d7",
+    "question": "How old is the female main protagonist of Catching Fire?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the female main protagonist of 'Catching Fire'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "1984-11-30",
+    "intermediate_answers": {
+      "answer_1": "Katniss Everdeen",
+      "answer_2": "1984-11-30"
+    },
+    "raw_response": "1984-11-30",
+    "qa_chain": [
+      {
+        "question": "Who is the female main protagonist of 'Catching Fire'?",
+        "answer": "Katniss Everdeen",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "How old is Katniss Everdeen?",
+        "answer": "1984-11-30",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:08",
+    "intermediate_questions": [
+      "Who is the female main protagonist of 'Catching Fire'?",
+      "How old is {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ac2c3545542990b17b1548b",
+    "question": "Chang Ucchin was born in korea during a time that ended with the conclusion of what? ",
+    "dsl_string": "answer_1: str = qa_model(\"What historical period was Chang Ucchin born in?\")\nanswer_2: str = qa_model(\"What event concluded the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "500-CE-December-31",
+    "intermediate_answers": {
+      "answer_1": "6th century CE",
+      "answer_2": "500-CE-December-31"
+    },
+    "raw_response": "500-CE-December-31",
+    "qa_chain": [
+      {
+        "question": "What historical period was Chang Ucchin born in?",
+        "answer": "6th century CE",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What event concluded the 6th century CE?",
+        "answer": "500-CE-December-31",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:14",
+    "intermediate_questions": [
+      "What historical period was Chang Ucchin born in?",
+      "What event concluded the {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae3b4d05542992f92d82349",
+    "question": "Who is the director of the 2003 film which has scenes in it filmed at the Quality Cafe in Los Angeles?",
+    "dsl_string": "answer_1: str = qa_model(\"Which 2003 film had scenes filmed at the Quality Cafe in Los Angeles?\")\nanswer_2: str = qa_model(\"Who is the director of the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Director: Gary Ross",
+    "intermediate_answers": {
+      "answer_1": "\"Seabiscuit\"",
+      "answer_2": "Gary Ross"
+    },
+    "raw_response": "Director: Gary Ross",
+    "qa_chain": [
+      {
+        "question": "Which 2003 film had scenes filmed at the Quality Cafe in Los Angeles?",
+        "answer": "\"Seabiscuit\"",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Who is the director of the film \"Seabiscuit\"?",
+        "answer": "Gary Ross",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:19",
+    "intermediate_questions": [
+      "Which 2003 film had scenes filmed at the Quality Cafe in Los Angeles?",
+      "Who is the director of the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a76a401554299373536012b",
+    "question": "New Faces of 1952 is a musical revue with songs and comedy skits, it helped jump start the career of which young performer, and American actress?",
+    "dsl_string": "answer_1: str = qa_model(\"Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?\")",
+    "final_answer": "Barbara Streisand",
+    "intermediate_answers": {
+      "answer_1": "Barbara Streisand"
+    },
+    "raw_response": "Barbara Streisand",
+    "qa_chain": [
+      {
+        "question": "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?",
+        "answer": "Barbara Streisand",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:28",
+    "intermediate_questions": [
+      "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?"
+    ]
+  },
+  {
+    "id": "5ae3918b5542994393b9e709",
+    "question": "Were Pavel Urysohn and Leonid Levin known for the same type of work?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of work is Pavel Urysohn known for?\")\nanswer_2: str = qa_model(\"What type of work is Leonid Levin known for?\")\nanswer_3: str = qa_model(\"Is {answer_1} the same type of work as {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "No",
+    "intermediate_answers": {
+      "answer_1": "Topology theory",
+      "answer_2": "Computer Science; Algorithms",
+      "answer_3": "No, Topology theory is not the same type of work as Computer Science.; No, Topology theory and Algorithms are different areas of study within Mathematics and Computer Science respectively."
+    },
+    "raw_response": "No",
+    "qa_chain": [
+      {
+        "question": "What type of work is Pavel Urysohn known for?",
+        "answer": "Topology theory",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What type of work is Leonid Levin known for?",
+        "answer": "Computer Science; Algorithms",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Is {answer_1} the same type of work as {answer_2}?",
+        "answer": "No, Topology theory is not the same type of work as Computer Science.; No, Topology theory and Algorithms are different areas of study within Mathematics and Computer Science respectively.",
+        "variable": "answer_3",
+        "multi_answer": true,
+        "resolved_questions": [
+          "Is Topology theory the same type of work as Computer Science?",
+          "Is Topology theory the same type of work as Algorithms?"
+        ],
+        "individual_answers": [
+          "No, Topology theory is not the same type of work as Computer Science.",
+          "No, Topology theory and Algorithms are different areas of study within Mathematics and Computer Science respectively."
+        ]
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:33",
+    "intermediate_questions": [
+      "What type of work is Pavel Urysohn known for?",
+      "What type of work is Leonid Levin known for?",
+      "Is {answer_1} the same type of work as {answer_2}?"
+    ]
+  },
+  {
+    "id": "5a8efd3c55429918e830d179",
+    "question": "Are both The New Pornographers and Kings of Leon American rock bands?",
+    "dsl_string": "answer_1: str = qa_model(\"Is the band The New Pornographers an American rock band?\")\nanswer_2: str = qa_model(\"Is the band Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"Given that the answer to 'Is The New Pornographers an American rock band?' is {answer_1} and the",
+    "final_answer": "No",
+    "intermediate_answers": {
+      "answer_1": "No, The New Pornographers is a Canadian indie rock band.",
+      "answer_2": "Yes"
+    },
+    "raw_response": "No",
+    "qa_chain": [
+      {
+        "question": "Is the band The New Pornographers an American rock band?",
+        "answer": "No, The New Pornographers is a Canadian indie rock band.",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Is the band Kings of Leon an American rock band?",
+        "answer": "Yes",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:40",
+    "intermediate_questions": [
+      "Is the band The New Pornographers an American rock band?",
+      "Is the band Kings of Leon an American rock band?"
+    ]
+  },
+  {
+    "id": "5a8b63755542997f31a41cfe",
+    "question": "750 7th Avenue and 101 Park Avenue, are located in which city?",
+    "dsl_string": "answer_1: str = qa_model(\"In which city is 750 7th Avenue located?\")\nanswer_2: str = qa_model(\"In which city is 101 Park Avenue located?\")",
+    "final_answer": "New York City",
+    "intermediate_answers": {
+      "answer_1": "New York City",
+      "answer_2": "New York City"
+    },
+    "raw_response": "New York City",
+    "qa_chain": [
+      {
+        "question": "In which city is 750 7th Avenue located?",
+        "answer": "New York City",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In which city is 101 Park Avenue located?",
+        "answer": "New York City",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "timestamp": "2025-11-16 08:28:45",
+    "intermediate_questions": [
+      "In which city is 750 7th Avenue located?",
+      "In which city is 101 Park Avenue located?"
+    ]
+  }
+]
