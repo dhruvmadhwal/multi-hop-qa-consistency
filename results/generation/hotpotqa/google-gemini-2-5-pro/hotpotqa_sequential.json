@@ -1,0 +1,366 @@
+[
+  {
+    "id": "5a7a06935542990198eaf050",
+    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
+    "final_answer": "Arthur's Magazine explanation: The reasoning chain shows that Arthur's Magazine was founded in 1844, while First for Women was founded in 1989.",
+    "intermediate_answers": {
+      "answer_1": "1844",
+      "answer_2": "1989"
+    },
+    "raw_response": "answer:\nArthur's Magazine\n\nexplanation:\nThe reasoning chain shows that Arthur's Magazine was founded in 1844, while First for Women was founded in 1989.",
+    "qa_chain": [
+      {
+        "question": "When was Arthur's Magazine started?",
+        "answer": "1844",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "When was First for Women magazine started?",
+        "answer": "1989",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:15:40",
+    "intermediate_questions": [
+      "When was Arthur's Magazine started?",
+      "When was First for Women magazine started?"
+    ]
+  },
+  {
+    "id": "5a879ab05542996e4f30887e",
+    "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
+    "dsl_string": "answer_1: str = qa_model(\"What hotel company is the Oberoi family part of?\")\nanswer_2: str = qa_model(\"In what city is the head office of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Delhi explanation: The reasoning chain identifies the hotel company as The Oberoi Group and then states that its head office is located in Delhi.",
+    "intermediate_answers": {
+      "answer_1": "The Oberoi Group",
+      "answer_2": "Delhi"
+    },
+    "raw_response": "answer:\nDelhi\n\nexplanation:\nThe reasoning chain identifies the hotel company as The Oberoi Group and then states that its head office is located in Delhi.",
+    "qa_chain": [
+      {
+        "question": "What hotel company is the Oberoi family part of?",
+        "answer": "The Oberoi Group",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what city is the head office of The Oberoi Group?",
+        "answer": "Delhi",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:16:26",
+    "intermediate_questions": [
+      "What hotel company is the Oberoi family part of?",
+      "In what city is the head office of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8d7341554299441c6b9fe5",
+    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
+    "final_answer": "Richard Nixon explanation: The reasoning chain states that Matt Groening named the character Milhouse after Richard Nixon.",
+    "intermediate_answers": {
+      "answer_1": "Richard Nixon"
+    },
+    "raw_response": "answer:\nRichard Nixon\n\nexplanation:\nThe reasoning chain states that Matt Groening named the character Milhouse after Richard Nixon.",
+    "qa_chain": [
+      {
+        "question": "Who did Matt Groening name the Simpsons character Milhouse after?",
+        "answer": "Richard Nixon",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:17:05",
+    "intermediate_questions": [
+      "Who did Matt Groening name the Simpsons character Milhouse after?"
+    ]
+  },
+  {
+    "id": "5a82171f5542990a1d231f4a",
+    "question": " What nationality was James Henry Miller's wife?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was James Henry Miller's wife?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "British; American explanation: The reasoning chain first identifies James Henry Miller's wives",
+    "intermediate_answers": {
+      "answer_1": "Joan Littlewood; Jean Newlove; Peggy Seeger",
+      "answer_2": "British; British; American; British"
+    },
+    "raw_response": "answer:\nBritish; American\n\nexplanation:\nThe reasoning chain first identifies James Henry Miller's wives",
+    "qa_chain": [
+      {
+        "question": "Who was James Henry Miller's wife?",
+        "answer": "Joan Littlewood; Jean Newlove; Peggy Seeger",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What nationality was {answer_1}?",
+        "answer": "British; British; American; British",
+        "variable": "answer_2",
+        "multi_answer": true,
+        "resolved_questions": [
+          "What nationality was Joan Littlewood?",
+          "What nationality was Jean Newlove?",
+          "What nationality was Peggy Seeger?"
+        ],
+        "individual_answers": [
+          "British",
+          "British",
+          "American; British"
+        ]
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:17:40",
+    "intermediate_questions": [
+      "Who was James Henry Miller's wife?",
+      "What nationality was {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a84dd955542997b5ce3ff79",
+    "question": "Cadmium Chloride is slightly soluble in this chemical, it is also called what?",
+    "dsl_string": "answer_1: str = qa_model(\"What chemical is Cadmium Chloride slightly soluble in?\")\nanswer_2: str = qa_model(\"What is {answer_1} also called?\", answer_1=answer_1)",
+    "final_answer": "Ethyl alcohol; Grain alcohol; Drinking alcohol; Methyl alcohol; Wood",
+    "intermediate_answers": {
+      "answer_1": "Ethanol; Methanol",
+      "answer_2": "Ethyl alcohol; Grain alcohol; Drinking alcohol; Methyl alcohol; Wood alcohol; Wood spirit"
+    },
+    "raw_response": "answer:\nEthyl alcohol; Grain alcohol; Drinking alcohol; Methyl alcohol; Wood",
+    "qa_chain": [
+      {
+        "question": "What chemical is Cadmium Chloride slightly soluble in?",
+        "answer": "Ethanol; Methanol",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is {answer_1} also called?",
+        "answer": "Ethyl alcohol; Grain alcohol; Drinking alcohol; Methyl alcohol; Wood alcohol; Wood spirit",
+        "variable": "answer_2",
+        "multi_answer": true,
+        "resolved_questions": [
+          "What is Ethanol also called?",
+          "What is Methanol also called?"
+        ],
+        "individual_answers": [
+          "Ethyl alcohol; Grain alcohol; Drinking alcohol",
+          "Methyl alcohol; Wood alcohol; Wood spirit"
+        ]
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:18:30",
+    "intermediate_questions": [
+      "What chemical is Cadmium Chloride slightly soluble in?",
+      "What is {answer_1} also called?"
+    ]
+  },
+  {
+    "id": "5a7e36045542991319bc9440",
+    "question": "Which tennis player won more Grand Slam titles, Henri Leconte or Jonathan Stark?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grand Slam titles did Henri Leconte win?\")\nanswer_2: str = qa_model(\"How many Grand Slam titles did Jonathan Stark win?\")\nanswer_3: str = qa_model(\"Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Jonathan Stark explanation: The reasoning chain first determines the number of Grand Slam titles won by each player and then compares the two totals.",
+    "intermediate_answers": {
+      "answer_1": "1",
+      "answer_2": "2",
+      "answer_3": "Jonathan Stark"
+    },
+    "raw_response": "answer:\nJonathan Stark\n\nexplanation:\nThe reasoning chain first determines the number of Grand Slam titles won by each player and then compares the two totals.",
+    "qa_chain": [
+      {
+        "question": "How many Grand Slam titles did Henri Leconte win?",
+        "answer": "1",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "How many Grand Slam titles did Jonathan Stark win?",
+        "answer": "2",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which tennis player won more Grand Slam titles, Henri Leconte who won 1 or Jonathan Stark who won 2?",
+        "answer": "Jonathan Stark",
+        "variable": "answer_3",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:19:28",
+    "intermediate_questions": [
+      "How many Grand Slam titles did Henri Leconte win?",
+      "How many Grand Slam titles did Jonathan Stark win?",
+      "Which tennis player won more Grand Slam titles, Henri Leconte who won {answer_1} or Jonathan Stark who won {answer_2}?"
+    ]
+  },
+  {
+    "id": "5adf44985542993a75d2646d",
+    "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the world's seventh-largest country?\")\nanswer_2: str = qa_model(\"Which genus of moth in {answer_1} contains only one species?\", answer_1=answer_1)",
+    "final_answer": "Eriogyna explanation: The reasoning chain first identifies the world's seventh-largest country as India, then identifies Eriogyna as a monotypic moth genus found there.",
+    "intermediate_answers": {
+      "answer_1": "India",
+      "answer_2": "Eriogyna"
+    },
+    "raw_response": "answer:\nEriogyna\n\nexplanation:\nThe reasoning chain first identifies the world's seventh-largest country as India, then identifies Eriogyna as a monotypic moth genus found there.",
+    "qa_chain": [
+      {
+        "question": "What is the world's seventh-largest country?",
+        "answer": "India",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "Which genus of moth in India contains only one species?",
+        "answer": "Eriogyna",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:20:13",
+    "intermediate_questions": [
+      "What is the world's seventh-largest country?",
+      "Which genus of moth in {answer_1} contains only one species?"
+    ]
+  },
+  {
+    "id": "5a832c3455429954d2e2ec41",
+    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
+    "dsl_string": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
+    "final_answer": "Badr Hari explanation: The reasoning chain identifies Badr Hari as the kickboxer who was once considered the best in the world and has been involved in controversies for unsportsmanlike conduct and violent crimes.",
+    "intermediate_answers": {
+      "answer_1": "Badr Hari"
+    },
+    "raw_response": "answer:\nBadr Hari\n\nexplanation:\nThe reasoning chain identifies Badr Hari as the kickboxer who was once considered the best in the world and has been involved in controversies for unsportsmanlike conduct and violent crimes.",
+    "qa_chain": [
+      {
+        "question": "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?",
+        "answer": "Badr Hari",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:20:55",
+    "intermediate_questions": [
+      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
+    ]
+  },
+  {
+    "id": "5a7d0db955429909bec76924",
+    "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"What television series was 'House of Anubis' based on?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} first air?\", answer_1=answer_1)",
+    "final_answer": "2006 explanation: The reasoning chain first identifies the original series as \"Het Huis Anubis\" and then provides its first air year.",
+    "intermediate_answers": {
+      "answer_1": "Het Huis Anubis",
+      "answer_2": "2006"
+    },
+    "raw_response": "answer:\n2006\n\nexplanation:\nThe reasoning chain first identifies the original series as \"Het Huis Anubis\" and then provides its first air year.",
+    "qa_chain": [
+      {
+        "question": "What television series was 'House of Anubis' based on?",
+        "answer": "Het Huis Anubis",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "In what year did Het Huis Anubis first air?",
+        "answer": "2006",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:21:31",
+    "intermediate_questions": [
+      "What television series was 'House of Anubis' based on?",
+      "In what year did {answer_1} first air?"
+    ]
+  },
+  {
+    "id": "5a89372855429951533612e6",
+    "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
+    "dsl_string": "answer_1: str = qa_model(\"At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?\")\nanswer_2: str = qa_model(\"What is the length of the {answer_1} track?\", answer_1=answer_1)",
+    "final_answer": "6.213 km explanation: The reasoning chain first identifies the track where the race was held and then provides the length of that specific track.",
+    "intermediate_answers": {
+      "answer_1": "Mount Panorama Circuit",
+      "answer_2": "6.213 km"
+    },
+    "raw_response": "answer:\n6.213 km\n\nexplanation:\nThe reasoning chain first identifies the track where the race was held and then provides the length of that specific track.",
+    "qa_chain": [
+      {
+        "question": "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+        "answer": "Mount Panorama Circuit",
+        "variable": "answer_1",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      },
+      {
+        "question": "What is the length of the Mount Panorama Circuit track?",
+        "answer": "6.213 km",
+        "variable": "answer_2",
+        "multi_answer": false,
+        "resolved_questions": [],
+        "individual_answers": []
+      }
+    ],
+    "success": true,
+    "model": "google/gemini-2.5-pro",
+    "timestamp": "2025-11-16 09:22:05",
+    "intermediate_questions": [
+      "At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?",
+      "What is the length of the {answer_1} track?"
+    ]
+  }
+]

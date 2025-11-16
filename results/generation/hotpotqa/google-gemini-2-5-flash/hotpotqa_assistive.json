@@ -4605,5 +4605,1409 @@
       "In which country is Jinchang located?",
       "In which country is Liling located?"
     ]
+  },
+  {
+    "id": "5ab71f385542993667793f41",
+    "model": "google/gemini-2.5-flash",
+    "question": "What type of vegetation does Fothergilla and Clerodendrum have in common?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of vegetation is Fothergilla?\")\nanswer_2: str = qa_model(\"What type of vegetation is Clerodendrum?\")",
+    "final_answer": "Shrub",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Shrub",
+      "answer_2": "Shrub"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Shrub\",\n  \"answer_2\": \"Shrub\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:06",
+    "intermediate_questions": [
+      "What type of vegetation is Fothergilla?",
+      "What type of vegetation is Clerodendrum?"
+    ]
+  },
+  {
+    "id": "5a7d9eb55542990b8f5039cd",
+    "model": "google/gemini-2.5-flash",
+    "question": "What are the plants in the same genus as the Dendranthema boreale sometimes called?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the genus of the Dendranthema boreale?\")\nanswer_2: str = qa_model(\"What are plants in the genus {answer_1} sometimes called?\", answer_1=answer_1)",
+    "final_answer": "Chrysanthemums",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dendranthema",
+      "answer_2": "Chrysanthemums"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Dendranthema\",\n  \"answer_2\": \"Chrysanthemums\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:14",
+    "intermediate_questions": [
+      "What is the genus of the Dendranthema boreale?",
+      "What are plants in the genus {answer_1} sometimes called?"
+    ]
+  },
+  {
+    "id": "5ae5e2285542996de7b71a5a",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who is the composer Howard Ashman worked with on his musical released in 1982? ",
+    "dsl_string": "answer_1: str = qa_model(\"What musical by Howard Ashman was released in 1982?\")\nanswer_2: str = qa_model(\"Who was the composer for the musical {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Alan Menken",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Little Shop of Horrors",
+      "answer_2": "Alan Menken"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Little Shop of Horrors\",\n  \"answer_2\": \"Alan Menken\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:22",
+    "intermediate_questions": [
+      "What musical by Howard Ashman was released in 1982?",
+      "Who was the composer for the musical {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a846f395542990548d0b2b8",
+    "model": "google/gemini-2.5-flash",
+    "question": "What actor portrayed a character in a television series about a fictional race of superhumans appearing in American comic books published by Marvel Comics?",
+    "dsl_string": "answer_1: str = qa_model(\"What is a television series about a fictional race of superhumans from Marvel Comics?\")\nanswer_2: str = qa_model(\"Who is a character in the television series '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What actor portrayed the character {answer_2} in the television series '{answer_1}'?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Anson Mount",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Inhumans",
+      "answer_2": "Black Bolt",
+      "answer_3": "Anson Mount"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Inhumans\",\n  \"answer_2\": \"Black Bolt\",\n  \"answer_3\": \"Anson Mount\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:31",
+    "intermediate_questions": [
+      "What is a television series about a fictional race of superhumans from Marvel Comics?",
+      "Who is a character in the television series '{answer_1}'?",
+      "What actor portrayed the character {answer_2} in the television series '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5ac13d745542991316484a91",
+    "model": "google/gemini-2.5-flash",
+    "question": "What comic book published the female superhero created by J. H. Williams III?",
+    "dsl_string": "answer_1: str = qa_model(\"Which female superhero was created by J. H. Williams III?\")\nanswer_2: str = qa_model(\"What comic book published {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "DC Comics",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Batwoman",
+      "answer_2": "DC Comics"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Batwoman\",\n  \"answer_2\": \"DC Comics\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:45",
+    "intermediate_questions": [
+      "Which female superhero was created by J. H. Williams III?",
+      "What comic book published {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a7d24f1554299452d57bb21",
+    "model": "google/gemini-2.5-flash",
+    "question": "What country of origin does Nick Kroll and Get Him to the Greek have in common?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the country of origin of Nick Kroll?\")\nanswer_2: str = qa_model(\"What is the country of origin of the movie 'Get Him to the Greek'?\")",
+    "final_answer": "United States",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "United States",
+      "answer_2": "United States"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"United States\",\n  \"answer_2\": \"United States\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:28:56",
+    "intermediate_questions": [
+      "What is the country of origin of Nick Kroll?",
+      "What is the country of origin of the movie 'Get Him to the Greek'?"
+    ]
+  },
+  {
+    "id": "5ac28a21554299677310256e",
+    "model": "google/gemini-2.5-flash",
+    "question": "The character portrayed in \"Giuliani Time\" is a real-life informal adviser to the White House in which area?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the character portrayed in 'Giuliani Time'?\")\nanswer_2: str = qa_model(\"In which area is {answer_1} an informal adviser to the White House?\", answer_1=answer_1)",
+    "final_answer": "Legal matters",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Rudy Giuliani",
+      "answer_2": "Legal matters"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Rudy Giuliani\",\n  \"answer_2\": \"Legal matters\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:02",
+    "intermediate_questions": [
+      "Who is the character portrayed in 'Giuliani Time'?",
+      "In which area is {answer_1} an informal adviser to the White House?"
+    ]
+  },
+  {
+    "id": "5a8f11fd554299458435d544",
+    "model": "google/gemini-2.5-flash",
+    "question": "Thomas Harris is a novelist who is famous for creating which character?",
+    "dsl_string": "answer_1: str = qa_model(\"Which character is Thomas Harris famous for creating?\")",
+    "final_answer": "Hannibal Lecter",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Hannibal Lecter"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Hannibal Lecter\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:15",
+    "intermediate_questions": [
+      "Which character is Thomas Harris famous for creating?"
+    ]
+  },
+  {
+    "id": "5a7fa11e5542995d8a8dded4",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who founded the college attended by Thomas Balston, member of the Whatman paper-making family?",
+    "dsl_string": "answer_1: str = qa_model(\"Which college did Thomas Balston attend?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Henry VI of England",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Eton College",
+      "answer_2": "Henry VI of England"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Eton College\",\n  \"answer_2\": \"Henry VI of England\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:21",
+    "intermediate_questions": [
+      "Which college did Thomas Balston attend?",
+      "Who founded {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8a315355429930ff3c0cee",
+    "model": "google/gemini-2.5-flash",
+    "question": "Joh Bruce Yeh founded a chamber ensemble who won a Grammy in 1985 for their recording of this work based on what Rusian folk tale?",
+    "dsl_string": "answer_1: str = qa_model(\"What chamber ensemble did John Bruce Yeh found?\")\nanswer_2: str = qa_model(\"For which work did {answer_1} win a Grammy in 1985?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What Russian folk tale is the work '{answer_2}' based on?\", answer_2=answer_2)",
+    "final_answer": "The Soldier's Tale",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Chicago Pro Musica",
+      "answer_2": "Stravinsky: L'Histoire du Soldat",
+      "answer_3": "The Soldier's Tale"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Chicago Pro Musica\",\n  \"answer_2\": \"Stravinsky: L'Histoire du Soldat\",\n  \"answer_3\": \"The Soldier's Tale\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:28",
+    "intermediate_questions": [
+      "What chamber ensemble did John Bruce Yeh found?",
+      "For which work did {answer_1} win a Grammy in 1985?",
+      "What Russian folk tale is the work '{answer_2}' based on?"
+    ]
+  },
+  {
+    "id": "5abef2365542997ec76fd397",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which director is American, Mark L. Lester or Ken Loach?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Mark L. Lester?\")\nanswer_2: str = qa_model(\"What is the nationality of Ken Loach?\")\nanswer_3: str = qa_model(\"Given that Mark L. Lester's nationality is {answer_1} and Ken Loach's nationality is {answer",
+    "final_answer": "Ken Loach",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "American",
+      "answer_2": "British",
+      "answer_3": "Ken Loach"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"American\",\n  \"answer_2\": \"British\",\n  \"answer_3\": \"Ken Loach\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:39",
+    "intermediate_questions": [
+      "What is the nationality of Mark L. Lester?",
+      "What is the nationality of Ken Loach?"
+    ]
+  },
+  {
+    "id": "5a78d1bd55429974737f78bd",
+    "model": "google/gemini-2.5-flash",
+    "question": "Kerrygold Irish Cream Liqueur is owned by a company that mainly sells what type or product?",
+    "dsl_string": "answer_1: str = qa_model(\"Who owns Kerrygold Irish Cream Liqueur?\")\nanswer_2: str = qa_model(\"What type of product does {answer_1} mainly sell?\", answer_1=answer_1)",
+    "final_answer": "Dairy products",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Ornua",
+      "answer_2": "Dairy products"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Ornua\",\n  \"answer_2\": \"Dairy products\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:45",
+    "intermediate_questions": [
+      "Who owns Kerrygold Irish Cream Liqueur?",
+      "What type of product does {answer_1} mainly sell?"
+    ]
+  },
+  {
+    "id": "5ab5768c554299488d4d9995",
+    "model": "google/gemini-2.5-flash",
+    "question": "The USS LST-510 is a ferry between New London and Orient but what is the population of Orient?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the population of Orient?\")",
+    "final_answer": "743",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "743"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"743\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:29:54",
+    "intermediate_questions": [
+      "What is the population of Orient?"
+    ]
+  },
+  {
+    "id": "5a7b73985542997c3ec9718b",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which band has more members, Muse or The Raconteurs?",
+    "dsl_string": "answer_1: str = qa_model(\"How many members are in the band Muse?\")\nanswer_2: str = qa_model(\"How many members are in the band The Raconteurs?\")\nanswer_3: str = qa_model(\"Which band has more members: Muse with {answer_1} members or The Raconteurs with {answer_2} members?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "The Raconteurs",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "3",
+      "answer_2": "4",
+      "answer_3": "The Raconteurs"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"3\",\n  \"answer_2\": \"4\",\n  \"answer_3\": \"The Raconteurs\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:30:06",
+    "intermediate_questions": [
+      "How many members are in the band Muse?",
+      "How many members are in the band The Raconteurs?",
+      "Which band has more members: Muse with {answer_1} members or The Raconteurs with {answer_2} members?"
+    ]
+  },
+  {
+    "id": "5abdb9125542993f32c2a018",
+    "model": "google/gemini-2.5-flash",
+    "question": "Titus is the soundtrack to the film that starred which actors?",
+    "dsl_string": "answer_1: str = qa_model(\"What film is 'Titus' the soundtrack to?\")\nanswer_2: str = qa_model(\"Which actors starred in the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Anthony Hopkins; Jessica Lange; Alan Cumming; Colm Feore; James Frain; Laura Fraser; Harry Lennix; Angus Macfadyen; Matthew Rhys; Jonathan Rhys Meyers",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Titus",
+      "answer_2": "Anthony Hopkins; Jessica Lange; Alan Cumming; Colm Feore; James Frain; Laura Fraser; Harry Lennix; Angus Macfadyen; Matthew Rhys; Jonathan Rhys Meyers"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Titus\",\n  \"answer_2\": \"Anthony Hopkins; Jessica Lange; Alan Cumming; Colm Feore; James Frain; Laura Fraser; Harry Lennix; Angus Macfadyen; Matthew Rhys; Jonathan Rhys Meyers\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:30:14",
+    "intermediate_questions": [
+      "What film is 'Titus' the soundtrack to?",
+      "Which actors starred in the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ab7409f55429928e1fe3843",
+    "model": "google/gemini-2.5-flash",
+    "question": "The producer of The Wreckage of Stars also produced albums for Texas in July, Everclear, and what other American metalcore band from Lancaster, Pennsylvania?",
+    "dsl_string": "answer_1: str = qa_model(\"Who produced the album 'The Wreckage of Stars'?\")\nanswer_2: str = qa_model(\"Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did {answer_1} produce albums for?\", answer_1=answer_1)",
+    "final_answer": "August Burns Red",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Carson Slovak; Grant McFarland",
+      "answer_2": "August Burns Red"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Carson Slovak; Grant McFarland\",\n  \"answer_2\": \"August Burns Red\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:30:23",
+    "intermediate_questions": [
+      "Who produced the album 'The Wreckage of Stars'?",
+      "Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did {answer_1} produce albums for?"
+    ]
+  },
+  {
+    "id": "5a745eb055429979e2882928",
+    "model": "google/gemini-2.5-flash",
+    "question": "What magazine an American monthly food and lifestyle magazine founded in 1987, Cooking Light or Hot Rod?",
+    "dsl_string": "answer_1: str = qa_model(\"Which American monthly food and lifestyle magazine was founded in 1987?\")",
+    "final_answer": "Food Network Magazine",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Food Network Magazine"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Food Network Magazine\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:30:37",
+    "intermediate_questions": [
+      "Which American monthly food and lifestyle magazine was founded in 1987?"
+    ]
+  },
+  {
+    "id": "5a887540554299206df2b27c",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which tennis player has received a higher World singles ranking, Xavier Malisse or Virginia Wade?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the highest world singles ranking achieved by Xavier Malisse?\")\nanswer_2: str = qa_model(\"What was the highest world singles ranking achieved by Virginia Wade?\")",
+    "final_answer": "2",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "19",
+      "answer_2": "2"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"19\",\n  \"answer_2\": \"2\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:30:53",
+    "intermediate_questions": [
+      "What was the highest world singles ranking achieved by Xavier Malisse?",
+      "What was the highest world singles ranking achieved by Virginia Wade?"
+    ]
+  },
+  {
+    "id": "5ab7f030554299366779405a",
+    "model": "google/gemini-2.5-flash",
+    "question": "Atoms for Peace are an English-American experimental rock supergroup comprising Radiohead singer Thom Yorke, is an English musician and composer, best known as the singer and principal songwriter of which band?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the singer of the band Atoms for Peace?\")\nanswer_2: str = qa_model(\"{answer_1} is best known as the singer and principal songwriter of which band?\", answer_1=answer_1)",
+    "final_answer": "Radiohead",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Thom Yorke",
+      "answer_2": "Radiohead"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Thom Yorke\",\n  \"answer_2\": \"Radiohead\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:31:01",
+    "intermediate_questions": [
+      "Who is the singer of the band Atoms for Peace?",
+      "{answer_1} is best known as the singer and principal songwriter of which band?"
+    ]
+  },
+  {
+    "id": "5a7a791f55429941d65f2669",
+    "model": "google/gemini-2.5-flash",
+    "question": "What was the year founded of the football team that Aaron Galindo is currently a part of?",
+    "dsl_string": "answer_1: str = qa_model(\"What football team is Aaron Galindo currently a part of?\")\nanswer_2: str = qa_model(\"What year was the football team {answer_1} founded?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "```json\n{\n  \"answer_1\": \"Retired\",\n  \"answer_2\":",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Retired\",\n  \"answer_2\":",
+    "success": false,
+    "timestamp": "2025-11-16 08:31:07",
+    "intermediate_questions": [
+      "What football team is Aaron Galindo currently a part of?",
+      "What year was the football team {answer_1} founded?"
+    ]
+  },
+  {
+    "id": "5a90bd6555429933b8a205cf",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the nationality of the singer-songwriter who wrote the poetry collection Early Work ?",
+    "dsl_string": "answer_1: str = qa_model(\"Who wrote the poetry collection 'Early Work'?\")\nanswer_2: str = qa_model(\"What is the nationality of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "American",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Patti Smith",
+      "answer_2": "American"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Patti Smith\",\n  \"answer_2\": \"American\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:31:20",
+    "intermediate_questions": [
+      "Who wrote the poetry collection 'Early Work'?",
+      "What is the nationality of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ab433675542991751b4d6e6",
+    "model": "google/gemini-2.5-flash",
+    "question": "Where does Lance Stephenson of the Indiana Pacers basketball team play his home games?",
+    "dsl_string": "answer_1: str = qa_model(\"What basketball team does Lance Stephenson play for?\")\nanswer_2: str = qa_model(\"Where does the {answer_1} play their home games?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "```json\n{\n  \"answer_1\": \"Indiana Pacers\",\n  \"answer_",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Indiana Pacers\",\n  \"answer_",
+    "success": false,
+    "timestamp": "2025-11-16 08:31:27",
+    "intermediate_questions": [
+      "What basketball team does Lance Stephenson play for?",
+      "Where does the {answer_1} play their home games?"
+    ]
+  },
+  {
+    "id": "5ac47249554299194317399c",
+    "model": "google/gemini-2.5-flash",
+    "question": "Where did the father of Maria Bront\u00eb spend most of his adult life?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the father of Maria Bront\u00eb?\")\nanswer_2: str = qa_model(\"Where did {answer_1} spend most of his adult life?\", answer_1=answer_1)",
+    "final_answer": "Haworth",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Patrick Bront\u00eb",
+      "answer_2": "Haworth"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Patrick Bront\u00eb\",\n  \"answer_2\": \"Haworth\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:31:39",
+    "intermediate_questions": [
+      "Who was the father of Maria Bront\u00c3\u00ab?",
+      "Where did {answer_1} spend most of his adult life?"
+    ]
+  },
+  {
+    "id": "5a88dbe95542993b751ca88f",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the name of the architect who designed the Lincoln Memorial dedicated in 1922?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the architect of the Lincoln Memorial dedicated in 1922?\")",
+    "final_answer": "Henry Bacon",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Henry Bacon"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Henry Bacon\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:31:54",
+    "intermediate_questions": [
+      "Who was the architect of the Lincoln Memorial dedicated in 1922?"
+    ]
+  },
+  {
+    "id": "5aba04fb55429939ce03dc54",
+    "model": "google/gemini-2.5-flash",
+    "question": "Toronto's Insight Sports is partially owned by what Canadian businessman?",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the owners of Insight Sports?\")\nanswer_2: str = qa_model(\"Which of the owners of Insight Sports, {answer_1}, is a Canadian businessman?\", answer_1=answer_1)",
+    "final_answer": "Larry Tanenbaum",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Larry Tanenbaum; Bell Canada; Rogers Communications",
+      "answer_2": "Larry Tanenbaum"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Larry Tanenbaum; Bell Canada; Rogers Communications\",\n  \"answer_2\": \"Larry Tanenbaum\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:31:58",
+    "intermediate_questions": [
+      "Who are the owners of Insight Sports?",
+      "Which of the owners of Insight Sports, {answer_1}, is a Canadian businessman?"
+    ]
+  },
+  {
+    "id": "5a79f2185542996a35c1703d",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who was born first George Marshall or Allan Dwan ?",
+    "dsl_string": "answer_1: str = qa_model(\"When was George Marshall born?\")\nanswer_2: str = qa_model(\"When was Allan Dwan born?\")\nanswer_3: str = qa_model(\"Who was born first: George Marshall (born {answer_1}) or Allan Dwan (born {answer_2})?\", answer_1=",
+    "final_answer": "Allan Dwan",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1893-12-29",
+      "answer_2": "1884-04-03",
+      "answer_3": "Allan Dwan"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"1893-12-29\",\n  \"answer_2\": \"1884-04-03\",\n  \"answer_3\": \"Allan Dwan\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:32:15",
+    "intermediate_questions": [
+      "When was George Marshall born?",
+      "When was Allan Dwan born?"
+    ]
+  },
+  {
+    "id": "5ae0925e55429945ae9593c9",
+    "model": "google/gemini-2.5-flash",
+    "question": "The 2005 documentary \"The Aristocrats\" was dedicated to a comedian that received how many Emmy Awards?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the 2005 documentary 'The Aristocrats' dedicated to?\")\nanswer_2: str = qa_model(\"How many Emmy Awards did {answer_1} receive?\", answer_1=answer_1)",
+    "final_answer": "6",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Johnny Carson",
+      "answer_2": "6"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Johnny Carson\",\n  \"answer_2\": \"6\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:32:21",
+    "intermediate_questions": [
+      "Who was the 2005 documentary 'The Aristocrats' dedicated to?",
+      "How many Emmy Awards did {answer_1} receive?"
+    ]
+  },
+  {
+    "id": "5a7f165b55429934daa2fccd",
+    "model": "google/gemini-2.5-flash",
+    "question": "The Nike Mercurial Vapor is a football shoe worn by which Colombian striker?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Colombian striker wears the Nike Mercurial Vapor football shoe?\")",
+    "final_answer": "Radamel Falcao",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Radamel Falcao"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Radamel Falcao\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:32:33",
+    "intermediate_questions": [
+      "Which Colombian striker wears the Nike Mercurial Vapor football shoe?"
+    ]
+  },
+  {
+    "id": "5a8ba62d554299240d9c205c",
+    "model": "google/gemini-2.5-flash",
+    "question": "Lendley C. Black is Chancellor of a university offering how many majors?",
+    "dsl_string": "answer_1: str = qa_model(\"Which university is Lendley C. Black the Chancellor of?\")\nanswer_2: str = qa_model(\"How many majors does {answer_1} offer?\", answer_1=answer_1)",
+    "final_answer": "93",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "University of Minnesota Duluth",
+      "answer_2": "93"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"University of Minnesota Duluth\",\n  \"answer_2\": \"93\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:32:46",
+    "intermediate_questions": [
+      "Which university is Lendley C. Black the Chancellor of?",
+      "How many majors does {answer_1} offer?"
+    ]
+  },
+  {
+    "id": "5abd40585542993062266c3e",
+    "model": "google/gemini-2.5-flash",
+    "question": "West Ridge and the ridge that has IndependenceAvenue/Liberation Avenue as its eastern boundary are separated by what road? ",
+    "dsl_string": "answer_1: str = qa_model(\"Which ridge has Independence Avenue/Liberation Avenue as its eastern boundary?\")\nanswer_2: str = qa_model(\"What road separates West Ridge and {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Ring Road Central",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Asylum Down",
+      "answer_2": "Ring Road Central"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Asylum Down\",\n  \"answer_2\": \"Ring Road Central\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:32:55",
+    "intermediate_questions": [
+      "Which ridge has Independence Avenue/Liberation Avenue as its eastern boundary?",
+      "What road separates West Ridge and {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae6053c55429929b0807a60",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the historical name of the acid that dissolves phenazine?",
+    "dsl_string": "answer_1: str = qa_model(\"Which acid dissolves phenazine?\")\nanswer_2: str = qa_model(\"What is the historical name of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Oil of vitriol",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Sulfuric acid",
+      "answer_2": "Oil of vitriol"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Sulfuric acid\",\n  \"answer_2\": \"Oil of vitriol\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:33:12",
+    "intermediate_questions": [
+      "Which acid dissolves phenazine?",
+      "What is the historical name of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a80b84a5542992bc0c4a7dc",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who completed more books in their lifetime, Anne Frank or John Kennedy Toole?",
+    "dsl_string": "answer_1: str = qa_model(\"How many books did Anne Frank complete in her lifetime?\")\nanswer_2: str = qa_model(\"How many books did John Kennedy Toole complete in his lifetime?\")\nanswer_3: str = qa_model(\"Who completed more books: Anne Frank who completed {answer_1} books, or John Kennedy Toole who completed {answer_2} books?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "John Kennedy Toole",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1",
+      "answer_2": "2",
+      "answer_3": "John Kennedy Toole"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"1\",\n  \"answer_2\": \"2\",\n  \"answer_3\": \"John Kennedy Toole\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:33:22",
+    "intermediate_questions": [
+      "How many books did Anne Frank complete in her lifetime?",
+      "How many books did John Kennedy Toole complete in his lifetime?",
+      "Who completed more books: Anne Frank who completed {answer_1} books, or John Kennedy Toole who completed {answer_2} books?"
+    ]
+  },
+  {
+    "id": "5ae42a195542995ad6573d0e",
+    "model": "google/gemini-2.5-flash",
+    "question": "Die Meistersinger von N\u00fcrnberg and Iphig\u00e9nie en Aulide, are which type of music drama?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of music drama is 'Die Meistersinger von N\u00fcrnberg'?\")\nanswer_2: str = qa_model(\"What type of music drama is 'Iphig\u00e9nie en Aulide'?\")",
+    "final_answer": "opera",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "opera",
+      "answer_2": "opera"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"opera\",\n  \"answer_2\": \"opera\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:33:33",
+    "intermediate_questions": [
+      "What type of music drama is 'Die Meistersinger von N\u00c3\u00bcrnberg'?",
+      "What type of music drama is 'Iphig\u00c3\u00a9nie en Aulide'?"
+    ]
+  },
+  {
+    "id": "5ae1aed65542997f29b3c0ff",
+    "model": "google/gemini-2.5-flash",
+    "question": "What side of town is the Chicago Mayer-endorsed, 38th Ward of the City of Chicago alderman serving?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the alderman for the 38th Ward of the City of Chicago?\")\nanswer_2: str = qa_model(\"What side of town does {answer_1} serve?\", answer_1=answer_1)",
+    "final_answer": "Northwest Side",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Nicholas Sposato",
+      "answer_2": "Northwest Side"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Nicholas Sposato\",\n  \"answer_2\": \"Northwest Side\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:33:40",
+    "intermediate_questions": [
+      "Who is the alderman for the 38th Ward of the City of Chicago?",
+      "What side of town does {answer_1} serve?"
+    ]
+  },
+  {
+    "id": "5add180e5542992ae4cec45c",
+    "model": "google/gemini-2.5-flash",
+    "question": "What American professional basketball player born in 1986 was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship? ",
+    "dsl_string": "answer_1: str = qa_model(\"Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?\")",
+    "final_answer": "Jeff Green",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jeff Green"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Jeff Green\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:33:53",
+    "intermediate_questions": [
+      "Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?"
+    ]
+  },
+  {
+    "id": "5a7c75a655429935c91b51c4",
+    "model": "google/gemini-2.5-flash",
+    "question": "Where is the company that built Woodvale Historic District located?",
+    "dsl_string": "answer_1: str = qa_model(\"Which company built Woodvale Historic District?\")\nanswer_2: str = qa_model(\"Where is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Johnstown, Pennsylvania",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Woodvale Company",
+      "answer_2": "Johnstown, Pennsylvania"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Woodvale Company\",\n  \"answer_2\": \"Johnstown, Pennsylvania\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:03",
+    "intermediate_questions": [
+      "Which company built Woodvale Historic District?",
+      "Where is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5a76c0d3554299373536019f",
+    "model": "google/gemini-2.5-flash",
+    "question": "The Time: Night, is a novella by which Russian writer, novelist and playwright?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the author of the novella 'The Time: Night'?\")",
+    "final_answer": "Liudmila Petrushevskaya",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Liudmila Petrushevskaya"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Liudmila Petrushevskaya\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:12",
+    "intermediate_questions": [
+      "Who is the author of the novella 'The Time: Night'?"
+    ]
+  },
+  {
+    "id": "5a8b1fc955429971feec4643",
+    "model": "google/gemini-2.5-flash",
+    "question": "From what country are both Maurice Newman and Macquarie University? ",
+    "dsl_string": "answer_1: str = qa_model(\"What country is Maurice Newman from?\")\nanswer_2: str = qa_model(\"In what country is Macquarie University located?\")",
+    "final_answer": "Australia",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Australia",
+      "answer_2": "Australia"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Australia\",\n  \"answer_2\": \"Australia\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:18",
+    "intermediate_questions": [
+      "What country is Maurice Newman from?",
+      "In what country is Macquarie University located?"
+    ]
+  },
+  {
+    "id": "5a8add645542992d82986fb5",
+    "model": "google/gemini-2.5-flash",
+    "question": "Were Up and The Watercolor released in the same year?",
+    "dsl_string": "answer_1: str = qa_model(\"In what year was the movie Up released?\")\nanswer_2: str = qa_model(\"In what year was the movie The Watercolor released?\")",
+    "final_answer": "2008",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2009",
+      "answer_2": "2008"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"2009\",\n  \"answer_2\": \"2008\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:24",
+    "intermediate_questions": [
+      "In what year was the movie Up released?",
+      "In what year was the movie The Watercolor released?"
+    ]
+  },
+  {
+    "id": "5a754aa455429916b01642e3",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which mentor in the 3rd Sa Re Ga Ma Pa Challenge died in Kokilaben hospital?",
+    "dsl_string": "answer_1: str = qa_model(\"Who were the mentors in the 3rd Sa Re Ga Ma Pa Challenge?\")\nanswer_2: str = qa_model(\"Which of the mentors from {answer_1} died in Kokilaben hospital?\", answer_1=answer_1)",
+    "final_answer": "Aadesh Shrivastava",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Himesh Reshammiya; Jatin-Lalit; Aadesh Shrivastava; Ismail Darbar",
+      "answer_2": "Aadesh Shrivastava"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Himesh Reshammiya; Jatin-Lalit; Aadesh Shrivastava; Ismail Darbar\",\n  \"answer_2\": \"Aadesh Shrivastava\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:34",
+    "intermediate_questions": [
+      "Who were the mentors in the 3rd Sa Re Ga Ma Pa Challenge?",
+      "Which of the mentors from {answer_1} died in Kokilaben hospital?"
+    ]
+  },
+  {
+    "id": "5abad3395542996cc5e49e9f",
+    "model": "google/gemini-2.5-flash",
+    "question": "What city is located in Gauteng, South Africa with a suburb called Kew?",
+    "dsl_string": "answer_1: str = qa_model(\"In which city in Gauteng, South Africa is the suburb of Kew located?\")",
+    "final_answer": "Johannesburg",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Johannesburg"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Johannesburg\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:34:54",
+    "intermediate_questions": [
+      "In which city in Gauteng, South Africa is the suburb of Kew located?"
+    ]
+  },
+  {
+    "id": "5aba6de555429955dce3ee1d",
+    "model": "google/gemini-2.5-flash",
+    "question": "What electronic band's  song \"Dangerous\" was certified gold by the RIAA in May 2015?",
+    "dsl_string": "answer_1: str = qa_model(\"What song named 'Dangerous' was certified gold by the RIAA in May 2015?\")\nanswer_2: str = qa_model(\"What electronic band performs the song {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "David Guetta",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dangerous",
+      "answer_2": "David Guetta"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Dangerous\",\n  \"answer_2\": \"David Guetta\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:04",
+    "intermediate_questions": [
+      "What song named 'Dangerous' was certified gold by the RIAA in May 2015?",
+      "What electronic band performs the song {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae0abf655429945ae95940d",
+    "model": "google/gemini-2.5-flash",
+    "question": "Are David Gordon Green and Larry Hagman both actors?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the profession of David Gordon Green?\")\nanswer_2: str = qa_model(\"What is the profession of Larry Hagman?\")\nanswer_3: str = qa_model(\"Given that David Gordon Green is a {answer_1} and Larry Hagman is a {answer_2}, are they both actors?\", answer_1",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "filmmaker",
+      "answer_2": "actor",
+      "answer_3": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"filmmaker\",\n  \"answer_2\": \"actor\",\n  \"answer_3\": \"No\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:23",
+    "intermediate_questions": [
+      "What is the profession of David Gordon Green?",
+      "What is the profession of Larry Hagman?"
+    ]
+  },
+  {
+    "id": "5a7ba64c5542995eb53be97b",
+    "model": "google/gemini-2.5-flash",
+    "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
+    "dsl_string": "answer_1: str = qa_model(\"In which auto racing series does Jack Baldwin drive a Porsche Cayman S?\")\nanswer_2: str = qa_model(\"Which organization launched the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "SCCA Pro Racing",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Pirelli World Challenge",
+      "answer_2": "SCCA Pro Racing"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Pirelli World Challenge\",\n  \"answer_2\": \"SCCA Pro Racing\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:30",
+    "intermediate_questions": [
+      "In which auto racing series does Jack Baldwin drive a Porsche Cayman S?",
+      "Which organization launched the {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae060415542993d6555eb19",
+    "model": "google/gemini-2.5-flash",
+    "question": "Are Calochone and Adlumia both plants?",
+    "dsl_string": "answer_1: str = qa_model(\"Is Calochone a plant?\")\nanswer_2: str = qa_model(\"Is Adlumia a plant?\")",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Yes",
+      "answer_2": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Yes\",\n  \"answer_2\": \"Yes\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:39",
+    "intermediate_questions": [
+      "Is Calochone a plant?",
+      "Is Adlumia a plant?"
+    ]
+  },
+  {
+    "id": "5a8f20d655429924144829dc",
+    "model": "google/gemini-2.5-flash",
+    "question": "What year was the English actor and film producer born in who also starred in an adaptation with Renee Zellweger?",
+    "dsl_string": "answer_1: str = qa_model(\"Which English actor and film producer starred in an adaptation with Renee Zellweger?\")\nanswer_2: str = qa_model(\"What year was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1960",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Hugh Grant",
+      "answer_2": "1960"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Hugh Grant\",\n  \"answer_2\": \"1960\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:45",
+    "intermediate_questions": [
+      "Which English actor and film producer starred in an adaptation with Renee Zellweger?",
+      "What year was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "5ae70f035542991bbc9761b1",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who's the Hungarian-born US film director renowned for adapting Stephen King novellas to the screen, including The Mist and The Green Mile?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed the film 'The Mist'?\")\nanswer_2: str = qa_model(\"Which Hungarian-born US film director is renowned for adapting Stephen King novellas, including directing {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Frank Darabont",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Frank Darabont",
+      "answer_2": "Frank Darabont"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Frank Darabont\",\n  \"answer_2\": \"Frank Darabont\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:35:56",
+    "intermediate_questions": [
+      "Who directed the film 'The Mist'?",
+      "Which Hungarian-born US film director is renowned for adapting Stephen King novellas, including directing {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ab2b89d554299166977406e",
+    "model": "google/gemini-2.5-flash",
+    "question": " Which species, Cardwellia or Ochagavia, is native to South America?",
+    "dsl_string": "answer_1: str = qa_model(\"Where is the species Cardwellia native to?\")\nanswer_2: str = qa_model(\"Where is the species Ochagavia native to?\")",
+    "final_answer": "Chile",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Australia",
+      "answer_2": "Chile"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Australia\",\n  \"answer_2\": \"Chile\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:07",
+    "intermediate_questions": [
+      "Where is the species Cardwellia native to?",
+      "Where is the species Ochagavia native to?"
+    ]
+  },
+  {
+    "id": "5ae0af9a5542993d6555ec17",
+    "model": "google/gemini-2.5-flash",
+    "question": "Are Grasshopper and Sake bomb both types of drinks?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of thing is a Grasshopper?\")\nanswer_2: str = qa_model(\"What type of thing is a Sake bomb?\")\nanswer_3: str = qa_model(\"Are a {answer_1} and a {answer_2} both types of drinks?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "cocktail",
+      "answer_2": "drink",
+      "answer_3": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"cocktail\",\n  \"answer_2\": \"drink\",\n  \"answer_3\": \"Yes\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:14",
+    "intermediate_questions": [
+      "What type of thing is a Grasshopper?",
+      "What type of thing is a Sake bomb?",
+      "Are a {answer_1} and a {answer_2} both types of drinks?"
+    ]
+  },
+  {
+    "id": "5a76b649554299373536017f",
+    "model": "google/gemini-2.5-flash",
+    "question": "Donington School F.C. was an English football club, based in which large village and civil parish in the South Holland district of Lincolnshire, England?",
+    "dsl_string": "answer_1: str = qa_model(\"In which village and civil parish was Donington School F.C. based?\")",
+    "final_answer": "Donington",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Donington"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Donington\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:21",
+    "intermediate_questions": [
+      "In which village and civil parish was Donington School F.C. based?"
+    ]
+  },
+  {
+    "id": "5a778e1b5542995d831811c5",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who achieved fame starring alongside John Richard Schneider in a television series?",
+    "dsl_string": "answer_1: str = qa_model(\"In what television series did John Richard Schneider star?\")\nanswer_2: str = qa_model(\"Who starred alongside John Richard Schneider in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Tom Wopat; Catherine Bach",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Dukes of Hazzard",
+      "answer_2": "Tom Wopat; Catherine Bach"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Dukes of Hazzard\",\n  \"answer_2\": \"Tom Wopat; Catherine Bach\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:27",
+    "intermediate_questions": [
+      "In what television series did John Richard Schneider star?",
+      "Who starred alongside John Richard Schneider in {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a7a0d665542990783324e14",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who was born first, Joe Manganiello or Kirk Kerkorian?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Joe Manganiello born?\")\nanswer_2: str = qa_model(\"When was Kirk Kerkorian born?\")\nanswer_3: str = qa_model(\"Who was born first, Joe Manganiello (born {answer_1}) or Kirk Kerkorian (born {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Kirk Kerkorian",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1976-12-28",
+      "answer_2": "1917-06-06",
+      "answer_3": "Kirk Kerkorian"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"1976-12-28\",\n  \"answer_2\": \"1917-06-06\",\n  \"answer_3\": \"Kirk Kerkorian\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:41",
+    "intermediate_questions": [
+      "When was Joe Manganiello born?",
+      "When was Kirk Kerkorian born?",
+      "Who was born first, Joe Manganiello (born {answer_1}) or Kirk Kerkorian (born {answer_2})?"
+    ]
+  },
+  {
+    "id": "5a82411055429940e5e1a815",
+    "model": "google/gemini-2.5-flash",
+    "question": "Lee Il-hyung's first feature film was released by which company ?",
+    "dsl_string": "answer_1: str = qa_model(\"What was Lee Il-hyung's first feature film?\")\nanswer_2: str = qa_model(\"Which company released the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Showbox",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "A Violent Prosecutor",
+      "answer_2": "Showbox"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"A Violent Prosecutor\",\n  \"answer_2\": \"Showbox\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:50",
+    "intermediate_questions": [
+      "What was Lee Il-hyung's first feature film?",
+      "Which company released the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a7c7a8f55429907fabeef9c",
+    "model": "google/gemini-2.5-flash",
+    "question": "Rick Seibold has worked with what artist known for her role in \"Big Time Rush\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Which artist is known for her role in 'Big Time Rush'?\")\nanswer_2: str = qa_model(\"Has Rick Seibold worked with {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Katelyn Tarver",
+      "answer_2": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Katelyn Tarver\",\n  \"answer_2\": \"Yes\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:36:56",
+    "intermediate_questions": [
+      "Which artist is known for her role in 'Big Time Rush'?",
+      "Has Rick Seibold worked with {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a73589d55429901807dafd1",
+    "model": "google/gemini-2.5-flash",
+    "question": "Where is the band that wrote \"The Drug in Me Is You\" based in?",
+    "dsl_string": "answer_1: str = qa_model(\"Which band wrote the song 'The Drug in Me Is You'?\")\nanswer_2: str = qa_model(\"Where is the band {answer_1} based?\", answer_1=answer_1)",
+    "final_answer": "Las Vegas, Nevada",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Falling in Reverse",
+      "answer_2": "Las Vegas, Nevada"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Falling in Reverse\",\n  \"answer_2\": \"Las Vegas, Nevada\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:06",
+    "intermediate_questions": [
+      "Which band wrote the song 'The Drug in Me Is You'?",
+      "Where is the band {answer_1} based?"
+    ]
+  },
+  {
+    "id": "5add624c5542992200553adf",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who wrote and directed the film in which Adam Beach played Slipknot?",
+    "dsl_string": "answer_1: str = qa_model(\"In which film did Adam Beach play Slipknot?\")\nanswer_2: str = qa_model(\"Who wrote and directed the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "David Ayer",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Suicide Squad",
+      "answer_2": "David Ayer"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Suicide Squad\",\n  \"answer_2\": \"David Ayer\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:11",
+    "intermediate_questions": [
+      "In which film did Adam Beach play Slipknot?",
+      "Who wrote and directed the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ade14735542990dbb2f7f49",
+    "model": "google/gemini-2.5-flash",
+    "question": "Alamgir joined Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge on which popular show?",
+    "dsl_string": "answer_1: str = qa_model(\"On which popular show were Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan judges?\")\nanswer_2: str = qa_model(\"On which show did Alamgir join Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "```json\n{\n  \"answer_1\": \"Pepsi Battle of the",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Pepsi Battle of the",
+    "success": false,
+    "timestamp": "2025-11-16 08:37:18",
+    "intermediate_questions": [
+      "On which popular show were Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan judges?",
+      "On which show did Alamgir join Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge?"
+    ]
+  },
+  {
+    "id": "5ade18635542997c77aded3e",
+    "model": "google/gemini-2.5-flash",
+    "question": "What network is the reality TV Show that features American former professional baseball left fielder who played 22 seasons in Major League Baseball (MLB) with the Pittsburgh Pirates and San Francisco Giants?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the American former professional baseball left fielder who played 22 seasons in Major League Baseball (MLB) with the Pittsburgh Pirates and San Francisco Giants?\")\nanswer_2: str = qa_model(\"What reality TV show features {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What network is the reality TV show {answer_2} on?\", answer_2=answer_2)",
+    "final_answer": "ESPN",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Barry Bonds",
+      "answer_2": "Bonds on Bonds",
+      "answer_3": "ESPN"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Barry Bonds\",\n  \"answer_2\": \"Bonds on Bonds\",\n  \"answer_3\": \"ESPN\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:31",
+    "intermediate_questions": [
+      "Who is the American former professional baseball left fielder who played 22 seasons in Major League Baseball (MLB) with the Pittsburgh Pirates and San Francisco Giants?",
+      "What reality TV show features {answer_1}?",
+      "What network is the reality TV show {answer_2} on?"
+    ]
+  },
+  {
+    "id": "5a73931155429905862fe064",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the name of the Los Angeles resident who directed a 2016 American superhero film about a surgeon who learns the mystic arts after a career-ending car accident?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the 2016 American superhero film about a surgeon who learns the mystic arts after a career-ending car accident?\")\nanswer_2: str = qa_model(\"Who directed the film {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Scott Derrickson",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Doctor Strange",
+      "answer_2": "Scott Derrickson"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Doctor Strange\",\n  \"answer_2\": \"Scott Derrickson\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:41",
+    "intermediate_questions": [
+      "What is the 2016 American superhero film about a surgeon who learns the mystic arts after a career-ending car accident?",
+      "Who directed the film {answer_1}?"
+    ]
+  },
+  {
+    "id": "5adfedb755429942ec259b95",
+    "model": "google/gemini-2.5-flash",
+    "question": "Emprise Bank has branches in a city situated along what river?",
+    "dsl_string": "answer_1: str = qa_model(\"In which city is Emprise Bank headquartered?\")\nanswer_2: str = qa_model(\"What river is the city of {answer_1} situated along?\", answer_1=answer_1)",
+    "final_answer": "Arkansas River",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Wichita",
+      "answer_2": "Arkansas River"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Wichita\",\n  \"answer_2\": \"Arkansas River\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:50",
+    "intermediate_questions": [
+      "In which city is Emprise Bank headquartered?",
+      "What river is the city of {answer_1} situated along?"
+    ]
+  },
+  {
+    "id": "5ab1c5cb554299722f9b4c61",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who represents the district that Gawthorpe is in?",
+    "dsl_string": "answer_1: str = qa_model(\"In which district is Gawthorpe located?\")\nanswer_2: str = qa_model(\"Who represents the {answer_1} district?\", answer_1=answer_1)",
+    "final_answer": "Tracy Brabin",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Kirklees",
+      "answer_2": "Tracy Brabin"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Kirklees\",\n  \"answer_2\": \"Tracy Brabin\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:37:57",
+    "intermediate_questions": [
+      "In which district is Gawthorpe located?",
+      "Who represents the {answer_1} district?"
+    ]
+  },
+  {
+    "id": "5ae73a195542991e8301cbfd",
+    "model": "google/gemini-2.5-flash",
+    "question": "George Palmer Putnam, was an American publisher, author and explorer, known for his marriage to who, which American aviation pioneer and author, and was the first female aviator to fly solo across the Atlantic Ocean?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the first female aviator to fly solo across the Atlantic Ocean?\")\nanswer_2: str = qa_model(\"Who was George Palmer Putnam married to, who was also known as {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Amelia Earhart",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Amelia Earhart",
+      "answer_2": "Amelia Earhart"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Amelia Earhart\",\n  \"answer_2\": \"Amelia Earhart\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:06",
+    "intermediate_questions": [
+      "Who was the first female aviator to fly solo across the Atlantic Ocean?",
+      "Who was George Palmer Putnam married to, who was also known as {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a7a906555429941d65f26b0",
+    "model": "google/gemini-2.5-flash",
+    "question": "Emma Rose Kenney's roll in a Blue Sky Studios produced film earned how much money?",
+    "dsl_string": "answer_1: str = qa_model(\"What Blue Sky Studios produced film did Emma Rose Kenney have a role in?\")\nanswer_2: str = qa_model(\"How much money did the film {answer_1} earn?\", answer_1=answer_1)",
+    "final_answer": "$268.4 million",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Epic",
+      "answer_2": "$268.4 million"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Epic\",\n  \"answer_2\": \"$268.4 million\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:13",
+    "intermediate_questions": [
+      "What Blue Sky Studios produced film did Emma Rose Kenney have a role in?",
+      "How much money did the film {answer_1} earn?"
+    ]
+  },
+  {
+    "id": "5ab55478554299488d4d993d",
+    "model": "google/gemini-2.5-flash",
+    "question": "The President of Egypt that changed the Hamayouni Decree was born in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"Which President of Egypt changed the Hamayouni Decree?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1918",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Gamal Abdel Nasser",
+      "answer_2": "1918"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Gamal Abdel Nasser\",\n  \"answer_2\": \"1918\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:25",
+    "intermediate_questions": [
+      "Which President of Egypt changed the Hamayouni Decree?",
+      "In what year was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "5ab373d6554299233954ff53",
+    "model": "google/gemini-2.5-flash",
+    "question": "Is Lysichiton and Ageratum geus in the same family?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the family of Lysichiton?\")\nanswer_2: str = qa_model(\"What is the family of Ageratum?\")",
+    "final_answer": "Asteraceae",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Araceae",
+      "answer_2": "Asteraceae"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Araceae\",\n  \"answer_2\": \"Asteraceae\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:38",
+    "intermediate_questions": [
+      "What is the family of Lysichiton?",
+      "What is the family of Ageratum?"
+    ]
+  },
+  {
+    "id": "5adff29555429942ec259ba7",
+    "model": "google/gemini-2.5-flash",
+    "question": "A 2001 Indian epic sports-drama film starred an actor who was also know for his role in what 1999 movie?",
+    "dsl_string": "answer_1: str = qa_model(\"What is a 2001 Indian epic sports-drama film?\")\nanswer_2: str = qa_model(\"Who was the star of the film {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What 1999 movie is {answer_2} also known for?\", answer_2=answer_2)",
+    "final_answer": "Sarfarosh",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Lagaan",
+      "answer_2": "Aamir Khan",
+      "answer_3": "Sarfarosh"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Lagaan\",\n  \"answer_2\": \"Aamir Khan\",\n  \"answer_3\": \"Sarfarosh\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:46",
+    "intermediate_questions": [
+      "What is a 2001 Indian epic sports-drama film?",
+      "Who was the star of the film {answer_1}?",
+      "What 1999 movie is {answer_2} also known for?"
+    ]
+  },
+  {
+    "id": "5a7a8dab554299042af8f66a",
+    "model": "google/gemini-2.5-flash",
+    "question": "Huddersfield Giants R.L.F.C. are an English professional rugby league club from Huddersfield, West Yorkshire, the birthplace of rugby league, who play in the Super League competition, they play their home games at the Kirklees Stadium which is shared with Huddersfield Town F.C., is a multi-use sports stadium in Huddersfield in West Yorkshire, in which country?",
+    "dsl_string": "answer_1: str = qa_model(\"Where is the Kirklees Stadium located?\")\nanswer_2: str = qa_model(\"In which country is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "United Kingdom",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Huddersfield",
+      "answer_2": "United Kingdom"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Huddersfield\",\n  \"answer_2\": \"United Kingdom\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:38:56",
+    "intermediate_questions": [
+      "Where is the Kirklees Stadium located?",
+      "In which country is {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ab3020e55429976abd1bc1a",
+    "model": "google/gemini-2.5-flash",
+    "question": "Javier Mora, is a Mexican boxer in the Heavyweight division, he was defeated by Alexander Vladimirovich \"Sasha\" Povetkin, by a 5-round TKO, in which country?",
+    "dsl_string": "answer_1: str = qa_model(\"Where did the fight between Javier Mora and Alexander Povetkin take place?\")\nanswer_2: str = qa_model(\"In which country is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Russia",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Moscow",
+      "answer_2": "Russia"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Moscow\",\n  \"answer_2\": \"Russia\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:39:01",
+    "intermediate_questions": [
+      "Where did the fight between Javier Mora and Alexander Povetkin take place?",
+      "In which country is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5ae726a1554299572ea54738",
+    "model": "google/gemini-2.5-flash",
+    "question": "Dixit Dominus is a psalm setting by who, which was a German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?\")\nanswer_2: str = qa_model(\"Which psalm setting did {answer_1} compose?\", answer_1=answer_1",
+    "final_answer": "Dixit Dominus",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "George Frideric Handel",
+      "answer_2": "Dixit Dominus"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"George Frideric Handel\",\n  \"answer_2\": \"Dixit Dominus\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-11-16 08:39:08",
+    "intermediate_questions": [
+      "Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?"
+    ]
+  },
+  {
+    "id": "5a8b10c655429949d91db49c",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who is the Russian figure skater who danced with a Russian pair skater and in 1988 and 1994.",
+    "dsl_string": "answer_1: str = qa_model(\"Which Russian figure skating pair competed in both 1988 and 1994?\")\nanswer_2: str = qa_model(\"Who was the partner of the Russian pair skater in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "```json\n{\n  \"answer_1\": \"Ekaterina Gordeeva",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Ekaterina Gordeeva",
+    "success": false,
+    "timestamp": "2025-11-16 08:39:16",
+    "intermediate_questions": [
+      "Which Russian figure skating pair competed in both 1988 and 1994?",
+      "Who was the partner of the Russian pair skater in {answer_1}?"
+    ]
   }
 ]
