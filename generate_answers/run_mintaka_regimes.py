@@ -38,8 +38,8 @@ def main() -> None:
 
     with setup_model_from_args(args) as (model, launching_server):
         model_slug = make_model_slug(args.model_choice, args.model_name)
-        default_name = f"mintaka_{model_slug}_regimes_sample.jsonl"
-        default_output = REPO_ROOT / "results" / default_name
+        output_dir = ensure_results_dir(model_slug)
+        default_output = output_dir / "mintaka_regimes_full.jsonl"
         output_path = Path(args.output) if args.output else default_output
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -51,7 +51,6 @@ def main() -> None:
         else:
             print(f"Connecting to vLLM server at {args.vllm_base_url}")
 
-        output_dir = ensure_results_dir(model_slug)
         print(f"Model: {args.model_name}")
         print(f"Output file: {output_path}")
 

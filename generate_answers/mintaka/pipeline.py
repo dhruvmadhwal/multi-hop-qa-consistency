@@ -186,7 +186,7 @@ def extract_final_answer(intermediate: Dict[str, str]) -> str:
     keys = [key for key in intermediate if key.startswith("answer_") and key.split("_")[-1].isdigit()]
     if not keys:
         values = list(intermediate.values())
-        return values[-1] if values else ""
+        return str(values[-1]) if values else ""
     keys.sort(key=lambda item: int(item.split("_")[1]))
     return str(intermediate[keys[-1]])
 
@@ -556,6 +556,7 @@ class MintakaGenerationPipeline:
                 self.combined_output_path.unlink()
 
         self.regime_records: Dict[str, List[Dict[str, object]]] = {}
+        self.dataset_lookup: Dict[str, Dict[str, object]] = {}
         self._load_existing_records()
         self.processed_ids = self._load_processed_ids()
 
@@ -608,6 +609,11 @@ class MintakaGenerationPipeline:
         examples = self.config.examples or load_examples(self.config.dataset_file, self.config.limit)
         if not examples:
             raise ValueError(f"No examples found in {self.config.dataset_file}")
+        self.dataset_lookup = {
+            str(example.get("id", f"example_{idx}")): example
+            for idx, example in enumerate(examples, start=1)
+            if example.get("id") is not None
+        }
 
         processed_ids = self.processed_ids
         resume_offset = len(processed_ids)
@@ -647,13 +653,20 @@ class MintakaGenerationPipeline:
                 timestamp=timestamp,
                 intermediate_questions=intermediate_questions,
             )
-            self._write_combined_record(example, regime_payloads)
+            self._write_combined_record(
+                example,
+                regime_payloads,
+                timestamp=timestamp,
+                intermediate_questions=intermediate_questions,
+            )
 
             new_records += 1
             if new_records % self.config.checkpoint_interval == 0:
                 self._flush_regime_files()
 
         self._flush_regime_files()
+        if self.config.resume:
+            self._rebuild_regime_files_from_combined()
         if self.config.resume and new_records:
             print(f"Total records available after resume: {resume_offset + new_records}")
         return new_records
@@ -751,13 +764,22 @@ class MintakaGenerationPipeline:
                 }
             )
 
-    def _write_combined_record(self, example: Dict[str, object], regime_payloads: Dict[str, Dict[str, object]]) -> None:
+    def _write_combined_record(
+        self,
+        example: Dict[str, object],
+        regime_payloads: Dict[str, Dict[str, object]],
+        *,
+        timestamp: str,
+        intermediate_questions: List[str],
+    ) -> None:
         if not self.combined_output_path:
             return
         record = {
             "id": example.get("id"),
             "question": example.get("question"),
             "gold_answer": example.get("answer"),
+            "timestamp": timestamp,
+            "intermediate_questions": intermediate_questions,
             "regimes": regime_payloads,
         }
         with self.combined_output_path.open("a", encoding="utf-8") as f:
@@ -779,6 +801,110 @@ class MintakaGenerationPipeline:
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("w", encoding="utf-8") as f:
                 json.dump(self.regime_records[regime], f, indent=2)
+
+    def _rebuild_regime_files_from_combined(self) -> None:
+        if not self.combined_output_path or not self.combined_output_path.exists():
+            return
+        dataset_lookup = getattr(self, "dataset_lookup", {}) or {}
+        rebuilt: Dict[str, List[Dict[str, object]]] = {key: [] for key in REGIME_FILENAMES}
+
+        with self.combined_output_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                rid = str(record.get("id")) if record.get("id") is not None else None
+                if not rid:
+                    continue
+                regimes = record.get("regimes") or {}
+                dataset_entry = dataset_lookup.get(rid, {})
+                question = record.get("question") or dataset_entry.get("question", "")
+                gold = record.get("gold_answer") or dataset_entry.get("answer", "")
+                dsl_text = dataset_entry.get("dsl", "")
+                timestamp = record.get("timestamp", "")
+                intermediate_questions = record.get("intermediate_questions", [])
+                model_name = self.config.model_name
+
+                open_payload = regimes.get("open_ended")
+                if open_payload and "open_ended" in rebuilt:
+                    rebuilt["open_ended"].append(
+                        {
+                            "id": rid,
+                            "question": question,
+                            "expected_answer": gold,
+                            "answer": str(open_payload.get("answer", "")).strip(),
+                            "raw_response": open_payload.get("raw_completion", ""),
+                            "explanation": open_payload.get("explanation", ""),
+                            "model": model_name,
+                            "success": bool(open_payload.get("answer")),
+                            "timestamp": timestamp,
+                        }
+                    )
+
+                assist_payload = regimes.get("assistive")
+                if assist_payload and "assistive" in rebuilt:
+                    rebuilt["assistive"].append(
+                        {
+                            "id": rid,
+                            "question": question,
+                            "dsl_string": dsl_text,
+                            "final_answer": assist_payload.get("final_answer", ""),
+                            "explanation": assist_payload.get("explanation", ""),
+                            "intermediate_answers": assist_payload.get("intermediate_answers", {}),
+                            "raw_response": assist_payload.get("raw_completion", ""),
+                            "model": model_name,
+                            "success": bool(assist_payload.get("final_answer")),
+                            "timestamp": timestamp,
+                            "intermediate_questions": intermediate_questions,
+                            "gold_intermediate_answers": assist_payload.get("gold_intermediate_answers", []),
+                        }
+                    )
+
+                incremental_payload = regimes.get("incremental")
+                if incremental_payload and "incremental" in rebuilt:
+                    rebuilt["incremental"].append(
+                        {
+                            "id": rid,
+                            "question": question,
+                            "dsl_string": dsl_text,
+                            "final_answer": incremental_payload.get("final_answer", ""),
+                            "explanation": incremental_payload.get("explanation", ""),
+                            "intermediate_answers": incremental_payload.get("intermediate_answers", {}),
+                            "qa_chain": incremental_payload.get("qa_chain", []),
+                            "aggregation_raw": incremental_payload.get("aggregation_raw", ""),
+                            "raw_response": incremental_payload.get("aggregation_raw", ""),
+                            "model": model_name,
+                            "success": bool(incremental_payload.get("final_answer")),
+                            "timestamp": timestamp,
+                            "intermediate_questions": intermediate_questions,
+                        }
+                    )
+
+                mg_payload = regimes.get("model_generated")
+                if mg_payload and "model_generated" in rebuilt:
+                    rebuilt["model_generated"].append(
+                        {
+                            "id": rid,
+                            "question": question,
+                            "final_answer": mg_payload.get("final_answer", ""),
+                            "qa_chain": mg_payload.get("qa_chain", []),
+                            "model": model_name,
+                            "success": bool(mg_payload.get("final_answer")),
+                            "timestamp": timestamp,
+                        }
+                    )
+
+        for regime, records in rebuilt.items():
+            if not records:
+                continue
+            path = self._regime_path(regime)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("w", encoding="utf-8") as f:
+                json.dump(records, f, indent=2)
 
 
 __all__ = [

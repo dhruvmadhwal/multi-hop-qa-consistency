@@ -51,6 +51,10 @@ The former `direct` regime has been renamed to `open_ended`, and the previous `i
 
 Note: `agent/` was intentionally not moved. `vertex-express.json` is not copied and is ignored via `.gitignore`.
 
+### Vertex Gemini defaults
+
+- Raised the default `max_tokens` for `GeminiVertexModel` to 2048 (configurable via `VERTEX_MAX_TOKENS`) so Google Gemini 2.5 Pro can finish JSON replies for assistive regimes. The previous 512-token ceiling clipped many Mintaka/HotpotQA runs and surfaced `malformed_json` placeholders.
+
 ## Self-Ask full_decomposition pipeline (from `@qa-consistency`)
 
 The Self-Ask pipeline with the `full_decomposition` approach has been added under `model_generated_plan/`:
@@ -121,7 +125,7 @@ CUDA_VISIBLE_DEVICES=3 vllm serve mistralai/Mistral-7B-Instruct-v0.3 \
   --gpu-memory-utilization 0.85
 ```
 
-Once the servers are up, run the regimes sweep for each model (300 Mintaka examples):
+Once the servers are up, run the regimes sweep for each model (300 Mintaka examples). The combined JSONL now defaults to `results/generation/mintaka/<slug>/mintaka_regimes_full.jsonl`, so there’s no need to pass `--output` unless you want a custom path:
 
 ```bash
 # Llama-3.1-8B
@@ -130,8 +134,7 @@ python generate_answers/run_mintaka_regimes.py \
   --model-name meta-llama/Llama-3.1-8B-Instruct \
   --model-choice llama \
   --no-launch-vllm-server \
-  --vllm-base-url http://127.0.0.1:8000/v1 \
-  --output results/generation/mintaka/meta-llama-llama-3-1-8b-instruct/mintaka_regimes_sample.jsonl
+  --vllm-base-url http://127.0.0.1:8000/v1
 
 # Qwen3-8B
 python generate_answers/run_mintaka_regimes.py \
@@ -139,8 +142,7 @@ python generate_answers/run_mintaka_regimes.py \
   --model-name Qwen/Qwen3-8B \
   --model-choice qwen \
   --no-launch-vllm-server \
-  --vllm-base-url http://127.0.0.1:8001/v1 \
-  --output results/generation/mintaka/qwen-qwen3-8b/mintaka_regimes_sample.jsonl
+  --vllm-base-url http://127.0.0.1:8001/v1
 
 # Gemma-3-4B-IT
 python generate_answers/run_mintaka_regimes.py \
@@ -148,8 +150,7 @@ python generate_answers/run_mintaka_regimes.py \
   --model-name google/gemma-3-4b-it \
   --model-choice gemma \
   --no-launch-vllm-server \
-  --vllm-base-url http://127.0.0.1:8002/v1 \
-  --output results/generation/mintaka/google-gemma-3-4b-it/mintaka_regimes_sample.jsonl
+  --vllm-base-url http://127.0.0.1:8002/v1
 
 # Mistral-7B-Instruct
 python generate_answers/run_mintaka_regimes.py \
@@ -157,8 +158,23 @@ python generate_answers/run_mintaka_regimes.py \
   --model-name mistralai/Mistral-7B-Instruct-v0.3 \
   --model-choice mistral \
   --no-launch-vllm-server \
-  --vllm-base-url http://127.0.0.1:8003/v1 \
-  --output results/generation/mintaka/mistralai-mistral-7b-instruct-v0.3/mintaka_regimes_sample.jsonl
+  --vllm-base-url http://127.0.0.1:8003/v1
+
+**Unified workflow per model**
+
+1. **Generate or resume** (writes to `results/generation/mintaka/<slug>/`):
+   ```bash
+   python generate_answers/run_mintaka_regimes.py \
+     --model-choice <choice> \
+     --model-name <provider/model> \
+     --resume   # omit for a brand-new run
+   ```
+   `--resume` skips already-logged IDs and re-flushes the per-regime JSON files from `mintaka_regimes_full.jsonl`.
+2. **Evaluate consistency + correctness**:
+   ```bash
+   python run_mintaka_evaluations.py --model <slug> --run-correctness
+   ```
+   Consistency results land in `results/consistency/mintaka/<slug>/`, correctness in `results/correctness/mintaka/<slug>/`.
 ```
 
 Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
@@ -201,6 +217,12 @@ and `results/consistency/mintaka/<model>/mintaka_<regime_a>_vs_<regime_b>_consis
 ## HotpotQA Generation & Evaluation
 
 HotpotQA now mirrors the Mintaka tooling 1:1. Every regime, prompt, and evaluation helper lives under a parallel `hotpotqa` folder, writes to `results/**/hotpotqa/...`, and defaults to the processed DSL file at `data/processed/hotpotqa/hotpotqa_dsl.json`.
+
+Follow the same two-step flow as Mintaka:
+
+1. `python generate_answers/run_hotpotqa_regimes.py --model-choice <choice> --model-name <provider/model> --resume`
+   (combined JSONL → `results/generation/hotpotqa/<slug>/hotpotqa_regimes_full.jsonl`)
+2. `python run_hotpotqa_evaluations.py --model <slug> --run-correctness`
 
 - **Generation entrypoints**
   - Open-ended: `python generate_answers/open_ended/hotpotqa_open_ended.py`

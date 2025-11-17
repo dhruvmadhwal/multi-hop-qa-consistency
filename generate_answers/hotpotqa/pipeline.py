@@ -186,7 +186,7 @@ def extract_final_answer(intermediate: Dict[str, str]) -> str:
     keys = [key for key in intermediate if key.startswith("answer_") and key.split("_")[-1].isdigit()]
     if not keys:
         values = list(intermediate.values())
-        return values[-1] if values else ""
+        return str(values[-1]) if values else ""
     keys.sort(key=lambda item: int(item.split("_")[1]))
     return str(intermediate[keys[-1]])
 

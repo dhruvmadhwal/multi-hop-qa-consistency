@@ -243,6 +243,7 @@ class GeminiVertexModel(BaseModel):
         self.model_name = model_name
         self._request = Request()
         self.max_retries = max(1, max_retries)
+        self.default_max_tokens = int(os.environ.get("VERTEX_MAX_TOKENS", "1024"))
         location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
         project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
         if not project_id:
@@ -302,7 +303,11 @@ class GeminiVertexModel(BaseModel):
             try:
                 self._ensure_client()
                 temperature = max(0.0, kwargs.get("temperature", 0.2))
-                max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 512))
+                max_tokens = (
+                    kwargs.get("max_new_tokens")
+                    or kwargs.get("max_tokens")
+                    or self.default_max_tokens
+                )
                 messages = self._build_messages(question, kwargs)
 
                 response = self.client.chat.completions.create(
