@@ -1,9 +1,65 @@
 [
   {
+  "id": 56,
+  "question": "Benjamin Waterhouse Hawkins was commissioned to sculpt a series of life-size dinosaurs between 1852-54. In this location, one species only had its head and back built with the rest of its body submerged underwater because they didn't know what it looked like then. Where is this display located in 2024, which dinosaur species was this, and what did the rest of its body look like after all? ",
+  "answer": "Crystal Palace Park.  The dinosaur is Mosasaurus, it had a streamlined body, an elongated tail ending with a downturn supporting a two-lobed fin, and two pairs of flippers. ",
+  "dsl": "answer_1: str = qa_model(\"Where is the display of life-size dinosaurs sculpted by Benjamin Waterhouse Hawkins between 1852-54 located in 2024?\")\nanswer_2: str = qa_model(\"At the dinosaur display in {answer_1}, which species sculpted by Benjamin Waterhouse Hawkins only had its head and back built with the rest of its body submerged underwater?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"According to modern paleontology, what does the rest of the body of {answer_2} look like?\", answer_2=answer_2)\nfinal_answer: str = qa_model(\"Return the location ({answer_1}), the dinosaur species ({answer_2}), and what the rest of its body looked like ({answer_3}).\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)",
+  "success": true
+  },
+  {
+  "id": 250,
+  "question": "The Sikh empire's capital at the time of the Battle of Sobraon came under the rule of the British Crown in what year?",
+  "answer": "1858",
+  "dsl": "answer_1: str = qa_model(\"When was the Battle of Sobraon?\")\nanswer_2: str = qa_model(\"What was the capital of the Sikh Empire at the time of the {answer_1}?\", answer_1=answer_1)\nanswer_3: int = qa_model(\"In what year did {answer_2} come under the rule of the British Crown?\", answer_2=answer_2)\nfinal_answer: int = qa_model(\"In what year did {answer_2} come under the rule of the British Crown?\", answer_2=answer_2)",
+  "success": true
+  },
+  {
+  "id": 371,
+  "question": "How many years apart were the start of the Haitian and French revolutions , how many years longer did the Haitian Revolution last than the French Revolution, and how old were their respective leaders when each revolution began?",
+  "answer": "The French Revolution began 2 years before the Haitian Revolution.  The Haitian Revolution lasted 2 years longer.  Louis XVI was 34 years old when the French Revolution began and 36 when the Haitian Revolution began.",
+  "dsl": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")\nanswer_7: str = qa_model(\"On what date did the Haitian Revolution begin?\")\nanswer_8: str = qa_model(\"On what date did the French Revolution begin?\")\nanswer_9: int = qa_model(\"What is the absolute difference in years between {answer_1} and {answer_3}?\", answer_1=answer_1, answer_3=answer_3)\nanswer_10: int = qa_model(\"How many years are there between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_11: int = qa_model(\"How many years are there between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_12: int = qa_model(\"How many years longer did the Haitian Revolution last than the French Revolution, based on durations {answer_10} and {answer_11}?\", answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model(\"What is the birth date of {answer_5}?\", answer_5=answer_5)\nanswer_14: str = qa_model(\"What is the birth date of {answer_6}?\", answer_6=answer_6)\nanswer_15: int = qa_model(\"How old was a person born on {answer_13} on the date {answer_7}?\", answer_13=answer_13, answer_7=answer_7)\nanswer_16: int = qa_model(\"How old was a person born on {answer_14} on the date {answer_8}?\", answer_14=answer_14, answer_8=answer_8)\nfinal_answer: str = qa_model(\"State: (1) the number of years between the start dates ({answer_9}); (2) how many years longer the Haitian Revolution lasted than the French ({answer_12}); and (3) the ages at the start of each revolution — {answer_5}: {answer_15}, {answer_6}: {answer_16}.\", answer_9=answer_9, answer_12=answer_12, answer_5=answer_5, answer_15=answer_15, answer_6=answer_6, answer_16=answer_16)",
+  "success": true
+  },
+  {
+  "id": 462,
+  "question": "Since the turn of the 21st century, there has only been one year in which the Pulitzer Prize for Fiction has not been awarded. Among the finalists that year, one novel was published posthumously. The author of this posthumous publication is best known for a different novel published 15 years prior. The opening lines of this book later inspired a song by a band. The name of this band can be determined with the following calculation: find the age of the author on January 1 of the year the latter book was published, add four, and subtract the sum from the year this author was a Pulitzer Prize finalist. The name of this band was inspired by yet another book. What is the name of this book and its author?",
+  "answer": "On the Road by Jack Kerouac",
+  "dsl": "answer_1: int = qa_model(\"Since the turn of the 21st century, in which year was the Pulitzer Prize for Fiction not awarded?\")\nanswer_2: list[str] = qa_model(\"Who were the finalists for the Pulitzer Prize for Fiction in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which novel by the finalists {answer_2} was published posthumously?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the author of the novel {answer_3}?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What novel is {answer_4} best known for?\", answer_4=answer_4)\nanswer_6: int = qa_model(\"In what year was the novel {answer_5} published?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"What is the birth date of {answer_4}?\", answer_4=answer_4)\nanswer_8: int = qa_model(\"How old was a person born on {answer_7} on January 1, {answer_6}?\", answer_7=answer_7, answer_6=answer_6)\nanswer_9: int = qa_model(\"What is {answer_8} plus 4?\", answer_8=answer_8)\nanswer_10: int = qa_model(\"What is {answer_1} minus {answer_9}?\", answer_1=answer_1, answer_9=answer_9)\nanswer_11: str = qa_model(\"Which band has a name equal to the number {answer_10}?\", answer_10=answer_10)\nanswer_12: str = qa_model(\"What is the name of the book that inspired the name of the band {answer_11}?\", answer_11=answer_11)\nanswer_13: str = qa_model(\"Who is the author of the book {answer_12}?\", answer_12=answer_12)\nfinal_answer: str = qa_model(\"Return the name of the book ({answer_12}) and its author ({answer_13}).\", answer_12=answer_12, answer_13=answer_13)",
+  "success": true
+  },
+  {
+  "id": 627,
+  "question": "One episode title from classic Doctor Who series 12 features the name of a Pentateuch book. Can you tell me which part of this episode had the lowest viewing figures in roman numerals?",
+  "answer": "III (the answer is Genesis of the Daleks, the 3rd part had the least amount of viewers when broadcast)",
+  "dsl": "answer_1: str = qa_model(\"Which episode title from classic Doctor Who series 12 features the name of a Pentateuch book?\")\nanswer_2: dict[str, float] = qa_model(\"What were the viewing figures for each part of the Doctor Who episode {answer_1}?\", answer_1=answer_1)\nanswer_3: int = qa_model(\"Which part number in {answer_2} corresponds to the lowest viewing figure?\", answer_2=answer_2)\nfinal_answer: str = qa_model(\"What is the Roman numeral for {answer_3}?\", answer_3=answer_3)",
+  "success": true
+  },
+  {
+  "id": 664,
+  "question": "How many Red Hot Chili Peppers albums were released while Nelson Mandela was in prison?",
+  "answer": "4",
+  "dsl": "answer_1: int = qa_model(\"In what year did Nelson Mandela's imprisonment begin?\")\nanswer_2: int = qa_model(\"In what year did Nelson Mandela's imprisonment end?\")\nanswer_3: int = qa_model(\"How many Red Hot Chili Peppers albums were released between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nfinal_answer: int = qa_model(\"How many Red Hot Chili Peppers albums were released between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+  "success": true
+  },
+  {
+  "id": 695,
+  "question": "I'm a spooky tourist and I'm visiting Savannah, GA. I'm going to visit two of the most well-known cemeteries, what Cemetery in Savannah is famous for being in a book and on a book cover? What was the book? There is another old cemetery downtown I want to visit, I heard epidemic victims were buried there. What epidemic and what years did it take place? How many victims are buried there?",
+  "answer": "Bonaventure Cemetery, \"Midnight in the Garden of Good and Evil.\" Colonial Park, Yellow Fever; 1820s, estimated 700 victims.",
+  "dsl": "answer_1: str = qa_model(\"What cemetery in Savannah, GA is famous for being on a book cover?\")\nanswer_2: str = qa_model(\"What was the book that has {answer_1} on its cover?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the old cemetery in downtown Savannah, GA where epidemic victims were buried?\")\nanswer_4: str = qa_model(\"What epidemic led to victims being buried in {answer_3}?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"In what years did the {answer_4} epidemic take place in Savannah, GA?\", answer_4=answer_4)\nanswer_6: int = qa_model(\"How many victims of the {answer_4} epidemic are buried at {answer_3}?\", answer_4=answer_4, answer_3=answer_3)\nfinal_answer: str = qa_model(\"Return the famous cemetery ({answer_1}) and its book ({answer_2}); the downtown cemetery ({answer_3}); the epidemic ({answer_4}) and its years ({answer_5}); and the number of victims buried there ({answer_6}).\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3, answer_4=answer_4, answer_5=answer_5, answer_6=answer_6)",
+  "success": true
+  },
+  {
+  "id": 717,
+  "question": "Who placed 2nd and 3rd against Katharina Molitor in her World Winning Championship, and what was the difference between the final gold and silver throws, and silver and bronze throws?",
+  "answer": "Katharina Molitor - 67.69m 1.56m difference L\u00fc Huihui - 66.13m 0.34m difference Sunette Viljoen - 65.79m ",
+  "dsl": "answer_1: str = qa_model(\"In which World Championship did Katharina Molitor win the gold medal in javelin throw?\")\nanswer_2: list[str] = qa_model(\"Who placed 2nd and 3rd in the women's javelin throw at the {answer_1}?\", answer_1=answer_1)\nanswer_3: float = qa_model(\"What was the distance of Katharina Molitor's winning throw at the {answer_1}?\", answer_1=answer_1)\nanswer_4: float = qa_model(\"What was the distance of the silver medalist's throw at the {answer_1}?\", answer_1=answer_1)\nanswer_5: float = qa_model(\"What was the distance of the bronze medalist's throw at the {answer_1}?\", answer_1=answer_1)\nanswer_6: float = qa_model(\"What is the difference between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_7: float = qa_model(\"What is the difference between {answer_4} and {answer_5}?\", answer_4=answer_4, answer_5=answer_5)\nfinal_answer: str = qa_model(\"Return the names of the silver and bronze medalists ({answer_2}) and the differences between gold and silver ({answer_6}) and between silver and bronze ({answer_7}).\", answer_2=answer_2, answer_6=answer_6, answer_7=answer_7)",
+  "success": true
+  },
+  {
     "id": 540,
     "question": "Of the participants in the first round of the 2024 Yucatán Open (Doubles), which Mexican player had received two wild cards during their career prior to August 4, 2024?",
     "answer": "Alan Fernando Rubio Fierros",
-    "dsl": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucatán Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants in {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player from the list {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
+    "dsl": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucatán Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants among {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player among {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
     "success": true
   },
   {
@@ -45,14 +101,7 @@
     "id": 581,
     "question": "Among Aristotle, Alexander the Great, Socrates, and Plato, which of them taught the others? What was their order chronologically? ",
     "answer": "Socrates taught Plato and Plato taught Aristotle. Aristotle taught Alexander the Great. So, chronologically, it was Socrates, Plato, Aristotle, and finally Alexander the Great. ",
-    "dsl": "answer_1: dict[str, str] = qa_model(\"Among Aristotle, Alexander the Great, Socrates, and Plato, which of them taught the others?\")\nfinal_answer: list[str] = qa_model(\"Based on the teaching relationships in {answer_1}, what was the chronological order of these individuals?\", answer_1=answer_1)",
-    "success": true
-  },
-  {
-    "id": 250,
-    "question": "The Sikh empire's capital at the time of the Battle of Sobraon came under the rule of the British Crown in what year?",
-    "answer": "1858",
-    "dsl": "answer_1: str = qa_model(\"When was the Battle of Sobraon?\")\nanswer_2: str = qa_model(\"What was the capital of the Sikh Empire at the time of the {answer_1}?\", answer_1=answer_1)\nanswer_3: int = qa_model(\"In what year did {answer_2} come under the rule of the British Crown?\", answer_2=answer_2)",
+    "dsl": "answer_1: dict[str, str] = qa_model(\"Among Aristotle, Alexander the Great, Socrates, and Plato, which of them taught the others (key: student, value: teacher)?\")\nfinal_answer: list[str] = qa_model(\"Based on the teaching relationships in {answer_1}, what was the chronological order of these individuals? (key=student, value=teacher)\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -115,7 +164,7 @@
     "id": 185,
     "question": "What actor who starred in the People's Choice Award for Favorite Comedic Movie 1993 later became a U.S. President?",
     "answer": "The actor who starred in the People's Choice Award for Favorite Comedic Movie in 1993 who later became the 45th President of the United States, Donald Trump. ",
-    "dsl": "answer_1: str = qa_model(\"What movie won the People's Choice Award for Favorite Comedic Movie in 1993?\")\nanswer_2: list[str] = qa_model(\"Who were the actors that starred in the movie {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which actor from the list {answer_2} later became a U.S. President?\", answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"What movie won the People's Choice Award for Favorite Comedic Movie in 1993?\")\nanswer_2: list[str] = qa_model(\"Who were the actors that starred in the movie {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which actor among {answer_2} later became a U.S. President?\", answer_2=answer_2)",
     "success": true
   },
   {
@@ -157,7 +206,7 @@
     "id": 415,
     "question": "As of August 3rd, 2024, which Moose Jaw Warrior with a retired number was born on May 29, 1967?",
     "answer": "Mike Keane",
-    "dsl": "answer_1: list[str] = qa_model(\"As of August 3rd, 2024, which Moose Jaw Warriors have retired numbers?\")\nfinal_answer: str = qa_model(\"Which person from the list {answer_1} was born on May 29, 1967?\", answer_1=answer_1)",
+    "dsl": "answer_1: list[str] = qa_model(\"As of August 3rd, 2024, which Moose Jaw Warriors have retired numbers?\")\nfinal_answer: str = qa_model(\"Which person among {answer_1} was born on May 29, 1967?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -165,13 +214,6 @@
     "question": "The actress who played Aunt Rose in A Brooklyn State of Mind (1997) also starred in a mafia movie where she sang a popular Sicilian song. How many years later did her version of the song occur after the earliest recording?",
     "answer": "45 years",
     "dsl": "answer_1: str = qa_model(\"Who is the actress who played Aunt Rose in A Brooklyn State of Mind (1997)?\")\nanswer_2: str = qa_model(\"In which mafia movie did the actress {answer_1} sing a popular Sicilian song?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the popular Sicilian song sung by {answer_1} in the movie {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: int = qa_model(\"In what year was the movie {answer_2} released?\", answer_2=answer_2)\nanswer_5: int = qa_model(\"What year was the earliest recording of the song '{answer_3}'?\", answer_3=answer_3)\nfinal_answer: int = qa_model(\"How many years are there between {answer_5} and {answer_4}?\", answer_5=answer_5, answer_4=answer_4)",
-    "success": true
-  },
-  {
-    "id": 563,
-    "question": "In 1994, Linus Roache starred in Priest. Who composed the music on his next film?",
-    "answer": "Edward Shearmur",
-    "dsl": "answer_1: str = qa_model(\"What was the next film Linus Roache starred in after the 1994 film Priest?\")\nfinal_answer: str = qa_model(\"Who composed the music for the film {answer_1}?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -199,7 +241,7 @@
     "id": 522,
     "question": "What two actors starred in both The Craft and Scream in the same year?",
     "answer": "Neve Cambell and Skeet Ulrich",
-    "dsl": "answer_1: list[str] = qa_model(\"Who starred in the movie The Craft?\")\nanswer_2: list[str] = qa_model(\"Who starred in the movie Scream?\")\nfinal_answer: list[str] = qa_model(\"Which actors are common to both the list {answer_1} and the list {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: list[str] = qa_model(\"Who starred in the movie The Craft?\")\nanswer_2: list[str] = qa_model(\"Who starred in the movie Scream?\")\nfinal_answer: list[str] = qa_model(\"Which actors are common to both {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "success": true
   },
   {
@@ -378,13 +420,6 @@
     "success": true
   },
   {
-    "id": 664,
-    "question": "How many Red Hot Chili Peppers albums were released while Nelson Mandela was in prison?",
-    "answer": "4",
-    "dsl": "answer_1: int = qa_model(\"In what year did Nelson Mandela's imprisonment begin?\")\nanswer_2: int = qa_model(\"In what year did Nelson Mandela's imprisonment end?\")\nanswer_3: int = qa_model(\"How many Red Hot Chili Peppers albums were released between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "success": true
-  },
-  {
     "id": 794,
     "question": "There is a statue, Avukana Buddha, that overlooks a reservoir in Sri Lanka. The reservoir was built by a king in 460 A.D. What is the name of the king's uncle who raised him?",
     "answer": "Mahanama",
@@ -521,7 +556,7 @@
     "id": 334,
     "question": "Which female athlete achieved a \"world's best\" and a \"world record\"  for the marathon during Tony Blair's second term as British Prime Minister.",
     "answer": "Paula Radcliffe",
-    "dsl": "answer_1: str = qa_model(\"When did Tony Blair's second term as British Prime Minister begin?\")\nanswer_2: str = qa_model(\"When did Tony Blair's second term as British Prime Minister end?\")\nanswer_3: list[str] = qa_model(\"Which female athletes achieved a 'world's best' for the marathon between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: list[str] = qa_model(\"Which female athletes achieved a 'world record' for the marathon between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nfinal_answer: str = qa_model(\"Which athlete is common to both the list {answer_3} and the list {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
+    "dsl": "answer_1: str = qa_model(\"When did Tony Blair's second term as British Prime Minister begin?\")\nanswer_2: str = qa_model(\"When did Tony Blair's second term as British Prime Minister end?\")\nanswer_3: list[str] = qa_model(\"Which female athletes achieved a 'world's best' for the marathon between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: list[str] = qa_model(\"Which female athletes achieved a 'world record' for the marathon between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nfinal_answer: str = qa_model(\"Which athlete is common to both the {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
     "success": true
   },
   {
@@ -633,7 +668,7 @@
     "id": 115,
     "question": "As of August 1, 2024, which player who scored more than 10 goals in the 2022 Argentine Premier League season also played for Elche in Spain?",
     "answer": "Franco Cristaldo scored more than 10 goals that year and also played for Elche.",
-    "dsl": "answer_1: list[str] = qa_model(\"As of August 1, 2024, which players scored more than 10 goals in the 2022 Argentine Premier League season?\")\nanswer_2: list[str] = qa_model(\"As of August 1, 2024, which players have played for Elche in Spain?\")\nfinal_answer: list[str] = qa_model(\"Which players are common to both the list {answer_1} and the list {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: list[str] = qa_model(\"As of August 1, 2024, which players scored more than 10 goals in the 2022 Argentine Premier League season?\")\nanswer_2: list[str] = qa_model(\"As of August 1, 2024, which players have played for Elche in Spain?\")\nfinal_answer: list[str] = qa_model(\"Which players are common to both {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "success": true
   },
   {
@@ -654,7 +689,7 @@
     "id": 801,
     "question": "Which actor in the movie Nadja has a Golden Palm Star on the Walk of Stars in Palm Springs, California?",
     "answer": "Peter Fonda",
-    "dsl": "answer_1: list[str] = qa_model(\"Who are the actors in the movie Nadja?\")\nfinal_answer: str = qa_model(\"Which actor from the list {answer_1} has a Golden Palm Star on the Walk of Stars in Palm Springs, California?\", answer_1=answer_1)",
+    "dsl": "answer_1: list[str] = qa_model(\"Who are the actors in the movie Nadja?\")\nfinal_answer: str = qa_model(\"Which actor among {answer_1} has a Golden Palm Star on the Walk of Stars in Palm Springs, California?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -686,13 +721,6 @@
     "success": true
   },
   {
-    "id": 695,
-    "question": "I'm a spooky tourist and I'm visiting Savannah, GA. I'm going to visit two of the most well-known cemeteries, what Cemetery in Savannah is famous for being in a book and on a book cover? What was the book? There is another old cemetery downtown I want to visit, I heard epidemic victims were buried there. What epidemic and what years did it take place? How many victims are buried there?",
-    "answer": "Bonaventure Cemetery, \"Midnight in the Garden of Good and Evil.\" Colonial Park, Yellow Fever; 1820s, estimated 700 victims.",
-    "dsl": "answer_1: str = qa_model(\"What cemetery in Savannah, GA is famous for being on a book cover?\")\nanswer_2: str = qa_model(\"What was the book that has {answer_1} on its cover?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the old cemetery in downtown Savannah, GA where epidemic victims were buried?\")\nanswer_4: str = qa_model(\"What epidemic led to victims being buried in {answer_3}?\", answer_3=answer_3)",
-    "success": true
-  },
-  {
     "id": 738,
     "question": "Who wrote the first movie that Chris Columbus ever directed?",
     "answer": "David Simkins.",
@@ -717,7 +745,7 @@
     "id": 199,
     "question": "Which Lord of Montpellier had a child named Tortoseta?",
     "answer": "William VIII of Montpellier",
-    "dsl": "answer_1: list[str] = qa_model(\"Who were the Lords of Montpellier?\")\nfinal_answer: str = qa_model(\"Which of the Lords of Montpellier in the list {answer_1} had a child named Tortoseta?\", answer_1=answer_1)",
+    "dsl": "answer_1: list[str] = qa_model(\"Who were the Lords of Montpellier?\")\nfinal_answer: str = qa_model(\"Which of the Lords of Montpellier among {answer_1} had a child named Tortoseta?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -780,7 +808,7 @@
     "id": 271,
     "question": "Which family duo both made an appearance at the 2017 Billboard Music Awards and starred together on a Disney Channel Original Series?",
     "answer": "Miley Cyrus and Billy Ray Cyrus",
-    "dsl": "answer_1: list[str] = qa_model(\"Which family duos made an appearance at the 2017 Billboard Music Awards?\")\nanswer_2: list[str] = qa_model(\"Which family duos starred together on a Disney Channel Original Series?\")\nfinal_answer: str = qa_model(\"Which family duo is common to both the list {answer_1} and the list {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: list[str] = qa_model(\"Which family duos made an appearance at the 2017 Billboard Music Awards?\")\nanswer_2: list[str] = qa_model(\"Which family duos starred together on a Disney Channel Original Series?\")\nfinal_answer: str = qa_model(\"Which family duo is common to both {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "success": true
   },
   {
@@ -788,13 +816,6 @@
     "question": "If you subtract the year that William McCrary \"Billy\" Ray II was born from the year Obama was first sworn in as President to the United States and multiply it by the number of administrative regions in France as of January 1, 2024, what number would you get?",
     "answer": "828",
     "dsl": "answer_1: int = qa_model(\"In what year was William McCrary 'Billy' Ray II born?\")\nanswer_2: int = qa_model(\"In what year was Barack Obama first sworn in as President of the United States?\")\nanswer_3: int = qa_model(\"As of January 1, 2024, how many administrative regions are there in France?\")\nfinal_answer: int = qa_model(\"What is the result of subtracting {answer_1} from {answer_2} and then multiplying by {answer_3}?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)",
-    "success": true
-  },
-  {
-    "id": 371,
-    "question": "How many years apart were the start of the Haitian and French revolutions , how many years longer did the Haitian Revolution last than the French Revolution, and how old were their respective leaders when each revolution began?",
-    "answer": "The French Revolution began 2 years before the Haitian Revolution.  The Haitian Revolution lasted 2 years longer.  Louis XVI was 34 years old when the French Revolution began and 36 when the Haitian Revolution began.",
-    "dsl": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")",
     "success": true
   },
   {
@@ -1057,13 +1078,6 @@
     "success": true
   },
   {
-    "id": 627,
-    "question": "One episode title from classic Doctor Who series 12 features the name of a Pentateuch book. Can you tell me which part of this episode had the lowest viewing figures in roman numerals?",
-    "answer": "III (the answer is Genesis of the Daleks, the 3rd part had the least amount of viewers when broadcast)",
-    "dsl": "answer_1: str = qa_model(\"Which episode title from classic Doctor Who series 12 features the name of a Pentateuch book?\")\nanswer_2: dict[str, float] = qa_model(\"What were the viewing figures for each part of the Doctor Who episode {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which part in {answer_2} corresponds to the lowest viewing figure?\", answer_2=answer_2)\nanswer_4: float = qa_model(\"What is the",
-    "success": true
-  },
-  {
     "id": 573,
     "question": "As of August 3, 2024, what is the main specialization of the hospital designed by Vasco Morais Palmeiro Regaleira that is located in the civil parish where the Monteiro-Mor Palace resides?",
     "answer": "Pulmonary medicine",
@@ -1165,7 +1179,7 @@
     "id": 259,
     "question": "American author Joan Didion's second fiction novel has a film adaptation. The director of this film is the uncle of a famous pop singer This pop singer once famously sang a song with lyrics describing a combustible-containing device. This song received nominations for Best Pop Solo Performance and Record of the Year at the 54th Annual Grammy Awards. This song was inspired by another book. What is the name of the song and the book that inspired it?",
     "answer": "Firework by Katy Perry was inspired by \"On the Road\" by Jack Kerouac ",
-    "dsl": "answer_1: str = qa_model(\"What is American author Joan Didion's second fiction novel?\")\nanswer_2: str = qa_model(\"Who is the director of the film adaptation of the novel '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the famous pop singer niece or nephew of director {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which song by {answer_3} with lyrics describing a combustible-containing device was nominated for Best Pop Solo Performance and Record of the Year at the 54th Annual Grammy Awards?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the name of the book that inspired the song '{answer_4}'?\", answer_4=answer_4)\nfinal_answer: list[str] = qa_model(\"What are the names of the song '{answer_4}' and the book '{answer_5}'?\", answer_4=answer_4, answer_5=answer_5)",
+    "dsl": "answer_1: str = qa_model(\"What is American author Joan Didion's second fiction novel?\")\nanswer_2: str = qa_model(\"Who is the director of the film adaptation of the novel '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the famous pop singer niece or nephew of director {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which song by {answer_3} with lyrics describing a combustible-containing device was nominated for Best Pop Solo Performance and Record of the Year at the 54th Annual Grammy Awards?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the name of the book that inspired the song '{answer_4}'?\", answer_4=answer_4)\nfinal_answer: list[str] = qa_model(\"Return the song '{answer_4}' and the book '{answer_5}'?\", answer_4=answer_4, answer_5=answer_5)",
     "success": true
   },
   {
@@ -1190,17 +1204,10 @@
     "success": true
   },
   {
-    "id": 717,
-    "question": "Who placed 2nd and 3rd against Katharina Molitor in her World Winning Championship, and what was the difference between the final gold and silver throws, and silver and bronze throws?",
-    "answer": "Katharina Molitor - 67.69m 1.56m difference Lü Huihui - 66.13m 0.34m difference Sunette Viljoen - 65.79m ",
-    "dsl": "answer_1: str = qa_model(\"In which World Championship did Katharina Molitor win the gold medal in javelin throw?\")\nanswer_2: list[str] = qa_model(\"Who placed 2nd and 3rd in the women's javelin throw at the {answer_1}?\", answer_1=answer_1)\nanswer_3: float = qa_model(\"What was the distance of Katharina Molitor's winning throw at the {answer_1}?\", answer_1=answer_1)\nanswer_4",
-    "success": true
-  },
-  {
     "id": 666,
     "question": "Who starred in a movie about the subject of a song on the compilation album \"Friends and Relatives,\" and also played themselves on an episode of \"Friends\"?",
     "answer": "Isabella Rossellini",
-    "dsl": "answer_1: list[str] = qa_model(\"Who starred in a movie about the subject of a song on the compilation album 'Friends and Relatives'?\")\nfinal_answer: str = qa_model(\"Which actor from the list {answer_1} also played themselves on an episode of 'Friends'?\", answer_1=answer_1)",
+    "dsl": "answer_1: list[str] = qa_model(\"Who starred in a movie about the subject of a song on the compilation album 'Friends and Relatives'?\")\nfinal_answer: str = qa_model(\"Which actor among {answer_1} also played themselves on an episode of 'Friends'?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -1470,13 +1477,6 @@
     "success": true
   },
   {
-    "id": 462,
-    "question": "Since the turn of the 21st century, there has only been one year in which the Pulitzer Prize for Fiction has not been awarded. Among the finalists that year, one novel was published posthumously. The author of this posthumous publication is best known for a different novel published 15 years prior. The opening lines of this book later inspired a song by a band. The name of this band can be determined with the following calculation: find the age of the author on January 1 of the year the latter book was published, add four, and subtract the sum from the year this author was a Pulitzer Prize finalist. The name of this band was inspired by yet another book. What is the name of this book and its author?",
-    "answer": "On the Road by Jack Kerouac",
-    "dsl": "answer_1: int = qa_model(\"Since the turn of the 21st century, in which year was the Pulitzer Prize for Fiction not awarded?\")\nanswer_2: list[str] = qa_model(\"Who were the finalists for the Pulitzer Prize for Fiction in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which novel by the finalists {answer_2} was published posthumously?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is the",
-    "success": true
-  },
-  {
     "id": 817,
     "question": "I grew up in a village on Long Island in the Town of Oyster Bay. The name of this town is made up of two words, the first starts with the letter \"S\" and the second with the letter \"C.\"  I went to a public elementary school in this village in the year 1999. What was the name of my school? ",
     "answer": "Sea Cliff Elementary School",
@@ -1599,7 +1599,7 @@
     "id": 769,
     "question": "What teammates were inducted into the college football hall of fame who played the same year as the first Native American to get a gold medal in the Olympics for the United States?",
     "answer": " Gus Welch, and William \"Lone Star\" Dietz.",
-    "dsl": "answer_1: str = qa_model(\"Who was the first Native American to get a gold medal in the Olympics for the United States?\")\nanswer_2: int = qa_model(\"In what year did {answer_1} win his first Olympic gold medal?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Who were the college football teammates of {answer_1} in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nfinal_answer: list[str] = qa_model(\"Which of the teammates from the list {answer_3} were inducted into the College Football Hall of Fame?\", answer_3=answer_3)",
+    "dsl": "answer_1: str = qa_model(\"Who was the first Native American to get a gold medal in the Olympics for the United States?\")\nanswer_2: int = qa_model(\"In what year did {answer_1} win his first Olympic gold medal?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Who were the college football teammates of {answer_1} in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nfinal_answer: list[str] = qa_model(\"Which of the teammates among {answer_3} were inducted into the College Football Hall of Fame?\", answer_3=answer_3)",
     "success": true
   },
   {
@@ -1627,7 +1627,7 @@
     "id": 667,
     "question": "In 1966, the Lower Klamath National Wildlife Refuge became part of the U.S. National Register of Historic Places (NRHP). What is another natural site with water added during that year, also located in California?",
     "answer": "Lake Merritt",
-    "dsl": "answer_1: list[str] = qa_model(\"What natural sites with water in California were added to the U.S. National Register of Historic Places (NRHP) in 1966?\")\nfinal_answer: str = qa_model(\"Which site from the list {answer_1} is not the Lower Klamath National Wildlife Refuge?\", answer_1=answer_1)",
+    "dsl": "answer_1: list[str] = qa_model(\"What natural sites with water in California were added to the U.S. National Register of Historic Places (NRHP) in 1966?\")\nfinal_answer: str = qa_model(\"Which site from {answer_1} is not the Lower Klamath National Wildlife Refuge?\", answer_1=answer_1)",
     "success": true
   },
   {
@@ -2068,7 +2068,7 @@
     "id": 226,
     "question": "Who were the first two women who won the Nobel Prize, in any category, who were also mothers?",
     "answer": "Marie Curie and Grazia Deledda",
-    "dsl": "answer_1: list[str] = qa_model(\"List all female Nobel Prize winners in chronological order of their win.\")\nanswer_2: list[str] = qa_model(\"Which of the women in the list {answer_1} were also mothers?\", answer_1=answer_1)\nfinal_answer: list[str] = qa_model(\"Who are the first two women in the list {answer_2}?\", answer_2=answer_2)",
+    "dsl": "answer_1: list[str] = qa_model(\"List all female Nobel Prize winners in chronological order of their win.\")\nanswer_2: list[str] = qa_model(\"Which of the women among {answer_1} were also mothers (return the names in the same order)?\", answer_1=answer_1)\nfinal_answer: list[str] = qa_model(\"Who are the first two women in the list {answer_2}?\", answer_2=answer_2)",
     "success": true
   },
   {

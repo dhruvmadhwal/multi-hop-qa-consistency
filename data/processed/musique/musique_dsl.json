@@ -3083,7 +3083,7 @@
   {
     "id": "2hop__70338_160040",
     "question": "Who is the guy defending this stuff from the book from which by the skin of your teeth originated?",
-    "dsl": "answer_1: str = qa_model(\"From which book does the phrase 'by the skin of your teeth' originate?\")\nfinal_answer: str = qa_model(\"Who is the guy defending this stuff from the {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"From which book does the phrase 'by the skin of your teeth' originate?\")\nanswer_2: str = qa_model(\"Who is the guy defending this stuff from the {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "where did by the skin of your teeth come from",
       "Who is the guy defending this stuff from the #1 ?"
@@ -3097,7 +3097,7 @@
   {
     "id": "2hop__135652_669373",
     "question": "Who is the employer of the physicist who Mach number is named after?",
-    "dsl": "answer_1: str = qa_model(\"Who is the Mach number named after?\")\nfinal_answer: str = qa_model(\"Who was the employer of {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who is the Mach number named after?\")\nanswer_2: str = qa_model(\"Who was the employer of {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "What is Mach number named after?",
       "#1 >> employer"
@@ -3111,7 +3111,7 @@
   {
     "id": "2hop__87580_7298",
     "question": "Along with the person who played Andy's brother in The Office, what notable pop artist started his career in adult contemporary radio?",
-    "dsl": "answer_1: str = qa_model(\"Who played Andy's brother in The Office?\")\nanswer_2: str = qa_model(\"Which notable pop artist started his career in adult contemporary radio?\")\nfinal_answer: list[str] = concatenate_items(answer_1, answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Who played Andy's brother in The Office?\")\nanswer_2: str = qa_model(\"Which notable pop artist started his career in adult contemporary radio?\")\nanswer_3: list[str] = concatenate_items(answer_1, answer_2)",
     "intermediate_questions": [
       "who played andy's brother in the office",
       "Along with #1 , what notable pop artist started out his career on adult contemporary radio?"
@@ -3125,7 +3125,7 @@
   {
     "id": "2hop__283298_22402",
     "question": "How many students attend the university employing Marie Theres Fögen?",
-    "dsl": "answer_1: str = qa_model(\"Which university employed Marie Theres Fögen?\")\nfinal_answer: int = qa_model(\"How many students attend {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Which university employed Marie Theres Fögen?\")\nanswer_2: int = qa_model(\"How many students attend {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Marie Theres Fögen >> employer",
       "How many students attend #1 ?"
@@ -3139,7 +3139,7 @@
   {
     "id": "2hop__96410_47902",
     "question": "Who is the actor who plays the title character in The Bourne Betrayal?",
-    "dsl": "answer_1: str = qa_model(\"Who is the title character in The Bourne Betrayal?\")\nfinal_answer: str = qa_model(\"Which actor plays the character {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who is the title character in The Bourne Betrayal?\")\nanswer_2: str = qa_model(\"Which actor plays the character {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "The The Bourne Betrayal has what character?",
       "who is the actor who plays #1"
@@ -3153,7 +3153,7 @@
   {
     "id": "2hop__72686_83769",
     "question": "Who did the actor who played Batman in the new Justice League play in Dazed and Confused?",
-    "dsl": "answer_1: str = qa_model(\"Who played Batman in the new Justice League movie?\")\nfinal_answer: str = qa_model(\"What character did {answer_1} play in Dazed and Confused?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who played Batman in the new Justice League movie?\")\nanswer_2: str = qa_model(\"What character did {answer_1} play in Dazed and Confused?\", answer_1=answer_1)",
     "intermediate_questions": [
       "who plays batman in the new justice league",
       "who did #1 play in dazed and confused"
@@ -3167,7 +3167,7 @@
   {
     "id": "2hop__57543_158262",
     "question": "When did the famous leader of the Confederate Military end his fight in the Mexican-American war?",
-    "dsl": "answer_1: str = qa_model(\"Who was the famous leader of the Confederate Military?\")\nfinal_answer: str = qa_model(\"When did {answer_1} end his fight in the Mexican-American war?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who was the famous leader of the Confederate Military?\")\nanswer_2: str = qa_model(\"When did {answer_1} end his fight in the Mexican-American war?\", answer_1=answer_1)",
     "intermediate_questions": [
       "who was the famous leader of the confederate military",
       "When did #1 end his fight in the Mexican-American war?"
@@ -3181,7 +3181,7 @@
   {
     "id": "4hop1__636860_49925_13759_736921",
     "question": "The German priest, who wanted Abraham Shimonaya's religious denomination to reform, preached a sermon on Marian devotion soon before his death in which German state?",
-    "dsl": "answer_1: str = qa_model(\"Which German priest wanted Abraham Shimonaya's religious denomination to reform?\")\nfinal_answer: str = qa_model(\"In which German state did {answer_1} die, soon after preaching a sermon on Marian devotion?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Which German priest wanted Abraham Shimonaya's religious denomination to reform?\")\nanswer_2: str = qa_model(\"In which German state did {answer_1} die, soon after preaching a sermon on Marian devotion?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Abraham Shimonaya >> religion",
       "who wanted #1 to reform and address",
@@ -3199,7 +3199,7 @@
   {
     "id": "2hop__613959_135844",
     "question": "Who is the city that AvtoVAZ's headquarters is located in named after?",
-    "dsl": "answer_1: str = qa_model(\"In which city are the headquarters of AvtoVAZ located?\")\nfinal_answer: str = qa_model(\"Who is the city {answer_1} named after?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"In which city are the headquarters of AvtoVAZ located?\")\nanswer_2: str = qa_model(\"Who is the city {answer_1} named after?\", answer_1=answer_1)",
     "intermediate_questions": [
       "AvtoVAZ >> headquarters location",
       "Whom is #1 named after?"
@@ -3213,7 +3213,7 @@
   {
     "id": "2hop__73615_42173",
     "question": "When was the company that abolished the dual system of government in Bengal established?",
-    "dsl": "answer_1: str = qa_model(\"Which company abolished the dual system of government in Bengal?\")\nfinal_answer: int = qa_model(\"When was the company {answer_1} established?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Which company abolished the dual system of government in Bengal?\")\nanswer_2: int = qa_model(\"When was the company {answer_1} established?\", answer_1=answer_1)",
     "intermediate_questions": [
       "who abolished the dual system of government in bengal",
       "When was #1 established?"
@@ -3227,7 +3227,7 @@
   {
     "id": "2hop__496792_392646",
     "question": "A participant of the Battle of Brechin is an instance of?",
-    "dsl": "answer_1: str = qa_model(\"Who was a participant in the Battle of Brechin?\")\nfinal_answer: str = qa_model(\"{answer_1} is an instance of what?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who was a participant in the Battle of Brechin?\")\nanswer_2: str = qa_model(\"{answer_1} is an instance of what?\", answer_1=answer_1)",
     "intermediate_questions": [
       "Battle of Brechin >> participant",
       "#1 >> instance of"
@@ -3241,7 +3241,7 @@
   {
     "id": "3hop2__43892_23308_28343",
     "question": "When did the troops of the country blamed for the stagnation and failure of the Tripartite discussion leave the country that receives the most U.S. foreign aid?",
-    "dsl": "answer_1: str = qa_model(\"Which country was blamed for the stagnation and failure of the Tripartite discussion?\")\nanswer_2: str = qa_model(\"Which country receives the most U.S. foreign aid?\")\nfinal_answer: str = qa_model(\"When did the troops of {answer_1} leave {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "dsl": "answer_1: str = qa_model(\"Which country was blamed for the stagnation and failure of the Tripartite discussion?\")\nanswer_2: str = qa_model(\"Which country receives the most U.S. foreign aid?\")\nanswer_3: str = qa_model(\"When did the troops of {answer_1} leave {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "intermediate_questions": [
       "who do we give the most foreign aid to",
       "Which country is blamed for the Tripartite discussion to stagnate and fail?",
@@ -3257,7 +3257,7 @@
   {
     "id": "2hop__123104_77615",
     "question": "When did the military instruction start in the university that Paulo Manalo attended?",
-    "dsl": "answer_1: str = qa_model(\"What university did Paulo Manalo attend?\")\nfinal_answer: str = qa_model(\"When did military instruction start in {answer_1}?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"What university did Paulo Manalo attend?\")\nanswer_2: str = qa_model(\"When did military instruction start in {answer_1}?\", answer_1=answer_1)",
     "intermediate_questions": [
       "What university did Paolo Manalo attend?",
       "when did the military instruction start in #1"
@@ -3271,7 +3271,7 @@
   {
     "id": "2hop__734582_71302",
     "question": "Who is played by the director of The Good Shepherd in The Godfather?",
-    "dsl": "answer_1: str = qa_model(\"Who is the director of The Good Shepherd?\")\nfinal_answer: str = qa_model(\"What character did {answer_1} play in The Godfather?\", answer_1=answer_1)",
+    "dsl": "answer_1: str = qa_model(\"Who is the director of The Good Shepherd?\")\nanswer_2: str = qa_model(\"What character did {answer_1} play in The Godfather?\", answer_1=answer_1)",
     "intermediate_questions": [
       "The Good Shepherd >> director",
       "who does #1 play in the godfather"
