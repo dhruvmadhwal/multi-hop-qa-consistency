@@ -313,6 +313,50 @@ DSL conversion for Mintaka (if re-generating):
 python createDsl/convert_mintaka_to_dsl.py
 ```
 
+## CRAG Generation & Evaluation
+
+CRAG now follows the exact same structure as Mintaka/HotpotQA:
+
+- Processed DSL file: `data/processed/crag/crag_dsl.json`
+- Generation outputs: `results/generation/crag/<model_slug>/crag_<regime>.json`
+- Evaluation outputs:
+  - Consistency → `results/consistency/crag/<model_slug>/crag_<regime>_vs_open_ended_consistency.json`
+  - Correctness → `results/correctness/crag/<model_slug>/crag_<regime>_correctness.json`
+
+**Run all regimes with one command**
+
+```bash
+python generate_answers/run_crag_regimes.py \
+  --model-choice qwen3-8b \
+  --model-name Qwen/Qwen3-8B \
+  --limit 300 \
+  --resume
+```
+
+This writes the combined JSONL file (`crag_regimes_full.jsonl`) plus each `crag_<regime>.json` shard under `results/generation/crag/<slug>/`.
+
+**Per-regime entrypoints (mirror Mintaka/HotpotQA)**
+
+- Open-ended: `python generate_answers/open_ended/crag_open_ended.py`
+- Assistive DSL executor: `python generate_answers/assistive/crag_assistive.py`
+- Sequential/incremental: `python generate_answers/sequential/crag_sequential.py`
+- Self-Ask / model-generated plan: `python generate_answers/model_generated_plan/crag_model_generated.py`
+
+All scripts accept the same `--model-choice/--model-name/--dataset-file/--limit` flags exposed by `generate_answers/crag/cli.py`.
+
+**Evaluations**
+
+- Consistency vs open-ended: `python consistency_evaluation/run_crag_consistency.py --model <slug>`
+- Correctness across regimes: `python correctness_evaluation/run_crag_correctness.py --model <slug>`
+- One-shot helper (run both):  
+  `python run_crag_evaluations.py --model <slug> --run-correctness`
+
+Prompts live in three places for easy editing later on:
+
+- Generation regimes: `prompts/crag/`
+- Consistency rubric + few-shots: `prompts/consistency/crag/`
+- Correctness rubric + few-shots: `prompts/correctness/crag/`
+
 ## Notes
 
 - `vertex-express.json` is intentionally git-ignored in this repository.
