@@ -1,0 +1,253 @@
+"""CLI for building consistency/correctness summary tables."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional
+
+import pandas as pd
+
+from .summary_utils import compute_analysis_tables
+
+
+def _format_float(value: Optional[float], decimals: int = 3) -> str:
+    if value is None or pd.isna(value):
+        return "—"
+    return f"{float(value):.{decimals}f}"
+
+
+def _format_value(value) -> str:
+    if value is None or pd.isna(value):
+        return "—"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def _prepare_table(
+    df: pd.DataFrame,
+    columns: Optional[List[str]] = None,
+    float_cols: Optional[Iterable[str]] = None,
+) -> pd.DataFrame:
+    if df.empty:
+        return pd.DataFrame(columns=columns or [])
+    display = df.copy()
+    if columns:
+        valid_cols = [col for col in columns if col in display.columns]
+        display = display[valid_cols]
+    if float_cols:
+        for col in float_cols:
+            if col in display.columns:
+                display[col] = display[col].apply(lambda val: _format_float(val))
+    for col in display.columns:
+        display[col] = display[col].apply(_format_value)
+    return display
+
+
+def _dataframe_to_markdown(df: pd.DataFrame) -> str:
+    if df.empty:
+        return "_No data available._"
+    headers = list(df.columns)
+    lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
+    for _, row in df.iterrows():
+        values = [str(row[col]) for col in headers]
+        lines.append("| " + " | ".join(values) + " |")
+    return "\n".join(lines)
+
+
+def _build_raw_consistency_table(consistency_df: pd.DataFrame) -> pd.DataFrame:
+    if consistency_df.empty:
+        return pd.DataFrame(columns=[
+            "dataset",
+            "model",
+            "regime",
+            "comparisons",
+            "equivalent",
+            "non_equivalent",
+            "equivalence_rate",
+        ])
+    subset = consistency_df.copy()
+    mask = (subset["regime_a"] == "open_ended") | (subset["regime_b"] == "open_ended")
+    subset = subset[mask].copy()
+    if subset.empty:
+        return subset
+    def pick_regime(row):
+        if row["regime_a"] == "open_ended":
+            return row["regime_b"]
+        if row["regime_b"] == "open_ended":
+            return row["regime_a"]
+        return row["regime_a"]
+
+    subset["regime"] = subset.apply(pick_regime, axis=1)
+    columns = [
+        "dataset",
+        "model",
+        "regime",
+        "comparisons",
+        "equivalent",
+        "non_equivalent",
+        "equivalence_rate",
+    ]
+    subset = subset[columns].sort_values(["dataset", "model", "regime"])
+    return subset
+
+
+def _build_raw_correctness_table(correctness_df: pd.DataFrame) -> pd.DataFrame:
+    if correctness_df.empty:
+        return pd.DataFrame(columns=[
+            "dataset",
+            "model",
+            "regime",
+            "evaluated",
+            "correct",
+            "incorrect",
+            "not_meaningful",
+            "accuracy",
+        ])
+    return correctness_df.sort_values(["dataset", "model", "regime"])
+
+
+def _build_rq1_summary_text(rq1_df: pd.DataFrame) -> List[str]:
+    if rq1_df.empty:
+        return ["No paired correctness vs open-ended regimes detected."]
+    lines: List[str] = []
+    for dataset in sorted(rq1_df["dataset"].unique()):
+        section = rq1_df[rq1_df["dataset"] == dataset]
+        parts: List[str] = []
+        for regime in ["assistive", "incremental", "model_generated"]:
+            row = section[section["regime"] == regime]
+            if row.empty:
+                continue
+            value = row.iloc[0]["delta_vs_open"]
+            parts.append(f"{regime}: {_format_float(value)} Δ accuracy")
+        if parts:
+            lines.append(f"- {dataset}: " + "; ".join(parts))
+    return lines if lines else ["No comparable regimes available."]
+
+
+def _compute_correlation(data: pd.DataFrame) -> Dict[str, str]:
+    def corr_value(frame: pd.DataFrame) -> Optional[float]:
+        subset = frame.dropna(subset=["accuracy", "equivalence_rate"])
+        if len(subset) < 2:
+            return None
+        return subset["accuracy"].corr(subset["equivalence_rate"])
+
+    overall = corr_value(data)
+    details = {"overall": _format_float(overall) if overall is not None else "—"}
+    for dataset in sorted(data["dataset"].unique()):
+        dataset_corr = corr_value(data[data["dataset"] == dataset])
+        details[dataset] = _format_float(dataset_corr) if dataset_corr is not None else "—"
+    return details
+
+
+def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
+    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S %Z")
+    lines: List[str] = [
+        "# Consistency and Correctness Evaluation Summary",
+        "",
+        "_Auto-generated by `analysis/run_analysis.py`. Do not edit by hand._",
+        f"_Generated on {timestamp}._",
+        "",
+    ]
+
+    raw_consistency = _prepare_table(
+        _build_raw_consistency_table(tables["consistency_raw"]),
+        float_cols=["equivalence_rate"],
+    )
+    raw_correctness = _prepare_table(
+        _build_raw_correctness_table(tables["correctness_raw"]),
+        float_cols=["accuracy"],
+    )
+
+    sections = [
+        ("Raw consistency vs open-ended", raw_consistency),
+        ("Raw correctness vs DSL gold", raw_correctness),
+        ("Consistency aggregated by dataset", _prepare_table(tables["consistency_by_dataset"], float_cols=["equivalence_rate"])),
+        ("Consistency aggregated by model", _prepare_table(tables["consistency_by_model"], float_cols=["equivalence_rate"])),
+        ("Correctness aggregated by dataset", _prepare_table(tables["correctness_by_dataset"], float_cols=["accuracy"])),
+        ("Correctness aggregated by model", _prepare_table(tables["correctness_by_model"], float_cols=["accuracy"])),
+        ("Model-generated plan steps per setup", _prepare_table(
+            tables["model_generated_steps"],
+            float_cols=["avg_steps", "median_steps"],
+        )),
+    ]
+
+    for title, df in sections:
+        lines.append(f"## {title}")
+        lines.append("")
+        lines.append(_dataframe_to_markdown(df))
+        lines.append("")
+
+    # RQ1
+    rq1_model = _prepare_table(
+        tables["rq1_deltas"],
+        float_cols=["accuracy", "open_ended_accuracy", "delta_vs_open"],
+    )
+    rq1_dataset = _prepare_table(
+        tables["rq1_by_dataset"],
+        float_cols=["accuracy", "open_ended_accuracy", "delta_vs_open"],
+    )
+    lines.append("## Research Question 1 — Do structured regimes beat open-ended?")
+    lines.append("")
+    lines.append("### Per model deltas")
+    lines.append(_dataframe_to_markdown(rq1_model))
+    lines.append("")
+    lines.append("### Aggregate deltas by dataset")
+    lines.append(_dataframe_to_markdown(rq1_dataset))
+    lines.append("")
+    lines.append("Key takeaways:")
+    lines.extend(_build_rq1_summary_text(tables["rq1_by_dataset"]))
+    lines.append("")
+
+    # RQ2
+    rq2_model = _prepare_table(
+        tables["consistency_vs_accuracy"],
+        float_cols=["accuracy", "equivalence_rate"],
+    )
+    rq2_dataset = _prepare_table(
+        tables["consistency_vs_accuracy_by_dataset"],
+        float_cols=["accuracy", "equivalence_rate"],
+    )
+    lines.append("## Research Question 2 — Does consistency signal correctness?")
+    lines.append("")
+    lines.append("### Per setup consistency vs accuracy")
+    lines.append(_dataframe_to_markdown(rq2_model))
+    lines.append("")
+    lines.append("### Aggregate view by dataset")
+    lines.append(_dataframe_to_markdown(rq2_dataset))
+    lines.append("")
+    corr_details = _compute_correlation(tables["consistency_vs_accuracy"])
+    lines.append("Correlation (Pearson r) between equivalence rate and accuracy:")
+    for label, value in corr_details.items():
+        lines.append(f"- {label}: {value}")
+
+    return "\n".join(lines).strip() + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build evaluation summary tables.")
+    parser.add_argument(
+        "--results-dir",
+        type=Path,
+        default=Path("results"),
+        help="Directory containing evaluation outputs.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("results/evaluation_summary.md"),
+        help="Path to the Markdown file to write.",
+    )
+    args = parser.parse_args()
+
+    tables = compute_analysis_tables(args.results_dir)
+    markdown = build_markdown(tables)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(markdown, encoding="utf-8")
+    print(f"Wrote summary to {args.output}")
+
+
+if __name__ == "__main__":
+    main()

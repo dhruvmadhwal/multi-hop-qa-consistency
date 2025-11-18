@@ -1,0 +1,445 @@
+"""Utilities for computing aggregate QA evaluation statistics."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Dict, Iterable, Iterator, List, Optional, Tuple
+
+import pandas as pd
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_ROOT = REPO_ROOT / "results"
+
+REGIME_ALIASES = {
+    "sequential": "incremental",
+    "self_ask": "incremental",
+    "selfask": "incremental",
+    "model_generated_plan": "model_generated",
+    "model_generated_plan_v2": "model_generated",
+    "modelgenerated": "model_generated",
+    "model_generated_plan_dsl": "model_generated",
+    "model_generated_plan_samples": "model_generated",
+    "assist": "assistive",
+    "openended": "open_ended",
+    "open-ended": "open_ended",
+    "openended_generation": "open_ended",
+}
+
+
+def canonicalize_regime(name: Optional[str]) -> Optional[str]:
+    if not name:
+        return None
+    slug = name.strip().lower()
+    slug = slug.replace("-", "_").replace(" ", "_")
+    while "__" in slug:
+        slug = slug.replace("__", "_")
+    slug = slug.strip("_")
+    return REGIME_ALIASES.get(slug, slug)
+
+
+def _safe_load_json(path: Path) -> Optional[dict]:
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _iter_dataset_model_dirs(base_dir: Path) -> Iterator[Tuple[str, str, Path]]:
+    if not base_dir.exists():
+        return iter(())
+    for dataset_dir in sorted([d for d in base_dir.iterdir() if d.is_dir()]):
+        dataset = dataset_dir.name
+        for model_dir in sorted([m for m in dataset_dir.iterdir() if m.is_dir()]):
+            yield dataset, model_dir.name, model_dir
+
+
+def _extract_regime_from_generation_file(path: Path, dataset: str) -> Optional[str]:
+    stem = path.stem
+    if stem.endswith("_legacy"):
+        return None
+    if stem.endswith("_full") or "regimes_full" in stem:
+        return None
+    prefix = f"{dataset}_"
+    if stem.startswith(prefix):
+        stem = stem[len(prefix) :]
+    elif stem.startswith("regimes_"):
+        return None
+    return canonicalize_regime(stem)
+
+
+def _extract_regime_from_correctness_file(path: Path, dataset: str) -> Optional[str]:
+    stem = path.stem
+    if stem.endswith("_summary"):
+        return None
+    suffix = "_correctness"
+    if stem.endswith(suffix):
+        stem = stem[: -len(suffix)]
+    prefix = f"{dataset}_"
+    if stem.startswith(prefix):
+        stem = stem[len(prefix) :]
+    return canonicalize_regime(stem)
+
+
+def _parse_consistency_pair(path: Path, dataset: str, summary: Optional[dict]) -> Tuple[Optional[str], Optional[str]]:
+    comparison = (summary or {}).get("comparison")
+    if isinstance(comparison, str) and "_vs_" in comparison:
+        left, right = comparison.split("_vs_", 1)
+        return canonicalize_regime(left), canonicalize_regime(right)
+
+    stem = path.stem
+    for suffix in ("_consistency", "_summary"):
+        if stem.endswith(suffix):
+            stem = stem[: -len(suffix)]
+    for prefix in (f"{dataset}_", "consistency_", "comparison_"):
+        if stem.startswith(prefix):
+            stem = stem[len(prefix) :]
+    if "_vs_" in stem:
+        left, right = stem.split("_vs_", 1)
+        return canonicalize_regime(left), canonicalize_regime(right)
+    regime = canonicalize_regime((summary or {}).get("regime"))
+    comparison_regime = canonicalize_regime((summary or {}).get("comparison_regime"))
+    return regime, comparison_regime
+
+
+def load_generation_counts(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    rows: List[dict] = []
+    base_dir = results_dir / "generation"
+    if not base_dir.exists():
+        return pd.DataFrame(columns=["dataset", "model", "regime", "examples", "path"])
+
+    for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
+        for json_file in sorted(model_dir.glob("*.json")):
+            regime = _extract_regime_from_generation_file(json_file, dataset)
+            if not regime:
+                continue
+            payload = _safe_load_json(json_file)
+            if not isinstance(payload, list):
+                continue
+            rows.append(
+                {
+                    "dataset": dataset,
+                    "model": model,
+                    "regime": regime,
+                    "examples": len(payload),
+                    "path": str(json_file.relative_to(REPO_ROOT)),
+                }
+            )
+
+    return pd.DataFrame(rows)
+
+
+def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    rows: List[dict] = []
+    base_dir = results_dir / "generation"
+    if not base_dir.exists():
+        return pd.DataFrame(columns=["dataset", "model", "examples", "with_chain", "avg_steps", "median_steps", "path"])
+
+    for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
+        for json_file in sorted(model_dir.glob("*.json")):
+            regime = _extract_regime_from_generation_file(json_file, dataset)
+            if regime != "model_generated":
+                continue
+            payload = _safe_load_json(json_file)
+            if not isinstance(payload, list):
+                continue
+            chain_lengths: List[int] = []
+            for item in payload:
+                chain = item.get("qa_chain") if isinstance(item, dict) else None
+                if isinstance(chain, list):
+                    chain_lengths.append(len(chain))
+            if not payload:
+                continue
+            avg_steps = (sum(chain_lengths) / len(chain_lengths)) if chain_lengths else None
+            median_steps = None
+            if chain_lengths:
+                sorted_lengths = sorted(chain_lengths)
+                mid = len(sorted_lengths) // 2
+                if len(sorted_lengths) % 2 == 1:
+                    median_steps = sorted_lengths[mid]
+                else:
+                    median_steps = (sorted_lengths[mid - 1] + sorted_lengths[mid]) / 2
+            rows.append(
+                {
+                    "dataset": dataset,
+                    "model": model,
+                    "examples": len(payload),
+                    "with_chain": len(chain_lengths),
+                    "avg_steps": avg_steps,
+                    "median_steps": median_steps,
+                    "path": str(json_file.relative_to(REPO_ROOT)),
+                }
+            )
+
+    return pd.DataFrame(rows)
+
+
+def load_correctness_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    rows: List[dict] = []
+    base_dir = results_dir / "correctness"
+    if not base_dir.exists():
+        return pd.DataFrame(columns=[
+            "dataset",
+            "model",
+            "regime",
+            "evaluated",
+            "correct",
+            "incorrect",
+            "not_meaningful",
+            "accuracy",
+            "path",
+        ])
+
+    for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
+        for json_file in sorted(model_dir.glob("*.json")):
+            regime = _extract_regime_from_correctness_file(json_file, dataset)
+            if not regime:
+                continue
+            payload = _safe_load_json(json_file)
+            if not isinstance(payload, dict):
+                continue
+            evaluated = 0
+            correct = 0
+            incorrect = 0
+            not_meaningful = 0
+            for record in payload.values():
+                if not isinstance(record, dict):
+                    continue
+                val = record.get("correct")
+                if val == 1:
+                    correct += 1
+                elif val == 0:
+                    incorrect += 1
+                else:
+                    not_meaningful += 1
+                evaluated += 1
+            accuracy = (correct / evaluated) if evaluated else None
+            rows.append(
+                {
+                    "dataset": dataset,
+                    "model": model,
+                    "regime": regime,
+                    "evaluated": evaluated,
+                    "correct": correct,
+                    "incorrect": incorrect,
+                    "not_meaningful": not_meaningful,
+                    "accuracy": accuracy,
+                    "path": str(json_file.relative_to(REPO_ROOT)),
+                }
+            )
+
+    return pd.DataFrame(rows)
+
+
+def _extract_consistency_counts(payload: dict) -> Tuple[Optional[int], Optional[int], Optional[int], Optional[float]]:
+    summary = payload.get("summary", {}) if isinstance(payload, dict) else {}
+    total = (
+        summary.get("total_comparisons")
+        or summary.get("total_evaluated")
+        or summary.get("total")
+    )
+    equivalent = (
+        summary.get("equivalent_answers")
+        or summary.get("equivalent")
+        or summary.get("consistent")
+    )
+    non_equivalent = (
+        summary.get("non_equivalent_answers")
+        or summary.get("non_equivalent")
+        or summary.get("inconsistent")
+    )
+    eq_rate = (
+        summary.get("equivalence_rate")
+        or summary.get("consistency_rate")
+        or summary.get("consistent_fraction")
+    )
+    if isinstance(eq_rate, (int, float)) and eq_rate > 1.5:
+        eq_rate = eq_rate / 100.0
+    if total is None and isinstance(payload.get("comparisons"), list):
+        total = len(payload["comparisons"])
+    if equivalent is None and isinstance(payload.get("comparisons"), list):
+        equivalent = sum(1 for item in payload["comparisons"] if item.get("equivalent") == 1)
+    if total is not None and equivalent is not None and non_equivalent is None:
+        non_equivalent = total - equivalent
+    if total and equivalent is not None and eq_rate is None:
+        eq_rate = equivalent / total
+    return total, equivalent, non_equivalent, eq_rate
+
+
+def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    rows: List[dict] = []
+    base_dir = results_dir / "consistency"
+    if not base_dir.exists():
+        return pd.DataFrame(columns=[
+            "dataset",
+            "model",
+            "regime_a",
+            "regime_b",
+            "focused_regime",
+            "comparisons",
+            "equivalent",
+            "non_equivalent",
+            "equivalence_rate",
+            "path",
+        ])
+
+    for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
+        for json_file in sorted(model_dir.glob("*.json")):
+            if "_vs_" not in json_file.stem:
+                continue
+            payload = _safe_load_json(json_file)
+            if not isinstance(payload, dict):
+                continue
+            regime_a, regime_b = _parse_consistency_pair(json_file, dataset, payload.get("summary"))
+            total, equivalent, non_equivalent, eq_rate = _extract_consistency_counts(payload)
+            focused_regime = None
+            if regime_a == "open_ended" and regime_b:
+                focused_regime = regime_b
+            elif regime_b == "open_ended" and regime_a:
+                focused_regime = regime_a
+            else:
+                focused_regime = regime_a or regime_b
+            rows.append(
+                {
+                    "dataset": dataset,
+                    "model": model,
+                    "regime_a": regime_a,
+                    "regime_b": regime_b,
+                    "focused_regime": focused_regime,
+                    "comparisons": total,
+                    "equivalent": equivalent,
+                    "non_equivalent": non_equivalent,
+                    "equivalence_rate": eq_rate,
+                    "path": str(json_file.relative_to(REPO_ROOT)),
+                }
+            )
+
+    return pd.DataFrame(rows)
+
+
+def _aggregate_correctness(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFrame:
+    if df.empty:
+        return pd.DataFrame(columns=group_cols + ["evaluated", "correct", "incorrect", "not_meaningful", "accuracy"])
+    grouped = (
+        df.groupby(group_cols, dropna=False)[["evaluated", "correct", "incorrect", "not_meaningful"]]
+        .sum()
+        .reset_index()
+    )
+    grouped["accuracy"] = grouped.apply(
+        lambda row: (row["correct"] / row["evaluated"]) if row["evaluated"] else None,
+        axis=1,
+    )
+    return grouped
+
+
+def _aggregate_consistency(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFrame:
+    if df.empty:
+        return pd.DataFrame(columns=group_cols + ["comparisons", "equivalent", "non_equivalent", "equivalence_rate"])
+    grouped = (
+        df.groupby(group_cols, dropna=False)[["comparisons", "equivalent", "non_equivalent"]]
+        .sum()
+        .reset_index()
+    )
+    grouped["equivalence_rate"] = grouped.apply(
+        lambda row: (row["equivalent"] / row["comparisons"]) if row["comparisons"] else None,
+        axis=1,
+    )
+    return grouped
+
+
+def _build_rq1_table(correctness_df: pd.DataFrame) -> pd.DataFrame:
+    if correctness_df.empty:
+        return pd.DataFrame(columns=["dataset", "model", "regime", "accuracy", "open_ended_accuracy", "delta_vs_open"])
+    open_acc = correctness_df[correctness_df["regime"] == "open_ended"][
+        ["dataset", "model", "accuracy"]
+    ].rename(columns={"accuracy": "open_ended_accuracy"})
+    merged = correctness_df.merge(open_acc, on=["dataset", "model"], how="left")
+    merged["delta_vs_open"] = merged.apply(
+        lambda row: row["accuracy"] - row["open_ended_accuracy"]
+        if pd.notna(row["accuracy"]) and pd.notna(row["open_ended_accuracy"])
+        else None,
+        axis=1,
+    )
+    focus_regimes = {"assistive", "incremental", "model_generated"}
+    return merged[merged["regime"].isin(focus_regimes)].sort_values(["dataset", "model", "regime"])
+
+
+def _merge_consistency_correctness(
+    consistency_df: pd.DataFrame, correctness_df: pd.DataFrame
+) -> pd.DataFrame:
+    if consistency_df.empty or correctness_df.empty:
+        return pd.DataFrame(columns=["dataset", "model", "regime", "accuracy", "equivalence_rate", "comparisons"])
+    filtered = consistency_df.dropna(subset=["focused_regime"])
+    merged = filtered.merge(
+        correctness_df,
+        left_on=["dataset", "model", "focused_regime"],
+        right_on=["dataset", "model", "regime"],
+        suffixes=("_consistency", "_correctness"),
+    )
+    if "regime" in merged.columns:
+        merged = merged.drop(columns=["regime"])
+    merged = merged.rename(columns={"focused_regime": "regime"})
+    selected = merged[[
+        "dataset",
+        "model",
+        "regime",
+        "accuracy",
+        "equivalence_rate",
+        "comparisons",
+    ]].copy()
+    return selected.sort_values(["dataset", "model", "regime"])
+
+
+def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.DataFrame]:
+    results_dir = Path(results_dir).resolve()
+    correctness_df = load_correctness_dataframe(results_dir)
+    consistency_df = load_consistency_dataframe(results_dir)
+    generation_df = load_generation_counts(results_dir)
+    steps_df = load_model_generated_steps(results_dir)
+
+    tables: Dict[str, pd.DataFrame] = {
+        "correctness_raw": correctness_df,
+        "consistency_raw": consistency_df,
+        "generation_counts": generation_df,
+        "model_generated_steps": steps_df,
+        "correctness_by_dataset": _aggregate_correctness(correctness_df, ["dataset", "regime"]),
+        "correctness_by_model": _aggregate_correctness(correctness_df, ["model", "regime"]),
+        "consistency_by_dataset": _aggregate_consistency(consistency_df, ["dataset", "focused_regime"]).rename(columns={"focused_regime": "regime"}),
+        "consistency_by_model": _aggregate_consistency(consistency_df, ["model", "focused_regime"]).rename(columns={"focused_regime": "regime"}),
+        "rq1_deltas": _build_rq1_table(correctness_df),
+        "consistency_vs_accuracy": _merge_consistency_correctness(consistency_df, correctness_df),
+    }
+
+    if not tables["rq1_deltas"].empty:
+        dataset_summary = (
+            tables["rq1_deltas"].groupby(["dataset", "regime"], dropna=False)
+            .agg(
+                accuracy=("accuracy", "mean"),
+                open_ended_accuracy=("open_ended_accuracy", "mean"),
+                delta_vs_open=("delta_vs_open", "mean"),
+                models=("model", "nunique"),
+            )
+            .reset_index()
+        )
+        tables["rq1_by_dataset"] = dataset_summary
+    else:
+        tables["rq1_by_dataset"] = pd.DataFrame(columns=["dataset", "regime", "accuracy", "open_ended_accuracy", "delta_vs_open", "models"])
+
+    if not tables["consistency_vs_accuracy"].empty:
+        dataset_group = (
+            tables["consistency_vs_accuracy"].groupby(["dataset", "regime"], dropna=False)
+            .agg(
+                accuracy=("accuracy", "mean"),
+                equivalence_rate=("equivalence_rate", "mean"),
+                comparisons=("comparisons", "sum"),
+                models=("model", "nunique"),
+            )
+            .reset_index()
+        )
+        tables["consistency_vs_accuracy_by_dataset"] = dataset_group
+    else:
+        tables["consistency_vs_accuracy_by_dataset"] = pd.DataFrame(columns=["dataset", "regime", "accuracy", "equivalence_rate", "comparisons", "models"])
+
+    return tables
