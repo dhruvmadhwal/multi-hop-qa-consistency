@@ -15,6 +15,12 @@ from typing import Dict, List, Tuple, Optional, Any
 from dataclasses import dataclass
 from rouge_score import rouge_scorer
 
+from prompts.few_shots import (
+    format_model_generated_plan_examples,
+    format_planning_examples,
+    format_subquestion_examples,
+)
+
 @dataclass
 class QAStep:
     """Represents a single question-answer step in the Self-Ask chain."""
@@ -204,7 +210,15 @@ IMPORTANT: This is attempt #{attempt}. Please provide a specific, factual answer
         """
         # Step 1: Generate upfront decomposition
         base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
-        decomp_prompt = f"""{base_prompt}I need to break down this complex question into simpler subquestions that I can answer step by step.
+        planning_examples = format_planning_examples()
+        planning_block = ""
+        if planning_examples:
+            planning_block = f"{planning_examples}\n\n"
+
+        subquestion_examples = format_subquestion_examples()
+        qa_example_block = f"\n{subquestion_examples}\n\n" if subquestion_examples else ""
+
+        decomp_prompt = f"""{base_prompt}{planning_block}I need to break down this complex question into simpler subquestions that I can answer step by step.
 
 Question: {question}
 
@@ -264,15 +278,16 @@ List the specific subquestions I need to answer to solve this completely (one pe
             # Use the shared system prompt, but add the accumulated info
             sub_prompt_base = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
 
+            example_block = qa_example_block
             if accumulated_info:
                 full_prompt = f"""Information from previous subquestions:
 {accumulated_info}
 
-{sub_prompt_base}
-Question: {subquestion}
+{sub_prompt_base}{example_block}Question: {subquestion}
 Answer:"""
             else:
-                full_prompt = f"{sub_prompt_base}Question: {subquestion}\nAnswer:"
+                full_prompt = f"""{sub_prompt_base}{example_block}Question: {subquestion}
+Answer:"""
             
             full_prompt = self._add_no_think_if_qwen3(full_prompt)
             subq_response = self.model.generate_answer(full_prompt, temperature=self.temperature)
@@ -655,11 +670,18 @@ Choose Option 1 or Option 2. Give NOTHING ELSE."""
         accumulated_info = "\n".join([f"- {qa.question} → {qa.answer}" for qa in reasoning_steps])
         
         base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
+        few_shot_block = format_model_generated_plan_examples()
+        example_text = ""
+        if few_shot_block:
+            example_text = (
+                "Here are examples of how to combine reasoning chains into final answers:\n"
+                f"{few_shot_block}\n\n"
+            )
         
         # Add format enforcement based on question type
         format_instruction = self._get_format_instruction(original_question)
         
-        final_prompt = f"""{base_prompt}Based on the following reasoning chain:
+        final_prompt = f"""{base_prompt}{example_text}Based on the following reasoning chain:
         
 {accumulated_info}
 
@@ -712,11 +734,13 @@ Provide ONLY the JSON list:"""
         # Answer each gold subquestion
         chain = []
         accumulated_info = ""
+        subquestion_examples = format_subquestion_examples()
+        qa_example_block = f"\n{subquestion_examples}\n\n" if subquestion_examples else ""
         
         for i, subquestion in enumerate(gold_subquestions):
             # Use the shared prompt creation function for consistency
             base_prompt = self._create_base_prompt(context_paragraphs=context, dataset=self.dataset)
-            subq_prompt = f"{base_prompt}Question: {subquestion}\nAnswer:"
+            subq_prompt = f"{base_prompt}{qa_example_block}Question: {subquestion}\nAnswer:"
             
             if accumulated_info:
                 full_prompt = f"""Information from previous subquestions:

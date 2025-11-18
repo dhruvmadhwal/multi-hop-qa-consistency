@@ -5,11 +5,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 
 ERROR_TOKENS = (
@@ -18,6 +17,11 @@ ERROR_TOKENS = (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
+
+from consistency_evaluation import compare_hotpotqa, compare_mintaka  # noqa: E402
+from correctness_evaluation import hotpotqa_correctness, mintaka_correctness  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -27,6 +31,20 @@ class RepairTask:
     model: str
     regime: str
     path: Path
+    error_ids: List[str]
+    comparison: Optional[Tuple[str, str]] = None
+
+
+def load_json(path: Path) -> Any:
+    with path.open("r") as f:
+        return json.load(f)
+
+
+def contains_error_token(value: Any) -> bool:
+    if value is None:
+        return False
+    text = str(value)
+    return any(token in text for token in ERROR_TOKENS)
 
 
 def parse_args() -> argparse.Namespace:
@@ -53,6 +71,38 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def find_consistency_error_ids(path: Path) -> List[str]:
+    try:
+        data = load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return []
+    comparisons = data.get("comparisons", [])
+    if not isinstance(comparisons, list):
+        return []
+    errors: List[str] = []
+    for comp in comparisons:
+        reasoning = comp.get("reasoning")
+        if contains_error_token(reasoning):
+            errors.append(str(comp.get("id")))
+    return errors
+
+
+def find_correctness_error_ids(path: Path) -> List[str]:
+    try:
+        data = load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(data, dict):
+        return []
+    errors: List[str] = []
+    for key, record in data.items():
+        if not isinstance(record, dict):
+            continue
+        if contains_error_token(record.get("reasoning")):
+            errors.append(str(key))
+    return errors
+
+
 def matches_filter(dataset: str, model: str, filters: Optional[Iterable[str]]) -> bool:
     if not filters:
         return True
@@ -67,38 +117,7 @@ def matches_filter(dataset: str, model: str, filters: Optional[Iterable[str]]) -
     return False
 
 
-def has_consistency_error(path: Path) -> bool:
-    try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return False
-    comparisons = data.get("comparisons")
-    if not isinstance(comparisons, list):
-        return False
-    for comp in comparisons:
-        reasoning = str(comp.get("reasoning", ""))
-        if any(token in reasoning for token in ERROR_TOKENS):
-            return True
-    return False
-
-
-def has_correctness_error(path: Path) -> bool:
-    try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return False
-    if not isinstance(data, dict):
-        return False
-    for record in data.values():
-        if not isinstance(record, dict):
-            continue
-        reasoning = str(record.get("reasoning", ""))
-        if any(token in reasoning for token in ERROR_TOKENS):
-            return True
-    return False
-
-
-def parse_consistency_regime(dataset: str, filename: str) -> Optional[str]:
+def parse_consistency_metadata(dataset: str, filename: str) -> Optional[Dict[str, Any]]:
     suffix = "_consistency.json"
     prefix = f"{dataset}_"
     if filename.startswith(prefix) and filename.endswith(suffix):
@@ -108,11 +127,11 @@ def parse_consistency_regime(dataset: str, filename: str) -> Optional[str]:
     if "_vs_" not in body:
         return None
     left, right = body.split("_vs_", 1)
-    if right == "open_ended":
-        return left
-    if left == "open_ended":
-        return right
-    return left
+    regime = right if left == "open_ended" else left
+    return {
+        "regime": regime,
+        "comparison": (left, right),
+    }
 
 
 def parse_correctness_regime(dataset: str, filename: str) -> Optional[str]:
@@ -123,25 +142,273 @@ def parse_correctness_regime(dataset: str, filename: str) -> Optional[str]:
     return filename[len(prefix) : -len(suffix)]
 
 
+def parse_correctness_metadata(dataset: str, filename: str) -> Optional[Dict[str, Any]]:
+    regime = parse_correctness_regime(dataset, filename)
+    if not regime:
+        return None
+    return {"regime": regime, "comparison": None}
+
+
 EVAL_CONFIG = {
     "consistency": {
         "results": REPO_ROOT / "results" / "consistency",
-        "script_map": {
-            "hotpotqa": ["python", "consistency_evaluation/run_hotpotqa_consistency.py"],
-            "mintaka": ["python", "consistency_evaluation/run_mintaka_consistency.py"],
-        },
-        "error_fn": has_consistency_error,
-        "regime_fn": parse_consistency_regime,
+        "error_fn": find_consistency_error_ids,
+        "regime_parser": parse_consistency_metadata,
     },
     "correctness": {
         "results": REPO_ROOT / "results" / "correctness",
-        "script_map": {
-            "hotpotqa": ["python", "correctness_evaluation/run_hotpotqa_correctness.py"],
-            "mintaka": ["python", "correctness_evaluation/run_mintaka_correctness.py"],
-        },
-        "error_fn": has_correctness_error,
-        "regime_fn": parse_correctness_regime,
+        "error_fn": find_correctness_error_ids,
+        "regime_parser": parse_correctness_metadata,
     },
+}
+
+
+class ConsistencyDatasetHelper:
+    def __init__(self, dataset: str, module) -> None:
+        self.dataset = dataset
+        self.module = module
+        self.generation_dir = REPO_ROOT / "results" / "generation" / dataset
+        self.regime_files = module.REGIME_FILENAME_MAP
+        self.client = None
+        self.answer_cache: Dict[Tuple[str, str], Dict[str, Dict[str, Any]]] = {}
+
+    def _answers_path(self, model: str, regime: str) -> Path:
+        filename = self.regime_files.get(regime)
+        if not filename:
+            filename = f"{self.dataset}_{regime}.json"
+        return self.generation_dir / model / filename
+
+    def _load_answers_lookup(self, model: str, regime: str) -> Dict[str, Dict[str, Any]]:
+        key = (model, regime)
+        if key in self.answer_cache:
+            return self.answer_cache[key]
+        path = self._answers_path(model, regime)
+        if not path.exists():
+            raise FileNotFoundError(f"Missing answers file: {path}")
+        records = self.module.load_answers_file(str(path))
+        lookup: Dict[str, Dict[str, Any]] = {}
+        for item in records:
+            example_id = item.get("id")
+            if example_id is None:
+                continue
+            lookup[str(example_id)] = item
+        self.answer_cache[key] = lookup
+        return lookup
+
+    def _ensure_client(self):
+        if self.client is None:
+            self.client = self.module.build_vertex_client()
+        return self.client
+
+    @staticmethod
+    def _extract_prediction(record: Optional[Dict[str, Any]]) -> str:
+        if not record:
+            return ""
+        for key in ("final_answer", "answer", "prediction"):
+            value = record.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+        return ""
+
+    def _write_results(self, path: Path, payload: Dict[str, Any]) -> None:
+        comparisons = payload.get("comparisons", [])
+        total = len(comparisons)
+        equivalent = sum(1 for item in comparisons if item.get("equivalent") == 1)
+        payload["summary"] = {
+            "total_comparisons": total,
+            "equivalent_answers": equivalent,
+            "non_equivalent_answers": total - equivalent,
+            "equivalence_rate": round(equivalent / total, 4) if total else 0.0,
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload, indent=2))
+
+    def repair(self, task: RepairTask) -> None:
+        if not task.comparison:
+            print(f"Skipping {task.path} (cannot infer compared regimes)")
+            return
+
+        regime_a, regime_b = task.comparison
+        lookup_a = self._load_answers_lookup(task.model, regime_a)
+        lookup_b = self._load_answers_lookup(task.model, regime_b)
+        payload = load_json(task.path)
+        comparisons = payload.get("comparisons", [])
+        index = {str(entry.get("id")): entry for entry in comparisons}
+        client = self._ensure_client()
+
+        updated = 0
+        for raw_id in task.error_ids:
+            example_id = str(raw_id)
+            entry = index.get(example_id)
+            if not entry:
+                print(f"    • {example_id}: missing comparison entry")
+                continue
+            record_a = lookup_a.get(example_id)
+            record_b = lookup_b.get(example_id)
+            if not record_a or not record_b:
+                print(f"    • {example_id}: missing generation answers")
+                continue
+            question = (
+                record_a.get("question")
+                or record_b.get("question")
+                or entry.get("question", "")
+            )
+            answer_a = self._extract_prediction(record_a)
+            answer_b = self._extract_prediction(record_b)
+            result = self.module.compare_answers(client, question, answer_a, answer_b)
+            entry["question"] = question
+            entry["answer_a"] = answer_a
+            entry["answer_b"] = answer_b
+            entry["equivalent"] = result.get("equivalent", 0)
+            entry["reasoning"] = result.get("reasoning", "")
+            entry["raw_response"] = result.get(
+                "raw_response", entry.get("raw_response", "")
+            )
+            updated += 1
+            print(f"    • {example_id}: repaired")
+
+        if updated:
+            self._write_results(task.path, payload)
+            print(f"      ↳ Updated {updated} entries in {task.path.name}")
+
+
+class CorrectnessDatasetHelper:
+    def __init__(self, dataset: str, module) -> None:
+        self.dataset = dataset
+        self.module = module
+        self.generation_dir = REPO_ROOT / "results" / "generation" / dataset
+        self.regime_files = module.REGIME_FILENAME_MAP
+        self.dsl_path: Path = module.DEFAULT_DSL
+        self.client = None
+        self.answer_cache: Dict[Tuple[str, str], Dict[str, Dict[str, Any]]] = {}
+        self.dsl_lookup: Optional[Dict[str, Dict[str, str]]] = None
+
+    def _answers_path(self, model: str, regime: str) -> Path:
+        filename = self.regime_files.get(regime)
+        if not filename:
+            filename = f"{self.dataset}_{regime}.json"
+        return self.generation_dir / model / filename
+
+    def _load_answers_lookup(self, model: str, regime: str) -> Dict[str, Dict[str, Any]]:
+        key = (model, regime)
+        if key in self.answer_cache:
+            return self.answer_cache[key]
+        path = self._answers_path(model, regime)
+        if not path.exists():
+            raise FileNotFoundError(f"Missing answers file: {path}")
+        records = self.module.load_json(path)
+        lookup: Dict[str, Dict[str, Any]] = {}
+        for item in records:
+            example_id = item.get("id")
+            if example_id is None:
+                continue
+            lookup[str(example_id)] = item
+        self.answer_cache[key] = lookup
+        return lookup
+
+    def _load_dsl_lookup(self) -> Dict[str, Dict[str, str]]:
+        if self.dsl_lookup is not None:
+            return self.dsl_lookup
+        data = self.module.load_json(self.dsl_path)
+        lookup: Dict[str, Dict[str, str]] = {}
+        for item in data:
+            example_id = item.get("id")
+            if example_id is None:
+                continue
+            question = item.get("question") or item.get("top_level_question", "")
+            gold = item.get("answer")
+            if not gold and isinstance(item.get("original_answers"), list):
+                answers = item["original_answers"]
+                gold = answers[-1] if answers else ""
+            lookup[str(example_id)] = {
+                "question": question or "",
+                "gold": gold or "",
+            }
+        self.dsl_lookup = lookup
+        return lookup
+
+    def _ensure_client(self):
+        if self.client is None:
+            self.client = self.module.build_vertex_client()
+        return self.client
+
+    def repair(self, task: RepairTask) -> None:
+        answers_lookup = self._load_answers_lookup(task.model, task.regime)
+        dsl_lookup = self._load_dsl_lookup()
+        results = {}
+        if task.path.exists():
+            results = self.module.load_json(task.path)
+        client = self._ensure_client()
+
+        updated = 0
+        for raw_id in task.error_ids:
+            example_id = str(raw_id)
+            answer_obj = answers_lookup.get(example_id)
+            gold_obj = dsl_lookup.get(example_id)
+            if not answer_obj or not gold_obj:
+                print(f"    • {example_id}: missing answer or DSL record")
+                continue
+            question = (gold_obj.get("question") or "").strip()
+            gold = (gold_obj.get("gold") or "").strip()
+            prediction = self.module.extract_prediction(answer_obj)
+
+            if not prediction:
+                results[example_id] = {
+                    "correct": -1,
+                    "reasoning": "Missing prediction text",
+                }
+                updated += 1
+                print(f"    • {example_id}: no prediction text")
+                continue
+
+            body = self.module.create_correctness_user_prompt(question, gold, prediction)
+
+            try:
+                response = client.chat.completions.create(
+                    model=self.module.MODEL_NAME,
+                    temperature=self.module.TEMPERATURE,
+                    messages=[
+                        {"role": "system", "content": self.module.CORRECTNESS_SYSTEM_PROMPT},
+                        {"role": "user", "content": body},
+                    ],
+                )
+                resp_text = response.choices[0].message.content.strip()
+                if resp_text.startswith("```"):
+                    resp_text = resp_text.strip("`")
+                    if resp_text.startswith("json"):
+                        resp_text = resp_text[4:]
+                    resp_text = resp_text.strip()
+                parsed = json.loads(resp_text)
+            except Exception as exc:
+                print(f"    • {example_id}: API error {exc}")
+                results[example_id] = {"correct": 0, "reasoning": f"API error: {exc}"}
+                continue
+
+            correct_raw = parsed.get("correct", 0)
+            try:
+                correct = int(correct_raw)
+            except (TypeError, ValueError):
+                correct = 0
+            if correct not in (-1, 0, 1):
+                correct = 0
+            reasoning = parsed.get("reasoning", "")
+            results[example_id] = {"correct": correct, "reasoning": reasoning}
+            updated += 1
+            print(f"    • {example_id}: repaired")
+
+        if updated:
+            self.module.save_results(task.path, results)
+            print(f"      ↳ Updated {updated} entries in {task.path.name}")
+
+
+CONSISTENCY_HELPERS: Dict[str, ConsistencyDatasetHelper] = {
+    "hotpotqa": ConsistencyDatasetHelper("hotpotqa", compare_hotpotqa),
+    "mintaka": ConsistencyDatasetHelper("mintaka", compare_mintaka),
+}
+
+CORRECTNESS_HELPERS: Dict[str, CorrectnessDatasetHelper] = {
+    "hotpotqa": CorrectnessDatasetHelper("hotpotqa", hotpotqa_correctness),
+    "mintaka": CorrectnessDatasetHelper("mintaka", mintaka_correctness),
 }
 
 
@@ -149,7 +416,7 @@ def collect_repairs(eval_type: str, filters: Optional[Iterable[str]]) -> List[Re
     cfg = EVAL_CONFIG[eval_type]
     results_dir: Path = cfg["results"]
     error_fn = cfg["error_fn"]
-    regime_fn = cfg["regime_fn"]
+    parser = cfg["regime_parser"]
     repairs: List[RepairTask] = []
 
     if not results_dir.exists():
@@ -166,53 +433,60 @@ def collect_repairs(eval_type: str, filters: Optional[Iterable[str]]) -> List[Re
             if not matches_filter(dataset, model, filters):
                 continue
             for json_file in sorted(model_dir.glob("*.json")):
-                regime = regime_fn(dataset, json_file.name)
-                if not regime:
+                metadata = parser(dataset, json_file.name)
+                if not metadata:
                     continue
-                if error_fn(json_file):
-                    repairs.append(RepairTask(eval_type, dataset, model, regime, json_file))
+                error_ids = sorted(set(error_fn(json_file)))
+                if not error_ids:
+                    continue
+                regime = metadata["regime"]
+                comparison = metadata.get("comparison")
+                repairs.append(
+                    RepairTask(
+                        eval_type,
+                        dataset,
+                        model,
+                        regime,
+                        json_file,
+                        error_ids,
+                        comparison=comparison,
+                    )
+                )
     return repairs
 
 
-def build_command(task: RepairTask) -> Optional[List[str]]:
-    script = EVAL_CONFIG[task.eval_type]["script_map"].get(task.dataset)
-    if not script:
-        return None
-    return script + ["--model", task.model, "--regimes", task.regime]
-
-
 def run_repairs(tasks: Sequence[RepairTask], apply: bool) -> None:
-    unique: Dict[Tuple[str, str, str, str], List[str]] = {}
-    for task in tasks:
-        cmd = build_command(task)
-        if not cmd:
-            print(f"Skipping {task.path} (no runner for dataset '{task.dataset}' in {task.eval_type})")
-            continue
-        key = (task.eval_type, task.dataset, task.model, task.regime)
-        unique[key] = cmd
-
-    if not unique:
-        print("No runnable repairs found.")
+    if not tasks:
+        print("No ACCESS_TOKEN_EXPIRED entries detected.")
         return
 
-    print("The following evaluations need to be rerun:")
-    for (etype, dataset, model, regime), cmd in sorted(unique.items()):
-        print(f"  - [{etype}] {dataset} / {model} / {regime}")
-        print(f"    {' '.join(cmd)}")
+    ordered = sorted(tasks, key=lambda t: (t.eval_type, t.dataset, t.model, t.regime))
+    print("The following evaluations contain API errors:")
+    for task in ordered:
+        count = len(task.error_ids)
+        comparison = ""
+        if task.comparison:
+            comparison = f" ({task.comparison[0]} vs {task.comparison[1]})"
+        print(f"  - [{task.eval_type}] {task.dataset} / {task.model} / {task.regime}{comparison}: {count} entries")
 
     if not apply:
-        print("\nDry-run only. Re-run with --apply to execute the commands.")
+        print("\nDry-run only. Re-run with --apply to execute targeted repairs.")
         return
 
-    for key, cmd in sorted(unique.items()):
-        etype, dataset, model, regime = key
-        print(f"\n[{etype}] Re-running {dataset} · {model} ({regime})")
-        result = subprocess.run(cmd, cwd=REPO_ROOT, check=False)
-        if result.returncode != 0:
-            print(f"Command failed ({result.returncode}): {' '.join(cmd)}", file=sys.stderr)
-            sys.exit(result.returncode)
+    for task in ordered:
+        print(f"\n[{task.eval_type}] Repairing {task.dataset} · {task.model} ({task.regime})")
+        if task.eval_type == "consistency":
+            helper = CONSISTENCY_HELPERS.get(task.dataset)
+        else:
+            helper = CORRECTNESS_HELPERS.get(task.dataset)
 
-    print("\nAll repairs completed successfully.")
+        if not helper:
+            print(f"  ! No repair helper for dataset '{task.dataset}'")
+            continue
+
+        helper.repair(task)
+
+    print("\nAll repairs completed (where supported).")
 
 
 def main() -> None:
@@ -220,10 +494,6 @@ def main() -> None:
     tasks: List[RepairTask] = []
     for eval_type in args.types:
         tasks.extend(collect_repairs(eval_type, args.only))
-
-    if not tasks:
-        print("No ACCESS_TOKEN_EXPIRED entries detected.")
-        return
 
     run_repairs(tasks, args.apply)
 
