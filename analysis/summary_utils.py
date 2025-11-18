@@ -30,6 +30,35 @@ REGIME_ALIASES = {
 DEFAULT_REGIME_ORDER = ["open_ended", "assistive", "incremental", "model_generated"]
 
 
+def _median(values: List[float]) -> Optional[float]:
+    if not values:
+        return None
+    sorted_vals = sorted(values)
+    mid = len(sorted_vals) // 2
+    if len(sorted_vals) % 2 == 1:
+        return float(sorted_vals[mid])
+    return float((sorted_vals[mid - 1] + sorted_vals[mid]) / 2)
+
+
+def _load_dsl_lengths(dataset: str) -> Optional[List[int]]:
+    processed_dir = REPO_ROOT / "data" / "processed" / dataset
+    dsl_path = processed_dir / f"{dataset}_dsl.json"
+    if not dsl_path.exists():
+        return None
+    payload = _safe_load_json(dsl_path)
+    if not isinstance(payload, list):
+        return None
+    lengths: List[int] = []
+    for item in payload:
+        dsl = item.get("dsl")
+        if not isinstance(dsl, str):
+            continue
+        steps = sum(1 for line in dsl.splitlines() if line.strip())
+        if steps:
+            lengths.append(steps)
+    return lengths or None
+
+
 def canonicalize_regime(name: Optional[str]) -> Optional[str]:
     if not name:
         return None
@@ -158,7 +187,36 @@ def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
     rows: List[dict] = []
     base_dir = results_dir / "generation"
     if not base_dir.exists():
-        return pd.DataFrame(columns=["dataset", "model", "examples", "with_chain", "avg_steps", "median_steps", "path"])
+        return pd.DataFrame(
+            columns=[
+                "dataset",
+                "model",
+                "examples",
+                "with_chain",
+                "avg_steps",
+                "median_steps",
+                "avg_dsl_steps",
+                "median_dsl_steps",
+            ]
+        )
+
+    dsl_cache: Dict[str, Dict[str, Optional[float]]] = {}
+
+    def _get_dsl_stats(dataset: str) -> Dict[str, Optional[float]]:
+        if dataset in dsl_cache:
+            return dsl_cache[dataset]
+        lengths = _load_dsl_lengths(dataset)
+        if lengths:
+            avg_len = sum(lengths) / len(lengths)
+            median_len = _median(lengths)
+        else:
+            avg_len = None
+            median_len = None
+        dsl_cache[dataset] = {
+            "avg_dsl_steps": avg_len,
+            "median_dsl_steps": median_len,
+        }
+        return dsl_cache[dataset]
 
     for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
         for json_file in sorted(model_dir.glob("*.json")):
@@ -176,14 +234,8 @@ def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
             if not payload:
                 continue
             avg_steps = (sum(chain_lengths) / len(chain_lengths)) if chain_lengths else None
-            median_steps = None
-            if chain_lengths:
-                sorted_lengths = sorted(chain_lengths)
-                mid = len(sorted_lengths) // 2
-                if len(sorted_lengths) % 2 == 1:
-                    median_steps = sorted_lengths[mid]
-                else:
-                    median_steps = (sorted_lengths[mid - 1] + sorted_lengths[mid]) / 2
+            median_steps = _median(chain_lengths) if chain_lengths else None
+            dsl_stats = _get_dsl_stats(dataset)
             rows.append(
                 {
                     "dataset": dataset,
@@ -192,7 +244,8 @@ def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
                     "with_chain": len(chain_lengths),
                     "avg_steps": avg_steps,
                     "median_steps": median_steps,
-                    "path": str(json_file.relative_to(REPO_ROOT)),
+                    "avg_dsl_steps": dsl_stats["avg_dsl_steps"],
+                    "median_dsl_steps": dsl_stats["median_dsl_steps"],
                 }
             )
 
@@ -414,7 +467,10 @@ def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
                 }
             )
 
-    return pd.DataFrame(rows)
+    df = pd.DataFrame(rows)
+    if not df.empty and "focused_regime" in df.columns:
+        df = df[df["focused_regime"] != "open_ended"].reset_index(drop=True)
+    return df
 
 
 def _aggregate_correctness(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFrame:

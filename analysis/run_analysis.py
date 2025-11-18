@@ -105,6 +105,7 @@ def _build_raw_consistency_table(consistency_df: pd.DataFrame, coverage_df: pd.D
     ]]
     base = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]]
     merged = base.merge(metrics, on=["dataset", "model", "regime"], how="left")
+    merged = merged[merged["regime"] != "open_ended"]
     return merged[columns]
 
 
@@ -118,7 +119,6 @@ def _build_raw_correctness_table(correctness_df: pd.DataFrame, coverage_df: pd.D
         "incorrect",
         "not_meaningful",
         "accuracy",
-        "path",
     ]
     if coverage_df.empty:
         return pd.DataFrame(columns=columns)
@@ -131,7 +131,6 @@ def _build_raw_correctness_table(correctness_df: pd.DataFrame, coverage_df: pd.D
         "incorrect",
         "not_meaningful",
         "accuracy",
-        "path",
     ]].copy()
     base = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]]
     merged = base.merge(metrics, on=["dataset", "model", "regime"], how="left")
@@ -200,7 +199,17 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
         ("Correctness aggregated by model", _prepare_table(tables["correctness_by_model"], float_cols=["accuracy"])),
         ("Model-generated plan steps per setup", _prepare_table(
             tables["model_generated_steps"],
-            float_cols=["avg_steps", "median_steps"],
+            columns=[
+                "dataset",
+                "model",
+                "examples",
+                "with_chain",
+                "avg_steps",
+                "median_steps",
+                "avg_dsl_steps",
+                "median_dsl_steps",
+            ],
+            float_cols=["avg_steps", "median_steps", "avg_dsl_steps", "median_dsl_steps"],
         )),
     ]
 
@@ -210,53 +219,22 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
         lines.append(_dataframe_to_markdown(df))
         lines.append("")
 
-    coverage_table = _prepare_table(
-        coverage_df,
-        columns=[
-            "dataset",
-            "model",
-            "regime",
-            "has_generation",
-            "generation_examples",
-            "has_correctness",
-            "has_consistency",
-            "needs_correctness",
-            "needs_consistency",
-        ],
-        bool_cols=["has_generation", "has_correctness", "has_consistency", "needs_correctness", "needs_consistency"],
-    )
-    lines.append("## Evaluation coverage by regime")
-    lines.append("")
-    lines.append(_dataframe_to_markdown(coverage_table))
-    lines.append("")
-
-    outstanding = tables.get("regime_coverage", pd.DataFrame())
-    missing_mask = (
-        outstanding[
-            outstanding["needs_correctness"] | outstanding["needs_consistency"]
-        ]
-        if not outstanding.empty
-        else pd.DataFrame()
-    )
-    if missing_mask.empty:
-        lines.append("All generated regimes already have correctness and consistency evaluations.")
-    else:
-        lines.append("Outstanding evaluations:")
-        for row in missing_mask.itertuples(index=False):
-            missing_parts = []
-            if not row.has_correctness:
-                missing_parts.append("correctness")
-            if not row.has_consistency:
-                missing_parts.append("consistency")
-            parts_text = ", ".join(missing_parts)
-            lines.append(
-                f"- {row.dataset} · {row.model} · {row.regime}: needs {parts_text}"
-            )
-    lines.append("")
+    # Coverage summary omitted for now
 
     # RQ1
     rq1_model = _prepare_table(
-        tables["rq1_deltas"],
+        tables["rq1_deltas"][[
+            "dataset",
+            "model",
+            "regime",
+            "evaluated",
+            "correct",
+            "incorrect",
+            "not_meaningful",
+            "accuracy",
+            "open_ended_accuracy",
+            "delta_vs_open",
+        ]],
         float_cols=["accuracy", "open_ended_accuracy", "delta_vs_open"],
     )
     rq1_dataset = _prepare_table(

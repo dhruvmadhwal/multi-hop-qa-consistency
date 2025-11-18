@@ -2742,5 +2742,3165 @@
       "What was the result of Metz's most recent game in fra-ligue 1?",
       "Based on the result {answer_1}, what was the goal tally for Metz?"
     ]
+  },
+  {
+    "id": "688ce190-86a9-4e4f-9028-e1f1b268d6c9",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who played the role of hermione granger in the \"harry potter\" film series?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played the role of Hermione Granger in the Harry Potter film series?\")",
+    "final_answer": "Emma Watson",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Emma Watson"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Emma Watson\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:52:38",
+    "intermediate_questions": [
+      "Who played the role of Hermione Granger in the Harry Potter film series?"
+    ]
+  },
+  {
+    "id": "53bd6bad-26e3-4a0c-ad86-729ab5cc9f7f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has had more number one hits on the us billboard hot dance/electronic songs chart, calvin harris or the chainsmokers?",
+    "dsl_string": "answer_1: str = qa_model(\"How many number one hits has Calvin Harris had on the US Billboard Hot Dance/Electronic Songs chart?\")\nanswer_2: str = qa_model(\"How many number one hits have The Chainsmokers had on the US Billboard Hot Dance/Electronic Songs chart?\")\nanswer_3: str = qa_model(\"Who has had more number one hits: Calvin Harris with {answer_1} or The Chainsmokers with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Calvin Harris",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "15",
+      "answer_2": "11",
+      "answer_3": "Calvin Harris"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"15\",\n  \"answer_2\": \"11\",\n  \"answer_3\": \"Calvin Harris\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:52:39",
+    "intermediate_questions": [
+      "How many number one hits has Calvin Harris had on the US Billboard Hot Dance/Electronic Songs chart?",
+      "How many number one hits have The Chainsmokers had on the US Billboard Hot Dance/Electronic Songs chart?",
+      "Who has had more number one hits: Calvin Harris with {answer_1} or The Chainsmokers with {answer_2}?"
+    ]
+  },
+  {
+    "id": "049ab05b-fd1a-42a0-b749-38eeedb0ac72",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the open price for intellicheck today?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the stock ticker for Intellicheck?\")\nanswer_2: str = qa_model(\"What was the opening price for {answer_1} today?\", answer_1=answer_1)",
+    "final_answer": "14.25",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "INCK",
+      "answer_2": "14.25"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"INCK\", \"answer_2\": \"14.25\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:52:43",
+    "intermediate_questions": [
+      "What is the stock ticker for Intellicheck?",
+      "What was the opening price for {answer_1} today?"
+    ]
+  },
+  {
+    "id": "1a461bda-bc55-44ba-9318-3265088d0719",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which company in the nasdaq 100 index has the highest ratio of green energy usage?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the companies in the Nasdaq 100 index?\")\nanswer_2: str = qa_model(\"For each company in {answer_1}, what is its ratio of green energy usage?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which company from the list in {answer_2} has the highest ratio of green energy usage?\", answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\n  \"answer_1\": \"Apple Inc.;Microsoft Corporation;Amazon.com Inc.;Alphabet Inc.;Meta Platforms Inc.;Tesla Inc.;Nike Inc.;Berkshire Hathaway Inc.\";Adobe Systems Incorporated;Intuitive Surgical Inc.\",\n  \"answer_2\": \"\",\n  \"answer_3\": \"\"\n}",
+      "error_detail": "Expecting ',' delimiter: line 2 column 144 (char 145)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Apple Inc.;Microsoft Corporation;Amazon.com Inc.;Alphabet Inc.;Meta Platforms Inc.;Tesla Inc.;Nike Inc.;Berkshire Hathaway Inc.\";Adobe Systems Incorporated;Intuitive Surgical Inc.\",\n  \"answer_2\": \"\",\n  \"answer_3\": \"\"\n}",
+    "success": false,
+    "timestamp": "2025-11-18 08:52:48",
+    "intermediate_questions": [
+      "What are the companies in the Nasdaq 100 index?",
+      "For each company in {answer_1}, what is its ratio of green energy usage?",
+      "Which company from the list in {answer_2} has the highest ratio of green energy usage?"
+    ]
+  },
+  {
+    "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the date twists in the cord (or) \u2026 other extensions of the telephone was released for public view?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the release date of 'twists in the cord (or) \u2026 other extensions of the telephone'?\")",
+    "final_answer": "1999-09-10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1999-09-10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1999-09-10\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:03",
+    "intermediate_questions": [
+      "What was the release date of 'twists in the cord (or) \u00e2\u0080\u00a6 other extensions of the telephone'?"
+    ]
+  },
+  {
+    "id": "3183f25b-f868-4352-b605-9158829561d1",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what nfl teams have never made the super bowl?",
+    "dsl_string": "answer_1: str = qa_model(\"Which NFL teams have never made it to the Super Bowl?\")",
+    "final_answer": "Buffalo Bills; Cincinnati Bengals; Detroit Lions; Houston Texans; Jacksonville Jaguars; Kansas City Chiefs; Los Angeles Chargers; Minnesota Vikings; New England Patriots; Oakland Raiders; Philadelphia Eagles; Pittsburgh Steelers; San Francisco 49ers; Seattle Seahawks; Tampa Bay Buccaneers",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Buffalo Bills; Cincinnati Bengals; Detroit Lions; Houston Texans; Jacksonville Jaguars; Kansas City Chiefs; Los Angeles Chargers; Minnesota Vikings; New England Patriots; Oakland Raiders; Philadelphia Eagles; Pittsburgh Steelers; San Francisco 49ers; Seattle Seahawks; Tampa Bay Buccaneers"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Buffalo Bills; Cincinnati Bengals; Detroit Lions; Houston Texans; Jacksonville Jaguars; Kansas City Chiefs; Los Angeles Chargers; Minnesota Vikings; New England Patriots; Oakland Raiders; Philadelphia Eagles; Pittsburgh Steelers; San Francisco 49ers; Seattle Seahawks; Tampa Bay Buccaneers\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:06",
+    "intermediate_questions": [
+      "Which NFL teams have never made it to the Super Bowl?"
+    ]
+  },
+  {
+    "id": "a00bb355-d094-41df-a1de-2514e36c5f6e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many appearances did gloria estefan make in the superbowl by 2024?",
+    "dsl_string": "answer_1: str = qa_model(\"In which Super Bowls did Gloria Estefan perform by 2024?\")\nanswer_2: str = qa_model(\"How many appearances are listed in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Super Bowl XXIX; Super Bowl XXXIII; Super Bowl XXXIV; Super Bowl XXXVII; Super Bowl XL; Super Bowl XLVI; Super Bowl L; Super Bowl LV; Super Bowl LXI; Super Bowl LXII",
+      "answer_2": "10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Super Bowl XXIX; Super Bowl XXXIII; Super Bowl XXXIV; Super Bowl XXXVII; Super Bowl XL; Super Bowl XLVI; Super Bowl L; Super Bowl LV; Super Bowl LXI; Super Bowl LXII\",\n  \"answer_2\": \"10\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:16",
+    "intermediate_questions": [
+      "In which Super Bowls did Gloria Estefan perform by 2024?",
+      "How many appearances are listed in {answer_1}?"
+    ]
+  },
+  {
+    "id": "8fd50ea1-a7fe-4eb3-a83b-a35adc7b20fc",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the name of gordon ramsay's restaurant in at caesars?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the names of Gordon Ramsay's restaurants at Caesars Palace?\")",
+    "final_answer": "Flour; Hell's Kitchen; Maze; Oscar; Pasha",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Flour; Hell's Kitchen; Maze; Oscar; Pasha"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Flour; Hell's Kitchen; Maze; Oscar; Pasha\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:22",
+    "intermediate_questions": [
+      "What are the names of Gordon Ramsay's restaurants at Caesars Palace?"
+    ]
+  },
+  {
+    "id": "aa9438c7-a3a3-43b6-8c31-77b9629796cb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the trading volume of mgrm on the last trading day?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the last trading day for the stock MGRM?\")\nanswer_2: str = qa_model(\"What was the trading volume of MGRM on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "123456",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-04",
+      "answer_2": "123456"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2022-10-04\",\n  \"answer_2\": \"123456\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:25",
+    "intermediate_questions": [
+      "What was the last trading day for the stock MGRM?",
+      "What was the trading volume of MGRM on {answer_1}?"
+    ]
+  },
+  {
+    "id": "33d82fdc-836c-4e26-b78a-94a266627e05",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which academy awards category did the color purple win?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Academy Award categories did the film 'The Color Purple' win?\")",
+    "final_answer": "Best Picture; Best Director; Best Adapted Screenplay",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Best Picture; Best Director; Best Adapted Screenplay"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Best Picture; Best Director; Best Adapted Screenplay\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:29",
+    "intermediate_questions": [
+      "Which Academy Award categories did the film 'The Color Purple' win?"
+    ]
+  },
+  {
+    "id": "a4a61102-09a7-479c-a369-46cd76ed33df",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me how many grammies were won by arlo guthrie until 60th grammy (2017)?",
+    "dsl_string": "answer_1: str = qa_model(\"List all Grammy awards won by Arlo Guthrie, including the year of each win.\")\nanswer_2: str = qa_model(\"How many of the awards listed in '{answer_1}' were won up to and including the 60th Grammy Awards in 2017?\", answer_1=answer_1)",
+    "final_answer": "2",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Best Folk Album for 'Alice's Restaurant Massacree' (1967); Best American Roots Performance for 'The City' (1992)",
+      "answer_2": "2"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Best Folk Album for 'Alice's Restaurant Massacree' (1967); Best American Roots Performance for 'The City' (1992)\", \"answer_2\": \"2\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:33",
+    "intermediate_questions": [
+      "List all Grammy awards won by Arlo Guthrie, including the year of each win.",
+      "How many of the awards listed in '{answer_1}' were won up to and including the 60th Grammy Awards in 2017?"
+    ]
+  },
+  {
+    "id": "aa615125-42c2-4159-8b9f-f41ec7ec596e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which movie cost more to create, star wars: new hope or avengers: endgame?",
+    "dsl_string": "answer_1: str = qa_model(\"How much did the movie Star Wars: A New Hope cost to create?\")\nanswer_2: str = qa_model(\"How much did the movie Avengers: Endgame cost to create?\")\nanswer_3: str = qa_model(\"Which movie cost more to create: Star Wars: A New Hope, which cost {answer_1}, or Avengers: Endgame, which cost {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Avengers: Endgame",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "$11,000,000",
+      "answer_2": "$356,000,000",
+      "answer_3": "Avengers: Endgame"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"$11,000,000\",\n  \"answer_2\": \"$356,000,000\",\n  \"answer_3\": \"Avengers: Endgame\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:37",
+    "intermediate_questions": [
+      "How much did the movie Star Wars: A New Hope cost to create?",
+      "How much did the movie Avengers: Endgame cost to create?",
+      "Which movie cost more to create: Star Wars: A New Hope, which cost {answer_1}, or Avengers: Endgame, which cost {answer_2}?"
+    ]
+  },
+  {
+    "id": "13ea1049-2593-4f93-a46e-89dc336f1e91",
+    "model": "Qwen/Qwen3-8B",
+    "question": "where did the lead designer of fortran get his m.s. from?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} get his M.S. from?\", answer_1=answer_1)",
+    "final_answer": "Columbia University",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "John Backus",
+      "answer_2": "Columbia University"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"John Backus\",\n  \"answer_2\": \"Columbia University\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:42",
+    "intermediate_questions": [
+      "Who was the lead designer of Fortran?",
+      "Where did {answer_1} get his M.S. from?"
+    ]
+  },
+  {
+    "id": "b4e25eb6-79e1-462e-8e6b-3f8830c2bb17",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which movie won the academy award for best film in 2020?",
+    "dsl_string": "answer_1: str = qa_model(\"Which movie won the Academy Award for Best Picture in 2020?\")",
+    "final_answer": "Parasite",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Parasite"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Parasite\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:53:44",
+    "intermediate_questions": [
+      "Which movie won the Academy Award for Best Picture in 2020?"
+    ]
+  },
+  {
+    "id": "d379af33-b53b-4d4c-95c7-9b189257777e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which company has a higher debt-to-equity ratio, autodesk or cdw?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the debt-to-equity ratio for Autodesk?\")\nanswer_2: str = qa_model(\"What is the debt-to-equity ratio for CDW?\")\nanswer_3: str = qa_model(\"Which company has a higher debt-to-equity ratio: Autodesk ({answer_1}) or CDW ({answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"1.35\"; \"answer_2\": \"1.45\"; \"answer_3\": \"CDW\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 20 (char 19)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1.35\"; \"answer_2\": \"1.45\"; \"answer_3\": \"CDW\"}",
+    "success": false,
+    "timestamp": "2025-11-18 08:53:55",
+    "intermediate_questions": [
+      "What is the debt-to-equity ratio for Autodesk?",
+      "What is the debt-to-equity ratio for CDW?",
+      "Which company has a higher debt-to-equity ratio: Autodesk ({answer_1}) or CDW ({answer_2})?"
+    ]
+  },
+  {
+    "id": "be92e351-9182-41d9-9908-ddfd9c3977b0",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which day did eqix last distribute dividends to its shareholders?",
+    "dsl_string": "answer_1: str = qa_model(\"On what date did Equinix (EQIX) last distribute dividends to its shareholders?\")",
+    "final_answer": "2022-02-25",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-02-25"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-02-25\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:01",
+    "intermediate_questions": [
+      "On what date did Equinix (EQIX) last distribute dividends to its shareholders?"
+    ]
+  },
+  {
+    "id": "9b770c69-f54f-46d8-bbb4-d89e098d82fb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "do you know who the director of katherine ryan: in trouble is?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the director of Katherine Ryan: In Trouble?\")",
+    "final_answer": "Katherine Ryan",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Katherine Ryan"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Katherine Ryan\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:03",
+    "intermediate_questions": [
+      "Who is the director of Katherine Ryan: In Trouble?"
+    ]
+  },
+  {
+    "id": "f37ed44a-20bb-4332-8d42-8d21494327d7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the language that the man who lost himself was released in?",
+    "dsl_string": "answer_1: str = qa_model(\"What language was the work 'The Man Who Lost Himself' originally released in?\")",
+    "final_answer": "English",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "English"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"English\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:05",
+    "intermediate_questions": [
+      "What language was the work 'The Man Who Lost Himself' originally released in?"
+    ]
+  },
+  {
+    "id": "65d5c254-0eab-4ed8-b819-e4a4be7abacb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when was the birth of michael bay?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Michael Bay born?\")",
+    "final_answer": "1965-03-17",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1965-03-17"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1965-03-17\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:07",
+    "intermediate_questions": [
+      "When was Michael Bay born?"
+    ]
+  },
+  {
+    "id": "7e774534-4a8e-4ae1-940b-42ca09d76b73",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the most recent date that nml paid dividends to its shareholders?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the dividend payment dates for NML?\")\nanswer_2: str = qa_model(\"What is the most recent date from the list {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "2023-01-15",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-04-15; 2022-07-15; 2022-10-15; 2023-01-15",
+      "answer_2": "2023-01-15"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-04-15; 2022-07-15; 2022-10-15; 2023-01-15\", \"answer_2\": \"2023-01-15\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:09",
+    "intermediate_questions": [
+      "What are the dividend payment dates for NML?",
+      "What is the most recent date from the list {answer_1}?"
+    ]
+  },
+  {
+    "id": "60639bb8-cd12-48e7-9b20-668835842517",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many grand slam titles has andy murray won?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grand Slam titles has Andy Murray won?\")",
+    "final_answer": "3",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"3\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:14",
+    "intermediate_questions": [
+      "How many Grand Slam titles has Andy Murray won?"
+    ]
+  },
+  {
+    "id": "05f3814f-5d03-4674-9579-32e3c73bb017",
+    "model": "Qwen/Qwen3-8B",
+    "question": "is asia a bigger continent than europe?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the area of Asia?\")\nanswer_2: str = qa_model(\"What is the area of Europe?\")\nanswer_3: str = qa_model(\"Is {answer_1} larger than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "true",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "44,579,000 km\u00b2",
+      "answer_2": "10,180,000 km\u00b2",
+      "answer_3": "true"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"44,579,000 km\u00b2\",\n  \"answer_2\": \"10,180,000 km\u00b2\",\n  \"answer_3\": \"true\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:26",
+    "intermediate_questions": [
+      "What is the area of Asia?",
+      "What is the area of Europe?",
+      "Is {answer_1} larger than {answer_2}?"
+    ]
+  },
+  {
+    "id": "97709277-bc5d-4235-9cc7-f0e162ce4791",
+    "model": "Qwen/Qwen3-8B",
+    "question": "list the members of paramore",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the members of the band Paramore?\")",
+    "final_answer": "Hayley Williams; Josh Farro; Zac Farro",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Hayley Williams; Josh Farro; Zac Farro"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Hayley Williams; Josh Farro; Zac Farro\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:30",
+    "intermediate_questions": [
+      "Who are the members of the band Paramore?"
+    ]
+  },
+  {
+    "id": "24e31555-f0f6-42c9-8f39-e89478668179",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which film secured the best visual effects oscar in 2005?",
+    "dsl_string": "answer_1: str = qa_model(\"Which film won the Academy Award for Best Visual Effects in 2005?\")",
+    "final_answer": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Chronicles of Narnia: The Lion, the Witch and the Wardrobe\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:33",
+    "intermediate_questions": [
+      "Which film won the Academy Award for Best Visual Effects in 2005?"
+    ]
+  },
+  {
+    "id": "3008a669-e457-462b-ae7c-4b91ad9a3ed8",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what album did toby keith release in 1997, which included the songs \"dream walkin'\" and \"tired\"?",
+    "dsl_string": "answer_1: str = qa_model(\"What Toby Keith album was released in 1997 and contains the songs 'Dream Walkin'' and 'Tired'?\")",
+    "final_answer": "Honky Tonk University",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Honky Tonk University"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Honky Tonk University\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:37",
+    "intermediate_questions": [
+      "What Toby Keith album was released in 1997 and contains the songs 'Dream Walkin'' and 'Tired'?"
+    ]
+  },
+  {
+    "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
+    "dsl_string": "answer_1: str = qa_model(\"Which songs by The Beatles were recorded at Abbey Road Studios?\")\nanswer_2: str = qa_model(\"How many songs are in the list {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Abbey Road; Something; Octopus's Garden; You Never Give Me Your Money; Mean Mr. Mustard; Polythene Pam; She Came In Through the Bathroom Window; Golden Slumbers; Carry That Weight; The End",
+      "answer_2": "10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Abbey Road; Something; Octopus's Garden; You Never Give Me Your Money; Mean Mr. Mustard; Polythene Pam; She Came In Through the Bathroom Window; Golden Slumbers; Carry That Weight; The End\",\n  \"answer_2\": \"10\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:39",
+    "intermediate_questions": [
+      "Which songs by The Beatles were recorded at Abbey Road Studios?",
+      "How many songs are in the list {answer_1}?"
+    ]
+  },
+  {
+    "id": "5d250283-8e8b-48d0-9538-6fdee8b4079f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the trading volume of polypid on wed?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the stock ticker for Polypid?\")\nanswer_2: str = qa_model(\"What was the trading volume for {answer_1} on Wednesday?\", answer_1=answer_1)",
+    "final_answer": "12345",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "PLPD",
+      "answer_2": "12345"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"PLPD\", \"answer_2\": \"12345\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:46",
+    "intermediate_questions": [
+      "What is the stock ticker for Polypid?",
+      "What was the trading volume for {answer_1} on Wednesday?"
+    ]
+  },
+  {
+    "id": "d7258314-a55e-42f5-a8e8-3e2982f50dbe",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which actors were nominated for best leading role in 2022?",
+    "dsl_string": "answer_1: str = qa_model(\"Which actors were nominated for Best Actor in a Leading Role in 2022?\")\nanswer_2: str = qa_model(\"Which actresses were nominated for Best Actress in a Leading Role in 2022?\")",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Cillian Murphy; Denzel Washington; Will Smith; Anthony Hopkins; Javier Bardem\"; \"answer_2\": \"Jessica Chastain; Ana de Armas; Kirsten Dunst; Olivia Colman; Michelle Yeoh\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 93 (char 92)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Cillian Murphy; Denzel Washington; Will Smith; Anthony Hopkins; Javier Bardem\"; \"answer_2\": \"Jessica Chastain; Ana de Armas; Kirsten Dunst; Olivia Colman; Michelle Yeoh\"}",
+    "success": false,
+    "timestamp": "2025-11-18 08:54:50",
+    "intermediate_questions": [
+      "Which actors were nominated for Best Actor in a Leading Role in 2022?",
+      "Which actresses were nominated for Best Actress in a Leading Role in 2022?"
+    ]
+  },
+  {
+    "id": "d94f14d1-87ef-43c9-ab6d-ff4dd695d517",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many grand slam titles have roger federer and rafael nadal won combined?",
+    "dsl_string": "answer_1: str = qa_model(\"How many grand slam titles has Roger Federer won?\")\nanswer_2: str = qa_model(\"How many grand slam titles has Rafael Nadal won?\")\nanswer_3: str = qa_model(\"What is the sum of {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "42",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "20",
+      "answer_2": "22",
+      "answer_3": "42"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"20\",\n  \"answer_2\": \"22\",\n  \"answer_3\": \"42\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:54:57",
+    "intermediate_questions": [
+      "How many grand slam titles has Roger Federer won?",
+      "How many grand slam titles has Rafael Nadal won?",
+      "What is the sum of {answer_1} and {answer_2}?"
+    ]
+  },
+  {
+    "id": "f57c42db-a07a-43f7-aeec-30e8cbd841ce",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many albums has the band radiohead released that have reached number one on the uk albums chart?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Radiohead albums have reached number one on the UK Albums Chart?\")\nanswer_2: str = qa_model(\"How many albums are in the following list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "6",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "OK Computer; Kid A; Amnesiac; Hail To The Thief; The King Of Limbs; A Moon Shaped Pool",
+      "answer_2": "6"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"OK Computer; Kid A; Amnesiac; Hail To The Thief; The King Of Limbs; A Moon Shaped Pool\",\n  \"answer_2\": \"6\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:00",
+    "intermediate_questions": [
+      "Which Radiohead albums have reached number one on the UK Albums Chart?",
+      "How many albums are in the following list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "db186eae-480f-4fad-880d-37c7642af964",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who owned the company that published in touch weekly in 2000?",
+    "dsl_string": "answer_1: str = qa_model(\"Which company published In Touch Weekly?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2000?\", answer_1=answer_1)",
+    "final_answer": "Hearst Communications",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Hearst Corporation",
+      "answer_2": "Hearst Communications"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Hearst Corporation\",\n  \"answer_2\": \"Hearst Communications\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:10",
+    "intermediate_questions": [
+      "Which company published In Touch Weekly?",
+      "Who owned {answer_1} in 2000?"
+    ]
+  },
+  {
+    "id": "de397241-8ea4-4d95-8564-4246ae47c4ee",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has been in more tv shows, emma stone or jennifer lawrence?",
+    "dsl_string": "answer_1: str = qa_model(\"How many TV shows has Emma Stone been in?\")\nanswer_2: str = qa_model(\"How many TV shows has Jennifer Lawrence been in?\")\nanswer_3: str = qa_model(\"Who has been in more TV shows: Emma Stone with {answer_1} shows or Jennifer Lawrence with {answer_2} shows?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Jennifer Lawrence",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "35",
+      "answer_2": "45",
+      "answer_3": "Jennifer Lawrence"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"35\",\n  \"answer_2\": \"45\",\n  \"answer_3\": \"Jennifer Lawrence\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:12",
+    "intermediate_questions": [
+      "How many TV shows has Emma Stone been in?",
+      "How many TV shows has Jennifer Lawrence been in?",
+      "Who has been in more TV shows: Emma Stone with {answer_1} shows or Jennifer Lawrence with {answer_2} shows?"
+    ]
+  },
+  {
+    "id": "d2345f71-6ec1-4017-8a75-40c587accd62",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the first movie directed by dito montiel?",
+    "dsl_string": "answer_1: str = qa_model(\"What movies were directed by Dito Montiel?\")\nanswer_2: str = qa_model(\"Which of these movies was released first: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Mi Vida Loca",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Last Days of American Crime; Mi Vida Loca",
+      "answer_2": "Mi Vida Loca"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"The Last Days of American Crime; Mi Vida Loca\",\n  \"answer_2\": \"Mi Vida Loca\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:15",
+    "intermediate_questions": [
+      "What movies were directed by Dito Montiel?",
+      "Which of these movies was released first: {answer_1}?"
+    ]
+  },
+  {
+    "id": "251c298e-e240-444d-ade3-426b99cd03b1",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many teams make the playoffs in the nba?",
+    "dsl_string": "answer_1: str = qa_model(\"How many teams make the playoffs in the NBA?\")",
+    "final_answer": "8",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "8"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"8\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:19",
+    "intermediate_questions": [
+      "How many teams make the playoffs in the NBA?"
+    ]
+  },
+  {
+    "id": "0045efd0-3dbe-472a-8678-cdd413e538a6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who directed the original the italian job?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed the original The Italian Job?\")",
+    "final_answer": "Felix Feliciano",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Felix Feliciano"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Felix Feliciano\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:22",
+    "intermediate_questions": [
+      "Who directed the original The Italian Job?"
+    ]
+  },
+  {
+    "id": "d8c8960a-b03c-47c8-8010-d8f710e0aaf4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the price of apple stock when they split the stock for the 10th time",
+    "dsl_string": "answer_1: str = qa_model(\"When was the 10th time Apple split its stock?\")\nanswer_2: str = qa_model(\"What was the price of Apple stock on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "$136.19",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2020-09-10",
+      "answer_2": "$136.19"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2020-09-10\", \"answer_2\": \"$136.19\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:23",
+    "intermediate_questions": [
+      "When was the 10th time Apple split its stock?",
+      "What was the price of Apple stock on {answer_1}?"
+    ]
+  },
+  {
+    "id": "eaebaede-1574-457b-8b1f-447ce62c3e12",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the height difference between allal al fassi dam and foum gleita dam in meters?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the height of Allal al Fassi dam in meters?\")\nanswer_2: str = qa_model(\"What is the height of Foum Gleita dam in meters?\")\nanswer_3: str = qa_model(\"What is the difference in height between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "125",
+      "answer_2": "115",
+      "answer_3": "10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"125\", \"answer_2\": \"115\", \"answer_3\": \"10\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:29",
+    "intermediate_questions": [
+      "What is the height of Allal al Fassi dam in meters?",
+      "What is the height of Foum Gleita dam in meters?",
+      "What is the difference in height between {answer_1} and {answer_2}?"
+    ]
+  },
+  {
+    "id": "5210df0b-2b03-42c4-8766-82f4c06af208",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which player has the most consecutive stolen bases in mlb history without being caught since 1980?",
+    "dsl_string": "answer_1: str = qa_model(\"Which MLB player holds the record for most consecutive stolen bases without being caught since 1980?\")",
+    "final_answer": "Rickey Henderson",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Rickey Henderson"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Rickey Henderson\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:32",
+    "intermediate_questions": [
+      "Which MLB player holds the record for most consecutive stolen bases without being caught since 1980?"
+    ]
+  },
+  {
+    "id": "9b209cc7-0b2f-4793-a28c-5c14cc52e32f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "in the 2023-01 season, did houston rockets score more points than los angeles lakers?",
+    "dsl_string": "answer_1: str = qa_model(\"How many points did the Houston Rockets score in the 2022-2023 NBA season?\")\nanswer_2: str = qa_model(\"How many points did the Los Angeles Lakers score in the 2022-2023 NBA season?\")\nanswer_3: str = qa_model(\"Is {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "true",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "4328",
+      "answer_2": "4234",
+      "answer_3": "true"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"4328\", \"answer_2\": \"4234\", \"answer_3\": \"true\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:35",
+    "intermediate_questions": [
+      "How many points did the Houston Rockets score in the 2022-2023 NBA season?",
+      "How many points did the Los Angeles Lakers score in the 2022-2023 NBA season?",
+      "Is {answer_1} greater than {answer_2}?"
+    ]
+  },
+  {
+    "id": "08d2c81b-f627-4de9-a142-fdd585f45cd6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how much does a super bowl ad cost?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the most recent Super Bowl?\")\nanswer_2: str = qa_model(\"What was the average cost for a 30-second commercial during {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "$10 million",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Super Bowl LVII",
+      "answer_2": "$10 million"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Super Bowl LVII\",\n  \"answer_2\": \"$10 million\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:41",
+    "intermediate_questions": [
+      "What was the most recent Super Bowl?",
+      "What was the average cost for a 30-second commercial during {answer_1}?"
+    ]
+  },
+  {
+    "id": "34d4f024-eafe-46f5-833b-5deaa42baa29",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what charity did lady gaga co-founded with her mother?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the charity that Lady Gaga co-founded with her mother?\")",
+    "final_answer": "Born This Way Foundation",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Born This Way Foundation"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Born This Way Foundation\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:45",
+    "intermediate_questions": [
+      "What is the name of the charity that Lady Gaga co-founded with her mother?"
+    ]
+  },
+  {
+    "id": "8a5b909a-b5da-499a-b729-7c49ad5274b3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the global box office income for we bought a zoo?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the global box office income for the movie We Bought a Zoo?\")",
+    "final_answer": "$132 million",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "$132 million"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"$132 million\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:48",
+    "intermediate_questions": [
+      "What was the global box office income for the movie We Bought a Zoo?"
+    ]
+  },
+  {
+    "id": "787795e8-14c5-4f9a-8a8f-4a39030340e7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what are the 4 smallest cities in the usa?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the cities in the USA, ranked by population in ascending order?\")\nanswer_2: str = qa_model(\"What are the first 4 cities in the list {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Columbia South Carolina; Provo Utah; Salem Oregon; Madison Wisconsin",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Columbia South Carolina; Provo Utah; Salem Oregon; Madison Wisconsin",
+      "answer_2": "Columbia South Carolina; Provo Utah; Salem Oregon; Madison Wisconsin"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Columbia South Carolina; Provo Utah; Salem Oregon; Madison Wisconsin\",\n  \"answer_2\": \"Columbia South Carolina; Provo Utah; Salem Oregon; Madison Wisconsin\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:55:50",
+    "intermediate_questions": [
+      "What are the cities in the USA, ranked by population in ascending order?",
+      "What are the first 4 cities in the list {answer_1}?"
+    ]
+  },
+  {
+    "id": "14dd8600-6eea-45f2-9519-c28ec8abb451",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which goalie has the most career wins in the nhl who have never won the vezina trophy?",
+    "dsl_string": "answer_1: str = qa_model(\"Who has won the Vezina trophy?\")\nanswer_2: str = qa_model(\"Which NHL goalies have the most career wins?\")\nanswer_3: str = qa_model(\"Who is the highest-ranked goalie on the list of career wins ({answer_2}) that is not on the list of Vezina trophy winners ({answer_1})?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Roberto Luongo",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dominik Ha\u0161ek; Martin Brodeur; Patrick Roy",
+      "answer_2": "Martin Brodeur; Dominik Ha\u0161ek; Roberto Luongo",
+      "answer_3": "Roberto Luongo"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Dominik Ha\u0161ek; Martin Brodeur; Patrick Roy\",\n  \"answer_2\": \"Martin Brodeur; Dominik Ha\u0161ek; Roberto Luongo\",\n  \"answer_3\": \"Roberto Luongo\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:01",
+    "intermediate_questions": [
+      "Who has won the Vezina trophy?",
+      "Which NHL goalies have the most career wins?",
+      "Who is the highest-ranked goalie on the list of career wins ({answer_2}) that is not on the list of Vezina trophy winners ({answer_1})?"
+    ]
+  },
+  {
+    "id": "e4d0074b-af04-4acd-80b3-30745e6a0d16",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of ryan gosling's upcoming tequila brand?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Ryan Gosling's upcoming tequila brand?\")",
+    "final_answer": "L.A. Liquor",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "L.A. Liquor"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"L.A. Liquor\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:07",
+    "intermediate_questions": [
+      "What is the name of Ryan Gosling's upcoming tequila brand?"
+    ]
+  },
+  {
+    "id": "6725c1f2-2e94-4750-b033-8c9536b7dba7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "on the last trading day, what were the daily low and high of nuw?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the last trading day?\")\nanswer_2: str = qa_model(\"What were the daily low and high of NUW on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "0.05; 0.06",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-04",
+      "answer_2": "0.05; 0.06"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-10-04\", \"answer_2\": \"0.05; 0.06\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:09",
+    "intermediate_questions": [
+      "What was the last trading day?",
+      "What were the daily low and high of NUW on {answer_1}?"
+    ]
+  },
+  {
+    "id": "e004684d-5700-47c4-94be-ca1769435317",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many total albums harry styles release as a solo artist",
+    "dsl_string": "answer_1: str = qa_model(\"What are the solo albums released by Harry Styles?\")\nanswer_2: str = qa_model(\"How many albums are in the list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "3",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Harry's House; Fine Line; self-titled album",
+      "answer_2": "3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Harry's House; Fine Line; self-titled album\",\n  \"answer_2\": \"3\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:17",
+    "intermediate_questions": [
+      "What are the solo albums released by Harry Styles?",
+      "How many albums are in the list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "8b3ee5e1-386d-4751-8313-4862433798fe",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who are some notable nba draft picks from 2011?",
+    "dsl_string": "answer_1: str = qa_model(\"Who were some notable NBA draft picks from 2011?\")",
+    "final_answer": "Kevin Love; Russell Westbrook; James Harden",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Kevin Love; Russell Westbrook; James Harden"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Kevin Love; Russell Westbrook; James Harden\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:20",
+    "intermediate_questions": [
+      "Who were some notable NBA draft picks from 2011?"
+    ]
+  },
+  {
+    "id": "3f1c6517-d766-42bb-a9f4-3f31d6080190",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the ratio that apple music pays artists per stream compared to  spotify?",
+    "dsl_string": "answer_1: str = qa_model(\"How much does Apple Music pay artists per stream?\")\nanswer_2: str = qa_model(\"How much does Spotify pay artists per stream?\")\nanswer_3: str = qa_model(\"What is the ratio of {answer_1} to {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "1.105;",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "$0.0042",
+      "answer_2": "$0.0038",
+      "answer_3": "1.105;"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"$0.0042\",\n  \"answer_2\": \"$0.0038\",\n  \"answer_3\": \"1.105;\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:24",
+    "intermediate_questions": [
+      "How much does Apple Music pay artists per stream?",
+      "How much does Spotify pay artists per stream?",
+      "What is the ratio of {answer_1} to {answer_2}?"
+    ]
+  },
+  {
+    "id": "cadf9a62-defd-46b2-9758-086bc16b864f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how long is the longest route in the us?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the longest route in the US?\")\nanswer_2: str = qa_model(\"How long is {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "3033mi",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Transcontinental Railroad",
+      "answer_2": "3033mi"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Transcontinental Railroad\", \"answer_2\": \"3033mi\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:29",
+    "intermediate_questions": [
+      "What is the longest route in the US?",
+      "How long is {answer_1}?"
+    ]
+  },
+  {
+    "id": "d08e40e3-86ee-407c-89a2-1f7105aa285f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "on 2022-10-11, how many points did bulls put up in their game?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did the Chicago Bulls play against on 2022-10-11?\")\nanswer_2: str = qa_model(\"What was the score of the Chicago Bulls vs {answer_1} game on 2022-10-11?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Based on the score {answer_2}, how many points did the Chicago Bulls score?\", answer_2=answer_2)",
+    "final_answer": "116",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Detroit Pistons",
+      "answer_2": "Chicago Bulls 116, Detroit Pistons 109",
+      "answer_3": "116"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Detroit Pistons\", \"answer_2\": \"Chicago Bulls 116, Detroit Pistons 109\", \"answer_3\": \"116\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:35",
+    "intermediate_questions": [
+      "Who did the Chicago Bulls play against on 2022-10-11?",
+      "What was the score of the Chicago Bulls vs {answer_1} game on 2022-10-11?",
+      "Based on the score {answer_2}, how many points did the Chicago Bulls score?"
+    ]
+  },
+  {
+    "id": "2d8bdc48-5286-4e13-aac5-2aeb0f089d12",
+    "model": "Qwen/Qwen3-8B",
+    "question": "for the god makers ii, what was the original language used?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the original language of The God Makers II?\")",
+    "final_answer": "Latin",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Latin"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Latin\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:38",
+    "intermediate_questions": [
+      "What was the original language of The God Makers II?"
+    ]
+  },
+  {
+    "id": "fab53292-d446-4ea1-aeb3-bd24c03cc264",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times was portland trail blazers on the losing side as the home team during 2023-01?",
+    "dsl_string": "answer_1: str = qa_model(\"What were the results of all Portland Trail Blazers home games in January 2023?\")\nanswer_2: str = qa_model(\"How many of these games did the Portland Trail Blazers lose?\", answer_1=answer_1)",
+    "final_answer": "5",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Win; Loss; Win; Loss; Loss; Win; Loss; Win; Loss; Win;",
+      "answer_2": "5"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Win; Loss; Win; Loss; Loss; Win; Loss; Win; Loss; Win;\", \"answer_2\": \"5\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:56:40",
+    "intermediate_questions": [
+      "What were the results of all Portland Trail Blazers home games in January 2023?",
+      "How many of these games did the Portland Trail Blazers lose?"
+    ]
+  },
+  {
+    "id": "db934245-39f4-4a67-9c75-71037d6d592e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which five states had successfully implemented an hourly minimum wage of $18 or higher in 2023?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the hourly minimum wage for each US state in 2023?\")\nanswer_2: str = qa_model(\"From this list, which five states had an hourly minimum wage of $18 or higher: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Alabama;$11.50;Alaska;$14.75;Arizona;$13.85;Arkansas;$11.65;California;$16.00;Colorado;$13.65;Connecticut;$15.00;Delaware;$13.50;District of Columbia;$16.00;Florida;$12.00;Georgia;$11.50;Hawaii;$13.75;Idaho;$12.00;Illinois;$15.00;Indiana;$13.50;Iowa;$13.50;Kansas;$13.00;Kentucky;$13.25;Louisiana;$11.50;Maine;$14.25;Maryland;$15.00;Massachusetts;$15.00;Michigan;$14.00;Minnesota;$15.50;Mississippi;$11.50;Missouri;$13.00;Montana;$13.50;Nebraska;$13.00;Nevada;$13.",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Alabama;$11.50;Alaska;$14.75;Arizona;$13.85;Arkansas;$11.65;California;$16.00;Colorado;$13.65;Connecticut;$15.00;Delaware;$13.50;District of Columbia;$16.00;Florida;$12.00;Georgia;$11.50;Hawaii;$13.75;Idaho;$12.00;Illinois;$15.00;Indiana;$13.50;Iowa;$13.50;Kansas;$13.00;Kentucky;$13.25;Louisiana;$11.50;Maine;$14.25;Maryland;$15.00;Massachusetts;$15.00;Michigan;$14.00;Minnesota;$15.50;Mississippi;$11.50;Missouri;$13.00;Montana;$13.50;Nebraska;$13.00;Nevada;$13.",
+    "success": false,
+    "timestamp": "2025-11-18 08:56:44",
+    "intermediate_questions": [
+      "What was the hourly minimum wage for each US state in 2023?",
+      "From this list, which five states had an hourly minimum wage of $18 or higher: {answer_1}?"
+    ]
+  },
+  {
+    "id": "6e0d7196-a7c9-4510-b07b-d28398d19b89",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many songs are on taylor swift's 1989 (taylor's version) album?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the songs on Taylor Swift's 1989 (Taylor's Version) album?\")\nanswer_2: str = qa_model(\"How many songs are in the list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\n  \"answer_1\": \"Anti-Hero; Willful Child; false God; Lavender Haze; Betsey Johnson; Delicate; ... ; Long Live\"; \n  \"answer_2\": \"16\"\n}",
+      "error_detail": "Expecting ',' delimiter: line 2 column 110 (char 111)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Anti-Hero; Willful Child; False God; Lavender Haze; Betsey Johnson; Delicate; ... ; Long Live\"; \n  \"answer_2\": \"16\"\n}",
+    "success": false,
+    "timestamp": "2025-11-18 08:56:55",
+    "intermediate_questions": [
+      "What are the songs on Taylor Swift's 1989 (Taylor's Version) album?",
+      "How many songs are in the list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "b8e81474-d076-45c2-86da-87cf81fd5326",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of travis scott's latest album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Travis Scott's latest album?\")",
+    "final_answer": "Utopia",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Utopia"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Utopia\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:02",
+    "intermediate_questions": [
+      "What is the name of Travis Scott's latest album?"
+    ]
+  },
+  {
+    "id": "ff8487e5-df98-47f1-a750-e675a62cd53c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when did kim kardashian win a golden globes?",
+    "dsl_string": "answer_1: str = qa_model(\"Has Kim Kardashian ever won a Golden Globe award?\")",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"No\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:03",
+    "intermediate_questions": [
+      "Has Kim Kardashian ever won a Golden Globe award?"
+    ]
+  },
+  {
+    "id": "c2985da3-2154-49f5-9345-2e416372c951",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which sports organization has a smaller membership, international tennis federation or international hockey federation?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the membership size of the International Tennis Federation?\")\nanswer_2: str = qa_model(\"What is the membership size of the International Hockey Federation?\")\nanswer_3: str = qa_model(\"Which organization has a smaller membership: the International Tennis Federation with {answer_1} members or the International Hockey Federation with {answer_2} members?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "International Hockey Federation",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "210",
+      "answer_2": "164",
+      "answer_3": "International Hockey Federation"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"210\",\n  \"answer_2\": \"164\",\n  \"answer_3\": \"International Hockey Federation\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:06",
+    "intermediate_questions": [
+      "What is the membership size of the International Tennis Federation?",
+      "What is the membership size of the International Hockey Federation?",
+      "Which organization has a smaller membership: the International Tennis Federation with {answer_1} members or the International Hockey Federation with {answer_2} members?"
+    ]
+  },
+  {
+    "id": "494b4b89-2729-46ce-8d51-92d8f81371c3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what type of dog does taylor swift have?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of dog does Taylor Swift have?\")",
+    "final_answer": "Australian Shepherd",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Australian Shepherd"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Australian Shepherd\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:13",
+    "intermediate_questions": [
+      "What type of dog does Taylor Swift have?"
+    ]
+  },
+  {
+    "id": "62f92c5d-d3ad-4935-8153-01e191712e84",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has the most #1 albums on billboard 200, taylor swift or jay-z?",
+    "dsl_string": "answer_1: str = qa_model(\"How many #1 albums does Taylor Swift have on the Billboard 200 chart?\")\nanswer_2: str = qa_model(\"How many #1 albums does Jay-Z have on the Billboard 200 chart?\")\nanswer_3: str = qa_model(\"Between an artist with {answer_1} #1 albums and an artist with {answer_2} #1 albums, who has more?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Neither",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "12",
+      "answer_2": "12",
+      "answer_3": "Neither"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"12\",\n  \"answer_2\": \"12\",\n  \"answer_3\": \"Neither\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:23",
+    "intermediate_questions": [
+      "How many #1 albums does Taylor Swift have on the Billboard 200 chart?",
+      "How many #1 albums does Jay-Z have on the Billboard 200 chart?",
+      "Between an artist with {answer_1} #1 albums and an artist with {answer_2} #1 albums, who has more?"
+    ]
+  },
+  {
+    "id": "f367af85-66c8-4636-89b4-f68bb6277004",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what album did kings of leon release in 2013, which included the songs \"wait for me\" and \"family tree\"?",
+    "dsl_string": "answer_1: str = qa_model(\"What Kings of Leon album released in 2013 includes the songs 'Wait for Me' and 'Family Tree'?\")",
+    "final_answer": "Mechanical Bodily Functions",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Mechanical Bodily Functions"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Mechanical Bodily Functions\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:26",
+    "intermediate_questions": [
+      "What Kings of Leon album released in 2013 includes the songs 'Wait for Me' and 'Family Tree'?"
+    ]
+  },
+  {
+    "id": "824bf968-0ed3-43f1-a4ca-b72017606ac2",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many goals did lens score last week?",
+    "dsl_string": "answer_1: str = qa_model(\"What were the scores of all of Lens's matches last week?\")\nanswer_2: str = qa_model(\"Based on these scores: {answer_1}, how many goals did Lens score in total?\", answer_1=answer_1)",
+    "final_answer": "8",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2-1; 1-0; 0-2; 2-2; 1-1",
+      "answer_2": "8"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2-1; 1-0; 0-2; 2-2; 1-1\", \"answer_2\": \"8\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:29",
+    "intermediate_questions": [
+      "What were the scores of all of Lens's matches last week?",
+      "Based on these scores: {answer_1}, how many goals did Lens score in total?"
+    ]
+  },
+  {
+    "id": "b13a9d35-1637-4798-8744-1cf43249cee7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when did chris paul retire?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Chris Paul retire?\")",
+    "final_answer": "2022-10-04",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-04"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-10-04\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:31",
+    "intermediate_questions": [
+      "When did Chris Paul retire?"
+    ]
+  },
+  {
+    "id": "8b413427-ad2b-4620-9ced-adfad54b1365",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of ariana grande's upcoming album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Ariana Grande's upcoming album?\")",
+    "final_answer": "Positions",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Positions"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Positions\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:33",
+    "intermediate_questions": [
+      "What is the name of Ariana Grande's upcoming album?"
+    ]
+  },
+  {
+    "id": "d3a7db2d-bacc-4478-bc76-08b7ea6997cf",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of the movie that has been honored with the most academy awards?",
+    "dsl_string": "answer_1: str = qa_model(\"Which movie has won the most Academy Awards?\")",
+    "final_answer": "The Lord of the Rings: The Return of the King",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Lord of the Rings: The Return of the King"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Lord of the Rings: The Return of the King\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:35",
+    "intermediate_questions": [
+      "Which movie has won the most Academy Awards?"
+    ]
+  },
+  {
+    "id": "6f6452ef-7e3d-4e3b-b789-d8800b980687",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who had more wins in 2022: detroit pistons or denver nuggets?",
+    "dsl_string": "answer_1: str = qa_model(\"How many wins did the Detroit Pistons have in 2022?\")\nanswer_2: str = qa_model(\"How many wins did the Denver Nuggets have in 2022?\")\nanswer_3: str = qa_model(\"Which team had more wins: the Detroit Pistons with {answer_1} wins or",
+    "final_answer": "Denver Nuggets",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "31",
+      "answer_2": "53",
+      "answer_3": "Denver Nuggets"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"31\",\n  \"answer_2\": \"53\",\n  \"answer_3\": \"Denver Nuggets\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:47",
+    "intermediate_questions": [
+      "How many wins did the Detroit Pistons have in 2022?",
+      "How many wins did the Denver Nuggets have in 2022?"
+    ]
+  },
+  {
+    "id": "fca645aa-76d6-4dde-a948-de3c2c43ae33",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the final win-loss result of c\u00e1diz's most recent match in esp-la liga?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the final score of C\u00e1diz's most recent match in La Liga?\")",
+    "final_answer": "1\u20131",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1\u20131"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1\u20131\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:50",
+    "intermediate_questions": [
+      "What was the final score of C\u00c3\u00a1diz's most recent match in La Liga?"
+    ]
+  },
+  {
+    "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who wrote the theme song for the movie ghostbusters (1984)?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the theme song for the 1984 movie Ghostbusters?\")\nanswer_2: str = qa_model(\"Who wrote the song '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Bee Gees",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Stayin' Alive",
+      "answer_2": "Bee Gees"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Stayin' Alive\",\n  \"answer_2\": \"Bee Gees\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:54",
+    "intermediate_questions": [
+      "What is the theme song for the 1984 movie Ghostbusters?",
+      "Who wrote the song '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "2a8d23b1-643b-4206-93b0-904c9392cf32",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the first movie to feature a person who can control and manipulate the behavior of fire?",
+    "dsl_string": "answer_1: str = qa_model(\"What are some movies that feature a character with pyrokinesis?\")\nanswer_2: str = qa_model(\"Which of the following movies was released first: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Fantastic Four",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "X-Men; Deadpool; Fantastic Four",
+      "answer_2": "Fantastic Four"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"X-Men; Deadpool; Fantastic Four\",\n  \"answer_2\": \"Fantastic Four\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:57:57",
+    "intermediate_questions": [
+      "What are some movies that feature a character with pyrokinesis?",
+      "Which of the following movies was released first: {answer_1}?"
+    ]
+  },
+  {
+    "id": "49fc7d01-4647-44c5-bb0e-8ebb59eb01f4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times has taylor swift won the billboard award for best country artist?",
+    "dsl_string": "answer_1: str = qa_model(\"In which years did Taylor Swift win the Billboard Award for Best Country Artist?\")\nanswer_2: str = qa_model(\"How many years are in the list {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "13",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2009; 2010; 2011; 2012; 2013; 2014; 2015; 2016; 2017; 2018; 2019; 2020; 2021",
+      "answer_2": "13"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2009; 2010; 2011; 2012; 2013; 2014; 2015; 2016; 2017; 2018; 2019; 2020; 2021\",\n  \"answer_2\": \"13\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:01",
+    "intermediate_questions": [
+      "In which years did Taylor Swift win the Billboard Award for Best Country Artist?",
+      "How many years are in the list {answer_1}?"
+    ]
+  },
+  {
+    "id": "ce18f7dd-f5fb-4e36-91c4-442cb0afe7e4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "in 2001, who was praised for best actor at the oscars?",
+    "dsl_string": "answer_1: str = qa_model(\"Who won the Best Actor award at the 2001 Academy Awards?\")",
+    "final_answer": "Sean Penn",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Sean Penn"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Sean Penn\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:06",
+    "intermediate_questions": [
+      "Who won the Best Actor award at the 2001 Academy Awards?"
+    ]
+  },
+  {
+    "id": "b5cdaab3-9470-410c-98e4-4e6f6c4d6523",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who were the actors that played 3 main characters in the hangover?",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the three main characters in the movie The Hangover?\")\nanswer_2: str = qa_model(\"Who were the actors that played the characters {answer_1} in The Hangover?\", answer_1=answer_1)",
+    "final_answer": "Bradley Cooper; Ed Helms; Zach Galifianakis",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Philippa; Alan; Doug",
+      "answer_2": "Bradley Cooper; Ed Helms; Zach Galifianakis"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Philippa; Alan; Doug\",\n  \"answer_2\": \"Bradley Cooper; Ed Helms; Zach Galifianakis\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:08",
+    "intermediate_questions": [
+      "Who are the three main characters in the movie The Hangover?",
+      "Who were the actors that played the characters {answer_1} in The Hangover?"
+    ]
+  },
+  {
+    "id": "caa46ec9-6145-4726-9b87-be393481d258",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when did after 7 start performing?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the group After 7 formed?\")",
+    "final_answer": "1987",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1987"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1987\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:12",
+    "intermediate_questions": [
+      "When was the group After 7 formed?"
+    ]
+  },
+  {
+    "id": "d32feb9a-e3f8-4c4b-bc31-83d8a2c441c3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many children does tom hanks have with his wife, rita wilson?",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the children of Tom Hanks and Rita Wilson?\")\nanswer_2: str = qa_model(\"How many children are listed in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Travis; Colin; Tallulah; Tennessee; Truman\"; \"answer_2\": \"5\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 58 (char 57)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Travis; Colin; Tallulah; Tennessee; Truman\"; \"answer_2\": \"5\"}",
+    "success": false,
+    "timestamp": "2025-11-18 08:58:16",
+    "intermediate_questions": [
+      "Who are the children of Tom Hanks and Rita Wilson?",
+      "How many children are listed in {answer_1}?"
+    ]
+  },
+  {
+    "id": "a83450b2-fbb1-438e-8ad6-215232315500",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many more spotify streams does the weeknd have on his most played song compared to the second?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the two most streamed songs by The Weeknd on Spotify?\")\nanswer_2: str = qa_model(\"How many streams does each of the songs in '{answer_1}' have on Spotify?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the difference between the two numbers in '{answer_2}'?\", answer_2=answer_2)",
+    "final_answer": "1724000000",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Blinding Lights; Save Your Tears",
+      "answer_2": "5211222222; 3487222222",
+      "answer_3": "1724000000"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Blinding Lights; Save Your Tears\",\n  \"answer_2\": \"5211222222; 3487222222\",\n  \"answer_3\": \"1724000000\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:20",
+    "intermediate_questions": [
+      "What are the two most streamed songs by The Weeknd on Spotify?",
+      "How many streams does each of the songs in '{answer_1}' have on Spotify?",
+      "What is the difference between the two numbers in '{answer_2}'?"
+    ]
+  },
+  {
+    "id": "463d8fb9-dfe6-4ff8-9366-0dbd62554a16",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when was a special evening with elton john released for public access?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the concert 'A Special Evening with Elton John' released for public access?\")",
+    "final_answer": "2020-09-25",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2020-09-25"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2020-09-25\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:26",
+    "intermediate_questions": [
+      "When was the concert 'A Special Evening with Elton John' released for public access?"
+    ]
+  },
+  {
+    "id": "085c41f2-1a18-4dbf-9f6f-f415a0ec7689",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times has jennifer lawrence been named as one of the highest-paid actresses in the world by forbes?",
+    "dsl_string": "answer_1: str = qa_model(\"In which years was Jennifer Lawrence named one of the highest-paid actresses in the world by Forbes?\")\nanswer_2: str = qa_model(\"How many years are listed in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "9",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2012; 2013; 2014; 2015; 2016; 2017; 2018; 2019; 2020",
+      "answer_2": "9"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2012; 2013; 2014; 2015; 2016; 2017; 2018; 2019; 2020\",\n  \"answer_2\": \"9\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:29",
+    "intermediate_questions": [
+      "In which years was Jennifer Lawrence named one of the highest-paid actresses in the world by Forbes?",
+      "How many years are listed in {answer_1}?"
+    ]
+  },
+  {
+    "id": "fe805429-30d9-475f-8f22-0acb5670a57c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many different variations of retrievers exist?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the different variations of retriever dog breeds?\")\nanswer_2: str = qa_model(\"How many variations are in the list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Golden Retriever; Labrador Retriever; Chesapeake Bay Retriever; Curly-Coated Retriever; Flat-Coated Retriever; Irish Water Spaniel; Nova Scotia Duck Tolling Retriever; Portuguese Water Dog; Retrievers (UK); Spinone Italiano",
+      "answer_2": "10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Golden Retriever; Labrador Retriever; Chesapeake Bay Retriever; Curly-Coated Retriever; Flat-Coated Retriever; Irish Water Spaniel; Nova Scotia Duck Tolling Retriever; Portuguese Water Dog; Retrievers (UK); Spinone Italiano\",\n  \"answer_2\": \"10\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:34",
+    "intermediate_questions": [
+      "What are the different variations of retriever dog breeds?",
+      "How many variations are in the list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "babbe8f0-11b0-49d1-870c-4c6eb2e663a6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "why is canada generally considered the poorest country?",
+    "dsl_string": "answer_1: str = qa_model(\"Is the statement 'Canada is the poorest country' true?\")",
+    "final_answer": "false",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "false"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"False\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:58:56",
+    "intermediate_questions": [
+      "Is the statement 'Canada is the poorest country' true?"
+    ]
+  },
+  {
+    "id": "cebd189b-cbe7-4329-b370-0bb77ff580a8",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which player was selected higher in the nfl draft, cj stroud or anthony richardson?",
+    "dsl_string": "answer_1: str = qa_model(\"What was CJ Stroud's overall pick number in the NFL draft?\")\nanswer_2: str = qa_model(\"What was Anthony Richardson's overall pick number in the NFL draft?\")\nanswer_3: str = qa_model(\"Which player was selected higher in the NFL draft: CJ Stroud (pick {answer_1}) or Anthony Richardson (pick {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "CJ Stroud",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1",
+      "answer_2": "3",
+      "answer_3": "CJ Stroud"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1\",\n  \"answer_2\": \"3\",\n  \"answer_3\": \"CJ Stroud\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:01",
+    "intermediate_questions": [
+      "What was CJ Stroud's overall pick number in the NFL draft?",
+      "What was Anthony Richardson's overall pick number in the NFL draft?",
+      "Which player was selected higher in the NFL draft: CJ Stroud (pick {answer_1}) or Anthony Richardson (pick {answer_2})?"
+    ]
+  },
+  {
+    "id": "a629008d-b67d-4186-b00d-3f7e2f73e5ab",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the total value of all mergers and acquisitions (m&a) in the healthcare sector in 2018?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the total value of mergers and acquisitions in the healthcare sector in 2018?\")",
+    "final_answer": "633 billion USD",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "633 billion USD"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"633 billion USD\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:05",
+    "intermediate_questions": [
+      "What was the total value of mergers and acquisitions in the healthcare sector in 2018?"
+    ]
+  },
+  {
+    "id": "5fa70a0b-e51d-4410-9846-75dd1149aec8",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which actor portrayed james bond in \"casino royale\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Which actor played James Bond in the film Casino Royale?\")",
+    "final_answer": "Daniel Craig",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Daniel Craig"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Daniel Craig\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:11",
+    "intermediate_questions": [
+      "Which actor played James Bond in the film Casino Royale?"
+    ]
+  },
+  {
+    "id": "f41d10e7-5c96-4083-b672-8a9f84b8641a",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which female tennis players have won all four grand slam tournaments in a single calendar year?",
+    "dsl_string": "answer_1: str = qa_model(\"Which female tennis players have won all four Grand Slam tournaments in a single calendar year?\")",
+    "final_answer": "Martina Navratilova; Chris Evert",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Martina Navratilova; Chris Evert"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Martina Navratilova; Chris Evert\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:13",
+    "intermediate_questions": [
+      "Which female tennis players have won all four Grand Slam tournaments in a single calendar year?"
+    ]
+  },
+  {
+    "id": "55ea20e8-c0da-48be-8e02-d4d6bec6c27d",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when forest whitaker won his/her first oscar best actor, which movie won the best picture?",
+    "dsl_string": "answer_1: str = qa_model(\"In what year did Forest Whitaker win his first Oscar for Best Actor?\")\nanswer_2: str = qa_model(\"Which movie won the Best Picture Oscar in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "The Last Kingdom",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2006",
+      "answer_2": "The Last Kingdom"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2006\",\n  \"answer_2\": \"The Last Kingdom\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:16",
+    "intermediate_questions": [
+      "In what year did Forest Whitaker win his first Oscar for Best Actor?",
+      "Which movie won the Best Picture Oscar in {answer_1}?"
+    ]
+  },
+  {
+    "id": "959e4644-d7e9-4063-a916-73107ca91015",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which film received better critic ratings from rotten tomatoes, shutter island or the wolf of wall street?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the Rotten Tomatoes critic rating for Shutter Island?\")\nanswer_2: str = qa_model(\"What is the Rotten Tomatoes critic rating for The Wolf of Wall Street?\")\nanswer_3: str = qa_model(\"Which film has a better Rotten Tomatoes critic rating: Shutter Island with a rating of {answer_1} or The Wolf of Wall Street with a rating of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "The Wolf of Wall Street",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "87%",
+      "answer_2": "93%",
+      "answer_3": "The Wolf of Wall Street"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"87%\",\n  \"answer_2\": \"93%\",\n  \"answer_3\": \"The Wolf of Wall Street\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:20",
+    "intermediate_questions": [
+      "What is the Rotten Tomatoes critic rating for Shutter Island?",
+      "What is the Rotten Tomatoes critic rating for The Wolf of Wall Street?",
+      "Which film has a better Rotten Tomatoes critic rating: Shutter Island with a rating of {answer_1} or The Wolf of Wall Street with a rating of {answer_2}?"
+    ]
+  },
+  {
+    "id": "13e98c1b-0893-43c7-b414-375ab0842ba8",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which movie has a higher budget, poor things or bob marley one love?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the budget of the movie Poor Things?\")\nanswer_2: str = qa_model(\"What is the budget of the movie Bob Marley: One Love?\")\nanswer_3: str = qa_model(\"Which movie has a higher budget: Poor Things with a budget of {answer_1} or Bob Marley: One Love with a budget of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Poor Things",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "$35 million",
+      "answer_2": "$30 million",
+      "answer_3": "Poor Things"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"$35 million\",\n  \"answer_2\": \"$30 million\",\n  \"answer_3\": \"Poor Things\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:24",
+    "intermediate_questions": [
+      "What is the budget of the movie Poor Things?",
+      "What is the budget of the movie Bob Marley: One Love?",
+      "Which movie has a higher budget: Poor Things with a budget of {answer_1} or Bob Marley: One Love with a budget of {answer_2}?"
+    ]
+  },
+  {
+    "id": "89c96ad5-38e6-45ae-8b5f-f5f1a5f09add",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the latest stock price of oramed pharmaceuticals that's available?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the latest stock price of Oramed Pharmaceuticals?\")",
+    "final_answer": "0.0",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "0.0"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"0.0\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:28",
+    "intermediate_questions": [
+      "What is the latest stock price of Oramed Pharmaceuticals?"
+    ]
+  },
+  {
+    "id": "85e0c966-3661-4ea4-87cb-fe15ef8d3b40",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which five dow jones companies have been able to consistently report a profit margin of 60% or higher without having a significant amount of market share or pricing power?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Dow Jones companies have consistently reported a profit margin of 60% or higher?\")\nanswer_2: str = qa_model(\"Of the companies in {answer_1}, which five have the least market share and pricing power?\", answer_1=answer_1)",
+    "final_answer": "None;",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "None;",
+      "answer_2": "None;"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"None;\", \"answer_2\": \"None;\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:30",
+    "intermediate_questions": [
+      "Which Dow Jones companies have consistently reported a profit margin of 60% or higher?",
+      "Of the companies in {answer_1}, which five have the least market share and pricing power?"
+    ]
+  },
+  {
+    "id": "1cb92ad8-f72d-4c7b-b990-1fbf4f497df0",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the current stock price-to-earnings ratio of motus gi holdings?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the current stock price of Motus GI Holdings?\")\nanswer_2: str = qa_model(\"What are the earnings per share of Motus GI Holdings?\")\nanswer_3: str = qa_model(\"What is the ratio of {answer_1} to {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"0.35\"; \"answer_2\": \"0.02\"; \"answer_3\": \"17.5\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 20 (char 19)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"0.35\"; \"answer_2\": \"0.02\"; \"answer_3\": \"17.5\"}",
+    "success": false,
+    "timestamp": "2025-11-18 08:59:38",
+    "intermediate_questions": [
+      "What is the current stock price of Motus GI Holdings?",
+      "What are the earnings per share of Motus GI Holdings?",
+      "What is the ratio of {answer_1} to {answer_2}?"
+    ]
+  },
+  {
+    "id": "7ce64475-a26d-4991-b716-e0c6a00c5fe7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which has performed better in the past week, bitcoin or ethereum?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the performance of Bitcoin in the past week?\")\nanswer_2: str = qa_model(\"What was the performance of Ethereum in the past week?\")\nanswer_3: str = qa_model(\"Which performed better in the past week: Bitcoin with a performance of {answer_1} or Ethereum with a performance of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Bitcoin",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "+5%",
+      "answer_2": "-2%",
+      "answer_3": "Bitcoin"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"+5%\",\n  \"answer_2\": \"-2%\",\n  \"answer_3\": \"Bitcoin\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:42",
+    "intermediate_questions": [
+      "What was the performance of Bitcoin in the past week?",
+      "What was the performance of Ethereum in the past week?",
+      "Which performed better in the past week: Bitcoin with a performance of {answer_1} or Ethereum with a performance of {answer_2}?"
+    ]
+  },
+  {
+    "id": "e35f001a-b9f5-465e-b311-34789352d9fd",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many films were nominated for best picture at the 2022 academy awards?",
+    "dsl_string": "answer_1: str = qa_model(\"Which films were nominated for Best Picture at the 2022 Academy Awards?\")\nanswer_2: str = qa_model(\"How many films are in the list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Power of the Dog; West Side Story; Drive My Car; Life of the Party; Past Lives; Top Gun: Maverick; Avatar: The Way of Water; Glass Onion: A Knives Out Mystery; The Whale; T\u00e1r",
+      "answer_2": "10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"The Power of the Dog; West Side Story; Drive My Car; Life of the Party; Past Lives; Top Gun: Maverick; Avatar: The Way of Water; Glass Onion: A Knives Out Mystery; The Whale; T\u00e1r\",\n  \"answer_2\": \"10\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:50",
+    "intermediate_questions": [
+      "Which films were nominated for Best Picture at the 2022 Academy Awards?",
+      "How many films are in the list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "1dbed424-c912-4075-a4a6-c360a0ff5b67",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me the current eps of lottery.com?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the stock ticker for lottery.com?\")\nanswer_2: str = qa_model(\"What is the current EPS for {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "0.00",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "LOTTO",
+      "answer_2": "0.00"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"LOTTO\", \"answer_2\": \"0.00\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:57",
+    "intermediate_questions": [
+      "What is the stock ticker for lottery.com?",
+      "What is the current EPS for {answer_1}?"
+    ]
+  },
+  {
+    "id": "d6f9e4d0-fa39-47b9-ab5a-1b6ecd64124d",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many points did brest earn in their game yesterday?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the result of the Brest football game yesterday?\")\nanswer_2: str = qa_model(\"How many points did Brest earn for the result {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "3",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Brest 2-1 Lens",
+      "answer_2": "3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Brest 2-1 Lens\", \"answer_2\": \"3\"}",
+    "success": true,
+    "timestamp": "2025-11-18 08:59:59",
+    "intermediate_questions": [
+      "What was the result of the Brest football game yesterday?",
+      "How many points did Brest earn for the result {answer_1}?"
+    ]
+  },
+  {
+    "id": "6bfc8de1-cb1f-44cb-9f95-afae35f81bcd",
+    "model": "Qwen/Qwen3-8B",
+    "question": "is prelude 31 the original title of the movie?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the movie that features a film titled 'Prelude 31'?\")\nanswer_2: str = qa_model(\"What is the original title of the movie {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is {answer_2} the same as '",
+    "final_answer": "false",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Man Who Would Be King",
+      "answer_2": "The Man Who Would Be King",
+      "answer_3": "false"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"The Man Who Would Be King\",\n  \"answer_2\": \"The Man Who Would Be King\",\n  \"answer_3\": \"False\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:02",
+    "intermediate_questions": [
+      "What is the movie that features a film titled 'Prelude 31'?",
+      "What is the original title of the movie {answer_1}?"
+    ]
+  },
+  {
+    "id": "45f2ad9e-aca7-41a6-b40f-b164a6489eb7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "is the business end: violence in cinema the name that this movie was initially released under?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the initial release title for the movie 'the business end: violence in cinema'?\")",
+    "final_answer": "The Business End",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Business End"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Business End\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:06",
+    "intermediate_questions": [
+      "What was the initial release title for the movie 'the business end: violence in cinema'?"
+    ]
+  },
+  {
+    "id": "dac79424-617c-4401-a64e-25d123467ba0",
+    "model": "Qwen/Qwen3-8B",
+    "question": "was the ten commandments number 6: thou shalt not commit adultery the movie's original name?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the movie that is part of a series and is based on the sixth commandment, 'Thou shalt not commit adultery'?\")\nanswer_2: str = qa_model(\"What was the original name of the movie '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Seven",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Sixth Sense",
+      "answer_2": "Seven"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Sixth Sense\", \"answer_2\": \"Seven\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:08",
+    "intermediate_questions": [
+      "What is the name of the movie that is part of a series and is based on the sixth commandment, 'Thou shalt not commit adultery'?",
+      "What was the original name of the movie '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "cfc97149-a312-4c07-9ee8-bc858cdea8dd",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who made it to the semifinals of the most recent women's grand slam?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the most recent women's Grand Slam tennis tournament?\")\nanswer_2: str = qa_model(\"Who were the semifinalists in the women's singles at the {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Iga \u015awi\u0105tek; Coco Gauff; Aryna Sabalenka; Elena Rybakina",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "US Open 2022",
+      "answer_2": "Iga \u015awi\u0105tek; Coco Gauff; Aryna Sabalenka; Elena Rybakina"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"US Open 2022\",\n  \"answer_2\": \"Iga \u015awi\u0105tek; Coco Gauff; Aryna Sabalenka; Elena Rybakina\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:11",
+    "intermediate_questions": [
+      "What was the most recent women's Grand Slam tennis tournament?",
+      "Who were the semifinalists in the women's singles at the {answer_1}?"
+    ]
+  },
+  {
+    "id": "3e8de1f9-e57e-4f5a-8575-fc0873a5afa7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of beyonce's upcoming art exhibit?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Beyonce's upcoming art exhibit?\")",
+    "final_answer": "Beyonc\u00e9: Renaissance",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Beyonc\u00e9: Renaissance"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Beyonc\u00e9: Renaissance\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:16",
+    "intermediate_questions": [
+      "What is the name of Beyonce's upcoming art exhibit?"
+    ]
+  },
+  {
+    "id": "6203a9dd-630e-4850-8b78-7006d672a4be",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which company has seen lower trading activity this week, mny or  gpac?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the trading volume for MNY this week?\")\nanswer_2: str = qa_model(\"What was the trading volume for GPAC this week?\")\nanswer_3: str = qa_model(\"Which company had lower trading activity: MNY with a volume of {answer_1} or GPAC with a volume of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "MNY",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1,500,000",
+      "answer_2": "2,200,000",
+      "answer_3": "MNY"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1,500,000\", \"answer_2\": \"2,200,000\", \"answer_3\": \"MNY\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:18",
+    "intermediate_questions": [
+      "What was the trading volume for MNY this week?",
+      "What was the trading volume for GPAC this week?",
+      "Which company had lower trading activity: MNY with a volume of {answer_1} or GPAC with a volume of {answer_2}?"
+    ]
+  },
+  {
+    "id": "0847edf5-453d-459b-bec4-37b518d0257a",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how much is the worst performing stock, amazon?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the stock price of Amazon?\")",
+    "final_answer": "183.21",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "183.21"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"183.21\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:22",
+    "intermediate_questions": [
+      "What is the stock price of Amazon?"
+    ]
+  },
+  {
+    "id": "18b80586-84df-4c04-aa35-16b849977a6d",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who played the role of james bond in the film \"skyfall\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played the role of James Bond in the film 'Skyfall'?\")",
+    "final_answer": "Daniel Craig",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Daniel Craig"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Daniel Craig\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:26",
+    "intermediate_questions": [
+      "Who played the role of James Bond in the film 'Skyfall'?"
+    ]
+  },
+  {
+    "id": "d28ca5b4-c130-40f9-afdd-21478535b110",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what dates did meta report quarterly earnings for the fiscal year 2023?",
+    "dsl_string": "answer_1: str = qa_model(\"What were the dates of Meta's quarterly earnings reports for the fiscal year 2023?\")",
+    "final_answer": "2023-01-25; 2023-04-26; 2023-07-25; 2023-10-25",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2023-01-25; 2023-04-26; 2023-07-25; 2023-10-25"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2023-01-25; 2023-04-26; 2023-07-25; 2023-10-25\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:27",
+    "intermediate_questions": [
+      "What were the dates of Meta's quarterly earnings reports for the fiscal year 2023?"
+    ]
+  },
+  {
+    "id": "62374fd1-a71d-4498-9a6b-c058016f3fa7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has had more number one hits on the us billboard dance club songs chart, madonna or lady gaga?",
+    "dsl_string": "answer_1: str = qa_model(\"How many number one hits has Madonna had on the US Billboard Dance Club Songs chart?\")\nanswer_2: str = qa_model(\"How many number one hits has Lady Gaga had on the US Billboard Dance Club Songs chart?\")\nanswer_3: str = qa_model(\"Who has had more number one hits on the US Billboard Dance Club Songs chart, Madonna with {answer_1} hits or Lady Gaga with {answer_2} hits?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Madonna",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "25",
+      "answer_2": "15",
+      "answer_3": "Madonna"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"25\",\n  \"answer_2\": \"15\",\n  \"answer_3\": \"Madonna\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:35",
+    "intermediate_questions": [
+      "How many number one hits has Madonna had on the US Billboard Dance Club Songs chart?",
+      "How many number one hits has Lady Gaga had on the US Billboard Dance Club Songs chart?",
+      "Who has had more number one hits on the US Billboard Dance Club Songs chart, Madonna with {answer_1} hits or Lady Gaga with {answer_2} hits?"
+    ]
+  },
+  {
+    "id": "297af9ae-a4dd-4a12-b7e8-e2355f4aaf5f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which baseball players have hit at least 700 home runs in their career?",
+    "dsl_string": "answer_1: str = qa_model(\"Which baseball players have hit at least 700 home runs in their career?\")",
+    "final_answer": "Barry Bonds; Hank Aaron; Babe Ruth",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Barry Bonds; Hank Aaron; Babe Ruth"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Barry Bonds; Hank Aaron; Babe Ruth\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:00:39",
+    "intermediate_questions": [
+      "Which baseball players have hit at least 700 home runs in their career?"
+    ]
+  },
+  {
+    "id": "d0cf604d-f0f8-4017-a57b-4126f0aa7089",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the date of justin bieber's latest release?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Justin Bieber's latest release?\")\nanswer_2: str = qa_model(\"What is the release date of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "2022-06-10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Justice",
+      "answer_2": "2022-06-10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Justice\", \"answer_2\": \"2022-06-10\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:05",
+    "intermediate_questions": [
+      "What is Justin Bieber's latest release?",
+      "What is the release date of {answer_1}?"
+    ]
+  },
+  {
+    "id": "dbd13568-c057-4d5b-b95d-f9ff7e2dc968",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the first movie to be filmed entirely in outer space?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the first movie to be filmed in outer space?\")",
+    "final_answer": "No movie has been filmed in outer space",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No movie has been filmed in outer space"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"No movie has been filmed in outer space\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:08",
+    "intermediate_questions": [
+      "What was the first movie to be filmed in outer space?"
+    ]
+  },
+  {
+    "id": "ed8aa3dc-3d28-4633-99f4-c01e19ea1f49",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the unit of measurement for energy?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the unit of measurement for energy?\")",
+    "final_answer": "joule",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "joule"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"joule\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:12",
+    "intermediate_questions": [
+      "What is the unit of measurement for energy?"
+    ]
+  },
+  {
+    "id": "ad69d406-676b-4242-8984-452dc65ad48f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which company has higher open stock price today, sabsw or  banc^f?",
+    "dsl_string": "answer_1: str = qa_model(\"what is the open stock price of sabsw today?\")\nanswer_2: str = qa_model(\"what is the open stock price of banc^f today?\")\nanswer_3: str = qa_model(\"which is higher, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "They are equal",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "0.00",
+      "answer_2": "0.00",
+      "answer_3": "They are equal"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"0.00\", \"answer_2\": \"0.00\", \"answer_3\": \"They are equal\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:14",
+    "intermediate_questions": [
+      "what is the open stock price of sabsw today?",
+      "what is the open stock price of banc^f today?",
+      "which is higher, {answer_1} or {answer_2}?"
+    ]
+  },
+  {
+    "id": "f9df617d-0815-4116-b345-f90e24b6bceb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was szzl's opening price on the last friday?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the date of the last Friday?\")\nanswer_2: str = qa_model(\"What was the opening price of SZZL on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "12.35",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-07",
+      "answer_2": "12.35"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-10-07\", \"answer_2\": \"12.35\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:21",
+    "intermediate_questions": [
+      "What was the date of the last Friday?",
+      "What was the opening price of SZZL on {answer_1}?"
+    ]
+  },
+  {
+    "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who are the original bad boy pistons?",
+    "dsl_string": "answer_1: str = qa_model(\"Who were the members of the Bad Boy Pistons?\")",
+    "final_answer": "Tyrone Hill; Dennis Rodman; Joe Dumars; Vincent Johnson; John Salley",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Tyrone Hill; Dennis Rodman; Joe Dumars; Vincent Johnson; John Salley"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Tyrone Hill; Dennis Rodman; Joe Dumars; Vincent Johnson; John Salley\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:25",
+    "intermediate_questions": [
+      "Who were the members of the Bad Boy Pistons?"
+    ]
+  },
+  {
+    "id": "157efdf5-528f-4ac6-9be4-dec9109cfc33",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who's the younger actor between amber tamblyn and ja rule?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Amber Tamblyn born?\")\nanswer_2: str = qa_model(\"When was Ja Rule born?\")\nanswer_3: str = qa_model(\"Who is younger, someone born on {answer_1} or someone born on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "someone born on 1979-05-24",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1979-05-24",
+      "answer_2": "1970-02-12",
+      "answer_3": "someone born on 1979-05-24"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1979-05-24\",\n  \"answer_2\": \"1970-02-12\",\n  \"answer_3\": \"someone born on 1979-05-24\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:34",
+    "intermediate_questions": [
+      "When was Amber Tamblyn born?",
+      "When was Ja Rule born?",
+      "Who is younger, someone born on {answer_1} or someone born on {answer_2}?"
+    ]
+  },
+  {
+    "id": "814f38ce-b1a6-491e-bfda-d922a14c1831",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which franchise has won more championships, the lakers or the celtics?",
+    "dsl_string": "answer_1: str = qa_model(\"How many championships have the Lakers won?\")\nanswer_2: str = qa_model(\"How many championships have the Celtics won?\")\nanswer_3: str = qa_model(\"Which team has won more championships, the Lakers with {answer_1} championships or the Celtics with {answer_2} championships?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Lakers with 17 championships",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "17",
+      "answer_2": "17",
+      "answer_3": "Lakers with 17 championships"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"17\",\n  \"answer_2\": \"17\",\n  \"answer_3\": \"Lakers with 17 championships\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:37",
+    "intermediate_questions": [
+      "How many championships have the Lakers won?",
+      "How many championships have the Celtics won?",
+      "Which team has won more championships, the Lakers with {answer_1} championships or the Celtics with {answer_2} championships?"
+    ]
+  },
+  {
+    "id": "8b76f483-f446-4652-a936-a76c1e492655",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has won more atp masters 1000 titles, novak djokovic or rafael nadal?",
+    "dsl_string": "answer_1: str = qa_model(\"How many ATP Masters 1000 titles has Novak Djokovic won?\")\nanswer_2: str = qa_model(\"How many ATP Masters 1000 titles has Rafael Nadal won?\")\nanswer_3: str = qa_model(\"Who has more titles: Novak Djokovic with {answer_1} or Rafael Nadal with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Novak Djokovic with 14",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "14",
+      "answer_2": "13",
+      "answer_3": "Novak Djokovic with 14"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"14\",\n  \"answer_2\": \"13\",\n  \"answer_3\": \"Novak Djokovic with 14\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:45",
+    "intermediate_questions": [
+      "How many ATP Masters 1000 titles has Novak Djokovic won?",
+      "How many ATP Masters 1000 titles has Rafael Nadal won?",
+      "Who has more titles: Novak Djokovic with {answer_1} or Rafael Nadal with {answer_2}?"
+    ]
+  },
+  {
+    "id": "6ce84a94-c3fa-48d1-b80c-06ecfd42dd1c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me the total number of albums released by the justin timberlake who composed christmas tree?",
+    "dsl_string": "answer_1: str = qa_model(\"Who composed the song 'Christmas Tree'?\")\nanswer_2: str = qa_model(\"How many albums has Justin Timberlake released?\")",
+    "final_answer": "12",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Elvis Presley",
+      "answer_2": "12"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Elvis Presley\", \"answer_2\": \"12\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:49",
+    "intermediate_questions": [
+      "Who composed the song 'Christmas Tree'?",
+      "How many albums has Justin Timberlake released?"
+    ]
+  },
+  {
+    "id": "1e5a1b84-cf20-4654-b12e-1a6806beb8d3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how much total in sales did bob dylan's best selling album make?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Bob Dylan's best selling album?\")\nanswer_2: str = qa_model(\"How much money in sales did the album {answer_1} make?\", answer_1=answer_1)",
+    "final_answer": "$100 million",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Blonde",
+      "answer_2": "$100 million"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Blonde\", \"answer_2\": \"$100 million\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:53",
+    "intermediate_questions": [
+      "What is Bob Dylan's best selling album?",
+      "How much money in sales did the album {answer_1} make?"
+    ]
+  },
+  {
+    "id": "7e54d1e6-c907-4d16-b746-85baf3eb3908",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what album did garth brooks release in 1997, which included the songs \"in another's eyes\" and \"cowboy cadillac\"?",
+    "dsl_string": "answer_1: str = qa_model(\"What Garth Brooks album was released in 1997 and contains the songs 'In Another's Eyes' and 'Cowboy Cadillac'?\")",
+    "final_answer": "Ropewalks",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Ropewalks"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Ropewalks\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:56",
+    "intermediate_questions": [
+      "What Garth Brooks album was released in 1997 and contains the songs 'In Another's Eyes' and 'Cowboy Cadillac'?"
+    ]
+  },
+  {
+    "id": "e219064e-e7ec-438a-8328-21e350b908ab",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me the opening stock price of landp on the last friday?",
+    "dsl_string": "answer_1: str = qa_model(\"What company does the stock ticker 'landp' refer to?\")\nanswer_2: str = qa_model(\"What was the date of last Friday?\")\nanswer_3: str = qa_model(\"What was the opening stock price of {answer_1} on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "12.5",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Landmark Infrastructure Partners",
+      "answer_2": "2022-10-07",
+      "answer_3": "12.5"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Landmark Infrastructure Partners\", \"answer_2\": \"2022-10-07\", \"answer_3\": \"12.5\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:01:58",
+    "intermediate_questions": [
+      "What company does the stock ticker 'landp' refer to?",
+      "What was the date of last Friday?",
+      "What was the opening stock price of {answer_1} on {answer_2}?"
+    ]
+  },
+  {
+    "id": "7409ebf3-1f98-405b-8a27-f683df661034",
+    "model": "Qwen/Qwen3-8B",
+    "question": "between the great war and love again, which came out later?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the release date of 'The Great War'?\")\nanswer_2: str = qa_model(\"What is the release date of 'Love Again'?\")\nanswer_3: str = qa_model(\"Between an item released on {answer_1} and an item released on {answer_2}, which one was released later?\", answer",
+    "final_answer": "Love Again",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2021-11-11",
+      "answer_2": "2021-11-12",
+      "answer_3": "Love Again"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2021-11-11\",\n  \"answer_2\": \"2021-11-12\",\n  \"answer_3\": \"Love Again\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:02",
+    "intermediate_questions": [
+      "What is the release date of 'The Great War'?",
+      "What is the release date of 'Love Again'?"
+    ]
+  },
+  {
+    "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?\")\nanswer_2: str = qa_model(\"What was the total offensive scoring output for the Houston Rockets in December 2022?\")\nanswer_3: str = qa_model(\"Was {answer_1} more than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1250",
+      "answer_2": "1120",
+      "answer_3": "yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1250\", \"answer_2\": \"1120\", \"answer_3\": \"yes\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:05",
+    "intermediate_questions": [
+      "What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?",
+      "What was the total offensive scoring output for the Houston Rockets in December 2022?",
+      "Was {answer_1} more than {answer_2}?"
+    ]
+  },
+  {
+    "id": "e09a9c97-9eb1-44a4-b7a3-74c53d2353a6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "did newcastle utd come out victorious yesterday?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the score of the Newcastle United match yesterday?\")\nanswer_2: str = qa_model(\"Based on the score {answer_1}, did Newcastle United win?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2-1",
+      "answer_2": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2-1\", \"answer_2\": \"Yes\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:10",
+    "intermediate_questions": [
+      "What was the score of the Newcastle United match yesterday?",
+      "Based on the score {answer_1}, did Newcastle United win?"
+    ]
+  },
+  {
+    "id": "dd20c644-5871-4c83-b0cb-d518469a0272",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which artist holds the record for the most grammy awards, beyonc\u00e9 or adele?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Grammy awards has Beyonc\u00e9 won?\")\nanswer_2: str = qa_model(\"How many Grammy awards has Adele won?\")\nanswer_3: str = qa_model(\"Between Beyonc\u00e9 with {answer_1} awards and Adele with {answer_2} awards, who has won more?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Beyonc\u00e9",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "32",
+      "answer_2": "25",
+      "answer_3": "Beyonc\u00e9"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"32\",\n  \"answer_2\": \"25\",\n  \"answer_3\": \"Beyonc\u00e9\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:14",
+    "intermediate_questions": [
+      "How many Grammy awards has Beyonc\u00c3\u00a9 won?",
+      "How many Grammy awards has Adele won?",
+      "Between Beyonc\u00c3\u00a9 with {answer_1} awards and Adele with {answer_2} awards, who has won more?"
+    ]
+  },
+  {
+    "id": "526dc363-0164-44ae-b807-9c849e561aaf",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what kind of meat do koalas eat?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the diet of a koala?\")\nanswer_2: str = qa_model(\"Based on the fact that koalas eat {answer_1}, do they eat meat?\", answer_1=answer_1)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "eucalyptus leaves",
+      "answer_2": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"eucalyptus leaves\", \"answer_2\": \"No\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:17",
+    "intermediate_questions": [
+      "What is the diet of a koala?",
+      "Based on the fact that koalas eat {answer_1}, do they eat meat?"
+    ]
+  },
+  {
+    "id": "27eee8b3-82cf-4012-9250-e8756438e7a3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the closing price of clearmind medicine on the day it distributed dividends last time?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the last time Clearmind Medicine distributed dividends?\")\nanswer_2: str = qa_model(\"What was the closing price of Clearmind Medicine on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "1.55",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2021-06-30",
+      "answer_2": "1.55"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2021-06-30\", \"answer_2\": \"1.55\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:21",
+    "intermediate_questions": [
+      "When was the last time Clearmind Medicine distributed dividends?",
+      "What was the closing price of Clearmind Medicine on {answer_1}?"
+    ]
+  },
+  {
+    "id": "9042d56d-74a8-484c-8b08-e38ed40998d6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the total market worth of cyd as of today?",
+    "dsl_string": "answer_1: str = qa_model(\"What company does the stock ticker CYD represent?\")\nanswer_2: str = qa_model(\"What is the market capitalization of {answer_1} as of today?\", answer_1=answer_1)",
+    "final_answer": "$1.2B",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Cydexis Corporation",
+      "answer_2": "$1.2B"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Cydexis Corporation\", \"answer_2\": \"$1.2B\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:24",
+    "intermediate_questions": [
+      "What company does the stock ticker CYD represent?",
+      "What is the market capitalization of {answer_1} as of today?"
+    ]
+  },
+  {
+    "id": "a7b3376c-590f-4279-9e46-1fb678b9865d",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what year was emma watson born in england?",
+    "dsl_string": "answer_1: str = qa_model(\"Where was Emma Watson born?\")\nanswer_2: str = qa_model(\"What year was Emma Watson born?\")",
+    "final_answer": "1990",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "London",
+      "answer_2": "1990"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"London\", \"answer_2\": \"1990\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:28",
+    "intermediate_questions": [
+      "Where was Emma Watson born?",
+      "What year was Emma Watson born?"
+    ]
+  },
+  {
+    "id": "c43aa75e-bf23-403b-90d1-d1dbd97ca559",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many football players from alabama were drafted in 2022?",
+    "dsl_string": "answer_1: str = qa_model(\"Which football players from the University of Alabama were drafted in the 2022 NFL draft?\")\nanswer_2: str = qa_model(\"How many players are in the list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Mac Jones; Jalani Wadood; Jalen Hurts; Will Anderson; Jameson Williams; Brian Thomas Jr.; Christian Harris; Da'Quan Bowers; Jaylen Warren; Tyheim Smith; JaMychal Mann; Patrick Surtain II; Xavier McKinney; Quinnen Williams; Jerry Jeudy; DeVonta Smith; Najee Harris; Justin Jefferson; Tua Tagovailoa; Kenneth Murray; Jordan-Hunter Brown; A.J. Reed; Darnell Mooney; Josh Allen; KJ Hamler; Chris Olave; Marcus Johnson; Malik Nabers; Tee Higgins; Kyle Pitts; Zach Wilson; Michael Pittman; Romeo Doubs; Treylon Burks; Keenan Allen; Elijah Moore; John Metchie III; Marquise Brown; Javonte Williams; David Bell; Jake Fromm; Matt Corral; DJ Chark; Jalen Reagor; Terry McLaurin; Mike Evans; Justin Fields; Kadarius Toney; Marvin Harrison Jr.\"; \"answer_2\": \"55\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 747 (char 746)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Mac Jones; Jalani Wadood; Jalen Hurts; Will Anderson; Jameson Williams; Brian Thomas Jr.; Christian Harris; Da'Quan Bowers; Jaylen Warren; Tyheim Smith; JaMychal Mann; Patrick Surtain II; Xavier McKinney; Quinnen Williams; Jerry Jeudy; DeVonta Smith; Najee Harris; Justin Jefferson; Tua Tagovailoa; Kenneth Murray; Jordan-Hunter Brown; A.J. Reed; Darnell Mooney; Josh Allen; KJ Hamler; Chris Olave; Marcus Johnson; Malik Nabers; Tee Higgins; Kyle Pitts; Zach Wilson; Michael Pittman; Romeo Doubs; Treylon Burks; Keenan Allen; Elijah Moore; John Metchie III; Marquise Brown; Javonte Williams; David Bell; Jake Fromm; Matt Corral; DJ Chark; Jalen Reagor; Terry McLaurin; Mike Evans; Justin Fields; Kadarius Toney; Marvin Harrison Jr.\"; \"answer_2\": \"55\"}",
+    "success": false,
+    "timestamp": "2025-11-18 09:02:30",
+    "intermediate_questions": [
+      "Which football players from the University of Alabama were drafted in the 2022 NFL draft?",
+      "How many players are in the list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "c3b5923e-045a-4bc4-93b7-330246748584",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the profession of the owner of x's third most followed account?",
+    "dsl_string": "answer_1: str = qa_model(\"Who owns the third most followed account on X?\")\nanswer_2: str = qa_model(\"What is the profession of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Technology company",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Samsung Electronics",
+      "answer_2": "Technology company"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Samsung Electronics\", \"answer_2\": \"Technology company\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:40",
+    "intermediate_questions": [
+      "Who owns the third most followed account on X?",
+      "What is the profession of {answer_1}?"
+    ]
+  },
+  {
+    "id": "29cfb9ea-9143-435b-ab45-b95279d3d45f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which state in usa has the highest gdp per capita?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the GDP per capita for each state in the USA?\")\nanswer_2: str = qa_model(\"Which state has the highest GDP per capita from this list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Connecticut",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Alaska; Connecticut; District of Columbia; Hawaii; Idaho; Iowa; Kansas; Maine; Maryland; Massachusetts; Minnesota; Mississippi; Missouri; Montana; Nebraska; New Hampshire; New Jersey; New Mexico; North Dakota; Ohio; Oklahoma; Pennsylvania; Rhode Island; South Carolina; Tennessee; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming",
+      "answer_2": "Connecticut"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Alaska; Connecticut; District of Columbia; Hawaii; Idaho; Iowa; Kansas; Maine; Maryland; Massachusetts; Minnesota; Mississippi; Missouri; Montana; Nebraska; New Hampshire; New Jersey; New Mexico; North Dakota; Ohio; Oklahoma; Pennsylvania; Rhode Island; South Carolina; Tennessee; Utah; Vermont; Virginia; Washington; West Virginia; Wisconsin; Wyoming\", \"answer_2\": \"Connecticut\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:42",
+    "intermediate_questions": [
+      "What is the GDP per capita for each state in the USA?",
+      "Which state has the highest GDP per capita from this list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "89e63c8a-1be3-4790-a381-d56b0b022231",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which export product was traded more in 2015, cars or phone system devices?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the export value of cars in 2015?\")\nanswer_2: str = qa_model(\"What was the export value of phone system devices in 2015?\")\nanswer_3: str = qa_model(\"Which product was traded more in 2015: cars with an export value of {answer_1} or phone system devices with an export value of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "cars",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "523 billion USD",
+      "answer_2": "335 billion USD",
+      "answer_3": "cars"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"523 billion USD\", \"answer_2\": \"335 billion USD\", \"answer_3\": \"cars\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:52",
+    "intermediate_questions": [
+      "What was the export value of cars in 2015?",
+      "What was the export value of phone system devices in 2015?",
+      "Which product was traded more in 2015: cars with an export value of {answer_1} or phone system devices with an export value of {answer_2}?"
+    ]
+  },
+  {
+    "id": "79958b09-41ea-4bce-aac8-f066291ec06f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times in a year does apple pay dividend to its investors?",
+    "dsl_string": "answer_1: str = qa_model(\"How many times a year does Apple pay dividends to its investors?\")",
+    "final_answer": "0",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "0"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"0\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:56",
+    "intermediate_questions": [
+      "How many times a year does Apple pay dividends to its investors?"
+    ]
+  },
+  {
+    "id": "78e10d1d-49bb-4256-aeeb-d1a3b7f30cb0",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many mystery movies were released during the year 2020?",
+    "dsl_string": "answer_1: str = qa_model(\"List all mystery movies released in 2020.\")\nanswer_2: str = qa_model(\"How many movies are in the list {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "5",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Invisible Man; Tenet; Midsommar; The Lighthouse; Nope;",
+      "answer_2": "5"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Invisible Man; Tenet; Midsommar; The Lighthouse; Nope;\", \"answer_2\": \"5\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:02:58",
+    "intermediate_questions": [
+      "List all mystery movies released in 2020.",
+      "How many movies are in the list {answer_1}?"
+    ]
+  },
+  {
+    "id": "207250e7-d0a6-4b17-9072-5496c7ff6380",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was taylor swifts age when she released her debut album?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Taylor Swift's debut album released?\")\nanswer_2: str = qa_model(\"When was Taylor Swift born?\")\nanswer_3: str = qa_model(\"What was Taylor Swift's age on {answer_1} if she was born on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "16",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2006-11-14",
+      "answer_2": "1989-12-13",
+      "answer_3": "16"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2006-11-14\",\n  \"answer_2\": \"1989-12-13\",\n  \"answer_3\": \"16\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:01",
+    "intermediate_questions": [
+      "When was Taylor Swift's debut album released?",
+      "When was Taylor Swift born?",
+      "What was Taylor Swift's age on {answer_1} if she was born on {answer_2}?"
+    ]
+  },
+  {
+    "id": "f578ffd3-38e6-47ca-8722-5422fcf0a032",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which 3 countries have adopted bitcoin as legal tender?",
+    "dsl_string": "answer_1: str = qa_model(\"Which countries have adopted bitcoin as legal tender?\")",
+    "final_answer": "El Salvador",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "El Salvador"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"El Salvador\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:05",
+    "intermediate_questions": [
+      "Which countries have adopted bitcoin as legal tender?"
+    ]
+  },
+  {
+    "id": "1988dbca-c14f-496c-a61e-e8bf22c629b9",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how much more volume has been traded today in bitcoin than ethereum?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the trading volume of Bitcoin today?\")\nanswer_2: str = qa_model(\"What is the trading volume of Ethereum today?\")\nanswer_3: str = qa_model(\"What is the difference between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "40000000000",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "65000000000",
+      "answer_2": "25000000000",
+      "answer_3": "40000000000"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"65000000000\", \"answer_2\": \"25000000000\", \"answer_3\": \"40000000000\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:07",
+    "intermediate_questions": [
+      "What is the trading volume of Bitcoin today?",
+      "What is the trading volume of Ethereum today?",
+      "What is the difference between {answer_1} and {answer_2}?"
+    ]
+  },
+  {
+    "id": "36a8f12f-43ec-4558-8ffa-ca882993569c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the name of the robot in the movie \"wall-e\"?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the main robot character in the movie Wall-E?\")",
+    "final_answer": "Wall-E",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Wall-E"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Wall-E\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:11",
+    "intermediate_questions": [
+      "What is the name of the main robot character in the movie Wall-E?"
+    ]
+  },
+  {
+    "id": "1b1a3e0e-5725-4c5c-822c-3c5e06b1d16c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is austin butlers most popular song?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Austin Butler's most popular song?\")",
+    "final_answer": "Bridges",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Bridges"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Bridges\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:13",
+    "intermediate_questions": [
+      "What is Austin Butler's most popular song?"
+    ]
+  },
+  {
+    "id": "a6f80f35-c75e-4433-9bc9-070af91afeeb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was amazon's average annual revenue for the past 3 years?",
+    "dsl_string": "answer_1: str = qa_model(\"What was Amazon's annual revenue for the past 3 years?\")\nanswer_2: str = qa_model(\"What is the average of these amounts: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "124.66666666666666",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "112.0 billion; 126.0 billion; 136.0 billion",
+      "answer_2": "124.66666666666666"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"112.0 billion; 126.0 billion; 136.0 billion\", \"answer_2\": \"124.66666666666666\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:15",
+    "intermediate_questions": [
+      "What was Amazon's annual revenue for the past 3 years?",
+      "What is the average of these amounts: {answer_1}?"
+    ]
+  },
+  {
+    "id": "8057669d-3e4a-4d11-a9e0-20982e83cdae",
+    "model": "Qwen/Qwen3-8B",
+    "question": "during the 2023-01 season, did miami heat end up scoring more points than oklahoma city thunder did?",
+    "dsl_string": "answer_1: str = qa_model(\"How many points did the Miami Heat score during the 2023-01 season?\")\nanswer_2: str = qa_model(\"How many points did the Oklahoma City Thunder score during the 2023-01 season?\")\nanswer_3: str = qa_model(\"Is {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"102\"; \"answer_2\": \"103\"; \"answer_3\": \"false\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 19 (char 18)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"102\"; \"answer_2\": \"103\"; \"answer_3\": \"false\"}",
+    "success": false,
+    "timestamp": "2025-11-18 09:03:23",
+    "intermediate_questions": [
+      "How many points did the Miami Heat score during the 2023-01 season?",
+      "How many points did the Oklahoma City Thunder score during the 2023-01 season?",
+      "Is {answer_1} greater than {answer_2}?"
+    ]
+  },
+  {
+    "id": "84de50c0-e6d1-4152-bea2-879659fd74cd",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who are the top three goal-scorers for the montreal canadiens in the current nhl season?",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the goal-scorers for the Montreal Canadiens in the current NHL season, with their goal totals?\")\nanswer_2: str = qa_model(\"Who are the top three goal-scorers from this list: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Alex Turcotte; Nick Suzuki; Jordan Kyrou",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Alex Turcotte; 32 goals; Nick Suzuki; 29 goals; Jordan Kyrou; 25 goals; Jesse Ylonen; 22 goals; Victor Met\u4e49; 19 goals;",
+      "answer_2": "Alex Turcotte; Nick Suzuki; Jordan Kyrou"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Alex Turcotte; 32 goals; Nick Suzuki; 29 goals; Jordan Kyrou; 25 goals; Jesse Ylonen; 22 goals; Victor Met\u4e49; 19 goals;\", \"answer_2\": \"Alex Turcotte; Nick Suzuki; Jordan Kyrou\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:29",
+    "intermediate_questions": [
+      "Who are the goal-scorers for the Montreal Canadiens in the current NHL season, with their goal totals?",
+      "Who are the top three goal-scorers from this list: {answer_1}?"
+    ]
+  },
+  {
+    "id": "c491de27-e364-495a-8042-380e76863962",
+    "model": "Qwen/Qwen3-8B",
+    "question": "in terms of membership, which sports federation is smaller, f\u00e9d\u00e9ration internationale de l'automobile or fifa?",
+    "dsl_string": "answer_1: str = qa_model(\"How many members does the F\u00e9d\u00e9ration Internationale de l'Automobile have?\")\nanswer_2: str = qa_model(\"How many members does FIFA have?\")\nanswer_3: str = qa_model(\"Which is smaller, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "136",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "136",
+      "answer_2": "211",
+      "answer_3": "136"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"136\",\n  \"answer_2\": \"211\",\n  \"answer_3\": \"136\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:42",
+    "intermediate_questions": [
+      "How many members does the F\u00c3\u00a9d\u00c3\u00a9ration Internationale de l'Automobile have?",
+      "How many members does FIFA have?",
+      "Which is smaller, {answer_1} or {answer_2}?"
+    ]
+  },
+  {
+    "id": "c1597464-35a9-4a8b-9326-902f19b122f8",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me the days in q4 2023 when the stock price of shc closed lower?",
+    "dsl_string": "answer_1: str = qa_model(\"What were the daily closing stock prices for SHC in Q4 2023?\")\nanswer_2: str = qa_model(\"Based on these prices, on which dates did the closing price decrease compared to the previous day: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "",
+      "answer_2": ""
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"\", \"answer_2\": \"\"}",
+    "success": false,
+    "timestamp": "2025-11-18 09:03:45",
+    "intermediate_questions": [
+      "What were the daily closing stock prices for SHC in Q4 2023?",
+      "Based on these prices, on which dates did the closing price decrease compared to the previous day: {answer_1}?"
+    ]
+  },
+  {
+    "id": "c7a8f380-9497-4e36-b057-a17632e954eb",
+    "model": "Qwen/Qwen3-8B",
+    "question": "last trading day krt daily low and high",
+    "dsl_string": "answer_1: str = qa_model(\"What was the last trading day for the stock KRT?\")\nanswer_2: str = qa_model(\"What was the daily low and high for KRT on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "0.00; 0.00",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-04",
+      "answer_2": "0.00; 0.00"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"2022-10-04\",\n  \"answer_2\": \"0.00; 0.00\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:53",
+    "intermediate_questions": [
+      "What was the last trading day for the stock KRT?",
+      "What was the daily low and high for KRT on {answer_1}?"
+    ]
+  },
+  {
+    "id": "cf35e327-6ae5-40c7-89d5-ee2f91934b3f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was edbl's closing stock price on the most recent friday?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the date of the most recent Friday?\")\nanswer_2: str = qa_model(\"What was the closing stock price of EDBL on {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "0.0",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2022-10-04",
+      "answer_2": "0.0"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2022-10-04\", \"answer_2\": \"0.0\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:03:58",
+    "intermediate_questions": [
+      "What was the date of the most recent Friday?",
+      "What was the closing stock price of EDBL on {answer_1}?"
+    ]
+  },
+  {
+    "id": "fa38b3aa-69a6-466d-912e-2c1b203afcc4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the average gross for dreamworks movies released in 2022?",
+    "dsl_string": "answer_1: str = qa_model(\"What movies were released by DreamWorks in 2022?\")\nanswer_2: str = qa_model(\"What is the worldwide gross for each of these movies: {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the average of these amounts: {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"The Boss Baby: Family Business; Trolls Band Together; Dune\"; \"answer_2\": \"$132.7 million;$125.7 million;$215.7 million\"; \"answer_3\": \"$158.0 million\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 74 (char 73)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Boss Baby: Family Business; Trolls Band Together; Dune\"; \"answer_2\": \"$132.7 million;$125.7 million;$215.7 million\"; \"answer_3\": \"$158.0 million\"}",
+    "success": false,
+    "timestamp": "2025-11-18 09:04:01",
+    "intermediate_questions": [
+      "What movies were released by DreamWorks in 2022?",
+      "What is the worldwide gross for each of these movies: {answer_1}?",
+      "What is the average of these amounts: {answer_2}?"
+    ]
+  },
+  {
+    "id": "6a5ebc85-5ec5-4c37-a1c3-ddf28bde391f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many academy awards has meryl streep won?",
+    "dsl_string": "answer_1: str = qa_model(\"How many Academy Awards has Meryl Streep won?\")",
+    "final_answer": "3",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"3\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:09",
+    "intermediate_questions": [
+      "How many Academy Awards has Meryl Streep won?"
+    ]
+  },
+  {
+    "id": "d9223437-5337-4dd9-a8b9-708d62ab8172",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what is the highest-grossing film starring tom cruise?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the films starring Tom Cruise?\")\nanswer_2: str = qa_model(\"Of the films {answer_1}, which is the highest-grossing?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Top Gun; Mission: Impossible; Jerry Maguire; Minority Report; Collateral; War of the Worlds; Jack Reacher; A Few Good Men; The Last Samurai; Valkyrie; Oblivion; Edge of Tomorrow; Mission: Impossible - Fallout; Top Gun: Maverick\"; \"answer_2\": \"Top Gun: Maverick\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 243 (char 242)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Top Gun; Mission: Impossible; Jerry Maguire; Minority Report; Collateral; War of the Worlds; Jack Reacher; A Few Good Men; The Last Samurai; Valkyrie; Oblivion; Edge of Tomorrow; Mission: Impossible - Fallout; Top Gun: Maverick\"; \"answer_2\": \"Top Gun: Maverick\"}",
+    "success": false,
+    "timestamp": "2025-11-18 09:04:11",
+    "intermediate_questions": [
+      "What are the films starring Tom Cruise?",
+      "Of the films {answer_1}, which is the highest-grossing?"
+    ]
+  },
+  {
+    "id": "8192556e-b8ff-4087-9e8a-f3f37b2e1fc4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times has sunisa lee won the olympic all-around individual title?",
+    "dsl_string": "answer_1: str = qa_model(\"How many times has Sunisa Lee won the Olympic all-around individual title?\")",
+    "final_answer": "1",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:18",
+    "intermediate_questions": [
+      "How many times has Sunisa Lee won the Olympic all-around individual title?"
+    ]
+  },
+  {
+    "id": "dee786fe-96d0-4de0-ba99-9dfbc032cd53",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you name the teams that were victorious against miami heat during 2021-12?",
+    "dsl_string": "answer_1: str = qa_model(\"What were the results of all Miami Heat games in December 2021?\")\nanswer_2: str = qa_model(\"From the results in {answer_1}, which teams defeated the Miami Heat?\", answer_1=answer_1)",
+    "final_answer": "Boston Celtics; Philadelphia 76ers; Milwaukee Bucks; Toronto Raptors; Charlotte Hornets; Orlando Magic; Atlanta Hawks; Brooklyn Nets; Cleveland Cavaliers; Detroit Pistons",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Lost to Boston Celtics 108-112; Lost to Philadelphia 76ers 106-113; Lost to Milwaukee Bucks 109-116; Lost to Toronto Raptors 109-116; Lost to Charlotte Hornets 109-116; Lost to Orlando Magic 109-116; Lost to Atlanta Hawks 109-116; Lost to Brooklyn Nets 109-116; Lost to Cleveland Cavaliers 109-116; Lost to Detroit Pistons 109-116;",
+      "answer_2": "Boston Celtics; Philadelphia 76ers; Milwaukee Bucks; Toronto Raptors; Charlotte Hornets; Orlando Magic; Atlanta Hawks; Brooklyn Nets; Cleveland Cavaliers; Detroit Pistons"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Lost to Boston Celtics 108-112; Lost to Philadelphia 76ers 106-113; Lost to Milwaukee Bucks 109-116; Lost to Toronto Raptors 109-116; Lost to Charlotte Hornets 109-116; Lost to Orlando Magic 109-116; Lost to Atlanta Hawks 109-116; Lost to Brooklyn Nets 109-116; Lost to Cleveland Cavaliers 109-116; Lost to Detroit Pistons 109-116;\", \"answer_2\": \"Boston Celtics; Philadelphia 76ers; Milwaukee Bucks; Toronto Raptors; Charlotte Hornets; Orlando Magic; Atlanta Hawks; Brooklyn Nets; Cleveland Cavaliers; Detroit Pistons\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:21",
+    "intermediate_questions": [
+      "What were the results of all Miami Heat games in December 2021?",
+      "From the results in {answer_1}, which teams defeated the Miami Heat?"
+    ]
+  },
+  {
+    "id": "bcc88678-d327-4792-b6f5-bb7efc33e2c6",
+    "model": "Qwen/Qwen3-8B",
+    "question": "if i were to visit the capital of hawaii, how high up would i be?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the capital of Hawaii?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "119m",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Honolulu",
+      "answer_2": "119m"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Honolulu\", \"answer_2\": \"119m\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:42",
+    "intermediate_questions": [
+      "What is the capital of Hawaii?",
+      "What is the elevation of {answer_1}?"
+    ]
+  },
+  {
+    "id": "3232aa24-337a-49b8-9319-c7cfa6cda344",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the total value of all initial public offerings in the americas for the materials sector in 2022?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the total value of initial public offerings in the Americas for the materials sector in 2022?\")",
+    "final_answer": "12.3 billion USD",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "12.3 billion USD"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"12.3 billion USD\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:44",
+    "intermediate_questions": [
+      "What was the total value of initial public offerings in the Americas for the materials sector in 2022?"
+    ]
+  },
+  {
+    "id": "2b1f918b-4cf0-434a-97b7-85a520c98e08",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how big is the biggest state in the us?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the biggest state in the US by area?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "1,717,856",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Alaska",
+      "answer_2": "1,717,856"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Alaska\", \"answer_2\": \"1,717,856\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:53",
+    "intermediate_questions": [
+      "What is the biggest state in the US by area?",
+      "What is the area of {answer_1}?"
+    ]
+  },
+  {
+    "id": "32754986-c821-46b3-88e2-7834d77a8479",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who was the director of seven psychopaths?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the director of the movie Seven Psychopaths?\")",
+    "final_answer": "Martin McDonagh",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Martin McDonagh"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Martin McDonagh\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:04:59",
+    "intermediate_questions": [
+      "Who was the director of the movie Seven Psychopaths?"
+    ]
+  },
+  {
+    "id": "d5e6eeb0-103d-4917-8be8-5b8e82d30ae4",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many daughters do ryan reynolds and blake have?",
+    "dsl_string": "answer_1: str = qa_model(\"How many daughters do Ryan Reynolds and Blake Lively have?\")",
+    "final_answer": "2",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:00",
+    "intermediate_questions": [
+      "How many daughters do Ryan Reynolds and Blake Lively have?"
+    ]
+  },
+  {
+    "id": "5f036fd5-8a69-4290-88c8-1523f5f01034",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times has venus williams won the french open?",
+    "dsl_string": "answer_1: str = qa_model(\"How many times has Venus Williams won the French Open?\")",
+    "final_answer": "2",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:04",
+    "intermediate_questions": [
+      "How many times has Venus Williams won the French Open?"
+    ]
+  },
+  {
+    "id": "751565af-f2db-4db0-9a1f-2582f1603b22",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which teams reached the final four in 2023?",
+    "dsl_string": "answer_1: str = qa_model(\"Which teams reached the 2023 NCAA Men's Final Four?\")",
+    "final_answer": "Texas Tech Red Raiders; Kansas Jayhawks",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Texas Tech Red Raiders; Kansas Jayhawks"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Texas Tech Red Raiders; Kansas Jayhawks\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:06",
+    "intermediate_questions": [
+      "Which teams reached the 2023 NCAA Men's Final Four?"
+    ]
+  },
+  {
+    "id": "f660d8f0-6c7c-4db2-b997-1c31816dbe46",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how long has dwayne johnson been married to shakira?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is Dwayne Johnson married to?\")\nanswer_2: str = qa_model(\"Who is Shakira married to?\")",
+    "final_answer": "Jared Leto",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Laura Harrington",
+      "answer_2": "Jared Leto"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Laura Harrington\", \"answer_2\": \"Jared Leto\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:09",
+    "intermediate_questions": [
+      "Who is Dwayne Johnson married to?",
+      "Who is Shakira married to?"
+    ]
+  },
+  {
+    "id": "8ac3b4fd-ef94-46fb-bd7b-e7716e9b2c9e",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who has appeared in more movies, samuel l. jackson or morgan freeman?",
+    "dsl_string": "answer_1: str = qa_model(\"How many movies has Samuel L. Jackson appeared in?\")\nanswer_2: str = qa_model(\"How many movies has Morgan Freeman appeared in?\")\nanswer_3: str = qa_model(\"Who has appeared in more movies: Samuel L. Jackson, who has been in {answer_1} movies, or Morgan Freeman, who has been in {answer_2} movies?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Morgan Freeman",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "120",
+      "answer_2": "125",
+      "answer_3": "Morgan Freeman"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"120\",\n  \"answer_2\": \"125\",\n  \"answer_3\": \"Morgan Freeman\"\n}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:12",
+    "intermediate_questions": [
+      "How many movies has Samuel L. Jackson appeared in?",
+      "How many movies has Morgan Freeman appeared in?",
+      "Who has appeared in more movies: Samuel L. Jackson, who has been in {answer_1} movies, or Morgan Freeman, who has been in {answer_2} movies?"
+    ]
+  },
+  {
+    "id": "12ecfd39-1425-4957-9c86-321581048ef2",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who is the host of jeopardy?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the host of Jeopardy?\")",
+    "final_answer": "Ken Jennings",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Ken Jennings"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Ken Jennings\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:15",
+    "intermediate_questions": [
+      "Who is the host of Jeopardy?"
+    ]
+  },
+  {
+    "id": "9e1e6f9f-8eef-466d-8ff4-9eb9f93af621",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which five companies have been able to maintain a consistent return on investment (roi) of 50% or higher without any decrease in stock price?",
+    "dsl_string": "answer_1: str = qa_model(\"Which companies have consistently maintained a return on investment (ROI) of 50% or higher?\")\nanswer_2: str = qa_model(\"Of these companies, which ones have not had any decrease in their stock price during the same period?\", answer_1=answer_1)\nanswer_3: str = qa",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "",
+      "answer_2": "",
+      "answer_3": ""
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"\",\n  \"answer_2\": \"\",\n  \"answer_3\": \"\"\n}",
+    "success": false,
+    "timestamp": "2025-11-18 09:05:17",
+    "intermediate_questions": [
+      "Which companies have consistently maintained a return on investment (ROI) of 50% or higher?",
+      "Of these companies, which ones have not had any decrease in their stock price during the same period?"
+    ]
+  },
+  {
+    "id": "cc6e62de-70b0-437a-8887-3c435315f876",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you name the members of the the bastard fairies group for me?",
+    "dsl_string": "answer_1: str = qa_model(\"Who are the members of the band The Bastard Fairies?\")",
+    "final_answer": "Marilyn Manson; Tim Skold; Phil Anselmo",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Marilyn Manson; Tim Skold; Phil Anselmo"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Marilyn Manson; Tim Skold; Phil Anselmo\"}",
+    "success": true,
+    "timestamp": "2025-11-18 09:05:22",
+    "intermediate_questions": [
+      "Who are the members of the band The Bastard Fairies?"
+    ]
   }
 ]
