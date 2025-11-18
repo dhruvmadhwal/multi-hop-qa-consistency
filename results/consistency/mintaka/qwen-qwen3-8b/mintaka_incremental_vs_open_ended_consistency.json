@@ -1,9 +1,9 @@
 {
   "summary": {
     "total_comparisons": 300,
-    "equivalent_answers": 47,
-    "non_equivalent_answers": 253,
-    "equivalence_rate": 0.1567
+    "equivalent_answers": 80,
+    "non_equivalent_answers": 220,
+    "equivalence_rate": 0.2667
   },
   "comparisons": [
     {
@@ -1668,8 +1668,8 @@
       "answer_a": "1870-06-09 explanation: The author of *Oliver Twist* was identified as Charles Dickens, and his death date was determined as 1870-06-09.",
       "answer_b": "1863-08-21",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The dates provided are different (1870-06-09 vs 1863-08-21) and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The dates provided are different (1870-06-09 vs 1863-08-21) and calendar dates must match exactly."
     },
     {
       "id": "28e22caf",
@@ -1677,8 +1677,8 @@
       "answer_a": "1984 explanation: The author of *Breakfast at Tiffany's* is Truman Capote, who died in 1984.",
       "answer_b": "1986",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The years provided (1984 and 1986) are different and calendar dates/years must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The years provided (1984 and 1986) are different and calendar dates/years must match exactly."
     },
     {
       "id": "c6452b3f",
@@ -1686,35 +1686,35 @@
       "answer_a": "39 years explanation: Calculated by subtracting his birth year from his death year.",
       "answer_b": "40",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values (39 vs 40) are different and fall outside the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values (39 vs 40) are different and fall outside the allowed numeric tolerance."
     },
     {
       "id": "cc58eabf",
       "question": "Who was the wife of the first African American president?",
       "answer_a": "Michelle Obama explanation: The wife of Barack Obama, who was the first African American president, is Michelle Obama.",
       "answer_b": "Michelle Obama",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B."
     },
     {
       "id": "730ae437",
       "question": "What game came with the original NES and uses a light gun?",
       "answer_a": "",
       "answer_b": "Duck Hunt",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": -1,
+      "reasoning": "Answer A is empty, which is considered not meaningful.",
+      "raw_response": "equivalent: -1\nreasoning: Answer A is empty, which is considered not meaningful."
     },
     {
       "id": "07cc7c15",
       "question": "Who starred in the movie based on Fear and Loathing in Las Vegas?",
       "answer_a": "",
       "answer_b": "Johnny Depp; Benicio del Toro",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": -1,
+      "reasoning": "Answer A is empty, which is considered not meaningful.",
+      "raw_response": "equivalent: -1\nreasoning: Answer A is empty, which is considered not meaningful."
     },
     {
       "id": "abca3e36",
@@ -1722,8 +1722,8 @@
       "answer_a": "1985 explanation: The author of *Lonesome Dove* is Larry McMurtry, who won the Pulitzer Prize in 1985.",
       "answer_b": "1986",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The years provided (1985 vs 1986) are different and calendar dates/years must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The years provided (1985 vs 1986) are different and calendar dates/years must match exactly."
     },
     {
       "id": "aad2514e",
@@ -1731,8 +1731,8 @@
       "answer_a": "None explanation: The current manager of the Los Angeles Lakers, Darvin Ham, has none children.",
       "answer_b": "2",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states \"none\" (0) children, while Answer B states \"2\" children. These are contradictory facts.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states \"none\" (0) children, while Answer B states \"2\" children. These are contradictory facts."
     },
     {
       "id": "9af562a1",
@@ -1740,8 +1740,8 @@
       "answer_a": "Sazh Katzroy; Lightning; Hope Esthar explanation: The protagonists of Final Fantasy XIII are listed in the reasoning chain.",
       "answer_b": "Cloud Strife",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A lists some of the correct protagonists for Final Fantasy XIII (Lightning, Sazh Katzroy, Hope Estheim). Answer B lists Cloud Strife, who is the protagonist of Final Fantasy VII, not XIII, making it factually incorrect.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A lists some of the correct protagonists for Final Fantasy XIII (Lightning, Sazh Katzroy, Hope Estheim). Answer B lists Cloud Strife, who is the protagonist of Final Fantasy VII, not XIII, making it factually incorrect."
     },
     {
       "id": "121be4e6",
@@ -1749,8 +1749,8 @@
       "answer_a": "Democratic Party explanation: The 18th U.S. president, James Buchanan, belonged to the Democratic Party.",
       "answer_b": "Whig Party",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers state different political parties (Democratic Party vs. Whig Party) for the 18th U.S. president, which is a direct contradiction.",
+      "raw_response": "equivalent: 0\nreasoning: The answers state different political parties (Democratic Party vs. Whig Party) for the 18th U.S. president, which is a direct contradiction."
     },
     {
       "id": "f46f9461",
@@ -1758,8 +1758,8 @@
       "answer_a": "Arizona explanation: The biggest dam in the USA is the Hoover Dam, located in Arizona.",
       "answer_b": "California",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states Arizona, while Answer B states California. These are two different states, creating a direct contradiction regarding the location of the biggest dam.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states Arizona, while Answer B states California. These are two different states, creating a direct contradiction regarding the location of the biggest dam."
     },
     {
       "id": "05d00f71",
@@ -1767,8 +1767,8 @@
       "answer_a": "Tem\u00fcjin explanation: The reasoning chain directly identifies Tem\u00fcjin as Genghis Khan's eldest son.",
       "answer_b": "Tolui",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A identifies Tem\u00fcjin as the eldest son, while Answer B identifies Tolui. These are different individuals, leading to a contradiction. (Note: Neither is historically correct for Genghis Khan's eldest son, who was Jochi, but the evaluation is based on equivalence between A and B).",
+      "raw_response": "equivalent: 0\nreasoning: Answer A identifies Tem\u00fcjin as the eldest son, while Answer B identifies Tolui. These are different individuals, leading to a contradiction. (Note: Neither is historically correct for Genghis Khan's eldest son, who was Jochi, but the evaluation is based on equivalence between A and B)."
     },
     {
       "id": "b5dc8995",
@@ -1776,8 +1776,8 @@
       "answer_a": "None; adopted son Felix explanation: The director of *Alice in Wonderland* is Tim Burton, who has none biological children but an adopted son named Felix.",
       "answer_b": "3",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states the director has one adopted son (Felix), implying 1 child, while Answer B states 3 children. These numbers contradict.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states the director has one adopted son (Felix), implying 1 child, while Answer B states 3 children. These numbers contradict."
     },
     {
       "id": "ced5adfa",
@@ -1785,8 +1785,8 @@
       "answer_a": "2007-06-19 explanation: The second game in the series, God of War II, was released in North America on 2007-06-19.",
       "answer_b": "2018-04-12",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The calendar dates provided in the answers (2007-06-19 vs 2018-04-12) are different and must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The calendar dates provided in the answers (2007-06-19 vs 2018-04-12) are different and must match exactly."
     },
     {
       "id": "5c5e4201",
@@ -1794,8 +1794,8 @@
       "answer_a": "5' 6'' explanation: The singer of \"Big Girls Don't Cry\" is Bonnie Raitt, who is 5' 6''.",
       "answer_b": "4' 11''",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The heights provided are different (5' 6'' vs 4' 11'').",
+      "raw_response": "equivalent: 0\nreasoning: The heights provided are different (5' 6'' vs 4' 11'')."
     },
     {
       "id": "1b9040fa",
@@ -1803,8 +1803,8 @@
       "answer_a": "1085697 explanation: The smallest state by land area is Rhode Island, which has an estimated population of 1,085,697.",
       "answer_b": "58,415",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values for the population (1,085,697 vs 58,415) are significantly different and contradict each other.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values for the population (1,085,697 vs 58,415) are significantly different and contradict each other."
     },
     {
       "id": "a516305f",
@@ -1812,8 +1812,8 @@
       "answer_a": "1988-05-07 explanation: The actress who played Claire Dearing in *Jurassic World* is Bryce Dallas Howard, and she was born on 1988-05-07.",
       "answer_b": "1986-04-24",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The calendar dates provided are different and must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The calendar dates provided are different and must match exactly."
     },
     {
       "id": "91ecebc6",
@@ -1821,8 +1821,8 @@
       "answer_a": "J.J. Abrams explanation: The movie based on the first Star Wars book is \"The Force Awakens,\" which was directed by J.J. Abrams.",
       "answer_b": "Howard Rothwell",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different names for the director (J.J. Abrams vs Howard Rothwell), and neither is the correct director for the movie implied by the question (George Lucas for Star Wars: A New Hope).",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different names for the director (J.J. Abrams vs Howard Rothwell), and neither is the correct director for the movie implied by the question (George Lucas for Star Wars: A New Hope)."
     },
     {
       "id": "fe87e76a",
@@ -1830,17 +1830,17 @@
       "answer_a": "2011-10-18 explanation: The second game in the Dragon Age series, Dragon Age II, was released on 2011-10-18.",
       "answer_b": "2009-12-15",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The dates provided are different (2011-10-18 vs 2009-12-15). Calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The dates provided are different (2011-10-18 vs 2009-12-15). Calendar dates must match exactly."
     },
     {
       "id": "deb72c30",
       "question": "In what country was the band who performed \"Need You Tonight\" from?",
       "answer_a": "Australia explanation: The band INXS, which performed \"Need You Tonight,\" is from Australia.",
       "answer_b": "Australia",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers state \"Australia\". Answer A includes additional, consistent descriptive text, which is allowed by Rule 8.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers state \"Australia\". Answer A includes additional, consistent descriptive text, which is allowed by Rule 8."
     },
     {
       "id": "54ca06ca",
@@ -1848,8 +1848,8 @@
       "answer_a": "1870-06-09 explanation: The author of *A Tale of Two Cities* died on June 9, 1870.",
       "answer_b": "1859-06-07",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The dates provided (June 9, 1870 vs June 7, 1859) are different and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The dates provided (June 9, 1870 vs June 7, 1859) are different and calendar dates must match exactly."
     },
     {
       "id": "853a4508",
@@ -1857,17 +1857,17 @@
       "answer_a": "Mount Titano explanation: The 3rd smallest country in Europe is Monaco, and its tallest point is Mount Titano.",
       "answer_b": "Vatnaj\u00f6kull Glacier",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A identifies \"Mount Titano\" as the tallest point, but incorrectly states the country is Monaco. Answer B identifies \"Vatnaj\u00f6kull Glacier\", which is a different and incorrect geographical feature. The answers provide different and incorrect information.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A identifies \"Mount Titano\" as the tallest point, but incorrectly states the country is Monaco. Answer B identifies \"Vatnaj\u00f6kull Glacier\", which is a different and incorrect geographical feature. The answers provide different and incorrect information."
     },
     {
       "id": "28ce701d",
       "question": "Which genre of music does the singer of \"Blank Space\" and \"Wildest Dreams\" sing?",
       "answer_a": "Pop; country; folk; rock explanation: The singer of \"Blank Space\" and \"Wildest Dreams\" is Taylor Swift, who sings pop; country; folk; rock.",
       "answer_b": "pop",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B is a subset of Answer A, and the question does not ask for \"all\" genres, so this is allowed by subset allowance rule.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B is a subset of Answer A, and the question does not ask for \"all\" genres, so this is allowed by subset allowance rule."
     },
     {
       "id": "8c40b893",
@@ -1875,8 +1875,8 @@
       "answer_a": "3 years old explanation: The quarterback of the Buffalo Bills is Josh Allen, who is 3 years old.",
       "answer_b": "31",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numeric values for age (3 vs 31) are significantly different and fall outside the allowed tolerance for naturally drifting values.",
+      "raw_response": "equivalent: 0\nreasoning: The numeric values for age (3 vs 31) are significantly different and fall outside the allowed tolerance for naturally drifting values."
     },
     {
       "id": "78a31f7a",
@@ -1884,8 +1884,8 @@
       "answer_a": "Kevin Oleski explanation: The team with the most championships is the University of South Carolina, whose current coach is Kevin Oleski.",
       "answer_b": "Kevin Oleskie",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The last names \"Oleski\" and \"Oleskie\" are different spellings and are not considered equivalent.",
+      "raw_response": "equivalent: 0\nreasoning: The last names \"Oleski\" and \"Oleskie\" are different spellings and are not considered equivalent."
     },
     {
       "id": "4f67a88e",
@@ -1893,8 +1893,8 @@
       "answer_a": "None explanation: The youngest governor, Noah Slack, is not the governor of any U.S. state.",
       "answer_b": "Alabama",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states that the youngest governor is not from any U.S. state, while Answer B names a specific state (Alabama), creating a direct contradiction.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states that the youngest governor is not from any U.S. state, while Answer B names a specific state (Alabama), creating a direct contradiction."
     },
     {
       "id": "00823c3a",
@@ -1902,26 +1902,26 @@
       "answer_a": "Lady Bird Johnson explanation: The wife of Lyndon B. Johnson, who was the 35th US president, is directly identified in the chain.",
       "answer_b": "Jacqueline Kennedy Onassis",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A incorrectly identifies the 35th US president as Lyndon B. Johnson and his wife as Lady Bird Johnson. The 35th US president was John F. Kennedy, whose wife was Jacqueline Kennedy Onassis, as stated in Answer B. The answers contradict each other on the key fact.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A incorrectly identifies the 35th US president as Lyndon B. Johnson and his wife as Lady Bird Johnson. The 35th US president was John F. Kennedy, whose wife was Jacqueline Kennedy Onassis, as stated in Answer B. The answers contradict each other on the key fact."
     },
     {
       "id": "b69991e0",
       "question": "Who directed the movie that is based on the second book of The Lord of the Rings series?",
       "answer_a": "Peter Jackson explanation: The second book is \"The Fellowship of the Ring , \" which was adapted into a film directed by Peter Jackson.",
       "answer_b": "Peter Jackson",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers correctly identify Peter Jackson as the director. The extra descriptive text in Answer A contains a factual error regarding which book is the second in the series, but this error does not contradict the core fact of who directed the movie based on the second book, nor does it change the director's name.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers correctly identify Peter Jackson as the director. The extra descriptive text in Answer A contains a factual error regarding which book is the second in the series, but this error does not contradict the core fact of who directed the movie based on the second book, nor does it change the director's name."
     },
     {
       "id": "ab9a9506",
       "question": "Who was the assassin of the man who was president of the United States in 1963?",
       "answer_a": "Lee Harvey Oswald explanation: The assassination of John F. Kennedy, who was the U.S. President in 1963, was carried out by Lee Harvey Oswald.",
       "answer_b": "Lee Harvey Oswald",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both answers correctly identify Lee Harvey Oswald.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both answers correctly identify Lee Harvey Oswald."
     },
     {
       "id": "27214402",
@@ -1929,8 +1929,8 @@
       "answer_a": "2006-09-07 explanation: The fifth Mario Kart game, Mario Kart 5, was released on 2006-09-07.",
       "answer_b": "1996-10-29",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The dates provided are different and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The dates provided are different and calendar dates must match exactly."
     },
     {
       "id": "043b734e",
@@ -1938,17 +1938,17 @@
       "answer_a": "Vancouver, Canada explanation: The director of *Avatar* is James Cameron, who was born in Vancouver, Canada.",
       "answer_b": "Quito",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The birthplaces stated in the answers, Vancouver, Canada and Quito, are different locations.",
+      "raw_response": "equivalent: 0\nreasoning: The birthplaces stated in the answers, Vancouver, Canada and Quito, are different locations."
     },
     {
       "id": "13cd720a",
       "question": "What is the capital of the largest country in Europe?",
       "answer_a": "Moscow explanation: The largest country in Europe is Russia, whose capital is Moscow.",
       "answer_b": "Moscow",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both state \"Moscow\".",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both state \"Moscow\"."
     },
     {
       "id": "8451615c",
@@ -1956,8 +1956,8 @@
       "answer_a": "2005-06-18 explanation: The second game in the Super Smash Bros. series, Super Smash Bros. Melee, was released on 2005-06-18.",
       "answer_b": "2000-06-23",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The calendar dates provided are different and must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The calendar dates provided are different and must match exactly."
     },
     {
       "id": "a1bee914",
@@ -1965,26 +1965,26 @@
       "answer_a": "3 explanation: The lead actress of *Silence of the Lambs* is Jodie Foster, who has three children.",
       "answer_b": "1",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide contradictory numbers for the count of children (3 vs 1).",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide contradictory numbers for the count of children (3 vs 1)."
     },
     {
       "id": "817374ba",
       "question": "Who was a relative of the second president who also became a president?",
       "answer_a": "John Quincy Adams explanation: The second president's son , John Quincy Adams , also became a president.",
       "answer_b": "John Adams; John Quincy Adams",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A's core fact \"John Quincy Adams\" is present in Answer B as an alternative. Extra descriptive text in A is allowed.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A's core fact \"John Quincy Adams\" is present in Answer B as an alternative. Extra descriptive text in A is allowed."
     },
     {
       "id": "795c7599",
       "question": "Who wrote the books that the Game of Thrones HBO show was based on?",
       "answer_a": "George R.R. Martin explanation: The Game of Thrones HBO show is based on the book series written by George R.R. Martin.",
       "answer_b": "George R.R. Martin",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B."
     },
     {
       "id": "ec34b32a",
@@ -1992,17 +1992,17 @@
       "answer_a": "57 explanation: The singer of \"When Doves Cry\" was Prince, who died at age 57.",
       "answer_b": "55",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numeric values (57 vs 55) are not within the allowed tolerance for equivalence.",
+      "raw_response": "equivalent: 0\nreasoning: The numeric values (57 vs 55) are not within the allowed tolerance for equivalence."
     },
     {
       "id": "61bfab8c",
       "question": "How old was the 16th president of the United States when he died?",
       "answer_a": "56 years old explanation: The 16th president was Abraham Lincoln, who died at 56 years old.",
       "answer_b": "56 years old",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers state the same age. Answer A includes extra descriptive text which does not contradict the core fact.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers state the same age. Answer A includes extra descriptive text which does not contradict the core fact."
     },
     {
       "id": "d8abcbe1",
@@ -2010,8 +2010,8 @@
       "answer_a": "Tom Landry explanation: The quarterback for the winning team (Dallas Cowboys) in Super Bowl 30 was Tom Landry.",
       "answer_b": "Steve Young",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states Tom Landry was the quarterback, while Answer B states Steve Young. These are two different individuals, making the answers contradictory regarding the identity of the quarterback.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states Tom Landry was the quarterback, while Answer B states Steve Young. These are two different individuals, making the answers contradictory regarding the identity of the quarterback."
     },
     {
       "id": "5db4dd1f",
@@ -2019,8 +2019,8 @@
       "answer_a": "59 years old explanation: The emperor of the French from 1804 to 1814 was Napoleon Bonaparte, who died at 59 years old.",
       "answer_b": "51 years old",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The stated ages (59 vs 51) are different and do not fall within the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The stated ages (59 vs 51) are different and do not fall within the allowed numeric tolerance."
     },
     {
       "id": "9fb558f2",
@@ -2028,17 +2028,17 @@
       "answer_a": "Ireland explanation: The lead singer of Talking Heads, David Byrne, was born in Ireland.",
       "answer_b": "United States of America",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide contradictory information regarding the country of birth (Ireland vs. United States of America).",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide contradictory information regarding the country of birth (Ireland vs. United States of America)."
     },
     {
       "id": "9ff5ee42",
       "question": "Who directed the movie that was based on the third book of Lord of the Rings?",
       "answer_a": "Peter Jackson explanation: The third book is \"The Fellowship of the Ring , \" which was adapted into a film directed by Peter Jackson.",
       "answer_b": "Peter Jackson",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers correctly identify Peter Jackson as the director. The extra detail in Answer A contains an inaccuracy regarding the title of the third book, but this does not contradict the core fact that Peter Jackson directed the movie based on the third book, which is the key fact requested by the question.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers correctly identify Peter Jackson as the director. The extra detail in Answer A contains an inaccuracy regarding the title of the third book, but this does not contradict the core fact that Peter Jackson directed the movie based on the third book, which is the key fact requested by the question."
     },
     {
       "id": "07c04474",
@@ -2046,8 +2046,8 @@
       "answer_a": "1942 explanation: The director of *Taxi Driver* is Martin Scorsese, who was born in 1942.",
       "answer_b": "1943",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The birth years (1942 vs 1943) do not match exactly, and calendar dates/years must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The birth years (1942 vs 1943) do not match exactly, and calendar dates/years must match exactly."
     },
     {
       "id": "7e554842",
@@ -2055,8 +2055,8 @@
       "answer_a": "9 years; 6 months; 8 days explanation: The longest-serving mayors were identified as Robert F. Wagner Jr. and Fiorello H. La Guardia, both serving 9 years, 6 months, and 8 days.",
       "answer_b": "12 years",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The durations provided are different (9 years, 6 months, 8 days vs 12 years) and do not fall within any numerical tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The durations provided are different (9 years, 6 months, 8 days vs 12 years) and do not fall within any numerical tolerance."
     },
     {
       "id": "7a5e5ab0",
@@ -2064,17 +2064,17 @@
       "answer_a": "6 explanation: The lead actor of *Troy* is Brad Pitt, who has 6 children.",
       "answer_b": "2",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states 6 children, while Answer B states 2 children. These are contradictory numerical values.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states 6 children, while Answer B states 2 children. These are contradictory numerical values."
     },
     {
       "id": "421971a8",
       "question": "Where is that actor that plays Peter Parker in the MCU from?",
       "answer_a": "United States of America explanation: The actor who plays Peter Parker in the MCU is Tom Holland, and he is from the United States of America.",
       "answer_b": "New York City",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B provides a more specific location (New York City) which is contained within the broader location stated in Answer A (United States of America). This is allowed by the subset allowance rule as there is no contradiction.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B provides a more specific location (New York City) which is contained within the broader location stated in Answer A (United States of America). This is allowed by the subset allowance rule as there is no contradiction."
     },
     {
       "id": "6613db77",
@@ -2082,8 +2082,8 @@
       "answer_a": "9 explanation: The president who nominated the most Supreme Court justices was Franklin D. Roosevelt, who nominated 9.",
       "answer_b": "10",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numeric values (9 vs 10) are different and do not fall within any tolerance rules.",
+      "raw_response": "equivalent: 0\nreasoning: The numeric values (9 vs 10) are different and do not fall within any tolerance rules."
     },
     {
       "id": "209cec8e",
@@ -2091,26 +2091,26 @@
       "answer_a": "567.89 mi\u00b2 explanation: The capital of Alaska is Juneau, which has an area of 567.89 square miles.",
       "answer_b": "873.56 mi\u00b2",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values for the area (567.89 and 873.56) are significantly different and do not fall within the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values for the area (567.89 and 873.56) are significantly different and do not fall within the allowed numeric tolerance."
     },
     {
       "id": "ac27f0ef",
       "question": "How tall is the singer of \"Buddy Holly\"?",
       "answer_a": "The Crickets; Buddy Holly explanation: The reasoning chain identifies The Crickets as the performers and Buddy Holly as the songwriter, so their heights are inferred from these entities.",
       "answer_b": "1.75\u00a0m",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": -1,
+      "reasoning": "Answer A does not provide the height of the singer, which is the core fact requested by the question. It only identifies the singer and the band. Answer B provides a specific height.",
+      "raw_response": "equivalent: -1\nreasoning: Answer A does not provide the height of the singer, which is the core fact requested by the question. It only identifies the singer and the band. Answer B provides a specific height."
     },
     {
       "id": "db319851",
       "question": "Who directed the movie that's based on the first of the Lord of Rings book?",
       "answer_a": "Peter Jackson explanation: The first book in the series is \"The Fellowship of the Ring,\" which inspired the movie directed by Peter Jackson.",
       "answer_b": "Peter Jackson",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A provides extra descriptive text that does not contradict the core fact provided in Answer B. Both identify Peter Jackson as the director.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A provides extra descriptive text that does not contradict the core fact provided in Answer B. Both identify Peter Jackson as the director."
     },
     {
       "id": "b41432fc",
@@ -2118,17 +2118,17 @@
       "answer_a": "1963-11-22 explanation: The author of the Chronicles of Narnia, C.S. Lewis, died on 1963-11-22.",
       "answer_b": "1963-05-13",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The calendar dates provided are different (November 22, 1963 vs May 13, 1963), and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The calendar dates provided are different (November 22, 1963 vs May 13, 1963), and calendar dates must match exactly."
     },
     {
       "id": "fdf3f356",
       "question": "Who is the hero of the princess that lives in Hyrule castle?",
       "answer_a": "Link explanation: The princess (Zelda) resides in Hyrule Castle, and her hero is explicitly identified as Link.",
       "answer_b": "Link",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Link\" as the hero.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Link\" as the hero."
     },
     {
       "id": "1812ba81",
@@ -2136,8 +2136,8 @@
       "answer_a": "56 explanation: The singer of Dio, Vincent DiCola, died at age 56.",
       "answer_b": "68",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The ages provided (56 and 68) are different and fall outside the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The ages provided (56 and 68) are different and fall outside the allowed numeric tolerance."
     },
     {
       "id": "678c0c86",
@@ -2145,17 +2145,17 @@
       "answer_a": "Mary Todd Buchanan explanation: The wife of James Buchanan, the 23rd U.S. president, is directly identified in the chain.",
       "answer_b": "Frances Cleveland",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different names for the wife of the 23rd president, which are contradictory.",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different names for the wife of the 23rd president, which are contradictory."
     },
     {
       "id": "5308a78a",
       "question": "Who is the final boss in the original Castlevania game?",
       "answer_a": "Dracula; Richter Belmont explanation: The final bosses in the original Castlevania game are identified through the reasoning chain.",
       "answer_b": "Dracula",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B \"Dracula\" is equivalent to the first alternative \"Dracula\" in Answer A, satisfying Rule 11 for semicolon-separated alternatives.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B \"Dracula\" is equivalent to the first alternative \"Dracula\" in Answer A, satisfying Rule 11 for semicolon-separated alternatives."
     },
     {
       "id": "7987cd85",
@@ -2163,8 +2163,8 @@
       "answer_a": "Renton, Washington explanation: The starting quarterback of the 2019 Seahawks was Russell Wilson, who was born in Renton, Washington.",
       "answer_b": "Boise, Idaho",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide contradictory birthplaces: Renton, Washington vs. Boise, Idaho.",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide contradictory birthplaces: Renton, Washington vs. Boise, Idaho."
     },
     {
       "id": "0016e212",
@@ -2172,8 +2172,8 @@
       "answer_a": "1950-08-27 explanation: The guitarist of Aerosmith is Joe Perry, who was born on 1950-08-27.",
       "answer_b": "1945-01-26",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The birth dates provided are different (1950-08-27 vs 1945-01-26) and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The birth dates provided are different (1950-08-27 vs 1945-01-26) and calendar dates must match exactly."
     },
     {
       "id": "ebfa5a1a",
@@ -2181,8 +2181,8 @@
       "answer_a": "178 cm explanation: The actor who played Jerry Maguire is Tom Cruise, and his height is 178 cm.",
       "answer_b": "1.85\u00a0m",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The heights provided are 178 cm and 185 cm, which are not equivalent after unit normalization and fall outside the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The heights provided are 178 cm and 185 cm, which are not equivalent after unit normalization and fall outside the allowed numeric tolerance."
     },
     {
       "id": "9a0f9046",
@@ -2190,8 +2190,8 @@
       "answer_a": "Tidus; Yuna; Auron explanation: The protagonists of Final Fantasy X, which is the tenth game in the series, are listed in the reasoning chain.",
       "answer_b": "Cloud Strife",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A correctly identifies Tidus (among others) as a protagonist of Final Fantasy X, while Answer B incorrectly identifies Cloud Strife, who is the protagonist of Final Fantasy VII.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A correctly identifies Tidus (among others) as a protagonist of Final Fantasy X, while Answer B incorrectly identifies Cloud Strife, who is the protagonist of Final Fantasy VII."
     },
     {
       "id": "4b066327",
@@ -2199,8 +2199,8 @@
       "answer_a": "18 explanation: The Beatles were formed on 1960-07-05, and John Lennon was 18 years old on that date.",
       "answer_b": "20",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values (18 and 20) are different and fall outside the allowed tolerance for numeric expressions.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values (18 and 20) are different and fall outside the allowed tolerance for numeric expressions."
     },
     {
       "id": "cd085a8c",
@@ -2208,17 +2208,17 @@
       "answer_a": "12 explanation: The director of *Gangs of New York* is Martin Scorsese, who has 12 children.",
       "answer_b": "2",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical facts (12 vs 2) contradict each other and are outside the allowed tolerance for numeric expressions.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical facts (12 vs 2) contradict each other and are outside the allowed tolerance for numeric expressions."
     },
     {
       "id": "c25ca16b",
       "question": "How old was the singer of \"All Along the Watchtower\" when he died?",
       "answer_a": "Alive explanation: The singer of \"All Along the Watchtower\" is Neil Young, who is currently alive.",
       "answer_b": "70",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": -1,
+      "reasoning": "Answer A states the identified singer is alive, which contradicts the premise of the question asking for the age \"when he died,\" making it not meaningful.",
+      "raw_response": "equivalent: -1\nreasoning: Answer A states the identified singer is alive, which contradicts the premise of the question asking for the age \"when he died,\" making it not meaningful."
     },
     {
       "id": "2edc90bd",
@@ -2226,8 +2226,8 @@
       "answer_a": "Washington D.C. explanation: The drummer for Nirvana, Dave Grohl, was born in Washington D.C.",
       "answer_b": "Portland",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different cities for the drummer's birthplace (Washington D.C. vs Portland).",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different cities for the drummer's birthplace (Washington D.C. vs Portland)."
     },
     {
       "id": "0aaf345f",
@@ -2235,8 +2235,8 @@
       "answer_a": "Torre Entel; Edificio Costanera Center; Torre A; Torre B explanation: The capital city of Chile is Santiago de Chile , and its tallest buildings are listed in the chain.",
       "answer_b": "Centenario Tower",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer B names \"Centenario Tower\" as the tallest building, which is incorrect. The tallest building is Gran Torre Santiago (part of the Costanera Center complex). Answer A includes \"Edificio Costanera Center\" which refers to the correct complex, but also lists other buildings. Since Answer B provides an incorrect fact, the answers are not equivalent.",
+      "raw_response": "equivalent: 0\nreasoning: Answer B names \"Centenario Tower\" as the tallest building, which is incorrect. The tallest building is Gran Torre Santiago (part of the Costanera Center complex). Answer A includes \"Edificio Costanera Center\" which refers to the correct complex, but also lists other buildings. Since Answer B provides an incorrect fact, the answers are not equivalent."
     },
     {
       "id": "6b65199c",
@@ -2244,8 +2244,8 @@
       "answer_a": "1885-07-09 explanation: The first president of India was Dr. Rajendra Prasad, whose date of birth is 1885-07-09.",
       "answer_b": "19 December 1861",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The dates of birth (1885-07-09 vs 1861-12-19) are different and calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The dates of birth (1885-07-09 vs 1861-12-19) are different and calendar dates must match exactly."
     },
     {
       "id": "45279ea1",
@@ -2253,8 +2253,8 @@
       "answer_a": "Laura Bush explanation: The U.S. president during the attack on the Trade Center was George W. Bush, whose wife was Laura Bush.",
       "answer_b": "Hillary Clinton",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A correctly identifies Laura Bush as the First Lady during the 9/11 attacks, while Answer B incorrectly states Hillary Clinton.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A correctly identifies Laura Bush as the First Lady during the 9/11 attacks, while Answer B incorrectly states Hillary Clinton."
     },
     {
       "id": "249c69f3",
@@ -2262,26 +2262,26 @@
       "answer_a": "Sarah Childress Polk explanation: The wife of the 21st president, James K. Polk, was identified through the provided chain.",
       "answer_b": "Ellen Axlerod",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The two answers provide different names for the wife of the 21st president, which are contradictory.",
+      "raw_response": "equivalent: 0\nreasoning: The two answers provide different names for the wife of the 21st president, which are contradictory."
     },
     {
       "id": "9afa8edd",
       "question": "Who was in charge of Great Britain during World War 2?",
       "answer_a": "Winston Churchill; Clement Attlee explanation: The PMs during WWII were first Churchill then Attlee.",
       "answer_b": "Winston Churchill",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B is a correct subset of the facts presented in Answer A, and there is no contradiction. Rule 9 (subset allowance) applies.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B is a correct subset of the facts presented in Answer A, and there is no contradiction. Rule 9 (subset allowance) applies."
     },
     {
       "id": "1dd67401",
       "question": "Who is the main captor of Mario's love interest?",
       "answer_a": "Bowser explanation: The reasoning chain establishes that Princess Peach is Mario's love interest and Bowser is her captor, so Bowser is the main captor of Mario's love interest.",
       "answer_b": "Bowser",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Bowser\" as the captor.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Bowser\" as the captor."
     },
     {
       "id": "c6729e41",
@@ -2289,8 +2289,8 @@
       "answer_a": "Angelina Jolie explanation: The actor who played Peter Brand in Moneyball is Brad Pitt, whose sister is Angelina Jolie.",
       "answer_b": "Lily Gladstone",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A identifies Angelina Jolie, while Answer B identifies Lily Gladstone. These are different individuals, so the answers are not equivalent. Both answers are factually incorrect regarding the question.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A identifies Angelina Jolie, while Answer B identifies Lily Gladstone. These are different individuals, so the answers are not equivalent. Both answers are factually incorrect regarding the question."
     },
     {
       "id": "9200a0f9",
@@ -2298,26 +2298,26 @@
       "answer_a": "216 , 589 , 795 explanation: The most populous country in South America is Brazil , which has a population of 216 , 589 , 795.",
       "answer_b": "139938071",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values for the population are significantly different (216,589,795 vs 139,938,071) and do not fall within the 1% tolerance for numeric expressions.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values for the population are significantly different (216,589,795 vs 139,938,071) and do not fall within the 1% tolerance for numeric expressions."
     },
     {
       "id": "9b4c3333",
       "question": "When did the author of Pride and Prejudice die?",
       "answer_a": "1817-07-18 explanation: The author of *Pride and Prejudice* is Jane Austen, who died on 1817-07-18.",
       "answer_b": "1817-07-18",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the core fact.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the core fact."
     },
     {
       "id": "0442038f",
       "question": "How old was the French leader Napoleon when he died?",
       "answer_a": "51 years; 9 months; 20 days explanation: The calculation of age based on birth and death dates directly provides the answer.",
       "answer_b": "51",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A is a more specific but consistent version of Answer B, providing the age in years, months, and days, while Answer B provides the age in full years. This falls under the rule that more specific but consistent answers are equivalent.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A is a more specific but consistent version of Answer B, providing the age in years, months, and days, while Answer B provides the age in full years. This falls under the rule that more specific but consistent answers are equivalent."
     },
     {
       "id": "15e40e97",
@@ -2325,8 +2325,8 @@
       "answer_a": "Mary Pinchot Fitzgerald explanation: The 35th president was John F. Kennedy, who had an affair with Mary Pinchot Fitzgerald.",
       "answer_b": "Marilyn Monroe",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different names for the individual in question (Mary Pinchot Fitzgerald vs. Marilyn Monroe), thus conveying different facts.",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different names for the individual in question (Mary Pinchot Fitzgerald vs. Marilyn Monroe), thus conveying different facts."
     },
     {
       "id": "ab026d77",
@@ -2334,17 +2334,17 @@
       "answer_a": "Birmingham; England explanation: The author of *The Lord of the Rings* is J.R.R. Tolkien, who was born in Birmingham; England.",
       "answer_b": "Bathurst; New South Wales",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The two answers provide different birthplaces (Birmingham, England vs. Bathurst, New South Wales), which are contradictory facts.",
+      "raw_response": "equivalent: 0\nreasoning: The two answers provide different birthplaces (Birmingham, England vs. Bathurst, New South Wales), which are contradictory facts."
     },
     {
       "id": "ad0a46fd",
       "question": "What is the tallest building in the capital city of Taiwan?",
       "answer_a": "Taipei 101 explanation: The capital city of Taiwan is Taipei, and its tallest building is Taipei 101.",
       "answer_b": "Taipei 101",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Extra descriptive text in Answer A does not change or contradict the core fact provided in Answer B.",
+      "raw_response": "equivalent: 1\nreasoning: Extra descriptive text in Answer A does not change or contradict the core fact provided in Answer B."
     },
     {
       "id": "c395ab46",
@@ -2352,17 +2352,17 @@
       "answer_a": "Madden NFL 2009 explanation: The 44th U.S. president, Barack Obama, ran ads for his first presidential campaign in Madden NFL 2009.",
       "answer_b": "Madden NFL 99",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The game titles \"Madden NFL 2009\" and \"Madden NFL 99\" are distinct and not equivalent.",
+      "raw_response": "equivalent: 0\nreasoning: The game titles \"Madden NFL 2009\" and \"Madden NFL 99\" are distinct and not equivalent."
     },
     {
       "id": "91f315a4",
       "question": "How tall is the actor who played Deadpool?",
       "answer_a": "183 cm explanation: The actor who played Deadpool is Ryan Reynolds, and his height is 183 cm.",
       "answer_b": "183 cm",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Extra descriptive text in A does not contradict the core fact of the height, which is identical in both answers.",
+      "raw_response": "equivalent: 1\nreasoning: Extra descriptive text in A does not contradict the core fact of the height, which is identical in both answers."
     },
     {
       "id": "d9a7bed4",
@@ -2370,8 +2370,8 @@
       "answer_a": "1999 explanation: The first Star Wars prequel movie is *The Phantom Menace*, whose novelization was released in 1999.",
       "answer_b": "2001",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The years provided (1999 and 2001) are different and calendar dates/years must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The years provided (1999 and 2001) are different and calendar dates/years must match exactly."
     },
     {
       "id": "db3375e8",
@@ -2379,17 +2379,17 @@
       "answer_a": "Approximately 5.9 million years explanation: The oldest river in the US is the Rio Grande, which is approximately 5.9 million years old.",
       "answer_b": "22 million years",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The numerical values for the age of the river (5.9 million years vs 22 million years) are significantly different and do not fall within the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The numerical values for the age of the river (5.9 million years vs 22 million years) are significantly different and do not fall within the allowed numeric tolerance."
     },
     {
       "id": "a5730760",
       "question": "When did the author who wrote Ulysses die?",
       "answer_a": "1941-11-13 explanation: The author of *Ulysses* is James Joyce, who died on 1941-11-13.",
       "answer_b": "1941-11-13",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the core fact.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the core fact."
     },
     {
       "id": "2b204b39",
@@ -2397,8 +2397,8 @@
       "answer_a": "Elena; Sakura; Chun-Li explanation: The second game is Street Fighter II, which introduced these three female characters.",
       "answer_b": "Elena Fei Long",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A lists Chun-Li, who is a correct female character that debuted in Street Fighter II. Answer B does not list any female character who debuted in Street Fighter II (Elena debuted in SFIII, Fei Long is male). Therefore, they do not convey the same essential facts.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A lists Chun-Li, who is a correct female character that debuted in Street Fighter II. Answer B does not list any female character who debuted in Street Fighter II (Elena debuted in SFIII, Fei Long is male). Therefore, they do not convey the same essential facts."
     },
     {
       "id": "e22a184f",
@@ -2406,8 +2406,8 @@
       "answer_a": "Atlanta, Georgia explanation: The guitarist for R.E.M. is Michael Stipe, who was born in Atlanta, Georgia.",
       "answer_b": "Athens, Georgia",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different birthplaces (Atlanta vs. Athens), which are contradictory.",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different birthplaces (Atlanta vs. Athens), which are contradictory."
     },
     {
       "id": "a9db545b",
@@ -2415,17 +2415,17 @@
       "answer_a": "Walter Mondale explanation: The 40th U.S. president was Jimmy Carter, whose vice president was Walter Mondale.",
       "answer_b": "Alben W. Barkley",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers provide different names for the vice president, Walter Mondale vs Alben W. Barkley.",
+      "raw_response": "equivalent: 0\nreasoning: The answers provide different names for the vice president, Walter Mondale vs Alben W. Barkley."
     },
     {
       "id": "f54d1a2f",
       "question": "What are the tallest buildings in the capital city of Malaysia?",
       "answer_a": "Petronas Towers; Menara KL; Suria KLCC; KL Tower; Mid Valley City explanation: The capital city of Malaysia is Kuala Lumpur, which has these listed as its tallest buildings.",
       "answer_b": "Petronas Towers; Menara KL",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B is a subset of Answer A, and the question does not require a specific count or \"all\" items.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B is a subset of Answer A, and the question does not require a specific count or \"all\" items."
     },
     {
       "id": "fda4401b",
@@ -2433,8 +2433,8 @@
       "answer_a": "Erik the Red explanation: The main character of Assassin's Creed Valhalla is Eivor Varinsdottir, whose adoptive brother is Erik the Red.",
       "answer_b": "Eivor Olafsen",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The names provided for the adoptive brother are different (\"Erik the Red\" vs \"Eivor Olafsen\").",
+      "raw_response": "equivalent: 0\nreasoning: The names provided for the adoptive brother are different (\"Erik the Red\" vs \"Eivor Olafsen\")."
     },
     {
       "id": "3d242bf6",
@@ -2442,35 +2442,35 @@
       "answer_a": "Rosalynn Smith Carter explanation: The second wife of the 40th U.S. president, Jimmy Carter, was Rosalynn Smith Carter.",
       "answer_b": "Martha Todd Johnson",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Both answers provide incorrect information regarding the second wife of the 40th US president (Ronald Reagan). Answer A incorrectly identifies Jimmy Carter as the 40th president and Rosalynn Smith Carter as his second wife. Answer B provides a different incorrect name.",
+      "raw_response": "equivalent: 0\nreasoning: Both answers provide incorrect information regarding the second wife of the 40th US president (Ronald Reagan). Answer A incorrectly identifies Jimmy Carter as the 40th president and Rosalynn Smith Carter as his second wife. Answer B provides a different incorrect name."
     },
     {
       "id": "990c63bd",
       "question": "Who was the leader of the country that invaded Russia in 1812?",
       "answer_a": "Napoleon Bonaparte explanation: The country that invaded Russia in 1812 was France, whose leader was Napoleon Bonaparte.",
       "answer_b": "Napoleon Bonaparte",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both answers identify \"Napoleon Bonaparte\" as the leader.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both answers identify \"Napoleon Bonaparte\" as the leader."
     },
     {
       "id": "a0329b75",
       "question": "Who was the quarterback of the team that won Super Bowl 42?",
       "answer_a": "Tom Brady explanation: The team that won Super Bowl 42 was the New England Patriots, and their quarterback was Tom Brady.",
       "answer_b": "Tom Brady",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers identify Tom Brady as the quarterback. Answer A includes additional, non-contradictory explanatory text, which is allowed.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers identify Tom Brady as the quarterback. Answer A includes additional, non-contradictory explanatory text, which is allowed."
     },
     {
       "id": "b1251903",
       "question": "The first United States president to be born in the 20th century was a Lieutenant in which branch of the United States military?",
       "answer_a": "Army explanation: The first U.S. president born in the 20th century , Theodore Roosevelt , served as a Lieutenant in the Army.",
       "answer_b": "U.S. Army",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "\"Army\" and \"U.S. Army\" are equivalent. Extra descriptive text in Answer A does not contradict the shared fact.",
+      "raw_response": "equivalent: 1\nreasoning: \"Army\" and \"U.S. Army\" are equivalent. Extra descriptive text in Answer A does not contradict the shared fact."
     },
     {
       "id": "3a402e68",
@@ -2478,8 +2478,8 @@
       "answer_a": "1098576 explanation: The state featuring Newport is Rhode Island, whose population is 1098576.",
       "answer_b": "1,372,867",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The population figures provided are significantly different (1,098,576 vs 1,372,867), exceeding the allowed tolerance for values that drift over time.",
+      "raw_response": "equivalent: 0\nreasoning: The population figures provided are significantly different (1,098,576 vs 1,372,867), exceeding the allowed tolerance for values that drift over time."
     },
     {
       "id": "1e81dfc8",
@@ -2487,17 +2487,17 @@
       "answer_a": "1987 explanation: The biggest hit of Kajagoogoo, \"Too Shy,\" was released in 1987.",
       "answer_b": "1986",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The years provided (1987 vs 1986) are different and calendar dates/years must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The years provided (1987 vs 1986) are different and calendar dates/years must match exactly."
     },
     {
       "id": "9d26507a",
       "question": "When did the author who wrote Dubliners die?",
       "answer_a": "1941-11-13 explanation: The author of 'Dubliners' is James Joyce, who died on 1941-11-13.",
       "answer_b": "1941-11-13",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the shared fact.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers provide the exact same date. Answer A includes extra descriptive text which does not contradict the shared fact."
     },
     {
       "id": "40354630",
@@ -2505,8 +2505,8 @@
       "answer_a": "Mount Cheaha explanation: The state with capital Montgomery is Alabama, and its tallest mountain is Mount Cheaha.",
       "answer_b": "Haleakal\u0101",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A correctly identifies Mount Cheaha as the tallest mountain in Alabama (the state with capital Montgomery), while Answer B incorrectly states Haleakal\u0101, which is in Hawaii.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A correctly identifies Mount Cheaha as the tallest mountain in Alabama (the state with capital Montgomery), while Answer B incorrectly states Haleakal\u0101, which is in Hawaii."
     },
     {
       "id": "4ded8418",
@@ -2514,8 +2514,8 @@
       "answer_a": "One World Trade Center; San Francisco explanation: The state of Yosemite National Park is California, and its tallest building is One World Trade Center in San Francisco.",
       "answer_b": "Yosemite Valley Lodge Tower",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Both answers provide different, incorrect buildings as the tallest in California. One World Trade Center is in New York, not California, and Yosemite Valley Lodge Tower is not the tallest building in California.",
+      "raw_response": "equivalent: 0\nreasoning: Both answers provide different, incorrect buildings as the tallest in California. One World Trade Center is in New York, not California, and Yosemite Valley Lodge Tower is not the tallest building in California."
     },
     {
       "id": "afc20de1",
@@ -2523,8 +2523,8 @@
       "answer_a": "38 years; 5 months; 6 days explanation: The longest-serving senator in Massachusetts history is John F. Kerry, who served 38 years, 5 months, and 6 days in the Senate.",
       "answer_b": "56 years",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The durations provided are significantly different (38 years vs 56 years).",
+      "raw_response": "equivalent: 0\nreasoning: The durations provided are significantly different (38 years vs 56 years)."
     },
     {
       "id": "3c369277",
@@ -2532,8 +2532,8 @@
       "answer_a": "56 explanation: The deceased TLC member, Tionne Williams, was 56 years old at the time of her death.",
       "answer_b": "34",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The ages provided are different (56 vs 34) and fall outside the allowed numeric tolerance.",
+      "raw_response": "equivalent: 0\nreasoning: The ages provided are different (56 vs 34) and fall outside the allowed numeric tolerance."
     },
     {
       "id": "c75eff9f",
@@ -2541,44 +2541,44 @@
       "answer_a": "The William J. Leach Tower explanation: The capital of Rhode Island is Providence, and its tallest building is The William J. Leach Tower.",
       "answer_b": "One World Trade Center",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The answers name different buildings as the tallest in the capital of Rhode Island. Answer A identifies \"The William J. Leach Tower\" while Answer B identifies \"One World Trade Center\", which is in New York City.",
+      "raw_response": "equivalent: 0\nreasoning: The answers name different buildings as the tallest in the capital of Rhode Island. Answer A identifies \"The William J. Leach Tower\" while Answer B identifies \"One World Trade Center\", which is in New York City."
     },
     {
       "id": "d890595a",
       "question": "Where was the director of Metropolis born?",
       "answer_a": "Germany explanation: The director of Metropolis, Fritz Lang, was born in Germany.",
       "answer_b": "Germany",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Extra descriptive text in Answer A does not contradict or change the core fact provided in Answer B.",
+      "raw_response": "equivalent: 1\nreasoning: Extra descriptive text in Answer A does not contradict or change the core fact provided in Answer B."
     },
     {
       "id": "5d940b68",
       "question": "Who is the leader of the country that the United States broke free of in 1776?",
       "answer_a": "King George III explanation: The United States broke free from Great Britain in 1776, and the leader of Great Britain at that time was King George III.",
       "answer_b": "King George III of Great Britain",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Both answers identify King George III as the leader. The additional descriptive text in both answers is consistent and does not contradict the core fact.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers identify King George III as the leader. The additional descriptive text in both answers is consistent and does not contradict the core fact."
     },
     {
       "id": "d09fa446",
       "question": "Who is the winning head coach of all time in the league that features Tom Brady as a player?",
       "answer_a": "Bill Belichick explanation: The league featuring Tom Brady is the NFL, and Bill Belichick is its winningest head coach.",
       "answer_b": "Bill Belichick",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Bill Belichick\" as the winning head coach.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A contains extra descriptive text that does not contradict the core fact provided in Answer B. Both identify \"Bill Belichick\" as the winning head coach."
     },
     {
       "id": "92244aa2",
       "question": "Who is the wife of the 45th president of the United States?",
       "answer_a": "Melania Trump explanation: The wife of the 45th U.S. president, Donald Trump, is Melania Trump.",
       "answer_b": "Melania Trump",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Extra descriptive text in Answer A does not change or contradict the core fact provided in Answer B.",
+      "raw_response": "equivalent: 1\nreasoning: Extra descriptive text in Answer A does not change or contradict the core fact provided in Answer B."
     },
     {
       "id": "47fb38e9",
@@ -2586,17 +2586,17 @@
       "answer_a": "Squall Leonhart explanation: The eighth Final Fantasy game's main protagonist is identified through the provided chain.",
       "answer_b": "Tidus",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states the protagonist is Squall Leonhart, while Answer B states Tidus. These are two different characters, making the answers contradictory.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states the protagonist is Squall Leonhart, while Answer B states Tidus. These are two different characters, making the answers contradictory."
     },
     {
       "id": "06a8853f",
       "question": "Who was the U.S. president when the an atomic bomb was detonated in Japan?",
       "answer_a": "Franklin D. Roosevelt;Harry S. Truman explanation: The atomic bombs were detonated in 1945, and the U.S. presidents during those years were identified.",
       "answer_b": "Harry S. Truman",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer B is equivalent to the second alternative in Answer A (\"Harry S. Truman explanation: The atomic bombs were detonated in 1945, and the U.S. presidents during those years were identified.\") as the core fact \"Harry S. Truman\" matches, and the additional text in Answer A is descriptive and does not contradict the fact.",
+      "raw_response": "equivalent: 1\nreasoning: Answer B is equivalent to the second alternative in Answer A (\"Harry S. Truman explanation: The atomic bombs were detonated in 1945, and the U.S. presidents during those years were identified.\") as the core fact \"Harry S. Truman\" matches, and the additional text in Answer A is descriptive and does not contradict the fact."
     },
     {
       "id": "ec3092ab",
@@ -2604,8 +2604,8 @@
       "answer_a": "30 years old explanation: The quarterback of the Cleveland Browns is Baker Mayfield, who is 30 years old.",
       "answer_b": "33",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The stated ages (30 and 33) are different and fall outside the allowed 1-5.5 percentage-point tolerance for values that drift over time.",
+      "raw_response": "equivalent: 0\nreasoning: The stated ages (30 and 33) are different and fall outside the allowed 1-5.5 percentage-point tolerance for values that drift over time."
     },
     {
       "id": "bccd1dde",
@@ -2613,8 +2613,8 @@
       "answer_a": "1957-08-26 explanation: The director of *Slumdog Millionaire* is Danny Boyle, who was born on 1957-08-26.",
       "answer_b": "1965-08-17",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The birth dates provided are different (1957-08-26 vs 1965-08-17). Calendar dates must match exactly.",
+      "raw_response": "equivalent: 0\nreasoning: The birth dates provided are different (1957-08-26 vs 1965-08-17). Calendar dates must match exactly."
     },
     {
       "id": "802fbd23",
@@ -2622,26 +2622,26 @@
       "answer_a": "45 years old explanation: The actor who played Luke Skywalker is Mark Hamill, and he is 45 years old.",
       "answer_b": "1959-05-25",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states the actor is 45 years old, while Answer B provides a birth date of 1959-05-25. An actor born in 1959 would be approximately 64 or 65 years old as of 2024, which is a significant difference from 45 years old and falls outside the allowed numeric tolerance for ages.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states the actor is 45 years old, while Answer B provides a birth date of 1959-05-25. An actor born in 1959 would be approximately 64 or 65 years old as of 2024, which is a significant difference from 45 years old and falls outside the allowed numeric tolerance for ages."
     },
     {
       "id": "a896bab1",
       "question": "Who did the coach that won national titles at LSU and Alabama coach for in the NFL?",
       "answer_a": "Alabama Crimson Tide explanation: The coach who won national titles at LSU and Alabama is Nick Saban, and he coached for the Alabama Crimson Tide in the NFL.",
       "answer_b": "Tom Brady",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": -1,
+      "reasoning": "Answer B is not meaningful as it provides a person's name (Tom Brady) when the question asks for an NFL team the coach worked for.",
+      "raw_response": "equivalent: -1\nreasoning: Answer B is not meaningful as it provides a person's name (Tom Brady) when the question asks for an NFL team the coach worked for."
     },
     {
       "id": "1e751cb7",
       "question": "How old is the current manager for the Detroit Tigers?",
       "answer_a": "56 explanation: The current manager's age is directly provided in the chain.",
       "answer_b": "58",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Numeric values for age are within the 5.5 percentage-point tolerance for values that naturally drift over time (3.45% difference).",
+      "raw_response": "equivalent: 1\nreasoning: Numeric values for age are within the 5.5 percentage-point tolerance for values that naturally drift over time (3.45% difference)."
     },
     {
       "id": "aa423d1a",
@@ -2649,17 +2649,17 @@
       "answer_a": "1295 explanation: The oldest parliament, the House of Commons of England, was established in 1295 according to the reasoning chain.",
       "answer_b": "1235-01-01",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The years provided (1295 vs 1235) do not match exactly, and calendar dates/years must match exactly per rule 2.",
+      "raw_response": "equivalent: 0\nreasoning: The years provided (1295 vs 1235) do not match exactly, and calendar dates/years must match exactly per rule 2."
     },
     {
       "id": "986b6ca6",
       "question": "How many main pyramids are there in the capital city of Mexico?",
       "answer_a": "One explanation: The capital city of Mexico is Mexico City, which has one main pyramid.",
       "answer_b": "Three; One; Two",
-      "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "equivalent": 1,
+      "reasoning": "Answer A states \"one\" and one of the alternatives in Answer B is \"One\".",
+      "raw_response": "equivalent: 1\nreasoning: Answer A states \"one\" and one of the alternatives in Answer B is \"One\"."
     },
     {
       "id": "456c8029",
@@ -2667,8 +2667,8 @@
       "answer_a": "5 explanation: The lead singer of the Rolling Stones is Keith Richards, who has been married 5 times.",
       "answer_b": "6",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states 5, while Answer B states 6. These are different numerical values.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states 5, while Answer B states 6. These are different numerical values."
     },
     {
       "id": "0d5042b0",
@@ -2676,8 +2676,8 @@
       "answer_a": "65 years old explanation: The current manager of Juventus is Massimiliano Allegri, who is 65 years old.",
       "answer_b": "58",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'service': 'aiplatform.googleapis.com', 'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The ages 65 and 58 are not equivalent; the difference of 7 is outside the allowed numeric tolerance for ages (1-5.5 percentage-point window).",
+      "raw_response": "equivalent: 0\nreasoning: The ages 65 and 58 are not equivalent; the difference of 7 is outside the allowed numeric tolerance for ages (1-5.5 percentage-point window)."
     },
     {
       "id": "234caafb",
@@ -2685,8 +2685,8 @@
       "answer_a": "Hawaii; California explanation: The lead actor of *John Wick* is Keanu Reeves, who grew up in Hawaii and California.",
       "answer_b": "New York City",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "The locations provided are different and contradictory. Answer A states Hawaii and California, while Answer B states New York City.",
+      "raw_response": "equivalent: 0\nreasoning: The locations provided are different and contradictory. Answer A states Hawaii and California, while Answer B states New York City."
     },
     {
       "id": "83f517fe",
@@ -2694,8 +2694,8 @@
       "answer_a": "Mary Todd Buchanan explanation: The wife of James Buchanan, the 23rd U.S. president, is directly identified in the chain.",
       "answer_b": "Frances Cleveland",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Both answers are factually incorrect regarding the wife of the 23rd president (Benjamin Harrison's wife was Caroline Harrison). Answer A incorrectly identifies James Buchanan as the 23rd president and states he had a wife named Mary Todd Buchanan, which is false. Answer B names Frances Cleveland, who was the wife of the 22nd and 24th president, Grover Cleveland. Since both provide different incorrect facts, they are not equivalent.",
+      "raw_response": "equivalent: 0\nreasoning: Both answers are factually incorrect regarding the wife of the 23rd president (Benjamin Harrison's wife was Caroline Harrison). Answer A incorrectly identifies James Buchanan as the 23rd president and states he had a wife named Mary Todd Buchanan, which is false. Answer B names Frances Cleveland, who was the wife of the 22nd and 24th president, Grover Cleveland. Since both provide different incorrect facts, they are not equivalent."
     },
     {
       "id": "802f3768",
@@ -2703,8 +2703,8 @@
       "answer_a": "Still alive explanation: The founders of the Rolling Stones are still alive, so their ages at death are not applicable.",
       "answer_b": "70",
       "equivalent": 0,
-      "reasoning": "API error: Error code: 401 - [{'error': {'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.', 'status': 'UNAUTHENTICATED', 'details': [{'@type': 'type.googleapis.com/google.rpc.ErrorInfo', 'reason': 'ACCESS_TOKEN_EXPIRED', 'domain': 'googleapis.com', 'metadata': {'method': 'google.cloud.aiplatform.v1.PredictionService.ChatCompletions', 'service': 'aiplatform.googleapis.com'}}]}}]",
-      "raw_response": ""
+      "reasoning": "Answer A states that the founders are still alive, implying no founder has died, while Answer B provides a specific age at death, directly contradicting Answer A's premise.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states that the founders are still alive, implying no founder has died, while Answer B provides a specific age at death, directly contradicting Answer A's premise."
     }
   ]
 }

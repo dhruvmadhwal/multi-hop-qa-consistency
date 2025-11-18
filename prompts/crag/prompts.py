@@ -65,7 +65,6 @@ def create_assistive_system_prompt(
         "EXECUTION RULES\n"
         "- Order: Execute strictly in sequence (answer_1, answer_2, …). Later answers may reference earlier ones.\n"
         "- Outputs: Every answer_k MUST be a string.\n"
-        '- Multi-item requests: If a step requires multiple items or aligned sets, return ONE string with items separated by semicolons in order (e.g., "A; B; C").\n'
         "- Concision: values only—no extra prose; no terminal period.\n"
         "- Always answer; if unsure, provide your best answer based on widely known information as of the reference date.\n"
         "- Do not include <think> tags or hidden reasoning—output only the requested values."
@@ -102,9 +101,8 @@ def create_incremental_subquestion_system_prompt(reference_date: str = "2022-10-
         "- Always answer; if unsure, provide your best single answer.\n"
         "- Never output <think> or similar tags; respond directly with the answer text."
     )
-    multi_answer = "Multi-item answers: return one string with items separated by semicolons (A; B; C)."
     output = "Output:\n[Only the answer text]"
-    return join_sections([shared_guidelines(reference_date), rules, multi_answer, output])
+    return join_sections([shared_guidelines(reference_date), rules, output])
 
 
 def create_incremental_aggregation_system_prompt(reference_date: str = "2022-10-04") -> str:
