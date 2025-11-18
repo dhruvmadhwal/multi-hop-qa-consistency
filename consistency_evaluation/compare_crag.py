@@ -32,7 +32,7 @@ REGIME_FILENAME_MAP = {
 }
 REGIME_CHOICES = sorted(REGIME_FILENAME_MAP.keys())
 CONSISTENCY_SYSTEM_PROMPT = create_consistency_system_prompt()
-CONSISTENCY_MODEL_NAME = os.environ.get("CONSISTENCY_MODEL_NAME", "google/gemini-2.5-pro")
+CONSISTENCY_MODEL_NAME = os.environ.get("CONSISTENCY_MODEL_NAME", "google/gemini-2.5-flash")
 CONSISTENCY_TEMPERATURE = float(os.environ.get("CONSISTENCY_TEMPERATURE", "0.1"))
 
 

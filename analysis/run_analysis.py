@@ -76,6 +76,7 @@ def _build_raw_consistency_table(consistency_df: pd.DataFrame, coverage_df: pd.D
         "comparisons",
         "equivalent",
         "non_equivalent",
+        "not_meaningful",
         "equivalence_rate",
     ]
     if coverage_df.empty:
@@ -88,6 +89,7 @@ def _build_raw_consistency_table(consistency_df: pd.DataFrame, coverage_df: pd.D
             comparisons=None,
             equivalent=None,
             non_equivalent=None,
+            not_meaningful=None,
             equivalence_rate=None,
         )
     metrics = metrics.rename(columns={"focused_regime": "regime"})
@@ -98,6 +100,7 @@ def _build_raw_consistency_table(consistency_df: pd.DataFrame, coverage_df: pd.D
         "comparisons",
         "equivalent",
         "non_equivalent",
+        "not_meaningful",
         "equivalence_rate",
     ]]
     base = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]]

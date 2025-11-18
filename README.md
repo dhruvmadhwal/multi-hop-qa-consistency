@@ -362,6 +362,28 @@ Prompts live in three places for easy editing later on:
 - `vertex-express.json` is intentionally git-ignored in this repository.
 - Scripts were copied without dataset-agnostic cleanup to preserve original behavior; adjust paths or flags as needed.
 
+### Handling ACCESS_TOKEN_EXPIRED evaluation runs
+
+If a consistency or correctness job loses all votes because the Vertex judge token expired mid-run, the affected JSONs contain reasoning strings like `API error: ... 'reason': 'ACCESS_TOKEN_EXPIRED'`. There are two helper scripts to clean things up:
+
+1. **Zero-equivalence repairs** — `scripts/rerun_zero_equiv_consistency.sh` targets the HotpotQA/Mintaka model-generated regimes that collapsed to 0% equivalence and replays just those comparisons.
+2. **General sweep (consistency + correctness)** — `scripts/repair_consistency_api_errors.py` scans both `results/consistency` and `results/correctness` for `ACCESS_TOKEN_EXPIRED` entries, prints the commands required to rerun each impacted dataset/model/regime, and (with `--apply`) executes them automatically.
+
+Examples:
+
+```bash
+# Dry run: list everything that needs repair
+python scripts/repair_consistency_api_errors.py
+
+# Execute repairs for all datasets
+python scripts/repair_consistency_api_errors.py --apply
+
+# Only repair a specific model
+python scripts/repair_consistency_api_errors.py --apply --only hotpotqa:qwen-qwen3-8b
+```
+
+Refresh your Vertex/ADC credentials via `gcloud auth application-default login` (or set `GOOGLE_APPLICATION_CREDENTIALS`) before running these scripts.
+
 ### Vertex AI configuration
 
 Set credentials and project/region via environment variables (recommended):

@@ -320,7 +320,7 @@ def load_correctness_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
     return pd.DataFrame(rows)
 
 
-def _extract_consistency_counts(payload: dict) -> Tuple[Optional[int], Optional[int], Optional[int], Optional[float]]:
+def _extract_consistency_counts(payload: dict) -> Tuple[Optional[int], Optional[int], Optional[int], Optional[float], Optional[int]]:
     summary = payload.get("summary", {}) if isinstance(payload, dict) else {}
     total = (
         summary.get("total_comparisons")
@@ -342,17 +342,26 @@ def _extract_consistency_counts(payload: dict) -> Tuple[Optional[int], Optional[
         or summary.get("consistency_rate")
         or summary.get("consistent_fraction")
     )
-    if isinstance(eq_rate, (int, float)) and eq_rate > 1.5:
-        eq_rate = eq_rate / 100.0
-    if total is None and isinstance(payload.get("comparisons"), list):
-        total = len(payload["comparisons"])
-    if equivalent is None and isinstance(payload.get("comparisons"), list):
-        equivalent = sum(1 for item in payload["comparisons"] if item.get("equivalent") == 1)
-    if total is not None and equivalent is not None and non_equivalent is None:
-        non_equivalent = total - equivalent
-    if total and equivalent is not None and eq_rate is None:
-        eq_rate = equivalent / total
-    return total, equivalent, non_equivalent, eq_rate
+    not_meaningful = None
+
+    comparisons = payload.get("comparisons")
+    if isinstance(comparisons, list) and comparisons:
+        eq_counts = {1: 0, 0: 0, -1: 0}
+        for item in comparisons:
+            eq = item.get("equivalent")
+            if eq in eq_counts:
+                eq_counts[eq] += 1
+        equivalent = eq_counts[1]
+        non_equivalent = eq_counts[0]
+        not_meaningful = eq_counts[-1]
+        total = eq_counts[1] + eq_counts[0]
+        eq_rate = (equivalent / total) if total else None
+    else:
+        if isinstance(eq_rate, (int, float)) and eq_rate > 1.5:
+            eq_rate = eq_rate / 100.0
+        if total is not None and equivalent is not None and not isinstance(non_equivalent, (int, float)):
+            non_equivalent = total - equivalent
+    return total, equivalent, non_equivalent, eq_rate, not_meaningful
 
 
 def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
@@ -368,6 +377,7 @@ def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
             "comparisons",
             "equivalent",
             "non_equivalent",
+            "not_meaningful",
             "equivalence_rate",
             "path",
         ])
@@ -380,7 +390,7 @@ def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
             if not isinstance(payload, dict):
                 continue
             regime_a, regime_b = _parse_consistency_pair(json_file, dataset, payload.get("summary"))
-            total, equivalent, non_equivalent, eq_rate = _extract_consistency_counts(payload)
+            total, equivalent, non_equivalent, eq_rate, not_meaningful = _extract_consistency_counts(payload)
             focused_regime = None
             if regime_a == "open_ended" and regime_b:
                 focused_regime = regime_b
@@ -398,6 +408,7 @@ def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
                     "comparisons": total,
                     "equivalent": equivalent,
                     "non_equivalent": non_equivalent,
+                    "not_meaningful": not_meaningful,
                     "equivalence_rate": eq_rate,
                     "path": str(json_file.relative_to(REPO_ROOT)),
                 }
@@ -423,9 +434,9 @@ def _aggregate_correctness(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFr
 
 def _aggregate_consistency(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFrame:
     if df.empty:
-        return pd.DataFrame(columns=group_cols + ["comparisons", "equivalent", "non_equivalent", "equivalence_rate"])
+        return pd.DataFrame(columns=group_cols + ["comparisons", "equivalent", "non_equivalent", "not_meaningful", "equivalence_rate"])
     grouped = (
-        df.groupby(group_cols, dropna=False)[["comparisons", "equivalent", "non_equivalent"]]
+        df.groupby(group_cols, dropna=False)[["comparisons", "equivalent", "non_equivalent", "not_meaningful"]]
         .sum()
         .reset_index()
     )
