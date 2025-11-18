@@ -27,6 +27,8 @@ REGIME_ALIASES = {
     "openended_generation": "open_ended",
 }
 
+DEFAULT_REGIME_ORDER = ["open_ended", "assistive", "incremental", "model_generated"]
+
 
 def canonicalize_regime(name: Optional[str]) -> Optional[str]:
     if not name:
@@ -54,6 +56,13 @@ def _iter_dataset_model_dirs(base_dir: Path) -> Iterator[Tuple[str, str, Path]]:
         dataset = dataset_dir.name
         for model_dir in sorted([m for m in dataset_dir.iterdir() if m.is_dir()]):
             yield dataset, model_dir.name, model_dir
+
+
+def _regime_sequence(available: Iterable[str]) -> List[str]:
+    sequence = list(DEFAULT_REGIME_ORDER)
+    extras = [reg for reg in available if reg not in sequence]
+    sequence.extend(sorted(extras))
+    return sequence
 
 
 def _extract_regime_from_generation_file(path: Path, dataset: str) -> Optional[str]:
@@ -131,6 +140,20 @@ def load_generation_counts(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _sort_by_regime(df: pd.DataFrame, column: str = "regime") -> pd.DataFrame:
+    if df.empty or column not in df.columns:
+        return df
+    order_map = {reg: idx for idx, reg in enumerate(DEFAULT_REGIME_ORDER)}
+    df = df.copy()
+    df["__regime_order"] = df[column].apply(lambda reg: order_map.get(reg, len(order_map)))
+    sort_fields = [field for field in ("dataset", "model") if field in df.columns]
+    sort_fields.append("__regime_order")
+    if column not in sort_fields:
+        sort_fields.append(column)
+    df = df.sort_values(sort_fields).drop(columns="__regime_order")
+    return df
+
+
 def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
     rows: List[dict] = []
     base_dir = results_dir / "generation"
@@ -174,6 +197,70 @@ def load_model_generated_steps(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
             )
 
     return pd.DataFrame(rows)
+
+
+def _build_regime_coverage(
+    generation_df: pd.DataFrame,
+    correctness_df: pd.DataFrame,
+    consistency_df: pd.DataFrame,
+) -> pd.DataFrame:
+    columns = [
+        "dataset",
+        "model",
+        "regime",
+        "has_generation",
+        "generation_examples",
+        "has_correctness",
+        "has_consistency",
+        "needs_correctness",
+        "needs_consistency",
+    ]
+    if generation_df.empty:
+        return pd.DataFrame(columns=columns)
+
+    corr_keys = {
+        (row.dataset, row.model, row.regime)
+        for row in correctness_df.itertuples(index=False)
+    }
+    cons_keys = {
+        (row.dataset, row.model, row.focused_regime)
+        for row in consistency_df.dropna(subset=["focused_regime"]).itertuples(index=False)
+    }
+
+    grouped = (
+        generation_df.groupby(["dataset", "model", "regime"], dropna=False)
+        .agg({"examples": "max"})
+        .reset_index()
+    )
+    entries: List[dict] = []
+    model_pairs = grouped[["dataset", "model"]].drop_duplicates().sort_values(["dataset", "model"])
+    for dataset, model in model_pairs.itertuples(index=False):
+        subset = grouped[(grouped["dataset"] == dataset) & (grouped["model"] == model)]
+        available_regimes = subset["regime"].tolist()
+        for regime in _regime_sequence(available_regimes):
+            match = subset[subset["regime"] == regime]
+            has_generation = not match.empty
+            examples = int(match.iloc[0]["examples"]) if has_generation else None
+            key = (dataset, model, regime)
+            has_correctness = key in corr_keys
+            has_consistency = key in cons_keys
+            needs_consistency = bool(has_generation and not has_consistency and regime != "open_ended")
+            entries.append(
+                {
+                    "dataset": dataset,
+                    "model": model,
+                    "regime": regime,
+                    "has_generation": has_generation,
+                    "generation_examples": examples,
+                    "has_correctness": has_correctness,
+                    "has_consistency": has_consistency,
+                    "needs_correctness": bool(has_generation and not has_correctness),
+                    "needs_consistency": needs_consistency,
+                }
+            )
+
+    coverage = pd.DataFrame(entries, columns=columns)
+    return _sort_by_regime(coverage)
 
 
 def load_correctness_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
@@ -398,12 +485,14 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
     consistency_df = load_consistency_dataframe(results_dir)
     generation_df = load_generation_counts(results_dir)
     steps_df = load_model_generated_steps(results_dir)
+    coverage_df = _build_regime_coverage(generation_df, correctness_df, consistency_df)
 
     tables: Dict[str, pd.DataFrame] = {
         "correctness_raw": correctness_df,
         "consistency_raw": consistency_df,
         "generation_counts": generation_df,
         "model_generated_steps": steps_df,
+        "regime_coverage": coverage_df,
         "correctness_by_dataset": _aggregate_correctness(correctness_df, ["dataset", "regime"]),
         "correctness_by_model": _aggregate_correctness(correctness_df, ["model", "regime"]),
         "consistency_by_dataset": _aggregate_consistency(consistency_df, ["dataset", "focused_regime"]).rename(columns={"focused_regime": "regime"}),

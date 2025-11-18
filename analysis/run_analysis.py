@@ -26,10 +26,17 @@ def _format_value(value) -> str:
     return str(value)
 
 
+def _format_bool(value) -> str:
+    if value is None or (isinstance(value, float) and pd.isna(value)):
+        return "—"
+    return "✅" if bool(value) else "—"
+
+
 def _prepare_table(
     df: pd.DataFrame,
     columns: Optional[List[str]] = None,
     float_cols: Optional[Iterable[str]] = None,
+    bool_cols: Optional[Iterable[str]] = None,
 ) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=columns or [])
@@ -41,6 +48,10 @@ def _prepare_table(
         for col in float_cols:
             if col in display.columns:
                 display[col] = display[col].apply(lambda val: _format_float(val))
+    if bool_cols:
+        for col in bool_cols:
+            if col in display.columns:
+                display[col] = display[col].apply(_format_bool)
     for col in display.columns:
         display[col] = display[col].apply(_format_value)
     return display
@@ -57,30 +68,7 @@ def _dataframe_to_markdown(df: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def _build_raw_consistency_table(consistency_df: pd.DataFrame) -> pd.DataFrame:
-    if consistency_df.empty:
-        return pd.DataFrame(columns=[
-            "dataset",
-            "model",
-            "regime",
-            "comparisons",
-            "equivalent",
-            "non_equivalent",
-            "equivalence_rate",
-        ])
-    subset = consistency_df.copy()
-    mask = (subset["regime_a"] == "open_ended") | (subset["regime_b"] == "open_ended")
-    subset = subset[mask].copy()
-    if subset.empty:
-        return subset
-    def pick_regime(row):
-        if row["regime_a"] == "open_ended":
-            return row["regime_b"]
-        if row["regime_b"] == "open_ended":
-            return row["regime_a"]
-        return row["regime_a"]
-
-    subset["regime"] = subset.apply(pick_regime, axis=1)
+def _build_raw_consistency_table(consistency_df: pd.DataFrame, coverage_df: pd.DataFrame) -> pd.DataFrame:
     columns = [
         "dataset",
         "model",
@@ -90,23 +78,61 @@ def _build_raw_consistency_table(consistency_df: pd.DataFrame) -> pd.DataFrame:
         "non_equivalent",
         "equivalence_rate",
     ]
-    subset = subset[columns].sort_values(["dataset", "model", "regime"])
-    return subset
+    if coverage_df.empty:
+        return pd.DataFrame(columns=columns)
+    metrics = consistency_df.copy()
+    metrics = metrics.dropna(subset=["focused_regime"])
+    if metrics.empty:
+        merged = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]].copy()
+        return merged.assign(
+            comparisons=None,
+            equivalent=None,
+            non_equivalent=None,
+            equivalence_rate=None,
+        )
+    metrics = metrics.rename(columns={"focused_regime": "regime"})
+    metrics = metrics[[
+        "dataset",
+        "model",
+        "regime",
+        "comparisons",
+        "equivalent",
+        "non_equivalent",
+        "equivalence_rate",
+    ]]
+    base = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]]
+    merged = base.merge(metrics, on=["dataset", "model", "regime"], how="left")
+    return merged[columns]
 
 
-def _build_raw_correctness_table(correctness_df: pd.DataFrame) -> pd.DataFrame:
-    if correctness_df.empty:
-        return pd.DataFrame(columns=[
-            "dataset",
-            "model",
-            "regime",
-            "evaluated",
-            "correct",
-            "incorrect",
-            "not_meaningful",
-            "accuracy",
-        ])
-    return correctness_df.sort_values(["dataset", "model", "regime"])
+def _build_raw_correctness_table(correctness_df: pd.DataFrame, coverage_df: pd.DataFrame) -> pd.DataFrame:
+    columns = [
+        "dataset",
+        "model",
+        "regime",
+        "evaluated",
+        "correct",
+        "incorrect",
+        "not_meaningful",
+        "accuracy",
+        "path",
+    ]
+    if coverage_df.empty:
+        return pd.DataFrame(columns=columns)
+    metrics = correctness_df[[
+        "dataset",
+        "model",
+        "regime",
+        "evaluated",
+        "correct",
+        "incorrect",
+        "not_meaningful",
+        "accuracy",
+        "path",
+    ]].copy()
+    base = coverage_df[coverage_df["has_generation"]][["dataset", "model", "regime"]]
+    merged = base.merge(metrics, on=["dataset", "model", "regime"], how="left")
+    return merged[columns]
 
 
 def _build_rq1_summary_text(rq1_df: pd.DataFrame) -> List[str]:
@@ -152,12 +178,13 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
         "",
     ]
 
+    coverage_df = tables.get("regime_coverage", pd.DataFrame())
     raw_consistency = _prepare_table(
-        _build_raw_consistency_table(tables["consistency_raw"]),
+        _build_raw_consistency_table(tables["consistency_raw"], coverage_df),
         float_cols=["equivalence_rate"],
     )
     raw_correctness = _prepare_table(
-        _build_raw_correctness_table(tables["correctness_raw"]),
+        _build_raw_correctness_table(tables["correctness_raw"], coverage_df),
         float_cols=["accuracy"],
     )
 
@@ -179,6 +206,50 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
         lines.append("")
         lines.append(_dataframe_to_markdown(df))
         lines.append("")
+
+    coverage_table = _prepare_table(
+        coverage_df,
+        columns=[
+            "dataset",
+            "model",
+            "regime",
+            "has_generation",
+            "generation_examples",
+            "has_correctness",
+            "has_consistency",
+            "needs_correctness",
+            "needs_consistency",
+        ],
+        bool_cols=["has_generation", "has_correctness", "has_consistency", "needs_correctness", "needs_consistency"],
+    )
+    lines.append("## Evaluation coverage by regime")
+    lines.append("")
+    lines.append(_dataframe_to_markdown(coverage_table))
+    lines.append("")
+
+    outstanding = tables.get("regime_coverage", pd.DataFrame())
+    missing_mask = (
+        outstanding[
+            outstanding["needs_correctness"] | outstanding["needs_consistency"]
+        ]
+        if not outstanding.empty
+        else pd.DataFrame()
+    )
+    if missing_mask.empty:
+        lines.append("All generated regimes already have correctness and consistency evaluations.")
+    else:
+        lines.append("Outstanding evaluations:")
+        for row in missing_mask.itertuples(index=False):
+            missing_parts = []
+            if not row.has_correctness:
+                missing_parts.append("correctness")
+            if not row.has_consistency:
+                missing_parts.append("consistency")
+            parts_text = ", ".join(missing_parts)
+            lines.append(
+                f"- {row.dataset} · {row.model} · {row.regime}: needs {parts_text}"
+            )
+    lines.append("")
 
     # RQ1
     rq1_model = _prepare_table(
