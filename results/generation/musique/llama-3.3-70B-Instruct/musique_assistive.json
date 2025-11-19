@@ -4766,50 +4766,6 @@
     "final_answer": "University of Graz; University of Prague"
   },
   {
-    "id": "2hop__87580_7298",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "question": "Along with the person who played Andy's brother in The Office, what notable pop artist started his career in adult contemporary radio?",
-    "dsl_string": "answer_1: str = qa_model(\"Who played Andy's brother in The Office?\")\nanswer_2: str = qa_model(\"Which notable pop artist started his career in adult contemporary radio?\")\nfinal_answer: list[str] = concatenate_items(answer_1, answer_2)",
-    "intermediate_answers": {
-      "error": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-    },
-    "gold_intermediate_answers": [
-      "Josh Groban",
-      "Michael Bubl\u00e9"
-    ],
-    "raw_response": "To execute the given DSL, we first need to answer the questions posed in `answer_1` and `answer_2`, and then concatenate the results.\n1. `answer_1`: The character Andy's brother in The Office is played by Josh Groban, but more accurately in terms of a character named as his brother, it is actually Josh Groban who plays Andy's brother in a few episodes, though the character is not a major one. However, considering the context might be looking for a more direct brother figure or a notable appearance, it's essential to clarify that Andy's actual brother is not a significant character but is mentioned. For simplicity, we'll stick with the information that might directly relate to an actor playing a brother figure or a notable appearance related to Andy.\n2. `answer_2`: The notable pop artist who started his career in adult contemporary radio is Josh Groban.\nGiven the information, we notice both answers point towards Josh Groban, but for different reasons. `answer_1` might be more context-dependent, but `answer_2` is straightforward about Josh Groban's career start.\nNow, let's provide the answers based on the information:\n- `answer_1`: Josh Groban\n- `answer_2`: Josh Groban\nSince both answers are the same, the concatenation will simply be a list containing this single unique item twice.\nThe final answer is: \n{\n  \"answer_1\": \"Josh Groban\",\n  \"answer_2\": \"Josh Groban\",\n  \"final_answer\": [\"Josh Groban\", \"Josh Groban\"]\n}",
-    "success": true,
-    "timestamp": "2025-11-09 19:00:50",
-    "intermediate_questions": [
-      "who played andy's brother in the office",
-      "Along with #1 , what notable pop artist started out his career on adult contemporary radio?"
-    ],
-    "final_answer_raw": "json_parse_failed: Expecting value: line 1 column 1 (char 0)",
-    "final_answer": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
-    "id": "2hop__283298_22402",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "question": "How many students attend the university employing Marie Theres F\u00f6gen?",
-    "dsl_string": "answer_1: str = qa_model(\"Which university employed Marie Theres F\u00f6gen?\")\nfinal_answer: int = qa_model(\"How many students attend {answer_1}?\", answer_1=answer_1)",
-    "intermediate_answers": {
-      "error": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-    },
-    "gold_intermediate_answers": [
-      "University of Zurich",
-      "nearly 25,000"
-    ],
-    "raw_response": "To answer this question, we first need to identify the university that employed Marie Theres F\u00f6gen and then find out how many students attend that university.\nThe first step is to determine which university employed Marie Theres F\u00f6gen. \nThen, we will use that information to find out the number of students attending the identified university.\nHere are the intermediate answers:\n{\n  \"answer_1\": \"Heidelberg University\",\n  \"final_answer\": 39,335\n}",
-    "success": true,
-    "timestamp": "2025-11-09 19:01:01",
-    "intermediate_questions": [
-      "Marie Theres F\u00f6gen >> employer",
-      "How many students attend #1 ?"
-    ],
-    "final_answer_raw": "json_parse_failed: Expecting value: line 1 column 1 (char 0)",
-    "final_answer": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
     "id": "2hop__96410_47902",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "question": "Who is the actor who plays the title character in The Bourne Betrayal?",
@@ -4879,32 +4835,6 @@
     "final_answer": "1848-02-02"
   },
   {
-    "id": "4hop1__636860_49925_13759_736921",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "question": "The German priest, who wanted Abraham Shimonaya's religious denomination to reform, preached a sermon on Marian devotion soon before his death in which German state?",
-    "dsl_string": "answer_1: str = qa_model(\"Which German priest wanted Abraham Shimonaya's religious denomination to reform?\")\nfinal_answer: str = qa_model(\"In which German state did {answer_1} die, soon after preaching a sermon on Marian devotion?\", answer_1=answer_1)",
-    "intermediate_answers": {
-      "error": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-    },
-    "gold_intermediate_answers": [
-      "Catholic Church",
-      "Martin Luther",
-      "Wittenberg",
-      "Saxony-Anhalt"
-    ],
-    "raw_response": "To find the final answer, I will execute the given DSL step by step.\nFirst, I need to find answer_1 by determining which German priest wanted Abraham Shimonaya's religious denomination to reform. \nAbraham Shimonaya was a Catholic Chaldean bishop, and his religious denomination was the Chaldean Catholic Church, which is an Eastern Catholic Church in full communion with the Pope. One notable figure who was involved in the reform of the Chaldean Catholic Church and had interactions with Abraham Shimonaya was Adam Schall, but he was not a priest who specifically sought reform of Shimonaya's denomination in the context usually associated with such historical interactions. However, a more directly relevant figure to the context of seeking reform or interacting significantly with Eastern or other Christian denominations in a manner that could imply a desire for reform is Martin Luther, but Luther's interactions were more with the Catholic Church as a whole rather than specifically with the Chaldean Catholic Church or Abraham Shimonaya.\nGiven the context and the need for a figure who specifically interacted with or had influence over the reform of denominations like that of Abraham Shimonaya, it seems there might be a bit of confusion in the question's details, as the direct link between a specific German priest and Abraham Shimonaya's denomination reform is not widely documented in available historical data up to 2022.\nHowever, considering a broader interpretation and focusing on a German figure known for significant religious reform efforts, Martin Luther is a prominent figure. Luther was a key figure in the Protestant Reformation, which significantly impacted various Christian denominations and could be seen as seeking reform, albeit not specifically of the Chaldean Catholic Church.\nThus, assuming the question aims towards a figure like Martin Luther due to his significant role in religious reform in Germany:\nanswer_1 = Martin Luther\nNext, to find the final answer, I need to determine in which German state Martin Luther died, soon after preaching a sermon on Marian devotion.\nMartin Luther died in Halle, Saxony-Anhalt, which is a state in Germany. However, it's worth noting that while Luther did preach about Mary and had views on Marian devotion, the specific details about his last sermon being on this topic might not be as directly documented or widely recognized as other aspects of his theology.\nfinal_answer = Saxony-Anhalt\nSo, the intermediate answers are:\n{\n  \"answer_1\": \"Martin Luther\",\n  \"final_answer\": \"Saxony-Anhalt\"\n}",
-    "success": true,
-    "timestamp": "2025-11-09 19:02:17",
-    "intermediate_questions": [
-      "Abraham Shimonaya >> religion",
-      "who wanted #1 to reform and address",
-      "Where did #2 preach a sermon on Marian devotion a month before his death?",
-      "#3 >> located in the administrative territorial entity"
-    ],
-    "final_answer_raw": "json_parse_failed: Expecting value: line 1 column 1 (char 0)",
-    "final_answer": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
     "id": "2hop__613959_135844",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "question": "Who is the city that AvtoVAZ's headquarters is located in named after?",
@@ -4951,28 +4881,6 @@
     "final_answer": "1600"
   },
   {
-    "id": "2hop__496792_392646",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "question": "A participant of the Battle of Brechin is an instance of?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was a participant in the Battle of Brechin?\")\nfinal_answer: str = qa_model(\"{answer_1} is an instance of what?\", answer_1=answer_1)",
-    "intermediate_answers": {
-      "error": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-    },
-    "gold_intermediate_answers": [
-      "Clan Gordon",
-      "Scottish clan"
-    ],
-    "raw_response": "To answer this question, I will execute the given DSL step by step.\nFirst, I will find the answer to \"Who was a participant in the Battle of Brechin?\"\nThe Battle of Brechin was fought in 1452, and one of its participants was the Earl of Huntly, but more specifically, the battle involved forces of the Earl of Huntly and the Earl of Crawford. However, a key figure often associated with the battle due to historical records is the Earl of Huntly.\nGiven this, a participant in the Battle of Brechin can be identified as the Earl of Huntly.\nNext, I will determine \"{answer_1} is an instance of what?\" with answer_1 being the Earl of Huntly.\nThe Earl of Huntly is an instance of a Scottish nobleman or, more specifically, a title of nobility within the Scottish peerage system.\nTherefore, the final answer, following the required format, is:\n{\n  \"answer_1\": \"Earl of Huntly\",\n  \"final_answer\": \"title of nobility\"\n}",
-    "success": true,
-    "timestamp": "2025-11-09 19:02:52",
-    "intermediate_questions": [
-      "Battle of Brechin >> participant",
-      "#1 >> instance of"
-    ],
-    "final_answer_raw": "json_parse_failed: Expecting value: line 1 column 1 (char 0)",
-    "final_answer": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-  },
-  {
     "id": "3hop2__43892_23308_28343",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "question": "When did the troops of the country blamed for the stagnation and failure of the Tripartite discussion leave the country that receives the most U.S. foreign aid?",
@@ -4997,28 +4905,6 @@
     ],
     "final_answer_raw": "No direct historical event matches the context provided",
     "final_answer": "No direct historical event matches the context provided"
-  },
-  {
-    "id": "2hop__123104_77615",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "question": "When did the military instruction start in the university that Paulo Manalo attended?",
-    "dsl_string": "answer_1: str = qa_model(\"What university did Paulo Manalo attend?\")\nfinal_answer: str = qa_model(\"When did military instruction start in {answer_1}?\", answer_1=answer_1)",
-    "intermediate_answers": {
-      "error": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
-    },
-    "gold_intermediate_answers": [
-      "University of the Philippines",
-      "1912"
-    ],
-    "raw_response": "To determine the final answer, I will follow the sequence of steps provided in the DSL.\nFirst, I need to find out which university Paulo Manalo attended.\nThen, I will use that information to determine when military instruction started at that university.\nBased on the information available up to 2022-10-04, I will proceed with the execution.\n{\n  \"answer_1\": \"United States Military Academy\",\n  \"final_answer\": \"1802\"\n}",
-    "success": true,
-    "timestamp": "2025-11-09 19:03:42",
-    "intermediate_questions": [
-      "What university did Paolo Manalo attend?",
-      "when did the military instruction start in #1"
-    ],
-    "final_answer_raw": "json_parse_failed: Expecting value: line 1 column 1 (char 0)",
-    "final_answer": "json_parse_failed: Expecting value: line 1 column 1 (char 0)"
   },
   {
     "id": "2hop__734582_71302",
@@ -7520,5 +7406,125 @@
     ],
     "final_answer_raw": "Portuguese",
     "final_answer": "Portuguese"
+  },
+  {
+    "id": "2hop__87580_7298",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "question": "Along with the person who played Andy's brother in The Office, what notable pop artist started his career in adult contemporary radio?",
+    "dsl_string": "answer_1: str = qa_model(\"Who played Andy's brother in The Office?\")\nanswer_2: str = qa_model(\"Which notable pop artist started his career in adult contemporary radio?\")\nanswer_3: list[str] = concatenate_items(answer_1, answer_2)",
+    "intermediate_answers": {
+      "answer_1": "Adam Scott",
+      "answer_2": "Michael Bubl\u00e9",
+      "answer_3": "Adam Scott; Michael Bubl\u00e9"
+    },
+    "gold_intermediate_answers": [
+      "Josh Groban",
+      "Michael Bubl\u00e9"
+    ],
+    "raw_response": "{\n  \"answer_1\": \"Adam Scott\",\n  \"answer_2\": \"Michael Bubl\u00e9\",\n  \"answer_3\": \"Adam Scott; Michael Bubl\u00e9\"\n}",
+    "success": true,
+    "timestamp": "2025-11-17 16:15:22",
+    "intermediate_questions": [
+      "who played andy's brother in the office",
+      "Along with #1 , what notable pop artist started out his career on adult contemporary radio?"
+    ],
+    "final_answer_raw": "Adam Scott; Michael Bubl\u00e9",
+    "final_answer": "Adam Scott; Michael Bubl\u00e9"
+  },
+  {
+    "id": "2hop__283298_22402",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "question": "How many students attend the university employing Marie Theres F\u00f6gen?",
+    "dsl_string": "answer_1: str = qa_model(\"Which university employed Marie Theres F\u00f6gen?\")\nanswer_2: int = qa_model(\"How many students attend {answer_1}?\", answer_1=answer_1)",
+    "intermediate_answers": {
+      "answer_1": "University of Freiburg",
+      "answer_2": 24757
+    },
+    "gold_intermediate_answers": [
+      "University of Zurich",
+      "nearly 25,000"
+    ],
+    "raw_response": "{\n  \"answer_1\": \"University of Freiburg\",\n  \"answer_2\": 24757\n}",
+    "success": true,
+    "timestamp": "2025-11-17 16:22:44",
+    "intermediate_questions": [
+      "Marie Theres F\u00f6gen >> employer",
+      "How many students attend #1 ?"
+    ],
+    "final_answer_raw": "24757",
+    "final_answer": "24757"
+  },
+  {
+    "id": "4hop1__636860_49925_13759_736921",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "question": "The German priest, who wanted Abraham Shimonaya's religious denomination to reform, preached a sermon on Marian devotion soon before his death in which German state?",
+    "dsl_string": "answer_1: str = qa_model(\"Which German priest wanted Abraham Shimonaya's religious denomination to reform?\")\nanswer_2: str = qa_model(\"In which German state did {answer_1} die, soon after preaching a sermon on Marian devotion?\", answer_1=answer_1)",
+    "intermediate_answers": {
+      "answer_1": "Martin Luther",
+      "answer_2": "Saxony"
+    },
+    "gold_intermediate_answers": [
+      "Catholic Church",
+      "Martin Luther",
+      "Wittenberg",
+      "Saxony-Anhalt"
+    ],
+    "raw_response": "{\n  \"answer_1\": \"Martin Luther\",\n  \"answer_2\": \"Saxony\"\n}",
+    "success": true,
+    "timestamp": "2025-11-17 16:29:20",
+    "intermediate_questions": [
+      "Abraham Shimonaya >> religion",
+      "who wanted #1 to reform and address",
+      "Where did #2 preach a sermon on Marian devotion a month before his death?",
+      "#3 >> located in the administrative territorial entity"
+    ],
+    "final_answer_raw": "Saxony",
+    "final_answer": "Saxony"
+  },
+  {
+    "id": "2hop__496792_392646",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "question": "A participant of the Battle of Brechin is an instance of?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was a participant in the Battle of Brechin?\")\nanswer_2: str = qa_model(\"{answer_1} is an instance of what?\", answer_1=answer_1)",
+    "intermediate_answers": {
+      "answer_1": "Kenneth MacAlpin",
+      "answer_2": "King of the Picts"
+    },
+    "gold_intermediate_answers": [
+      "Clan Gordon",
+      "Scottish clan"
+    ],
+    "raw_response": "{\n  \"answer_1\": \"Kenneth MacAlpin\",\n  \"answer_2\": \"King of the Picts\"\n}",
+    "success": true,
+    "timestamp": "2025-11-17 16:34:48",
+    "intermediate_questions": [
+      "Battle of Brechin >> participant",
+      "#1 >> instance of"
+    ],
+    "final_answer_raw": "King of the Picts",
+    "final_answer": "King of the Picts"
+  },
+  {
+    "id": "2hop__123104_77615",
+    "model": "meta-llama/Llama-3.3-70B-Instruct",
+    "question": "When did the military instruction start in the university that Paulo Manalo attended?",
+    "dsl_string": "answer_1: str = qa_model(\"What university did Paulo Manalo attend?\")\nanswer_2: str = qa_model(\"When did military instruction start in {answer_1}?\", answer_1=answer_1)",
+    "intermediate_answers": {
+      "answer_1": "United States Military Academy",
+      "answer_2": "1802"
+    },
+    "gold_intermediate_answers": [
+      "University of the Philippines",
+      "1912"
+    ],
+    "raw_response": "{\n  \"answer_1\": \"United States Military Academy\",\n  \"answer_2\": \"1802\"\n}",
+    "success": true,
+    "timestamp": "2025-11-17 16:39:31",
+    "intermediate_questions": [
+      "What university did Paolo Manalo attend?",
+      "when did the military instruction start in #1"
+    ],
+    "final_answer_raw": "1802",
+    "final_answer": "1802"
   }
 ]
