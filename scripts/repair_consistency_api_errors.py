@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -14,14 +15,24 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 ERROR_TOKENS = (
     "ACCESS_TOKEN_EXPIRED",
     "API error",
+    "RESOURCE_EXHAUSTED",
+    "Resource exhausted",
+    "Error code: 429",
 )
+
+API_MAX_RETRIES = 3
+API_RETRY_BASE_DELAY = 2.0
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.append(str(REPO_ROOT))
 
-from consistency_evaluation import compare_hotpotqa, compare_mintaka  # noqa: E402
-from correctness_evaluation import hotpotqa_correctness, mintaka_correctness  # noqa: E402
+from consistency_evaluation import compare_hotpotqa, compare_mintaka, compare_bamboogle  # noqa: E402
+from correctness_evaluation import (
+    hotpotqa_correctness,
+    mintaka_correctness,
+    bamboogle_correctness,
+)  # noqa: E402
 
 
 @dataclass(frozen=True)
@@ -47,6 +58,18 @@ def contains_error_token(value: Any) -> bool:
     return any(token in text for token in ERROR_TOKENS)
 
 
+def record_contains_error(value: Any) -> bool:
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return contains_error_token(value)
+    if isinstance(value, dict):
+        return any(record_contains_error(v) for v in value.values())
+    if isinstance(value, (list, tuple, set)):
+        return any(record_contains_error(v) for v in value)
+    return False
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Scan consistency/correctness outputs for ACCESS_TOKEN_EXPIRED entries and rerun the affected regimes.",
@@ -54,9 +77,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--types",
         nargs="+",
-        choices=["consistency", "correctness"],
-        default=["consistency", "correctness"],
-        help="Which evaluation types to scan (default: both consistency and correctness)",
+        choices=["generation", "consistency", "correctness"],
+        default=["generation", "consistency", "correctness"],
+        help="Which evaluation types to scan (default: generation + consistency + correctness)",
     )
     parser.add_argument(
         "--apply",
@@ -100,6 +123,25 @@ def find_correctness_error_ids(path: Path) -> List[str]:
             continue
         if contains_error_token(record.get("reasoning")):
             errors.append(str(key))
+    return errors
+
+
+def find_generation_error_ids(path: Path) -> List[str]:
+    try:
+        data = load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(data, list):
+        return []
+    errors: List[str] = []
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+        if record_contains_error(item):
+            example_id = item.get("id")
+            if example_id is None:
+                continue
+            errors.append(str(example_id))
     return errors
 
 
@@ -149,7 +191,48 @@ def parse_correctness_metadata(dataset: str, filename: str) -> Optional[Dict[str
     return {"regime": regime, "comparison": None}
 
 
+GENERATION_FILENAME_MAP: Dict[str, Dict[str, str]] = {
+    "hotpotqa": {
+        "open_ended": "hotpotqa_open_ended.json",
+        "assistive": "hotpotqa_assistive.json",
+        "incremental": "hotpotqa_sequential.json",
+        "model_generated": "hotpotqa_model_generated.json",
+    },
+    "mintaka": {
+        "open_ended": "mintaka_open_ended.json",
+        "assistive": "mintaka_assistive.json",
+        "incremental": "mintaka_sequential.json",
+        "model_generated": "mintaka_model_generated.json",
+    },
+    "bamboogle": {
+        "open_ended": "bamboogle_open_ended.json",
+        "assistive": "bamboogle_assistive.json",
+        "incremental": "bamboogle_sequential.json",
+        "model_generated": "bamboogle_model_generated.json",
+    },
+}
+
+
+def parse_generation_metadata(dataset: str, filename: str) -> Optional[Dict[str, Any]]:
+    mapping = GENERATION_FILENAME_MAP.get(dataset)
+    if mapping:
+        for regime, regime_file in mapping.items():
+            if filename == regime_file:
+                return {"regime": regime, "comparison": None}
+
+    prefix = f"{dataset}_"
+    if filename.startswith(prefix) and filename.endswith(".json"):
+        regime = filename[len(prefix) : -len(".json")]
+        return {"regime": regime, "comparison": None}
+    return None
+
+
 EVAL_CONFIG = {
+    "generation": {
+        "results": REPO_ROOT / "results" / "generation",
+        "error_fn": find_generation_error_ids,
+        "regime_parser": parse_generation_metadata,
+    },
     "consistency": {
         "results": REPO_ROOT / "results" / "consistency",
         "error_fn": find_consistency_error_ids,
@@ -223,6 +306,38 @@ class ConsistencyDatasetHelper:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload, indent=2))
 
+    def _compare_with_retry(
+        self,
+        example_id: str,
+        question: str,
+        answer_a: str,
+        answer_b: str,
+    ) -> Dict[str, Any]:
+        client = self._ensure_client()
+        last_result: Dict[str, Any] = {}
+        for attempt in range(1, API_MAX_RETRIES + 1):
+            try:
+                result = self.module.compare_answers(client, question, answer_a, answer_b)
+            except Exception as exc:
+                result = {
+                    "equivalent": 0,
+                    "reasoning": f"API error: {exc}",
+                }
+            last_result = result or {}
+            if not contains_error_token(last_result.get("reasoning")):
+                return last_result
+            if attempt < API_MAX_RETRIES:
+                delay = API_RETRY_BASE_DELAY * attempt
+                print(
+                    f"      API error for {example_id} (attempt {attempt}/{API_MAX_RETRIES}). "
+                    f"Retrying in {delay:.1f}s"
+                )
+                time.sleep(delay)
+        print(
+            f"      API error for {example_id} persisted after {API_MAX_RETRIES} attempts; keeping last response."
+        )
+        return last_result
+
     def repair(self, task: RepairTask) -> None:
         if not task.comparison:
             print(f"Skipping {task.path} (cannot infer compared regimes)")
@@ -234,7 +349,6 @@ class ConsistencyDatasetHelper:
         payload = load_json(task.path)
         comparisons = payload.get("comparisons", [])
         index = {str(entry.get("id")): entry for entry in comparisons}
-        client = self._ensure_client()
 
         updated = 0
         for raw_id in task.error_ids:
@@ -255,7 +369,7 @@ class ConsistencyDatasetHelper:
             )
             answer_a = self._extract_prediction(record_a)
             answer_b = self._extract_prediction(record_b)
-            result = self.module.compare_answers(client, question, answer_a, answer_b)
+            result = self._compare_with_retry(example_id, question, answer_a, answer_b)
             entry["question"] = question
             entry["answer_a"] = answer_a
             entry["answer_b"] = answer_b
@@ -332,13 +446,57 @@ class CorrectnessDatasetHelper:
             self.client = self.module.build_vertex_client()
         return self.client
 
+    def _score_with_retry(self, example_id: str, body: str) -> Tuple[Dict[str, Any], bool]:
+        client = self._ensure_client()
+        last_entry: Dict[str, Any] = {"correct": 0, "reasoning": "API error: unknown"}
+        for attempt in range(1, API_MAX_RETRIES + 1):
+            try:
+                response = client.chat.completions.create(
+                    model=self.module.MODEL_NAME,
+                    temperature=self.module.TEMPERATURE,
+                    messages=[
+                        {"role": "system", "content": self.module.CORRECTNESS_SYSTEM_PROMPT},
+                        {"role": "user", "content": body},
+                    ],
+                )
+                resp_text = response.choices[0].message.content.strip()
+                if resp_text.startswith("```"):
+                    resp_text = resp_text.strip("`")
+                    if resp_text.startswith("json"):
+                        resp_text = resp_text[4:]
+                    resp_text = resp_text.strip()
+                parsed = json.loads(resp_text)
+                correct_raw = parsed.get("correct", 0)
+                try:
+                    correct = int(correct_raw)
+                except (TypeError, ValueError):
+                    correct = 0
+                if correct not in (-1, 0, 1):
+                    correct = 0
+                reasoning = parsed.get("reasoning", "")
+                return {"correct": correct, "reasoning": reasoning}, True
+            except Exception as exc:
+                last_entry = {"correct": 0, "reasoning": f"API error: {exc}"}
+                if attempt < API_MAX_RETRIES:
+                    delay = API_RETRY_BASE_DELAY * attempt
+                    print(
+                        f"      API error for {example_id} (attempt {attempt}/{API_MAX_RETRIES}): {exc}. "
+                        f"Retrying in {delay:.1f}s"
+                    )
+                    time.sleep(delay)
+                else:
+                    print(
+                        f"    • {example_id}: API error after {API_MAX_RETRIES} attempts: {exc}"
+                    )
+                    return last_entry, False
+        return last_entry, False
+
     def repair(self, task: RepairTask) -> None:
         answers_lookup = self._load_answers_lookup(task.model, task.regime)
         dsl_lookup = self._load_dsl_lookup()
         results = {}
         if task.path.exists():
             results = self.module.load_json(task.path)
-        client = self._ensure_client()
 
         updated = 0
         for raw_id in task.error_ids:
@@ -363,38 +521,11 @@ class CorrectnessDatasetHelper:
 
             body = self.module.create_correctness_user_prompt(question, gold, prediction)
 
-            try:
-                response = client.chat.completions.create(
-                    model=self.module.MODEL_NAME,
-                    temperature=self.module.TEMPERATURE,
-                    messages=[
-                        {"role": "system", "content": self.module.CORRECTNESS_SYSTEM_PROMPT},
-                        {"role": "user", "content": body},
-                    ],
-                )
-                resp_text = response.choices[0].message.content.strip()
-                if resp_text.startswith("```"):
-                    resp_text = resp_text.strip("`")
-                    if resp_text.startswith("json"):
-                        resp_text = resp_text[4:]
-                    resp_text = resp_text.strip()
-                parsed = json.loads(resp_text)
-            except Exception as exc:
-                print(f"    • {example_id}: API error {exc}")
-                results[example_id] = {"correct": 0, "reasoning": f"API error: {exc}"}
-                continue
-
-            correct_raw = parsed.get("correct", 0)
-            try:
-                correct = int(correct_raw)
-            except (TypeError, ValueError):
-                correct = 0
-            if correct not in (-1, 0, 1):
-                correct = 0
-            reasoning = parsed.get("reasoning", "")
-            results[example_id] = {"correct": correct, "reasoning": reasoning}
-            updated += 1
-            print(f"    • {example_id}: repaired")
+            entry, success = self._score_with_retry(example_id, body)
+            results[example_id] = entry
+            if success:
+                updated += 1
+                print(f"    • {example_id}: repaired")
 
         if updated:
             self.module.save_results(task.path, results)
@@ -404,11 +535,13 @@ class CorrectnessDatasetHelper:
 CONSISTENCY_HELPERS: Dict[str, ConsistencyDatasetHelper] = {
     "hotpotqa": ConsistencyDatasetHelper("hotpotqa", compare_hotpotqa),
     "mintaka": ConsistencyDatasetHelper("mintaka", compare_mintaka),
+    "bamboogle": ConsistencyDatasetHelper("bamboogle", compare_bamboogle),
 }
 
 CORRECTNESS_HELPERS: Dict[str, CorrectnessDatasetHelper] = {
     "hotpotqa": CorrectnessDatasetHelper("hotpotqa", hotpotqa_correctness),
     "mintaka": CorrectnessDatasetHelper("mintaka", mintaka_correctness),
+    "bamboogle": CorrectnessDatasetHelper("bamboogle", bamboogle_correctness),
 }
 
 
@@ -457,11 +590,11 @@ def collect_repairs(eval_type: str, filters: Optional[Iterable[str]]) -> List[Re
 
 def run_repairs(tasks: Sequence[RepairTask], apply: bool) -> None:
     if not tasks:
-        print("No ACCESS_TOKEN_EXPIRED entries detected.")
+        print("No API errors detected in the selected result files.")
         return
 
     ordered = sorted(tasks, key=lambda t: (t.eval_type, t.dataset, t.model, t.regime))
-    print("The following evaluations contain API errors:")
+    print("The following result files contain API errors:")
     for task in ordered:
         count = len(task.error_ids)
         comparison = ""
@@ -470,11 +603,14 @@ def run_repairs(tasks: Sequence[RepairTask], apply: bool) -> None:
         print(f"  - [{task.eval_type}] {task.dataset} / {task.model} / {task.regime}{comparison}: {count} entries")
 
     if not apply:
-        print("\nDry-run only. Re-run with --apply to execute targeted repairs.")
+        print("\nDry-run only. Re-run with --apply to execute available repairs (generation files are detection-only).")
         return
 
     for task in ordered:
         print(f"\n[{task.eval_type}] Repairing {task.dataset} · {task.model} ({task.regime})")
+        if task.eval_type == "generation":
+            print("  ! Generation repair is not automated. Please re-run the generation pipeline for this dataset/regime.")
+            continue
         if task.eval_type == "consistency":
             helper = CONSISTENCY_HELPERS.get(task.dataset)
         else:

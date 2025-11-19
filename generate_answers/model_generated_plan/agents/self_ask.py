@@ -104,7 +104,7 @@ class SelfAskAgent:
     
     def _is_response_informative(self, response: str, question: str) -> bool:
         """Check if a response is informative and useful for consistency evaluation."""
-        if not response or len(response.strip()) < 5:
+        if not response:
             return False
         
         response_lower = response.lower().strip()
@@ -144,10 +144,6 @@ class SelfAskAgent:
         
         # If too many generic patterns, consider uninformative
         if generic_count >= 2:
-            return False
-        
-        # Check for reasonable length (not too short, not excessively long)
-        if len(response.strip()) < 10 or len(response.strip()) > 500:
             return False
         
         return True
