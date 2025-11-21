@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
 import pandas as pd
 
+from .generate_summary_figures import aggregate_metrics, build_figures
 from .summary_utils import compute_analysis_tables
 
 
@@ -279,7 +281,7 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build evaluation summary tables.")
+    parser = argparse.ArgumentParser(description="Build evaluation summary tables and figures.")
     parser.add_argument(
         "--results-dir",
         type=Path,
@@ -292,6 +294,18 @@ def main() -> None:
         default=Path("results/evaluation_summary.md"),
         help="Path to the Markdown file to write.",
     )
+    parser.add_argument(
+        "--figures-dir",
+        type=Path,
+        default=Path("analysis/figures"),
+        help="Directory to store generated figures.",
+    )
+    parser.add_argument(
+        "--metrics-json",
+        type=Path,
+        default=Path("analysis/derived/summary_metrics.json"),
+        help="Path to the serialized aggregate metrics JSON file.",
+    )
     args = parser.parse_args()
 
     tables = compute_analysis_tables(args.results_dir)
@@ -299,6 +313,18 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(markdown, encoding="utf-8")
     print(f"Wrote summary to {args.output}")
+
+    frames, serializable = aggregate_metrics(args.results_dir, tables=tables)
+    args.metrics_json.parent.mkdir(parents=True, exist_ok=True)
+    args.metrics_json.write_text(json.dumps(serializable, indent=2), encoding="utf-8")
+    print(f"Wrote aggregate metrics to {args.metrics_json}")
+
+    figure_paths = build_figures(frames, args.figures_dir)
+    if figure_paths:
+        for path in figure_paths:
+            print(f"Wrote figure to {path}")
+    else:
+        print("No figures generated (insufficient data).")
 
 
 if __name__ == "__main__":

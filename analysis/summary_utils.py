@@ -29,6 +29,15 @@ REGIME_ALIASES = {
 
 DEFAULT_REGIME_ORDER = ["open_ended", "assistive", "incremental", "model_generated"]
 
+MODEL_ALIASES = {
+    "gemini-2.5-flash": "google-gemini-2-5-flash",
+    "gemini-2.5-pro": "google-gemini-2-5-pro",
+    "llama-3.1-8b-instruct": "meta-llama-llama-3-1-8b-instruct",
+    "llama-3.3-70b-instruct": "meta-llama-llama-3-3-70b-instruct",
+    "mistral-7b-instruct-v0.3": "mistralai-mistral-7b-instruct-v0-3",
+    "qwen-2.5-72b-instruct": "qwen-qwen2-5-72b-instruct",
+    "qwen-3-8b": "qwen-qwen3-8b",
+}
 
 def _median(values: List[float]) -> Optional[float]:
     if not values:
@@ -70,6 +79,26 @@ def canonicalize_regime(name: Optional[str]) -> Optional[str]:
     return REGIME_ALIASES.get(slug, slug)
 
 
+def canonicalize_model(name: Optional[str]) -> Optional[str]:
+    if not name:
+        return None
+    normalized = name.strip()
+    lookup = normalized.lower()
+    canonical = MODEL_ALIASES.get(lookup)
+    return canonical or normalized
+
+
+def _maybe_int(value) -> Optional[int]:
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return int(value)
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def _safe_load_json(path: Path) -> Optional[dict]:
     try:
         with path.open("r", encoding="utf-8") as f:
@@ -78,13 +107,93 @@ def _safe_load_json(path: Path) -> Optional[dict]:
         return None
 
 
+def _tally_correctness_records(records: Iterable[dict]) -> Optional[Tuple[int, int, int, int]]:
+    evaluated = 0
+    correct = 0
+    incorrect = 0
+    not_meaningful = 0
+    found = False
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        val = record.get("correct")
+        if val is None:
+            continue
+        found = True
+        if isinstance(val, str):
+            try:
+                val = float(val)
+            except ValueError:
+                continue
+        if val == 1:
+            correct += 1
+            evaluated += 1
+        elif val == 0:
+            incorrect += 1
+            evaluated += 1
+        elif val == -1:
+            not_meaningful += 1
+            evaluated += 1
+        else:
+            not_meaningful += 1
+            evaluated += 1
+    if not found or evaluated == 0:
+        return None
+    return evaluated, correct, incorrect, not_meaningful
+
+
+def _extract_correctness_counts(payload: dict) -> Optional[Tuple[int, int, int, int]]:
+    if not isinstance(payload, dict):
+        return None
+
+    summary = payload.get("summary")
+    if isinstance(summary, dict):
+        total = _maybe_int(
+            summary.get("total_evaluated")
+            or summary.get("evaluated")
+            or summary.get("total")
+            or summary.get("count")
+        )
+        correct = _maybe_int(summary.get("correct"))
+        incorrect = _maybe_int(summary.get("incorrect"))
+        not_meaningful = _maybe_int(
+            summary.get("not_meaningful")
+            or summary.get("not_meaningful_answers")
+            or summary.get("unjudged")
+            or summary.get("errors")
+        )
+        parts = [val for val in (correct, incorrect, not_meaningful) if val is not None]
+        if total is None and parts:
+            total = sum(parts)
+        if incorrect is None and total is not None and correct is not None:
+            remaining = total - correct - (not_meaningful or 0)
+            incorrect = max(0, remaining)
+        if total is None:
+            total = 0
+        return total, correct or 0, incorrect or 0, not_meaningful or 0
+
+    evaluations = payload.get("evaluations")
+    if isinstance(evaluations, list):
+        counts = _tally_correctness_records(evaluations)
+        if counts:
+            return counts
+
+    record_values = [
+        record
+        for key, record in payload.items()
+        if key not in {"summary", "evaluations"}
+    ]
+    return _tally_correctness_records(record_values)
+
+
 def _iter_dataset_model_dirs(base_dir: Path) -> Iterator[Tuple[str, str, Path]]:
     if not base_dir.exists():
         return iter(())
     for dataset_dir in sorted([d for d in base_dir.iterdir() if d.is_dir()]):
         dataset = dataset_dir.name
         for model_dir in sorted([m for m in dataset_dir.iterdir() if m.is_dir()]):
-            yield dataset, model_dir.name, model_dir
+            model_name = canonicalize_model(model_dir.name) or model_dir.name
+            yield dataset, model_name, model_dir
 
 
 def _regime_sequence(available: Iterable[str]) -> List[str]:
@@ -340,21 +449,10 @@ def load_correctness_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
             payload = _safe_load_json(json_file)
             if not isinstance(payload, dict):
                 continue
-            evaluated = 0
-            correct = 0
-            incorrect = 0
-            not_meaningful = 0
-            for record in payload.values():
-                if not isinstance(record, dict):
-                    continue
-                val = record.get("correct")
-                if val == 1:
-                    correct += 1
-                elif val == 0:
-                    incorrect += 1
-                else:
-                    not_meaningful += 1
-                evaluated += 1
+            counts = _extract_correctness_counts(payload)
+            if not counts:
+                continue
+            evaluated, correct, incorrect, not_meaningful = counts
             accuracy = (correct / evaluated) if evaluated else None
             rows.append(
                 {
