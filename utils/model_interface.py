@@ -28,10 +28,12 @@ class GPT4Model(BaseModel):
 
     def generate_answer(self, question: str, **kwargs) -> str:
         temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
         response = self.client.chat.completions.create(
             model=self.model_name,
             messages=[{"role": "user", "content": question}],
-            temperature=temperature
+            temperature=temperature,
+            top_p=top_p
         )
         return response.choices[0].message.content
 
@@ -49,7 +51,9 @@ class LlamaModel(BaseModel):
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.2)
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
         formatted_prompt = f"<s>[INST] {question} [/INST]"
         inputs = self.tokenizer(formatted_prompt, return_tensors="pt").to(self.model.device)
         generation_kwargs = {
@@ -59,8 +63,8 @@ class LlamaModel(BaseModel):
             "eos_token_id": self.tokenizer.eos_token_id,
             "temperature": max(0.01, min(temperature, 1.0)),
             "do_sample": temperature > 0.0,
-            "top_p": 0.9,
-            "top_k": 50,
+            "top_p": top_p,
+            "top_k": top_k,
         }
         try:
             outputs = self.model.generate(**inputs, **generation_kwargs)
@@ -95,7 +99,9 @@ class QwenModel(BaseModel):
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.2)
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
         user_prompt = question
         if not user_prompt.lstrip().startswith("/no_think"):
             user_prompt = f"/no_think\n\n{user_prompt}"
@@ -112,8 +118,8 @@ class QwenModel(BaseModel):
             "eos_token_id": self.tokenizer.eos_token_id,
             "temperature": max(0.01, min(temperature, 1.0)),
             "do_sample": temperature > 0.0,
-            "top_p": 0.9,
-            "top_k": 50,
+            "top_p": top_p,
+            "top_k": top_k,
         }
         try:
             generated_ids = self.model.generate(**model_inputs, **generation_kwargs)
@@ -156,7 +162,9 @@ class OLMoModel(BaseModel):
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.2)
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
         formatted_prompt = f"User: {question}"
         inputs = self.tokenizer(formatted_prompt, return_tensors="pt").to(self.model.device)
         generation_kwargs = {
@@ -166,8 +174,8 @@ class OLMoModel(BaseModel):
             "eos_token_id": self.tokenizer.eos_token_id,
             "temperature": max(0.01, min(temperature, 1.0)),
             "do_sample": temperature > 0.0,
-            "top_p": 0.9,
-            "top_k": 50,
+            "top_p": top_p,
+            "top_k": top_k,
         }
         try:
             outputs = self.model.generate(**inputs, **generation_kwargs)
@@ -201,7 +209,9 @@ class GemmaModel(BaseModel):
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.2)
+        temperature = kwargs.get("temperature", 0.0)
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
         messages = [{"role": "user", "content": question}]
         formatted_prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         inputs = self.tokenizer(formatted_prompt, return_tensors="pt").to(self.model.device)
@@ -212,8 +222,8 @@ class GemmaModel(BaseModel):
             "eos_token_id": self.tokenizer.eos_token_id,
             "temperature": max(0.01, min(temperature, 1.0)),
             "do_sample": temperature > 0.0,
-            "top_p": 0.9,
-            "top_k": 50,
+            "top_p": top_p,
+            "top_k": top_k,
         }
         try:
             outputs = self.model.generate(**inputs, **generation_kwargs)
@@ -310,13 +320,20 @@ class GeminiVertexModel(BaseModel):
                 )
                 messages = self._build_messages(question, kwargs)
 
+                top_p = kwargs.get("top_p", 0.95)
+                top_k = kwargs.get("top_k", 64)
+                extra_body = {}
+                if top_k is not None:
+                    extra_body["top_k"] = top_k
+                
                 response = self.client.chat.completions.create(
                     model=self.model_name,
                     messages=messages,
-                    temperature=max(0.01, min(temperature, 1.0)),
-                    top_p=kwargs.get("top_p", 0.95),
+                    temperature=max(0.0, temperature),
+                    top_p=top_p,
                     max_tokens=max_tokens,
                     stop=kwargs.get("stop"),
+                    extra_body=extra_body if extra_body else None,
                 )
                 message = response.choices[0].message if response.choices else None
                 text = self._extract_text(message)
@@ -502,7 +519,7 @@ class VLLMModel(BaseModel):
     def _build_extra_body(self, kwargs: Dict[str, Any]) -> Dict[str, Any]:
         extra_body = dict(kwargs.get("extra_body", {}))
 
-        top_k = kwargs.get("top_k", 50)
+        top_k = kwargs.get("top_k", 64)
         if top_k is not None:
             extra_body.setdefault("top_k", top_k)
 
@@ -526,7 +543,7 @@ class VLLMModel(BaseModel):
         return extra_body
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = max(0.0, kwargs.get("temperature", 0.2))
+        temperature = max(0.0, kwargs.get("temperature", 0.0))
         max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 256))
 
         prompt_override = kwargs.get("prompt")
@@ -543,7 +560,7 @@ class VLLMModel(BaseModel):
             model=self.model_name,
             messages=messages,
             temperature=max(0.01, min(temperature, 2.0)),
-            top_p=kwargs.get("top_p", 0.9),
+            top_p=kwargs.get("top_p", 0.95),
             max_tokens=max_tokens,
             stop=kwargs.get("stop"),
             extra_body=extra_body or None,

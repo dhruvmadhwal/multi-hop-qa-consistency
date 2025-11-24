@@ -7,7 +7,7 @@ import argparse
 import json
 import math
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import matplotlib
 
@@ -18,6 +18,17 @@ import pandas as pd
 from .summary_utils import DEFAULT_REGIME_ORDER, canonicalize_regime, compute_analysis_tables
 
 FOCUS_REGIMES = ["open_ended", "assistive", "incremental", "model_generated"]
+REGIME_PLOT_ORDER = ["assistive", "incremental", "model_generated", "open_ended"]
+REGIME_DISPLAY_NAMES = {
+    "open_ended": "Open-ended",
+    "assistive": "Assistive",
+    "incremental": "Sequential",
+    "model_generated": "Model-generated plan",
+}
+BAR_COLORS = {
+    "accuracy": "#4c78a8",
+    "consistency": "#72b7b2",
+}
 
 
 def _prepare_correctness_df(raw: pd.DataFrame) -> pd.DataFrame:
@@ -76,6 +87,36 @@ def _order_by_regime(df: pd.DataFrame) -> pd.DataFrame:
     return ordered
 
 
+def _display_regime(regime: Optional[str]) -> str:
+    if not regime:
+        return "Unknown"
+    canonical = canonicalize_regime(regime)
+    if not canonical:
+        return "Unknown"
+    return REGIME_DISPLAY_NAMES.get(canonical, canonical.replace("_", " ").title())
+
+
+def _prepare_regime_summary(acc: pd.DataFrame, cons: pd.DataFrame) -> pd.DataFrame:
+    acc_view = acc[["regime", "accuracy"]] if not acc.empty else pd.DataFrame(columns=["regime", "accuracy"])
+    cons_view = cons[["regime", "equivalence_rate"]] if not cons.empty else pd.DataFrame(columns=["regime", "equivalence_rate"])
+    merged = acc_view.merge(cons_view, on="regime", how="outer")
+    if merged.empty:
+        base = pd.DataFrame({"regime": REGIME_PLOT_ORDER})
+        base["accuracy"] = None
+        base["equivalence_rate"] = None
+        base["display"] = base["regime"].apply(_display_regime)
+        return base
+    merged["regime"] = merged["regime"].apply(canonicalize_regime)
+    merged = (
+        merged.groupby("regime", dropna=False)[["accuracy", "equivalence_rate"]]
+        .max()
+        .reset_index()
+    )
+    merged = merged.set_index("regime").reindex(REGIME_PLOT_ORDER).reset_index()
+    merged["display"] = merged["regime"].apply(_display_regime)
+    return merged
+
+
 def _records(df: pd.DataFrame) -> List[Dict[str, Optional[float]]]:
     if df.empty:
         return []
@@ -118,48 +159,79 @@ def aggregate_metrics(
     return frames, serializable
 
 
-def _autolabel(ax, bars: Iterable[plt.Rectangle], fmt: str = "{:.0%}") -> None:
-    for bar in bars:
-        value = bar.get_height()
-        if value is None or math.isnan(value):
-            continue
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            value + 0.01,
-            fmt.format(value),
-            ha="center",
-            va="bottom",
-            fontsize=9,
-        )
-
-
 def _plot_regime_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
-    acc = frames["accuracy_by_regime"]
-    cons = frames["consistency_by_regime"]
-    if acc.empty:
+    acc = frames.get("accuracy_by_regime", pd.DataFrame())
+    cons = frames.get("consistency_by_regime", pd.DataFrame())
+    summary = _prepare_regime_summary(acc, cons)
+    if summary[["accuracy", "equivalence_rate"]].dropna(how="all").empty:
         return None
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
-    acc_values = acc["accuracy"].fillna(0).values
-    acc_bars = axes[0].bar(acc["regime"], acc_values, color="#4c78a8")
-    axes[0].set_ylim(0, 1)
-    axes[0].set_ylabel("Accuracy")
-    axes[0].set_title("Accuracy by Reasoning Regime")
-    _autolabel(axes[0], acc_bars, "{:.1%}")
 
-    if cons.empty:
-        axes[1].axis("off")
-    else:
-        cons_values = cons["equivalence_rate"].fillna(0).values
-        cons_bars = axes[1].bar(cons["regime"], cons_values, color="#72b7b2")
-        axes[1].set_ylim(0, 1)
-        axes[1].set_ylabel("Equivalence Rate")
-        axes[1].set_title("Consistency vs Open-Ended")
-        axes[1].text(0.5, -0.25, "Open-ended lacks a direct pairwise comparison.", ha="center", va="center", fontsize=8, transform=axes[1].transAxes)
-        _autolabel(axes[1], cons_bars, "{:.1%}")
+    x_positions = list(range(len(summary)))
+    width = 0.4
+    fig, ax = plt.subplots(figsize=(10, 5))
 
-    fig.suptitle("Structured Reasoning Regimes", fontsize=13, y=1.02)
+    acc_values = summary["accuracy"].fillna(0)
+    cons_values = summary["equivalence_rate"].fillna(0)
+    acc_bars = ax.bar(
+        [pos - width / 2 for pos in x_positions],
+        acc_values,
+        width,
+        label="Accuracy",
+        color=BAR_COLORS["accuracy"],
+    )
+    cons_bars = ax.bar(
+        [pos + width / 2 for pos in x_positions],
+        cons_values,
+        width,
+        label="Consistency vs open-ended",
+        color=BAR_COLORS["consistency"],
+    )
+
+    # Highlight the top regime for each metric.
+    valid_acc = summary["accuracy"].dropna()
+    if not valid_acc.empty:
+        top_acc_idx = valid_acc.idxmax()
+        if 0 <= top_acc_idx < len(acc_bars):
+            acc_bars[top_acc_idx].set_edgecolor("#222222")
+            acc_bars[top_acc_idx].set_linewidth(1.4)
+    valid_cons = summary["equivalence_rate"].dropna()
+    if not valid_cons.empty:
+        top_cons_idx = valid_cons.idxmax()
+        if 0 <= top_cons_idx < len(cons_bars):
+            cons_bars[top_cons_idx].set_edgecolor("#222222")
+            cons_bars[top_cons_idx].set_linewidth(1.4)
+
+    for bar, val in zip(acc_bars, summary["accuracy"]):
+        if pd.isna(val):
+            ax.text(bar.get_x() + bar.get_width() / 2, 0.02, "N/A", ha="center", va="bottom", fontsize=8, color="#666666")
+        else:
+            ax.text(bar.get_x() + bar.get_width() / 2, val + 0.01, f"{val:.1%}", ha="center", va="bottom", fontsize=9)
+    for bar, val in zip(cons_bars, summary["equivalence_rate"]):
+        if pd.isna(val):
+            bar.set_hatch("//")
+            ax.text(bar.get_x() + bar.get_width() / 2, 0.02, "N/A", ha="center", va="bottom", fontsize=8, color="#666666")
+        else:
+            ax.text(bar.get_x() + bar.get_width() / 2, val + 0.01, f"{val:.1%}", ha="center", va="bottom", fontsize=9)
+
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels(summary["display"])
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Score (0-1)")
+    ax.set_xlabel("Approach")
+    ax.set_title("Q1 & Q2: Four approaches vs. accuracy and consistency", pad=16, fontsize=12)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.08), ncol=2, frameon=False)
+    ax.text(
+        0.5,
+        -0.18,
+        "Consistency bars quantify agreement with open-ended answers; open-ended itself has no pairwise consistency.",
+        transform=ax.transAxes,
+        ha="center",
+        fontsize=8,
+        color="#555555",
+    )
+
     fig.tight_layout()
-    out_path = output_dir / "regime_performance_consistency.png"
+    out_path = output_dir / "q1_q2_approach_comparison.png"
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return out_path
@@ -177,13 +249,14 @@ def _plot_dataset_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> O
     cons = frames["consistency_by_dataset"]
     if acc.empty:
         return None
-    cons_aligned = _align_second_frame(acc, cons, "dataset")
+    acc_ordered = acc.sort_values("accuracy")
+    cons_aligned = _align_second_frame(acc_ordered, cons, "dataset")
     fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
-    bars_acc = axes[0].barh(acc["dataset"], acc["accuracy"], color="#4c78a8")
+    bars_acc = axes[0].barh(acc_ordered["dataset"], acc_ordered["accuracy"], color=BAR_COLORS["accuracy"])
     axes[0].set_xlim(0, 1)
     axes[0].invert_yaxis()
     axes[0].set_xlabel("Accuracy")
-    axes[0].set_title("Average Accuracy by Benchmark")
+    axes[0].set_title("Q3: Benchmark performance (ordered by accuracy)")
     for bar in bars_acc:
         axes[0].text(bar.get_width() + 0.01, bar.get_y() + bar.get_height() / 2, f"{bar.get_width():.1%}", va="center")
 
@@ -191,15 +264,16 @@ def _plot_dataset_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> O
         axes[1].axis("off")
     else:
         cons_vals = cons_aligned["equivalence_rate"].fillna(0)
-        bars_cons = axes[1].barh(acc["dataset"], cons_vals, color="#72b7b2")
+        bars_cons = axes[1].barh(acc_ordered["dataset"], cons_vals, color=BAR_COLORS["consistency"])
         axes[1].set_xlim(0, 1)
         axes[1].set_xlabel("Equivalence Rate")
-        axes[1].set_title("Average Consistency by Benchmark")
-        for bar in bars_cons:
-            axes[1].text(bar.get_width() + 0.01, bar.get_y() + bar.get_height() / 2, f"{bar.get_width():.1%}", va="center")
+        axes[1].set_title("Q3: Benchmark consistency vs open-ended")
+        for bar, val in zip(bars_cons, cons_aligned["equivalence_rate"]):
+            label = "N/A" if pd.isna(val) else f"{bar.get_width():.1%}"
+            axes[1].text(bar.get_width() + 0.01, bar.get_y() + bar.get_height() / 2, label, va="center")
 
     fig.tight_layout()
-    out_path = output_dir / "benchmark_difficulty.png"
+    out_path = output_dir / "q3_benchmark_breakdown.png"
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return out_path
@@ -208,31 +282,40 @@ def _plot_dataset_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> O
 def _plot_model_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
     acc = frames["accuracy_by_model"]
     cons = frames["consistency_by_model"]
-    if acc.empty:
+    if acc.empty and cons.empty:
         return None
-    cons_aligned = _align_second_frame(acc, cons, "model")
+    if cons.empty:
+        ordered_acc = acc.sort_values("accuracy", ascending=False)
+        cons_aligned = _align_second_frame(ordered_acc, cons, "model")
+    else:
+        ordered_acc = _align_second_frame(cons.sort_values("equivalence_rate", ascending=False), acc, "model")
+        cons_aligned = cons.sort_values("equivalence_rate", ascending=False)
+
     fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
-    bars_acc = axes[0].barh(acc["model"], acc["accuracy"], color="#4c78a8")
+    bars_acc = axes[0].barh(ordered_acc["model"], ordered_acc["accuracy"], color=BAR_COLORS["accuracy"])
     axes[0].set_xlim(0, 1)
     axes[0].invert_yaxis()
     axes[0].set_xlabel("Accuracy")
-    axes[0].set_title("Average Accuracy by Model")
-    for bar in bars_acc:
-        axes[0].text(bar.get_width() + 0.005, bar.get_y() + bar.get_height() / 2, f"{bar.get_width():.1%}", va="center")
+    acc_title_suffix = " (ordered by consistency)" if not cons.empty else ""
+    axes[0].set_title(f"Q4: Model accuracy{acc_title_suffix}")
+    for bar, val in zip(bars_acc, ordered_acc["accuracy"]):
+        label = "N/A" if pd.isna(val) else f"{bar.get_width():.1%}"
+        axes[0].text(bar.get_width() + 0.005, bar.get_y() + bar.get_height() / 2, label, va="center")
 
     if cons.empty:
         axes[1].axis("off")
     else:
         cons_vals = cons_aligned["equivalence_rate"].fillna(0)
-        bars_cons = axes[1].barh(acc["model"], cons_vals, color="#72b7b2")
+        bars_cons = axes[1].barh(cons_aligned["model"], cons_vals, color=BAR_COLORS["consistency"])
         axes[1].set_xlim(0, 1)
         axes[1].set_xlabel("Equivalence Rate")
-        axes[1].set_title("Average Consistency by Model")
-        for bar in bars_cons:
-            axes[1].text(bar.get_width() + 0.005, bar.get_y() + bar.get_height() / 2, f"{bar.get_width():.1%}", va="center")
+        axes[1].set_title("Q4: Model consistency (highest → lowest)")
+        for bar, val in zip(bars_cons, cons_aligned["equivalence_rate"]):
+            label = "N/A" if pd.isna(val) else f"{bar.get_width():.1%}"
+            axes[1].text(bar.get_width() + 0.005, bar.get_y() + bar.get_height() / 2, label, va="center")
 
     fig.tight_layout()
-    out_path = output_dir / "model_rankings.png"
+    out_path = output_dir / "q4_model_rankings.png"
     fig.savefig(out_path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return out_path
