@@ -13,6 +13,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from .summary_utils import DEFAULT_REGIME_ORDER, canonicalize_regime, compute_analysis_tables
@@ -29,6 +30,17 @@ BAR_COLORS = {
     "accuracy": "#4c78a8",
     "consistency": "#72b7b2",
 }
+
+
+def _make_cmap(name: str) -> matplotlib.colors.Colormap:
+    base = plt.cm.get_cmap(name)
+    if hasattr(base, "colors"):
+        # ListedColormap exposes colors directly.
+        new_map = matplotlib.colors.ListedColormap(base.colors)
+    else:
+        new_map = matplotlib.colors.ListedColormap(base(np.linspace(0, 1, 256)))
+    new_map.set_bad("#f2f2f2")
+    return new_map
 
 
 def _prepare_correctness_df(raw: pd.DataFrame) -> pd.DataFrame:
@@ -153,6 +165,8 @@ def aggregate_metrics(
         "consistency_by_model": _aggregate_consistency(consistency, ["model"]).sort_values("equivalence_rate", ascending=False),
         "accuracy_by_dataset_regime": _order_by_regime(_aggregate_accuracy(correctness, ["dataset", "regime"])),
         "consistency_by_dataset_regime": _order_by_regime(_aggregate_consistency(consistency, ["dataset", "regime"])),
+        "accuracy_by_dataset_model": _aggregate_accuracy(correctness, ["dataset", "model"]),
+        "consistency_by_dataset_model": _aggregate_consistency(consistency, ["dataset", "model"]),
     }
 
     serializable = {name: _records(df) for name, df in frames.items()}
@@ -321,10 +335,153 @@ def _plot_model_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Opt
     return out_path
 
 
+def _prepare_heatmap_matrix(
+    df: pd.DataFrame,
+    row_key: str,
+    col_key: str,
+    value_key: str,
+    row_order: Optional[List[str]] = None,
+    col_order: Optional[List[str]] = None,
+) -> pd.DataFrame:
+    if df.empty:
+        return pd.DataFrame()
+    pivot = df.pivot(index=row_key, columns=col_key, values=value_key)
+    if row_order:
+        ordered_rows = [row for row in row_order if row in pivot.index]
+        if ordered_rows:
+            pivot = pivot.reindex(ordered_rows)
+    if col_order:
+        pivot = pivot.reindex(columns=col_order)
+    return pivot
+
+
+def _draw_heatmap(ax, data: pd.DataFrame, title: str, cbar_label: str, cmap_name: str) -> None:
+    if data.empty:
+        ax.axis("off")
+        ax.set_title(f"{title}\n(No data available)", fontsize=11, pad=10)
+        return
+    cmap = _make_cmap(cmap_name)
+    im = ax.imshow(data, cmap=cmap, vmin=0, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(data.columns)))
+    ax.set_xticklabels(data.columns, rotation=35, ha="right")
+    ax.set_yticks(range(len(data.index)))
+    ax.set_yticklabels(data.index)
+    ax.set_title(title, fontsize=11, pad=12)
+    for i, row_label in enumerate(data.index):
+        for j, col_label in enumerate(data.columns):
+            val = data.iloc[i, j]
+            if pd.isna(val):
+                label = "N/A"
+                color = "#555555"
+            else:
+                label = f"{val:.0%}"
+                color = "#0d0d0d" if val < 0.65 else "#f7f7f7"
+            ax.text(j, i, label, ha="center", va="center", fontsize=8, color=color)
+    cbar = ax.figure.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label(cbar_label, rotation=90)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+
+def _plot_dataset_regime_heatmaps(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    acc = frames.get("accuracy_by_dataset_regime", pd.DataFrame())
+    cons = frames.get("consistency_by_dataset_regime", pd.DataFrame())
+    if acc.empty:
+        return None
+    dataset_order = frames.get("accuracy_by_dataset", pd.DataFrame())
+    dataset_labels = (
+        dataset_order["dataset"].tolist()
+        if not dataset_order.empty
+        else sorted(acc["dataset"].unique())
+    )
+    acc_matrix = _prepare_heatmap_matrix(
+        acc, "dataset", "regime", "accuracy", dataset_labels, REGIME_PLOT_ORDER
+    )
+    cons_matrix = _prepare_heatmap_matrix(
+        cons, "dataset", "regime", "equivalence_rate", dataset_labels, REGIME_PLOT_ORDER
+    )
+
+    fig, axes = plt.subplots(1, 2, figsize=(16, 7), sharey=True)
+    _draw_heatmap(
+        axes[0],
+        acc_matrix,
+        "Accuracy by benchmark and approach",
+        "Accuracy",
+        "Blues",
+    )
+    _draw_heatmap(
+        axes[1],
+        cons_matrix,
+        "Consistency vs open-ended by benchmark and approach",
+        "Equivalence rate",
+        "BuGn",
+    )
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.18)
+    out_path = output_dir / "benchmark_approach_heatmaps.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
+def _plot_dataset_model_heatmaps(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    acc = frames.get("accuracy_by_dataset_model", pd.DataFrame())
+    cons = frames.get("consistency_by_dataset_model", pd.DataFrame())
+    if acc.empty and cons.empty:
+        return None
+    dataset_order = frames.get("accuracy_by_dataset", pd.DataFrame())
+    dataset_labels = (
+        dataset_order["dataset"].tolist()
+        if not dataset_order.empty
+        else sorted(acc["dataset"].unique() if not acc.empty else cons["dataset"].unique())
+    )
+    model_order = frames.get("consistency_by_model", pd.DataFrame())
+    model_labels = (
+        model_order["model"].tolist()
+        if not model_order.empty
+        else sorted(acc["model"].unique() if not acc.empty else cons["model"].unique())
+    )
+
+    acc_matrix = _prepare_heatmap_matrix(
+        acc, "dataset", "model", "accuracy", dataset_labels, model_labels
+    )
+    cons_matrix = _prepare_heatmap_matrix(
+        cons, "dataset", "model", "equivalence_rate", dataset_labels, model_labels
+    )
+
+    fig, axes = plt.subplots(1, 2, figsize=(18, 8), sharey=True)
+    _draw_heatmap(
+        axes[0],
+        acc_matrix,
+        "Accuracy by benchmark × model",
+        "Accuracy",
+        "Purples",
+    )
+    _draw_heatmap(
+        axes[1],
+        cons_matrix,
+        "Consistency vs open-ended by benchmark × model",
+        "Equivalence rate",
+        "Greens",
+    )
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.22)
+    out_path = output_dir / "benchmark_model_heatmaps.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
 def build_figures(frames: Dict[str, pd.DataFrame], output_dir: Path) -> List[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     paths: List[Path] = []
-    for builder in (_plot_regime_figure, _plot_dataset_figure, _plot_model_figure):
+    for builder in (
+        _plot_regime_figure,
+        _plot_dataset_figure,
+        _plot_model_figure,
+        _plot_dataset_regime_heatmaps,
+        _plot_dataset_model_heatmaps,
+    ):
         path = builder(frames, output_dir)
         if path:
             paths.append(path)
