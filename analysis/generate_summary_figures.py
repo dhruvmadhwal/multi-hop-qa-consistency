@@ -165,8 +165,14 @@ def aggregate_metrics(
         "consistency_by_model": _aggregate_consistency(consistency, ["model"]).sort_values("equivalence_rate", ascending=False),
         "accuracy_by_dataset_regime": _order_by_regime(_aggregate_accuracy(correctness, ["dataset", "regime"])),
         "consistency_by_dataset_regime": _order_by_regime(_aggregate_consistency(consistency, ["dataset", "regime"])),
+        "accuracy_by_model_regime": _order_by_regime(_aggregate_accuracy(correctness, ["model", "regime"])),
+        "consistency_by_model_regime": _order_by_regime(_aggregate_consistency(consistency, ["model", "regime"])),
         "accuracy_by_dataset_model": _aggregate_accuracy(correctness, ["dataset", "model"]),
         "consistency_by_dataset_model": _aggregate_consistency(consistency, ["dataset", "model"]),
+        "consistency_correctness_buckets_overall": tables.get("consistency_correctness_buckets_overall", pd.DataFrame()),
+        "consistency_correctness_buckets_by_dataset": tables.get("consistency_correctness_buckets_by_dataset", pd.DataFrame()),
+        "consistency_correctness_buckets_by_model": tables.get("consistency_correctness_buckets_by_model", pd.DataFrame()),
+        "consistency_correctness_buckets_by_dataset_model": tables.get("consistency_correctness_buckets_by_dataset_model", pd.DataFrame()),
     }
 
     serializable = {name: _records(df) for name, df in frames.items()}
@@ -335,6 +341,59 @@ def _plot_model_figure(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Opt
     return out_path
 
 
+def _plot_consistency_correctness_overall(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    df = frames.get("consistency_correctness_buckets_overall", pd.DataFrame())
+    if df.empty:
+        return None
+    ordered = df.sort_values("consistent_pairs")
+    buckets = ordered["consistent_pairs"].tolist()
+    x_positions = list(range(len(buckets)))
+    width = 0.18
+
+    fig, ax = plt.subplots(figsize=(11, 5))
+    series = [
+        ("Open-ended", ordered["open_accuracy"], BAR_COLORS["accuracy"], -1.5),
+        ("Assistive", ordered["assistive_accuracy"], "#e15759", -0.5),
+        ("Sequential", ordered["incremental_accuracy"], "#59a14f", 0.5),
+        ("Model-generated", ordered["model_generated_accuracy"], "#f28e2b", 1.5),
+    ]
+    for label, vals, color, offset in series:
+        positions = [x + offset * width for x in x_positions]
+        bars = ax.bar(positions, vals.fillna(0), width, label=label, color=color)
+        for bar, acc, count in zip(bars, vals, ordered["examples"]):
+            label_txt = "N/A" if pd.isna(acc) else f"{acc:.0%}"
+            ax.text(bar.get_x() + bar.get_width() / 2, (acc or 0) + 0.012, label_txt, ha="center", va="bottom", fontsize=8)
+            ax.text(bar.get_x() + bar.get_width() / 2, 0.005, f"n={count}", ha="center", va="bottom", fontsize=7, rotation=90)
+
+    ax.plot(
+        x_positions,
+        ordered["structured_mean_accuracy"].fillna(0),
+        color="#2f4b7c",
+        linestyle="--",
+        marker="o",
+        label="Mean of three structured regimes",
+    )
+    ax.plot(
+        x_positions,
+        ordered["all_struct_accuracy"].fillna(0),
+        color="#b30000",
+        linestyle="-.",
+        marker="s",
+        label="All structured correct",
+    )
+
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels([f"{b} pairs consistent" for b in buckets])
+    ax.set_ylim(0, 1.05)
+    ax.set_ylabel("Correctness")
+    ax.set_title("Consistency vs correctness (examples with all three pairs)")
+    ax.legend(loc="upper left", fontsize=8, ncol=2)
+    fig.tight_layout()
+    out_path = output_dir / "consistency_correctness_overall.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
 def _prepare_heatmap_matrix(
     df: pd.DataFrame,
     row_key: str,
@@ -472,6 +531,165 @@ def _plot_dataset_model_heatmaps(frames: Dict[str, pd.DataFrame], output_dir: Pa
     return out_path
 
 
+def _plot_model_regime_heatmaps(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    acc = frames.get("accuracy_by_model_regime", pd.DataFrame())
+    cons = frames.get("consistency_by_model_regime", pd.DataFrame())
+    if acc.empty and cons.empty:
+        return None
+
+    model_order = frames.get("consistency_by_model", pd.DataFrame())
+    model_labels = (
+        model_order["model"].tolist()
+        if not model_order.empty
+        else sorted(acc["model"].unique() if not acc.empty else cons["model"].unique())
+    )
+    acc_matrix = _prepare_heatmap_matrix(acc, "model", "regime", "accuracy", model_labels, REGIME_PLOT_ORDER)
+    cons_matrix = _prepare_heatmap_matrix(cons, "model", "regime", "equivalence_rate", model_labels, REGIME_PLOT_ORDER)
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, max(6, len(model_labels) * 0.45)), sharey=True)
+    _draw_heatmap(
+        axes[0],
+        acc_matrix,
+        "Accuracy by model × approach",
+        "Accuracy",
+        "Blues",
+    )
+    _draw_heatmap(
+        axes[1],
+        cons_matrix,
+        "Consistency vs open-ended by model × approach",
+        "Equivalence rate",
+        "GnBu",
+    )
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.14)
+    out_path = output_dir / "model_regime_heatmaps.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
+def _plot_consistency_correctness_dataset_heatmap(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    df = frames.get("consistency_correctness_buckets_by_dataset", pd.DataFrame())
+    if df.empty:
+        return None
+    bucket_labels = sorted(df["consistent_pairs"].dropna().unique())
+    dataset_labels = sorted(df["dataset"].unique())
+
+    matrices = [
+        ("Open-ended", "open_accuracy", "PuBu"),
+        ("Assistive", "assistive_accuracy", "OrRd"),
+        ("Sequential", "incremental_accuracy", "YlGn"),
+        ("Model-generated", "model_generated_accuracy", "YlOrBr"),
+    ]
+
+    fig, axes = plt.subplots(2, 2, figsize=(16, 10), sharey=True)
+    axes = axes.flatten()
+    for ax, (title, field, cmap) in zip(axes, matrices):
+        mat = _prepare_heatmap_matrix(df, "dataset", "consistent_pairs", field, dataset_labels, bucket_labels)
+        _draw_heatmap(
+            ax,
+            mat,
+            f"{title} accuracy by benchmark × consistent pairs",
+            "Accuracy",
+            cmap,
+        )
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.12)
+    out_path = output_dir / "consistency_correctness_by_dataset.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
+def _plot_consistency_correctness_benchmark_panels(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    df = frames.get("consistency_correctness_buckets_by_dataset", pd.DataFrame())
+    if df.empty:
+        return None
+    datasets = sorted(df["dataset"].unique())
+    cols = 3
+    rows = int(math.ceil(len(datasets) / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 4.4, rows * 3.6), sharey=True)
+    axes = axes.flatten()
+    for ax in axes[len(datasets) :]:
+        ax.axis("off")
+    for ax, dataset in zip(axes, datasets):
+        subset = df[df["dataset"] == dataset].sort_values("consistent_pairs")
+        if subset.empty:
+            ax.axis("off")
+            continue
+        x = subset["consistent_pairs"].tolist()
+        width = 0.16
+        series = [
+            ("Open", subset["open_accuracy"], BAR_COLORS["accuracy"], -1.5),
+            ("Assistive", subset["assistive_accuracy"], "#e15759", -0.5),
+            ("Seq", subset["incremental_accuracy"], "#59a14f", 0.5),
+            ("Model-gen", subset["model_generated_accuracy"], "#f28e2b", 1.5),
+        ]
+        for label, vals, color, offset in series:
+            positions = [xi + offset * width for xi in x]
+            ax.bar(positions, vals.fillna(0), width, color=color, label=label)
+            for pos, acc, n in zip(positions, vals, subset["examples"]):
+                ax.text(pos, (acc or 0) + 0.01, "N/A" if pd.isna(acc) else f"{acc:.0%}", ha="center", va="bottom", fontsize=7)
+                ax.text(pos, 0.02, f"n={n}", ha="center", va="bottom", fontsize=7, rotation=90)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"{int(v)}" for v in x])
+        ax.set_ylim(0, 1.05)
+        ax.set_title(dataset)
+    axes[0].set_ylabel("Correctness")
+    axes[min(len(datasets) - 1, 1)].legend(loc="upper right", fontsize=8, frameon=False, ncol=2)
+    fig.suptitle("Consistency vs correctness by benchmark (pairs consistent)", fontsize=12, y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    out_path = output_dir / "consistency_correctness_by_benchmark_panels.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
+def _plot_consistency_correctness_model_panels(frames: Dict[str, pd.DataFrame], output_dir: Path) -> Optional[Path]:
+    df = frames.get("consistency_correctness_buckets_by_model", pd.DataFrame())
+    if df.empty:
+        return None
+    models = sorted(df["model"].unique())
+    cols = 3
+    rows = int(math.ceil(len(models) / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(cols * 4.6, rows * 3.6), sharey=True)
+    axes = axes.flatten()
+    for ax in axes[len(models) :]:
+        ax.axis("off")
+    for ax, model in zip(axes, models):
+        subset = df[df["model"] == model].sort_values("consistent_pairs")
+        if subset.empty:
+            ax.axis("off")
+            continue
+        x = subset["consistent_pairs"].tolist()
+        width = 0.16
+        series = [
+            ("Open", subset["open_accuracy"], BAR_COLORS["accuracy"], -1.5),
+            ("Assistive", subset["assistive_accuracy"], "#e15759", -0.5),
+            ("Seq", subset["incremental_accuracy"], "#59a14f", 0.5),
+            ("Model-gen", subset["model_generated_accuracy"], "#f28e2b", 1.5),
+        ]
+        for label, vals, color, offset in series:
+            positions = [xi + offset * width for xi in x]
+            ax.bar(positions, vals.fillna(0), width, color=color, label=label)
+            for pos, acc, n in zip(positions, vals, subset["examples"]):
+                ax.text(pos, (acc or 0) + 0.01, "N/A" if pd.isna(acc) else f"{acc:.0%}", ha="center", va="bottom", fontsize=7)
+                ax.text(pos, 0.02, f"n={n}", ha="center", va="bottom", fontsize=7, rotation=90)
+        ax.set_xticks(x)
+        ax.set_xticklabels([f"{int(v)}" for v in x])
+        ax.set_ylim(0, 1.05)
+        ax.set_title(model)
+    axes[0].set_ylabel("Correctness")
+    axes[min(len(models) - 1, 1)].legend(loc="upper right", fontsize=8, frameon=False, ncol=2)
+    fig.suptitle("Consistency vs correctness by model (pairs consistent)", fontsize=12, y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    out_path = output_dir / "consistency_correctness_by_model_panels.png"
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+    return out_path
+
+
 def build_figures(frames: Dict[str, pd.DataFrame], output_dir: Path) -> List[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     paths: List[Path] = []
@@ -481,6 +699,11 @@ def build_figures(frames: Dict[str, pd.DataFrame], output_dir: Path) -> List[Pat
         _plot_model_figure,
         _plot_dataset_regime_heatmaps,
         _plot_dataset_model_heatmaps,
+        _plot_consistency_correctness_overall,
+        _plot_consistency_correctness_dataset_heatmap,
+        _plot_consistency_correctness_benchmark_panels,
+        _plot_consistency_correctness_model_panels,
+        _plot_model_regime_heatmaps,
     ):
         path = builder(frames, output_dir)
         if path:

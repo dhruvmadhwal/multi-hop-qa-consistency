@@ -5,8 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
 
 from baselines.mintaka.judge import CorrectnessJudge
 
@@ -20,22 +24,27 @@ def load_records(path: Path) -> List[dict]:
 
 
 def ensure_labels(records: List[dict], judge: Optional[CorrectnessJudge] = None) -> List[Tuple[float, int]]:
-    """Return list of (confidence, label) with label in {0,1}. Uses judge if provided."""
+    """Return list of (confidence, label) with label in {0,1}.
+
+    If a judge is provided, we re-score every prediction to avoid relying on
+    stored labels (which may be missing or all zeros when threshold was unset).
+    """
     items: List[Tuple[float, int]] = []
     for rec in records:
         conf = rec.get("confidence")
         if conf is None:
             continue
-        label = rec.get("correct")
-        if label not in (0, 1) and judge is not None:
+        if judge is not None:
             question = rec.get("question", "")
             gold = rec.get("gold_answer", "")
             pred = rec.get("prediction", "")
             res = judge.score(question, gold, pred)
             label = 1 if res.correct == 1 else 0
-        elif label not in (0, 1):
-            # Treat missing as incorrect to keep sweep offline if no judge provided.
-            label = 0
+        else:
+            label = rec.get("correct")
+            if label not in (0, 1):
+                # Treat missing as incorrect to keep sweep offline if no judge provided.
+                label = 0
         items.append((float(conf), int(label)))
     return items
 

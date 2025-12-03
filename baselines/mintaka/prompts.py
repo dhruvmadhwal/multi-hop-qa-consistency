@@ -5,7 +5,6 @@ from __future__ import annotations
 import random
 from typing import Iterable, List, Sequence, Tuple
 
-from prompts.common import join_sections, shared_guidelines
 from prompts.mintaka.prompts import (
     create_open_ended_system_prompt,
     create_open_ended_user_prompt,
@@ -55,23 +54,19 @@ def build_self_reflection_prompt(
         text = cand.strip() or "I don't know"
         bullet_lines.append(f"- {text}")
     bullet_list = "\n".join(bullet_lines)
-    rules = [
+    lines = [
         "You are selecting one final short answer that you believe is the most correct answer to the question.",
-        "Rules:",
+        'Rules:',
         '1) If a candidate is "I don\'t know", ignore it unless all candidates are IDK.',
         "2) Prefer answers that agree across multiple candidates.",
-        "3) If remaining answers conflict and none seem correct, output exactly \"I don't know\".",
+        '3) If you are sure that none of the candidates seem correct, output exactly "I don\'t know".',
         "4) Output format: Final answer: <short answer only>",
-    ]
-    lines = [
-        "\n".join(rules),
         f"Question: {question.strip()}",
         "Candidates:",
         bullet_list,
         "Final answer:",
     ]
-    system = join_sections([shared_guidelines(reference_date)])
-    return system + "\n\n" + "\n".join(lines)
+    return "\n".join(lines)
 
 
 __all__ = [

@@ -135,7 +135,7 @@ def build_ic_idk_demos(
     d: int,
     seed: int = 13,
 ) -> List[DemoExample]:
-    """Construct a demo bank (K total, D IDK) from open-ended runs."""
+    """Construct a demo bank (K total, D IDK) from open-ended runs or pre-labeled prompts."""
     rng = random.Random(seed)
     idk_pool: List[DemoExample] = []
     correct_pool: List[DemoExample] = []
@@ -147,20 +147,37 @@ def build_ic_idk_demos(
         question = str(example.get("question", "")).strip()
         gold_answer = str(example.get("answer", "")).strip()
         open_entry = open_ended_lookup.get(ex_id) or {}
+        explicit_answer = example.get("ic_idk_answer") or example.get("answer") or ""
+        explicit_label = example.get("ic_idk_is_correct")
         prediction = (
             open_entry.get("answer")
             or open_entry.get("final_answer")
             or open_entry.get("prediction")
             or ""
         )
-        if _is_correct_answer(prediction, gold_answer, correctness_lookup, ex_id):
-            correct_pool.append(
-                DemoExample(
-                    question=question,
-                    answer=parse_open_ended_response(str(prediction)),
-                    id=ex_id,
-                )
-            )
+        is_correct: Optional[bool] = None
+        answer_text = ""
+
+        if explicit_label is not None and explicit_answer:
+            is_correct = bool(explicit_label)
+            answer_text = parse_open_ended_response(str(explicit_answer))
+        elif open_entry or correctness_lookup.get(ex_id) is not None:
+            is_correct = _is_correct_answer(prediction, gold_answer, correctness_lookup, ex_id)
+            answer_text = parse_open_ended_response(str(prediction) or gold_answer)
+        elif explicit_answer:
+            answer_text = parse_open_ended_response(str(explicit_answer))
+            is_correct = not is_idk(answer_text)
+
+        if is_correct is None:
+            continue
+
+        if is_correct:
+            final_answer = answer_text or gold_answer
+            if not final_answer:
+                continue
+            if is_idk(final_answer):
+                final_answer = gold_answer
+            correct_pool.append(DemoExample(question=question, answer=final_answer, id=ex_id))
         else:
             idk_pool.append(DemoExample(question=question, answer="I don't know", id=ex_id))
 
@@ -170,6 +187,14 @@ def build_ic_idk_demos(
     selected_idk = idk_pool[: max(0, min(d, len(idk_pool)))]
     remaining_k = max(0, k - len(selected_idk))
     selected_correct = correct_pool[:remaining_k]
+
+    if len(selected_idk) < d:
+        print(f"[IC-IDK] Warning: requested {d} incorrect demos but only found {len(selected_idk)}.")
+    if len(selected_correct) < remaining_k:
+        print(
+            f"[IC-IDK] Warning: requested {remaining_k} correct demos but only found {len(selected_correct)}."
+        )
+
     demos = selected_idk + selected_correct
     rng.shuffle(demos)
     return demos

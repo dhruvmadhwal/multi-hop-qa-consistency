@@ -177,6 +177,19 @@ python generate_answers/run_mintaka_regimes.py \
    Consistency results land in `results/consistency/mintaka/<slug>/`, correctness in `results/correctness/mintaka/<slug>/`.
 ```
 
+### Mintaka baselines
+
+- Run AYS, IDK, IC-IDK, self-consistency, and self-reflection with held-out IC-IDK prompts:
+  ```bash
+  python baselines/run_mintaka_baselines.py \
+    --model-choice <choice> \
+    --model-name <provider/model> \
+    --ic-idk-prompt-file <path/to/15_prompt_examples.json>
+  ```
+- Confidence baseline removed to keep every method on the same 300-example eval set.
+- IC-IDK now expects 15 demos per model (11 correct answers + 4 \"I don't know\" failures) ideally drawn from outside the 300 eval questions; prompts are reshuffled for each query.
+- Self-consistency/self-reflection sample 7 answers (1xT=0 + 6xT=0.7) and use a 4/7 majority when voting.
+
 Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
 
 ### Evaluation & DSL utilities

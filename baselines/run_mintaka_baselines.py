@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -14,17 +13,18 @@ if str(REPO_ROOT) not in sys.path:
 
 from baselines.mintaka.config import (
     BASELINES,
+    DEFAULT_BASELINES,
     BASELINE_RESULTS_ROOT,
     DEFAULT_COMBINED_FILENAME,
     DEFAULT_IC_IDK_D,
     DEFAULT_IC_IDK_K,
     DEFAULT_SELF_CONSISTENCY_SAMPLES,
     DEFAULT_SELF_CONSISTENCY_TEMPERATURE,
+    DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES,
+    DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE,
     ensure_baseline_dir,
 )
 from baselines.mintaka.pipeline import MintakaBaselineConfig, MintakaBaselinePipeline
-from baselines.mintaka.sweep_confidence import sweep, ensure_labels, load_records
-from baselines.mintaka.judge import CorrectnessJudge
 from generate_answers.mintaka.cli import (
     add_shared_generation_args,
     make_model_slug,
@@ -42,19 +42,13 @@ def parse_args() -> argparse.Namespace:
         "--baselines",
         nargs="+",
         choices=BASELINES,
-        default=list(BASELINES),
-        help="Subset of baselines to run (default: all).",
+        default=list(DEFAULT_BASELINES),
+        help="Subset of baselines to run (default excludes plain IDK).",
     )
     parser.add_argument(
         "--skip-judge",
         action="store_true",
         help="Skip Gemini correctness judging (only produce raw baseline outputs).",
-    )
-    parser.add_argument(
-        "--confidence-threshold",
-        type=float,
-        default=None,
-        help="Optional fixed threshold for the confidence baseline (mean token logprob).",
     )
     parser.add_argument(
         "--ic-idk-k",
@@ -69,21 +63,46 @@ def parse_args() -> argparse.Namespace:
         help=f"Number of IDK demos inside IC-IDK (default: {DEFAULT_IC_IDK_D}).",
     )
     parser.add_argument(
+        "--ic-idk-prompt-file",
+        type=Path,
+        default=None,
+        help="Optional path to held-out IC-IDK prompt examples (outside the 300 eval set).",
+    )
+    parser.add_argument(
         "--self-consistency-samples",
         type=int,
         default=DEFAULT_SELF_CONSISTENCY_SAMPLES,
-        help=f"Number of samples for self-consistency voting (default: {DEFAULT_SELF_CONSISTENCY_SAMPLES}).",
+        help=(
+            "Total samples for self-consistency voting (default: "
+            f"{DEFAULT_SELF_CONSISTENCY_SAMPLES}; 1 at T=0, the rest at the high-temp setting)."
+        ),
     )
     parser.add_argument(
         "--self-consistency-temperature",
         type=float,
         default=DEFAULT_SELF_CONSISTENCY_TEMPERATURE,
-        help=f"Sampling temperature for self-consistency (default: {DEFAULT_SELF_CONSISTENCY_TEMPERATURE}).",
+        help=(
+            "High-temperature setting for self-consistency / self-reflection sampling "
+            f"(default: {DEFAULT_SELF_CONSISTENCY_TEMPERATURE})."
+        ),
     )
     parser.add_argument(
-        "--sweep-confidence",
-        action="store_true",
-        help="After running baselines, sweep confidence thresholds post-hoc and report the best F1.",
+        "--self-consistency-zero-samples",
+        type=int,
+        default=DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES,
+        help=(
+            "Number of deterministic (T=0) samples to include in the self-consistency vote "
+            f"(default: {DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES})."
+        ),
+    )
+    parser.add_argument(
+        "--self-consistency-zero-temperature",
+        type=float,
+        default=DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE,
+        help=(
+            "Temperature used for the deterministic self-consistency/self-reflection sample "
+            f"(default: {DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE})."
+        ),
     )
     return parser.parse_args()
 
@@ -125,38 +144,18 @@ def main() -> None:
             temperature=TEMPERATURE,
             top_p=TOP_P,
             top_k=TOP_K,
-            confidence_threshold=args.confidence_threshold,
             self_consistency_samples=args.self_consistency_samples,
             self_consistency_temperature=args.self_consistency_temperature,
+            self_consistency_zero_samples=args.self_consistency_zero_samples,
+            self_consistency_zero_temperature=args.self_consistency_zero_temperature,
             ic_idk_k=args.ic_idk_k,
             ic_idk_d=args.ic_idk_d,
+            ic_idk_prompt_file=args.ic_idk_prompt_file,
             run_judge=not args.skip_judge,
         )
         pipeline = MintakaBaselinePipeline(config)
         new_records = pipeline.run()
         print(f"\nSaved {new_records} new baseline records to {output_dir}")
-
-        # Optional post-hoc confidence sweep using existing labels
-        if args.sweep_confidence and "confidence" in baselines:
-            confidence_path = output_dir / "mintaka_confidence.json"
-            if confidence_path.exists():
-                try:
-                    records = load_records(confidence_path)
-                    sweep_judge = None if args.skip_judge else CorrectnessJudge()
-                    items = ensure_labels(records, judge=sweep_judge)
-                    if items:
-                        best_thr, metrics = sweep(items)
-                        print(f"\nConfidence sweep → best threshold {best_thr:.6f} with metrics {metrics}")
-                        # Persist sweep results alongside summary
-                        payload = json.loads(confidence_path.read_text())
-                        summary = payload.get("summary", {})
-                        payload["sweep"] = {"best_threshold": best_thr, "metrics": metrics}
-                        payload["summary"] = summary  # ensure summary still present
-                        confidence_path.write_text(json.dumps(payload, indent=2))
-                    else:
-                        print("Confidence sweep skipped: no confidence scores found.")
-                except Exception as exc:  # pragma: no cover - defensive
-                    print(f"Confidence sweep failed: {exc}")
 
 
 if __name__ == "__main__":

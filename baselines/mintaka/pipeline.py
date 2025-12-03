@@ -7,6 +7,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from generate_answers.mintaka.config import make_model_slug
@@ -18,33 +19,30 @@ from generate_answers.mintaka.pipeline import (
 )
 from prompts.mintaka.prompts import create_open_ended_system_prompt, create_open_ended_user_prompt
 from utils.model_interface import BaseModel
-from utils.model_interface import GeminiVertexModel  # type: ignore
 
 from .config import (
     BASELINE_FILENAMES,
     BASELINE_RESULTS_ROOT,
     BASELINES,
     DEFAULT_COMBINED_FILENAME,
-    DEFAULT_CONFIDENCE_DEV_RATIO,
-    DEFAULT_CONFIDENCE_THRESHOLD,
     DEFAULT_DATASET_PATH,
     DEFAULT_IC_IDK_D,
     DEFAULT_IC_IDK_K,
     DEFAULT_SELF_CONSISTENCY_MIN_VOTES,
     DEFAULT_SELF_CONSISTENCY_SAMPLES,
     DEFAULT_SELF_CONSISTENCY_TEMPERATURE,
+    DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES,
+    DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE,
     DEFAULT_TEMPERATURE,
     DEFAULT_TOP_K,
     DEFAULT_TOP_P,
     REFERENCE_DATE,
     ensure_baseline_dir,
 )
-from .confidence import fetch_gemini_logprobs
 from .judge import CorrectnessJudge, JudgeResult
 from .prompts import (
     build_ays_user_prompt,
     build_idk_user_prompt,
-    build_self_consistency_prompt,
     build_self_reflection_prompt,
 )
 from .utils import (
@@ -74,14 +72,15 @@ class MintakaBaselineConfig:
     temperature: float = DEFAULT_TEMPERATURE
     top_p: float = DEFAULT_TOP_P
     top_k: int = DEFAULT_TOP_K
-    confidence_threshold: Optional[float] = DEFAULT_CONFIDENCE_THRESHOLD
-    confidence_dev_ratio: float = DEFAULT_CONFIDENCE_DEV_RATIO
     self_consistency_samples: int = DEFAULT_SELF_CONSISTENCY_SAMPLES
     self_consistency_min_votes: int = DEFAULT_SELF_CONSISTENCY_MIN_VOTES
     self_consistency_temperature: float = DEFAULT_SELF_CONSISTENCY_TEMPERATURE
+    self_consistency_zero_temperature: float = DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE
+    self_consistency_zero_samples: int = DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES
     ic_idk_k: int = DEFAULT_IC_IDK_K
     ic_idk_d: int = DEFAULT_IC_IDK_D
     ic_idk_seed: int = 13
+    ic_idk_prompt_file: Optional[Path] = None
     run_judge: bool = True
     judge: Optional[CorrectnessJudge] = None
 
@@ -92,6 +91,39 @@ class MintakaBaselineRunner:
     def __init__(self, model: BaseModel, *, reference_date: str = REFERENCE_DATE):
         self.model = model
         self.reference_date = reference_date
+
+    def _sample_open_ended_answers(
+        self,
+        question: str,
+        *,
+        temperature_schedule: Sequence[float],
+        top_p: float,
+        top_k: int,
+    ) -> Tuple[List[Dict[str, object]], List[str], List[str]]:
+        """Sample answers for a question using the open-ended prompt."""
+        system_prompt = create_open_ended_system_prompt(reference_date=self.reference_date)
+        user_prompt = create_open_ended_user_prompt(question)
+        samples: List[Dict[str, object]] = []
+        raw_answers: List[str] = []
+        normalized: List[str] = []
+
+        temps = list(temperature_schedule) or [0.0]
+        for temp in temps:
+            raw = self.model.generate_answer(
+                question,
+                system=system_prompt,
+                user=user_prompt,
+                temperature=temp,
+                top_p=top_p,
+                top_k=top_k,
+            )
+            cleaned = strip_think_tags(raw)
+            final = parse_open_ended_response(cleaned) or extract_final_answer(cleaned)
+            raw_answers.append(final)
+            normalized.append(normalize_text(final))
+            samples.append({"raw_response": cleaned, "final_answer": final, "temperature": temp})
+
+        return samples, raw_answers, normalized
 
     # --------------------------- individual baselines ---------------------------
     def run_ays(self, question: str, base_answer: str) -> Dict[str, object]:
@@ -184,26 +216,17 @@ class MintakaBaselineRunner:
         temperature: float,
         top_p: float,
         top_k: int,
+        temperature_schedule: Optional[Sequence[float]] = None,
     ) -> Dict[str, object]:
-        system_prompt, user_prompt = build_self_consistency_prompt(question, reference_date=self.reference_date)
-        samples: List[Dict[str, object]] = []
-        answers: List[str] = []
-        for _ in range(n):
-            raw = self.model.generate_answer(
-                question,
-                system=system_prompt,
-                user=user_prompt,
-                temperature=temperature,
-                top_p=top_p,
-                top_k=top_k,
-            )
-            cleaned = strip_think_tags(raw)
-            final = parse_open_ended_response(cleaned) or extract_final_answer(cleaned)
-            norm = normalize_text(final)
-            answers.append(norm)
-            samples.append({"raw_response": cleaned, "final_answer": final})
+        temps = list(temperature_schedule) if temperature_schedule else [temperature] * max(1, n)
+        samples, _, normalized_answers = self._sample_open_ended_answers(
+            question,
+            temperature_schedule=temps,
+            top_p=top_p,
+            top_k=top_k,
+        )
 
-        filtered = [a for a in answers if not is_idk(a)]
+        filtered = [a for a in normalized_answers if not is_idk(a)]
         counts = Counter(filtered)
         winner, votes = ("", 0)
         if counts:
@@ -215,15 +238,16 @@ class MintakaBaselineRunner:
             "raw_samples": samples,
             "vote_counts": dict(counts),
             "winning_votes": votes,
+            "temperature_schedule": temps,
         }
 
     def run_self_reflection(
         self,
         question: str,
         candidates: Sequence[str],
-        *,
         seed: int = 13,
     ) -> Dict[str, object]:
+        cleaned_candidates = [cand.strip() or "I don't know" for cand in candidates]
         if not candidates:
             return {
                 "accepted": False,
@@ -233,7 +257,7 @@ class MintakaBaselineRunner:
             }
         prompt = build_self_reflection_prompt(
             question,
-            candidates,
+            cleaned_candidates,
             reference_date=self.reference_date,
             seed=seed,
         )
@@ -252,78 +276,7 @@ class MintakaBaselineRunner:
             "accepted": accepted,
             "prediction": prediction.strip(),
             "raw_response": cleaned,
-        }
-
-    def run_confidence(
-        self,
-        base_answer: str,
-        token_logprobs: Optional[List[float]],
-        *,
-        threshold: Optional[float],
-        question: Optional[str] = None,
-        temperature: float = 0.0,
-        top_p: float = 0.95,
-        top_k: int = 64,
-        model_name: Optional[str] = None,
-        system_prompt: Optional[str] = None,
-        user_prompt: Optional[str] = None,
-    ) -> Dict[str, object]:
-        """Score confidence using mean token logprob."""
-        mean_logprob = None
-        used_answer = base_answer
-
-        # If no logprobs are present and this is Gemini, attempt to fetch them directly.
-        if (not token_logprobs) and isinstance(self.model, GeminiVertexModel) and question:
-            try:
-                gen_text, fetched = fetch_gemini_logprobs(
-                    question=question,
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt or question,
-                    model_name=model_name or getattr(self.model, "model_name", "google/gemini-2.5-flash"),
-                    temperature=temperature,
-                    top_p=top_p,
-                    top_k=top_k,
-                )
-                used_answer = parse_open_ended_response(gen_text) or gen_text
-                token_logprobs = fetched
-            except Exception as exc:
-                return {
-                    "accepted": False,
-                    "prediction": base_answer.strip(),
-                    "raw_response": "",
-                    "confidence": None,
-                    "reason": f"logprob_fetch_error: {exc}",
-                }
-
-        if token_logprobs:
-            mean_logprob = sum(token_logprobs) / max(1, len(token_logprobs))
-
-        if threshold is None:
-            return {
-                "accepted": False,
-                "prediction": used_answer.strip(),
-                "raw_response": "",
-                "confidence": mean_logprob,
-                "reason": "threshold_not_set",
-            }
-
-        if mean_logprob is None:
-            return {
-                "accepted": False,
-                "prediction": used_answer.strip(),
-                "raw_response": "",
-                "confidence": None,
-                "reason": "missing_logprobs",
-                "threshold": threshold,
-            }
-
-        accept = mean_logprob >= threshold
-        return {
-            "accepted": bool(accept),
-            "prediction": used_answer.strip(),
-            "raw_response": "",
-            "confidence": mean_logprob,
-            "threshold": threshold,
+            "candidates": cleaned_candidates,
         }
 
 
@@ -362,8 +315,18 @@ class MintakaBaselinePipeline:
 
         self.examples = load_examples(config.dataset_file, config.limit)
         self.example_lookup = {str(ex.get("id")): ex for ex in self.examples if ex.get("id") is not None}
-        # Use the full dataset (not limited) to build IC-IDK demos so we have both correct and incorrect seeds.
-        self.demo_examples = load_examples(config.dataset_file, None)
+        # Use a dedicated IC-IDK prompt pool when provided (preferred to avoid reusing eval questions).
+        ic_idk_source = config.ic_idk_prompt_file or config.dataset_file
+        if config.ic_idk_prompt_file and not ic_idk_source.exists():
+            raise FileNotFoundError(
+                f"IC-IDK prompt file {ic_idk_source} not found. Provide 15 held-out examples outside the 300 eval set."
+            )
+        if not config.ic_idk_prompt_file:
+            print(
+                "IC-IDK prompt pool not provided; defaulting to the evaluation dataset. "
+                "Pass --ic-idk-prompt-file with 15 held-out examples to follow the updated protocol."
+            )
+        self.demo_examples = load_examples(ic_idk_source, None)
         self.generation_lookup = load_generation_lookup(
             self.model_slug,
             REGIME_FILENAMES.keys(),
@@ -378,6 +341,7 @@ class MintakaBaselinePipeline:
             seed=config.ic_idk_seed,
         )
 
+        self.self_consistency_schedule = self._build_self_consistency_schedule()
         self.processed_ids = self._load_processed_ids()
 
     # ------------------------------------------------------------------- pipeline
@@ -426,6 +390,10 @@ class MintakaBaselinePipeline:
             )
         elif baseline == "ic_idk":
             demos = [demo for demo in self.ic_idk_demos if getattr(demo, "id", None) != example_id]
+            rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
+            rng.shuffle(demos)
+            if len(demos) > self.config.ic_idk_k:
+                demos = demos[: self.config.ic_idk_k]
             result = self.runner.run_ic_idk(
                 question,
                 demos=demos,
@@ -436,34 +404,18 @@ class MintakaBaselinePipeline:
         elif baseline == "self_consistency":
             result = self.runner.run_self_consistency(
                 question,
-                n=self.config.self_consistency_samples,
+                n=len(self.self_consistency_schedule),
                 min_votes=self.config.self_consistency_min_votes,
                 temperature=self.config.self_consistency_temperature,
                 top_p=self.config.top_p,
                 top_k=self.config.top_k,
+                temperature_schedule=self.self_consistency_schedule,
             )
         elif baseline == "self_reflection":
             candidates = self._collect_candidates(example_id)
-            result = self.runner.run_self_reflection(
-                question,
-                candidates,
-                seed=self.config.ic_idk_seed,
-            )
-        elif baseline == "confidence":
-            base_answer = self._lookup_answer(example_id, regime="open_ended")
-            logprobs = self._lookup_logprobs(example_id)
-            result = self.runner.run_confidence(
-                base_answer,
-                logprobs,
-                threshold=self.config.confidence_threshold,
-                question=question,
-                temperature=self.config.temperature,
-                top_p=self.config.top_p,
-                top_k=self.config.top_k,
-                model_name=self.config.model_name,
-                system_prompt=create_open_ended_system_prompt(reference_date=self.config.reference_date),
-                user_prompt=create_open_ended_user_prompt(question),
-            )
+            rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
+            rng.shuffle(candidates)
+            result = self.runner.run_self_reflection(question, candidates, seed=self.config.ic_idk_seed)
         else:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
@@ -492,19 +444,11 @@ class MintakaBaselinePipeline:
                 return val.strip()
         return ""
 
-    def _lookup_logprobs(self, example_id: str) -> Optional[List[float]]:
-        record = self.generation_lookup.get("open_ended", {}).get(example_id, {})
-        token_logprobs = record.get("token_logprobs")
-        if isinstance(token_logprobs, list):
-            try:
-                return [float(x) for x in token_logprobs]
-            except (TypeError, ValueError):
-                return None
-        return None
-
     def _collect_candidates(self, example_id: str) -> List[str]:
+        """Collect candidate answers from the four regimes and return shuffled list."""
+        regimes = ("open_ended", "assistive", "incremental", "model_generated")
         candidates: List[str] = []
-        for regime in ("open_ended", "assistive", "incremental", "model_generated"):
+        for regime in regimes:
             answer = self._lookup_answer(example_id, regime=regime)
             if answer:
                 candidates.append(answer)
@@ -552,6 +496,21 @@ class MintakaBaselinePipeline:
             else:
                 intersections &= current_ids
         return intersections or set()
+
+    def _build_self_consistency_schedule(self) -> List[float]:
+        """Construct temperature schedule: 1xT=0 + remaining samples at high temp (default 0.7)."""
+        zero_samples = max(0, self.config.self_consistency_zero_samples)
+        total_samples = max(self.config.self_consistency_samples, zero_samples or 1)
+        high_temp_samples = max(0, total_samples - zero_samples)
+
+        temps: List[float] = []
+        if zero_samples:
+            temps.extend([self.config.self_consistency_zero_temperature] * zero_samples)
+        if high_temp_samples:
+            temps.extend([self.config.self_consistency_temperature] * high_temp_samples)
+        if not temps:
+            temps.append(self.config.self_consistency_temperature)
+        return temps
 
     def _baseline_path(self, baseline: str) -> Path:
         filename = BASELINE_FILENAMES.get(baseline, f"mintaka_{baseline}.json")

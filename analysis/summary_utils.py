@@ -571,6 +571,132 @@ def load_consistency_dataframe(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame
     return df
 
 
+def _load_correctness_map(results_dir: Path, dataset: str, model: str, regime: str) -> Dict[str, Optional[int]]:
+    """Return a mapping from example id to correctness label for a given setup."""
+    path = (
+        Path(results_dir)
+        / "correctness"
+        / dataset
+        / model
+        / f"{dataset}_{regime}_correctness.json"
+    )
+    payload = _safe_load_json(path) or {}
+    out: Dict[str, Optional[int]] = {}
+    if isinstance(payload, dict):
+        for key, value in payload.items():
+            if not isinstance(value, dict):
+                continue
+            correct = value.get("correct")
+            if correct in (0, 1, -1):
+                out[key] = int(correct)
+    return out
+
+
+def build_consistency_correctness_examples(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    """Create per-example rows linking consistency (vs open-ended) with correctness."""
+    base_dir = results_dir / "consistency"
+    if not base_dir.exists():
+        return pd.DataFrame(
+            columns=[
+                "dataset",
+                "model",
+                "example_id",
+                "num_consistent",
+                "available_pairs",
+                "open_correct",
+                "assistive_correct",
+                "incremental_correct",
+                "model_generated_correct",
+                "structured_mean_correct",
+                "all_structured_correct",
+            ]
+        )
+
+    records: Dict[tuple, dict] = {}
+    for dataset, model, model_dir in _iter_dataset_model_dirs(base_dir):
+        for json_file in sorted(model_dir.glob("*.json")):
+            if "_vs_" not in json_file.stem:
+                continue
+            payload = _safe_load_json(json_file)
+            if not isinstance(payload, dict):
+                continue
+            comparisons = payload.get("comparisons")
+            if not isinstance(comparisons, list):
+                continue
+            regime_a, regime_b = _parse_consistency_pair(json_file, dataset, payload.get("summary"))
+            # We only anchor on open-ended to study 3-pair consistency.
+            if regime_a == "open_ended":
+                target_regime = regime_b
+            elif regime_b == "open_ended":
+                target_regime = regime_a
+            else:
+                continue
+            if not target_regime:
+                continue
+            for comp in comparisons:
+                ex_id = comp.get("id")
+                if not isinstance(ex_id, str):
+                    continue
+                key = (dataset, model, ex_id)
+                record = records.setdefault(
+                    key,
+                    {
+                        "dataset": dataset,
+                        "model": model,
+                        "example_id": ex_id,
+                        "assistive_equiv": None,
+                        "incremental_equiv": None,
+                        "model_generated_equiv": None,
+                    },
+                )
+                if comp.get("equivalent") == 1:
+                    record[f"{target_regime}_equiv"] = 1
+                elif comp.get("equivalent") in (0, -1):
+                    record[f"{target_regime}_equiv"] = 0
+
+        if not records:
+            continue
+
+        # Load correctness maps once per model/dataset.
+        correctness_maps = {
+            reg: _load_correctness_map(results_dir, dataset, model, reg)
+            for reg in ("open_ended", "assistive", "incremental", "model_generated")
+        }
+
+        for key, rec in list(records.items()):
+            ds, mdl, ex_id = key
+            if ds != dataset or mdl != model:
+                continue
+            open_val = correctness_maps["open_ended"].get(ex_id)
+            rec["open_correct"] = None if open_val is None else int(open_val == 1)
+            for reg in ("assistive", "incremental", "model_generated"):
+                val = correctness_maps[reg].get(ex_id)
+                rec[f"{reg}_correct"] = None if val is None else int(val == 1)
+
+            equivalents = [
+                rec.get("assistive_equiv"),
+                rec.get("incremental_equiv"),
+                rec.get("model_generated_equiv"),
+            ]
+            rec["available_pairs"] = sum(val in (0, 1) for val in equivalents)
+            rec["num_consistent"] = sum(val == 1 for val in equivalents if val in (0, 1))
+
+            struct_vals = [
+                rec.get("assistive_correct"),
+                rec.get("incremental_correct"),
+                rec.get("model_generated_correct"),
+            ]
+            valid_struct = [val for val in struct_vals if isinstance(val, int)]
+            if valid_struct:
+                rec["structured_mean_correct"] = sum(valid_struct) / len(valid_struct)
+                rec["all_structured_correct"] = int(all(val == 1 for val in valid_struct))
+            else:
+                rec["structured_mean_correct"] = None
+                rec["all_structured_correct"] = None
+
+    return pd.DataFrame(records.values())
+
+
 def _aggregate_correctness(df: pd.DataFrame, group_cols: List[str]) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=group_cols + ["evaluated", "correct", "incorrect", "not_meaningful", "accuracy"])
@@ -644,6 +770,69 @@ def _merge_consistency_correctness(
     return selected.sort_values(["dataset", "model", "regime"])
 
 
+def _bucketize_consistency_correctness(
+    examples: pd.DataFrame, group_cols: List[str]
+) -> pd.DataFrame:
+    """Aggregate correctness conditioned on how many pairs are consistent."""
+    if examples.empty:
+        return pd.DataFrame(
+            columns=group_cols
+            + [
+                "consistent_pairs",
+                "examples",
+                "open_accuracy",
+                "assistive_accuracy",
+                "incremental_accuracy",
+                "model_generated_accuracy",
+                "structured_mean_accuracy",
+                "all_struct_accuracy",
+            ]
+        )
+    subset = examples[examples["available_pairs"] == 3].copy()
+    if subset.empty:
+        return pd.DataFrame(
+            columns=group_cols
+            + [
+                "consistent_pairs",
+                "examples",
+                "open_accuracy",
+                "assistive_accuracy",
+                "incremental_accuracy",
+                "model_generated_accuracy",
+                "structured_mean_accuracy",
+                "all_struct_accuracy",
+            ]
+        )
+
+    group_fields = list(group_cols) + ["num_consistent"]
+
+    def _mean_safe(series: pd.Series) -> Optional[float]:
+        clean = series.dropna()
+        return None if clean.empty else clean.mean()
+
+    grouped = (
+        subset.groupby(group_fields, dropna=False)
+        .agg(
+            examples=("example_id", "count"),
+            open_accuracy=("open_correct", _mean_safe),
+            assistive_accuracy=("assistive_correct", _mean_safe),
+            incremental_accuracy=("incremental_correct", _mean_safe),
+            model_generated_accuracy=("model_generated_correct", _mean_safe),
+            all_struct_accuracy=("all_structured_correct", _mean_safe),
+        )
+        .reset_index()
+        .rename(columns={"num_consistent": "consistent_pairs"})
+    )
+    sort_fields = list(group_cols) + ["consistent_pairs"]
+    grouped = grouped.sort_values(sort_fields)
+    # Compute average across the three structured regimes where available.
+    struct_cols = ["assistive_accuracy", "incremental_accuracy", "model_generated_accuracy"]
+    grouped["structured_mean_accuracy"] = grouped[struct_cols].apply(
+        lambda row: row.dropna().mean() if row.dropna().size else None, axis=1
+    )
+    return grouped
+
+
 def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.DataFrame]:
     results_dir = Path(results_dir).resolve()
     correctness_df = load_correctness_dataframe(results_dir)
@@ -651,6 +840,7 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
     generation_df = load_generation_counts(results_dir)
     steps_df = load_model_generated_steps(results_dir)
     coverage_df = _build_regime_coverage(generation_df, correctness_df, consistency_df)
+    consistency_examples = build_consistency_correctness_examples(results_dir)
 
     tables: Dict[str, pd.DataFrame] = {
         "correctness_raw": correctness_df,
@@ -664,6 +854,7 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
         "consistency_by_model": _aggregate_consistency(consistency_df, ["model", "focused_regime"]).rename(columns={"focused_regime": "regime"}),
         "rq1_deltas": _build_rq1_table(correctness_df),
         "consistency_vs_accuracy": _merge_consistency_correctness(consistency_df, correctness_df),
+        "consistency_correctness_examples": consistency_examples,
     }
 
     if not tables["rq1_deltas"].empty:
@@ -695,5 +886,18 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
         tables["consistency_vs_accuracy_by_dataset"] = dataset_group
     else:
         tables["consistency_vs_accuracy_by_dataset"] = pd.DataFrame(columns=["dataset", "regime", "accuracy", "equivalence_rate", "comparisons", "models"])
+
+    tables["consistency_correctness_buckets_overall"] = _bucketize_consistency_correctness(
+        consistency_examples, []
+    )
+    tables["consistency_correctness_buckets_by_dataset"] = _bucketize_consistency_correctness(
+        consistency_examples, ["dataset"]
+    )
+    tables["consistency_correctness_buckets_by_model"] = _bucketize_consistency_correctness(
+        consistency_examples, ["model"]
+    )
+    tables["consistency_correctness_buckets_by_dataset_model"] = _bucketize_consistency_correctness(
+        consistency_examples, ["dataset", "model"]
+    )
 
     return tables
