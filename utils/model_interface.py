@@ -4,6 +4,7 @@ from typing import Any, Dict, List, Optional
 import os
 from dotenv import load_dotenv
 import openai
+import httpx
 
 try:
     import torch
@@ -481,7 +482,14 @@ class VLLMModel(BaseModel):
         )
         self.api_key = api_key or os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
         self.disable_thinking = disable_thinking
-        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key, default_headers=default_headers)
+        # Set a generous timeout for large model inference (10 minutes for long generations)
+        timeout = httpx.Timeout(600.0, connect=60.0)
+        self.client = openai.OpenAI(
+            base_url=self.base_url, 
+            api_key=self.api_key, 
+            default_headers=default_headers,
+            timeout=timeout
+        )
 
     def _is_qwen(self) -> bool:
         lower = self.model_name.lower()
@@ -615,7 +623,9 @@ class VertexModel(BaseModel):
 
     def _refresh_client(self) -> None:
         self.credentials.refresh(self._request)
-        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token)
+        # Set a generous timeout for Vertex API calls (10 minutes)
+        timeout = httpx.Timeout(600.0, connect=60.0)
+        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token, timeout=timeout)
 
     def _ensure_client(self) -> None:
         if not self.credentials.valid or self.credentials.expired:

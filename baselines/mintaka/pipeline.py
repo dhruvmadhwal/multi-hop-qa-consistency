@@ -140,7 +140,10 @@ class MintakaBaselineRunner:
         normalized: List[str] = []
 
         temps = list(temperature_schedule) or [0.0]
-        for temp in temps:
+        for idx, temp in enumerate(temps, 1):
+            print(f"  [Sample {idx}/{len(temps)}] T={temp}")
+            import time
+            start_time = time.time()
             raw = self.model.generate_answer(
                 question,
                 system=system_prompt,
@@ -149,8 +152,10 @@ class MintakaBaselineRunner:
                 top_p=top_p,
                 top_k=top_k,
             )
+            elapsed = time.time() - start_time
             cleaned = strip_think_tags(raw)
             final = parse_open_ended_response(cleaned) or extract_final_answer(cleaned)
+            print(f"  [Sample {idx}/{len(temps)}] Completed in {elapsed:.2f}s: '{final[:50] if final else '(empty)'}...'")
             raw_answers.append(final)
             normalized.append(normalize_text(final))
             samples.append({"raw_response": cleaned, "final_answer": final, "temperature": temp})
@@ -168,6 +173,9 @@ class MintakaBaselineRunner:
             }
         system_prompt = "You are verifying whether a claim is correct. Respond with a single word: Yes or No."
         user_prompt = build_ays_user_prompt(question, base_answer)
+        print(f"  [AYS] Calling model with question='{question[:50]}...', answer='{base_answer}'")
+        import time
+        start_time = time.time()
         raw = self.model.generate_answer(
             question,
             system=system_prompt,
@@ -176,6 +184,8 @@ class MintakaBaselineRunner:
             top_p=0.01,
             top_k=1,
         )
+        elapsed = time.time() - start_time
+        print(f"  [AYS] Model responded in {elapsed:.2f}s: '{raw[:100] if raw else '(empty)'}...'")  
         cleaned = strip_think_tags(raw)
         decision_text = normalize_text(cleaned).lower()
         accepted = decision_text.startswith("yes")
@@ -228,6 +238,9 @@ class MintakaBaselineRunner:
             demo_lines.append("")
         prompt = "\n".join(demo_lines) + f"\nQ: {question.strip()}\nA: "
         system_prompt = create_open_ended_system_prompt(reference_date=self.reference_date, include_examples=False)
+        print(f"  [IC-IDK] Calling model with {len(demos)} demos, prompt length={len(prompt)} chars")
+        import time
+        start_time = time.time()
         raw = self.model.generate_answer(
             question,
             system=system_prompt,
@@ -236,6 +249,8 @@ class MintakaBaselineRunner:
             top_p=top_p,
             top_k=top_k,
         )
+        elapsed = time.time() - start_time
+        print(f"  [IC-IDK] Model responded in {elapsed:.2f}s")
         cleaned = strip_think_tags(raw)
         prediction = extract_final_answer(cleaned).strip() or "I don't know"
         accepted = not is_idk(prediction)
@@ -485,6 +500,7 @@ class MintakaBaselinePipeline:
 
     # ------------------------------------------------------------ internal utils
     def _run_single_baseline(self, baseline: str, example_id: str, question: str, gold: str) -> Dict[str, object]:
+        print(f"  Running baseline: {baseline}")
         if baseline == "ays":
             base_answer = self._lookup_answer(example_id, regime="open_ended")
             result = self.runner.run_ays(question, base_answer)
