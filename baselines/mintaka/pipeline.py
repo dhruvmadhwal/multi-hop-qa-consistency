@@ -541,10 +541,22 @@ class MintakaBaselinePipeline:
         else:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
-        # Judge correctness if requested and the baseline produced an answer.
+        # Correctness handling:
+        # - Pairwise baselines reuse the open-ended correctness label; no extra judge call.
+        # - Others follow the existing judge flow.
         accepted = bool(result.get("accepted"))
         prediction = str(result.get("prediction") or "").strip()
-        if not accepted:
+        if baseline.startswith("pairwise_"):
+            correctness_info = self.correctness_lookup.get(example_id, {})
+            try:
+                correct_val = int(correctness_info.get("correct", 0))
+            except Exception:
+                correct_val = 0
+            result["correct"] = correct_val
+            result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+            if accepted:
+                result["judge_raw_response"] = "open_ended_correctness_reused"
+        elif not accepted:
             result["correct"] = 0
             result.setdefault("judge_reasoning", "Rejected or abstained")
         elif self.judge:
