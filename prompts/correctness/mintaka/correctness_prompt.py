@@ -5,7 +5,7 @@ from __future__ import annotations
 from prompts.correctness.mintaka.fewshots import format_fewshots_for_prompt
 
 
-def create_correctness_system_prompt(include_fewshots: bool = True) -> str:
+def create_correctness_system_prompt(include_fewshots: bool = True, include_reasoning: bool = True) -> str:
     base_prompt = """You are an impartial **string evaluator**.
 
 ──────────────────────────── EVALUATION ────────────────────────────
@@ -32,13 +32,21 @@ CRITICAL TOLERANCE RULES
     if include_fewshots:
         base_prompt += "\n\n" + format_fewshots_for_prompt()
 
-    base_prompt += (
-        "\n\nReturn only a JSON object with two fields:\n"
-        "  {\n"
-        "    \"correct\": 1 (same fact), 0 (incorrect/contradiction), or -1 (not meaningful answer),\n"
-        "    \"reasoning\": \"brief explanation citing key normalizations, tolerances, contradictions, or why it was -1.\"\n"
-        "  }"
-    )
+    if include_reasoning:
+        base_prompt += (
+            "\n\nReturn only a JSON object with two fields:\n"
+            "  {\n"
+            "    \"correct\": 1 (same fact), 0 (incorrect/contradiction), or -1 (not meaningful answer),\n"
+            "    \"reasoning\": \"brief explanation citing key normalizations, tolerances, contradictions, or why it was -1.\"\n"
+            "  }"
+        )
+    else:
+        base_prompt += (
+            "\n\nReturn only a JSON object with one field:\n"
+            "  {\n"
+            "    \"correct\": 1 (same fact), 0 (incorrect/contradiction), or -1 (not meaningful answer)\n"
+            "  }"
+        )
     return base_prompt
 
 

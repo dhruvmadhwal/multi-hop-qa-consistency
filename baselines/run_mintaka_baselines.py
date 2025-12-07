@@ -125,7 +125,121 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_PAIRWISE_TOP_K,
         help=f"Top-k for pairwise consistency judging (default: {DEFAULT_PAIRWISE_TOP_K}).",
     )
+    parser.add_argument(
+        "--ic-idk-raw-dataset",
+        type=Path,
+        default=Path("data/raw/mintaka/mintaka_en_350.json"),
+        help="Raw Mintaka pool source for auto-building IC-IDK demos when none is provided.",
+    )
+    parser.add_argument(
+        "--ic-idk-pool-start",
+        type=int,
+        default=0,
+        help="Start index for held-out IC-IDK pool examples (default: 0).",
+    )
+    parser.add_argument(
+        "--ic-idk-pool-size",
+        type=int,
+        default=300,
+        help="Number of held-out examples to score when auto-building the IC-IDK pool (default: 300; lower to trade speed for coverage).",
+    )
+    parser.add_argument(
+        "--no-auto-ic-idk-pool",
+        action="store_true",
+        help="Skip auto-generating the IC-IDK pool when missing.",
+    )
+    parser.add_argument(
+        "--ic-idk-seed",
+        type=int,
+        default=13,
+        help="Seed for IC-IDK pool generation and demo shuffling (default: 13).",
+    )
     return parser.parse_args()
+
+    parser.add_argument(
+        "--ic-idk-raw-dataset",
+        type=Path,
+        default=Path("data/raw/mintaka/mintaka_en_350.json"),
+        help="Raw Mintaka pool source for auto-building IC-IDK demos when none is provided.",
+    )
+    parser.add_argument(
+        "--ic-idk-pool-start",
+        type=int,
+        default=300,
+        help="Start index for held-out IC-IDK pool examples (default: 300).",
+    )
+    parser.add_argument(
+        "--ic-idk-pool-size",
+        type=int,
+        default=50,
+        help="Number of held-out examples to score when auto-building the IC-IDK pool (default: 50).",
+    )
+    parser.add_argument(
+        "--no-auto-ic-idk-pool",
+        action="store_true",
+        help="Skip auto-generating the IC-IDK pool when missing.",
+    )
+    parser.add_argument(
+        "--ic-idk-seed",
+        type=int,
+        default=13,
+        help="Seed for IC-IDK pool generation and demo shuffling (default: 13).",
+    )
+    return parser.parse_args()
+
+
+def ensure_ic_idk_pool_path(
+    args: argparse.Namespace,
+    model_slug: str,
+) -> Path | None:
+    if args.ic_idk_prompt_file:
+        if not args.ic_idk_prompt_file.exists():
+            raise FileNotFoundError(f"IC-IDK prompt file {args.ic_idk_prompt_file} not found.")
+        return args.ic_idk_prompt_file
+
+    default_pool = Path("results/baselines/mintaka/ic_idk_pools") / f"{model_slug}.json"
+    if default_pool.exists() or args.no_auto_ic_idk_pool:
+        return default_pool if default_pool.exists() else None
+
+    # Auto-build via the dedicated script to keep a single implementation.
+    build_script = Path(__file__).parents[1] / "baselines" / "mintaka" / "build_ic_idk_pool.py"
+    if not build_script.exists():
+        raise FileNotFoundError(f"IC-IDK build script not found at {build_script}")
+
+    cmd = [
+        sys.executable,
+        str(build_script),
+        "--model-choice",
+        args.model_choice,
+        "--model-name",
+        args.model_name,
+        "--raw-dataset",
+        str(args.ic_idk_raw_dataset),
+        "--pool-start",
+        str(args.ic_idk_pool_start),
+        "--pool-size",
+        str(args.ic_idk_pool_size),
+        "--pool-output",
+        str(default_pool),
+        "--seed",
+        str(args.ic_idk_seed),
+    ]
+    # Reuse vLLM connection details when not using Vertex.
+    if not getattr(args, "use_vertex", False):
+        cmd.append("--no-launch-vllm-server")
+        base_url = args.vllm_base_url
+        if not base_url:
+            host = getattr(args, "vllm_host", None) or "127.0.0.1"
+            port = getattr(args, "vllm_port", None) or 8000
+            base_url = f"http://{host}:{port}/v1"
+        cmd.extend(["--vllm-base-url", base_url])
+        if args.vllm_api_key:
+            cmd.extend(["--vllm-api-key", args.vllm_api_key])
+    print("Auto-building IC-IDK pool:", " ".join(cmd))
+    import subprocess
+
+    subprocess.run(cmd, check=True)
+    return default_pool
 
 
 def main() -> None:
@@ -171,7 +285,7 @@ def main() -> None:
             self_consistency_zero_temperature=args.self_consistency_zero_temperature,
             ic_idk_k=args.ic_idk_k,
             ic_idk_d=args.ic_idk_d,
-            ic_idk_prompt_file=args.ic_idk_prompt_file,
+            ic_idk_prompt_file=ensure_ic_idk_pool_path(args, model_slug),
             run_judge=not args.skip_judge,
             pairwise_temperature=args.pairwise_temperature,
             pairwise_top_p=args.pairwise_top_p,

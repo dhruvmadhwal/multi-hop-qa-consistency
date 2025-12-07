@@ -139,14 +139,14 @@ def main() -> None:
     parser.add_argument(
         "--pool-start",
         type=int,
-        default=300,
-        help="Offset into --raw-dataset to start building the prompt pool (default: 300, i.e., held-out 50).",
+        default=0,
+        help="Offset into --raw-dataset to start building the prompt pool (default: 0).",
     )
     parser.add_argument(
         "--pool-size",
         type=int,
-        default=50,
-        help="Number of held-out examples to score for IC-IDK prompt construction (default: 50).",
+        default=300,
+        help="Number of held-out examples to score for IC-IDK prompt construction (default: 300).",
     )
     args = parser.parse_args()
 

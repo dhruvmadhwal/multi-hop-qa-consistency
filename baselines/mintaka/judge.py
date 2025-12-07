@@ -37,7 +37,7 @@ class CorrectnessJudge:
         self.client = client or build_vertex_client()
         self.model = model
         self.temperature = temperature
-        self.system_prompt = create_correctness_system_prompt()
+        self.system_prompt = create_correctness_system_prompt(include_reasoning=False)
 
     @staticmethod
     def _parse_response(text: str) -> Dict[str, Any]:

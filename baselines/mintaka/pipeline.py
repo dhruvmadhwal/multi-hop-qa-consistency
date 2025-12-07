@@ -265,18 +265,35 @@ class MintakaBaselineRunner:
             top_k=top_k,
         )
 
+        # Let the generation model perform the majority vote over its own samples.
         filtered = [a for a in normalized_answers if not is_idk(a)]
         counts = Counter(filtered)
-        winner, votes = ("", 0)
-        if counts:
-            winner, votes = counts.most_common(1)[0]
-        final_answer = winner if votes >= min_votes else "I don't know"
+        prompt_lines: List[str] = [
+            "You will pick the majority answer from the candidate list below.",
+            f"Only choose an answer if it appears at least {min_votes} times. Otherwise, reply exactly \"I don't know\".",
+            f"Question: {question.strip()}",
+            "Candidates:",
+        ]
+        for idx, ans in enumerate(normalized_answers, start=1):
+            prompt_lines.append(f"- {idx}. {ans or 'I don’t know'}")
+        prompt_lines.append("Final answer (short):")
+        agg_prompt = "\n".join(prompt_lines)
+        agg_raw = self.model.generate_answer(
+            question,
+            system=None,
+            user=agg_prompt,
+            temperature=0.0,
+            top_p=0.01,
+            top_k=1,
+        )
+        final_answer = extract_final_answer(strip_think_tags(agg_raw)).strip() or "I don't know"
+        accepted = not is_idk(final_answer)
         return {
-            "accepted": not is_idk(final_answer),
+            "accepted": accepted,
             "prediction": final_answer.strip(),
             "raw_samples": samples,
             "vote_counts": dict(counts),
-            "winning_votes": votes,
+            "aggregator_raw_response": agg_raw,
             "temperature_schedule": temps,
         }
 
