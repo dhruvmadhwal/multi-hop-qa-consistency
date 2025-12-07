@@ -245,7 +245,7 @@ def default_output_path(model_slug: str, regime_a: str, regime_b: str) -> Path:
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Compare HotpotQA answers from two different regimes/settings')
+    parser = argparse.ArgumentParser(description='Compare answers from two different models/settings')
     parser.add_argument('--file_a', '-a', required=True, help='First answers JSON file')
     parser.add_argument('--file_b', '-b', required=True, help='Second answers JSON file')
     parser.add_argument('--output', '-o', help='Output JSON file for comparison results')

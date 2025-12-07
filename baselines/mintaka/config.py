@@ -15,8 +15,18 @@ from generate_answers.mintaka.config import (
     TOP_P,
 )
 
+PAIRWISE_TARGET_REGIMES: Tuple[str, ...] = ("assistive", "incremental", "model_generated")
+PAIRWISE_BASELINES: Tuple[str, ...] = tuple(f"pairwise_{regime}" for regime in PAIRWISE_TARGET_REGIMES)
+
 # Baseline names are kept snake_case to mirror generation regime naming.
-BASELINES: Tuple[str, ...] = ("ays", "idk", "ic_idk", "self_consistency", "self_reflection")
+BASELINES: Tuple[str, ...] = (
+    "ays",
+    "idk",
+    "ic_idk",
+    "self_consistency",
+    "self_reflection",
+    *PAIRWISE_BASELINES,
+)
 
 # Default run excludes plain IDK unless explicitly requested.
 DEFAULT_BASELINES: Tuple[str, ...] = tuple(b for b in BASELINES if b != "idk")
@@ -27,6 +37,9 @@ BASELINE_FILENAMES: Dict[str, str] = {
     "ic_idk": "mintaka_ic_idk.json",
     "self_consistency": "mintaka_self_consistency.json",
     "self_reflection": "mintaka_self_reflection.json",
+    "pairwise_assistive": "mintaka_pairwise_assistive.json",
+    "pairwise_incremental": "mintaka_pairwise_incremental.json",
+    "pairwise_model_generated": "mintaka_pairwise_model_generated.json",
 }
 
 DEFAULT_COMBINED_FILENAME = "mintaka_baselines_full.jsonl"
@@ -48,6 +61,9 @@ DEFAULT_SELF_CONSISTENCY_TEMPERATURE = 0.7
 
 DEFAULT_IC_IDK_K = 15
 DEFAULT_IC_IDK_D = 4
+DEFAULT_PAIRWISE_TEMPERATURE = 0.0
+DEFAULT_PAIRWISE_TOP_P = 0.95
+DEFAULT_PAIRWISE_TOP_K = 1
 
 
 def ensure_baseline_dir(model_slug: str) -> Path:
@@ -66,6 +82,9 @@ __all__: Sequence[str] = [
     "DEFAULT_DATASET_PATH",
     "DEFAULT_IC_IDK_D",
     "DEFAULT_IC_IDK_K",
+    "DEFAULT_PAIRWISE_TEMPERATURE",
+    "DEFAULT_PAIRWISE_TOP_K",
+    "DEFAULT_PAIRWISE_TOP_P",
     "DEFAULT_SELF_CONSISTENCY_MIN_VOTES",
     "DEFAULT_SELF_CONSISTENCY_SAMPLES",
     "DEFAULT_SELF_CONSISTENCY_TEMPERATURE",
@@ -75,6 +94,8 @@ __all__: Sequence[str] = [
     "DEFAULT_TOP_K",
     "DEFAULT_TOP_P",
     "GENERATION_RESULTS_ROOT",
+    "PAIRWISE_BASELINES",
+    "PAIRWISE_TARGET_REGIMES",
     "REFERENCE_DATE",
     "REPO_ROOT",
     "ensure_baseline_dir",

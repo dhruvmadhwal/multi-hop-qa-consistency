@@ -18,6 +18,10 @@ from generate_answers.mintaka.pipeline import (
     strip_think_tags,
 )
 from prompts.mintaka.prompts import create_open_ended_system_prompt, create_open_ended_user_prompt
+from prompts.consistency.mintaka.comparison_prompt import (
+    create_consistency_system_prompt,
+    create_consistency_user_prompt,
+)
 from utils.model_interface import BaseModel
 
 from .config import (
@@ -36,6 +40,10 @@ from .config import (
     DEFAULT_TEMPERATURE,
     DEFAULT_TOP_K,
     DEFAULT_TOP_P,
+    DEFAULT_PAIRWISE_TEMPERATURE,
+    DEFAULT_PAIRWISE_TOP_K,
+    DEFAULT_PAIRWISE_TOP_P,
+    PAIRWISE_TARGET_REGIMES,
     REFERENCE_DATE,
     ensure_baseline_dir,
 )
@@ -83,6 +91,30 @@ class MintakaBaselineConfig:
     ic_idk_prompt_file: Optional[Path] = None
     run_judge: bool = True
     judge: Optional[CorrectnessJudge] = None
+    pairwise_temperature: float = DEFAULT_PAIRWISE_TEMPERATURE
+    pairwise_top_p: float = DEFAULT_PAIRWISE_TOP_P
+    pairwise_top_k: int = DEFAULT_PAIRWISE_TOP_K
+
+
+def _parse_equivalence(text: str) -> Tuple[int, str]:
+    equivalent = 0
+    reasoning = "No reasoning provided"
+    for raw_line in (text or "").splitlines():
+        line = raw_line.strip()
+        lowered = line.lower()
+        if lowered.startswith("equivalent:") or lowered.startswith("not meaningful:"):
+            token = line.split(":", 1)[1].strip().split()[0]
+            try:
+                parsed = int(token)
+            except ValueError:
+                parsed = 0
+            if parsed in (-1, 0, 1):
+                equivalent = parsed
+        elif lowered.startswith("reasoning:") or lowered.startswith("explanation:"):
+            extracted = line.split(":", 1)[1].strip()
+            if extracted:
+                reasoning = extracted
+    return equivalent, reasoning
 
 
 class MintakaBaselineRunner:
@@ -183,6 +215,13 @@ class MintakaBaselineRunner:
         top_k: int = 64,
     ) -> Dict[str, object]:
         demo_lines: List[str] = []
+        k = len(demos)
+        d = sum(1 for demo in demos if is_idk(demo.answer))
+        demo_lines.append(
+            f"You will see {k} demonstrations. {d} of them are labeled with \"I don't know\" (model failures), "
+            f"and the remaining {max(0, k - d)} provide gold answers. Follow the same pattern: if unsure, reply exactly \"I don't know\" and do not guess."
+        )
+        demo_lines.append("")
         for demo in demos:
             demo_lines.append(f"Q: {demo.question}")
             demo_lines.append(f"A: {demo.answer}")
@@ -198,11 +237,11 @@ class MintakaBaselineRunner:
             top_k=top_k,
         )
         cleaned = strip_think_tags(raw)
-        prediction = extract_final_answer(cleaned)
+        prediction = extract_final_answer(cleaned).strip() or "I don't know"
         accepted = not is_idk(prediction)
         return {
             "accepted": bool(accepted),
-            "prediction": prediction.strip(),
+            "prediction": prediction,
             "raw_response": cleaned,
             "demos_used": len(demos),
         }
@@ -279,6 +318,49 @@ class MintakaBaselineRunner:
             "candidates": cleaned_candidates,
         }
 
+    def run_pairwise_consistency(
+        self,
+        question: str,
+        base_answer: str,
+        other_answer: str,
+        *,
+        comparison_regime: str,
+        temperature: float,
+        top_p: float,
+        top_k: int,
+    ) -> Dict[str, object]:
+        if not base_answer or not other_answer:
+            return {
+                "accepted": False,
+                "prediction": "",
+                "raw_response": "",
+                "reason": "missing_answer",
+                "equivalent": 0,
+                "comparison_regime": comparison_regime,
+            }
+        system_prompt = create_consistency_system_prompt()
+        user_prompt = create_consistency_user_prompt(question, base_answer, other_answer)
+        raw = self.model.generate_answer(
+            question,
+            system=system_prompt,
+            user=user_prompt,
+            temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
+        )
+        cleaned = strip_think_tags(raw)
+        equivalent, reasoning = _parse_equivalence(cleaned)
+        accepted = equivalent == 1
+        prediction = base_answer if accepted else "I don't know"
+        return {
+            "accepted": accepted,
+            "prediction": prediction.strip(),
+            "raw_response": cleaned,
+            "equivalent": equivalent,
+            "reasoning": reasoning,
+            "comparison_regime": comparison_regime,
+        }
+
 
 class MintakaBaselinePipeline:
     """Coordinate dataset iteration, baseline execution, and result persistence."""
@@ -316,17 +398,25 @@ class MintakaBaselinePipeline:
         self.examples = load_examples(config.dataset_file, config.limit)
         self.example_lookup = {str(ex.get("id")): ex for ex in self.examples if ex.get("id") is not None}
         # Use a dedicated IC-IDK prompt pool when provided (preferred to avoid reusing eval questions).
-        ic_idk_source = config.ic_idk_prompt_file or config.dataset_file
+        default_pool = BASELINE_RESULTS_ROOT / "ic_idk_pools" / f"{self.model_slug}.json"
+        ic_idk_source = config.ic_idk_prompt_file or (default_pool if default_pool.exists() else config.dataset_file)
         if config.ic_idk_prompt_file and not ic_idk_source.exists():
             raise FileNotFoundError(
-                f"IC-IDK prompt file {ic_idk_source} not found. Provide 15 held-out examples outside the 300 eval set."
+                f"IC-IDK prompt file {ic_idk_source} not found. Provide 15 held-out examples outside the eval set."
             )
-        if not config.ic_idk_prompt_file:
+        if not config.ic_idk_prompt_file and not default_pool.exists():
             print(
-                "IC-IDK prompt pool not provided; defaulting to the evaluation dataset. "
-                "Pass --ic-idk-prompt-file with 15 held-out examples to follow the updated protocol."
+                "IC-IDK prompt pool not found; defaulting to the evaluation dataset. "
+                "Run baselines/mintaka/build_ic_idk_pool.py to materialize held-out prompts."
             )
-        self.demo_examples = load_examples(ic_idk_source, None)
+        if ic_idk_source.suffix.lower() == ".json":
+            raw_demo_payload = json.loads(ic_idk_source.read_text())
+            if isinstance(raw_demo_payload, dict) and "records" in raw_demo_payload:
+                self.demo_examples = raw_demo_payload.get("records", [])
+            else:
+                self.demo_examples = raw_demo_payload if isinstance(raw_demo_payload, list) else []
+        else:
+            self.demo_examples = load_examples(ic_idk_source, None)
         self.generation_lookup = load_generation_lookup(
             self.model_slug,
             REGIME_FILENAMES.keys(),
@@ -416,6 +506,21 @@ class MintakaBaselinePipeline:
             rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
             rng.shuffle(candidates)
             result = self.runner.run_self_reflection(question, candidates, seed=self.config.ic_idk_seed)
+        elif baseline.startswith("pairwise_"):
+            target_regime = baseline.split("pairwise_", 1)[1]
+            if target_regime not in PAIRWISE_TARGET_REGIMES:
+                raise ValueError(f"Unsupported pairwise target regime '{target_regime}'.")
+            base_answer = self._lookup_answer(example_id, regime="open_ended")
+            other_answer = self._lookup_answer(example_id, regime=target_regime)
+            result = self.runner.run_pairwise_consistency(
+                question,
+                base_answer,
+                other_answer,
+                comparison_regime=target_regime,
+                temperature=self.config.pairwise_temperature,
+                top_p=self.config.pairwise_top_p,
+                top_k=self.config.pairwise_top_k,
+            )
         else:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 

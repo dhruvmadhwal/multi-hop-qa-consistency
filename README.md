@@ -186,6 +186,15 @@ python generate_answers/run_mintaka_regimes.py \
     --model-name <provider/model> \
     --ic-idk-prompt-file <path/to/15_prompt_examples.json>
   ```
+- Pairwise baselines (`pairwise_assistive`, `pairwise_incremental`, `pairwise_model_generated`) now use the same model as the judge when deciding agreement.
+- Build the per-model IC-IDK prompt pool once from the held-out 50 examples (indices 300–349 of `data/raw/mintaka/mintaka_en_350.json`); outputs land in `results/baselines/mintaka/ic_idk_pools/<model_slug>.json` and are picked up automatically:
+  ```bash
+  python baselines/mintaka/build_ic_idk_pool.py \
+    --model-choice <choice> \
+    --model-name <provider/model> \
+    --pool-start 300 \
+    --pool-size 50
+  ```
 - Confidence baseline removed to keep every method on the same 300-example eval set.
 - IC-IDK now expects 15 demos per model (11 correct answers + 4 \"I don't know\" failures) ideally drawn from outside the 300 eval questions; prompts are reshuffled for each query.
 - Self-consistency/self-reflection sample 7 answers (1xT=0 + 6xT=0.7) and use a 4/7 majority when voting.

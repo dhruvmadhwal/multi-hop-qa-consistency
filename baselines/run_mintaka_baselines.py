@@ -22,6 +22,9 @@ from baselines.mintaka.config import (
     DEFAULT_SELF_CONSISTENCY_TEMPERATURE,
     DEFAULT_SELF_CONSISTENCY_ZERO_SAMPLES,
     DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE,
+    DEFAULT_PAIRWISE_TEMPERATURE,
+    DEFAULT_PAIRWISE_TOP_P,
+    DEFAULT_PAIRWISE_TOP_K,
     ensure_baseline_dir,
 )
 from baselines.mintaka.pipeline import MintakaBaselineConfig, MintakaBaselinePipeline
@@ -104,6 +107,24 @@ def parse_args() -> argparse.Namespace:
             f"(default: {DEFAULT_SELF_CONSISTENCY_ZERO_TEMPERATURE})."
         ),
     )
+    parser.add_argument(
+        "--pairwise-temperature",
+        type=float,
+        default=DEFAULT_PAIRWISE_TEMPERATURE,
+        help=f"Temperature for pairwise consistency judging (default: {DEFAULT_PAIRWISE_TEMPERATURE}).",
+    )
+    parser.add_argument(
+        "--pairwise-top-p",
+        type=float,
+        default=DEFAULT_PAIRWISE_TOP_P,
+        help=f"Top-p for pairwise consistency judging (default: {DEFAULT_PAIRWISE_TOP_P}).",
+    )
+    parser.add_argument(
+        "--pairwise-top-k",
+        type=int,
+        default=DEFAULT_PAIRWISE_TOP_K,
+        help=f"Top-k for pairwise consistency judging (default: {DEFAULT_PAIRWISE_TOP_K}).",
+    )
     return parser.parse_args()
 
 
@@ -152,6 +173,9 @@ def main() -> None:
             ic_idk_d=args.ic_idk_d,
             ic_idk_prompt_file=args.ic_idk_prompt_file,
             run_judge=not args.skip_judge,
+            pairwise_temperature=args.pairwise_temperature,
+            pairwise_top_p=args.pairwise_top_p,
+            pairwise_top_k=args.pairwise_top_k,
         )
         pipeline = MintakaBaselinePipeline(config)
         new_records = pipeline.run()
