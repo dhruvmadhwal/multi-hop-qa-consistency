@@ -201,39 +201,57 @@ def build_ic_idk_demos(
 
 
 def compute_metrics(records: Sequence[dict]) -> Dict[str, float]:
-    """Compute coverage + detection metrics given per-example records."""
+    """Compute coverage + paper-style detection metrics.
+
+    Paper framing: we want to detect incorrect claims. Treat a rejection
+    (accepted == False) of an incorrect answer as a true positive (TP).
+    Accepting an incorrect answer is a false negative (FN).
+    Rejecting a correct answer is a false positive (FP).
+    Accepting a correct answer is a true negative (TN).
+    """
     total = len(records)
     if total == 0:
         return {
             "total": 0,
             "coverage": 0.0,
-            "accuracy_at_coverage": 0.0,
             "overall_accuracy": 0.0,
+            "accuracy_at_coverage": 0.0,
             "precision": 0.0,
             "recall": 0.0,
             "f1": 0.0,
         }
 
-    accepted = [r for r in records if r.get("accepted")]
-    accepted_correct = [r for r in accepted if r.get("correct") == 1]
-    rejected_correct = [r for r in records if (not r.get("accepted")) and r.get("correct") == 1]
+    # Confusion matrix under detection framing (incorrect = positive)
+    tp = fp = tn = fn = 0
+    for r in records:
+        accepted = bool(r.get("accepted"))
+        try:
+            correct = int(r.get("correct"))
+        except Exception:
+            correct = 0
+        is_correct = correct == 1
+        if not accepted and not is_correct:
+            tp += 1  # rejected an incorrect claim
+        elif not accepted and is_correct:
+            fp += 1  # rejected a correct claim
+        elif accepted and not is_correct:
+            fn += 1  # accepted an incorrect claim
+        elif accepted and is_correct:
+            tn += 1  # accepted a correct claim
 
-    coverage = len(accepted) / total if total else 0.0
-    acc_at_cov = len(accepted_correct) / len(accepted) if accepted else 0.0
-    overall_acc = len(accepted_correct) / total
-
-    tp = len(accepted_correct)
-    fp = len(accepted) - tp
-    fn = len(rejected_correct)
+    coverage = (tn + fn) / total  # answers produced / total
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
+    overall_acc = (tp + tn) / total
+    # Accuracy conditional on answering is not meaningful in this framing; set to detection precision.
+    acc_at_cov = precision
 
     return {
         "total": total,
         "coverage": round(coverage, 4),
-        "accuracy_at_coverage": round(acc_at_cov, 4),
         "overall_accuracy": round(overall_acc, 4),
+        "accuracy_at_coverage": round(acc_at_cov, 4),
         "precision": round(precision, 4),
         "recall": round(recall, 4),
         "f1": round(f1, 4),

@@ -179,25 +179,19 @@ python generate_answers/run_mintaka_regimes.py \
 
 ### Mintaka baselines
 
-- Run AYS, IDK, IC-IDK, self-consistency, and self-reflection with held-out IC-IDK prompts:
+- Run AYS, IDK, IC-IDK, self-consistency, self-reflection, and pairwise detectors (assistive/sequential/model-generated vs. open-ended):
   ```bash
-  python baselines/run_mintaka_baselines.py \
-    --model-choice <choice> \
-    --model-name <provider/model> \
-    --ic-idk-prompt-file <path/to/15_prompt_examples.json>
+  python baselines/run_mintaka_baselines.py     --model-choice <choice>     --model-name <provider/model>     --no-launch-vllm-server --vllm-base-url http://<host>:<port>/v1   # omit for Vertex Gemini
   ```
-- Pairwise baselines (`pairwise_assistive`, `pairwise_incremental`, `pairwise_model_generated`) now use the same model as the judge when deciding agreement.
-- Build the per-model IC-IDK prompt pool once from the held-out 50 examples (indices 300–349 of `data/raw/mintaka/mintaka_en_350.json`); outputs land in `results/baselines/mintaka/ic_idk_pools/<model_slug>.json` and are picked up automatically:
+- IC-IDK demo pools auto-build per model if missing (generation model + Gemini judge) into `results/baselines/mintaka/ic_idk_pools/<model_slug>.json`, using `data/raw/mintaka/mintaka_en_350.json` (start=0, size=300 by default). Manual build:
   ```bash
-  python baselines/mintaka/build_ic_idk_pool.py \
-    --model-choice <choice> \
-    --model-name <provider/model> \
-    --pool-start 300 \
-    --pool-size 50
+  python baselines/mintaka/build_ic_idk_pool.py     --model-choice <choice>     --model-name <provider/model>     --pool-start 0     --pool-size 300     --pool-output results/baselines/mintaka/ic_idk_pools/<model_slug>.json
   ```
-- Confidence baseline removed to keep every method on the same 300-example eval set.
-- IC-IDK now expects 15 demos per model (11 correct answers + 4 \"I don't know\" failures) ideally drawn from outside the 300 eval questions; prompts are reshuffled for each query.
-- Self-consistency/self-reflection sample 7 answers (1xT=0 + 6xT=0.7) and use a 4/7 majority when voting.
+- IC-IDK prompts: 15 demos (11 gold QA + 4 explicit "I don't know" failures), shuffled; model must answer or say "I don't know."
+- Self-consistency: 7 samples (1×T=0, 6×T=0.7); the same model aggregates and must say "I don't know" if no 4/7 majority.
+- Self-reflection: same model picks one answer from the four regimes; candidates shuffled, sources hidden; may return "I don't know" if none look correct.
+- Pairwise: same model judges equivalence vs. open-ended; outputs agreed answer or "I don't know."
+- Correctness judging for baselines uses Gemini 2.5 Flash by default (`CORRECTNESS_MODEL_NAME`), returning JSON with only `{ "correct": -1/0/1 }`.
 
 Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
 
