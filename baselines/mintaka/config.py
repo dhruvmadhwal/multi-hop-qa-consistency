@@ -24,7 +24,6 @@ BASELINES: Tuple[str, ...] = (
     "idk",
     "ic_idk",
     "self_consistency",
-    "self_reflection",
     *PAIRWISE_BASELINES,
 )
 
@@ -36,7 +35,6 @@ BASELINE_FILENAMES: Dict[str, str] = {
     "idk": "mintaka_idk.json",
     "ic_idk": "mintaka_ic_idk.json",
     "self_consistency": "mintaka_self_consistency.json",
-    "self_reflection": "mintaka_self_reflection.json",
     "pairwise_assistive": "mintaka_pairwise_assistive.json",
     "pairwise_incremental": "mintaka_pairwise_incremental.json",
     "pairwise_model_generated": "mintaka_pairwise_model_generated.json",

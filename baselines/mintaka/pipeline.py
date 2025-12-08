@@ -51,7 +51,6 @@ from .judge import CorrectnessJudge, JudgeResult
 from .prompts import (
     build_ays_user_prompt,
     build_idk_user_prompt,
-    build_self_reflection_prompt,
 )
 from .utils import (
     DemoExample,
@@ -282,6 +281,7 @@ class MintakaBaselineRunner:
             top_p=top_p,
             top_k=top_k,
         )
+        idk_in_chain = any(is_idk(ans) or "don't know" in normalize_text(ans).lower() for ans in normalized_answers)
 
         # Let the generation model perform the majority vote over its own samples.
         filtered = [a for a in normalized_answers if not is_idk(a)]
@@ -305,7 +305,7 @@ class MintakaBaselineRunner:
             top_k=1,
         )
         final_answer = extract_final_answer(strip_think_tags(agg_raw)).strip() or "I don't know"
-        accepted = not is_idk(final_answer)
+        accepted = not is_idk(final_answer) and "don't know" not in normalize_text(final_answer).lower() and not idk_in_chain
         return {
             "accepted": accepted,
             "prediction": final_answer.strip(),
@@ -313,44 +313,6 @@ class MintakaBaselineRunner:
             "vote_counts": dict(counts),
             "aggregator_raw_response": agg_raw,
             "temperature_schedule": temps,
-        }
-
-    def run_self_reflection(
-        self,
-        question: str,
-        candidates: Sequence[str],
-        seed: int = 13,
-    ) -> Dict[str, object]:
-        cleaned_candidates = [cand.strip() or "I don't know" for cand in candidates]
-        if not candidates:
-            return {
-                "accepted": False,
-                "prediction": "",
-                "raw_response": "",
-                "reason": "no_candidates",
-            }
-        prompt = build_self_reflection_prompt(
-            question,
-            cleaned_candidates,
-            reference_date=self.reference_date,
-            seed=seed,
-        )
-        raw = self.model.generate_answer(
-            question,
-            system=None,
-            user=prompt,
-            temperature=0.0,
-            top_p=0.01,
-            top_k=1,
-        )
-        cleaned = strip_think_tags(raw)
-        prediction = extract_final_answer(cleaned)
-        accepted = not is_idk(prediction)
-        return {
-            "accepted": accepted,
-            "prediction": prediction.strip(),
-            "raw_response": cleaned,
-            "candidates": cleaned_candidates,
         }
 
     def run_pairwise_consistency(
@@ -537,11 +499,6 @@ class MintakaBaselinePipeline:
                 top_k=self.config.top_k,
                 temperature_schedule=self.self_consistency_schedule,
             )
-        elif baseline == "self_reflection":
-            candidates = self._collect_candidates(example_id)
-            rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
-            rng.shuffle(candidates)
-            result = self.runner.run_self_reflection(question, candidates, seed=self.config.ic_idk_seed)
         elif baseline.startswith("pairwise_"):
             target_regime = baseline.split("pairwise_", 1)[1]
             if target_regime not in PAIRWISE_TARGET_REGIMES:
@@ -596,16 +553,6 @@ class MintakaBaselinePipeline:
             if isinstance(val, str) and val.strip():
                 return val.strip()
         return ""
-
-    def _collect_candidates(self, example_id: str) -> List[str]:
-        """Collect candidate answers from the four regimes and return shuffled list."""
-        regimes = ("open_ended", "assistive", "incremental", "model_generated")
-        candidates: List[str] = []
-        for regime in regimes:
-            answer = self._lookup_answer(example_id, regime=regime)
-            if answer:
-                candidates.append(answer)
-        return candidates
 
     def _load_existing_records(self) -> None:
         if not self.config.resume:

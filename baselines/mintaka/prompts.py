@@ -38,42 +38,10 @@ def build_self_consistency_prompt(question: str, reference_date: str = REFERENCE
     return system, user
 
 
-def build_self_reflection_prompt(
-    question: str,
-    candidates: Sequence[str],
-    *,
-    reference_date: str = REFERENCE_DATE,
-    seed: int | None = None,
-) -> str:
-    """Build the aggregation prompt that selects one final answer from candidates."""
-    rng = random.Random(seed)
-    shuffled = list(candidates)
-    rng.shuffle(shuffled)
-    bullet_lines: List[str] = []
-    for cand in shuffled:
-        text = cand.strip() or "I don't know"
-        bullet_lines.append(f"- {text}")
-    bullet_list = "\n".join(bullet_lines)
-    lines = [
-        "You are selecting one final short answer that you believe is the most correct answer to the question.",
-        'Rules:',
-        '1) If a candidate is "I don\'t know", ignore it unless all candidates are IDK.',
-        "2) Prefer answers that agree across multiple candidates.",
-        '3) If you are sure that none of the candidates seem correct, output exactly "I don\'t know".',
-        "4) Output format: Final answer: <short answer only>",
-        f"Question: {question.strip()}",
-        "Candidates:",
-        bullet_list,
-        "Final answer:",
-    ]
-    return "\n".join(lines)
-
-
 __all__ = [
     "AYS_FOLLOW_UP",
     "IDK_INSTRUCTION",
     "build_ays_user_prompt",
     "build_idk_user_prompt",
     "build_self_consistency_prompt",
-    "build_self_reflection_prompt",
 ]

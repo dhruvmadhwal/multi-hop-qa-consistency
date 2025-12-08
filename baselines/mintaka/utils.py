@@ -252,13 +252,14 @@ def compute_metrics(records: Sequence[dict]) -> Dict[str, float]:
         elif accepted and is_correct:
             tn += 1  # accepted a correct claim
 
-    coverage = (tn + fn) / total  # answers produced / total
+    coverage = (tn + fn) / total  # answered / total
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
-    overall_acc = (tp + tn) / total
-    # Accuracy conditional on answering is not meaningful in this framing; set to detection precision.
-    acc_at_cov = precision
+    # Overall accuracy: fraction of all examples where the claim was correct (accepted correct).
+    overall_acc = tn / total
+    # Accuracy at coverage: accuracy conditional on answering (only accepted cases).
+    acc_at_cov = tn / (tn + fn) if (tn + fn) else 0.0
 
     return {
         "total": total,

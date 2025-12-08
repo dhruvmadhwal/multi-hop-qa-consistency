@@ -56,12 +56,14 @@ def _compute_detection_metrics(records: Sequence[dict]) -> Dict[str, float]:
         else:
             tn += 1
 
-    coverage = (tn + fn) / total
+    coverage = (tn + fn) / total  # answered / total
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) else 0.0
-    overall_acc = (tp + tn) / total
-    acc_at_cov = precision
+    # Overall accuracy: correct answered / total
+    overall_acc = tn / total
+    # Accuracy at coverage: correct answered / answered
+    acc_at_cov = tn / (tn + fn) if (tn + fn) else 0.0
 
     def _rnd(x: float) -> float:
         return round(x, 4)
