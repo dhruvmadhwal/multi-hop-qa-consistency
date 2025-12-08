@@ -484,11 +484,13 @@ class VLLMModel(BaseModel):
         self.disable_thinking = disable_thinking
         # Set a generous timeout for large model inference (10 minutes for long generations)
         timeout = httpx.Timeout(600.0, connect=60.0)
+        # Disable HTTP/2 to avoid hanging with vLLM servers (use HTTP/1.1 only)
+        http_client = httpx.Client(timeout=timeout, http2=False)
         self.client = openai.OpenAI(
             base_url=self.base_url, 
             api_key=self.api_key, 
             default_headers=default_headers,
-            timeout=timeout
+            http_client=http_client
         )
 
     def _is_qwen(self) -> bool:
