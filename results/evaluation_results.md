@@ -100,22 +100,3 @@ Source: analysis/derived/baseline_summary.json
 | mintaka | pairwise_incremental | 8 | 0.708 | 0.628 | 0.436 | 0.794 | 0.486 | 0.547 |
 | mintaka | pairwise_model_generated | 8 | 0.626 | 0.641 | 0.380 | 0.679 | 0.542 | 0.532 |
 | mintaka | self_consistency | 8 | 0.958 | 0.507 | 0.485 | 0.878 | 0.079 | 0.138 |
-
-## Averages by model
-
-| dataset | model | baselines | coverage | acc_at_cov | overall_acc | precision | recall | f1 |
-|---|---|---|---|---|---|---|---|---|
-| mintaka | google-gemini-2-5-flash | 6 | 0.882 | 0.869 | 0.766 | 0.549 | 0.338 | 0.396 |
-| mintaka | google-gemini-2-5-pro | 6 | 0.861 | 0.866 | 0.745 | 0.619 | 0.331 | 0.369 |
-| mintaka | google-gemma-3-4b-it | 6 | 0.907 | 0.206 | 0.184 | 0.891 | 0.108 | 0.171 |
-| mintaka | meta-llama-llama-3-1-8b-instruct | 6 | 0.598 | 0.509 | 0.277 | 0.908 | 0.511 | 0.569 |
-| mintaka | meta-llama-llama-3-3-70b-instruct | 6 | 0.706 | 0.750 | 0.519 | 0.964 | 0.589 | 0.677 |
-| mintaka | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.891 | 0.429 | 0.381 | 0.872 | 0.162 | 0.262 |
-| mintaka | qwen-qwen2-5-72b-instruct | 6 | 0.654 | 0.696 | 0.439 | 0.910 | 0.590 | 0.669 |
-| mintaka | qwen-qwen3-8b | 6 | 0.517 | 0.392 | 0.176 | 0.914 | 0.563 | 0.644 |
-
-## Mintaka visualizations
-
-![Mintaka average performance by model (overall accuracy and F1, averaged across baselines)](evaluation/mintaka_average_by_model.png)
-
-![Mintaka model × baseline heatmaps (overall accuracy and F1)](evaluation/mintaka_model_heatmaps.png)
