@@ -62,7 +62,20 @@ def extract_final_answer(text: str) -> str:
         # Stop at the next line break to avoid grabbing explanations.
         candidate = candidate.splitlines()[0].strip()
         return candidate
-    # Fall back to the first non-empty line.
+    # Look for a leading "answer:" label; if empty, keep scanning subsequent lines.
+    for raw_line in cleaned.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        label_match = re.match(r"(?i)^(?:final\s*answer|answer|ans)\s*[:：]\s*(.+)$", line)
+        if label_match:
+            candidate = label_match.group(1).strip()
+            if candidate:
+                return candidate
+            # If the label is empty (e.g., 'answer:' on its own), keep scanning for the next content line.
+            continue
+        # Fall back to the first non-empty, non-label line.
+        return line
     for raw_line in cleaned.splitlines():
         line = raw_line.strip()
         if line:

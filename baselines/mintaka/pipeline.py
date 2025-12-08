@@ -252,7 +252,10 @@ class MintakaBaselineRunner:
         elapsed = time.time() - start_time
         print(f"  [IC-IDK] Model responded in {elapsed:.2f}s")
         cleaned = strip_think_tags(raw)
-        prediction = extract_final_answer(cleaned).strip() or "I don't know"
+        # Mirror open-ended correctness extraction: take the parsed answer if present,
+        # otherwise fall back to the cleaned text.
+        parsed = parse_open_ended_response(cleaned)
+        prediction = (parsed or extract_final_answer(cleaned) or cleaned).strip() or "I don't know"
         accepted = not is_idk(prediction)
         return {
             "accepted": bool(accepted),
