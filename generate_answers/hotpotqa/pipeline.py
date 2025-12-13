@@ -251,7 +251,7 @@ def split_multi_answers(answer_text: str) -> List[str]:
         return [answer_text.strip()]
     parts = [part.strip() for part in answer_text.split(";") if part.strip()]
     if len(parts) > 12:
-        raise ValueError(f"Too many answers found ({len(parts)}). Limit is 12.")
+        parts = parts[:12]  # truncate instead of erroring
     return parts or [answer_text.strip()]
 
 

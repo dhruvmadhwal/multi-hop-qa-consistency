@@ -184,6 +184,14 @@ def run_correctness_eval(
 
         except Exception as exc:
             print(f"  ERROR evaluating {example_id}: {exc}")
+            results[example_id] = {
+                "correct": 0,
+                "reasoning": f"API error: {exc}",
+            }
+            evaluated_now += 1
+            if (evaluated_before + evaluated_now) % SAVE_EVERY == 0:
+                print(f"💾 Checkpoint after {evaluated_before + evaluated_now} evaluations")
+                save_results(output_path, results)
             continue
 
         correct_raw = parsed.get("correct", 0)

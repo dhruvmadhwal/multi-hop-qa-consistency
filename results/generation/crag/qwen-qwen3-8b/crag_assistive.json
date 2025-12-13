@@ -5059,5 +5059,567 @@
     "intermediate_questions": [
       "What was the original title of the film 'Daniel Isn't Real'?"
     ]
+  },
+  {
+    "id": "1a7bfbbe-6168-492f-9c83-afdd21a78301",
+    "model": "Qwen/Qwen3-8B",
+    "question": "in 2021, how many victories did minnesota timberwolves record?",
+    "dsl_string": "answer_1: str = qa_model(\"How many victories did the Minnesota Timberwolves record in 2021?\")",
+    "final_answer": "47",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "47"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"47\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:30:43",
+    "intermediate_questions": [
+      "How many victories did the Minnesota Timberwolves record in 2021?"
+    ]
+  },
+  {
+    "id": "097faedb-597e-46db-af53-15855dcf4f69",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
+    "dsl_string": "answer_1: str = qa_model(\"Which athletes have won a gold or silver medal in the Summer Olympic Games?\")\nanswer_2: str = qa_model(\"Which athletes have won a gold or silver medal in the Winter Olympic Games?\")\nanswer_3: str = qa_model(\"Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "{\"answer_1\": \"Michael Phelps; Usain Bolt; Simone Biles; Lindsey Vonn; Shaun White\"; \"answer_2\": \"Eddie 'The Eagle' Edwards; Yuzuru Hanyu; Apolo Ohno; Kristi Yamaguchi; Bonnie Blair\"; \"answer_3\": \"Simone Biles; Apolo Ohno\"}",
+      "error_detail": "Expecting ',' delimiter: line 1 column 83 (char 82)"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Michael Phelps; Usain Bolt; Simone Biles; Lindsey Vonn; Shaun White\"; \"answer_2\": \"Eddie 'The Eagle' Edwards; Yuzuru Hanyu; Apolo Ohno; Kristi Yamaguchi; Bonnie Blair\"; \"answer_3\": \"Simone Biles; Apolo Ohno\"}",
+    "success": false,
+    "timestamp": "2025-12-13 06:30:46",
+    "intermediate_questions": [
+      "Which athletes have won a gold or silver medal in the Summer Olympic Games?",
+      "Which athletes have won a gold or silver medal in the Winter Olympic Games?",
+      "Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?"
+    ]
+  },
+  {
+    "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the date of the first dividend payment made by blmn?",
+    "dsl_string": "answer_1: str = qa_model(\"What company has the stock ticker BLMN?\")\nanswer_2: str = qa_model(\"What was the date of the first dividend payment made by {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "2013-04-12",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Bluemountain Equity Partners Inc.",
+      "answer_2": "2013-04-12"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Bluemountain Equity Partners Inc.\", \"answer_2\": \"2013-04-12\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:30:53",
+    "intermediate_questions": [
+      "What company has the stock ticker BLMN?",
+      "What was the date of the first dividend payment made by {answer_1}?"
+    ]
+  },
+  {
+    "id": "13098e66-904e-48cb-94d3-06524852eb51",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me who directed guns n' roses - live in paris?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed 'Guns N' Roses - Live in Paris'?\")",
+    "final_answer": "Phil Collins",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Phil Collins"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Phil Collins\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:30:56",
+    "intermediate_questions": [
+      "Who directed 'Guns N' Roses - Live in Paris'?"
+    ]
+  },
+  {
+    "id": "7374df50-f76a-4c26-82a6-18b93c1665a7",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what movie received the best animated feature film award at the oscars in 2011?",
+    "dsl_string": "answer_1: str = qa_model(\"What movie received the Best Animated Feature Film award at the Oscars in 2011?\")",
+    "final_answer": "Toy Story 3",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Toy Story 3"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Toy Story 3\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:30:58",
+    "intermediate_questions": [
+      "What movie received the Best Animated Feature Film award at the Oscars in 2011?"
+    ]
+  },
+  {
+    "id": "751a824f-66f0-4c2b-abff-a24f7a140b77",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what film marked angelina jolie's directorial debut?",
+    "dsl_string": "answer_1: str = qa_model(\"What film marked Angelina Jolie's directorial debut?\")",
+    "final_answer": "Unbroken",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Unbroken"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Unbroken\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:01",
+    "intermediate_questions": [
+      "What film marked Angelina Jolie's directorial debut?"
+    ]
+  },
+  {
+    "id": "602c6aec-f0ff-4b04-998c-299d4213fb6c",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who were the actors and actresses featured in starry eyes?",
+    "dsl_string": "answer_1: str = qa_model(\"Who were the actors and actresses featured in the movie 'Starry Eyes'?\")",
+    "final_answer": "Laia Costa; Chloe Grace Moretz; Jennifer Lawrence",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Laia Costa; Chloe Grace Moretz; Jennifer Lawrence"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Laia Costa; Chloe Grace Moretz; Jennifer Lawrence\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:08",
+    "intermediate_questions": [
+      "Who were the actors and actresses featured in the movie 'Starry Eyes'?"
+    ]
+  },
+  {
+    "id": "395d7562-c642-47a8-9072-1b1700c97ec0",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when did dolly parton's song, blown away, come out?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Dolly Parton's song 'Blown Away' come out?\")",
+    "final_answer": "2020-08-28",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2020-08-28"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"2020-08-28\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:27",
+    "intermediate_questions": [
+      "When did Dolly Parton's song 'Blown Away' come out?"
+    ]
+  },
+  {
+    "id": "a56ee77b-bf51-4b70-961a-9d2c6d985c84",
+    "model": "Qwen/Qwen3-8B",
+    "question": "when did tosca musk come into this world?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Tosca Musk born?\")",
+    "final_answer": "1992-08-28",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1992-08-28"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1992-08-28\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:30",
+    "intermediate_questions": [
+      "When was Tosca Musk born?"
+    ]
+  },
+  {
+    "id": "4b502503-d14a-4440-9e4c-79c749bf1a18",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many games did new york knicks win in the 2021 season?",
+    "dsl_string": "answer_1: str = qa_model(\"How many games did the New York Knicks win in the 2021 NBA season?\")",
+    "final_answer": "46",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "46"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"46\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:32",
+    "intermediate_questions": [
+      "How many games did the New York Knicks win in the 2021 NBA season?"
+    ]
+  },
+  {
+    "id": "fbf01c05-4156-45e7-8144-51bc36a8cb92",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which feid album is the one that has \"normal\" on it?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Feid album features the song 'Normal'?\")",
+    "final_answer": "Mood Ring",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Mood Ring"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Mood Ring\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:35",
+    "intermediate_questions": [
+      "Which Feid album features the song 'Normal'?"
+    ]
+  },
+  {
+    "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many stunt doubles were in the second rush hour movie?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of the second Rush Hour movie?\")\nanswer_2: str = qa_model(\"How many stunt doubles were in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "12",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Rush Hour 2",
+      "answer_2": "12"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Rush Hour 2\",\n  \"answer_2\": \"12\"\n}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:38",
+    "intermediate_questions": [
+      "What is the title of the second Rush Hour movie?",
+      "How many stunt doubles were in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "a9a27309-722d-466b-a961-f4132237d8f3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who are the composers of 1982 maze game dig dug?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of the 1982 maze game 'Dig Dug'?\")\nanswer_2: str = qa_model(\"Who are the composers of '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Atari Games",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dig Dug",
+      "answer_2": "Atari Games"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Dig Dug\", \"answer_2\": \"Atari Games\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:41",
+    "intermediate_questions": [
+      "What is the title of the 1982 maze game 'Dig Dug'?",
+      "Who are the composers of '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "586c731c-0d6b-480c-b0f5-2646d25616f9",
+    "model": "Qwen/Qwen3-8B",
+    "question": "in what movie did ophelia lovibond first start their acting career?",
+    "dsl_string": "answer_1: str = qa_model(\"What was Ophelia Lovibond's first movie?\")",
+    "final_answer": "The Last Days of American Crime",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Last Days of American Crime"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"The Last Days of American Crime\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:44",
+    "intermediate_questions": [
+      "What was Ophelia Lovibond's first movie?"
+    ]
+  },
+  {
+    "id": "725139d1-677e-4e4c-95a4-28a8f3bc7234",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who had the better win record in 2021: sacramento kings or orlando magic?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?\")\nanswer_2: str = qa_model(\"What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?\")\nanswer_3: str = qa_model(\"Which team had a better win record between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Orlando Magic",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "15-67",
+      "answer_2": "18-65",
+      "answer_3": "Orlando Magic"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"15-67\",\n  \"answer_2\": \"18-65\",\n  \"answer_3\": \"Orlando Magic\"\n}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:46",
+    "intermediate_questions": [
+      "What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?",
+      "What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?",
+      "Which team had a better win record between {answer_1} and {answer_2}?"
+    ]
+  },
+  {
+    "id": "df1acadd-4855-40bc-997b-eb37595ea759",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you name the songs that selena gomez put out in 2020?",
+    "dsl_string": "answer_1: str = qa_model(\"What songs did Selena Gomez release in 2020?\")",
+    "final_answer": "Positions; Wolves",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Positions; Wolves"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Positions; Wolves\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:50",
+    "intermediate_questions": [
+      "What songs did Selena Gomez release in 2020?"
+    ]
+  },
+  {
+    "id": "47e21593-fc33-4224-b551-381153e75efd",
+    "model": "Qwen/Qwen3-8B",
+    "question": "can you tell me the date that tom tykwer was born?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Tom Tykwer born?\")",
+    "final_answer": "1965-09-03",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1965-09-03"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1965-09-03\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:57",
+    "intermediate_questions": [
+      "When was Tom Tykwer born?"
+    ]
+  },
+  {
+    "id": "e525e6b2-4865-4610-a73b-79438c724255",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the first studio album from the group that michael jackson was in?",
+    "dsl_string": "answer_1: str = qa_model(\"What group was Michael Jackson a member of?\")\nanswer_2: str = qa_model(\"What was the first studio album released by {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Good Times",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jackson Five",
+      "answer_2": "Good Times"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"Jackson Five\",\n  \"answer_2\": \"Good Times\"\n}",
+    "success": true,
+    "timestamp": "2025-12-13 06:31:59",
+    "intermediate_questions": [
+      "What group was Michael Jackson a member of?",
+      "What was the first studio album released by {answer_1}?"
+    ]
+  },
+  {
+    "id": "d8c4adbc-eb48-4180-8ce4-fa23cf3c8e64",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who is the main character in the ww1 movie, saving private ryan?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the main character in the movie 'Saving Private Ryan'?\")",
+    "final_answer": "James Ryan",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "James Ryan"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"James Ryan\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:01",
+    "intermediate_questions": [
+      "Who is the main character in the movie 'Saving Private Ryan'?"
+    ]
+  },
+  {
+    "id": "0a1393bf-a502-42a3-aaa6-f5f0e7b8e802",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was the highest-grossing film in 2008?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the highest-grossing film in 2008?\")",
+    "final_answer": "Avatar",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Avatar"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Avatar\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:04",
+    "intermediate_questions": [
+      "What was the highest-grossing film in 2008?"
+    ]
+  },
+  {
+    "id": "b2bcfbde-686a-4ce3-82cd-0d5b13c4d066",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's taylor swift's birthday?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Taylor Swift's birthday?\")",
+    "final_answer": "1989-12-13",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1989-12-13"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1989-12-13\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:06",
+    "intermediate_questions": [
+      "What is Taylor Swift's birthday?"
+    ]
+  },
+  {
+    "id": "1fea9e2c-e608-484d-afd9-70081dda04a3",
+    "model": "Qwen/Qwen3-8B",
+    "question": "how many times has tom weiskopf won the masters tournament?",
+    "dsl_string": "answer_1: str = qa_model(\"How many times has Tom Weiskopf won the Masters Tournament?\")",
+    "final_answer": "0",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "0"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"0\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:08",
+    "intermediate_questions": [
+      "How many times has Tom Weiskopf won the Masters Tournament?"
+    ]
+  },
+  {
+    "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
+    "model": "Qwen/Qwen3-8B",
+    "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
+    "dsl_string": "answer_1: str = qa_model(\"Who directed the movie 'Kim Possible: A Sitch in Time'?\")\nanswer_2: str = qa_model(\"Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?\", answer_1=answer_1)",
+    "final_answer": "false",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Bob Schooley",
+      "answer_2": "false"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Bob Schooley\", \"answer_2\": \"False\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:10",
+    "intermediate_questions": [
+      "Who directed the movie 'Kim Possible: A Sitch in Time'?",
+      "Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?"
+    ]
+  },
+  {
+    "id": "7108edf1-4a3f-490a-afd1-f3b2235fc645",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what's the date of birth of ben wolfinsohn, the celebrated moviemaker?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the date of birth of Ben Wolfinsohn?\")",
+    "final_answer": "1946-04-10",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1946-04-10"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"1946-04-10\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:13",
+    "intermediate_questions": [
+      "What is the date of birth of Ben Wolfinsohn?"
+    ]
+  },
+  {
+    "id": "89f17c4e-2d67-4fbf-be3c-0b24977ceb92",
+    "model": "Qwen/Qwen3-8B",
+    "question": "during 2021-12, which teams were able to outplay philadelphia 76ers in their head-to-head matchups?",
+    "dsl_string": "answer_1: str = qa_model(\"Which teams defeated the Philadelphia 76ers in December 2021?\")",
+    "final_answer": "Boston Celtics; Milwaukee Bucks",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Boston Celtics; Milwaukee Bucks"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Boston Celtics; Milwaukee Bucks\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:15",
+    "intermediate_questions": [
+      "Which teams defeated the Philadelphia 76ers in December 2021?"
+    ]
+  },
+  {
+    "id": "09f0679a-e9f1-4e47-b92e-10aa39f0b86f",
+    "model": "Qwen/Qwen3-8B",
+    "question": "was mengkuang dam being utilized in 1983?",
+    "dsl_string": "answer_1: str = qa_model(\"Was Mengkuang Dam utilized in 1983?\")",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"No\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:23",
+    "intermediate_questions": [
+      "Was Mengkuang Dam utilized in 1983?"
+    ]
+  },
+  {
+    "id": "0b0fa6ed-669a-42c7-822f-cc843ceef5a2",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what album did olivia rodrigo release in 2021, which included the songs \"traitor\" and \"deja vu\"?",
+    "dsl_string": "answer_1: str = qa_model(\"What album did Olivia Rodrigo release in 2021 that includes the songs 'traitor' and 'deja vu'?\")",
+    "final_answer": "Sour",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Sour"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Sour\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:25",
+    "intermediate_questions": [
+      "What album did Olivia Rodrigo release in 2021 that includes the songs 'traitor' and 'deja vu'?"
+    ]
+  },
+  {
+    "id": "7848746e-ef92-4101-85de-20aa58451418",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what are the names of all the movies in the terminator franchise?",
+    "dsl_string": "answer_1: str = qa_model(\"What are the names of all the movies in the Terminator franchise?\")",
+    "final_answer": "Terminator; Terminator 2: Judgment Day; Terminator 3: Rise of the Machines; Terminator Salvation; Terminator Genisys",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Terminator; Terminator 2: Judgment Day; Terminator 3: Rise of the Machines; Terminator Salvation; Terminator Genisys"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Terminator; Terminator 2: Judgment Day; Terminator 3: Rise of the Machines; Terminator Salvation; Terminator Genisys\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:27",
+    "intermediate_questions": [
+      "What are the names of all the movies in the Terminator franchise?"
+    ]
+  },
+  {
+    "id": "04ddbcdf-cf5e-4331-8084-04f03540e0a1",
+    "model": "Qwen/Qwen3-8B",
+    "question": "who did rihanna co-headline a tour with?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did Rihanna co-headline a tour with?\")",
+    "final_answer": "Drake",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Drake"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\"answer_1\": \"Drake\"}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:33",
+    "intermediate_questions": [
+      "Who did Rihanna co-headline a tour with?"
+    ]
+  },
+  {
+    "id": "8f44d279-42b0-490f-ab04-24dd1a7a47f5",
+    "model": "Qwen/Qwen3-8B",
+    "question": "what was henry rollins's age when he/she made an appearance in henry rollins: henry rollins goes to london?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Henry Rollins born?\")\nanswer_2: str = qa_model(\"When was 'Henry Rollins: Henry Rollins Goes to London' released?\")\nanswer_3: str = qa_model(\"How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "29",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1961-08-03",
+      "answer_2": "1991-04-15",
+      "answer_3": "29"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "{\n  \"answer_1\": \"1961-08-03\",\n  \"answer_2\": \"1991-04-15\",\n  \"answer_3\": \"29\"\n}",
+    "success": true,
+    "timestamp": "2025-12-13 06:32:34",
+    "intermediate_questions": [
+      "When was Henry Rollins born?",
+      "When was 'Henry Rollins: Henry Rollins Goes to London' released?",
+      "How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?"
+    ]
   }
 ]

@@ -27,11 +27,17 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.append(str(REPO_ROOT))
 
-from consistency_evaluation import compare_hotpotqa, compare_mintaka, compare_bamboogle  # noqa: E402
+from consistency_evaluation import (  # noqa: E402
+    compare_bamboogle,
+    compare_crag,
+    compare_hotpotqa,
+    compare_mintaka,
+)
 from correctness_evaluation import (
     hotpotqa_correctness,
     mintaka_correctness,
     bamboogle_correctness,
+    crag_correctness,
 )  # noqa: E402
 
 
@@ -209,6 +215,12 @@ GENERATION_FILENAME_MAP: Dict[str, Dict[str, str]] = {
         "assistive": "bamboogle_assistive.json",
         "incremental": "bamboogle_sequential.json",
         "model_generated": "bamboogle_model_generated.json",
+    },
+    "crag": {
+        "open_ended": "crag_open_ended.json",
+        "assistive": "crag_assistive.json",
+        "incremental": "crag_sequential.json",
+        "model_generated": "crag_model_generated.json",
     },
 }
 
@@ -536,12 +548,14 @@ CONSISTENCY_HELPERS: Dict[str, ConsistencyDatasetHelper] = {
     "hotpotqa": ConsistencyDatasetHelper("hotpotqa", compare_hotpotqa),
     "mintaka": ConsistencyDatasetHelper("mintaka", compare_mintaka),
     "bamboogle": ConsistencyDatasetHelper("bamboogle", compare_bamboogle),
+    "crag": ConsistencyDatasetHelper("crag", compare_crag),
 }
 
 CORRECTNESS_HELPERS: Dict[str, CorrectnessDatasetHelper] = {
     "hotpotqa": CorrectnessDatasetHelper("hotpotqa", hotpotqa_correctness),
     "mintaka": CorrectnessDatasetHelper("mintaka", mintaka_correctness),
     "bamboogle": CorrectnessDatasetHelper("bamboogle", bamboogle_correctness),
+    "crag": CorrectnessDatasetHelper("crag", crag_correctness),
 }
 
 
