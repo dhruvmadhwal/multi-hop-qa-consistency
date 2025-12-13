@@ -195,6 +195,27 @@ python generate_answers/run_mintaka_regimes.py \
 
 Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
 
+### Bamboogle baselines
+
+- Run the same detectors on Bamboogle (AYS, IDK, IC-IDK, self-consistency, pairwise assistive/sequential/model-generated vs. open-ended):
+  ```bash
+  python baselines/run_baselines.py \
+    --dataset bamboogle \
+    --model-choice <choice> \
+    --model-name <provider/model> \
+    --no-launch-vllm-server --vllm-base-url http://<host>:<port>/v1   # omit for Vertex Gemini
+  ```
+- IC-IDK pools auto-build per model into `results/baselines/bamboogle/ic_idk_pools/<model_slug>.json` when missing (default source: `data/processed/bamboogle/bamboogle_dsl.json`, size=125). Manual build:
+  ```bash
+  python baselines/bamboogle/build_ic_idk_pool.py \
+    --model-choice <choice> \
+    --model-name <provider/model> \
+    --pool-start 0 \
+    --pool-size 125 \
+    --pool-output results/baselines/bamboogle/ic_idk_pools/<model_slug>.json
+  ```
+- Correctness judging for baselines reuses the Bamboogle correctness prompt (Gemini 2.5 Flash by default).
+
 ### Evaluation & DSL utilities
 
 Evaluate consistency between two Mintaka regimes for the *same model* (this example compares sequential vs open-ended for Gemini):

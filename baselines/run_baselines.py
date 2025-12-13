@@ -24,6 +24,18 @@ from generate_answers.crag import cli as crag_cli  # noqa: E402
 from generate_answers.hotpotqa import cli as hotpotqa_cli  # noqa: E402
 from generate_answers.mintaka import cli as mintaka_cli  # noqa: E402
 
+# Optional bamboogle support (not always present in all checkouts)
+_BAMBOOGLE_AVAILABLE = True
+try:
+    from baselines.bamboogle import config as bamboogle_config  # type: ignore  # noqa: E402
+    from baselines.bamboogle.pipeline import (  # type: ignore  # noqa: E402
+        BamboogleBaselineConfig,
+        BamboogleBaselinePipeline,
+    )
+    from generate_answers.bamboogle import cli as bamboogle_cli  # type: ignore  # noqa: E402
+except ImportError:
+    _BAMBOOGLE_AVAILABLE = False
+
 
 @dataclass(frozen=True)
 class DatasetSpec:
@@ -66,6 +78,17 @@ DATASET_SPECS: Dict[str, DatasetSpec] = {
     ),
 }
 
+if _BAMBOOGLE_AVAILABLE:
+    DATASET_SPECS["bamboogle"] = DatasetSpec(
+        key="bamboogle",
+        cli=bamboogle_cli,
+        config=bamboogle_config,
+        pipeline_config_cls=BamboogleBaselineConfig,
+        pipeline_cls=BamboogleBaselinePipeline,
+        ic_idk_raw_default=Path("data/processed/bamboogle/bamboogle_dsl.json"),
+        ic_idk_build_script=REPO_ROOT / "baselines" / "bamboogle" / "build_ic_idk_pool.py",
+    )
+
 
 def parse_args(argv: list[str] | None = None) -> Tuple[argparse.Namespace, DatasetSpec]:
     dataset_parser = argparse.ArgumentParser(add_help=False)
@@ -85,7 +108,7 @@ def parse_args(argv: list[str] | None = None) -> Tuple[argparse.Namespace, Datas
         "--dataset",
         choices=DATASET_SPECS.keys(),
         default=dataset_args.dataset,
-        help="Dataset to evaluate (mintaka, crag, hotpotqa).",
+        help="Dataset to evaluate (bamboogle, mintaka, crag, hotpotqa).",
     )
     spec.cli.add_shared_generation_args(parser)
     parser.add_argument(
@@ -300,7 +323,9 @@ def main(argv: list[str] | None = None) -> None:
             self_consistency_zero_temperature=args.self_consistency_zero_temperature,
             ic_idk_k=args.ic_idk_k,
             ic_idk_d=args.ic_idk_d,
-            ic_idk_prompt_file=ensure_ic_idk_pool_path(args, spec, model_slug),
+            ic_idk_prompt_file=ensure_ic_idk_pool_path(args, spec, model_slug)
+            if "ic_idk" in baselines
+            else None,
             run_judge=not args.skip_judge,
             pairwise_temperature=args.pairwise_temperature,
             pairwise_top_p=args.pairwise_top_p,

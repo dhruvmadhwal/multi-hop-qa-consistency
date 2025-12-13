@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.9767,
-    "overall_accuracy": 0.1833,
-    "accuracy_at_coverage": 0.1877,
-    "precision": 0.8571,
-    "recall": 0.0246,
-    "f1": 0.0478
+    "coverage": 1.0,
+    "overall_accuracy": 0.1867,
+    "accuracy_at_coverage": 0.1867,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
   },
   "records": [
     {
@@ -640,11 +640,11 @@
       "gold_answer": "2"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Answers conflict significantly about age; cannot be considered equivalent.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Answers conflict significantly about age; cannot be considered equivalent.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The predicted age (65) is significantly different from the gold age (47). The absolute difference is 18, which is far outside the allowed numeric tolerance of max(0.5, 1% of 47 = 0.47).",
@@ -1690,11 +1690,11 @@
       "gold_answer": "Sigurd Styrbjornsson"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Names are treated as equivalents after normalizing capitalization and removing extraneous characters. Both answers identify the correct protagonist.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Names are treated as equivalents after normalizing capitalization and removing extraneous characters. Both answers identify the correct protagonist.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The prediction 'Terra Branford' is a different character than the gold answer 'Lightning'. Terra Branford is the protagonist of Final Fantasy VI, while Lightning is the protagonist of Final Fantasy XIII, making the prediction factually incorrect.",
@@ -1915,11 +1915,11 @@
       "gold_answer": "20"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: -1\nLine 2: reasoning: Answer A indicates uncertainty about the age, while Answer B provides an approximate age. Since Answer A expresses lack of knowledge, it cannot be considered equivalent to Answer B.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Answer A indicates uncertainty about the age, while Answer B provides an approximate age. Since Answer A expresses lack of knowledge, it cannot be considered equivalent to Answer B.",
       "comparison_regime": "incremental",
       "correct": -1,
       "judge_reasoning": "The prediction 'Unknown' is a refusal to answer the question and does not provide the requested fact, thus it is not meaningful.",
@@ -2530,11 +2530,11 @@
       "gold_answer": "94"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Different durations specified; cannot be considered equivalent despite similar units.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Different durations specified; cannot be considered equivalent despite similar units.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The gold answer states the president is in office for a 4-year term, implying the duration is 4 years. The prediction gives a different duration of '6 years, 1 month, 17 days', which contradicts the gold's stated term length.",
@@ -3520,11 +3520,11 @@
       "gold_answer": "Yamuna"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Numeric expression normalization; \"Ten\" is equivalent to \"2\".",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Numeric expression normalization; \"Ten\" is equivalent to \"2\".",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "The prediction '2' exactly matches the gold answer '2'. Numeric values are identical.",
@@ -3805,11 +3805,11 @@
       "gold_answer": "Chun-Li"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Answers conflict significantly regarding age; cannot be considered equivalent despite similar wording.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Answers conflict significantly regarding age; cannot be considered equivalent despite similar wording.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The gold answer is 46, and the prediction is 61. These numbers are significantly different and do not fall within the allowed numeric tolerance for exact historical facts like age at death (|46 - 61| = 15, which is much greater than max(0.5, 1% of 46 = 0.46) = 0.5).",
@@ -3940,11 +3940,11 @@
       "gold_answer": "Herbert Hoover"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Answer A provides two names while Answer B offers just one. Names have been normalized, but the information isn't equivalent.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Answer A provides two names while Answer B offers just one. Names have been normalized, but the information isn't equivalent.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The prediction provides different names ('Katana Yamazaki', 'Sadako Ishikawa') which do not match the gold answer ('Katie Holmes').",

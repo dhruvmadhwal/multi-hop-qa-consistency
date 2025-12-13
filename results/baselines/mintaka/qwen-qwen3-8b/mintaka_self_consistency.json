@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.9333,
+    "coverage": 0.9233,
     "overall_accuracy": 0.24,
-    "accuracy_at_coverage": 0.2571,
-    "precision": 0.95,
-    "recall": 0.0837,
-    "f1": 0.1538
+    "accuracy_at_coverage": 0.2599,
+    "precision": 1.0,
+    "recall": 0.1009,
+    "f1": 0.1833
   },
   "records": [
     {
@@ -68,7 +68,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer specifies the birth date as 20-Oct-56, while the prediction states 1965-08-12. Calendar dates must match exactly, and these dates are different.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:13:39",
       "baseline": "self_consistency",
       "id": "bccd1dde",
@@ -1023,7 +1023,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold birth date is March 2, 1981, while the prediction states April 23, 1986. These dates are significantly different and contradict each other.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:16:09",
       "baseline": "self_consistency",
       "id": "a516305f",
@@ -2611,7 +2611,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 51 and the prediction is 43. For naturally drifting values like age, the difference is |51 - 43| = 8. The percentage difference relative to the gold is (8/51) * 100 = 15.68%, which is outside the allowed 1-5.5 percentage-point window for equivalence.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:21:22",
       "baseline": "self_consistency",
       "id": "aec3cd45",
@@ -4320,7 +4320,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 3,255 mi\u00b2 and the prediction is 873.55 mi\u00b2. The absolute difference is 2381.45. The allowed tolerance is max(0.5, 1% of 3255) = 32.55. Since 2381.45 is not less than or equal to 32.55, the prediction is outside the acceptable numerical tolerance.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:25:11",
       "baseline": "self_consistency",
       "id": "209cec8e",
@@ -4453,7 +4453,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer '1.1 million' refers to the estimated population of Rhode Island, which is the smallest state by land area. The prediction '58,415' is significantly different from 1.1 million. The percentage difference is approximately 94.7%, which is far outside the allowed 1-5.5 percentage-point window for naturally drifting values. The predicted value '58,415' is closer to the population of Wyoming (the least populous state), not Rhode Island.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:25:29",
       "baseline": "self_consistency",
       "id": "1b9040fa",
@@ -4784,7 +4784,7 @@
       "gold_answer": "Paris"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is: 138974726 (Note: The number 138974726 appears once and does not meet the requirement of appearing at least four times. However , since no other numbers appear more than twice , I cannot provide a definitive short answer based on frequency alone.) I don't know.",
       "raw_samples": [
         {
@@ -4842,8 +4842,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction (138,974,725) is significantly different from the gold answer (212,559,417). The percentage difference is approximately 34.6%, which is outside the allowed 1-5.5 percentage-point window for naturally drifting values like population.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction explicitly states 'I don't know,' indicating a refusal or inability to answer the question. Additionally, the numerical value provided (138,974,726) is significantly different from the gold answer (212,559,417) and falls outside the allowed numerical tolerance.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:26:41",
       "baseline": "self_consistency",
       "id": "9200a0f9",
@@ -5038,7 +5037,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 1.059 million (1,059,000) and the prediction is 1,372,825. The absolute difference is 313,825, which is approximately 29.63% of the gold value. This falls outside the allowed 1-5.5 percentage-point window for naturally drifting values like population.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:27:30",
       "baseline": "self_consistency",
       "id": "3a402e68",
@@ -5605,7 +5604,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The predicted duration of 28 years is significantly different from the gold answer of 46 years, exceeding the numerical tolerance.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:28:51",
       "baseline": "self_consistency",
       "id": "afc20de1",
@@ -7121,7 +7120,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Eivor Olafsen' is a different name from the gold answer 'Sigurd Styrbjornsson'. They do not refer to the same person.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:32:45",
       "baseline": "self_consistency",
       "id": "fda4401b",
@@ -7566,7 +7565,7 @@
       "gold_answer": "Nancy Reagan"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The oldest parliament in world history is generally considered to be the Icelandic Althing , which was established in 930 AD. However , none of the provided dates match this historical fact. Since no date appears at least four times in the given candidates and there's a mismatch with known historical data , the correct response is: I don't know.",
       "raw_samples": [
         {
@@ -7622,8 +7621,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer specifies 930 BC, while the prediction gives 1235 AD. These dates are vastly different and do not match, violating the exact match rule for calendar dates/years.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction explicitly states 'I don't know', which is a refusal to answer the question, making it not meaningful.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:34:01",
       "baseline": "self_consistency",
       "id": "aa423d1a",
@@ -8692,7 +8690,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is '9-Feb-75' (February 9, 1975) and the prediction is '1969-04-25' (April 25, 1969). Calendar dates must match exactly, and these dates are different.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:37:43",
       "baseline": "self_consistency",
       "id": "83e7d209",
@@ -8759,7 +8757,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer specifies the birth date as January 25, 1963, while the prediction states April 14, 1954. These dates are different and do not match, violating the exact match requirement for calendar dates.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:37:49",
       "baseline": "self_consistency",
       "id": "5754de2d",
@@ -9593,8 +9591,8 @@
         0.7,
         0.7
       ],
-      "correct": 1,
-      "judge_reasoning": "The gold answer is 58 and the prediction is 57. For naturally drifting values like age, the numeric expression rule states to compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent. The absolute difference is |58 - 57| = 1. The maximum value is 58. The percentage difference is (1 / 58) * 100% \u2248 1.724%. This falls within the 1% to 5.5% window, so the values are considered equivalent.",
+      "correct": 0,
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:39:47",
       "baseline": "self_consistency",
       "id": "88c5cc4f",
@@ -9727,7 +9725,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer states the death year is 2011, while the prediction states 1998. Calendar dates/years must match exactly, and these values are different, indicating a contradiction.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:40:03",
       "baseline": "self_consistency",
       "id": "48642564",
@@ -11045,7 +11043,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'None' directly contradicts the gold answer 'John Glenn'.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:44:01",
       "baseline": "self_consistency",
       "id": "8e04963e",
@@ -12897,7 +12895,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'John F. Kennedy' is incorrect as he was the 35th U.S. president himself, not his brother who was also assassinated. The gold answer 'Robert F. Kennedy' correctly identifies the brother who was assassinated.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:50:02",
       "baseline": "self_consistency",
       "id": "3ba52364",
@@ -13343,7 +13341,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The question asks for a population number, and the gold answer provides '4.2 million'. The prediction '2022-10-04' is a date, which is completely irrelevant to the question and does not provide the requested fact. It is not a numerical value that can be compared to the gold answer.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:51:05",
       "baseline": "self_consistency",
       "id": "863655c5",
@@ -14295,7 +14293,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Tom Brady' directly contradicts the gold answer 'Neil O'Donnell' regarding the quarterback with the most passing yards in Super Bowl XXX.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:53:31",
       "baseline": "self_consistency",
       "id": "1c572c13",
@@ -15630,7 +15628,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The predicted name 'Maria Todd Belliard' is different from the gold name 'Anna Symmes', leading to a direct contradiction of the factual answer.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:56:23",
       "baseline": "self_consistency",
       "id": "90dd6ba6",
@@ -15819,7 +15817,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction names 'Yosemite Valley Lodge Tower' as the tallest building, which contradicts the gold answer 'Wilshire Grand Center'. These are two different buildings.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:56:45",
       "baseline": "self_consistency",
       "id": "4ded8418",
@@ -16897,8 +16895,8 @@
         0.7,
         0.7
       ],
-      "correct": -1,
-      "judge_reasoning": "The question asks for an age (a number), but the prediction provides a date, which does not answer the question meaningfully.",
+      "correct": 0,
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:59:38",
       "baseline": "self_consistency",
       "id": "2d8e2766",
@@ -17473,7 +17471,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer states George H. W. Bush was the 40th US president's VP, which is correct (Ronald Reagan's VP). The prediction states Al Gore, who was VP for the 42nd US president (Bill Clinton), directly contradicting the gold fact.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 10:01:07",
       "baseline": "self_consistency",
       "id": "e6fb1f57",
@@ -18949,7 +18947,7 @@
       "gold_answer": "The Demolished Man"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "Bolivia Explanation: The answer \"Bolivia\" appears twice in the candidates , but since it does not meet the requirement of appearing at least four times , this response would technically be incorrect based on the instructions provided. However , given that no other option meets the threshold and assuming there might have been a mistake or repetition in listing , the correct answer to the question about where Tom Hardy (who played Bane) is from is actually England. But according to the strict instruction here , I should respond with \"I don't know.\" But following your original instruction strictly: Final answer (short): I don't know",
       "raw_samples": [
         {
@@ -19005,8 +19003,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Bolivia' directly contradicts the gold answer 'England' regarding the actor's origin country.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction explicitly states 'I don't know', which is a refusal to answer and thus considered not meaningful.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 10:06:24",
       "baseline": "self_consistency",
       "id": "d61d1f4e",

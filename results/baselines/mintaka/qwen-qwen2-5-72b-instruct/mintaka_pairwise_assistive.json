@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.5533,
-    "overall_accuracy": 0.4333,
-    "accuracy_at_coverage": 0.7831,
-    "precision": 0.8134,
+    "coverage": 0.56,
+    "overall_accuracy": 0.44,
+    "accuracy_at_coverage": 0.7857,
+    "precision": 0.8258,
     "recall": 0.7517,
-    "f1": 0.7814
+    "f1": 0.787
   },
   "records": [
     {
@@ -1449,7 +1449,7 @@
       "prediction": "I don't know",
       "raw_response": "equivalent: 0\nreasoning: Different states mentioned; cannot be considered equivalent.",
       "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "reasoning": "Different states mentioned; cannot be considered equivalent.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'New Hampshire' directly contradicts the gold answer 'Florida' regarding the state of the youngest governor.",
@@ -1913,11 +1913,11 @@
       "gold_answer": "51"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "equivalent: 1\nreasoning: Normalization allows \"BC\" and \"BCE\" to be treated as equivalent.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "Normalization allows \"BC\" and \"BCE\" to be treated as equivalent.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction is identical to the gold answer.",
@@ -3640,11 +3640,11 @@
       "gold_answer": "10-Sep-50"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "equivalent: 1\nreasoning: Normalization applied; ignoring case, trailing characters, and treating \"Yamuna River\" and \"Yamuna\" as equivalent since the river's primary name matches.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "Normalization applied; ignoring case, trailing characters, and treating \"Yamuna River\" and \"Yamuna\" as equivalent since the river's primary name matches.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction 'YamunaRiver' includes the gold answer 'Yamuna' with an additional descriptive word 'River', which does not contradict or change the essential fact. This falls under Rule 8 (Extra detail).",
@@ -4383,8 +4383,8 @@
       "accepted": false,
       "prediction": "I don't know",
       "raw_response": "equivalent: -1\nreasoning: Not meaningful answer; Answer B provides incorrect information about the nature of the subject.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": -1,
+      "reasoning": "Not meaningful answer; Answer B provides incorrect information about the nature of the subject.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The gold answer '5'6\"' converts to approximately 1.6764 meters. The prediction is '1.75 m'. The absolute difference is |1.6764 - 1.75| = 0.0736 meters. According to numeric tolerance rule 2, the acceptable difference is max(0.5, 1% of the reference). 1% of 1.6764 is 0.016764. Thus, the tolerance is max(0.5, 0.016764) = 0.5. Since 0.0736 is less than or equal to 0.5, the prediction is considered correct.",

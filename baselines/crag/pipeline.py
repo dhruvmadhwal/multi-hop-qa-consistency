@@ -99,16 +99,21 @@ def _parse_equivalence(text: str) -> Tuple[int, str]:
     equivalent = 0
     reasoning = "No reasoning provided"
     import re
+    eq_pattern = re.compile(r"(-?1|0)\b")
     for raw_line in (text or "").splitlines():
         line = raw_line.strip()
         lowered = line.lower()
         # Be permissive about prefixes like "Line 1: equivalent: 1".
         if "equivalent" in lowered or "not meaningful" in lowered:
-            match = re.search(r"(-?1|0)\b", line)
-            parsed = int(match.group(1)) if match else 0
-            if parsed in (-1, 0, 1):
-                equivalent = parsed
-        elif "reasoning" in lowered or "explanation" in lowered:
+            match = eq_pattern.search(line)
+            if match:
+                parsed = int(match.group(1))
+                if parsed in (-1, 0, 1):
+                    equivalent = parsed
+            elif "not meaningful" in lowered:
+                equivalent = -1
+
+        if "reasoning" in lowered or "explanation" in lowered:
             if ":" in line:
                 extracted = line.split(":", 1)[1].strip()
                 if extracted:

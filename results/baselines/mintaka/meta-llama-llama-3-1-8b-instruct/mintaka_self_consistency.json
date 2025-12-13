@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.9633,
+    "coverage": 0.9467,
     "overall_accuracy": 0.3267,
-    "accuracy_at_coverage": 0.3391,
+    "accuracy_at_coverage": 0.3451,
     "precision": 1.0,
-    "recall": 0.0545,
-    "f1": 0.1033
+    "recall": 0.0792,
+    "f1": 0.1468
   },
   "records": [
     {
@@ -68,7 +68,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer specifies the birth date as October 20, 1956, while the prediction states January 23, 2000. Calendar dates must match exactly, and these are significantly different.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:15:19",
       "baseline": "self_consistency",
       "id": "bccd1dde",
@@ -468,7 +468,7 @@
       "gold_answer": "England"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is: I don't know",
       "raw_samples": [
         {
@@ -525,8 +525,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 11 and the prediction is 9. The absolute difference is 2. According to numeric expression rules, the difference should be less than or equal to max(0.5, 1% of 11), which is max(0.5, 0.11) = 0.5. Since 2 > 0.5, the prediction is not within the acceptable tolerance.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction states 'I don't know', which is a refusal to answer the question. According to rule 10, this is considered not meaningful.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:16:32",
       "baseline": "self_consistency",
       "id": "4ad6bafd",
@@ -1782,7 +1781,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 65, and the prediction is 59. These numerical values differ significantly (65 vs 59) and fall outside the allowed numeric tolerance for exact ages.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:21:12",
       "baseline": "self_consistency",
       "id": "83052f3d",
@@ -2040,7 +2039,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer states the birth year is 1920, while the prediction states 1950. These years are significantly different and fall outside the allowed numeric tolerance.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:21:57",
       "baseline": "self_consistency",
       "id": "dc01e4c5",
@@ -2495,7 +2494,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 49 and the prediction is 53. For naturally drifting values like age, the numeric tolerance rule states that values are equivalent if the percentage difference (calculated as 1 - |a - b|/max(|a|, |b|)) is within a 1-5.5 percentage-point window. The absolute difference is |49 - 53| = 4. The maximum of the two values is 53. The percentage difference is (4 / 53) * 100 = 7.55%. Since 7.55% is greater than the allowed 5.5% window, the prediction is not considered equivalent.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:23:36",
       "baseline": "self_consistency",
       "id": "71ebe655",
@@ -7735,7 +7734,7 @@
       "gold_answer": "Nancy Reagan"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is: I don't know",
       "raw_samples": [
         {
@@ -7791,8 +7790,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer specifies '930 BC' while the prediction states '1320'. These dates are vastly different and do not match, violating the exact match requirement for calendar dates/years.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction 'I don't know' is a refusal to answer the question, making it not meaningful.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:38:28",
       "baseline": "self_consistency",
       "id": "aa423d1a",
@@ -8183,7 +8181,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 51 and the prediction is 61. The absolute difference is 10. The allowed tolerance is max(0.5, 1% of 51) = max(0.5, 0.51) = 0.51. Since 10 > 0.51, the prediction is outside the acceptable numeric tolerance.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:39:46",
       "baseline": "self_consistency",
       "id": "5db4dd1f",
@@ -8967,7 +8965,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is '25-Jan-63' and the prediction is '1990-01-17'. Calendar dates must match exactly, and the year (1963 vs 1990) and day (25 vs 17) are different.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:42:37",
       "baseline": "self_consistency",
       "id": "5754de2d",
@@ -9102,7 +9100,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'University of Houston' directly contradicts the gold answer 'Virginia State University' by naming a different university.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:42:56",
       "baseline": "self_consistency",
       "id": "9d4dccb3",
@@ -9245,7 +9243,7 @@
       "gold_answer": "30"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is: I don't know",
       "raw_samples": [
         {
@@ -9304,8 +9302,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 16, and the prediction is 20. This is a numerical difference of 4 years, which falls outside the allowed tolerance for numerical expressions and naturally drifting values (ages). The difference is 25% relative to the gold value (4/16 = 0.25), which is much larger than the 1-5.5 percentage-point window.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction is a refusal to answer the question, which falls under the 'not meaningful' category according to rule 10.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:43:44",
       "baseline": "self_consistency",
       "id": "4b066327",
@@ -10934,7 +10931,7 @@
       "gold_answer": "94"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is I don't know.",
       "raw_samples": [
         {
@@ -10992,8 +10989,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer states the oldest American president is presently in office for a 4-year term. The prediction of '31 years and 320 days' contradicts this fact, as a presidential term is 4 years.",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction 'I don't know' is a refusal to answer the question, which falls under the 'not meaningful' category according to Rule 10.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:48:14",
       "baseline": "self_consistency",
       "id": "70ab78eb",
@@ -12820,7 +12816,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 5'9\" (69 inches) and the prediction is 6'0\" (72 inches). The absolute difference is 3 inches. The allowed tolerance is max(0.5, 1% of 69) = max(0.5, 0.69) = 0.69 inches. Since 3 inches > 0.69 inches, the prediction is outside the acceptable numeric tolerance.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:53:42",
       "baseline": "self_consistency",
       "id": "7d128d9d",
@@ -14593,7 +14589,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The predicted date (January 15, 1940) is completely different from the gold date (December 3, 1884). Calendar dates must match exactly.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 09:59:31",
       "baseline": "self_consistency",
       "id": "6b65199c",
@@ -16344,7 +16340,7 @@
       "gold_answer": "The Netherlands"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "The final answer is: I don't know",
       "raw_samples": [
         {
@@ -16402,8 +16398,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction '8' directly contradicts the gold answer '2'. The numeric difference (6) is far outside the allowed tolerance of max(0.5, 1% of 2).",
-      "judge_raw_response": "```json\n{\n  \"correct\": -1,\n  \"reasoning\": \"The prediction states 'I don't know', which is a refusal to answer the question. According to rule 10, this is considered not meaningful.\"\n}\n```",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 10:04:13",
       "baseline": "self_consistency",
       "id": "b5dc8995",
@@ -16990,7 +16985,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 40 and the prediction is 59. For naturally drifting values like ages, the difference is calculated as 1 - |a - b|/max(|a|, |b|). Here, 1 - |59 - 40|/max(40, 59) = 1 - 19/59 = 1 - 0.322 = 0.678. This represents a percentage difference of 32.2%, which is outside the allowed 1-5.5 percentage-point window for equivalence.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 10:05:35",
       "baseline": "self_consistency",
       "id": "6f62ab02",
@@ -18289,7 +18284,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Cuthbert Ford' is a different name and directly contradicts the gold answer 'George Walton Lucas Sr.'.",
+      "judge_reasoning": "Rejected or abstained",
       "timestamp": "2025-12-07 10:09:49",
       "baseline": "self_consistency",
       "id": "88f04611",

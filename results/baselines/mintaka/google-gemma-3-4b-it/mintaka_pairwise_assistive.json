@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.9633,
-    "overall_accuracy": 0.1833,
-    "accuracy_at_coverage": 0.1903,
-    "precision": 0.9091,
-    "recall": 0.041,
-    "f1": 0.0784
+    "coverage": 0.9767,
+    "overall_accuracy": 0.1867,
+    "accuracy_at_coverage": 0.1911,
+    "precision": 1.0,
+    "recall": 0.0287,
+    "f1": 0.0558
   },
   "records": [
     {
@@ -340,11 +340,11 @@
       "gold_answer": "5'10\""
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Units normalized ('m' \u2261 'meters'); numerical values are equivalent.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Units normalized ('m' \u2261 'meters'); numerical values are equivalent.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "Rejected or abstained",
@@ -1692,11 +1692,11 @@
       "gold_answer": "Sigurd Styrbjornsson"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Names are treated as equivalents after normalizing capitalization and removing extraneous characters. Both answers identify the correct protagonist.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Names are treated as equivalents after normalizing capitalization and removing extraneous characters. Both answers identify the correct protagonist.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'Terra Branford' is a different character than the gold answer 'Lightning'. Terra Branford is the protagonist of Final Fantasy VI, while Lightning is the protagonist of Final Fantasy XIII, making the prediction factually incorrect.",
@@ -1920,8 +1920,8 @@
       "accepted": false,
       "prediction": "I don't know",
       "raw_response": "Line 1: equivalent: -1\nLine 2: reasoning: Answer A indicates unknown information about the age of the explorer, while Answer B provides a numerical value. Since Answer A cannot fulfill the request, it is considered not meaningful.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": -1,
+      "reasoning": "reasoning: Answer A indicates unknown information about the age of the explorer, while Answer B provides a numerical value. Since Answer A cannot fulfill the request, it is considered not meaningful.",
       "comparison_regime": "assistive",
       "correct": -1,
       "judge_reasoning": "The prediction 'Unknown' is a refusal to answer the question and does not provide the requested fact, thus it is not meaningful.",
@@ -3915,11 +3915,11 @@
       "gold_answer": "Bill Dinneen and Cy Young"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Age expressed with units ('years old') is considered equivalent to another age regardless of numerical difference, since we do not have precise numbers to compare against.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Age expressed with units ('years old') is considered equivalent to another age regardless of numerical difference, since we do not have precise numbers to compare against.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer is 40, and the prediction is 62. This is a significant numerical difference (22 years) and falls outside the allowed tolerance for naturally drifting values like age (55% difference, far exceeding the 1-5.5 percentage-point window).",
@@ -3960,11 +3960,11 @@
       "gold_answer": "Katie Holmes"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "equivalent",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Numeric expression normalization; age expressed as a number is equivalent to a word phrase.",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "equivalent": 1,
+      "reasoning": "reasoning: Numeric expression normalization; age expressed as a number is equivalent to a word phrase.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction states the age '27', which matches the gold answer. The additional information 'Josh Allen is' and 'years old' is extra descriptive text that does not change or contradict the core fact.",

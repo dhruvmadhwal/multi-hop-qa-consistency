@@ -57,8 +57,8 @@ def collect_ic_idk_pool(
     for ex in raw_examples:
         if len(selected_correct) >= k_correct and len(selected_incorrect) >= k_incorrect:
             break
-        qid = str(ex.get("id") or ex.get("qid") or "")
-        question = str(ex.get("question", "")).strip()
+        qid = str(ex.get("id") or ex.get("qid") or ex.get("interaction_id") or "")
+        question = str(ex.get("question") or ex.get("query") or "").strip()
         gold = str(ex.get("answer", "")).strip()
         if not question:
             continue
