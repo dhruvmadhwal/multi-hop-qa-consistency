@@ -124,8 +124,8 @@ def main() -> None:
     parser.add_argument(
         "--raw-dataset",
         type=Path,
-        default=Path("data/raw/mintaka/mintaka_en_350.json"),
-        help="Raw Mintaka data containing at least 350 examples (first 300 = eval, remaining for IC-IDK).",
+        default=Path("data/processed/mintaka/mintaka_icidk_raw_100.json"),
+        help="Raw Mintaka data for IC-IDK pool (default: curated 100 held-out examples).",
     )
     parser.add_argument(
         "--pool-output",

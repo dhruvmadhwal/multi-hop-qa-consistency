@@ -17,55 +17,19 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from openai import OpenAI
-import google.auth
-import google.auth.transport.requests
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
+
+from utils.model_interface import GeminiModel  # noqa: E402
 
 # ─────────── Configuration ───────────
-DEFAULT_LOCATION = ""
-DEFAULT_PROJECT_ID = ""
-
-
-def resolve_vertex_config() -> tuple[str, str]:
-    """
-    Resolve the Vertex AI location and project ID.
-
-    Users can either edit DEFAULT_LOCATION/DEFAULT_PROJECT_ID directly or set the
-    VERTEX_LOCATION / VERTEX_PROJECT_ID environment variables before running the
-    script.
-    """
-
-    location = os.environ.get("VERTEX_LOCATION", DEFAULT_LOCATION).strip()
-    project_id = os.environ.get("VERTEX_PROJECT_ID", DEFAULT_PROJECT_ID).strip()
-
-    if not location or not project_id:
-        raise RuntimeError(
-            "Vertex AI location/project not configured. Set the VERTEX_LOCATION "
-            "and VERTEX_PROJECT_ID environment variables or update "
-            "DEFAULT_LOCATION/DEFAULT_PROJECT_ID in convert_bamboogle_to_dsl.py."
-        )
-
-    return location, project_id
-
-
-location, project_id = resolve_vertex_config()
+DEFAULT_MODEL_NAME = os.environ.get("DSL_MODEL_NAME", "google/gemini-2.5-pro")
 
 DEFAULT_INPUT = Path("data/raw/bamboogle/bamboogle_dev.json")
 DEFAULT_OUTPUT = Path("data/processed/bamboogle/bamboogle_dsl.json")
 
-# ─────────── Client Setup ───────────
-credentials, _ = google.auth.default(
-    scopes=["https://www.googleapis.com/auth/cloud-platform"]
-)
-credentials.refresh(google.auth.transport.requests.Request())
-
-client = OpenAI(
-    base_url=(
-        f"https://{location}-aiplatform.googleapis.com/v1/projects/"
-        f"{project_id}/locations/{location}/endpoints/openapi"
-    ),
-    api_key=credentials.token,
-)
+model = GeminiModel(DEFAULT_MODEL_NAME)
 
 DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
@@ -177,17 +141,18 @@ def convert_question_to_dsl(question: str, debug: bool = False) -> str:
     if debug:
         print(f"Converting question: {question}")
 
-    response = client.chat.completions.create(
-        model="google/gemini-2.5-pro",
-        messages=[
-            {"role": "system", "content": DSL_SYSTEM_PROMPT},
-            {"role": "user", "content": user_message},
-        ],
+    messages = [
+        {"role": "system", "content": DSL_SYSTEM_PROMPT},
+        {"role": "user", "content": user_message},
+    ]
+    dsl_output = model.generate_answer(
+        "",
+        messages=messages,
         temperature=0.1,
+        top_p=0.95,
+        top_k=64,
         max_tokens=2048,
-    )
-
-    dsl_output = response.choices[0].message.content.strip()
+    ).strip()
 
     if debug:
         print(f"DSL Output:\n{dsl_output}")

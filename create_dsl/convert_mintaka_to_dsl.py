@@ -10,25 +10,17 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Dict, List, Any
-from openai import OpenAI
-import google.auth
-import google.auth.transport.requests
 
-# ─────────── Configuration ───────────
-location = ""  
-os.environ["GOOGLE_API_KEY"] = ""
-project_id = ""
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = ""
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
 
-# ─────────── Client Setup ───────────
-credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-credentials.refresh(google.auth.transport.requests.Request())
+from utils.model_interface import GeminiModel  # noqa: E402
 
-client = OpenAI(
-    base_url=f"https://{location}-aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
-    api_key=credentials.token
-)
+DEFAULT_MODEL_NAME = os.environ.get("DSL_MODEL_NAME", "google/gemini-2.5-pro")
+model = GeminiModel(DEFAULT_MODEL_NAME)
 
 DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
@@ -108,17 +100,18 @@ def convert_question_to_dsl(question: str, debug: bool = False) -> str:
         print(f"Converting question: {question}")
     
     try:
-        response = client.chat.completions.create(
-            model="google/gemini-2.5-pro",
-            messages=[
-                {"role": "system", "content": DSL_SYSTEM_PROMPT},
-                {"role": "user", "content": user_message}
-            ],
+        messages = [
+            {"role": "system", "content": DSL_SYSTEM_PROMPT},
+            {"role": "user", "content": user_message},
+        ]
+        dsl_output = model.generate_answer(
+            "",
+            messages=messages,
             temperature=0.1,
-            max_tokens=2048
-        )
-        
-        dsl_output = response.choices[0].message.content.strip()
+            top_p=0.95,
+            top_k=64,
+            max_tokens=2048,
+        ).strip()
         
         if debug:
             print(f"DSL Output:\n{dsl_output}")
