@@ -525,16 +525,42 @@ class BamboogleBaselinePipeline:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
         # Correctness handling:
-        correctness: Optional[JudgeResult] = None
-        if self.judge and baseline in {"ays", "ic_idk", "self_consistency"}:
-            correctness = self.judge.score(question, gold, result.get("prediction", ""))
+        # Prefer open-ended correctness lookup for any baseline; otherwise judge (for AYS/IC-IDK/self_consistency).
+        correctness_info = self.correctness_lookup.get(example_id, {}) or {}
+        lookup_correct = None
+        try:
+            val = correctness_info.get("correct")
+            if val is not None:
+                lookup_correct = int(val)
+        except Exception:
+            lookup_correct = None
+        if lookup_correct not in (-1, 0, 1):
+            lookup_correct = None
+
+        accepted = bool(result.get("accepted"))
         payload = {**result}
-        if correctness:
+
+        if baseline.startswith("pairwise_"):
+            payload["correct"] = lookup_correct if lookup_correct is not None else 0
+            payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+            if accepted:
+                payload["judge_raw_response"] = "open_ended_correctness_reused"
+        elif not accepted:
+            payload["correct"] = 0
+            payload.setdefault("judge_reasoning", "Rejected or abstained")
+        elif lookup_correct is not None:
+            payload["correct"] = lookup_correct
+            payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+            payload["judge_raw_response"] = "open_ended_correctness_reused"
+        elif self.judge and baseline in {"ays", "ic_idk", "self_consistency"}:
+            correctness = self.judge.score(question, gold, result.get("prediction", ""))
             payload["correct"] = correctness.correct
             payload["judge_reasoning"] = correctness.reasoning
             payload["judge_raw_response"] = correctness.raw_response
         else:
             payload["correct"] = None
+            payload["judge_reasoning"] = payload.get("judge_reasoning", "skipped")
+
         return payload
 
     def _lookup_answer(self, example_id: str, *, regime: str) -> str:

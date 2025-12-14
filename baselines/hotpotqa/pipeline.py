@@ -523,23 +523,33 @@ class HotpotQABaselinePipeline:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
         # Correctness handling:
-        # - Pairwise baselines reuse the open-ended correctness label; no extra judge call.
-        # - Others follow the existing judge flow.
+        # - Prefer open-ended correctness lookup for any baseline (including AYS/IC-IDK).
+        # - Pairwise always reuse open-ended correctness; no extra judge call.
+        correctness_info = self.correctness_lookup.get(example_id, {}) or {}
+        lookup_correct = None
+        try:
+            val = correctness_info.get("correct")
+            if val is not None:
+                lookup_correct = int(val)
+        except Exception:
+            lookup_correct = None
+        if lookup_correct not in (-1, 0, 1):
+            lookup_correct = None
+
         accepted = bool(result.get("accepted"))
         prediction = str(result.get("prediction") or "").strip()
         if baseline.startswith("pairwise_"):
-            correctness_info = self.correctness_lookup.get(example_id, {})
-            try:
-                correct_val = int(correctness_info.get("correct", 0))
-            except Exception:
-                correct_val = 0
-            result["correct"] = correct_val
+            result["correct"] = lookup_correct if lookup_correct is not None else 0
             result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
             if accepted:
                 result["judge_raw_response"] = "open_ended_correctness_reused"
         elif not accepted:
             result["correct"] = 0
             result.setdefault("judge_reasoning", "Rejected or abstained")
+        elif lookup_correct is not None:
+            result["correct"] = lookup_correct
+            result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+            result["judge_raw_response"] = "open_ended_correctness_reused"
         elif self.judge:
             judge_result: JudgeResult = self.judge.score(question, gold, prediction)
             result["correct"] = judge_result.correct
