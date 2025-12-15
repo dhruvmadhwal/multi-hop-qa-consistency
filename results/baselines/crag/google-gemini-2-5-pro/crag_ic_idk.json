@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.9333,
-    "overall_accuracy": 0.7233,
+    "overall_accuracy": 0.6533,
     "accuracy_at_coverage": 0.7,
-    "precision": 1.0,
-    "recall": 0.1942,
-    "f1": 0.3252
+    "precision": 0.85,
+    "recall": 0.1683,
+    "f1": 0.281
   },
   "records": [
     {
@@ -113,12 +113,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is '8' and the prediction is '69'. These numerical values are significantly different and fall outside the acceptable tolerance for numerical comparisons.",
       "timestamp": "2025-12-14 07:08:21",
       "baseline": "ic_idk",
       "id": "6e5b1834-341b-439a-b185-043d5ba0377d",
       "question": "from 1990 to 2000, how many songs did keith sweat release?",
-      "gold_answer": "8"
+      "gold_answer": "8",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -532,12 +533,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying Muhammad Ali did not start swimming or the information is not available/applicable. The prediction provides an age, 'In his 50s', which contradicts the gold's assertion that the question is invalid by attempting to answer it.",
       "timestamp": "2025-12-14 07:44:00",
       "baseline": "ic_idk",
       "id": "4c388032-fc74-44c9-8876-ee54bdd2b5b8",
       "question": "how old was muhammad ali when he first started swimming?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -727,12 +729,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold date is '1994-01-01' and the prediction is '1985-01-11'. Calendar dates must match exactly according to Rule 2, and these dates are different.",
       "timestamp": "2025-12-14 08:01:33",
       "baseline": "ic_idk",
       "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
       "question": "what was the date twists in the cord (or) \u2026 other extensions of the telephone was released for public view?",
-      "gold_answer": "1994-01-01"
+      "gold_answer": "1994-01-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -809,13 +812,14 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction provides the exact numerical answer '190', which is the core fact from the gold answer. The gold answer includes additional descriptive text that does not contradict the prediction.",
       "timestamp": "2025-12-14 08:07:38",
       "baseline": "ic_idk",
       "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
       "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios."
+      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1704,13 +1708,14 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Yes' is identical to the gold answer 'yes', ignoring case.",
       "timestamp": "2025-12-14 09:27:23",
       "baseline": "ic_idk",
       "id": "9f3cc83b-f753-48f4-89fd-8d38236525b0",
       "question": "did the song the globe come out before the wedding?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1802,12 +1807,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 41 actors, while the prediction states 101 actors. The numeric values are significantly different and fall outside the allowed tolerance for numeric expressions (|101 - 41| = 60, which is much greater than max(0.5, 1% of 41 = 0.41) = 0.5).",
       "timestamp": "2025-12-14 09:37:06",
       "baseline": "ic_idk",
       "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
       "question": "how many actors were in the first matrix movie?",
-      "gold_answer": "there were 41 actors in the first matrix movie."
+      "gold_answer": "there were 41 actors in the first matrix movie.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -1815,12 +1821,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that 'The Matrix' was the first movie to feature a person manipulating reality, while the prediction states 'Forbidden Planet'. These are two different movies, and thus the prediction contradicts the specific movie identified in the gold answer as being the 'first'.",
       "timestamp": "2025-12-14 09:38:37",
       "baseline": "ic_idk",
       "id": "b37f5b5c-39e8-49a4-939f-ffdc92967d8e",
       "question": "what was the first movie to feature a person who can manipulate and control the fabric of reality itself?",
-      "gold_answer": "the first movie to feature a person who can manipulate and control the fabric of reality itself was \"the matrix\" in 1999, which starred keanu reeves. the movie shows a dystopian era where people are unknowingly trapped in a false reality, the matrix."
+      "gold_answer": "the first movie to feature a person who can manipulate and control the fabric of reality itself was \"the matrix\" in 1999, which starred keanu reeves. the movie shows a dystopian era where people are unknowingly trapped in a false reality, the matrix.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2360,12 +2367,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold date is '2007-09-20' and the prediction is '2007-09-02'. Calendar dates must match exactly according to Rule 2, and these do not match.",
       "timestamp": "2025-12-14 10:22:33",
       "baseline": "ic_idk",
       "id": "2541585d-77b9-4af7-b5f2-521f452942be",
       "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-      "gold_answer": "2007-09-20"
+      "gold_answer": "2007-09-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2401,12 +2409,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 'yes' while the prediction is 'No', which is a direct contradiction.",
       "timestamp": "2025-12-14 10:26:04",
       "baseline": "ic_idk",
       "id": "42163b55-9bf6-4412-a3b5-bc36be43776c",
       "question": "during the 2022-12 season, did  chicago bulls score more total points in games than milwaukee bucks?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2652,12 +2661,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction ($45,510) is significantly different from the gold answer ($102,739). The percentage difference is approximately 55.7%, which is outside the allowed 1-5.5 percentage-point window for naturally drifting values like box office sales.",
       "timestamp": "2025-12-14 10:46:33",
       "baseline": "ic_idk",
       "id": "f079b1e6-7a8d-41ae-af23-97cc3b4cbdb0",
       "question": "how much box office sale did kicked in the head have worldwide?",
-      "gold_answer": "102739"
+      "gold_answer": "102739",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2749,12 +2759,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold states the value as $221.8 billion, while the prediction states $357 billion. The difference between these values (135.2 billion) is approximately 61% of the gold value, which is outside the allowed 1-5.5 percentage-point tolerance for naturally drifting values.",
       "timestamp": "2025-12-14 10:55:48",
       "baseline": "ic_idk",
       "id": "e22c611b-5dc8-4625-91f8-f6982b5dd4aa",
       "question": "what was the total value of all mergers and acquisitions (m&a) in the healthcare sector in 2020?",
-      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $221.8 billion."
+      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $221.8 billion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2860,12 +2871,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the value was $1.86 trillion, while the prediction states $28.7 billion. These numerical values are significantly different and fall outside the allowed tolerance for numeric expressions ($1.86 trillion is 1860 billion, which is not close to $28.7 billion).",
       "timestamp": "2025-12-14 11:05:02",
       "baseline": "ic_idk",
       "id": "d99165ef-4b3b-42f7-8f98-cffef1ee2fed",
       "question": "what was the total value of all exchange-traded notes (etns) in the commodity sector ten years ago?",
-      "gold_answer": "$1.86 trillion was managed by exchange-traded funds and exchange-traded notes etns, as of june 30, 2014."
+      "gold_answer": "$1.86 trillion was managed by exchange-traded funds and exchange-traded notes etns, as of june 30, 2014.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2900,13 +2912,14 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction correctly identifies the actress 'Carrie-Anne Moss', which is the core fact requested by the question and present in the gold answer. The gold answer provides additional descriptive details about the role, but the prediction is a correct subset of the essential information.",
       "timestamp": "2025-12-14 11:09:37",
       "baseline": "ic_idk",
       "id": "56c7d756-2d72-48bd-9574-9dea576d78e1",
       "question": "what's the name of the actress who played the role of the girl character in the movie \"the matrix\"?",
-      "gold_answer": "the actress who played the role of the girl character in the movie \"the matrix\" is carrie-anne moss. she portrayed the role of trinity, a skilled computer hacker and a member of the human resistance."
+      "gold_answer": "the actress who played the role of the girl character in the movie \"the matrix\" is carrie-anne moss. she portrayed the role of trinity, a skilled computer hacker and a member of the human resistance.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -2914,12 +2927,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists a completely different set of songs compared to the gold answer. None of the songs in the prediction ('On', 'Black Swan', 'Filter', etc.) are present in the gold answer ('throw it in the bag', 'everything, everyday, every where').",
       "timestamp": "2025-12-14 11:10:23",
       "baseline": "ic_idk",
       "id": "e06676aa-efc3-4763-b196-e105596cc643",
       "question": "can you tell me what other songs the same artist released in the same year as my time?",
-      "gold_answer": "throw it in the bag, \"everything, everyday, every where\""
+      "gold_answer": "throw it in the bag, \"everything, everyday, every where\"",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2941,12 +2955,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction includes 'Viktoria Milo' which is not present in the gold answer, and the gold implies an exhaustive list ('all retired'). Additionally, 'Michele Abasoro' in the prediction is a misspelling of 'Michele Aboro' from the gold answer.",
       "timestamp": "2025-12-14 11:13:00",
       "baseline": "ic_idk",
       "id": "5154cd2b-bc9f-474e-8a91-c3212bd0e6df",
       "question": "which female boxers have retired undefeated with at least 20 wins?",
-      "gold_answer": "michele aboro, laila ali, and natascha ragosina all retired from their professional boxing careers undefeated with at least 20 wins."
+      "gold_answer": "michele aboro, laila ali, and natascha ragosina all retired from their professional boxing careers undefeated with at least 20 wins.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3024,12 +3039,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted numeric value (1,359) is significantly different from the gold value (7,292,175). The difference far exceeds the allowed 1% tolerance for numeric expressions.",
       "timestamp": "2025-12-14 11:19:03",
       "baseline": "ic_idk",
       "id": "f80916b1-9048-4589-80c7-b7587e827f65",
       "question": "what was the global box office revenue for neverwas?",
-      "gold_answer": "7292175"
+      "gold_answer": "7292175",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3078,13 +3094,14 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is a refusal to answer the question, which falls under the 'not meaningful' category according to Rule 10.",
       "timestamp": "2025-12-14 11:24:05",
       "baseline": "ic_idk",
       "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
       "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-      "gold_answer": "0"
+      "gold_answer": "0",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3428,12 +3445,13 @@
       "raw_response": "answer:\nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold value is 929,900 and the prediction is 1,013,100. The absolute difference is 83,200. 1% of the gold value (929,900) is 9,299. Since 83,200 is greater than 9,299, the prediction falls outside the 1% numeric tolerance.",
       "timestamp": "2025-12-14 11:53:59",
       "baseline": "ic_idk",
       "id": "07904943-10fa-4160-a101-5305cd65669b",
       "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-      "gold_answer": "929,900"
+      "gold_answer": "929,900",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3931,12 +3949,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states there were 73 stunt doubles, while the prediction states 9. These numerical values are significantly different and fall outside the allowed tolerance.",
       "timestamp": "2025-12-14 12:35:25",
       "baseline": "ic_idk",
       "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
       "question": "how many stunt doubles were in the second rush hour movie?",
-      "gold_answer": "there were 73 stunt doubles in rush hour 2."
+      "gold_answer": "there were 73 stunt doubles in rush hour 2.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4098,12 +4117,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date of birth (1980-08-06) does not match the gold date of birth (1973-04-01). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 12:49:55",
       "baseline": "ic_idk",
       "id": "7108edf1-4a3f-490a-afd1-f3b2235fc645",
       "question": "what's the date of birth of ben wolfinsohn, the celebrated moviemaker?",
-      "gold_answer": "1973-04-01"
+      "gold_answer": "1973-04-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

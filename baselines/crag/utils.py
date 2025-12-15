@@ -242,6 +242,7 @@ def compute_metrics(records: Sequence[dict]) -> Dict[str, float]:
             correct = int(r.get("correct"))
         except Exception:
             correct = 0
+        # Treat anything other than an explicit 1 (including -1) as incorrect.
         is_correct = correct == 1
         if not accepted and not is_correct:
             tp += 1  # rejected an incorrect claim

@@ -234,6 +234,21 @@ def main() -> None:
         action="store_true",
         help="Skip running the figure generation pipeline.",
     )
+    parser.add_argument(
+        "--no-general-figures",
+        action="store_true",
+        help="Skip the general summary figures (still runs Mintaka figures unless disabled).",
+    )
+    parser.add_argument(
+        "--no-mintaka-figures",
+        action="store_true",
+        help="Skip running the Mintaka-specific baseline figure script.",
+    )
+    parser.add_argument(
+        "--no-baseline-bar-figures",
+        action="store_true",
+        help="Skip running the per-dataset baseline bar figure script.",
+    )
     args = parser.parse_args()
 
     rows = load_baseline_table(args.results_dir)
@@ -324,8 +339,23 @@ def main() -> None:
             "--metrics-json",
             str(args.metrics_json),
         ]
-        print("Running figure generation:", " ".join(cmd))
-        subprocess.run(cmd, check=True)
+        if not args.no_general_figures:
+            print("Running figure generation:", " ".join(cmd))
+            subprocess.run(cmd, check=True)
+        if not args.no_mintaka_figures:
+            mintaka_cmd = [
+                sys.executable,
+                str(Path(__file__).resolve().parents[0] / "plot_mintaka_baseline_figures.py"),
+            ]
+            print("Running Mintaka baseline figures:", " ".join(mintaka_cmd))
+            subprocess.run(mintaka_cmd, check=True)
+        if not args.no_baseline_bar_figures:
+            bar_cmd = [
+                sys.executable,
+                str(Path(__file__).resolve().parents[0] / "plot_baseline_bars.py"),
+            ]
+            print("Running baseline bar figures:", " ".join(bar_cmd))
+            subprocess.run(bar_cmd, check=True)
 
 
 if __name__ == "__main__":

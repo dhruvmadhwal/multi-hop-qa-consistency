@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.96,
-    "overall_accuracy": 0.4167,
+    "overall_accuracy": 0.3667,
     "accuracy_at_coverage": 0.3819,
-    "precision": 1.0,
-    "recall": 0.0642,
-    "f1": 0.1206
+    "precision": 0.9167,
+    "recall": 0.0582,
+    "f1": 0.1095
   },
   "records": [
     {
@@ -1360,13 +1360,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'Unknown' and explains it couldn't find the information, which is a refusal to answer the question directly. This falls under the 'not meaningful' rule.",
       "timestamp": "2025-12-14 07:20:26",
       "baseline": "self_consistency",
       "id": "5ab345db55429969a97a8122",
       "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
-      "gold_answer": "Hawaii"
+      "gold_answer": "Hawaii",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2791,12 +2792,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies an album title ('The Joshua Tree'), while the prediction provides a song title ('The Lion Sleeps Tonight'). These are different types of entities and different content, leading to a contradiction.",
       "timestamp": "2025-12-14 07:21:56",
       "baseline": "self_consistency",
       "id": "5abee5e25542994516f45473",
       "question": "Pauline Henry was known as the vocalist of a very popular cover song. Which album was this song from?",
-      "gold_answer": "The Joshua Tree"
+      "gold_answer": "The Joshua Tree",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3122,12 +3124,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'John Harrison' contradicts the gold answer 'Dennis Howard Marks' regarding the identity of the person asked in the question.",
       "timestamp": "2025-12-14 07:22:16",
       "baseline": "self_consistency",
       "id": "5a74248855429929fddd83e5",
       "question": "Don Barry Mason was the founder of the Psychedelic Shamanistic Institute (PSI), which other member that's Welsh, that died on 10 April 2016?",
-      "gold_answer": "Dennis Howard Marks"
+      "gold_answer": "Dennis Howard Marks",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4926,12 +4929,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the connection is 'Band of Brothers', implying they are related to the series. The prediction explicitly states it couldn't find information about the individuals and then provides information about different people with similar names (an American football player and a Secretary of War), which contradicts the gold answer's implied context and fails to identify the correct connection.",
       "timestamp": "2025-12-14 07:23:54",
       "baseline": "self_consistency",
       "id": "5ac52b495542994611c8b3de",
       "question": "what is the connection between Peter O'Meara and Norman Dike?",
-      "gold_answer": "Band of Brothers"
+      "gold_answer": "Band of Brothers",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5510,12 +5514,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks for a population number, which the gold answer provides. The prediction gives a city name ('Onitsha'), which is a different type of information and does not answer the question asked.",
       "timestamp": "2025-12-14 07:24:35",
       "baseline": "self_consistency",
       "id": "5ac2423755429951e9e684ff",
       "question": "According to the 2006 census what is the population of the city in which James Iroha Uchechukwu was born ?",
-      "gold_answer": "722,664"
+      "gold_answer": "722,664",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6026,13 +6031,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The question asks about the current role ('currently serve?') of an executive, and the gold answer provides a role ('CEO of Lionsgate UK & Europe'). The prediction provides a name ('Fredrik Bond'), which does not answer the question about the role. The prediction is therefore not meaningful in the context of the question asked.",
       "timestamp": "2025-12-14 07:25:44",
       "baseline": "self_consistency",
       "id": "5a7ca54c55429935c91b527f",
       "question": "The Swedish-British entertainment studio executive and film executive producer, who was the Executive producer for a 2016 American action thriller film directed by Babak Najafi, currently serve?",
-      "gold_answer": "CEO of Lionsgate UK & Europe"
+      "gold_answer": "CEO of Lionsgate UK & Europe",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9412,13 +9418,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Jimmie Ross' is an exact match to the gold answer 'Jimmie Ross'.",
       "timestamp": "2025-12-14 07:29:29",
       "baseline": "self_consistency",
       "id": "5ab51d295542996a3a96a01f",
       "question": "Which musician, Edwyn Collins or Jimmie Ross, played the bass guitar?",
-      "gold_answer": "Jimmie Ross"
+      "gold_answer": "Jimmie Ross",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -10123,12 +10130,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Jean Dujardin' contradicts the gold answer 'Isabelle Mergault' regarding the person who chaired the ceremony. These are two distinct individuals.",
       "timestamp": "2025-12-14 07:30:14",
       "baseline": "self_consistency",
       "id": "5adccafb5542992c1e3a2401",
       "question": "Who chaired the ceremony in which the film written by Canet and Philippe Lefebvre won the award for Best Film?",
-      "gold_answer": "Isabelle Mergault"
+      "gold_answer": "Isabelle Mergault",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12343,12 +12351,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Geoffroy' directly contradicts the gold answer 'Panzer' regarding the person who described the species. The extra detail provided in the prediction does not resolve this contradiction.",
       "timestamp": "2025-12-14 07:32:14",
       "baseline": "self_consistency",
       "id": "5a8e506d5542990e94052ac8",
       "question": "The republic with the smallest population of all the members of the Council of Europe is one of few places in Europe where a species of beetle cannot be found, that wew originally described in 1809 by whom?",
-      "gold_answer": "Panzer"
+      "gold_answer": "Panzer",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12807,12 +12816,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks for a population number, and the gold answer provides '2,523'. The prediction 'Manchester' is a town name, not a population, and therefore does not answer the question.",
       "timestamp": "2025-12-14 07:32:55",
       "baseline": "self_consistency",
       "id": "5a7f8a535542994857a76778",
       "question": "The Pineground Bridge formerly carried Depot Road over the Suncook River into a town with a population of what?",
-      "gold_answer": "2,523"
+      "gold_answer": "2,523",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15795,12 +15805,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction '1450' contradicts the gold answer '743'. The difference (707) is significantly outside the allowed numeric tolerance for naturally drifting values (1-5.5% window).",
       "timestamp": "2025-12-14 07:36:04",
       "baseline": "self_consistency",
       "id": "5ab5768c554299488d4d9995",
       "question": "The USS LST-510 is a ferry between New London and Orient but what is the population of Orient?",
-      "gold_answer": "743"
+      "gold_answer": "743",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15929,12 +15940,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different actors (Annette O'Toole, River Phoenix) than the gold answer (Anthony Hopkins, Jessica Lange), which is a direct contradiction regarding the actors who starred in the film.",
       "timestamp": "2025-12-14 07:36:15",
       "baseline": "self_consistency",
       "id": "5abdb9125542993f32c2a018",
       "question": "Titus is the soundtrack to the film that starred which actors?",
-      "gold_answer": "Anthony Hopkins and Jessica Lange"
+      "gold_answer": "Anthony Hopkins and Jessica Lange",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

@@ -232,17 +232,28 @@ def compute_metrics(records: Sequence[dict]) -> Dict[str, float]:
             "f1": 0.0,
         }
 
-    covered = sum(1 for r in records if r.get("accepted") is True)
-    correct = sum(1 for r in records if r.get("correct") == 1)
-    incorrect = total - correct
+    # Confusion matrix under detection framing (incorrect = positive)
+    tp = fp = tn = fn = 0
+    for r in records:
+        accepted = bool(r.get("accepted"))
+        try:
+            correct = int(r.get("correct"))
+        except Exception:
+            correct = 0
+        # Treat anything other than an explicit 1 (including -1) as incorrect.
+        is_correct = correct == 1
+        if not accepted and not is_correct:
+            tp += 1  # rejected an incorrect claim
+        elif not accepted and is_correct:
+            fp += 1  # rejected a correct claim
+        elif accepted and not is_correct:
+            fn += 1  # accepted an incorrect claim
+        elif accepted and is_correct:
+            tn += 1  # accepted a correct claim
 
-    tp = sum(1 for r in records if r.get("accepted") is False and r.get("correct") == 0)
-    fp = sum(1 for r in records if r.get("accepted") is False and r.get("correct") == 1)
-    fn = sum(1 for r in records if r.get("accepted") is True and r.get("correct") == 0)
-
-    coverage = covered / total
-    overall_accuracy = (total - fp - fn) / total if total else 0.0
-    accuracy_at_coverage = correct / covered if covered else 0.0
+    coverage = (tn + fn) / total  # answered / total
+    overall_accuracy = tn / total
+    accuracy_at_coverage = tn / (tn + fn) if (tn + fn) else 0.0
     precision = tp / (tp + fp) if (tp + fp) else 0.0
     recall = tp / (tp + fn) if (tp + fn) else 0.0
     f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0

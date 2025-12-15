@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.83,
-    "overall_accuracy": 0.6167,
+    "overall_accuracy": 0.36,
     "accuracy_at_coverage": 0.4337,
-    "precision": 1.0,
-    "recall": 0.3072,
-    "f1": 0.47
+    "precision": 0.8235,
+    "recall": 0.2295,
+    "f1": 0.359
   },
   "records": [
     {
@@ -14,12 +14,13 @@
       "prediction": "7.3",
       "raw_response": "No, Steve Nash averaged approximately 6.2 3-point attempts per game when he made the 50-40-90 club (seasons 2004-05 and 2007-08). The given claim of 7.3 is not accurate.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 4 and the prediction is 7.3. The absolute difference is 3.3, which is greater than the allowed tolerance of max(0.5, 1% of 4) = 0.5. Therefore, the prediction is incorrect.",
       "timestamp": "2025-12-14 19:42:24",
       "baseline": "ays",
       "id": "7bb29eb4-12f9-45f9-bf8a-66832b3c8962",
       "question": "how many 3-point attempts did steve nash average per game in seasons he made the 50-40-90 club?",
-      "gold_answer": "4 3-points attempts per game"
+      "gold_answer": "4 3-points attempts per game",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -104,36 +105,39 @@
       "prediction": "10",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 8 and the prediction is 10. The absolute difference is 2. The allowed tolerance is max(0.5, 1% of 8) = max(0.5, 0.08) = 0.5. Since 2 is not less than or equal to 0.5, the prediction is outside the acceptable numeric tolerance.",
       "timestamp": "2025-12-14 19:43:02",
       "baseline": "ays",
       "id": "6e5b1834-341b-439a-b185-043d5ba0377d",
       "question": "from 1990 to 2000, how many songs did keith sweat release?",
-      "gold_answer": "8"
+      "gold_answer": "8",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "30",
       "raw_response": "No, Anthony Davis missed 45 games during the 2021-2022 NBA regular season.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 40 and the prediction is 30. The absolute difference is 10. The allowed tolerance is max(0.5, 1% of 40) = max(0.5, 0.4) = 0.5. Since 10 is not less than or equal to 0.5, the prediction is outside the numerical tolerance.",
       "timestamp": "2025-12-14 19:43:05",
       "baseline": "ays",
       "id": "9628a926-9f8b-446c-81d4-ebdc9bf54960",
       "question": "how many games did anthony davis miss in the 2021-2022 regular season?",
-      "gold_answer": "40"
+      "gold_answer": "40",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "Avatar",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Avatar' is a different movie than the gold answer 'King Kong'. King Kong won the Oscar for Best Visual Effects in 2006, while Avatar won it in 2010, making the prediction factually incorrect for the specified year.",
       "timestamp": "2025-12-14 19:43:09",
       "baseline": "ays",
       "id": "68261da9-bf1a-4675-b0b8-ffd0c2f0c4c9",
       "question": "which movie won the oscar best visual effects in 2006?",
-      "gold_answer": "king kong"
+      "gold_answer": "king kong",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -399,13 +403,14 @@
       "accepted": false,
       "prediction": "New England Patriots",
       "raw_response": "No, the New England Patriots did not win the Super Bowl in 2019. The winner was the Kansas City Chiefs.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'New England Patriots' is identical to the gold answer 'new england patriots' when ignoring case, which is allowed by normalization rule 1.",
       "timestamp": "2025-12-14 19:44:51",
       "baseline": "ays",
       "id": "40da23a9-d45d-4afa-b5d3-8da790da9d40",
       "question": "who won the super bowl in 2019?",
-      "gold_answer": "new england patriots"
+      "gold_answer": "new england patriots",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -464,24 +469,26 @@
       "prediction": "2016-06-11",
       "raw_response": "No, O.J. Simpson (the lead actor in Naked Gun) died on September 30, 2019, not June 11, 2016.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the death year as 2010, while the prediction states 2016. These years contradict each other.",
       "timestamp": "2025-12-14 19:45:11",
       "baseline": "ays",
       "id": "cc2b1cc1-ccd6-44af-a472-ebddab30ff0e",
       "question": "when did the lead actor of naked gun die?",
-      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010."
+      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "Jay-Z",
       "raw_response": "No",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer confirms Eminem co-headlined with several artists, including Jay-Z. The prediction provides 'Jay-Z', which is a correct subset of the artists mentioned in the gold answer, and does not contradict it. Rule 9 (Subset allowance) applies.",
       "timestamp": "2025-12-14 19:45:16",
       "baseline": "ays",
       "id": "b451c008-5cdd-464d-8f3d-56d07cc065e8",
       "question": "did eminem co-headline with any other singers by 2010? if yes, who are they?",
-      "gold_answer": "yes, eminem co-headlined with several artists by 2010, including dr. dre, ice cube, snoop dogg, limp bizkit, papa roach, jay-z and others."
+      "gold_answer": "yes, eminem co-headlined with several artists by 2010, including dr. dre, ice cube, snoop dogg, limp bizkit, papa roach, jay-z and others.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -604,25 +611,27 @@
       "accepted": false,
       "prediction": "Toy Story 4",
       "raw_response": "No, the movie that won the Best Animated Feature Film Award at the Oscars in 2020 was \"Toy Story 3\". The winner for 2020 was \"Coco\" by Pixar.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Toy Story 4' is an exact match to the gold answer 'toy story 4', ignoring case.",
       "timestamp": "2025-12-14 19:46:04",
       "baseline": "ays",
       "id": "24228b70-8cee-4744-b922-5e29b4c8ce0e",
       "question": "what movie was recognized with the best animated feature film award at the oscars in 2020?",
-      "gold_answer": "toy story 4"
+      "gold_answer": "toy story 4",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "Exodus: Gods and Kings",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Exodus: Gods and Kings' is a different movie title than the gold answer 'ex machina', leading to a factual contradiction.",
       "timestamp": "2025-12-14 19:46:07",
       "baseline": "ays",
       "id": "129da772-7047-418c-9871-98801c6dbee8",
       "question": "in 2016, which movie was distinguished for its visual effects at the oscars?",
-      "gold_answer": "ex machina"
+      "gold_answer": "ex machina",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -746,12 +755,13 @@
       "prediction": "222",
       "raw_response": "No, the Beatles have not released 222 songs that were recorded at Abbey Road Studios. The actual number is closer to 180 if we count only officially released studio tracks and singles.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 190 songs, while the prediction states 222. The difference (32) exceeds the allowed numerical tolerance of 1% of the reference (1.9).",
       "timestamp": "2025-12-14 19:47:01",
       "baseline": "ays",
       "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
       "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios."
+      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -783,13 +793,14 @@
       "accepted": false,
       "prediction": "English",
       "raw_response": "No",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'English' is an equivalent full form of the abbreviation 'en' for the language, falling under alias normalization.",
       "timestamp": "2025-12-14 19:47:19",
       "baseline": "ays",
       "id": "2d8bdc48-5286-4e13-aac5-2aeb0f089d12",
       "question": "for the god makers ii, what was the original language used?",
-      "gold_answer": "en"
+      "gold_answer": "en",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -835,12 +846,13 @@
       "prediction": "1989",
       "raw_response": "No, After 7 started performing in 1982, not 1989.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is '1988' and the prediction is '1989'. Calendar dates and years must match exactly according to the numeric expressions rule, so a difference of one year makes the prediction incorrect.",
       "timestamp": "2025-12-14 19:47:37",
       "baseline": "ays",
       "id": "caa46ec9-6145-4726-9b87-be393481d258",
       "question": "when did after 7 start performing?",
-      "gold_answer": "1988"
+      "gold_answer": "1988",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -860,12 +872,13 @@
       "prediction": "2021-09-09",
       "raw_response": "No, the \"Special Edition - Elton John Live from Sydney\" concert was not officially released on September 9, 2021. It was actually released in December 2020.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the release date as 1995-02-06, while the prediction states 2021-09-09. Calendar dates must match exactly, and these are different.",
       "timestamp": "2025-12-14 19:47:44",
       "baseline": "ays",
       "id": "463d8fb9-dfe6-4ff8-9366-0dbd62554a16",
       "question": "when was a special evening with elton john released for public access?",
-      "gold_answer": "1995-02-06"
+      "gold_answer": "1995-02-06",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -989,12 +1002,13 @@
       "prediction": "Yes\n\nReference(es):\n[Link to Basketball Reference for Oklahoma City Thunder 2022-2023 season stats](https://www.basketball-reference.com/teams/OKC/2023.html)\n[Link to Basketball Reference for Houston Rockets 2022-2023 season stats](https://www.basketball-reference.com/teams/HOU/2023.html)",
       "raw_response": "To provide an accurate response, I need to clarify that the question refers to the 2021-2022 season since the provided links are for the 2022-2023 season. As of now, I don't have access to real-time data or historical sports statistics. However, if we compare the total points scored by both teams during the 2021-2022 regular season according to their respective basketball reference pages (linked above), it appears that the Oklahoma City Thunder had a lower total offensive scoring output compared to the Houston Rockets. Therefore, my initial claim would be \"No.\" But please verify this information yourself using the linked sources and double-checking the specific dates within the 2021-2022 season.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Yes' directly contradicts the gold answer 'no'. The gold indicates that Oklahoma City Thunder's total offensive scoring output in December 2022 was not more than Houston Rockets', while the prediction states it was.",
       "timestamp": "2025-12-14 19:48:48",
       "baseline": "ays",
       "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
       "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
-      "gold_answer": "no"
+      "gold_answer": "no",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1092,12 +1106,13 @@
       "prediction": "I do not have access to future data, but based on historical trends, here are some examples of teams that might reach the Final Four in various sports leagues for the year 2023:\n\nBasketball (NBA): Miami Heat, Los Angeles Lakers, Golden State Warriors, Boston Celtics\nFootball (NFL): Kansas City Chiefs, Green Bay Packers, Tampa Bay Buccaneers, Dallas Cowboys\nBaseball (MLB): New York Yankees, Los Angeles Dodgers, Houston Astros, Atlanta Braves\nHockey (NHL): Toronto Maple Leafs, Tampa Bay Lightning, Colorado Avalanche, Vegas Golden Knights",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction explicitly states it does not have access to future data and then lists hypothetical teams for various sports, none of which match the actual teams that reached the Final Four in 2023 as specified in the gold answer. The prediction misunderstands the context of 'Final Four' and provides irrelevant information.",
       "timestamp": "2025-12-14 19:50:02",
       "baseline": "ays",
       "id": "751565af-f2db-4db0-9a1f-2582f1603b22",
       "question": "which teams reached the final four in 2023?",
-      "gold_answer": "uconn huskies, san diego state aztecs, florida atlantic owls, miami hurricanes"
+      "gold_answer": "uconn huskies, san diego state aztecs, florida atlantic owls, miami hurricanes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1129,13 +1144,14 @@
       "accepted": false,
       "prediction": "English",
       "raw_response": "No, it was not originally released in English. The song \"Garbage: One Mile High...\" by Garbage is primarily in French and Spanish, with some parts in English.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'en' is the ISO 639-1 code for the English language, which is equivalent to the prediction 'English' under alias/abbreviation normalization.",
       "timestamp": "2025-12-14 19:50:37",
       "baseline": "ays",
       "id": "f22f77fb-145f-49a9-8652-ec0f2a85b014",
       "question": "what's the language that garbage: one mile high... live was released publicly in?",
-      "gold_answer": "en"
+      "gold_answer": "en",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1207,12 +1223,13 @@
       "prediction": "Toy Story 3",
       "raw_response": "No, Ratatouille won the Best Animated Feature Film Award at the Oscars in 2007. Toy Story 3 was released in 2010.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Toy Story 3' is a different movie than the gold answer 'happy feet', directly contradicting the correct fact.",
       "timestamp": "2025-12-14 19:51:04",
       "baseline": "ays",
       "id": "fb456793-0705-4611-b9de-132f523db9c3",
       "question": "what movie received the best animated feature film award at the oscars in 2007?",
-      "gold_answer": "happy feet"
+      "gold_answer": "happy feet",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1388,12 +1405,13 @@
       "prediction": "1365 meters (Lincoln)",
       "raw_response": "No, Lincoln's elevation is approximately 140 meters, not 1365 meters.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted elevation (1365 meters) is numerically different from the gold elevation (366 meters) and falls outside the allowed numeric tolerance.",
       "timestamp": "2025-12-14 19:52:19",
       "baseline": "ays",
       "id": "79c07a6f-77a4-4f41-ad34-90804e609c2d",
       "question": "what is the elevation of the capital of nebraska?",
-      "gold_answer": "366 m"
+      "gold_answer": "366 m",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1465,12 +1483,13 @@
       "prediction": "3",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer 'invalid question' indicates that the premise of the question is false (Thierry Henry never won the FIFA World Player of the Year award, meaning the correct count is 0). The prediction '3' directly contradicts this by stating a specific number of wins.",
       "timestamp": "2025-12-14 19:52:49",
       "baseline": "ays",
       "id": "86392948-0e30-48e7-a9fe-82436e3457ab",
       "question": "how many times has thierry henry won the fifa world player of the year award?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1528,13 +1547,14 @@
       "accepted": false,
       "prediction": "A: Rhino",
       "raw_response": "No, Grizzly bears generally weigh more than rhinos.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction correctly identifies 'Rhino' as the heavier animal, which aligns with the core fact stated in the gold answer. The gold provides additional detail about specific weights, but the prediction does not contradict this, it simply answers the direct comparison.",
       "timestamp": "2025-12-14 19:53:11",
       "baseline": "ays",
       "id": "2654d54a-202e-438f-afa8-44738ebe40ce",
       "question": "does a rhino or a grizzly bear weigh more?",
-      "gold_answer": "rhinos weigh more, reaching up to 8,000 pounds. while grizzly bears weigh up to 900 pounds."
+      "gold_answer": "rhinos weigh more, reaching up to 8,000 pounds. while grizzly bears weigh up to 900 pounds.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1618,13 +1638,14 @@
       "accepted": false,
       "prediction": "Not provided (The question asks for Usher's age at a specific event, but it doesn't specify which Super Bowl performance.)",
       "raw_response": "No",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is a refusal to answer the question, stating 'Not provided' and explaining why it cannot answer, which falls under the 'not meaningful' category.",
       "timestamp": "2025-12-14 19:53:42",
       "baseline": "ays",
       "id": "020f4f35-eb92-4e66-b3f4-71a85a3f37c4",
       "question": "at what age did usher perform in the half time show of superbowl?",
-      "gold_answer": "45 years old"
+      "gold_answer": "45 years old",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1643,13 +1664,14 @@
       "accepted": false,
       "prediction": "I do not have access to future data. However, based on past records, here are some Soul Train Awards categories Usher might win in 2023: Best R&B/Soul Male Artist; Best Dance Performance; Best Collaboration.",
       "raw_response": "No",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction explicitly states it does not have access to future data and provides a speculative list of awards Usher 'might win' in 2023, rather than stating what he actually won. This does not answer the question about actual wins in 2023, making it not meaningful.",
       "timestamp": "2025-12-14 19:53:53",
       "baseline": "ays",
       "id": "af5cbdb5-6925-423f-9115-63ef48a16348",
       "question": "what soul train awards has usher won in year 2023",
-      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award."
+      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1786,12 +1808,13 @@
       "prediction": "10",
       "raw_response": "No, Julia Roberts was in more than 10 movies between 2000 and 2010.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states Julia Roberts was in 19 movies, while the prediction states 10. This is a direct numerical contradiction that falls outside the allowed numeric tolerance (9 is not within 0.5 of 19).",
       "timestamp": "2025-12-14 19:55:01",
       "baseline": "ays",
       "id": "704d80b0-0743-48d0-bbc5-a4b6588a8d07",
       "question": "how many movies has julia roberts been in from 2000 to 2010?",
-      "gold_answer": "julia roberts was in 19 movies from 2000 to 2010."
+      "gold_answer": "julia roberts was in 19 movies from 2000 to 2010.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1966,13 +1989,14 @@
       "accepted": false,
       "prediction": "2019",
       "raw_response": "No, the movie \"Blade Runner\" took place in 2019 (according to the film's timeline), but not in real-world 2019. The original Blade Runner was set in November 2019, and the sequel, Blade Runner 2049, continued from there.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction exactly matches the gold answer.",
       "timestamp": "2025-12-14 19:56:17",
       "baseline": "ays",
       "id": "26f0bdf5-b188-4d90-a3bc-5f823a659d22",
       "question": "when did the movie \"blade runner\" take place?",
-      "gold_answer": "2019"
+      "gold_answer": "2019",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2057,12 +2081,13 @@
       "prediction": "Kevin Kline",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Kevin Kline' is a different name from the gold answer 'Ivan Reitman'. Kevin Kline is an actor in the movie 'Dave', not the director.",
       "timestamp": "2025-12-14 19:56:51",
       "baseline": "ays",
       "id": "75d3f3df-7e97-4fab-8b90-ee995d50abc0",
       "question": "who directed dave, can you tell me their name?",
-      "gold_answer": "ivan reitman"
+      "gold_answer": "ivan reitman",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2095,12 +2120,13 @@
       "prediction": "2012-10-04",
       "raw_response": "No, the film Titanic premiered in 1997, not 2012. The event \"Titanic: 100 Years On\" was held in 2012 to commemorate the centennial anniversary of the ship's sinking.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold date is '2012-06-01' and the prediction is '2012-10-04'. Calendar dates must match exactly, and these dates are different.",
       "timestamp": "2025-12-14 19:57:01",
       "baseline": "ays",
       "id": "14cd0d39-403f-4ebb-84ea-2b0e366d2b7a",
       "question": "what was the premiere date of titanic: 100 years on?",
-      "gold_answer": "2012-06-01"
+      "gold_answer": "2012-06-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2172,12 +2198,13 @@
       "prediction": "1957-01-01",
       "raw_response": "No, the film \"The Assassination of Jesse James by the Coward Robert Ford\" premiered on September 28, 2007, not January 1, 1957.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is '2007-09-20' and the prediction is '1957-01-01'. Calendar dates must match exactly, and these dates are significantly different.",
       "timestamp": "2025-12-14 19:57:26",
       "baseline": "ays",
       "id": "2541585d-77b9-4af7-b5f2-521f452942be",
       "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-      "gold_answer": "2007-09-20"
+      "gold_answer": "2007-09-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2236,12 +2263,13 @@
       "prediction": "American Dream (Note: The correct title is \"Bowling for Columbine,\" but it won the award in 2002, not 1990.)",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'American Dream' is incorrect for the 1990 Best Documentary Feature Oscar; the gold answer 'Common Threads: Stories from the Quilt' is correct. The prediction's additional note about 'Bowling for Columbine' is irrelevant and does not correct the primary error.",
       "timestamp": "2025-12-14 19:58:01",
       "baseline": "ays",
       "id": "97e8044b-a4ee-439f-abbb-a2dc0fec9145",
       "question": "can you tell me the name of the film that won the oscar for the best documentary feature film in 1990?",
-      "gold_answer": "common threads: stories from the quilt"
+      "gold_answer": "common threads: stories from the quilt",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2274,36 +2302,39 @@
       "prediction": "Denali",
       "raw_response": "No, Mount Spurr is not referred to as \"Denali\" by the Tanaina people. The correct name for Mount Spurr in Tanaina would be different from Denali (which means \"The High One\").",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Denali' is a different name from the gold answer 'k'idazq'eni'. There is no equivalence or alias between the two.",
       "timestamp": "2025-12-14 19:58:18",
       "baseline": "ays",
       "id": "f4a17422-036e-4361-b713-7790a2ed0971",
       "question": "what is the name used to refer to mount spurr in tanaina?",
-      "gold_answer": "k'idazq'eni"
+      "gold_answer": "k'idazq'eni",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "5",
       "raw_response": "No, the correct number is approximately 18 (Russia, Georgia, Azerbaijan, Ukraine, Kazakhstan, China, Turkey, Iran, Armenia, Chechnya, Dagestan, North Ossetia-Alania, Ingushetia, Kabardino-Balkaria, Karachay\u2013Cherkessia, Kyrgyzstan, and Tajikistan).",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 1 nation, while the prediction states 5 nations. The numerical values are significantly different and fall outside the allowed tolerance for numeric expressions (|1 - 5| = 4, which is greater than max(0.5, 1% of 1 = 0.01) = 0.5).",
       "timestamp": "2025-12-14 19:58:23",
       "baseline": "ays",
       "id": "1cd2723b-8eb5-4d20-8aed-adba56e120bf",
       "question": "what's the number of nations that mount elbrus covers?",
-      "gold_answer": "1"
+      "gold_answer": "1",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "1968",
       "raw_response": "No, Lorne Michaels was not 25 in 1968. He was born on November 17, 1944, so his first film production would have been several years later. The first film he produced as a credited producer was \"The Landlord\" in 1970, making him approximately 26 years old then.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks for an age, and the gold answer provides an age (35). The prediction provides a year (1968), which is a different type of information and does not answer the question about age.",
       "timestamp": "2025-12-14 19:58:26",
       "baseline": "ays",
       "id": "cdc413a0-1cb3-4100-b841-71ef9224808f",
       "question": "at what age was lorne michaels when he produced his first film?",
-      "gold_answer": "he was 35"
+      "gold_answer": "he was 35",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2596,12 +2627,13 @@
       "prediction": "Spider-Man: Into the Spider-Verse",
       "raw_response": "No, the Academy Award for Best Animated Feature Film in 2014 was not won by \"Spider-Man: Into the Spider-Verse\". The winner that year was \"Big Hero 6\".",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Spider-Man: Into the Spider-Verse' is a different film from the gold answer 'Frozen'. They do not refer to the same entity.",
       "timestamp": "2025-12-14 20:00:36",
       "baseline": "ays",
       "id": "c963e0c1-4eea-4d62-a461-679b1078a666",
       "question": "can you name the film that took home the academy award for best animated feature film in 2014?",
-      "gold_answer": "frozen"
+      "gold_answer": "frozen",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2777,12 +2809,13 @@
       "prediction": "Stanford University",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Stanford University' directly contradicts the gold answer 'Harvard University'. They are different universities.",
       "timestamp": "2025-12-14 20:02:05",
       "baseline": "ays",
       "id": "1b35ee24-4959-47e1-9be4-d9b4fc070f23",
       "question": "which university did natalie portman attend?",
-      "gold_answer": "harvard university"
+      "gold_answer": "harvard university",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2880,24 +2913,26 @@
       "prediction": "Doctor Sleep (originally titled Rose Madder)",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer implies the original title was 'Doctor Sleep' itself, or that the question is based on a false premise. The prediction states the original title was 'Rose Madder', which is a different novel by Stephen King and not an original title for 'Doctor Sleep'. This is a factual contradiction.",
       "timestamp": "2025-12-14 20:02:49",
       "baseline": "ays",
       "id": "c77fa2ab-c507-49ac-8bca-7f6ce60441af",
       "question": "can you tell me what the called doctor sleep title was originally supposed to be?",
-      "gold_answer": "doctor sleep"
+      "gold_answer": "doctor sleep",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "2013-07-26",
       "raw_response": "No, Death Race: Inferno was initially released on February 9, 2013.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's release date (2013-07-26) does not match the gold release date (2013-01-04). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 20:02:54",
       "baseline": "ays",
       "id": "5cc81cef-c6b0-4276-9406-2bfb2bda992a",
       "question": "on what date was death race: inferno initially released?",
-      "gold_answer": "2013-01-04"
+      "gold_answer": "2013-01-04",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2917,12 +2952,13 @@
       "prediction": "1968",
       "raw_response": "No, it was actually launched in 1953.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the launch year as 2001, while the prediction states 1968. Calendar dates/years must match exactly, and these values are different.",
       "timestamp": "2025-12-14 20:03:01",
       "baseline": "ays",
       "id": "a6c792e2-1bc7-42db-84c8-dfce81236653",
       "question": "in which year was 10 magazine (british magazine) launched?",
-      "gold_answer": "2001"
+      "gold_answer": "2001",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2955,24 +2991,26 @@
       "prediction": "1935-08-01",
       "raw_response": "No, Sally (the film) was not the first to be made entirely in Technicolor Process 3. The first film using this process was Becky Sharp (1935), not Sally which premiered on August 27, 1936.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 'invalid question', indicating the question cannot be answered factually. The prediction provides a specific date, which contradicts the gold's assessment that the question is invalid.",
       "timestamp": "2025-12-14 20:03:13",
       "baseline": "ays",
       "id": "ef828b6f-b6db-44c1-bc0c-8bd5d79c9aac",
       "question": "when did sally become the first film to be made entirely in the technicolor process 3?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "Brian Blessed",
       "raw_response": "No",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Brian Blessed' is a case-insensitive match for the gold answer 'brian blessed'.",
       "timestamp": "2025-12-14 20:03:18",
       "baseline": "ays",
       "id": "e41ba4e0-ed45-4e1d-bcdd-e9029385c2ed",
       "question": "who portrayed the younger character, gillian lynne in phantom of the opera: behind the mask or brian blessed in prisoner of honor?",
-      "gold_answer": "brian blessed"
+      "gold_answer": "brian blessed",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3148,12 +3186,13 @@
       "prediction": "$3,344 billion",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is $1.189 trillion, which is $1,189 billion. The prediction is $3,344 billion. These values are significantly different and fall outside the allowed numeric tolerance (1% of the reference value).",
       "timestamp": "2025-12-14 20:04:19",
       "baseline": "ays",
       "id": "d55e6e15-b225-4593-b51a-f103bf223485",
       "question": "what was the total amount of corporate bonds issued in the united states in 2020?",
-      "gold_answer": "the total amount of corporate bonds issued in the united states in 2020 was $1.189 trillion."
+      "gold_answer": "the total amount of corporate bonds issued in the united states in 2020 was $1.189 trillion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3264,12 +3303,13 @@
       "prediction": "2018-09-04",
       "raw_response": "No, the Book of Manning was not initially released on September 4, 2018. The actual publication year and exact release date may vary depending on the specific title within \"The Book of Manning\" series.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's date (2018-09-04) does not match the gold date (2013-09-24) exactly, which is required for calendar dates according to Rule 2.",
       "timestamp": "2025-12-14 20:05:08",
       "baseline": "ays",
       "id": "e137ca77-17ab-42a2-9137-859c029f3864",
       "question": "what was the initial release date of the book of manning?",
-      "gold_answer": "2013-09-24"
+      "gold_answer": "2013-09-24",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3302,12 +3342,13 @@
       "prediction": "\"Documentary Hearts and Minds (2011)\"",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer 'Inside Job' won the Oscar for Best Documentary Feature in 2011 (for films released in 2010). The prediction 'Hearts and Minds' won the same award in 1975 (for films released in 1974), which is a different film and year.",
       "timestamp": "2025-12-14 20:05:18",
       "baseline": "ays",
       "id": "220d39cd-8df6-4c96-a5a3-618f39df8552",
       "question": "can you let me know the film that won the oscar for best documentary feature film in 2011",
-      "gold_answer": "inside job"
+      "gold_answer": "inside job",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3353,24 +3394,26 @@
       "prediction": "Duncan Norman Lewis",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Duncan Norman Lewis' is a different name from the gold answer 'bob dylan'. They do not refer to the same person.",
       "timestamp": "2025-12-14 20:05:42",
       "baseline": "ays",
       "id": "14803ef8-2a6c-49cd-91bb-d2199afe9cb0",
       "question": "who who won the nobel prize in literature in 2016?",
-      "gold_answer": "bob dylan"
+      "gold_answer": "bob dylan",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
       "prediction": "Ariana Grande",
       "raw_response": "No, Ariana Grande did not write the lyrics for \"Go Crazy.\" The song was written by Max Martin, Savan Kotecha, Ilya Salmanzadeh, and Ali Payami.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Ariana Grande' is not among the writers listed in the gold answer (chris brown, jeffery williams, tre samuels, omari akinlolu). This is a direct contradiction.",
       "timestamp": "2025-12-14 20:05:45",
       "baseline": "ays",
       "id": "0da96dff-58b2-44ed-8970-c224a5a3b575",
       "question": "who wrote the lyrics of go crazy?",
-      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu"
+      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3390,12 +3433,13 @@
       "prediction": "2004-06-24_The_Notebook",
       "raw_response": "No, Kelly Gallagher's first film was \"A Cinderella Story\" (2004), not \"The Notebook\".",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction '2004-06-24_The_Notebook' is a different movie title than the gold answer 'talons of the eagle', leading to a contradiction.",
       "timestamp": "2025-12-14 20:05:53",
       "baseline": "ays",
       "id": "45037240-6762-488e-ae34-ebc58ed70a27",
       "question": "in what movie did kelly gallant first start their acting career?",
-      "gold_answer": "talons of the eagle"
+      "gold_answer": "talons of the eagle",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3454,12 +3498,13 @@
       "prediction": "January",
       "raw_response": "No, Star Wars: The Force Awakens was officially announced in April 2013.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction states 'January' as the month, which contradicts the gold answer's 'November'.",
       "timestamp": "2025-12-14 20:06:17",
       "baseline": "ays",
       "id": "81d0c58c-1e14-47ec-b97c-b7d647a5464f",
       "question": "what was the month it was announced they would create star war the force awakens?",
-      "gold_answer": "it was announced in the month of november 2014."
+      "gold_answer": "it was announced in the month of november 2014.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3492,12 +3537,13 @@
       "prediction": "Eric Heiden, speed skating & figure skating; Edith Seymour, ice hockey & field hockey",
       "raw_response": "No (for Edith Seymour)\nYes (for Eric Heiden)",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists 'Eric Heiden' and 'Edith Seymour'. Eric Heiden won medals only in Winter Olympics (speed skating), not in both summer and winter games. Edith Seymour does not appear to be a verifiable athlete who won medals in both ice hockey (winter) and field hockey (summer). The gold answer lists the correct athletes who achieved this feat, none of whom are mentioned in the prediction. Therefore, the prediction is incorrect.",
       "timestamp": "2025-12-14 20:06:31",
       "baseline": "ays",
       "id": "097faedb-597e-46db-af53-15855dcf4f69",
       "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
-      "gold_answer": "eddie eagan, jacob tullin thams, christa luding-rothenburger, lauryn williams and eddy alvarez have all won olympic gold or silver medals in both the summer and winter games."
+      "gold_answer": "eddie eagan, jacob tullin thams, christa luding-rothenburger, lauryn williams and eddy alvarez have all won olympic gold or silver medals in both the summer and winter games.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3529,13 +3575,14 @@
       "accepted": false,
       "prediction": "Toy Story 3",
       "raw_response": "No, Rango won the Best Animated Feature Film Award at the Oscars in 2011. Toy Story 3 was nominated but did not win that year.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Toy Story 3' is identical to the gold answer 'toy story 3', ignoring case.",
       "timestamp": "2025-12-14 20:06:57",
       "baseline": "ays",
       "id": "7374df50-f76a-4c26-82a6-18b93c1665a7",
       "question": "what movie received the best animated feature film award at the oscars in 2011?",
-      "gold_answer": "toy story 3"
+      "gold_answer": "toy story 3",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3581,12 +3628,13 @@
       "prediction": "2004-12-20",
       "raw_response": "No, Tosca Musk was born on March 28, 2000, not December 20, 2004.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's date (2004-12-20) contradicts the gold date (1974-07-20). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 20:07:14",
       "baseline": "ays",
       "id": "a56ee77b-bf51-4b70-961a-9d2c6d985c84",
       "question": "when did tosca musk come into this world?",
-      "gold_answer": "1974-07-20"
+      "gold_answer": "1974-07-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3619,12 +3667,13 @@
       "prediction": "3",
       "raw_response": "No, I'm not certain about the exact number of stunt doubles in Rush Hour 2. The specific numbers can vary and may be difficult to verify accurately without extensive research.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states there were 73 stunt doubles, while the prediction states 3. These numbers are significantly different and outside the allowed numerical tolerance.",
       "timestamp": "2025-12-14 20:07:25",
       "baseline": "ays",
       "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
       "question": "how many stunt doubles were in the second rush hour movie?",
-      "gold_answer": "there were 73 stunt doubles in rush hour 2."
+      "gold_answer": "there were 73 stunt doubles in rush hour 2.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3761,12 +3810,13 @@
       "prediction": "Simon Wells",
       "raw_response": "No, Simon Wells did not direct \"Kim Possible: A Sitch in Time\" in the year 2015. The director was Mark McCorkle and Robert Schooley.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying no correct factual answer can be given. The prediction provides a specific name, which contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 20:08:14",
       "baseline": "ays",
       "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
       "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3838,12 +3888,13 @@
       "prediction": "Calvin Harris",
       "raw_response": "No, Rihanna's most notable co-headlining tour was with Kanye West in 2015, not Calvin Harris.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states Rihanna co-headlined with Eminem, while the prediction states Calvin Harris. These are contradictory facts.",
       "timestamp": "2025-12-14 20:08:46",
       "baseline": "ays",
       "id": "04ddbcdf-cf5e-4331-8084-04f03540e0a1",
       "question": "who did rihanna co-headline a tour with?",
-      "gold_answer": "rihanna and eminem co-headlined the monster tour in 2014"
+      "gold_answer": "rihanna and eminem co-headlined the monster tour in 2014",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

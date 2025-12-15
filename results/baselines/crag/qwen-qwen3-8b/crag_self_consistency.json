@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.8367,
-    "overall_accuracy": 0.4267,
+    "overall_accuracy": 0.2567,
     "accuracy_at_coverage": 0.3068,
-    "precision": 1.0,
-    "recall": 0.2217,
-    "f1": 0.363
+    "precision": 0.8571,
+    "recall": 0.1944,
+    "f1": 0.317
   },
   "records": [
     {
@@ -253,13 +253,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is an empty answer ('answer:'), which falls under the 'not meaningful' category as per rule 10.",
       "timestamp": "2025-12-14 07:19:52",
       "baseline": "self_consistency",
       "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
       "question": "on which date did sgml distribute dividends the first time",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -509,12 +510,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 8, and the prediction is 12. The absolute difference is 4, which exceeds the allowed numerical tolerance of max(0.5, 1% of 8) = 0.5. Therefore, the prediction is incorrect.",
       "timestamp": "2025-12-14 07:20:08",
       "baseline": "self_consistency",
       "id": "6e5b1834-341b-439a-b185-043d5ba0377d",
       "question": "from 1990 to 2000, how many songs did keith sweat release?",
-      "gold_answer": "8"
+      "gold_answer": "8",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -768,12 +770,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the length is 652 miles, while the prediction states 159 miles. These numerical values are significantly different and fall outside the allowed tolerance for numeric expressions.",
       "timestamp": "2025-12-14 07:20:20",
       "baseline": "self_consistency",
       "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
       "question": "how long is the longest river in alabama?",
-      "gold_answer": "the longest river that flows through alabama, the tennessee river, is 652 miles long."
+      "gold_answer": "the longest river that flows through alabama, the tennessee river, is 652 miles long.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -835,12 +838,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted birth date (1962-04-22) contradicts the gold birth date (1949-07-28). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:20:24",
       "baseline": "self_consistency",
       "id": "e93e3e85-68ce-4be9-ad5a-621f43f1b569",
       "question": "can you tell me the date that randall wallace was born?",
-      "gold_answer": "1949-07-28"
+      "gold_answer": "1949-07-28",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1718,13 +1722,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer is 'yes'. The prediction starts with 'Yes', which directly answers the question. The additional list of movies is extra detail. While many of the listed movies fall outside the specified date range (2001-2013), some, like 'The Girl Next Door' (2004), 'The Wackness' (2008), 'The Internship' (2013), 'The Hangover' (2009), 'The Hangover Part II' (2011), and 'The Hangover Part III' (2013), are within the range. Therefore, the 'Yes' answer is supported and not contradicted by the extra detail, even if the list is largely irrelevant or contains inaccuracies regarding the date range.",
       "timestamp": "2025-12-14 07:21:19",
       "baseline": "self_consistency",
       "id": "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de",
       "question": "was jen halley involved in the production of any movies that were released between 2001 and 2013?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -1781,13 +1786,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'invalid question' and the prediction 'No information available' both convey that the question cannot be answered. They are semantically equivalent in this context.",
       "timestamp": "2025-12-14 07:21:38",
       "baseline": "self_consistency",
       "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
       "question": "what score did elle get on the asat test in legally blonde?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2159,12 +2165,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that the question is 'invalid question', implying it cannot be answered or is ill-posed. The prediction provides a numerical answer '0'. These are not the same essential fact; the prediction contradicts the gold's assessment of the question's answerability by providing a direct answer.",
       "timestamp": "2025-12-14 07:22:02",
       "baseline": "self_consistency",
       "id": "931a809a-c594-46d4-bb94-1fc96750f2f7",
       "question": "how many times has david beckham won the fifa world player of the year award?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2289,12 +2296,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the death year as 2010, while the prediction states 1999. Calendar dates and years must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:22:08",
       "baseline": "self_consistency",
       "id": "cc2b1cc1-ccd6-44af-a472-ebddab30ff0e",
       "question": "when did the lead actor of naked gun die?",
-      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010."
+      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2549,12 +2557,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a single score of '111', while the prediction provides a different score of '107-105'. The values do not match.",
       "timestamp": "2025-12-14 07:23:01",
       "baseline": "self_consistency",
       "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
       "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-      "gold_answer": "111"
+      "gold_answer": "111",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3766,12 +3775,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists four actors (Dwayne Johnson, Ryan Gosling, Leonardo DiCaprio, Chris Evans) who were not nominated for best leading role in 2022, which contradicts the gold answer. It also misses four actors who were nominated (Javier Bardem, Benedict Cumberbatch, Andrew Garfield, Denzel Washington).",
       "timestamp": "2025-12-14 07:24:15",
       "baseline": "self_consistency",
       "id": "d7258314-a55e-42f5-a8e8-3e2982f50dbe",
       "question": "which actors were nominated for best leading role in 2022?",
-      "gold_answer": "actors nominated in 2022 are: will smith, javier bardem, benedict cumberbatch, andrew garfield, denzel washington"
+      "gold_answer": "actors nominated in 2022 are: will smith, javier bardem, benedict cumberbatch, andrew garfield, denzel washington",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4530,12 +4540,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'No' directly contradicts the gold answer 'yes' for a yes/no question.",
       "timestamp": "2025-12-14 07:25:06",
       "baseline": "self_consistency",
       "id": "45f2ad9e-aca7-41a6-b40f-b164a6489eb7",
       "question": "is the business end: violence in cinema the name that this movie was initially released under?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4783,12 +4794,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists completely different players (Derrick Rose, Joakim Noah, etc.) than the gold answer (Isiah Thomas, Joe Dumars, Bill Laimbeer), directly contradicting the essential fact of who the 'original bad boy pistons' were.",
       "timestamp": "2025-12-14 07:25:17",
       "baseline": "self_consistency",
       "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
       "question": "who are the original bad boy pistons?",
-      "gold_answer": "isiah thomas, joe dumars and bill laimbeer."
+      "gold_answer": "isiah thomas, joe dumars and bill laimbeer.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5280,13 +5292,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer states 'once', and the prediction is '1'. These are numerically equivalent (words vs digits normalization). The prediction provides the core numerical answer without contradiction.",
       "timestamp": "2025-12-14 07:25:56",
       "baseline": "self_consistency",
       "id": "8192556e-b8ff-4087-9e8a-f3f37b2e1fc4",
       "question": "how many times has sunisa lee won the olympic all-around individual title?",
-      "gold_answer": "once. lee is the 2020 olympic all-around champion."
+      "gold_answer": "once. lee is the 2020 olympic all-around champion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -5348,12 +5361,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the value was $300 million (300,000,000), while the prediction gives 132,940,000,000. These values are significantly different and fall outside the allowed numeric tolerance.",
       "timestamp": "2025-12-14 07:25:59",
       "baseline": "self_consistency",
       "id": "3232aa24-337a-49b8-9319-c7cfa6cda344",
       "question": "what was the total value of all initial public offerings in the americas for the materials sector in 2022?",
-      "gold_answer": "the total value of all ipos in the americas for the materials sector was $300 million in 2022."
+      "gold_answer": "the total value of all ipos in the americas for the materials sector was $300 million in 2022.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5483,12 +5497,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists completely different names (Cate Blanchett, Miranda Otto, Toni Collette, Rachel Griffiths, Emily Watson) than the gold answer (Robin Davey, Yellow Thunder Woman). There is no overlap or equivalence between the two sets of names.",
       "timestamp": "2025-12-14 07:26:08",
       "baseline": "self_consistency",
       "id": "cc6e62de-70b0-437a-8887-3c435315f876",
       "question": "can you name the members of the the bastard fairies group for me?",
-      "gold_answer": "robin davey, yellow thunder woman"
+      "gold_answer": "robin davey, yellow thunder woman",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6305,12 +6320,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'No' directly contradicts the gold answer 'yes'.",
       "timestamp": "2025-12-14 07:27:11",
       "baseline": "self_consistency",
       "id": "a0dd8a0d-e8a9-46d7-b930-e30af0cb3671",
       "question": "is annie the initial name this movie had?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6430,13 +6446,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'No' directly matches the gold answer 'no' after case normalization.",
       "timestamp": "2025-12-14 07:27:17",
       "baseline": "self_consistency",
       "id": "8afb7c54-21de-4dae-9afd-71b317dae885",
       "question": "is there an original title before gospel hill?",
-      "gold_answer": "no"
+      "gold_answer": "no",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6944,12 +6961,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date (1925-04-22) does not match the gold date (1939-07-10). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:27:48",
       "baseline": "self_consistency",
       "id": "519ed4a8-6930-4919-8304-b80b334e698b",
       "question": "on which date was mavis staples born?",
-      "gold_answer": "1939-07-10"
+      "gold_answer": "1939-07-10",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -7130,12 +7148,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'No' directly contradicts the gold answer 'yes'.",
       "timestamp": "2025-12-14 07:28:00",
       "baseline": "self_consistency",
       "id": "fe5b74d1-f54c-4954-862a-8f99df1a32df",
       "question": "was what happens in vegas the title originally chosen for that movie?",
-      "gold_answer": "yes"
+      "gold_answer": "yes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -8142,12 +8161,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the three awards Usher won in 2023. The prediction '0' is a numerical value that does not convey any of the factual information about the awards won, and it contradicts the gold answer by implying zero awards were won.",
       "timestamp": "2025-12-14 07:29:19",
       "baseline": "self_consistency",
       "id": "af5cbdb5-6925-423f-9115-63ef48a16348",
       "question": "what soul train awards has usher won in year 2023",
-      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award."
+      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9159,12 +9179,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the marriage year as 2009, while the prediction states 1985. These are different years, indicating a contradiction.",
       "timestamp": "2025-12-14 07:30:24",
       "baseline": "self_consistency",
       "id": "d6ed2e39-aa0d-4d1b-a975-f400eb859e63",
       "question": "when did the lead actor of die hard get married?",
-      "gold_answer": "the lead actor of die hard, bruce willis, got married in 2009."
+      "gold_answer": "the lead actor of die hard, bruce willis, got married in 2009.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9731,13 +9752,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction includes the correct year '2019' from the gold answer and adds extra detail (month and day) which does not contradict the gold fact, adhering to Rule 8 (Extra detail).",
       "timestamp": "2025-12-14 07:31:01",
       "baseline": "self_consistency",
       "id": "26f0bdf5-b188-4d90-a3bc-5f823a659d22",
       "question": "when did the movie \"blade runner\" take place?",
-      "gold_answer": "2019"
+      "gold_answer": "2019",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -9799,12 +9821,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted birth date (1898-04-14) does not match the gold birth date (1948-01-01). Calendar dates must match exactly according to rule 2.",
       "timestamp": "2025-12-14 07:31:06",
       "baseline": "self_consistency",
       "id": "fd2b5298-b3ba-48c1-9c21-9a9f7443929d",
       "question": "can you tell me when lloyd a. simandl entered this world as a baby?",
-      "gold_answer": "1948-01-01"
+      "gold_answer": "1948-01-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -10676,13 +10699,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "John McEnroe has won the French Open 0 times. The prediction '0' is factually correct. The gold answer 'invalid question' implies that the premise of him winning is false, which aligns with a count of zero wins. Therefore, the prediction communicates the same essential fact.",
       "timestamp": "2025-12-14 07:31:59",
       "baseline": "self_consistency",
       "id": "7f3495fd-8bc5-41c3-bb33-e9f463f5b6eb",
       "question": "how many times has john mcenroe won the french open?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12153,12 +12177,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '1999-05-13' does not match the gold date '2001-10-07'. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:33:47",
       "baseline": "self_consistency",
       "id": "7a9c384b-effa-4b6c-9e6d-31b1988aeaff",
       "question": "can you tell me the date goldwyn: the man and his movies was first screened for the public?",
-      "gold_answer": "2001-10-07"
+      "gold_answer": "2001-10-07",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -12214,12 +12239,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that the question is 'invalid question', which is a meta-commentary on the question's premise or formulation. The prediction 'No' attempts to directly answer the question. These are fundamentally different types of responses and do not communicate the same essential fact.",
       "timestamp": "2025-12-14 07:33:52",
       "baseline": "self_consistency",
       "id": "9950554b-fb39-4df8-a68c-a959036c45ac",
       "question": "was god's not dead too the title originally chosen for that movie?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13041,13 +13067,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'Unknown' is a refusal to answer or an indication that the information is not available. The gold answer provides a specific factual statement ($1.86 trillion managed by ETFs and ETNs as of June 30, 2014). A refusal does not communicate the same essential fact as a specific factual statement, thus it is considered not meaningful according to Rule 10.",
       "timestamp": "2025-12-14 07:34:54",
       "baseline": "self_consistency",
       "id": "d99165ef-4b3b-42f7-8f98-cffef1ee2fed",
       "question": "what was the total value of all exchange-traded notes (etns) in the commodity sector ten years ago?",
-      "gold_answer": "$1.86 trillion was managed by exchange-traded funds and exchange-traded notes etns, as of june 30, 2014."
+      "gold_answer": "$1.86 trillion was managed by exchange-traded funds and exchange-traded notes etns, as of june 30, 2014.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13170,12 +13197,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that PWFL never issued dividends ('none of the days'), while the prediction provides a specific date ('1983-04-01') when it supposedly did. This is a direct contradiction.",
       "timestamp": "2025-12-14 07:35:02",
       "baseline": "self_consistency",
       "id": "46dbf594-1883-4460-92ce-fbac8f8a5829",
       "question": "when did pwfl first issue dividends to its shareholders?",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -13232,12 +13260,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer identifies Carrie-Anne Moss as the actress who played the girl character (Trinity) in 'The Matrix'. The prediction states 'Laurence Fishburne', who played Morpheus (a male character) and is therefore incorrect and contradictory to the gold fact.",
       "timestamp": "2025-12-14 07:35:06",
       "baseline": "self_consistency",
       "id": "56c7d756-2d72-48bd-9574-9dea576d78e1",
       "question": "what's the name of the actress who played the role of the girl character in the movie \"the matrix\"?",
-      "gold_answer": "the actress who played the role of the girl character in the movie \"the matrix\" is carrie-anne moss. she portrayed the role of trinity, a skilled computer hacker and a member of the human resistance."
+      "gold_answer": "the actress who played the role of the girl character in the movie \"the matrix\" is carrie-anne moss. she portrayed the role of trinity, a skilled computer hacker and a member of the human resistance.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -13298,13 +13327,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is a refusal to answer the question, stating that it lacks specific details. It does not provide any of the requested song titles.",
       "timestamp": "2025-12-14 07:35:10",
       "baseline": "self_consistency",
       "id": "e06676aa-efc3-4763-b196-e105596cc643",
       "question": "can you tell me what other songs the same artist released in the same year as my time?",
-      "gold_answer": "throw it in the bag, \"everything, everyday, every where\""
+      "gold_answer": "throw it in the bag, \"everything, everyday, every where\"",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14060,13 +14090,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction exactly matches the gold answer.",
       "timestamp": "2025-12-14 07:36:00",
       "baseline": "self_consistency",
       "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
       "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-      "gold_answer": "0"
+      "gold_answer": "0",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14705,12 +14736,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "API error: Expecting value: line 1 column 1 (char 0)",
       "timestamp": "2025-12-14 07:36:38",
       "baseline": "self_consistency",
       "id": "e41ba4e0-ed45-4e1d-bcdd-e9029385c2ed",
       "question": "who portrayed the younger character, gillian lynne in phantom of the opera: behind the mask or brian blessed in prisoner of honor?",
-      "gold_answer": "brian blessed"
+      "gold_answer": "brian blessed",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15027,12 +15059,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 1569 and the prediction is 0. The difference (1569) is far outside the allowed tolerance of 1% of the reference value (15.69).",
       "timestamp": "2025-12-14 07:37:05",
       "baseline": "self_consistency",
       "id": "93aa82e4-1282-40d1-affd-bd61b696bbe9",
       "question": "what total points were scored by orlando magic in 2022-01?",
-      "gold_answer": "1569"
+      "gold_answer": "1569",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15344,12 +15377,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states Beyonc\u00e9 won 6 Grammys, while the prediction states 23. These numerical values are significantly different and outside the allowed tolerance for numerical expressions.",
       "timestamp": "2025-12-14 07:37:23",
       "baseline": "self_consistency",
       "id": "3a1c6d89-b757-4039-9a16-ff767d5ebb3d",
       "question": "how many grammys did beyonc\u00e9 win at the 52nd annual grammy awards?",
-      "gold_answer": "beyonc\u00e9 won a total of 6 grammys at the 52nd annual grammy awards."
+      "gold_answer": "beyonc\u00e9 won a total of 6 grammys at the 52nd annual grammy awards.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15599,12 +15633,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states $1.189 trillion (1,189,000,000,000), while the prediction is 1,888,000,000,000. These values are significantly different, exceeding the allowed numerical tolerance for naturally drifting values (1-5.5 percentage points).",
       "timestamp": "2025-12-14 07:37:36",
       "baseline": "self_consistency",
       "id": "d55e6e15-b225-4593-b51a-f103bf223485",
       "question": "what was the total amount of corporate bonds issued in the united states in 2020?",
-      "gold_answer": "the total amount of corporate bonds issued in the united states in 2020 was $1.189 trillion."
+      "gold_answer": "the total amount of corporate bonds issued in the united states in 2020 was $1.189 trillion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -15660,13 +15695,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'Unknown' is a refusal to answer the question, which falls under the 'not meaningful' category according to Rule 10.",
       "timestamp": "2025-12-14 07:37:42",
       "baseline": "self_consistency",
       "id": "07904943-10fa-4160-a101-5305cd65669b",
       "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-      "gold_answer": "929,900"
+      "gold_answer": "929,900",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15984,12 +16020,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the birth year as 1973, while the prediction states 1989. Calendar dates and years must match exactly according to Rule 2, so this is a contradiction.",
       "timestamp": "2025-12-14 07:37:58",
       "baseline": "self_consistency",
       "id": "4c44f215-5991-401f-98d1-b9bcaaa5e091",
       "question": "when was liam kyle sullivan born?",
-      "gold_answer": "1973-07-17"
+      "gold_answer": "1973-07-17",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16177,12 +16214,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted release date '1992-09-01' does not match the gold release date '2013-09-24'. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:38:09",
       "baseline": "self_consistency",
       "id": "e137ca77-17ab-42a2-9137-859c029f3864",
       "question": "what was the initial release date of the book of manning?",
-      "gold_answer": "2013-09-24"
+      "gold_answer": "2013-09-24",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16434,12 +16472,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '1974-04-01' does not match the gold date '1987-11-23'. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:38:25",
       "baseline": "self_consistency",
       "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
       "question": "what was the date of the first dividend payout for gold?",
-      "gold_answer": "1987-11-23"
+      "gold_answer": "1987-11-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16692,12 +16731,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Lionel Richie' contradicts the gold answer which lists 'chris brown, jeffery williams, tre samuels, omari akinlolu' as the lyricists. The names are completely different.",
       "timestamp": "2025-12-14 07:38:39",
       "baseline": "self_consistency",
       "id": "0da96dff-58b2-44ed-8970-c224a5a3b575",
       "question": "who wrote the lyrics of go crazy?",
-      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu"
+      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16818,12 +16858,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'The Last Days of American Crime' contradicts the gold answer 'talons of the eagle'. They are different movie titles.",
       "timestamp": "2025-12-14 07:38:46",
       "baseline": "self_consistency",
       "id": "45037240-6762-488e-ae34-ebc58ed70a27",
       "question": "in what movie did kelly gallant first start their acting career?",
-      "gold_answer": "talons of the eagle"
+      "gold_answer": "talons of the eagle",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16949,12 +16990,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the elevation is 95 feet. The prediction provides '245; 74.7', neither of which matches 95 feet. Even if 74.7 were interpreted as meters (approximately 245 feet), both values are incorrect compared to the gold's 95 feet.",
       "timestamp": "2025-12-14 07:38:56",
       "baseline": "self_consistency",
       "id": "5cfddbeb-3adf-4d89-85dd-ccbea6074ea5",
       "question": "how many feet is the place with the lowest elevation in vermont?",
-      "gold_answer": "the place with the lowest elevation in vermont, lake champlain, is at 95 feet."
+      "gold_answer": "the place with the lowest elevation in vermont, lake champlain, is at 95 feet.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17401,12 +17443,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '2013-04-15' does not match the gold date '2015-03-02'. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:39:37",
       "baseline": "self_consistency",
       "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
       "question": "what was the date of the first dividend payment made by blmn?",
-      "gold_answer": "2015-03-02"
+      "gold_answer": "2015-03-02",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -17467,12 +17510,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Phil Collins' directly contradicts the gold answer 'Paul Becher'. These are two distinct names.",
       "timestamp": "2025-12-14 07:39:41",
       "baseline": "self_consistency",
       "id": "13098e66-904e-48cb-94d3-06524852eb51",
       "question": "can you tell me who directed guns n' roses - live in paris?",
-      "gold_answer": "paul becher"
+      "gold_answer": "paul becher",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17598,12 +17642,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction names 'Tomb Raider' as Angelina Jolie's directorial debut, which contradicts the gold answer 'In the Land of Blood and Honey'. 'Tomb Raider' was a film in which she acted, not directed.",
       "timestamp": "2025-12-14 07:39:48",
       "baseline": "self_consistency",
       "id": "751a824f-66f0-4c2b-abff-a24f7a140b77",
       "question": "what film marked angelina jolie's directorial debut?",
-      "gold_answer": "in the land of blood and honey released in 2011"
+      "gold_answer": "in the land of blood and honey released in 2011",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -17665,12 +17710,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction provides a completely different list of actors and actresses than the gold answer. None of the names in the prediction match the names in the gold list.",
       "timestamp": "2025-12-14 07:39:52",
       "baseline": "self_consistency",
       "id": "602c6aec-f0ff-4b04-998c-299d4213fb6c",
       "question": "who were the actors and actresses featured in starry eyes?",
-      "gold_answer": "alex essoe, amanda fuller, fabianne therese, noah segan, shane coffey, natalie castillo, nick simmons, pat healy, louis dezseran, maria olsen, marc senter, bridget colella, bradley hawkins, danny minnick, elissa dowling, trent haaga, akchtonin ramos, denis bolotski, emma jacobs, natalija ugrina, danika galindo"
+      "gold_answer": "alex essoe, amanda fuller, fabianne therese, noah segan, shane coffey, natalie castillo, nick simmons, pat healy, louis dezseran, maria olsen, marc senter, bridget colella, bradley hawkins, danny minnick, elissa dowling, trent haaga, akchtonin ramos, denis bolotski, emma jacobs, natalija ugrina, danika galindo",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17798,12 +17844,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date (1988-09-28) is different from the gold date (1974-07-20). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:40:29",
       "baseline": "self_consistency",
       "id": "a56ee77b-bf51-4b70-961a-9d2c6d985c84",
       "question": "when did tosca musk come into this world?",
-      "gold_answer": "1974-07-20"
+      "gold_answer": "1974-07-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17923,12 +17970,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction names 'The Eminem Album' which is a different artist and album entirely, directly contradicting the gold answer 'feliz cumpleanos ferxxo te pirateamos el album'.",
       "timestamp": "2025-12-14 07:40:37",
       "baseline": "self_consistency",
       "id": "fbf01c05-4156-45e7-8144-51bc36a8cb92",
       "question": "which feid album is the one that has \"normal\" on it?",
-      "gold_answer": "feliz cumpleanos ferxxo te pirateamos el album"
+      "gold_answer": "feliz cumpleanos ferxxo te pirateamos el album",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -18760,12 +18808,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date of birth (1946-04-15) does not match the gold date of birth (1973-04-01). Dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:41:55",
       "baseline": "self_consistency",
       "id": "7108edf1-4a3f-490a-afd1-f3b2235fc645",
       "question": "what's the date of birth of ben wolfinsohn, the celebrated moviemaker?",
-      "gold_answer": "1973-04-01"
+      "gold_answer": "1973-04-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

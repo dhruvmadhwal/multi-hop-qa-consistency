@@ -686,12 +686,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the founding year as 1823. The prediction gives the year as 1825. According to Rule 2, calendar dates or years must match exactly, and 1823 does not match 1825.",
       "timestamp": "2025-12-14 08:23:57",
       "baseline": "self_consistency",
       "id": "bamboogle_0011_0671c011",
       "question": "When was the company that built the first steam locomotive to carry passengers on a public rail line founded?",
-      "gold_answer": "1823"
+      "gold_answer": "1823",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -818,12 +819,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks what the aircraft is *mostly* made out of, implying a primary material. The gold answer correctly identifies 'Titanium' as the primary material. The prediction adds 'Aluminum', which, while present in the aircraft, is not considered the *primary* material and thus contradicts the 'mostly made out of' aspect implied by the gold answer.",
       "timestamp": "2025-12-14 08:24:15",
       "baseline": "self_consistency",
       "id": "bamboogle_0013_bbc4d2bd",
       "question": "What is the fastest air-breathing manned aircraft mostly made out of?",
-      "gold_answer": "Titanium"
+      "gold_answer": "Titanium",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1134,12 +1136,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Martha Nelson Cox' is a different name than the gold answer 'Jane Shirley Smith', constituting a direct factual contradiction.",
       "timestamp": "2025-12-14 08:24:58",
       "baseline": "self_consistency",
       "id": "bamboogle_0018_6de30b3d",
       "question": "Who was the second wife of the founder of CNN?",
-      "gold_answer": "Jane Shirley Smith"
+      "gold_answer": "Jane Shirley Smith",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -1199,12 +1202,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction '1726-01-01' is a different date from the gold answer 'November 6, 1905'. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 08:25:05",
       "baseline": "self_consistency",
       "id": "bamboogle_0019_68cc9ada",
       "question": "When did the first prime minister of the Russian Empire come into office?",
-      "gold_answer": "November 6, 1905"
+      "gold_answer": "November 6, 1905",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1453,12 +1457,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies 'January 8, 1891' while the prediction states '1882-04-17'. Calendar dates must match exactly, and these dates are entirely different.",
       "timestamp": "2025-12-14 08:25:36",
       "baseline": "self_consistency",
       "id": "bamboogle_0023_f3912b79",
       "question": "When was the person who shared the Nobel Prize in Physics in 1954 with Max Born born?",
-      "gold_answer": "January 8, 1891"
+      "gold_answer": "January 8, 1891",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -1519,12 +1524,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the founding date as March 23, 1868, while the prediction states 1871-04-18. Calendar dates and years must match exactly according to Rule 2, and the years (1868 vs 1871) do not match.",
       "timestamp": "2025-12-14 08:25:45",
       "baseline": "self_consistency",
       "id": "bamboogle_0024_d326facb",
       "question": "What was the founding date of the university in which Plotonium was discovered?",
-      "gold_answer": "March 23, 1868"
+      "gold_answer": "March 23, 1868",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2020,12 +2026,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's date (1974-06-22) contradicts the gold date (April 22, 1994) on both the year and the month. Calendar dates must match exactly.",
       "timestamp": "2025-12-14 08:26:39",
       "baseline": "self_consistency",
       "id": "bamboogle_0032_11e51f29",
       "question": "When did the person who gave the Checkers speech die?",
-      "gold_answer": "April 22, 1994"
+      "gold_answer": "April 22, 1994",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2211,12 +2218,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted value (169 km/h) is significantly different from the gold value (320 km/h) and falls outside the allowed numeric tolerance. |320 - 169| = 151, which is much greater than max(0.5, 1% of 320 = 3.2).",
       "timestamp": "2025-12-14 08:27:03",
       "baseline": "self_consistency",
       "id": "bamboogle_0035_f61df3cd",
       "question": "What is the maximum airspeed (in km/h) of the third fastest bird?",
-      "gold_answer": "320 km/h"
+      "gold_answer": "320 km/h",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2530,13 +2538,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Clothing merchant' is a broader category that encompasses 'wool merchant'. A wool merchant deals in materials used for clothing, making 'clothing merchant' a non-contradictory and acceptable, albeit less specific, answer. It does not change or contradict the essential fact.",
       "timestamp": "2025-12-14 08:27:41",
       "baseline": "self_consistency",
       "id": "bamboogle_0040_55991d31",
       "question": "What was the job of the father of the founder of psychoanalysis?",
-      "gold_answer": "wool merchant"
+      "gold_answer": "wool merchant",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3351,12 +3360,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted birth date (August 24, 1965) does not match the gold birth date (July 31, 1958). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 08:29:15",
       "baseline": "self_consistency",
       "id": "bamboogle_0053_440fdd60",
       "question": "When was the person Russ Hanneman is based on born?",
-      "gold_answer": "July 31, 1958"
+      "gold_answer": "July 31, 1958",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3978,13 +3988,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction provides the year '2021', which matches the gold answer. The additional month and day ('-12-31') are extra details that do not contradict the gold answer, falling under the 'Extra detail' rule.",
       "timestamp": "2025-12-14 08:30:23",
       "baseline": "self_consistency",
       "id": "bamboogle_0063_3eb28528",
       "question": "When was the tallest ferris wheel in the world completed?",
-      "gold_answer": "2021"
+      "gold_answer": "2021",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4925,12 +4936,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks who wrote the novel. Gaston Leroux is the correct author of the novel. Andrew Lloyd Webber composed the music for the musical adaptation, but did not write the original novel. Including Andrew Lloyd Webber as an answer to 'who wrote the novel' introduces incorrect information, making the prediction incorrect despite also listing the correct author.",
       "timestamp": "2025-12-14 08:32:11",
       "baseline": "self_consistency",
       "id": "bamboogle_0078_90b26dca",
       "question": "Who wrote the novel on which the longest running show in Broadway history is based on?",
-      "gold_answer": "Gaston Leroux"
+      "gold_answer": "Gaston Leroux",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5745,12 +5757,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Kliment Zelinsky' is a different name and directly contradicts the gold answer 'Max Teller'.",
       "timestamp": "2025-12-14 08:33:55",
       "baseline": "self_consistency",
       "id": "bamboogle_0091_3845ed5d",
       "question": "Who is the father of the father of the hydrogen bomb?",
-      "gold_answer": "Max Teller"
+      "gold_answer": "Max Teller",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6126,12 +6139,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks for the 'father of the father of information theory'. The gold answer is 'Claude Sr.'. The prediction's final answer to this question is 'William Jackson Shannon'. Since 'William Jackson Shannon' is different from 'Claude Sr.', the prediction contradicts the gold answer on the specific detail requested by the question.",
       "timestamp": "2025-12-14 08:34:40",
       "baseline": "self_consistency",
       "id": "bamboogle_0097_eb1ca032",
       "question": "Who was the father of the father of information theory?",
-      "gold_answer": "Claude Sr."
+      "gold_answer": "Claude Sr.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6379,12 +6393,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 312 m, while the prediction is -140 m. The values are significantly different and even have opposite signs, exceeding the allowed numeric tolerance (Rule 2). This constitutes a contradiction.",
       "timestamp": "2025-12-14 08:35:20",
       "baseline": "self_consistency",
       "id": "bamboogle_0101_5fc6a795",
       "question": "What is the lowest elevation of the longest railway tunnel?",
-      "gold_answer": "312 m"
+      "gold_answer": "312 m",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6755,12 +6770,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted founding date (2001-07-12) does not match the gold founding date (May 9, 2005). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 08:36:01",
       "baseline": "self_consistency",
       "id": "bamboogle_0107_4ca74523",
       "question": "When was the anime studio that made Sword Art Online founded?",
-      "gold_answer": "May 9, 2005"
+      "gold_answer": "May 9, 2005",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6880,12 +6896,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Emperor Chongzhen' was the last emperor of the Ming dynasty, which succeeded the Yuan dynasty, not the Song directly. Therefore, the prediction is incorrect.",
       "timestamp": "2025-12-14 08:36:18",
       "baseline": "self_consistency",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Tem\u00fcr"
+      "gold_answer": "Toghon Tem\u00fcr",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -7896,10 +7913,10 @@
   "summary": {
     "total": 125,
     "coverage": 0.864,
-    "overall_accuracy": 0.44,
+    "overall_accuracy": 0.304,
     "accuracy_at_coverage": 0.3519,
-    "precision": 1.0,
-    "recall": 0.1954,
-    "f1": 0.3269
+    "precision": 0.8824,
+    "recall": 0.1765,
+    "f1": 0.2941
   }
 }

@@ -5,12 +5,13 @@
       "prediction": "I don't know",
       "raw_response": "answer:\nI don't know",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Martin Van Buren' is a different person than the gold answer 'James Madison'. This is a direct contradiction.",
       "timestamp": "2025-12-14 23:09:58",
       "baseline": "idk",
       "id": "bamboogle_0001_6e6f1060",
       "question": "Who was president of the United States in the year that Citibank was founded?",
-      "gold_answer": "james madison"
+      "gold_answer": "james madison",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -95,12 +96,13 @@
       "prediction": "I don't know",
       "raw_response": "answer:\nI don't know",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted number of deaths (6000) is significantly different from the gold answer (131), exceeding the allowed numeric tolerance.",
       "timestamp": "2025-12-14 23:10:00",
       "baseline": "idk",
       "id": "bamboogle_0008_c3368d53",
       "question": "How many people died in the second most powerful earthquake ever recorded?",
-      "gold_answer": "131"
+      "gold_answer": "131",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -886,12 +888,13 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 6,300 km and the prediction is 6,650 km. The absolute difference is 350 km. The allowed tolerance (1% of the reference) is 63 km. Since 350 km > 63 km, the prediction is outside the acceptable numerical tolerance.",
       "timestamp": "2025-12-14 23:10:19",
       "baseline": "idk",
       "id": "bamboogle_0069_eab55f39",
       "question": "What is the length of the second deepest river in the world?",
-      "gold_answer": "6,300 km"
+      "gold_answer": "6,300 km",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -923,13 +926,14 @@
       "accepted": false,
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction '1999' is an exact match for the gold answer '1999'.",
       "timestamp": "2025-12-14 23:10:19",
       "baseline": "idk",
       "id": "bamboogle_0072_70ea2630",
       "question": "In what year did the oldest cat ever recorded with the Cat of the Year award?",
-      "gold_answer": "1999"
+      "gold_answer": "1999",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1196,12 +1200,13 @@
       "prediction": "I don't know",
       "raw_response": "John Broadus Watson's father was Thomas Brodus Watson but I do not find information on his paternal grandfather so \nanswer:\nI don't know",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer identifies 'Pickens Butler Watson' as the father of the father of behaviorism (John B. Watson's paternal grandfather). The prediction states John B. Watson's father was 'Thomas Brodus Watson' and then confusingly implies his paternal grandfather was also named 'Thomas', which contradicts the gold answer. The prediction is also highly repetitive and nonsensical in its latter half.",
       "timestamp": "2025-12-14 23:10:29",
       "baseline": "idk",
       "id": "bamboogle_0093_f8df7c48",
       "question": "Who was the father of the father of behaviorism?",
-      "gold_answer": "Pickens Butler Watson"
+      "gold_answer": "Pickens Butler Watson",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1572,12 +1577,13 @@
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides the name 'Conway Berners-Lee' as the father. The prediction discusses 'Robert Langer's father' and his profession, but does not provide a name, nor does it match the name given in the gold answer. Therefore, the prediction does not communicate the same essential fact.",
       "timestamp": "2025-12-14 23:10:35",
       "baseline": "idk",
       "id": "bamboogle_0122_7a7aef7c",
       "question": "Who is the father of the scientist at MIT that won the Queen Elizabeth Prize for Engineering in 2013?",
-      "gold_answer": "Conway Berners-Lee"
+      "gold_answer": "Conway Berners-Lee",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1622,10 +1628,10 @@
   "summary": {
     "total": 125,
     "coverage": 0.952,
-    "overall_accuracy": 0.256,
+    "overall_accuracy": 0.208,
     "accuracy_at_coverage": 0.2185,
-    "precision": 1.0,
-    "recall": 0.0606,
-    "f1": 0.1143
+    "precision": 0.8333,
+    "recall": 0.051,
+    "f1": 0.0962
   }
 }

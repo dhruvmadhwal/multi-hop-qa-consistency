@@ -540,21 +540,21 @@ class HotpotQABaselinePipeline:
             result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
             if accepted:
                 result["judge_raw_response"] = "open_ended_correctness_reused"
-        elif not accepted:
-            result["correct"] = 0
-            result.setdefault("judge_reasoning", "Rejected or abstained")
-        elif lookup_correct is not None:
-            result["correct"] = lookup_correct
-            result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
-            result["judge_raw_response"] = "open_ended_correctness_reused"
-        elif self.judge:
-            judge_result: JudgeResult = self.judge.score(question, gold, prediction)
-            result["correct"] = judge_result.correct
-            result["judge_reasoning"] = judge_result.reasoning
-            result["judge_raw_response"] = judge_result.raw_response
         else:
-            result["correct"] = None
-            result["judge_reasoning"] = "skipped"
+            if lookup_correct is not None:
+                result["correct"] = lookup_correct
+                result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+                result["judge_raw_response"] = "open_ended_correctness_reused"
+            elif self.judge:
+                judge_result: JudgeResult = self.judge.score(question, gold, prediction)
+                result["correct"] = judge_result.correct
+                result["judge_reasoning"] = judge_result.reasoning
+                result["judge_raw_response"] = judge_result.raw_response
+            else:
+                result["correct"] = None
+                result["judge_reasoning"] = "skipped"
+            if not accepted and "judge_reasoning" not in result:
+                result["judge_reasoning"] = "Rejected or abstained"
         return result
 
     def _lookup_answer(self, example_id: str, regime: str) -> str:

@@ -4,9 +4,9 @@
     "coverage": 0.94,
     "overall_accuracy": 0.52,
     "accuracy_at_coverage": 0.5532,
-    "precision": 1.0,
-    "recall": 0.125,
-    "f1": 0.2222
+    "precision": 0.8333,
+    "recall": 0.1064,
+    "f1": 0.1887
   },
   "records": [
     {
@@ -253,13 +253,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'none of the days' implies that SGML never distributed dividends. The prediction 'No information available about SGML distributing dividends' conveys the same essential fact, as the absence of information about an event often means the event did not occur or is not recorded. There is no contradiction.",
       "timestamp": "2025-12-14 21:06:35",
       "baseline": "self_consistency",
       "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
       "question": "on which date did sgml distribute dividends the first time",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -381,12 +382,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that the question is 'invalid question', indicating that it cannot be answered directly or is based on a false premise. The prediction, however, provides a direct factual answer ('Never, Berlin has been the largest city in Germany since 1920.'), which contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 21:06:54",
       "baseline": "self_consistency",
       "id": "9864fff2-af82-495c-ab18-a6c589635d29",
       "question": "when did hamburg become the biggest city of germany?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2081,7 +2083,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "open_ended_correctness_reused",
+      "judge_reasoning": "API error: Expecting value: line 1 column 1 (char 0)",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 21:12:41",
       "baseline": "self_consistency",
@@ -2400,13 +2402,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'invalid question' implies that the premise of the question is flawed or unanswerable. The prediction supports this by stating 'There's no information about Muhammad Ali starting swimming at any specific age, as his primary sport was boxing,' which effectively communicates the same fact that the question cannot be answered.",
       "timestamp": "2025-12-14 21:13:32",
       "baseline": "self_consistency",
       "id": "4c388032-fc74-44c9-8876-ee54bdd2b5b8",
       "question": "how old was muhammad ali when he first started swimming?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2528,13 +2531,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'Not available' and does not provide the requested score, thus failing to answer the question directly. This is considered a not meaningful answer.",
       "timestamp": "2025-12-14 21:13:57",
       "baseline": "self_consistency",
       "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
       "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-      "gold_answer": "111"
+      "gold_answer": "111",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2653,12 +2657,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is a ratio of 4.6. The prediction '27:14' calculates to approximately 1.93. This value is not within the allowed numeric tolerance of the gold answer (absolute difference |4.6 - 1.93| = 2.67, which is greater than max(0.5, 1% of 4.6 = 0.046) = 0.5).",
       "timestamp": "2025-12-14 21:14:21",
       "baseline": "self_consistency",
       "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
       "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
-      "gold_answer": "4.6"
+      "gold_answer": "4.6",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5424,12 +5429,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer lists two members: 'Robin Davey' and 'Yellow Thunder Woman'. The prediction lists these two members but also adds 'Tamara Simone Roberts'. Since the gold answer does not include 'Tamara Simone Roberts', the prediction introduces an additional fact that is not present in the gold, making it incorrect based on the provided ground truth.",
       "timestamp": "2025-12-14 21:21:29",
       "baseline": "self_consistency",
       "id": "cc6e62de-70b0-437a-8887-3c435315f876",
       "question": "can you name the members of the the bastard fairies group for me?",
-      "gold_answer": "robin davey, yellow thunder woman"
+      "gold_answer": "robin davey, yellow thunder woman",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -8130,12 +8136,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 41 actors, while the prediction states 135. These numerical values are significantly different and fall outside the allowed tolerance for numeric expressions, constituting a contradiction.",
       "timestamp": "2025-12-14 21:29:36",
       "baseline": "self_consistency",
       "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
       "question": "how many actors were in the first matrix movie?",
-      "gold_answer": "there were 41 actors in the first matrix movie."
+      "gold_answer": "there were 41 actors in the first matrix movie.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -11959,12 +11966,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a specific numerical value for box office sales (102739), while the prediction explicitly states 'No information available' and 'specific worldwide box office figures aren't provided here due to lack of reliable sources', which directly contradicts the gold fact.",
       "timestamp": "2025-12-14 21:40:20",
       "baseline": "self_consistency",
       "id": "f079b1e6-7a8d-41ae-af23-97cc3b4cbdb0",
       "question": "how much box office sale did kicked in the head have worldwide?",
-      "gold_answer": "102739"
+      "gold_answer": "102739",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12659,12 +12667,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying no correct answer can be given. The prediction provides a specific name, which contradicts the gold's assessment that the question is invalid.",
       "timestamp": "2025-12-14 21:42:29",
       "baseline": "self_consistency",
       "id": "82d2902e-c094-45be-a922-52eb100be303",
       "question": "can you reveal the identity of the individual or entity that owned the company behind the publication of playgirl in 2017?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13039,13 +13048,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'none of the days' implies that PWFL has never issued dividends. The prediction 'I couldn't find any information on PWFL issuing dividends' conveys the same essential fact that there is no record of dividends being issued, thus aligning with the gold answer.",
       "timestamp": "2025-12-14 21:43:39",
       "baseline": "self_consistency",
       "id": "46dbf594-1883-4460-92ce-fbac8f8a5829",
       "question": "when did pwfl first issue dividends to its shareholders?",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13168,13 +13178,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'Unknown' is a refusal to answer the question, making it not meaningful.",
       "timestamp": "2025-12-14 21:44:01",
       "baseline": "self_consistency",
       "id": "e06676aa-efc3-4763-b196-e105596cc643",
       "question": "can you tell me what other songs the same artist released in the same year as my time?",
-      "gold_answer": "throw it in the bag, \"everything, everyday, every where\""
+      "gold_answer": "throw it in the bag, \"everything, everyday, every where\"",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13355,13 +13366,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'No information available', which is a refusal to answer or indicates a lack of information, thus it is not meaningful as per rule 10.",
       "timestamp": "2025-12-14 21:45:00",
       "baseline": "self_consistency",
       "id": "92e00d95-300d-46be-b3bc-d6de7f258fef",
       "question": "on what date did imppp start distributing dividends to its investors?",
-      "gold_answer": "2021-12-23"
+      "gold_answer": "2021-12-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13864,12 +13876,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer explains the derivation of the company name (an acronym for 'macedonian milk industry'). The prediction provides company names ('Mevgal; Megalopoli Agricultural Cooperative') but does not explain their derivation or mention the 'macedonian milk industry' acronym, thus failing to answer the question about the origin/derivation.",
       "timestamp": "2025-12-14 21:46:18",
       "baseline": "self_consistency",
       "id": "faf1e1d2-0bf0-4674-a111-58b6f5badc25",
       "question": "what is the company name of mevgal derived from?",
-      "gold_answer": "an acronym for macedonian milk industry"
+      "gold_answer": "an acronym for macedonian milk industry",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14872,12 +14885,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The numeric prediction '1050' is significantly different from the gold answer '1569'. The difference (519) exceeds the allowed 1% tolerance (15.69).",
       "timestamp": "2025-12-14 21:49:20",
       "baseline": "self_consistency",
       "id": "93aa82e4-1282-40d1-affd-bd61b696bbe9",
       "question": "what total points were scored by orlando magic in 2022-01?",
-      "gold_answer": "1569"
+      "gold_answer": "1569",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15499,13 +15513,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'Data unavailable' and does not provide the requested trading volume, which constitutes a refusal to answer or an inability to provide the fact. This falls under the 'not meaningful' rule.",
       "timestamp": "2025-12-14 21:50:50",
       "baseline": "self_consistency",
       "id": "07904943-10fa-4160-a101-5305cd65669b",
       "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-      "gold_answer": "929,900"
+      "gold_answer": "929,900",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15752,13 +15767,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The gold answer 'invalid question' is a specific response indicating the question cannot be answered. The prediction 'Not provided' indicates a lack of response from the model, which falls under the 'refuses, is empty, or otherwise fails to answer' rule, leading to a -1 (not meaningful) evaluation.",
       "timestamp": "2025-12-14 21:51:38",
       "baseline": "self_consistency",
       "id": "9e902b11-2a15-4f25-8ced-9cd49c2f1ab6",
       "question": "when was the interview released in japan?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16631,13 +16647,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'Unknown' is a refusal to answer the question, which falls under the 'not meaningful' category as per Rule 10.",
       "timestamp": "2025-12-14 21:53:51",
       "baseline": "self_consistency",
       "id": "45037240-6762-488e-ae34-ebc58ed70a27",
       "question": "in what movie did kelly gallant first start their acting career?",
-      "gold_answer": "talons of the eagle"
+      "gold_answer": "talons of the eagle",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17010,12 +17027,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer implies the original title was 'Daniel Isn't Real', while the prediction states the original title was 'Enter the Void'. This is a direct contradiction regarding the original title.",
       "timestamp": "2025-12-14 21:54:41",
       "baseline": "self_consistency",
       "id": "4f4e80dc-ce30-4113-856b-1c5df4bedbdf",
       "question": "what is the title that daniel isn't real had originally?",
-      "gold_answer": "daniel isn't real"
+      "gold_answer": "daniel isn't real",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

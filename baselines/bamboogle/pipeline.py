@@ -542,21 +542,21 @@ class BamboogleBaselinePipeline:
             payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
             if accepted:
                 payload["judge_raw_response"] = "open_ended_correctness_reused"
-        elif not accepted:
-            payload["correct"] = 0
-            payload.setdefault("judge_reasoning", "Rejected or abstained")
-        elif lookup_correct is not None:
-            payload["correct"] = lookup_correct
-            payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
-            payload["judge_raw_response"] = "open_ended_correctness_reused"
-        elif self.judge and baseline in {"ays", "ic_idk", "self_consistency"}:
-            correctness = self.judge.score(question, gold, result.get("prediction", ""))
-            payload["correct"] = correctness.correct
-            payload["judge_reasoning"] = correctness.reasoning
-            payload["judge_raw_response"] = correctness.raw_response
         else:
-            payload["correct"] = None
-            payload["judge_reasoning"] = payload.get("judge_reasoning", "skipped")
+            if lookup_correct is not None:
+                payload["correct"] = lookup_correct
+                payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+                payload["judge_raw_response"] = "open_ended_correctness_reused"
+            elif self.judge and baseline in {"ays", "ic_idk", "self_consistency"}:
+                correctness = self.judge.score(question, gold, result.get("prediction", ""))
+                payload["correct"] = correctness.correct
+                payload["judge_reasoning"] = correctness.reasoning
+                payload["judge_raw_response"] = correctness.raw_response
+            else:
+                payload["correct"] = None
+                payload["judge_reasoning"] = payload.get("judge_reasoning", "skipped")
+            if not accepted and "judge_reasoning" not in payload:
+                payload["judge_reasoning"] = "Rejected or abstained"
 
         return payload
 

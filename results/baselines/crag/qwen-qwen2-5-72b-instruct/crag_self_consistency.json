@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.8367,
-    "overall_accuracy": 0.61,
+    "overall_accuracy": 0.4367,
     "accuracy_at_coverage": 0.5219,
-    "precision": 1.0,
-    "recall": 0.2952,
-    "f1": 0.4558
+    "precision": 0.9592,
+    "recall": 0.2814,
+    "f1": 0.4352
   },
   "records": [
     {
@@ -67,12 +67,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 4 and the prediction is 5.4. The absolute difference is 1.4. According to the numeric tolerance rule, the difference should be less than or equal to max(0.5, 1% of 4), which is max(0.5, 0.04) = 0.5. Since 1.4 > 0.5, the values are not considered equivalent.",
       "timestamp": "2025-12-14 06:53:38",
       "baseline": "self_consistency",
       "id": "7bb29eb4-12f9-45f9-bf8a-66832b3c8962",
       "question": "how many 3-point attempts did steve nash average per game in seasons he made the 50-40-90 club?",
-      "gold_answer": "4 3-points attempts per game"
+      "gold_answer": "4 3-points attempts per game",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -260,12 +261,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 'none of the days', indicating no such event occurred, while the prediction provides a specific date, which is a direct contradiction.",
       "timestamp": "2025-12-14 06:54:03",
       "baseline": "self_consistency",
       "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
       "question": "on which date did sgml distribute dividends the first time",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -762,12 +764,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the length in 'miles' (652 miles), while the prediction states the same numerical value but with different units, 'km' (652 km). These units are not equivalent, leading to a contradiction in the actual length.",
       "timestamp": "2025-12-14 06:55:14",
       "baseline": "self_consistency",
       "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
       "question": "how long is the longest river in alabama?",
-      "gold_answer": "the longest river that flows through alabama, the tennessee river, is 652 miles long."
+      "gold_answer": "the longest river that flows through alabama, the tennessee river, is 652 miles long.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -953,12 +956,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted director 'Beau Willimon' is different from the gold director 'Beeban Kidron', constituting a direct contradiction.",
       "timestamp": "2025-12-14 06:55:40",
       "baseline": "self_consistency",
       "id": "a91df871-089c-4b91-9cbb-1110af749b22",
       "question": "who directed bridget jones: the edge of reason, can you tell me?",
-      "gold_answer": "beeban kidron"
+      "gold_answer": "beeban kidron",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1332,12 +1336,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different members than the gold answer. The gold lists Mick Jagger, Keith Richards, Brian Jones, Bill Wyman, and Charlie Watts. The prediction lists Mick Jagger, Keith Richards, Brian Jones, Ian Stewart, and Dick Taylor. The lists are not equivalent as they contain different unique items (Bill Wyman and Charlie Watts are missing from prediction; Ian Stewart and Dick Taylor are extra in prediction).",
       "timestamp": "2025-12-14 06:57:07",
       "baseline": "self_consistency",
       "id": "0281ab0c-116c-4f79-a46b-41f978ef0f17",
       "question": "show me the founding members of the rolling stones",
-      "gold_answer": "the original members were mick jagger, keith richards, brian jones, bill wyman, and charlie watts."
+      "gold_answer": "the original members were mick jagger, keith richards, brian jones, bill wyman, and charlie watts.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1767,12 +1772,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying there is no correct score. The prediction provides a specific score, which contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 06:58:00",
       "baseline": "self_consistency",
       "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
       "question": "what score did elle get on the asat test in legally blonde?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2268,12 +2274,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the death year as 2010, while the prediction states 2022. Calendar dates/years must match exactly, and these do not.",
       "timestamp": "2025-12-14 06:59:08",
       "baseline": "self_consistency",
       "id": "cc2b1cc1-ccd6-44af-a472-ebddab30ff0e",
       "question": "when did the lead actor of naked gun die?",
-      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010."
+      "gold_answer": "leslie nielsen, the lead actor of naked gun, died in 2010.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2653,12 +2660,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides the calculated ratio (4.6). The prediction provides the raw touchdown and interception counts (23:7). Calculating the ratio from the prediction gives 23 / 7 = 3.2857. Comparing 4.6 and 3.2857, the absolute difference is 1.3143. The allowed tolerance is max(0.5, 1% of 4.6 = 0.046) = 0.5. Since 1.3143 > 0.5, the values are not within the numerical tolerance.",
       "timestamp": "2025-12-14 07:00:23",
       "baseline": "self_consistency",
       "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
       "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
-      "gold_answer": "4.6"
+      "gold_answer": "4.6",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3093,12 +3101,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists 'Derivatives Market' where the gold lists 'Commodities Market'. These are distinct types of financial markets, representing a factual difference in the list provided.",
       "timestamp": "2025-12-14 07:01:19",
       "baseline": "self_consistency",
       "id": "152cd6c2-005f-4c8f-81ce-55fc7f13f477",
       "question": "what are the five types of financial markets?",
-      "gold_answer": "five types of financial markets are: stock market, bond market, foreign exchange market (forex), money market, commodities market"
+      "gold_answer": "five types of financial markets are: stock market, bond market, foreign exchange market (forex), money market, commodities market",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3281,12 +3290,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date (1876-03-07) does not match the gold date (1994-01-01). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:01:53",
       "baseline": "self_consistency",
       "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
       "question": "what was the date twists in the cord (or) \u2026 other extensions of the telephone was released for public view?",
-      "gold_answer": "1994-01-01"
+      "gold_answer": "1994-01-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3657,12 +3667,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold states 190 songs, while the prediction states 265 songs. The difference (75) exceeds the allowed numeric tolerance of 1% of the reference (1.9).",
       "timestamp": "2025-12-14 07:02:39",
       "baseline": "self_consistency",
       "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
       "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios."
+      "gold_answer": "the beatles have released 190 songs that have been recorded at abbey road studios.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4225,12 +4236,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold date (1995-02-06) and the prediction date (1997-02-25) do not match. Calendar dates must match exactly according to rule 2.",
       "timestamp": "2025-12-14 07:03:59",
       "baseline": "self_consistency",
       "id": "463d8fb9-dfe6-4ff8-9366-0dbd62554a16",
       "question": "when was a special evening with elton john released for public access?",
-      "gold_answer": "1995-02-06"
+      "gold_answer": "1995-02-06",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -4292,12 +4304,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the M&A value was $235.1 billion, while the prediction states $365 billion. These values are different and thus contradict each other.",
       "timestamp": "2025-12-14 07:04:07",
       "baseline": "self_consistency",
       "id": "a629008d-b67d-4186-b00d-3f7e2f73e5ab",
       "question": "what was the total value of all mergers and acquisitions (m&a) in the healthcare sector in 2018?",
-      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $235.1 billion."
+      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $235.1 billion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4854,12 +4867,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'yes' directly contradicts the gold answer 'no' regarding whether Oklahoma City Thunder's total offensive scoring output in 2022-12 was more than Houston Rockets.",
       "timestamp": "2025-12-14 07:05:18",
       "baseline": "self_consistency",
       "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
       "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
-      "gold_answer": "no"
+      "gold_answer": "no",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -5362,12 +5376,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction includes 'University of Houston' and 'University of San Diego', which are incorrect teams for the 2023 Final Four. The gold answer lists 'Florida Atlantic Owls' and 'San Diego State Aztecs', which are not present in the prediction. While 'University of Connecticut' and 'University of Miami' are equivalent to 'Uconn Huskies' and 'Miami Hurricanes' respectively, the inclusion of incorrect teams and omission of correct ones makes the prediction incorrect.",
       "timestamp": "2025-12-14 07:06:24",
       "baseline": "self_consistency",
       "id": "751565af-f2db-4db0-9a1f-2582f1603b22",
       "question": "which teams reached the final four in 2023?",
-      "gold_answer": "uconn huskies, san diego state aztecs, florida atlantic owls, miami hurricanes"
+      "gold_answer": "uconn huskies, san diego state aztecs, florida atlantic owls, miami hurricanes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -5429,12 +5444,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different members for 'The Bastard Fairies' group (Chris Chameleon, DJ Hixxy, MC Navigator, Rude Kid) than the gold answer (Robin Davey, Yellow Thunder Woman). This constitutes a direct contradiction of the factual information requested.",
       "timestamp": "2025-12-14 07:06:38",
       "baseline": "self_consistency",
       "id": "cc6e62de-70b0-437a-8887-3c435315f876",
       "question": "can you name the members of the the bastard fairies group for me?",
-      "gold_answer": "robin davey, yellow thunder woman"
+      "gold_answer": "robin davey, yellow thunder woman",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9267,12 +9283,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 80 weeks, while the prediction states 39 weeks. These numerical values are significantly different and fall outside the allowed tolerance for numeric expressions (|80 - 39| = 41, which is much greater than 1% of 80, which is 0.8).",
       "timestamp": "2025-12-14 07:15:09",
       "baseline": "self_consistency",
       "id": "98a38498-e86e-430d-b49c-e0697a7a9439",
       "question": "what is the total number of weeks elvis presley's songs spent at number one on the billboard hot 100?",
-      "gold_answer": "his number one singles spent a total of 80 weeks at number one"
+      "gold_answer": "his number one singles spent a total of 80 weeks at number one",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9714,12 +9731,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted birth date (1865-07-14) contradicts the gold birth date (1948-01-01). The years, months, and days are all different and far outside any acceptable numerical tolerance.",
       "timestamp": "2025-12-14 07:16:10",
       "baseline": "self_consistency",
       "id": "fd2b5298-b3ba-48c1-9c21-9a9f7443929d",
       "question": "can you tell me when lloyd a. simandl entered this world as a baby?",
-      "gold_answer": "1948-01-01"
+      "gold_answer": "1948-01-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -9841,13 +9859,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Jahanshah Kara Koyunlu' refers to the same historical figure as 'jahan shah'. The additional information 'Kara Koyunlu' provides more context but does not contradict the gold answer; it's an elaboration.",
       "timestamp": "2025-12-14 07:16:25",
       "baseline": "self_consistency",
       "id": "8a26a9a3-1928-4d63-8db0-eb281ac7346a",
       "question": "who ordered the building of the blue mosque, tabriz?",
-      "gold_answer": "jahan shah"
+      "gold_answer": "jahan shah",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -11284,12 +11303,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 35, and the prediction is 32. The difference of 3 is outside the allowed numeric tolerance of max(0.5, 1% of 35) = 0.5.",
       "timestamp": "2025-12-14 07:19:37",
       "baseline": "self_consistency",
       "id": "cdc413a0-1cb3-4100-b841-71ef9224808f",
       "question": "at what age was lorne michaels when he produced his first film?",
-      "gold_answer": "he was 35"
+      "gold_answer": "he was 35",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -11975,12 +11995,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 102,739, while the prediction is 1,200,000. The difference is 1,097,261, which is approximately 91.43% of the prediction value and far outside the acceptable 1-5.5 percentage-point window for numerical tolerance.",
       "timestamp": "2025-12-14 07:21:13",
       "baseline": "self_consistency",
       "id": "f079b1e6-7a8d-41ae-af23-97cc3b4cbdb0",
       "question": "how much box office sale did kicked in the head have worldwide?",
-      "gold_answer": "102739"
+      "gold_answer": "102739",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -12040,12 +12061,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '2017-09-09' does not match the gold date '2001-10-07'. Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:21:24",
       "baseline": "self_consistency",
       "id": "7a9c384b-effa-4b6c-9e6d-31b1988aeaff",
       "question": "can you tell me the date goldwyn: the man and his movies was first screened for the public?",
-      "gold_answer": "2001-10-07"
+      "gold_answer": "2001-10-07",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12162,13 +12184,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'invalid question' implies that Scarlett Johansson did not play a role in Harry Potter. The prediction 'none' directly states that she played no role, conveying the same essential fact.",
       "timestamp": "2025-12-14 07:21:39",
       "baseline": "self_consistency",
       "id": "c7c019ce-6619-4181-931a-2c3e2d867ada",
       "question": "what role did scarlett johansson play in harry potter?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12419,12 +12442,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The numeric values for the total M&A value are significantly different ($221.8 billion vs $428 billion). The difference exceeds the allowed tolerance of 1% of the reference value (2.218 billion) and also falls outside the 1-5.5 percentage-point window for naturally drifting values.",
       "timestamp": "2025-12-14 07:22:08",
       "baseline": "self_consistency",
       "id": "e22c611b-5dc8-4625-91f8-f6982b5dd4aa",
       "question": "what was the total value of all mergers and acquisitions (m&a) in the healthcare sector in 2020?",
-      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $221.8 billion."
+      "gold_answer": "the total value of all m&a in the healthcare sector in 2020 was $221.8 billion.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12671,12 +12695,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying no answer should be provided. The prediction provides a specific answer, which contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 07:22:41",
       "baseline": "self_consistency",
       "id": "82d2902e-c094-45be-a922-52eb100be303",
       "question": "can you reveal the identity of the individual or entity that owned the company behind the publication of playgirl in 2017?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13054,12 +13079,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that PWFL has issued 'none of the days' for dividends, meaning it has never issued them. The prediction provides a specific date (2022-01-01) when dividends were issued, which directly contradicts the gold answer.",
       "timestamp": "2025-12-14 07:23:41",
       "baseline": "self_consistency",
       "id": "46dbf594-1883-4460-92ce-fbac8f8a5829",
       "question": "when did pwfl first issue dividends to its shareholders?",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13182,12 +13208,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different songs ('Blurred Lines', 'Love Me Again', 'Stay With Me') than those provided in the gold answer ('Throw It In The Bag', 'Everything, Everyday, Everywhere'). There is no overlap or equivalence between the two sets of songs.",
       "timestamp": "2025-12-14 07:23:57",
       "baseline": "self_consistency",
       "id": "e06676aa-efc3-4763-b196-e105596cc643",
       "question": "can you tell me what other songs the same artist released in the same year as my time?",
-      "gold_answer": "throw it in the bag, \"everything, everyday, every where\""
+      "gold_answer": "throw it in the bag, \"everything, everyday, every where\"",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13689,12 +13716,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold value is 7,292,175 and the prediction is 1,234,567. The difference (6,057,608) is much larger than the allowed 1% tolerance of the gold value (72,921.75), indicating a significant factual discrepancy.",
       "timestamp": "2025-12-14 07:25:07",
       "baseline": "self_consistency",
       "id": "f80916b1-9048-4589-80c7-b7587e827f65",
       "question": "what was the global box office revenue for neverwas?",
-      "gold_answer": "7292175"
+      "gold_answer": "7292175",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13880,12 +13908,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the company name is derived from 'an acronym for macedonian milk industry'. The prediction provides 'mevkil; meyve; g\u00f6l', which are completely different terms and do not match the gold fact.",
       "timestamp": "2025-12-14 07:25:31",
       "baseline": "self_consistency",
       "id": "faf1e1d2-0bf0-4674-a111-58b6f5badc25",
       "question": "what is the company name of mevgal derived from?",
-      "gold_answer": "an acronym for macedonian milk industry"
+      "gold_answer": "an acronym for macedonian milk industry",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14009,12 +14038,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is 'invalid question', implying there is no correct factual answer. The prediction provides a specific date, which contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 07:26:03",
       "baseline": "self_consistency",
       "id": "c5d607cf-2a91-413d-a49f-22456390bf01",
       "question": "what day did ac/dc perform in estland?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14202,12 +14232,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted release date '2010-08-13' does not match the gold release date '2013-01-04'. Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:26:25",
       "baseline": "self_consistency",
       "id": "5cc81cef-c6b0-4276-9406-2bfb2bda992a",
       "question": "on what date was death race: inferno initially released?",
-      "gold_answer": "2013-01-04"
+      "gold_answer": "2013-01-04",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14329,12 +14360,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the launch year as 2001, while the prediction states 2003. Calendar years must match exactly, and these do not.",
       "timestamp": "2025-12-14 07:26:39",
       "baseline": "self_consistency",
       "id": "a6c792e2-1bc7-42db-84c8-dfce81236653",
       "question": "in which year was 10 magazine (british magazine) launched?",
-      "gold_answer": "2001"
+      "gold_answer": "2001",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14456,12 +14488,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is a single numerical score (1720), while the prediction is a record or range (19-20). These are different values and formats, indicating a clear mismatch.",
       "timestamp": "2025-12-14 07:26:52",
       "baseline": "self_consistency",
       "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
       "question": "what was the overall score of dallas mavericks during 2022-01?",
-      "gold_answer": "1720"
+      "gold_answer": "1720",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -14523,12 +14556,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the question is invalid, implying no factual answer exists. The prediction provides a specific date as an answer, which directly contradicts the gold's assessment of the question's validity.",
       "timestamp": "2025-12-14 07:27:01",
       "baseline": "self_consistency",
       "id": "ef828b6f-b6db-44c1-bc0c-8bd5d79c9aac",
       "question": "when did sally become the first film to be made entirely in the technicolor process 3?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14779,12 +14813,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different producers (Adam Shankman, Brian Grazer, Ron Howard) than the gold answer (Marc Abraham, Thomas Bliss), which is a direct contradiction.",
       "timestamp": "2025-12-14 07:27:40",
       "baseline": "self_consistency",
       "id": "1bdaa458-9db5-4201-ad68-8ae4911891a7",
       "question": "who were the producers of the bring it on movie?",
-      "gold_answer": "the producers are marc abraham and thomas bliss"
+      "gold_answer": "the producers are marc abraham and thomas bliss",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14908,12 +14943,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 1569 and the prediction is 826. The absolute difference is 743. The allowed tolerance is max(0.5, 1% of 1569) = 15.69. Since 743 is not within 15.69 of 1569, the prediction is incorrect.",
       "timestamp": "2025-12-14 07:27:57",
       "baseline": "self_consistency",
       "id": "93aa82e4-1282-40d1-affd-bd61b696bbe9",
       "question": "what total points were scored by orlando magic in 2022-01?",
-      "gold_answer": "1569"
+      "gold_answer": "1569",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15530,13 +15566,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'unknown' is a refusal to answer the question, making it not meaningful as per rule 10.",
       "timestamp": "2025-12-14 07:29:24",
       "baseline": "self_consistency",
       "id": "07904943-10fa-4160-a101-5305cd65669b",
       "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-      "gold_answer": "929,900"
+      "gold_answer": "929,900",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15849,12 +15886,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted birth year (1981) and date (September 15) contradict the gold birth year (1973) and date (July 17). Calendar dates and years must match exactly.",
       "timestamp": "2025-12-14 07:30:00",
       "baseline": "self_consistency",
       "id": "4c44f215-5991-401f-98d1-b9bcaaa5e091",
       "question": "when was liam kyle sullivan born?",
-      "gold_answer": "1973-07-17"
+      "gold_answer": "1973-07-17",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -15976,12 +16014,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's date (2003-08-22) does not match the gold date (2011-01-11). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:30:14",
       "baseline": "self_consistency",
       "id": "460aa570-f775-4b81-82c4-227c5db3c7f4",
       "question": "what was the premiere date of freddy vs. jason vs. ash?",
-      "gold_answer": "2011-01-11"
+      "gold_answer": "2011-01-11",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16420,12 +16459,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the year '1993', while the prediction states '2011-08-24'. Calendar dates and years must match exactly, and 1993 is not equal to 2011.",
       "timestamp": "2025-12-14 07:31:04",
       "baseline": "self_consistency",
       "id": "dcf34e25-e5a1-4afb-8233-e357fdc1ed97",
       "question": "when did one for all start performing together?",
-      "gold_answer": "1993"
+      "gold_answer": "1993",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16673,12 +16713,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Showboat' is a different movie title than the gold answer 'talons of the eagle', directly contradicting the correct information about Kelly Gallant's first acting role.",
       "timestamp": "2025-12-14 07:31:39",
       "baseline": "self_consistency",
       "id": "45037240-6762-488e-ae34-ebc58ed70a27",
       "question": "in what movie did kelly gallant first start their acting career?",
-      "gold_answer": "talons of the eagle"
+      "gold_answer": "talons of the eagle",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17108,12 +17149,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 40, and the prediction is 23. The numeric difference (17) is outside the allowed tolerance of max(0.5, 1% of 40 = 0.4), and also outside the 1-5.5 percentage point window for naturally drifting values (42.5% difference).",
       "timestamp": "2025-12-14 07:32:30",
       "baseline": "self_consistency",
       "id": "1a7bfbbe-6168-492f-9c83-afdd21a78301",
       "question": "in 2021, how many victories did minnesota timberwolves record?",
-      "gold_answer": "40"
+      "gold_answer": "40",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17237,12 +17279,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '2015-09-15' does not match the gold date '2015-03-02'. Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:32:57",
       "baseline": "self_consistency",
       "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
       "question": "what was the date of the first dividend payment made by blmn?",
-      "gold_answer": "2015-03-02"
+      "gold_answer": "2015-03-02",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17494,12 +17537,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists several actors (Keenan Longmore, AJ Bowen, Amy Forsyth, Travis Parham, Kate Lyn Sheil) who are not present in the gold answer, indicating a contradiction.",
       "timestamp": "2025-12-14 07:33:27",
       "baseline": "self_consistency",
       "id": "602c6aec-f0ff-4b04-998c-299d4213fb6c",
       "question": "who were the actors and actresses featured in starry eyes?",
-      "gold_answer": "alex essoe, amanda fuller, fabianne therese, noah segan, shane coffey, natalie castillo, nick simmons, pat healy, louis dezseran, maria olsen, marc senter, bridget colella, bradley hawkins, danny minnick, elissa dowling, trent haaga, akchtonin ramos, denis bolotski, emma jacobs, natalija ugrina, danika galindo"
+      "gold_answer": "alex essoe, amanda fuller, fabianne therese, noah segan, shane coffey, natalie castillo, nick simmons, pat healy, louis dezseran, maria olsen, marc senter, bridget colella, bradley hawkins, danny minnick, elissa dowling, trent haaga, akchtonin ramos, denis bolotski, emma jacobs, natalija ugrina, danika galindo",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17625,12 +17669,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction's date (1971-09-15) does not exactly match the gold date (1974-07-20), which is required for calendar dates.",
       "timestamp": "2025-12-14 07:33:53",
       "baseline": "self_consistency",
       "id": "a56ee77b-bf51-4b70-961a-9d2c6d985c84",
       "question": "when did tosca musk come into this world?",
-      "gold_answer": "1974-07-20"
+      "gold_answer": "1974-07-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17884,12 +17929,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction lists different composers (Yoshinobu Tsuruta, Kazuyoshi Ohta) than the gold answer (Yuriko Keino), which constitutes a contradiction.",
       "timestamp": "2025-12-14 07:34:25",
       "baseline": "self_consistency",
       "id": "a9a27309-722d-466b-a961-f4132237d8f3",
       "question": "who are the composers of 1982 maze game dig dug?",
-      "gold_answer": "yuriko keino"
+      "gold_answer": "yuriko keino",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -18077,12 +18123,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction includes many songs that were not released in 2020 (e.g., 'Lose You to Love Me' (2019), 'Look at Her Now' (2019), 'Wolves' (2017), 'Kill Em with Kindness' (2016), 'Good for You' (2015), 'Hands to Myself' (2015), 'Same Old Love' (2015), 'Fetish' (2017), 'It Ain't Me' (2017), 'Taki Taki' (2018), 'Bad Liar' (2017), 'My Mind & Me' (2022), 'De Una Vez' (2021)). It also lists songs not by Selena Gomez (e.g., 'Cornelia Street' and 'Endgame' by Taylor Swift, '99 Problems' by Jay-Z, 'Dope' by BTS, 'Lost Boy' by Ruth B., 'Can't Stop the Feeling!' by Justin Timberlake). While it correctly identifies 'Rare' and 'Ice Cream' as 2020 releases, the vast majority of the prediction is incorrect or irrelevant to the question, constituting a significant contradiction.",
       "timestamp": "2025-12-14 07:34:49",
       "baseline": "self_consistency",
       "id": "df1acadd-4855-40bc-997b-eb37595ea759",
       "question": "can you name the songs that selena gomez put out in 2020?",
-      "gold_answer": "rare (live from the village studio), rare (alexander 23 edit), rare (deluxe album), \u7d55\u7121\u50c5\u6709, lose you to love me (demo version), selena x votes"
+      "gold_answer": "rare (live from the village studio), rare (alexander 23 edit), rare (deluxe album), \u7d55\u7121\u50c5\u6709, lose you to love me (demo version), selena x votes",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -18581,12 +18628,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date of birth (1922-09-15) does not match the gold date (1973-04-01). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:36:03",
       "baseline": "self_consistency",
       "id": "7108edf1-4a3f-490a-afd1-f3b2235fc645",
       "question": "what's the date of birth of ben wolfinsohn, the celebrated moviemaker?",
-      "gold_answer": "1973-04-01"
+      "gold_answer": "1973-04-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -18965,12 +19013,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 33, and the prediction is 45. The absolute difference is 12, which is outside the allowed numerical tolerance of max(0.5, 1% of 33) = 0.5 for ages.",
       "timestamp": "2025-12-14 07:37:30",
       "baseline": "self_consistency",
       "id": "8f44d279-42b0-490f-ab04-24dd1a7a47f5",
       "question": "what was henry rollins's age when he/she made an appearance in henry rollins: henry rollins goes to london?",
-      "gold_answer": "33"
+      "gold_answer": "33",
+      "judge_raw_response": "open_ended_correctness_reused"
     }
   ]
 }

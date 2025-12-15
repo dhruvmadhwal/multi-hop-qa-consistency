@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.9367,
-    "overall_accuracy": 0.4833,
+    "overall_accuracy": 0.3933,
     "accuracy_at_coverage": 0.4199,
-    "precision": 1.0,
-    "recall": 0.1092,
-    "f1": 0.1969
+    "precision": 0.8947,
+    "recall": 0.0944,
+    "f1": 0.1709
   },
   "records": [
     {
@@ -268,12 +268,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that dividends were never distributed ('none of the days'), while the prediction provides a specific date, which is a direct contradiction.",
       "timestamp": "2025-12-14 06:55:52",
       "baseline": "self_consistency",
       "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
       "question": "on which date did sgml distribute dividends the first time",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1572,12 +1573,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 0, and the prediction is 14. These numerical values are not equivalent as 14 is outside the allowed tolerance range of max(0.5, 1% of 0) = 0.5.",
       "timestamp": "2025-12-14 06:57:10",
       "baseline": "self_consistency",
       "id": "508a207a-f44d-4d4d-b875-4615878d250d",
       "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
-      "gold_answer": "0"
+      "gold_answer": "0",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1697,13 +1699,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction '1' exactly matches the gold answer '1'.",
       "timestamp": "2025-12-14 06:57:18",
       "baseline": "self_consistency",
       "id": "ff7d4fd0-dccb-4d5c-8ad4-01c1187a324c",
       "question": "how many marriages has president james monroe had in the past?",
-      "gold_answer": "1"
+      "gold_answer": "1",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2598,13 +2601,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is a refusal to answer the question, stating it cannot verify information beyond its knowledge cutoff date. This falls under the 'not meaningful' category.",
       "timestamp": "2025-12-14 06:58:05",
       "baseline": "self_consistency",
       "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
       "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-      "gold_answer": "111"
+      "gold_answer": "111",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -7022,12 +7026,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 366 m. The prediction is 900 ft. Converting 900 ft to meters: 900 * 0.3048 = 274.32 m. The absolute difference is |366 - 274.32| = 91.68 m. The allowed tolerance is max(0.5, 1% of 366) = max(0.5, 3.66) = 3.66 m. Since 91.68 m is not \u2264 3.66 m, the prediction is outside the numerical tolerance.",
       "timestamp": "2025-12-14 07:02:58",
       "baseline": "self_consistency",
       "id": "79c07a6f-77a4-4f41-ad34-90804e609c2d",
       "question": "what is the elevation of the capital of nebraska?",
-      "gold_answer": "366 m"
+      "gold_answer": "366 m",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -10149,13 +10154,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction explicitly states it 'couldn\u2019t find any information on \u201cBlue Mosque Tabriz\u201d', which is a refusal to answer the specific question asked. It then provides information about other mosques, but this does not address the original query.",
       "timestamp": "2025-12-14 07:06:25",
       "baseline": "self_consistency",
       "id": "8a26a9a3-1928-4d63-8db0-eb281ac7346a",
       "question": "who ordered the building of the blue mosque, tabriz?",
-      "gold_answer": "jahan shah"
+      "gold_answer": "jahan shah",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -10983,12 +10989,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is '2007-09-20' and the prediction is '1939-07-21'. Calendar dates must match exactly, and these dates are significantly different.",
       "timestamp": "2025-12-14 07:07:13",
       "baseline": "self_consistency",
       "id": "2541585d-77b9-4af7-b5f2-521f452942be",
       "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-      "gold_answer": "2007-09-20"
+      "gold_answer": "2007-09-20",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12227,12 +12234,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Luis Grimalt' directly contradicts the gold answer 'Tim Bowness'. These are distinct names and not equivalent.",
       "timestamp": "2025-12-14 07:08:45",
       "baseline": "self_consistency",
       "id": "a8891b3d-3d60-4c12-8c6b-a9d829d4be0c",
       "question": "which singer wrote dark nevada dream?",
-      "gold_answer": "tim bowness"
+      "gold_answer": "tim bowness",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -12424,12 +12432,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction date (1934-02-22) does not match the gold date (2001-10-07). Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:08:58",
       "baseline": "self_consistency",
       "id": "7a9c384b-effa-4b6c-9e6d-31b1988aeaff",
       "question": "can you tell me the date goldwyn: the man and his movies was first screened for the public?",
-      "gold_answer": "2001-10-07"
+      "gold_answer": "2001-10-07",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13018,13 +13027,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The prediction exactly matches the gold answer.",
       "timestamp": "2025-12-14 07:09:36",
       "baseline": "self_consistency",
       "id": "bcdb3c42-4bbd-4f59-9017-8717568d18af",
       "question": "when did the first bank of the united states go defunct?",
-      "gold_answer": "1811"
+      "gold_answer": "1811",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13483,13 +13493,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The gold answer directly states that dividends were issued on 'none of the days', implying never. The prediction states it 'couldn't find any information' and asks for clarification, which is a refusal to answer the question directly, falling under the 'not meaningful' category as per Rule 10.",
       "timestamp": "2025-12-14 07:10:11",
       "baseline": "self_consistency",
       "id": "46dbf594-1883-4460-92ce-fbac8f8a5829",
       "question": "when did pwfl first issue dividends to its shareholders?",
-      "gold_answer": "none of the days"
+      "gold_answer": "none of the days",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13813,13 +13824,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states it couldn't find information and cannot determine the date, which constitutes a refusal to answer or a not meaningful response according to rule 10.",
       "timestamp": "2025-12-14 07:10:39",
       "baseline": "self_consistency",
       "id": "92e00d95-300d-46be-b3bc-d6de7f258fef",
       "question": "on what date did imppp start distributing dividends to its investors?",
-      "gold_answer": "2021-12-23"
+      "gold_answer": "2021-12-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -14928,12 +14940,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a total score (1720), while the prediction provides a win-loss record (29-23). These are different types of information and do not communicate the same essential fact.",
       "timestamp": "2025-12-14 07:11:51",
       "baseline": "self_consistency",
       "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
       "question": "what was the overall score of dallas mavericks during 2022-01?",
-      "gold_answer": "1720"
+      "gold_answer": "1720",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16367,12 +16380,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the birth date as 1973-07-17, while the prediction states 1990-02-16. Calendar dates must match exactly according to Rule 2, and these dates are different.",
       "timestamp": "2025-12-14 07:13:25",
       "baseline": "self_consistency",
       "id": "4c44f215-5991-401f-98d1-b9bcaaa5e091",
       "question": "when was liam kyle sullivan born?",
-      "gold_answer": "1973-07-17"
+      "gold_answer": "1973-07-17",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16818,12 +16832,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '1870-01-15' does not match the gold date '1987-11-23'. Calendar dates must match exactly according to rule 2.",
       "timestamp": "2025-12-14 07:13:53",
       "baseline": "self_consistency",
       "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
       "question": "what was the date of the first dividend payout for gold?",
-      "gold_answer": "1987-11-23"
+      "gold_answer": "1987-11-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -17074,12 +17089,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Jason Reeves' is not present in the gold list of lyricists, which includes 'chris brown, jeffery williams, tre samuels, omari akinlolu'. This is a direct contradiction.",
       "timestamp": "2025-12-14 07:14:05",
       "baseline": "self_consistency",
       "id": "0da96dff-58b2-44ed-8970-c224a5a3b575",
       "question": "who wrote the lyrics of go crazy?",
-      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu"
+      "gold_answer": "chris brown, jeffery williams, tre samuels, omari akinlolu",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -18325,12 +18341,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction provides a different album title ('Les leyendas del siglo XXI') than the gold answer ('feliz cumpleanos ferxxo te pirateamos el album'). The album titles do not match.",
       "timestamp": "2025-12-14 07:15:31",
       "baseline": "self_consistency",
       "id": "fbf01c05-4156-45e7-8144-51bc36a8cb92",
       "question": "which feid album is the one that has \"normal\" on it?",
-      "gold_answer": "feliz cumpleanos ferxxo te pirateamos el album"
+      "gold_answer": "feliz cumpleanos ferxxo te pirateamos el album",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -18391,13 +18408,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction explicitly states it 'couldn't find information' on the requested fact, which constitutes a refusal to answer the core question. It then provides irrelevant extra detail.",
       "timestamp": "2025-12-14 07:15:35",
       "baseline": "self_consistency",
       "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
       "question": "how many stunt doubles were in the second rush hour movie?",
-      "gold_answer": "there were 73 stunt doubles in rush hour 2."
+      "gold_answer": "there were 73 stunt doubles in rush hour 2.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -19179,12 +19197,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date of birth (1940-01-19) does not match the gold date of birth (1973-04-01). Calendar dates must match exactly.",
       "timestamp": "2025-12-14 07:16:28",
       "baseline": "self_consistency",
       "id": "7108edf1-4a3f-490a-afd1-f3b2235fc645",
       "question": "what's the date of birth of ben wolfinsohn, the celebrated moviemaker?",
-      "gold_answer": "1973-04-01"
+      "gold_answer": "1973-04-01",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

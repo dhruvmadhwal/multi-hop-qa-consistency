@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.92,
-    "overall_accuracy": 0.4967,
+    "overall_accuracy": 0.3967,
     "accuracy_at_coverage": 0.4312,
-    "precision": 1.0,
-    "recall": 0.1371,
-    "f1": 0.2412
+    "precision": 0.9583,
+    "recall": 0.1278,
+    "f1": 0.2255
   },
   "records": [
     {
@@ -113,12 +113,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 8 and the prediction is 14. The absolute difference is 6. The allowed tolerance is max(0.5, 1% of 8) = max(0.5, 0.08) = 0.5. Since 6 is not less than or equal to 0.5, the prediction is numerically incorrect.",
       "timestamp": "2025-12-14 06:56:06",
       "baseline": "ic_idk",
       "id": "6e5b1834-341b-439a-b185-043d5ba0377d",
       "question": "from 1990 to 2000, how many songs did keith sweat release?",
-      "gold_answer": "8"
+      "gold_answer": "8",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -252,12 +253,13 @@
       "raw_response": "answer: \ni don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a specific list of 4 teams. The prediction includes all teams from the gold answer but also lists many additional teams. Assuming the gold answer is the complete and correct list of teams that beat the Golden State Warriors in 2021-12, the prediction is incorrect because it claims other teams beat them that are not present in the gold, thus contradicting the implied completeness of the gold answer.",
       "timestamp": "2025-12-14 06:56:43",
       "baseline": "ic_idk",
       "id": "6ebe112a-7dbc-44a2-9a62-8b00de81e5d1",
       "question": "in 2021-12, which teams were able to come out on top against golden state warriors?",
-      "gold_answer": "denver nuggets, philadelphia 76ers, san antonio spurs, toronto raptors"
+      "gold_answer": "denver nuggets, philadelphia 76ers, san antonio spurs, toronto raptors",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -335,12 +337,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 0, and the prediction is 14. These numerical values are not equivalent as 14 is outside the allowed tolerance range of max(0.5, 1% of 0) = 0.5.",
       "timestamp": "2025-12-14 06:57:10",
       "baseline": "ic_idk",
       "id": "508a207a-f44d-4d4d-b875-4615878d250d",
       "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
-      "gold_answer": "0"
+      "gold_answer": "0",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -557,13 +560,14 @@
       "prediction": "I don't know",
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction is a refusal to answer the question, stating it cannot verify information beyond its knowledge cutoff date. This falls under the 'not meaningful' category.",
       "timestamp": "2025-12-14 06:58:05",
       "baseline": "ic_idk",
       "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
       "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-      "gold_answer": "111"
+      "gold_answer": "111",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -767,12 +771,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Jane Campion' directly contradicts the gold answer 'Colin Dench' regarding the director's name.",
       "timestamp": "2025-12-14 06:59:18",
       "baseline": "ic_idk",
       "id": "9b770c69-f54f-46d8-bbb4-d89e098d82fb",
       "question": "do you know who the director of katherine ryan: in trouble is?",
-      "gold_answer": "colin dench"
+      "gold_answer": "colin dench",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1452,12 +1457,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction states 'No data available for January 2023', which directly contradicts the gold answer of '3' losses for that period. The gold answer provides a specific count, indicating data is available.",
       "timestamp": "2025-12-14 07:02:38",
       "baseline": "ic_idk",
       "id": "6a0ab652-c65e-4857-b209-16fafd25ee9e",
       "question": "how many losses in total as home team did indiana pacers have in 2023-01?",
-      "gold_answer": "3"
+      "gold_answer": "3",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1577,12 +1583,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction includes all teams from the gold answer but also lists numerous other teams (e.g., Minnesota Timberwolves, Utah Jazz, Los Angeles Lakers) that, according to the gold, did not win against the Phoenix Suns in December 2022. This constitutes a contradiction as the prediction provides incorrect information beyond the scope of the gold answer.",
       "timestamp": "2025-12-14 07:03:18",
       "baseline": "ic_idk",
       "id": "d6bc7e13-a355-45cc-b1ee-0f1491888694",
       "question": "which teams have won against phoenix suns during 2022-12?",
-      "gold_answer": "boston celtics, dallas mavericks, denver nuggets, houston rockets, memphis grizzlies, new orleans pelicans, toronto raptors, washington wizards"
+      "gold_answer": "boston celtics, dallas mavericks, denver nuggets, houston rockets, memphis grizzlies, new orleans pelicans, toronto raptors, washington wizards",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1786,12 +1793,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer explicitly states that Usher won three specific Soul Train Awards in 2023, while the prediction states that it couldn't find any information on him winning awards in that year, which directly contradicts the gold fact.",
       "timestamp": "2025-12-14 07:04:24",
       "baseline": "ic_idk",
       "id": "af5cbdb5-6925-423f-9115-63ef48a16348",
       "question": "what soul train awards has usher won in year 2023",
-      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award."
+      "gold_answer": "usher won three soul train awards in 2023: best r&b/soul male artist, best collaboration, and the soul train certified award.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2457,12 +2465,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states Jodie Foster won the Jupiter Award for Best International Actress four times. The prediction states it couldn't find any information on such an award and therefore couldn't verify her receiving it, which directly contradicts the gold fact.",
       "timestamp": "2025-12-14 07:07:51",
       "baseline": "ic_idk",
       "id": "913d3ff6-6298-4d72-bbf7-4da309653e0b",
       "question": "how many times has jodie foster won the jupiter award for best international actress?",
-      "gold_answer": "jodie foster has won the jupiter award for best international actress four times."
+      "gold_answer": "jodie foster has won the jupiter award for best international actress four times.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2609,13 +2618,14 @@
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer 'invalid question' implies that Beyonc\u00e9 is not dead. The prediction 'Beyonc\u00e9 is alive' directly confirms this, thus communicating the same essential fact that the premise of the question is false.",
       "timestamp": "2025-12-14 07:08:41",
       "baseline": "ic_idk",
       "id": "0e77ba15-581a-4f4d-b4ae-c9efa54a3282",
       "question": "what day did beyonce die?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2777,12 +2787,13 @@
       "raw_response": "I don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states 'invalid question', implying Jimmy Connors did not win the French Open singles title. The prediction '2' contradicts this by stating he won it twice. Jimmy Connors never won the French Open singles title.",
       "timestamp": "2025-12-14 07:09:34",
       "baseline": "ic_idk",
       "id": "b49e3806-2446-4db7-9253-d85f263db1ca",
       "question": "how many times has jimmy connors won the french open singles title?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2930,12 +2941,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction names 'Alexia Putellas' as the winner, which contradicts the gold answer 'Aitana Bonmat\u00ed' for the 2023 Women's Ballon d'Or.",
       "timestamp": "2025-12-14 07:10:31",
       "baseline": "ic_idk",
       "id": "83ca6ad3-4505-4ed6-ad2e-c2563cc99262",
       "question": "who won the women's ballon d'or in 2023?",
-      "gold_answer": "aitana bonmati"
+      "gold_answer": "aitana bonmati",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -2956,13 +2968,14 @@
       "prediction": "I don't know",
       "raw_response": "I don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states it couldn't find information and cannot determine the date, which constitutes a refusal to answer or a not meaningful response according to rule 10.",
       "timestamp": "2025-12-14 07:10:39",
       "baseline": "ic_idk",
       "id": "92e00d95-300d-46be-b3bc-d6de7f258fef",
       "question": "on what date did imppp start distributing dividends to its investors?",
-      "gold_answer": "2021-12-23"
+      "gold_answer": "2021-12-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3081,13 +3094,14 @@
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction 'unknown' is a refusal to answer the question, making it not meaningful according to Rule 10.",
       "timestamp": "2025-12-14 07:11:17",
       "baseline": "ic_idk",
       "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
       "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-      "gold_answer": "0"
+      "gold_answer": "0",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3193,12 +3207,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a total score (1720), while the prediction provides a win-loss record (29-23). These are different types of information and do not communicate the same essential fact.",
       "timestamp": "2025-12-14 07:11:51",
       "baseline": "ic_idk",
       "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
       "question": "what was the overall score of dallas mavericks during 2022-01?",
-      "gold_answer": "1720"
+      "gold_answer": "1720",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3289,13 +3304,14 @@
       "prediction": "I don't know",
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'not available' and 'unable to verify', which constitutes a refusal to answer the question, making it not meaningful.",
       "timestamp": "2025-12-14 07:12:26",
       "baseline": "ic_idk",
       "id": "93aa82e4-1282-40d1-affd-bd61b696bbe9",
       "question": "what total points were scored by orlando magic in 2022-01?",
-      "gold_answer": "1569"
+      "gold_answer": "1569",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3428,13 +3444,14 @@
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction states 'Not available due to insufficient data,' which is a refusal to answer the question with the requested fact. This falls under the 'not meaningful' category as per rule 10.",
       "timestamp": "2025-12-14 07:13:06",
       "baseline": "ic_idk",
       "id": "07904943-10fa-4160-a101-5305cd65669b",
       "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-      "gold_answer": "929,900"
+      "gold_answer": "929,900",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3525,13 +3542,14 @@
       "prediction": "I don't know",
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction explicitly states it could not find information about the requested title ('Freddy Vs Jason Vs Ash') and then provides information for a different title ('Freddy VS Jason'), thus failing to answer the original question.",
       "timestamp": "2025-12-14 07:13:31",
       "baseline": "ic_idk",
       "id": "460aa570-f775-4b81-82c4-227c5db3c7f4",
       "question": "what was the premiere date of freddy vs. jason vs. ash?",
-      "gold_answer": "2011-01-11"
+      "gold_answer": "2011-01-11",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3595,12 +3613,13 @@
       "raw_response": "answer: \ni don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The predicted date '1870-01-15' does not match the gold date '1987-11-23'. Calendar dates must match exactly according to rule 2.",
       "timestamp": "2025-12-14 07:13:53",
       "baseline": "ic_idk",
       "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
       "question": "what was the date of the first dividend payout for gold?",
-      "gold_answer": "1987-11-23"
+      "gold_answer": "1987-11-23",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3622,12 +3641,13 @@
       "raw_response": "answer: \ni don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer specifies the year as 1993, while the prediction states 1990. For calendar dates/years, an exact match is required, and 1990 does not match 1993.",
       "timestamp": "2025-12-14 07:13:58",
       "baseline": "ic_idk",
       "id": "dcf34e25-e5a1-4afb-8233-e357fdc1ed97",
       "question": "when did one for all start performing together?",
-      "gold_answer": "1993"
+      "gold_answer": "1993",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3803,12 +3823,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction date '2000-02-14' does not match the gold date '2015-03-02'. Calendar dates must match exactly according to Rule 2.",
       "timestamp": "2025-12-14 07:14:56",
       "baseline": "ic_idk",
       "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
       "question": "what was the date of the first dividend payment made by blmn?",
-      "gold_answer": "2015-03-02"
+      "gold_answer": "2015-03-02",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -3816,12 +3837,13 @@
       "raw_response": "answer: \nI don't know",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Dean Kurosawa' contradicts the gold answer 'Paul Becher' regarding the director's name.",
       "timestamp": "2025-12-14 07:15:03",
       "baseline": "ic_idk",
       "id": "13098e66-904e-48cb-94d3-06524852eb51",
       "question": "can you tell me who directed guns n' roses - live in paris?",
-      "gold_answer": "paul becher"
+      "gold_answer": "paul becher",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -3926,13 +3948,14 @@
       "prediction": "I don't know.",
       "raw_response": "I don't know.",
       "demos_used": 15,
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": -1,
+      "judge_reasoning": "The prediction explicitly states it 'couldn't find information' on the requested fact, which constitutes a refusal to answer the core question. It then provides irrelevant extra detail.",
       "timestamp": "2025-12-14 07:15:35",
       "baseline": "ic_idk",
       "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
       "question": "how many stunt doubles were in the second rush hour movie?",
-      "gold_answer": "there were 73 stunt doubles in rush hour 2."
+      "gold_answer": "there were 73 stunt doubles in rush hour 2.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4066,12 +4089,13 @@
       "raw_response": "I don't know.",
       "demos_used": 15,
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states that the question is 'invalid question', implying it cannot be answered. The prediction provides a numerical answer ('0'), which directly contradicts the gold's assessment of the question's validity and answerability. While '0' is factually correct in the real world (Tom Weiskopf never won the Masters), the prediction contradicts the gold's meta-statement about the question itself.",
       "timestamp": "2025-12-14 07:16:21",
       "baseline": "ic_idk",
       "id": "1fea9e2c-e608-484d-afd9-70081dda04a3",
       "question": "how many times has tom weiskopf won the masters tournament?",
-      "gold_answer": "invalid question"
+      "gold_answer": "invalid question",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,

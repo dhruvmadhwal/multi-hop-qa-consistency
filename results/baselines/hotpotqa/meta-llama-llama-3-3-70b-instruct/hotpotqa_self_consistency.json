@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.9633,
-    "overall_accuracy": 0.5867,
+    "overall_accuracy": 0.5467,
     "accuracy_at_coverage": 0.5675,
-    "precision": 1.0,
-    "recall": 0.0815,
-    "f1": 0.1507
+    "precision": 0.9091,
+    "recall": 0.0741,
+    "f1": 0.137
   },
   "records": [
     {
@@ -194,12 +194,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction states Milhouse was named after 'Matt Groening's friend Milton Gray', which contradicts the gold answer 'President Richard Nixon'. These are two distinct individuals.",
       "timestamp": "2025-12-14 20:08:39",
       "baseline": "self_consistency",
       "id": "5a8d7341554299441c6b9fe5",
       "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
-      "gold_answer": "President Richard Nixon"
+      "gold_answer": "President Richard Nixon",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1087,12 +1088,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer implicitly identifies Metallica members as having written music for 'Hurt Locker The Musical'. The prediction explicitly states 'No information available on an American heavy metal band writing music for \"Hurt Locker The Musical\"' and denies any association of notable heavy metal bands (including Metallica, which it mentions) with such a project, directly contradicting the gold answer's premise.",
       "timestamp": "2025-12-14 20:11:59",
       "baseline": "self_consistency",
       "id": "5ac2a5d455429921a00ab01b",
       "question": "What are the names of the current members of  American heavy metal band who wrote the music for  Hurt Locker The Musical?",
-      "gold_answer": "Hetfield and Ulrich, longtime lead guitarist Kirk Hammett, and bassist Robert Trujillo."
+      "gold_answer": "Hetfield and Ulrich, longtime lead guitarist Kirk Hammett, and bassist Robert Trujillo.",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -1336,12 +1338,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer provides a specific state ('Hawaii'), while the prediction states 'Unknown', which is a direct contradiction as it implies the information is not available.",
       "timestamp": "2025-12-14 20:13:07",
       "baseline": "self_consistency",
       "id": "5ab345db55429969a97a8122",
       "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
-      "gold_answer": "Hawaii"
+      "gold_answer": "Hawaii",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -1403,12 +1406,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Hugh Downs' contradicts the gold answer 'Kelli Ward' regarding the politician Donahue replaced.",
       "timestamp": "2025-12-14 20:13:15",
       "baseline": "self_consistency",
       "id": "5adf732a5542993a75d264e9",
       "question": "Which  American politician did Donahue replaced",
-      "gold_answer": "Kelli Ward"
+      "gold_answer": "Kelli Ward",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -4789,12 +4793,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states the connection is 'Band of Brothers', while the prediction states 'Friendship circle of Peter Lawford'. These are entirely different and contradictory facts, with the prediction introducing an unrelated person and connection.",
       "timestamp": "2025-12-14 20:22:48",
       "baseline": "self_consistency",
       "id": "5ac52b495542994611c8b3de",
       "question": "what is the connection between Peter O'Meara and Norman Dike?",
-      "gold_answer": "Band of Brothers"
+      "gold_answer": "Band of Brothers",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -6428,13 +6433,14 @@
         0.7,
         0.7
       ],
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "correct": 1,
+      "judge_reasoning": "The gold answer is 294,000 and the prediction is 298,907. The absolute difference is 4,907. The percentage difference relative to the gold answer is (4,907 / 294,000) * 100% = 1.67%. This falls within the acceptable 1-5.5 percentage-point window for naturally drifting values, making the prediction equivalent.",
       "timestamp": "2025-12-14 20:27:52",
       "baseline": "self_consistency",
       "id": "5abdbeed5542993062266cdd",
       "question": "The airline operating in Whitehorse, Yukon handled how many passengers in 2012?",
-      "gold_answer": "294,000"
+      "gold_answer": "294,000",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -7558,12 +7564,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The question asks for the popular name (nickname) of a military theorist, which the gold answer provides as 'the Desert Fox'. The prediction 'Heinz Guderian' is a proper name, not a popular nickname, and refers to a different individual than the one commonly known as 'the Desert Fox' (Erwin Rommel). Thus, the prediction is incorrect and contradicts the gold answer.",
       "timestamp": "2025-12-14 20:30:42",
       "baseline": "self_consistency",
       "id": "5ac2ee675542990b17b154be",
       "question": "Norbert Holm was arrested and later demoted because of his Chief of Operations association with a military theorist popularly known as what?",
-      "gold_answer": "the Desert Fox"
+      "gold_answer": "the Desert Fox",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -11781,12 +11788,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer states Mel Gibson's character is 'Graham Hess' (from the 2002 film 'Signs'). The prediction states Mel Gibson's character is 'Porter' (from the 1999 film 'Payback'). This is a direct contradiction regarding the character Mel Gibson plays in the specified 2002 film. The prediction also contains irrelevant and incorrect information about Ted Sutton's role and other characters.",
       "timestamp": "2025-12-14 20:43:56",
       "baseline": "self_consistency",
       "id": "5a80b23a5542992bc0c4a7b2",
       "question": "Ted Sutton plays Sergeant Cunningham in a2002 film that stars Mel Gibson as what character?",
-      "gold_answer": "Graham Hess"
+      "gold_answer": "Graham Hess",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -13752,12 +13760,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is '275 years' and the prediction is '293 years'. According to Rule 2, for numeric expressions, values are accepted if |a - b| <= max(0.5, 1% of the reference). Here, the difference is |293 - 275| = 18. 1% of the reference (275) is 2.75. Since 18 is not less than or equal to 2.75, the values are not considered equivalent.",
       "timestamp": "2025-12-14 20:50:47",
       "baseline": "self_consistency",
       "id": "5adcd95d5542990d50227d45",
       "question": "How long was the rule of the dynasty that was active when the Rosetta Stone was inscribed?",
-      "gold_answer": "275 years"
+      "gold_answer": "275 years",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16199,12 +16208,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The gold answer is 'six' (6) and the prediction is '5'. The absolute difference is 1. The allowed tolerance for numeric expressions is max(0.5, 1% of 6) = 0.5. Since 1 is not less than or equal to 0.5, the prediction is outside the acceptable range.",
       "timestamp": "2025-12-14 20:57:39",
       "baseline": "self_consistency",
       "id": "5ae0925e55429945ae9593c9",
       "question": "The 2005 documentary \"The Aristocrats\" was dedicated to a comedian that received how many Emmy Awards?",
-      "gold_answer": "six"
+      "gold_answer": "six",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -16392,12 +16402,13 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
+      "judge_reasoning": "The prediction 'Emmott Road' directly contradicts the gold answer 'Castle Road' regarding the name of the separating road.",
       "timestamp": "2025-12-14 20:58:10",
       "baseline": "self_consistency",
       "id": "5abd40585542993062266c3e",
       "question": "West Ridge and the ridge that has IndependenceAvenue/Liberation Avenue as its eastern boundary are separated by what road?",
-      "gold_answer": "Castle Road"
+      "gold_answer": "Castle Road",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
