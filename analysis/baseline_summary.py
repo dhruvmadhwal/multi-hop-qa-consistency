@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
@@ -121,12 +123,13 @@ def load_baseline_table(results_dir: Path) -> List[Dict[str, object]]:
         payload = _safe_load(path)
         if not isinstance(payload, dict):
             continue
-        summary = payload.get("summary", {})
-        if not isinstance(summary, dict):
+        records = payload.get("records")
+        summary = payload.get("summary", {}) if isinstance(payload.get("summary"), dict) else {}
+        if isinstance(records, list) and records:
+            # Recompute metrics to keep definitions consistent and always populate acc@cov.
+            summary = _compute_detection_metrics(records)
+        if not summary:
             continue
-
-        validated_acc_at_cov = _validate_accuracy_at_coverage(summary, payload)
-        summary["accuracy_at_coverage"] = validated_acc_at_cov
 
         # Infer baseline name from filename: <dataset>_<baseline>.json
         stem = path.stem
@@ -214,11 +217,29 @@ def main() -> None:
         default=None,
         help="Optional path to write a Markdown summary table.",
     )
+    parser.add_argument(
+        "--figures-dir",
+        type=Path,
+        default=Path("analysis/figures"),
+        help="Directory to write summary figures (passed to generate_summary_figures).",
+    )
+    parser.add_argument(
+        "--metrics-json",
+        type=Path,
+        default=Path("analysis/derived/summary_metrics.json"),
+        help="Path for serialized metrics JSON (passed to generate_summary_figures).",
+    )
+    parser.add_argument(
+        "--no-figures",
+        action="store_true",
+        help="Skip running the figure generation pipeline.",
+    )
     args = parser.parse_args()
 
     rows = load_baseline_table(args.results_dir)
     per_model = rows
     by_baseline = _group_stats(rows, ["dataset", "baseline"])
+    by_model = _group_stats(rows, ["dataset", "model"])
     by_dataset = _group_stats(rows, ["dataset"])
 
     _print_table(per_model, "Per-model baselines")
@@ -274,9 +295,37 @@ def main() -> None:
                     f"{fmt(r.get('recall'))} | {fmt(r.get('f1'))} |"
                 )
             lines.append("")
+        if by_model:
+            lines.append("## Averages by model")
+            lines.append("")
+            lines.append("| dataset | model | baselines | coverage | acc_at_cov | overall_acc | precision | recall | f1 |")
+            lines.append("|---|---|---|---|---|---|---|---|---|")
+            for r in sorted(by_model, key=lambda x: (str(x.get("dataset")), str(x.get("model")))):
+                def fmt(val):
+                    return f"{val:.3f}" if isinstance(val, (int, float)) else (str(val) if val is not None else "")
+                lines.append(
+                    f"| {r.get('dataset','')} | {r.get('model','')} | {r.get('models','')} | {fmt(r.get('coverage'))} | "
+                    f"{fmt(r.get('accuracy_at_coverage'))} | {fmt(r.get('overall_accuracy'))} | {fmt(r.get('precision'))} | "
+                    f"{fmt(r.get('recall'))} | {fmt(r.get('f1'))} |"
+                )
+            lines.append("")
         args.markdown.parent.mkdir(parents=True, exist_ok=True)
         args.markdown.write_text("\n".join(lines))
         print(f"Wrote Markdown summary to {args.markdown}")
+    if not args.no_figures:
+        cmd = [
+            sys.executable,
+            "-m",
+            "analysis.generate_summary_figures",
+            "--results-dir",
+            str(args.results_dir),
+            "--figures-dir",
+            str(args.figures_dir),
+            "--metrics-json",
+            str(args.metrics_json),
+        ]
+        print("Running figure generation:", " ".join(cmd))
+        subprocess.run(cmd, check=True)
 
 
 if __name__ == "__main__":

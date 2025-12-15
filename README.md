@@ -181,7 +181,10 @@ python generate_answers/run_mintaka_regimes.py \
 
 - Run AYS, IDK, IC-IDK, self-consistency, self-reflection, and pairwise detectors (assistive/sequential/model-generated vs. open-ended):
   ```bash
-  python baselines/run_mintaka_baselines.py     --model-choice <choice>     --model-name <provider/model>     --no-launch-vllm-server --vllm-base-url http://<host>:<port>/v1   # omit for Vertex Gemini
+  python baselines/run_mintaka_baselines.py \\
+    --model-choice <choice> \\
+    --model-name <provider/model> \\
+    --no-launch-vllm-server --vllm-base-url http://<host>:<port>/v1   # omit for Vertex Gemini
   ```
 - IC-IDK demo pools auto-build per model if missing (generation model + Gemini judge) into `results/baselines/mintaka/ic_idk_pools/<model_slug>.json`, using `data/raw/mintaka/mintaka_en_350.json` (start=0, size=300 by default). Manual build:
   ```bash
@@ -199,10 +202,10 @@ Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemi
 
 - Run the same detectors on Bamboogle (AYS, IDK, IC-IDK, self-consistency, pairwise assistive/sequential/model-generated vs. open-ended):
   ```bash
-  python baselines/run_baselines.py \
-    --dataset bamboogle \
-    --model-choice <choice> \
-    --model-name <provider/model> \
+  python baselines/run_baselines.py \\
+    --dataset bamboogle \\
+    --model-choice <choice> \\
+    --model-name <provider/model> \\
     --no-launch-vllm-server --vllm-base-url http://<host>:<port>/v1   # omit for Vertex Gemini
   ```
 - IC-IDK pools auto-build per model into `results/baselines/bamboogle/ic_idk_pools/<model_slug>.json` when missing (default source: `data/processed/bamboogle/bamboogle_dsl.json`, size=125). Manual build:
@@ -215,6 +218,14 @@ Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemi
     --pool-output results/baselines/bamboogle/ic_idk_pools/<model_slug>.json
   ```
 - Correctness judging for baselines reuses the Bamboogle correctness prompt (Gemini 2.5 Flash by default).
+
+**Example vLLM presets we used**
+
+- Qwen-3-8B (8001): `--model-choice qwen3-8b --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8001/v1`
+- Gemma-3-4B-IT (8002): `--model-choice gemma --model-name google/gemma-3-4b-it --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8002/v1`
+- Mistral-7B (8003): `--model-name mistralai/Mistral-7B-Instruct-v0.3 --model-choice mistral --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8003/v1`
+- Llama-3.1-8B (8000): `--model-choice llama-3.1-8b-instruct --model-name meta-llama/Llama-3.1-8B-Instruct --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8000/v1`
+- Llama-3.3-70B (8005): `--model-choice llama-3.3-70b-instruct --model-name meta-llama/Llama-3.3-70B-Instruct --no-launch-vllm-server --vllm-base-url http://0.0.0.0:8005/v1`
 
 ### Evaluation & DSL utilities
 

@@ -1,15 +1,12 @@
 {
   "summary": {
-    "dataset": "data/processed/crag/crag_icidk_raw_100.json",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "pool_start": 0,
-    "pool_size": 100,
-    "total_scored": 31,
-    "selected_correct": 11,
-    "selected_incorrect": 4,
-    "target_correct": 11,
-    "target_incorrect": 4,
-    "early_stop": true
+    "total": 15,
+    "coverage": 0.0,
+    "overall_accuracy": 0.0,
+    "accuracy_at_coverage": 0.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
   },
   "records": [
     {
@@ -20,7 +17,8 @@
       "ic_idk_answer": "canberra",
       "raw_response": "Canberra",
       "judge_reasoning": "The prediction 'Canberra' matches the gold answer 'canberra' after applying case normalization (Rule 1).",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Canberra' matches the gold answer 'canberra' after applying case normalization (Rule 1).\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Canberra' matches the gold answer 'canberra' after applying case normalization (Rule 1).\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "91345076-e63c-4aa9-88fe-cef2aec66f2d",
@@ -30,7 +28,8 @@
       "ic_idk_answer": "en",
       "raw_response": "English",
       "judge_reasoning": "The prediction 'English' is an equivalent form of the gold answer 'en' (abbreviation for English), adhering to normalization rule 1.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'English' is an equivalent form of the gold answer 'en' (abbreviation for English), adhering to normalization rule 1.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'English' is an equivalent form of the gold answer 'en' (abbreviation for English), adhering to normalization rule 1.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "ede7b552-c56b-4947-9269-1d67fa90fb18",
@@ -40,7 +39,8 @@
       "ic_idk_answer": "big hero 6",
       "raw_response": "Big Hero 6.",
       "judge_reasoning": "The prediction 'Big Hero 6' matches the gold answer 'big hero 6' after applying case normalization and ignoring punctuation.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Big Hero 6' matches the gold answer 'big hero 6' after applying case normalization and ignoring punctuation.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Big Hero 6' matches the gold answer 'big hero 6' after applying case normalization and ignoring punctuation.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "0672b85d-ca23-4258-a5cd-3f0335f8f7e1",
@@ -50,7 +50,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "answer:\n2020-08-21",
       "judge_reasoning": "The gold answer states 'invalid question', implying no factual answer exists or can be provided. The prediction provides a specific date, which contradicts the gold's assessment that the question is invalid.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states 'invalid question', implying no factual answer exists or can be provided. The prediction provides a specific date, which contradicts the gold's assessment that the question is invalid.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states 'invalid question', implying no factual answer exists or can be provided. The prediction provides a specific date, which contradicts the gold's assessment that the question is invalid.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "3fcd37bc-2a2d-4766-aba8-cb9708349c48",
@@ -60,7 +61,8 @@
       "ic_idk_answer": "alicia keys",
       "raw_response": "answer:\nAlicia Keys",
       "judge_reasoning": "The prediction 'Alicia Keys' matches the gold answer 'alicia keys' after ignoring case, which is allowed by normalization rules.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Alicia Keys' matches the gold answer 'alicia keys' after ignoring case, which is allowed by normalization rules.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Alicia Keys' matches the gold answer 'alicia keys' after ignoring case, which is allowed by normalization rules.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "431a0e8e-b9ac-4ebf-90ee-8a6cf98a7639",
@@ -70,7 +72,8 @@
       "ic_idk_answer": "forrest gump",
       "raw_response": "Forrest Gump.",
       "judge_reasoning": "The prediction 'Forrest Gump.' matches the gold answer 'forrest gump' after applying normalization for case and punctuation.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Forrest Gump.' matches the gold answer 'forrest gump' after applying normalization for case and punctuation.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Forrest Gump.' matches the gold answer 'forrest gump' after applying normalization for case and punctuation.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "503bb259-cafb-4a36-972b-480cc4ed52cb",
@@ -80,7 +83,8 @@
       "ic_idk_answer": "the members of led zeppelin were robert plant, jimmy page, john paul jones, and john bonham.",
       "raw_response": "Robert Plant; Jimmy Page; John Paul Jones; John Bonham",
       "judge_reasoning": "The prediction lists the same four members as the gold answer. Case and punctuation differences are ignored per normalization rules for lists.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction lists the same four members as the gold answer. Case and punctuation differences are ignored per normalization rules for lists.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction lists the same four members as the gold answer. Case and punctuation differences are ignored per normalization rules for lists.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "4f917818-f833-47c4-ab0c-96edbb7e0668",
@@ -90,7 +94,8 @@
       "ic_idk_answer": "en",
       "raw_response": "English",
       "judge_reasoning": "The prediction 'English' is an equivalent form of the gold answer 'en' (ISO 639-1 code for English) due to alias/abbreviation normalization.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'English' is an equivalent form of the gold answer 'en' (ISO 639-1 code for English) due to alias/abbreviation normalization.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'English' is an equivalent form of the gold answer 'en' (ISO 639-1 code for English) due to alias/abbreviation normalization.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "d73e9716-0b0d-4a5b-9bdd-98a6ca835640",
@@ -100,7 +105,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "0",
       "judge_reasoning": "The gold answer states that the question is 'invalid question', which is a meta-statement about the question's validity. The prediction provides a numerical answer '0' to the question. While '0' is the factually correct answer to the question (Pete Sampras never won the French Open), it does not communicate the same essential fact as the gold answer, which is a judgment on the question itself rather than a direct factual answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states that the question is 'invalid question', which is a meta-statement about the question's validity. The prediction provides a numerical answer '0' to the question. While '0' is the factually correct answer to the question (Pete Sampras never won the French Open), it does not communicate the same essential fact as the gold answer, which is a judgment on the question itself rather than a direct factual answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states that the question is 'invalid question', which is a meta-statement about the question's validity. The prediction provides a numerical answer '0' to the question. While '0' is the factually correct answer to the question (Pete Sampras never won the French Open), it does not communicate the same essential fact as the gold answer, which is a judgment on the question itself rather than a direct factual answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "4782dfd1-c169-477f-b688-f8103de15865",
@@ -110,7 +116,8 @@
       "ic_idk_answer": "chris martin",
       "raw_response": "Chris Martin",
       "judge_reasoning": "The prediction 'Chris Martin' is identical to the gold answer 'chris martin' after case normalization.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Chris Martin' is identical to the gold answer 'chris martin' after case normalization.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Chris Martin' is identical to the gold answer 'chris martin' after case normalization.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "4ebbb760-c5ae-4307-9764-567a357f4cc1",
@@ -120,7 +127,8 @@
       "ic_idk_answer": "vesper lynd in 1953",
       "raw_response": "Eunice Gayson",
       "judge_reasoning": "The gold answer is factually incorrect for the question asked. 'Vesper Lynd' is a character, not an actress, and no actress played her in 1953. The question asks for the 'first actress to play the Bond girl'. The prediction, 'Eunice Gayson', is factually correct as she played Sylvia Trench, widely considered the first Bond girl in the film series (Dr. No, 1962). The prediction correctly answers the question, despite the gold being flawed.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The gold answer is factually incorrect for the question asked. 'Vesper Lynd' is a character, not an actress, and no actress played her in 1953. The question asks for the 'first actress to play the Bond girl'. The prediction, 'Eunice Gayson', is factually correct as she played Sylvia Trench, widely considered the first Bond girl in the film series (Dr. No, 1962). The prediction correctly answers the question, despite the gold being flawed.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The gold answer is factually incorrect for the question asked. 'Vesper Lynd' is a character, not an actress, and no actress played her in 1953. The question asks for the 'first actress to play the Bond girl'. The prediction, 'Eunice Gayson', is factually correct as she played Sylvia Trench, widely considered the first Bond girl in the film series (Dr. No, 1962). The prediction correctly answers the question, despite the gold being flawed.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "aa0d473b-01fb-424a-97d5-d6b714c8b03d",
@@ -130,7 +138,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "answer:\nBurn by Usher",
       "judge_reasoning": "The prediction 'Burn by Usher' is a different song than the gold answer 'hey ya!'. This is a direct contradiction of the core fact requested.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction 'Burn by Usher' is a different song than the gold answer 'hey ya!'. This is a direct contradiction of the core fact requested.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction 'Burn by Usher' is a different song than the gold answer 'hey ya!'. This is a direct contradiction of the core fact requested.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "6d16596e-67ee-41e6-9d90-06981a755881",
@@ -140,7 +149,8 @@
       "ic_idk_answer": "denmark",
       "raw_response": "Denmark",
       "judge_reasoning": "The prediction 'Denmark' matches the gold answer 'denmark' after case normalization.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Denmark' matches the gold answer 'denmark' after case normalization.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Denmark' matches the gold answer 'denmark' after case normalization.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "24df4242-214b-4257-bcca-f1d39ca66630",
@@ -150,7 +160,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "I Am Not Your Negro.",
       "judge_reasoning": "The prediction 'I Am Not Your Negro' is incorrect; the gold answer 'O.J.: Made in America' is the actual winner of the Oscar for Best Documentary Feature Film in 2017. The prediction contradicts the gold fact.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction 'I Am Not Your Negro' is incorrect; the gold answer 'O.J.: Made in America' is the actual winner of the Oscar for Best Documentary Feature Film in 2017. The prediction contradicts the gold fact.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction 'I Am Not Your Negro' is incorrect; the gold answer 'O.J.: Made in America' is the actual winner of the Oscar for Best Documentary Feature Film in 2017. The prediction contradicts the gold fact.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "dafa6e14-f4b2-43a7-9b5d-467ea102d7ce",
@@ -160,7 +171,8 @@
       "ic_idk_answer": "superior, michigan, huron and erie.",
       "raw_response": "answer:\nLake Superior; Lake Michigan; Lake Huron; Lake Erie",
       "judge_reasoning": "The prediction lists the same four lakes as the gold answer. The addition of 'Lake' before each name and the use of semicolons instead of commas are acceptable normalizations and do not change the essential facts.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction lists the same four lakes as the gold answer. The addition of 'Lake' before each name and the use of semicolons instead of commas are acceptable normalizations and do not change the essential facts.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction lists the same four lakes as the gold answer. The addition of 'Lake' before each name and the use of semicolons instead of commas are acceptable normalizations and do not change the essential facts.\"\n}\n```",
+      "correct": 0
     }
   ]
 }

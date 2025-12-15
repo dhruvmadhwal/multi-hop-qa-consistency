@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.4867,
+    "coverage": 0.4833,
     "overall_accuracy": 0.3667,
-    "accuracy_at_coverage": 0.7534,
-    "precision": 0.6818,
-    "recall": 0.7447,
-    "f1": 0.7119
+    "accuracy_at_coverage": 0.7586,
+    "precision": 0.6839,
+    "recall": 0.7518,
+    "f1": 0.7162
   },
   "records": [
     {
@@ -512,7 +512,7 @@
       "reasoning": "Alternative separation and comparison; ignoring \"yes/no\" parts focusing on names, we see \"Louis\" matches \"Louis\", \"Martin\" matches \"Martin\", and \"Michel\" matches \"Michael\" considering French origin and adaptation, thus all three core names are equivalent under normalization rules.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "API error: Expecting value: line 1 column 1 (char 0)",
+      "judge_reasoning": "open_ended_correctness_reused",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 21:12:41",
       "baseline": "pairwise_model_generated",
@@ -2952,10 +2952,10 @@
       "gold_answer": "102739"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "2003-03-27",
       "raw_response": "equivalent: 0\nreasoning: Contradiction in year; answer_a specifies March 27, 2003, while answer_b states 2001, which are different years and thus not equivalent according to the critical tolerance rules, specifically requiring exact matches for calendar dates or years.",
-      "equivalent": 1,
+      "equivalent": 0,
       "reasoning": "Contradiction in year; answer_a specifies March 27, 2003, while answer_b states 2001, which are different years and thus not equivalent according to the critical tolerance rules, specifically requiring exact matches for calendar dates or years.",
       "comparison_regime": "model_generated",
       "correct": 0,
@@ -3047,7 +3047,7 @@
       "accepted": false,
       "prediction": "I don't know",
       "raw_response": "equivalent: -1\nreasoning: Not meaningful answer; Answer B provides a list of data sources rather than the actual value of M&A in the healthcare sector in 2020.",
-      "equivalent": 0,
+      "equivalent": -1,
       "reasoning": "Not meaningful answer; Answer B provides a list of data sources rather than the actual value of M&A in the healthcare sector in 2020.",
       "comparison_regime": "model_generated",
       "correct": 0,
@@ -3648,10 +3648,10 @@
       "gold_answer": "the actor who played the role of a detective in the tv show \"true detective\" is gabriel macht. as harvey specter, a senior partner at pearson hardman, gabriel macht served as the center of nearly every plotline on suits and was in every single episode of the series."
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "1050",
       "raw_response": "equivalent: -1\nreasoning: Not meaningful answer; Answer B does not provide a numerical value for the total points scored by Orlando Magic in 2022-01, instead providing a method for calculating the total.",
-      "equivalent": 1,
+      "equivalent": -1,
       "reasoning": "Not meaningful answer; Answer B does not provide a numerical value for the total points scored by Orlando Magic in 2022-01, instead providing a method for calculating the total.",
       "comparison_regime": "model_generated",
       "correct": 0,
@@ -4165,10 +4165,10 @@
       "gold_answer": "1886"
     },
     {
-      "accepted": false,
+      "accepted": true,
       "prediction": "I don't know",
       "raw_response": "equivalent: 1\nreasoning: Date-format normalization; \"October\" matches the month in \"2012-10\", making them equivalent despite different formats.",
-      "equivalent": 0,
+      "equivalent": 1,
       "reasoning": "Date-format normalization; \"October\" matches the month in \"2012-10\", making them equivalent despite different formats.",
       "comparison_regime": "model_generated",
       "correct": 0,

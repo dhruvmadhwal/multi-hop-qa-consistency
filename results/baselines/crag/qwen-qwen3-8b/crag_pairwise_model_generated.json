@@ -2,11 +2,11 @@
   "summary": {
     "total": 300,
     "coverage": 0.2567,
-    "overall_accuracy": 0.1267,
-    "accuracy_at_coverage": 0.4935,
-    "precision": 0.7937,
-    "recall": 0.8194,
-    "f1": 0.8064
+    "overall_accuracy": 0.13,
+    "accuracy_at_coverage": 0.5065,
+    "precision": 0.7982,
+    "recall": 0.8241,
+    "f1": 0.8109
   },
   "records": [
     {
@@ -362,10 +362,10 @@
       "gold_answer": "the founding members of the who were roger daltrey, pete townshend and john entwistle."
     },
     {
-      "accepted": false,
+      "accepted": true,
       "prediction": "I don't know",
       "raw_response": "equivalent: 1\nreasoning: Both answers indicate lack of knowledge about the specific statistic, treating \"Unknown\" as equivalent to \"0\" in this context where the correct answer is not known.",
-      "equivalent": 0,
+      "equivalent": 1,
       "reasoning": "Both answers indicate lack of knowledge about the specific statistic, treating \"Unknown\" as equivalent to \"0\" in this context where the correct answer is not known.",
       "comparison_regime": "model_generated",
       "correct": 1,
@@ -1019,10 +1019,10 @@
       "gold_answer": "tom hanks has four children total, two with rita wilson."
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "1975-05-21",
       "raw_response": "equivalent: 0\nreasoning: Contradiction in release dates; 1975-05-21 and 2022-10-04 are distinct calendar dates and cannot be considered equivalent under normalization rules.",
-      "equivalent": 1,
+      "equivalent": 0,
       "reasoning": "Contradiction in release dates; 1975-05-21 and 2022-10-04 are distinct calendar dates and cannot be considered equivalent under normalization rules.",
       "comparison_regime": "model_generated",
       "correct": 0,
@@ -3308,10 +3308,10 @@
       "gold_answer": "harvard university"
     },
     {
-      "accepted": false,
+      "accepted": true,
       "prediction": "I don't know",
       "raw_response": "equivalent: 1\nreasoning: Both answers indicate lack of known information; \"Unknown\" is treated equivalently with \"0\" in this context.",
-      "equivalent": 0,
+      "equivalent": 1,
       "reasoning": "Both answers indicate lack of known information; \"Unknown\" is treated equivalently with \"0\" in this context.",
       "comparison_regime": "model_generated",
       "correct": 0,
@@ -3528,12 +3528,13 @@
       "reasoning": "Contradiction in portrayal information; answer_a provides names for both characters while answer_b incorrectly identifies Julie Andrews and labels one as unknown, conflicting with the factual representation.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "API error: Expecting value: line 1 column 1 (char 0)",
+      "judge_reasoning": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 07:36:38",
       "baseline": "pairwise_model_generated",
       "id": "e41ba4e0-ed45-4e1d-bcdd-e9029385c2ed",
       "question": "who portrayed the younger character, gillian lynne in phantom of the opera: behind the mask or brian blessed in prisoner of honor?",
-      "gold_answer": "brian blessed"
+      "gold_answer": "brian blessed",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": false,
@@ -4525,10 +4526,10 @@
       "gold_answer": "no"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "SOURCES OF INSPIRATION",
       "raw_response": "equivalent: -1\nreasoning: Not meaningful answer; both answers do not provide the requested information about the album released by Olivia Rodrigo in 2021.",
-      "equivalent": 1,
+      "equivalent": -1,
       "reasoning": "Not meaningful answer; both answers do not provide the requested information about the album released by Olivia Rodrigo in 2021.",
       "comparison_regime": "model_generated",
       "correct": -1,

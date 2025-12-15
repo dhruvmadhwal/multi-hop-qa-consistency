@@ -517,12 +517,13 @@
       "reasoning": "Alternative comparison shows none of the individual names in answer_a fully matches answer_b alone without considering the others, since answer_b lacks both \"Louis\" and \"Martin\".",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "API error: Expecting value: line 1 column 1 (char 0)",
+      "judge_reasoning": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 21:12:41",
       "baseline": "pairwise_assistive",
       "id": "6ad1e71e-273c-4433-b671-c3beacefd3ad",
       "question": "is louis, martin & michael different originally in french",
-      "gold_answer": "no"
+      "gold_answer": "no",
+      "judge_raw_response": "open_ended_correctness_reused"
     },
     {
       "accepted": true,
@@ -931,10 +932,10 @@
       "gold_answer": "actors nominated in 2022 are: will smith, javier bardem, benedict cumberbatch, andrew garfield, denzel washington"
     },
     {
-      "accepted": false,
+      "accepted": true,
       "prediction": "I don't know",
       "raw_response": "equivalent: 1\nreasoning: Company name variation normalization; \"Bauer Media Group\" is a subsidiary of \"Heinrich Bauer Verlag\", treating them as equivalent given the context of ownership in 2000.",
-      "equivalent": 0,
+      "equivalent": 1,
       "reasoning": "Company name variation normalization; \"Bauer Media Group\" is a subsidiary of \"Heinrich Bauer Verlag\", treating them as equivalent given the context of ownership in 2000.",
       "comparison_regime": "assistive",
       "correct": 0,
@@ -2969,10 +2970,10 @@
       "gold_answer": "102739"
     },
     {
-      "accepted": true,
+      "accepted": false,
       "prediction": "2003-03-27",
       "raw_response": "equivalent: 0\nreasoning: Contradiction in year; answer_a specifies March 27, 2003, while answer_b states 2001, which are different years and thus not equivalent according to the critical tolerance rules, specifically requiring exact matches for calendar dates or years.",
-      "equivalent": 1,
+      "equivalent": 0,
       "reasoning": "Contradiction in year; answer_a specifies March 27, 2003, while answer_b states 2001, which are different years and thus not equivalent according to the critical tolerance rules, specifically requiring exact matches for calendar dates or years.",
       "comparison_regime": "assistive",
       "correct": 0,

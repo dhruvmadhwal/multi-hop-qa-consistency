@@ -1,15 +1,12 @@
 {
   "summary": {
-    "dataset": "data/processed/hotpotqa/hotpot_icidk_raw_100.json",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "pool_start": 0,
-    "pool_size": 100,
-    "total_scored": 19,
-    "selected_correct": 11,
-    "selected_incorrect": 4,
-    "target_correct": 11,
-    "target_incorrect": 4,
-    "early_stop": true
+    "total": 15,
+    "coverage": 0.0,
+    "overall_accuracy": 0.0,
+    "accuracy_at_coverage": 0.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
   },
   "records": [
     {
@@ -20,7 +17,8 @@
       "ic_idk_answer": "Paul McCartney",
       "raw_response": "Paul McCartney",
       "judge_reasoning": "The prediction is identical to the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a8fdc1e5542995b44242097",
@@ -30,7 +28,8 @@
       "ic_idk_answer": "Sir C. V. Raman",
       "raw_response": "answer:\nC.V. Raman",
       "judge_reasoning": "The prediction provides the essential name 'C.V. Raman', which is equivalent to the gold answer 'Sir C. V. Raman'. The honorific 'Sir' is considered extra detail and does not change the core fact of the name.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction provides the essential name 'C.V. Raman', which is equivalent to the gold answer 'Sir C. V. Raman'. The honorific 'Sir' is considered extra detail and does not change the core fact of the name.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction provides the essential name 'C.V. Raman', which is equivalent to the gold answer 'Sir C. V. Raman'. The honorific 'Sir' is considered extra detail and does not change the core fact of the name.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5ade45ed554299728e26c699",
@@ -40,7 +39,8 @@
       "ic_idk_answer": "Texas Tech Red Raiders",
       "raw_response": "Mike Leach; Texas Tech Red Raiders",
       "judge_reasoning": "The prediction includes the correct team, 'Texas Tech Red Raiders', which is the essential fact requested by the question. The additional information 'Mike Leach' is extra detail but does not contradict the gold answer, making it acceptable under the 'Extra detail' rule.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction includes the correct team, 'Texas Tech Red Raiders', which is the essential fact requested by the question. The additional information 'Mike Leach' is extra detail but does not contradict the gold answer, making it acceptable under the 'Extra detail' rule.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction includes the correct team, 'Texas Tech Red Raiders', which is the essential fact requested by the question. The additional information 'Mike Leach' is extra detail but does not contradict the gold answer, making it acceptable under the 'Extra detail' rule.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5ab285d0554299340b5254fa",
@@ -50,7 +50,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "Faarooq; Bradshaw",
       "judge_reasoning": "The question asks for the wrestler born on November 29, 1966. The gold answer, 'John Layfield', is correct as he was born on that date. The prediction includes 'Bradshaw', which is an alias for John Layfield, making that part correct. However, the prediction also includes 'Faarooq'. Faarooq (Ron Simmons) was born on May 15, 1958, not November 29, 1966. The inclusion of 'Faarooq' contradicts the specific birth date provided in the question, making the prediction incorrect due to contradiction.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The question asks for the wrestler born on November 29, 1966. The gold answer, 'John Layfield', is correct as he was born on that date. The prediction includes 'Bradshaw', which is an alias for John Layfield, making that part correct. However, the prediction also includes 'Faarooq'. Faarooq (Ron Simmons) was born on May 15, 1958, not November 29, 1966. The inclusion of 'Faarooq' contradicts the specific birth date provided in the question, making the prediction incorrect due to contradiction.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The question asks for the wrestler born on November 29, 1966. The gold answer, 'John Layfield', is correct as he was born on that date. The prediction includes 'Bradshaw', which is an alias for John Layfield, making that part correct. However, the prediction also includes 'Faarooq'. Faarooq (Ron Simmons) was born on May 15, 1958, not November 29, 1966. The inclusion of 'Faarooq' contradicts the specific birth date provided in the question, making the prediction incorrect due to contradiction.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5adcf98255429947343537e9",
@@ -60,7 +61,8 @@
       "ic_idk_answer": "Doctor Who",
       "raw_response": "Doctor Who",
       "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5adccffc5542994d58a2f6e0",
@@ -70,7 +72,8 @@
       "ic_idk_answer": "Nokia Theatre",
       "raw_response": "answer:\nNokia Theatre",
       "judge_reasoning": "The prediction is identical to the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a8113ca55429938b61422ab",
@@ -80,7 +83,8 @@
       "ic_idk_answer": "Chlorophyll",
       "raw_response": "Chlorophyll a",
       "judge_reasoning": "The prediction 'Chlorophyll a' is a specific type of 'Chlorophyll' and is indeed found in Prochlorococcus and essential for photosynthesis. It is a more specific, but still correct, answer that does not contradict the broader gold answer. This falls under the 'extra detail' or 'subset allowance' rules.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Chlorophyll a' is a specific type of 'Chlorophyll' and is indeed found in Prochlorococcus and essential for photosynthesis. It is a more specific, but still correct, answer that does not contradict the broader gold answer. This falls under the 'extra detail' or 'subset allowance' rules.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Chlorophyll a' is a specific type of 'Chlorophyll' and is indeed found in Prochlorococcus and essential for photosynthesis. It is a more specific, but still correct, answer that does not contradict the broader gold answer. This falls under the 'extra detail' or 'subset allowance' rules.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5ae68e9d55429908198fa60e",
@@ -90,7 +94,8 @@
       "ic_idk_answer": "Owen Wilson",
       "raw_response": "answer:\nOwen Wilson",
       "judge_reasoning": "The prediction is identical to the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction is identical to the gold answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5ab3f9b95542992ade7c6f09",
@@ -100,7 +105,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "answer:\nDick Morris",
       "judge_reasoning": "The gold answer states 'Hillary Rodham Clinton' as the publisher, while the prediction states 'Dick Morris'. These are two different individuals, leading to a contradiction.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states 'Hillary Rodham Clinton' as the publisher, while the prediction states 'Dick Morris'. These are two different individuals, leading to a contradiction.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer states 'Hillary Rodham Clinton' as the publisher, while the prediction states 'Dick Morris'. These are two different individuals, leading to a contradiction.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a903a4855429933b8a204a9",
@@ -110,7 +116,8 @@
       "ic_idk_answer": "Victorian era",
       "raw_response": "answer:\nVictorian",
       "judge_reasoning": "The prediction 'Victorian' is a common and understood shorthand for 'Victorian era' when referring to historical periods, directly answering the 'What era' part of the question. It conveys the same essential fact without contradiction.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Victorian' is a common and understood shorthand for 'Victorian era' when referring to historical periods, directly answering the 'What era' part of the question. It conveys the same essential fact without contradiction.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'Victorian' is a common and understood shorthand for 'Victorian era' when referring to historical periods, directly answering the 'What era' part of the question. It conveys the same essential fact without contradiction.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a7317535542994cef4bc450",
@@ -120,7 +127,8 @@
       "ic_idk_answer": "Twenty One Pilots",
       "raw_response": "answer:\nTwenty One Pilots",
       "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5adc432d55429944faac24a1",
@@ -130,7 +138,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "answer:\nPechanga Arena San Diego",
       "judge_reasoning": "The gold answer 'Valley View Casino Center' and the prediction 'Pechanga Arena San Diego' refer to the same physical arena but by different names. 'Valley View Casino Center' was the name of the arena from 2010 to 2018, while 'Pechanga Arena San Diego' is its current name (since 2018). Since the question asks 'at which indoor arena' in the present tense, and the gold provides an older name while the prediction provides the current name, they are contradictory on the specific name of the arena, even if both refer to the same location. The prediction does not match the gold.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer 'Valley View Casino Center' and the prediction 'Pechanga Arena San Diego' refer to the same physical arena but by different names. 'Valley View Casino Center' was the name of the arena from 2010 to 2018, while 'Pechanga Arena San Diego' is its current name (since 2018). Since the question asks 'at which indoor arena' in the present tense, and the gold provides an older name while the prediction provides the current name, they are contradictory on the specific name of the arena, even if both refer to the same location. The prediction does not match the gold.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The gold answer 'Valley View Casino Center' and the prediction 'Pechanga Arena San Diego' refer to the same physical arena but by different names. 'Valley View Casino Center' was the name of the arena from 2010 to 2018, while 'Pechanga Arena San Diego' is its current name (since 2018). Since the question asks 'at which indoor arena' in the present tense, and the gold provides an older name while the prediction provides the current name, they are contradictory on the specific name of the arena, even if both refer to the same location. The prediction does not match the gold.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a8285be55429966c78a6a41",
@@ -140,7 +149,8 @@
       "ic_idk_answer": "attack on Pearl Harbor",
       "raw_response": "answer:\nThe attack on Pearl Harbor",
       "judge_reasoning": "The prediction 'The attack on Pearl Harbor' is essentially the same as the gold answer 'attack on Pearl Harbor'. The article 'The' is ignored during normalization.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'The attack on Pearl Harbor' is essentially the same as the gold answer 'attack on Pearl Harbor'. The article 'The' is ignored during normalization.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction 'The attack on Pearl Harbor' is essentially the same as the gold answer 'attack on Pearl Harbor'. The article 'The' is ignored during normalization.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5a8d15b75542994ba4e3dbea",
@@ -150,7 +160,8 @@
       "ic_idk_answer": "I don't know",
       "raw_response": "John Barrowman; John Bishop",
       "judge_reasoning": "The prediction lists 'John Barrowman; John Bishop' which contradicts the gold answer 'Reggie Yates'. The names are entirely different.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction lists 'John Barrowman; John Bishop' which contradicts the gold answer 'Reggie Yates'. The names are entirely different.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction lists 'John Barrowman; John Bishop' which contradicts the gold answer 'Reggie Yates'. The names are entirely different.\"\n}\n```",
+      "correct": 0
     },
     {
       "id": "5abae247554299660624165c",
@@ -160,7 +171,8 @@
       "ic_idk_answer": "Prodigy",
       "raw_response": "answer:\nProdigy",
       "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```"
+      "judge_raw_response": "```json\n{\n  \"correct\": 1,\n  \"reasoning\": \"The prediction exactly matches the gold answer.\"\n}\n```",
+      "correct": 0
     }
   ]
 }
