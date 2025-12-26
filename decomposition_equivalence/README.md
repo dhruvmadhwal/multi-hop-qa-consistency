@@ -1,0 +1,72 @@
+# Decomposition Equivalence
+
+This folder builds DSL decompositions for multiple models and evaluates them against the gold DSLs using Gemini 2.5 Flash as an LLM judge.
+
+## What it does
+
+- **DSL generation** per dataset + model (dataset-specific prompt notes included).
+- **LLM judging** with Gemini 2.5 Flash: semantic equivalence + hop coverage.
+- **Manual metrics** computed from judge output: hop count ratio/diff, precision/recall/F1.
+
+## Inputs
+
+- **Gold DSLs**: `data/processed/<dataset>/<dataset>_dsl.json` (Gemini 2.5 Flash gold).
+- **Model DSLs**: written to `decomposition_equivalence/results/dsl/<dataset>/<model_slug>.json`.
+
+## Generate DSLs
+
+Generate DSLs for a dataset/model:
+
+```bash
+python decomposition_equivalence/generate_dsls.py \
+  --dataset musique \
+  --model-name meta-llama/Llama-3.1-8B-Instruct \
+  --model-slug llama-3.1-8B-Instruct \
+  --vllm-base-url http://127.0.0.1:8000/v1
+```
+
+Use Vertex Gemini instead (e.g., to regenerate DSLs with Gemini):
+
+```bash
+python decomposition_equivalence/generate_dsls.py \
+  --dataset musique \
+  --model-name google/gemini-2.5-pro \
+  --use-vertex
+```
+
+Infer the model name from existing generation outputs:
+
+```bash
+python decomposition_equivalence/generate_dsls.py \
+  --dataset musique \
+  --model-slug llama-3.1-8B-Instruct \
+  --from-generation
+```
+
+## Evaluate Decomposition Equivalence
+
+Run the judge + compute metrics:
+
+```bash
+python decomposition_equivalence/evaluate_decomposition.py \
+  --dataset musique \
+  --model-slug llama-3.1-8B-Instruct
+```
+
+Outputs:
+
+- Per-example results: `decomposition_equivalence/results/eval/<dataset>/<model_slug>.json`
+- Summary metrics: `decomposition_equivalence/results/summary/<dataset>/<model_slug>.json`
+
+## Metrics
+
+- **Hop count**: average ratio/difference between model and gold hops.
+- **Semantic equivalence**: `equivalent_final` from the LLM judge.
+- **Hop coverage**: judge returns `gold_hops_covered` and `model_hops_covered`.
+- **Precision / Recall / F1**: computed from coverage lists.
+
+## Notes
+
+- The judge prompt is dataset-aware via short dataset notes in `prompts.py`.
+- Precision/recall/F1 are computed locally; coverage data comes from the LLM judge.
+- Use `--resume` to continue partial runs.

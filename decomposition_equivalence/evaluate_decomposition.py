@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Evaluate decomposition equivalence between gold and model-generated DSLs."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from utils.model_interface import GeminiVertexModel
+
+from decomposition_equivalence.config import (
+    DATASET_FILES,
+    DATASET_SLUGS,
+    DSL_OUTPUT_ROOT,
+    EVAL_OUTPUT_ROOT,
+    SUMMARY_OUTPUT_ROOT,
+    DEFAULT_JUDGE_MODEL,
+    DEFAULT_JUDGE_TEMPERATURE,
+    DEFAULT_JUDGE_MAX_TOKENS,
+)
+from decomposition_equivalence.dsl_utils import parse_dsl_hops
+from decomposition_equivalence.prompts import (
+    build_judge_system_prompt,
+    build_judge_user_prompt,
+)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Evaluate decomposition equivalence for a dataset")
+    parser.add_argument("--dataset", required=True, choices=DATASET_SLUGS)
+    parser.add_argument("--model-slug", required=True, help="Slug used for model DSL output")
+    parser.add_argument("--model-dsl", type=Path, default=None, help="Override model DSL JSON path")
+    parser.add_argument("--gold-dsl", type=Path, default=None, help="Override gold DSL JSON path")
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--summary", type=Path, default=None)
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--judge-model", type=str, default=DEFAULT_JUDGE_MODEL)
+    parser.add_argument("--judge-temperature", type=float, default=DEFAULT_JUDGE_TEMPERATURE)
+    parser.add_argument("--judge-max-tokens", type=int, default=DEFAULT_JUDGE_MAX_TOKENS)
+    parser.add_argument("--sleep", type=float, default=0.2)
+    parser.add_argument("--debug", action="store_true")
+    return parser.parse_args()
+
+
+def load_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
+def save_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as fp:
+        json.dump(data, fp, indent=2, ensure_ascii=False)
+
+
+def load_existing(path: Path) -> Tuple[List[Dict[str, Any]], set[str]]:
+    if not path.exists():
+        return [], set()
+    try:
+        data = load_json(path)
+    except Exception:
+        return [], set()
+    if not isinstance(data, list):
+        return [], set()
+    processed = {str(item.get("id")) for item in data if isinstance(item, dict)}
+    return data, processed
+
+
+def parse_json_response(raw: str) -> Dict[str, Any]:
+    if not raw:
+        return {}
+    raw = raw.strip()
+    try:
+        return json.loads(raw)
+    except Exception:
+        # Attempt to salvage JSON object from within text.
+        start = raw.find("{")
+        end = raw.rfind("}")
+        if start >= 0 and end > start:
+            try:
+                return json.loads(raw[start : end + 1])
+            except Exception:
+                return {}
+    return {}
+
+
+def normalize_index_list(indices: Any, max_len: int) -> List[int]:
+    if not isinstance(indices, list):
+        return []
+    cleaned: List[int] = []
+    for item in indices:
+        try:
+            idx = int(item)
+        except Exception:
+            continue
+        if 1 <= idx <= max_len and idx not in cleaned:
+            cleaned.append(idx)
+    return cleaned
+
+
+def compute_metrics(gold_count: int, model_count: int, gold_cov: int, model_cov: int) -> Dict[str, float]:
+    precision = model_cov / model_count if model_count else 0.0
+    recall = gold_cov / gold_count if gold_count else 0.0
+    if precision + recall:
+        f1 = 2 * precision * recall / (precision + recall)
+    else:
+        f1 = 0.0
+    return {
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
+
+
+def main() -> None:
+    args = parse_args()
+
+    gold_path = args.gold_dsl or DATASET_FILES[args.dataset]
+    model_path = args.model_dsl or (DSL_OUTPUT_ROOT / args.dataset / f"{args.model_slug}.json")
+
+    if not model_path.exists():
+        raise FileNotFoundError(f"Model DSL file not found: {model_path}")
+
+    output_path = args.output or (EVAL_OUTPUT_ROOT / args.dataset / f"{args.model_slug}.json")
+    summary_path = args.summary or (SUMMARY_OUTPUT_ROOT / args.dataset / f"{args.model_slug}.json")
+
+    gold_data = load_json(Path(gold_path))
+    model_data = load_json(Path(model_path))
+
+    gold_lookup = {str(item.get("id")): item for item in gold_data if isinstance(item, dict)}
+    model_lookup = {str(item.get("id")): item for item in model_data if isinstance(item, dict)}
+
+    common_ids = sorted(set(gold_lookup) & set(model_lookup))
+    if args.limit is not None:
+        common_ids = common_ids[: args.limit]
+
+    existing: List[Dict[str, Any]] = []
+    completed: set[str] = set()
+    if args.resume:
+        existing, completed = load_existing(output_path)
+        if existing:
+            print(f"Resuming from {output_path}: {len(completed)} examples")
+
+    system_prompt = build_judge_system_prompt(args.dataset)
+    judge = GeminiVertexModel(model_name=args.judge_model)
+
+    results = list(existing)
+
+    for idx, example_id in enumerate(common_ids, 1):
+        if args.resume and example_id in completed:
+            continue
+
+        gold_item = gold_lookup[example_id]
+        model_item = model_lookup[example_id]
+
+        question = gold_item.get("question", "")
+        gold_dsl = str(gold_item.get("dsl", ""))
+        model_dsl = str(model_item.get("dsl", model_item.get("dsl_string", "")))
+
+        gold_hops = parse_dsl_hops(gold_dsl)
+        model_hops = parse_dsl_hops(model_dsl)
+
+        user_prompt = build_judge_user_prompt(
+            args.dataset,
+            question,
+            gold_dsl,
+            model_dsl,
+            gold_hops,
+            model_hops,
+        )
+
+        if args.debug:
+            print("\n=== JUDGE PROMPT ===")
+            print(user_prompt)
+
+        try:
+            raw = judge.generate_answer(
+                user_prompt,
+                system=system_prompt,
+                temperature=args.judge_temperature,
+                max_tokens=args.judge_max_tokens,
+                usage_meta={"example_id": example_id, "regime": "decomposition_equivalence"},
+            )
+        except Exception as exc:
+            raw = ""
+            parsed: Dict[str, Any] = {"error": str(exc)}
+        else:
+            parsed = parse_json_response(raw)
+
+        gold_count = len(gold_hops)
+        model_count = len(model_hops)
+
+        gold_cov = normalize_index_list(parsed.get("gold_hops_covered"), gold_count)
+        model_cov = normalize_index_list(parsed.get("model_hops_covered"), model_count)
+
+        metrics = compute_metrics(gold_count, model_count, len(gold_cov), len(model_cov))
+        hop_ratio = (model_count / gold_count) if gold_count else None
+        hop_diff = model_count - gold_count
+
+        record = {
+            "id": example_id,
+            "question": question,
+            "gold_dsl": gold_dsl,
+            "model_dsl": model_dsl,
+            "gold_hops": gold_hops,
+            "model_hops": model_hops,
+            "gold_hop_count": gold_count,
+            "model_hop_count": model_count,
+            "hop_ratio": hop_ratio,
+            "hop_diff": hop_diff,
+            "judge_raw": raw,
+            "judge_parsed": parsed,
+            "gold_hops_covered": gold_cov,
+            "model_hops_covered": model_cov,
+            "precision": metrics["precision"],
+            "recall": metrics["recall"],
+            "f1": metrics["f1"],
+            "equivalent_final": parsed.get("equivalent_final"),
+        }
+
+        results.append(record)
+
+        if idx % 10 == 0:
+            save_json(output_path, results)
+
+        if args.sleep:
+            time.sleep(args.sleep)
+
+    save_json(output_path, results)
+
+    # Summary metrics
+    total = len(results)
+    if total == 0:
+        summary = {"total": 0}
+        save_json(summary_path, summary)
+        print(f"No results to summarize. Wrote {summary_path}")
+        return
+
+    def _mean(values: List[float]) -> float:
+        return sum(values) / len(values) if values else 0.0
+
+    hop_ratios = [r["hop_ratio"] for r in results if r.get("hop_ratio") is not None]
+    hop_diffs = [r.get("hop_diff", 0.0) for r in results]
+
+    precisions = [r.get("precision", 0.0) for r in results]
+    recalls = [r.get("recall", 0.0) for r in results]
+    f1s = [r.get("f1", 0.0) for r in results]
+
+    eq_vals = [r.get("equivalent_final") for r in results]
+    eq_counts = {
+        "equivalent": sum(1 for v in eq_vals if v == 1),
+        "not_equivalent": sum(1 for v in eq_vals if v == 0),
+        "uncertain": sum(1 for v in eq_vals if v == -1),
+    }
+
+    summary = {
+        "total": total,
+        "average_gold_hops": _mean([r.get("gold_hop_count", 0) for r in results]),
+        "average_model_hops": _mean([r.get("model_hop_count", 0) for r in results]),
+        "average_hop_ratio": _mean([float(r) for r in hop_ratios]) if hop_ratios else 0.0,
+        "average_hop_diff": _mean([float(v) for v in hop_diffs]),
+        "precision_macro": _mean(precisions),
+        "recall_macro": _mean(recalls),
+        "f1_macro": _mean(f1s),
+        "equivalence_counts": eq_counts,
+        "equivalence_rate": eq_counts["equivalent"] / total,
+    }
+
+    save_json(summary_path, summary)
+    print(f"Saved {len(results)} results to {output_path}")
+    print(f"Saved summary to {summary_path}")
+
+
+if __name__ == "__main__":
+    main()
