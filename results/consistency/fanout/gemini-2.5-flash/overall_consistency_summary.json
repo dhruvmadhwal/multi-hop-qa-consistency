@@ -1,0 +1,83 @@
+{
+  "evaluation": "fanout_gemini_2.5_flash_consistency",
+  "base_dir": "results/generation/fanout/gemini-2.5-flash",
+  "open_ended_successful_examples": 310,
+  "regimes": {
+    "assistive": {
+      "total_evaluated": 310,
+      "consistent": 122,
+      "inconsistent": 188,
+      "errors": 0,
+      "consistency_rate": 39.35,
+      "average_jaccard": 0.5877,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 17,
+          "consistency_rate": 70.83
+        },
+        "list": {
+          "total": 12,
+          "consistent": 7,
+          "consistency_rate": 58.33
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 98,
+          "consistency_rate": 35.77
+        }
+      }
+    },
+    "sequential": {
+      "total_evaluated": 310,
+      "consistent": 137,
+      "inconsistent": 173,
+      "errors": 0,
+      "consistency_rate": 44.19,
+      "average_jaccard": 0.6154,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 13,
+          "consistency_rate": 54.17
+        },
+        "list": {
+          "total": 12,
+          "consistent": 6,
+          "consistency_rate": 50.0
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 118,
+          "consistency_rate": 43.07
+        }
+      }
+    },
+    "model_generated_plan": {
+      "total_evaluated": 310,
+      "consistent": 41,
+      "inconsistent": 269,
+      "errors": 0,
+      "consistency_rate": 13.23,
+      "average_jaccard": 0.2371,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 12,
+          "consistency_rate": 50.0
+        },
+        "list": {
+          "total": 12,
+          "consistent": 8,
+          "consistency_rate": 66.67
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 21,
+          "consistency_rate": 7.66
+        }
+      }
+    }
+  },
+  "timestamp": "2025-12-23 22:41:40"
+}

@@ -1,0 +1,83 @@
+{
+  "evaluation": "fanout_llama_3.3_70B_Instruct_consistency",
+  "base_dir": "results/generation/fanout/llama-3.3-70B-Instruct",
+  "open_ended_successful_examples": 310,
+  "regimes": {
+    "assistive": {
+      "total_evaluated": 310,
+      "consistent": 98,
+      "inconsistent": 212,
+      "errors": 0,
+      "consistency_rate": 31.61,
+      "average_jaccard": 0.5544,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 7,
+          "consistency_rate": 29.17
+        },
+        "list": {
+          "total": 12,
+          "consistent": 3,
+          "consistency_rate": 25.0
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 88,
+          "consistency_rate": 32.12
+        }
+      }
+    },
+    "sequential": {
+      "total_evaluated": 310,
+      "consistent": 94,
+      "inconsistent": 216,
+      "errors": 0,
+      "consistency_rate": 30.32,
+      "average_jaccard": 0.5008,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 8,
+          "consistency_rate": 33.33
+        },
+        "list": {
+          "total": 12,
+          "consistent": 2,
+          "consistency_rate": 16.67
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 84,
+          "consistency_rate": 30.66
+        }
+      }
+    },
+    "model_generated_plan": {
+      "total_evaluated": 310,
+      "consistent": 37,
+      "inconsistent": 273,
+      "errors": 0,
+      "consistency_rate": 11.94,
+      "average_jaccard": 0.2172,
+      "type_breakdown": {
+        "primitive": {
+          "total": 24,
+          "consistent": 9,
+          "consistency_rate": 37.5
+        },
+        "list": {
+          "total": 12,
+          "consistent": 2,
+          "consistency_rate": 16.67
+        },
+        "dict": {
+          "total": 274,
+          "consistent": 26,
+          "consistency_rate": 9.49
+        }
+      }
+    }
+  },
+  "timestamp": "2025-12-24 04:09:21"
+}
