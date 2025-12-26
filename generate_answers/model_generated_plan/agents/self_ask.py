@@ -34,7 +34,7 @@ class SelfAskAgent:
     Simplified Self-Ask agent with three clear approaches.
     """
     
-    def __init__(self, model, max_steps: int = 6, temperature: float = 0.2, dataset: str = "generic", model_name: Optional[str] = None):
+    def __init__(self, model, max_steps: int = 6, temperature: float = 0.2, dataset: str = "generic", model_name: Optional[str] = None, default_usage_meta: Optional[Dict[str, Any]] = None):
         """
         Initialize the Self-Ask agent.
         
@@ -50,7 +50,14 @@ class SelfAskAgent:
         self.temperature = temperature
         self.dataset = dataset
         self.model_name = model_name
+        self.default_usage_meta = default_usage_meta or {}
         self._create_base_prompt, self._create_direct_prompt = self._load_prompt_creators(dataset)
+
+    def _merge_usage_meta(self, extra: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        merged = dict(self.default_usage_meta)
+        if extra:
+            merged.update(extra)
+        return merged
 
     def _load_prompt_creators(self, dataset: str):
         """Load dataset-specific prompt factories with Mintaka fallback."""
@@ -148,7 +155,7 @@ class SelfAskAgent:
         
         return True
     
-    def _generate_robust_answer(self, question: str, context: Optional[str] = None, attempt: int = 1) -> str:
+    def _generate_robust_answer(self, question: str, context: Optional[str] = None, attempt: int = 1, usage_meta: Optional[Dict[str, Any]] = None) -> str:
         """Generate an answer with robustness checks and retry logic."""
         
         # Base prompt creation with dataset-specific formatting
@@ -161,7 +168,7 @@ class SelfAskAgent:
 IMPORTANT: This is attempt #{attempt}. Please provide a specific, factual answer. Do not say you don't know, don't have access to data, or need more information. Based on your training knowledge, give the best answer you can."""
         
         prompt = self._add_no_think_if_qwen3(prompt)
-        response = self.model.generate_answer(prompt, temperature=self.temperature)
+        response = self.model.generate_answer(prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
         response = self._clean_model_output(response)
         
         # Check if response is informative
@@ -174,7 +181,7 @@ IMPORTANT: This is attempt #{attempt}. Please provide a specific, factual answer
         
         return response
         
-    def generate_direct_answer(self, question: str, context: Optional[str] = None) -> str:
+    def generate_direct_answer(self, question: str, context: Optional[str] = None, usage_meta: Optional[Dict[str, Any]] = None) -> str:
         """
         Approach 1: Generate a direct answer without decomposition.
         Enhanced with robustness checks and retry logic.
@@ -186,9 +193,9 @@ IMPORTANT: This is attempt #{attempt}. Please provide a specific, factual answer
         Returns:
             Direct answer string
         """
-        return self._generate_robust_answer(question, context)
+        return self._generate_robust_answer(question, context, usage_meta=usage_meta)
     
-    def generate_full_decomposition(self, question: str, context: Optional[str] = None) -> Tuple[List[QAStep], str]:
+    def generate_full_decomposition(self, question: str, context: Optional[str] = None, usage_meta: Optional[Dict[str, Any]] = None) -> Tuple[List[QAStep], str]:
         """
         Approach 2: Generate full question decomposition upfront, then answer each subquestion.
         
@@ -223,7 +230,7 @@ List the specific subquestions I need to answer to solve this completely (one pe
 1."""
         
         decomp_prompt = self._add_no_think_if_qwen3(decomp_prompt)
-        decomposition_response = self.model.generate_answer(decomp_prompt, temperature=self.temperature)
+        decomposition_response = self.model.generate_answer(decomp_prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
         decomposition_response = self._clean_model_output(decomposition_response)
         
         # Extract subquestions (handle both line-by-line and embedded numbering)
@@ -286,7 +293,7 @@ Answer:"""
 Answer:"""
             
             full_prompt = self._add_no_think_if_qwen3(full_prompt)
-            subq_response = self.model.generate_answer(full_prompt, temperature=self.temperature)
+            subq_response = self.model.generate_answer(full_prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
             subq_answer = self._clean_model_output(subq_response)
             
             # ENHANCEMENT: Check if subquestion answer is informative, retry if not
@@ -297,7 +304,7 @@ Answer:"""
 IMPORTANT: Please provide a specific, factual answer to this subquestion. Do not say you don't know or need more information. Give the best answer based on your knowledge."""
                 
                 retry_prompt = self._add_no_think_if_qwen3(retry_prompt)
-                subq_response = self.model.generate_answer(retry_prompt, temperature=self.temperature)
+                subq_response = self.model.generate_answer(retry_prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
                 subq_answer = self._clean_model_output(subq_response)
                 
                 if not self._is_response_informative(subq_answer, subquestion):
@@ -434,7 +441,7 @@ Choose Option 1 or Option 2. Give NOTHING ELSE."""
 
             # One LLM call per step
             iter_prompt = self._add_no_think_if_qwen3(iter_prompt)
-            response = self.model.generate_answer(iter_prompt, temperature=self.temperature)
+            response = self.model.generate_answer(iter_prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
             response = self._clean_model_output(response)
 
             # Check for final answer (model-specific patterns)
@@ -644,7 +651,7 @@ Choose Option 1 or Option 2. Give NOTHING ELSE."""
         
         return chain, final_answer
     
-    def _aggregate_answers(self, original_question: str, chain: List[QAStep], context: Optional[str] = None) -> str:
+    def _aggregate_answers(self, original_question: str, chain: List[QAStep], context: Optional[str] = None, usage_meta: Optional[Dict[str, Any]] = None) -> str:
         """
         Generates a final answer by aggregating the results from a QA chain.
         
@@ -686,7 +693,7 @@ Now provide a complete and concise answer to the original question: {original_qu
 Answer:"""
         
         final_prompt = self._add_no_think_if_qwen3(final_prompt)
-        final_answer = self.model.generate_answer(final_prompt, temperature=self.temperature)
+        final_answer = self.model.generate_answer(final_prompt, temperature=self.temperature, usage_meta=self._merge_usage_meta(usage_meta))
         return self._clean_model_output(final_answer)
     
     def _get_format_instruction(self, question: str) -> str:
@@ -747,7 +754,7 @@ Provide ONLY the JSON list:"""
                 full_prompt = subq_prompt
             
             full_prompt = self._add_no_think_if_qwen3(full_prompt)
-            subq_response = self.model.generate_answer(full_prompt)
+            subq_response = self.model.generate_answer(full_prompt, usage_meta=self._merge_usage_meta(usage_meta))
             subq_answer = self._clean_model_output(subq_response)
             
             # Update accumulated info for next subquestion

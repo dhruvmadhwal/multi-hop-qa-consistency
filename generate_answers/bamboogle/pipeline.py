@@ -17,7 +17,13 @@ from prompts.bamboogle.prompts import (
     create_open_ended_system_prompt,
     create_open_ended_user_prompt,
 )
-from utils.model_interface import BaseModel
+from utils.model_interface import (
+    BaseModel,
+    GPT51Model,
+    build_gpt51_batch_line,
+    parse_gpt51_batch_output_with_usage,
+    _log_usage,
+)
 
 from .config import (
     DEFAULT_CHECKPOINT_INTERVAL,
@@ -280,7 +286,7 @@ class BamboogleRegimeRunner:
         self.top_k = top_k
         self.selfask_agent = selfask_agent
 
-    def run_open_ended(self, question: str) -> Dict[str, object]:
+    def run_open_ended(self, question: str, **kwargs) -> Dict[str, object]:
         system_prompt = create_open_ended_system_prompt(reference_date=self.reference_date)
         user_prompt = create_open_ended_user_prompt(question)
         raw = self.model.generate_answer(
@@ -290,12 +296,13 @@ class BamboogleRegimeRunner:
             temperature=self.temperature,
             top_p=self.top_p,
             top_k=self.top_k,
+            **kwargs,
         )
         cleaned = strip_think_tags(raw)
         answer = parse_open_ended_response(cleaned)
         return {"answer": answer, "raw_completion": cleaned}
 
-    def run_assistive(self, dsl: str) -> Dict[str, object]:
+    def run_assistive(self, dsl: str, **kwargs) -> Dict[str, object]:
         if not dsl.strip():
             return {"final_answer": "", "explanation": "", "intermediate_answers": {}, "raw_completion": ""}
         system_prompt = create_assistive_system_prompt(reference_date=self.reference_date)
@@ -307,6 +314,7 @@ class BamboogleRegimeRunner:
             temperature=self.temperature,
             top_p=self.top_p,
             top_k=self.top_k,
+            **kwargs,
         )
         cleaned = strip_think_tags(raw)
         explanation, intermediate, final_answer = parse_assistive_response(cleaned)
@@ -317,7 +325,7 @@ class BamboogleRegimeRunner:
             "raw_completion": cleaned,
         }
 
-    def run_incremental(self, question: str, dsl: str) -> Dict[str, object]:
+    def run_incremental(self, question: str, dsl: str, **kwargs) -> Dict[str, object]:
         steps = parse_dsl(dsl)
         if not steps:
             return {
@@ -385,6 +393,7 @@ class BamboogleRegimeRunner:
                         temperature=self.temperature,
                         top_p=self.top_p,
                         top_k=self.top_k,
+                        **kwargs,
                     )
                     sub_clean = strip_think_tags(sub_raw)
                     if ";" in sub_clean:
@@ -425,6 +434,7 @@ class BamboogleRegimeRunner:
                     temperature=self.temperature,
                     top_p=self.top_p,
                     top_k=self.top_k,
+                    **kwargs,
                 )
                 sub_clean = strip_think_tags(sub_raw)
                 if ";" in sub_clean:
@@ -469,7 +479,8 @@ class BamboogleRegimeRunner:
         aggregation_prompt = (
             "Based on the following reasoning chain:\n\n"
             + "\n".join(reasoning_lines)
-            + f"\n\nNow answer the original question: {question}"
+            + f"\n\nNow answer the original question: {question}\n"
+            + "Return only the final answer. Do not include any explanation."
         )
 
         agg_system = create_incremental_aggregation_system_prompt(reference_date=self.reference_date)
@@ -480,6 +491,7 @@ class BamboogleRegimeRunner:
             temperature=self.temperature,
             top_p=self.top_p,
             top_k=self.top_k,
+            **kwargs,
         )
         aggregation_clean = strip_think_tags(aggregation_raw)
         final_answer, final_explanation = parse_final_response(aggregation_clean)
@@ -492,10 +504,13 @@ class BamboogleRegimeRunner:
             "aggregation_raw": aggregation_clean,
         }
 
-    def run_model_generated(self, question: str) -> Dict[str, object]:
+    def run_model_generated(self, question: str, **kwargs) -> Dict[str, object]:
         if not self.selfask_agent:
             raise RuntimeError("SelfAsk agent not provided but model_generated regime requested.")
-        chain, final_answer = self.selfask_agent.generate_full_decomposition(question)
+        chain, final_answer = self.selfask_agent.generate_full_decomposition(
+            question,
+            usage_meta=kwargs.get("usage_meta"),
+        )
         qa_chain = [
             {"step": step.step_number if hasattr(step, "step_number") else idx + 1, "question": step.question, "answer": step.answer}
             for idx, step in enumerate(chain)
@@ -521,6 +536,7 @@ class BamboogleGenerationConfig:
     selfask_agent: Optional[object] = None
     regime_output_paths: Optional[Dict[str, Path]] = None
     examples: Optional[List[Dict[str, object]]] = None
+    skip_batch: bool = False
 
 
 class BamboogleGenerationPipeline:
@@ -620,6 +636,91 @@ class BamboogleGenerationPipeline:
 
         total_examples = len(examples)
         new_records = 0
+
+        # ------------------------------------------------------------------
+        # For GPT-5.1: run open_ended + assistive via Batch (independent).
+        # Sequential (incremental/model_generated) remains synchronous.
+        # ------------------------------------------------------------------
+        batch_results: Dict[str, str] = {}
+        is_gpt5 = isinstance(self.config.model, GPT51Model)
+        if is_gpt5 and not getattr(self.config, "skip_batch", False):
+            batch_lines: List[str] = []
+            for idx, example in enumerate(examples, start=1):
+                example_id = str(example.get("id", f"example_{idx}"))
+                if example_id in processed_ids:
+                    continue
+                question = str(example.get("question", "")).strip()
+                dsl = str(example.get("dsl", ""))
+
+                open_system = create_open_ended_system_prompt(reference_date=self.config.reference_date)
+                open_user = create_open_ended_user_prompt(question)
+                batch_lines.append(
+                    build_gpt51_batch_line(
+                        custom_id=f"{example_id}::open_ended",
+                        question=question,
+                        reasoning_effort="medium",
+                        messages=[
+                            {"role": "system", "content": open_system},
+                            {"role": "user", "content": open_user},
+                        ],
+                    )
+                )
+
+                if dsl.strip():
+                    assist_system = create_assistive_system_prompt(reference_date=self.config.reference_date)
+                    assist_user = create_assistive_user_prompt(dsl)
+                    batch_lines.append(
+                        build_gpt51_batch_line(
+                            custom_id=f"{example_id}::assistive",
+                            question=dsl,
+                            reasoning_effort="medium",
+                            messages=[
+                                {"role": "system", "content": assist_system},
+                                {"role": "user", "content": assist_user},
+                            ],
+                        )
+                    )
+
+            if batch_lines:
+                batch_filename = f"gpt5_batch_input_{datetime.utcnow().strftime('%Y%m%dT%H%M%S')}.jsonl"
+                batch_path = self.output_dir / batch_filename
+                batch_path.write_text("\n".join(batch_lines), encoding="utf-8")
+                print(f"GPT-5.1 batch input saved to {batch_path}")
+
+                client = self.config.model.client  # type: ignore[attr-defined]
+                input_file = client.files.create(file=open(batch_path, "rb"), purpose="batch")
+                batch_job = self.config.model.create_batch_job(input_file_id=input_file.id)  # type: ignore[attr-defined]
+                print(f"Submitted GPT-5.1 batch job {batch_job.id} with {len(batch_lines)} requests")
+
+                import time
+                while True:
+                    status = client.batches.retrieve(batch_job.id)
+                    if status.status in ("completed", "failed", "cancelled"):
+                        print(f"Batch status: {status.status}")
+                        break
+                    time.sleep(5)
+
+                if status.status == "completed":
+                    out_file = client.files.content(status.output_file_id)
+                    out_name = f"gpt5_batch_output_{datetime.utcnow().strftime('%Y%m%dT%H%M%S')}.jsonl"
+                    out_path = self.output_dir / out_name
+                    out_path.write_text(out_file.text, encoding="utf-8")
+                    print(f"GPT-5.1 batch output saved to {out_path}")
+
+                    detailed = parse_gpt51_batch_output_with_usage(out_file.text)
+                    for cid, payload in detailed.items():
+                        usage = payload.get("usage", {}) or {}
+                        ex_id, reg = (cid.split("::", 1) + [""])[:2]
+                        _log_usage(
+                            model_name=payload.get("model", self.config.model_name),
+                            prompt_tokens=usage.get("prompt_tokens"),
+                            completion_tokens=usage.get("completion_tokens"),
+                            total_tokens=usage.get("total_tokens"),
+                            meta={"context": "generation-batch", "regime": reg, "example_id": ex_id},
+                        )
+                    batch_results = {cid: payload.get("content", "") for cid, payload in detailed.items()}
+                else:
+                    print("⚠️ Batch did not complete successfully; falling back to empty batch results.")
         for idx, example in enumerate(examples, start=1):
             question = str(example.get("question", "")).strip()
             dsl = str(example.get("dsl", ""))
@@ -637,13 +738,43 @@ class BamboogleGenerationPipeline:
             regime_payloads: Dict[str, Dict[str, object]] = {}
             for regime in self.regimes:
                 if regime == "open_ended":
-                    regime_payloads[regime] = self.runner.run_open_ended(question)
+                    if is_gpt5 and batch_results:
+                        raw = batch_results.get(f"{example_id}::open_ended", "")
+                        cleaned = strip_think_tags(raw)
+                        answer = parse_open_ended_response(cleaned)
+                        regime_payloads[regime] = {"answer": answer, "raw_completion": cleaned}
+                    else:
+                        regime_payloads[regime] = self.runner.run_open_ended(
+                            question,
+                            usage_meta={"example_id": example_id, "regime": regime},
+                        )
                 elif regime == "assistive":
-                    regime_payloads[regime] = self.runner.run_assistive(dsl)
+                    if is_gpt5 and batch_results:
+                        raw = batch_results.get(f"{example_id}::assistive", "")
+                        cleaned = strip_think_tags(raw)
+                        explanation, intermediate, final_answer = parse_assistive_response(cleaned)
+                        regime_payloads[regime] = {
+                            "final_answer": final_answer,
+                            "explanation": explanation,
+                            "intermediate_answers": intermediate,
+                            "raw_completion": cleaned,
+                        }
+                    else:
+                        regime_payloads[regime] = self.runner.run_assistive(
+                            dsl,
+                            usage_meta={"example_id": example_id, "regime": regime},
+                        )
                 elif regime == "incremental":
-                    regime_payloads[regime] = self.runner.run_incremental(question, dsl)
+                    regime_payloads[regime] = self.runner.run_incremental(
+                        question,
+                        dsl,
+                        usage_meta={"example_id": example_id, "regime": regime},
+                    )
                 elif regime == "model_generated":
-                    regime_payloads[regime] = self.runner.run_model_generated(question)
+                    regime_payloads[regime] = self.runner.run_model_generated(
+                        question,
+                        usage_meta={"example_id": example_id, "regime": regime},
+                    )
                 else:
                     raise ValueError(f"Unsupported regime '{regime}' requested.")
 

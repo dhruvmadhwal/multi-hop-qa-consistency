@@ -12,7 +12,7 @@ from datetime import datetime
 from typing import Dict, List, Any, Optional, Tuple
 
 # Import model classes
-from .model_interface import GPT4Model, LlamaModel, QwenModel, GemmaModel, OLMoModel
+from .model_interface import GPT51Model, LlamaModel, QwenModel, GemmaModel, OLMoModel
 
 try:
     from .model_interface import VLLMModel
@@ -127,10 +127,9 @@ def initialize_model(args: argparse.Namespace) -> Tuple[Any, str]:
             print("Note: tensor_parallel_size is ignored when connecting to an external vLLM server.")
         model_name_for_cache = model_name_for_vllm
 
-    elif args.model_choice == 'gpt4':
-        model = GPT4Model(api_key=os.getenv("OPENAI_API_KEY"))
-        model.model_name = "gpt-4"
-        model_name_for_cache = "gpt-4"
+    elif args.model_choice == 'gpt5':
+        model = GPT51Model(api_key=os.getenv("OPENAI_API_KEY"))
+        model_name_for_cache = model.model_name
     elif args.model_choice == 'gemini':
         from model_interface import GeminiModel
         model = GeminiModel(model_name=args.gemini_model_name)
@@ -293,7 +292,7 @@ def print_final_summary(results: List[Dict], output_file: str, cache_file: str):
 def add_common_args(parser: argparse.ArgumentParser):
     """Add common command-line arguments to the parser."""
     parser.add_argument("--dataset", type=str, required=True, help="Name of the dataset to use (e.g., 'fanoutqa', 'musique')")
-    parser.add_argument("--model_choice", type=str, required=True, choices=['gpt4', 'llama', 'qwen', 'gemma', 'gemini', 'olmo', 'mistral'],
+    parser.add_argument("--model_choice", type=str, required=True, choices=['gpt5', 'llama', 'qwen', 'gemma', 'gemini', 'olmo', 'mistral'],
                         help="Model to use for making the choice")
     parser.add_argument("--use_vllm", action='store_true', help="Use VLLM for inference if available")
     parser.add_argument("--tensor_parallel_size", type=int, default=1, help="Number of GPUs for tensor parallelism with VLLM")

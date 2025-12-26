@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator, Tuple
 
-from utils.model_interface import BaseModel, GeminiVertexModel, VLLMModel
+from utils.model_interface import BaseModel, GeminiVertexModel, VLLMModel, GPT51Model
 from utils.vllm_server import launch_vllm_server
 
 from .config import (
@@ -122,10 +122,13 @@ def _resolve_model_choice(args: argparse.Namespace) -> None:
         args.model_choice = args.model_choice or "custom"
 
     args.use_vertex = normalized_choice in GEMINI_MODEL_CHOICES
+    args.use_gpt5 = normalized_choice == "gpt5"
     if args.use_vertex:
         args.no_launch_vllm_server = True
+    if args.use_gpt5:
+        args.no_launch_vllm_server = True
 
-    if args.vllm_api_key is None and not args.use_vertex:
+    if args.vllm_api_key is None and not args.use_vertex and not args.use_gpt5:
         args.vllm_api_key = os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
 
     if args.vllm_max_model_len is None:
@@ -136,9 +139,11 @@ def _resolve_model_choice(args: argparse.Namespace) -> None:
         args.vllm_gpu_mem_utilization = 0.8
 
 
-def _build_model(args: argparse.Namespace) -> BaseModel:
+def _build_model(args: argparse.Namespace, normalized_choice: str) -> BaseModel:
     if getattr(args, "use_vertex", False):
         return GeminiVertexModel(model_name=args.model_name)
+    if getattr(args, "use_gpt5", False) or normalized_choice == "gpt5":
+        return GPT51Model(api_key=os.environ.get("OPENAI_API_KEY"), model_name=args.model_name or "gpt-5.1")
     return VLLMModel(
         model_name=args.model_name,
         tensor_parallel_size=args.tensor_parallel_size,
@@ -151,7 +156,8 @@ def _build_model(args: argparse.Namespace) -> BaseModel:
 def setup_model_from_args(args: argparse.Namespace) -> Iterator[Tuple[BaseModel, bool]]:
     """Resolve presets, launch vLLM if needed, and yield a usable model."""
     _resolve_model_choice(args)
-    launching_server = not (args.no_launch_vllm_server or getattr(args, "use_vertex", False))
+    normalized_choice = normalize_model_choice(args.model_choice or "")
+    launching_server = not (args.no_launch_vllm_server or getattr(args, "use_vertex", False) or getattr(args, "use_gpt5", False))
 
     if launching_server:
         args.vllm_base_url = f"http://{args.vllm_host}:{args.vllm_port}/v1"
@@ -174,9 +180,9 @@ def setup_model_from_args(args: argparse.Namespace) -> Iterator[Tuple[BaseModel,
             max_model_len=args.vllm_max_model_len,
             gpu_memory_utilization=args.vllm_gpu_mem_utilization,
         ):
-            yield _build_model(args), True
+            yield _build_model(args, normalized_choice), True
     else:
-        yield _build_model(args), False
+        yield _build_model(args, normalized_choice), False
 
 
 __all__ = [

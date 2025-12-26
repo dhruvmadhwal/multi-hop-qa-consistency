@@ -119,13 +119,10 @@ def create_incremental_aggregation_system_prompt(reference_date: str = "2022-10-
         "- Use ONLY the provided chain to answer the original question.\n"
         "- Answer concisely (prefer 1–3 words when natural).\n"
         "- Always answer; if unsure, provide your best single answer.\n"
-        "- Do not include <think> tags or hidden reasoning in the final output."
+        "- Do not include <think> tags or hidden reasoning in the final output.\n"
+        "- Return only the final answer text; do not include an explanation."
     )
-    output = (
-        "Output (exactly):\n"
-        "answer:\n<final answer>\n\n"
-        "explanation:\n<one brief line describing how the chain leads to the answer>"
-    )
+    output = "Output:\n[Only the answer text]"
     return join_sections([intro, rules, output])
 
 

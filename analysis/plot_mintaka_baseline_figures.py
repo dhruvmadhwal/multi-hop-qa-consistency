@@ -57,7 +57,7 @@ def _plot_average_by_model(df: pd.DataFrame) -> Path:
         [x - width / 2 for x in x_positions],
         grouped["overall_accuracy"],
         width,
-        label="Overall accuracy",
+        label="Overall accuracy (accepted correct / total)",
         color="#4c78a8",
     )
     bars_f1 = ax.bar(
@@ -78,7 +78,7 @@ def _plot_average_by_model(df: pd.DataFrame) -> Path:
     ax.set_xticklabels([_display_model(m) for m in models], rotation=0, ha="center")
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("Score (0-1)")
-    ax.set_title("Mintaka: average performance across baselines by model")
+    ax.set_title("Mintaka: detection metrics across baselines by model")
     ax.legend()
     fig.tight_layout()
 
@@ -123,7 +123,7 @@ def _draw_heatmap(ax, data: pd.DataFrame, title: str, cmap_name: str) -> None:
                 color = "#0d0d0d" if val < 0.65 else "#f7f7f7"
             ax.text(j, i, label, ha="center", va="center", fontsize=8, color=color)
     cbar = ax.figure.colorbar(im, ax=ax, fraction=0.048, pad=0.04)
-    cbar.set_label("Score", rotation=90)
+    cbar.set_label("Detection score", rotation=90)
     for spine in ax.spines.values():
         spine.set_visible(False)
 
@@ -142,13 +142,13 @@ def _plot_heatmaps(df: pd.DataFrame) -> Path:
     _draw_heatmap(
         axes[0],
         acc_matrix,
-        "Overall accuracy by model × baseline",
+        "Overall accuracy (accepted correct / total) by model × baseline",
         "Blues",
     )
     _draw_heatmap(
         axes[1],
         f1_matrix,
-        "F1 by model × baseline",
+        "Detection F1 (precision/recall on rejections) by model × baseline",
         "Greens",
     )
     fig.tight_layout()

@@ -26,6 +26,7 @@ GEMINI_MODEL_CHOICES: Set[str] = {
 }
 
 PRIMARY_MODEL_CHOICES = [
+    "gpt5",
     "gemini-2.5-flash",
     "gemini-2.5-pro",
     "qwen3-8b",
@@ -37,6 +38,7 @@ PRIMARY_MODEL_CHOICES = [
 ]
 
 MODEL_PRESETS: Dict[str, str] = {
+    "gpt5": "gpt-5.1",
     "gemini": "google/gemini-2.5-flash",
     "gemini-2.5-flash": "google/gemini-2.5-flash",
     "gemini-2.5-pro": "google/gemini-2.5-pro",

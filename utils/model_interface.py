@@ -1,14 +1,17 @@
 from abc import ABC, abstractmethod
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 import os
+import json
+from datetime import datetime
+from pathlib import Path
 from dotenv import load_dotenv
 import openai
 import httpx
 
 try:
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     HF_AVAILABLE = True
 except Exception:
     HF_AVAILABLE = False
@@ -22,36 +25,176 @@ class BaseModel(ABC):
         pass
 
 
-class GPT4Model(BaseModel):
-    def __init__(self, api_key: str, model_name: str = "gpt-4o"):
-        self.client = openai.OpenAI(api_key=api_key)
-        self.model_name = model_name
+class GPT51Model(BaseModel):
+    """OpenAI GPT-5.1 Chat Completions wrapper with reasoning support.
+
+    Constraints (from design doc):
+    - Default reasoning_effort is "medium"; supported values: none | low | medium | high.
+    - When reasoning_effort != "none", do NOT send temperature/top_p.
+    - Use max_completion_tokens for the cap (not max_tokens).
+    """
+
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        model_name: str = "gpt-5.1",
+        default_reasoning_effort: str = "medium",
+    ):
+        self.client = openai.OpenAI(api_key=api_key or os.environ.get("OPENAI_API_KEY"))
+        self.model_name = model_name or "gpt-5.1"
+        self.default_reasoning_effort = default_reasoning_effort or "medium"
+        # Keep cap behavior aligned with Gemini defaults unless caller overrides.
+        self.default_max_completion_tokens = int(os.environ.get("OPENAI_MAX_COMPLETION_TOKENS", "1024"))
+
+    @staticmethod
+    def _normalize_reasoning_effort(reasoning_effort: Optional[str], default: str = "medium") -> str:
+        valid = {"none", "low", "medium", "high"}
+        if reasoning_effort is None:
+            return default
+        lowered = str(reasoning_effort).lower()
+        return lowered if lowered in valid else default
+
+    @staticmethod
+    def _build_messages(question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
+        if kwargs.get("messages"):
+            return kwargs["messages"]
+
+        system_prompt = kwargs.get("system")
+        user_content = kwargs.get("user") or question
+
+        messages: List[Dict[str, str]] = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": user_content})
+        return messages
+
+    def _build_body(self, question: str, kwargs: Dict[str, Any]) -> Dict[str, Any]:
+        messages = self._build_messages(question, kwargs)
+        reasoning_effort = self._normalize_reasoning_effort(
+            kwargs.get("reasoning_effort"),
+            default=self.default_reasoning_effort,
+        )
+        max_completion_tokens = (
+            kwargs.get("max_completion_tokens")
+            or kwargs.get("max_new_tokens")
+            or kwargs.get("max_tokens")
+            or self.default_max_completion_tokens
+        )
+
+        body: Dict[str, Any] = {
+            "model": kwargs.get("model_name", self.model_name),
+            "messages": messages,
+            "reasoning_effort": reasoning_effort,
+            "max_completion_tokens": max_completion_tokens,
+        }
+
+        stop = kwargs.get("stop")
+        if stop is not None:
+            body["stop"] = self._normalize_stop(stop)
+
+        if reasoning_effort == "none":
+            # Only forward sampling when explicitly allowed.
+            if "temperature" in kwargs and kwargs["temperature"] is not None:
+                body["temperature"] = kwargs["temperature"]
+            if "top_p" in kwargs and kwargs["top_p"] is not None:
+                body["top_p"] = kwargs["top_p"]
+
+
+        return body
+
+    @staticmethod
+    def _normalize_stop(stop_val: Any) -> Any:
+        """Ensure stop is JSON-serializable (str or List[str])."""
+        if isinstance(stop_val, str):
+            return stop_val
+        if isinstance(stop_val, (list, tuple, set)):
+            return [str(s) for s in stop_val]
+        try:
+            return [str(s) for s in list(stop_val)]
+        except Exception:
+            return str(stop_val)
+
+    @staticmethod
+    def _estimate_prompt_tokens(messages: List[Dict[str, str]]) -> int:
+        joined = " ".join(m.get("content", "") for m in messages if isinstance(m, dict))
+        return max(1, len(joined) // 4) if joined else 0
 
     def generate_answer(self, question: str, **kwargs) -> str:
-        temperature = kwargs.get("temperature", 0.0)
-        top_p = kwargs.get("top_p", 0.95)
-        response = self.client.chat.completions.create(
-            model=self.model_name,
-            messages=[{"role": "user", "content": question}],
-            temperature=temperature,
-            top_p=top_p
+        usage_meta = kwargs.get("usage_meta") or {}
+        if "usage_meta" in kwargs:
+            kwargs = dict(kwargs)
+            kwargs.pop("usage_meta", None)
+        body = self._build_body(question, kwargs)
+        messages = body["messages"]
+        reasoning_effort = body.get("reasoning_effort", self.default_reasoning_effort)
+
+        response = self.client.chat.completions.create(**body)
+        text = response.choices[0].message.content if response.choices else ""
+        usage = getattr(response, "usage", None)
+        prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None
+        completion_tokens = getattr(usage, "completion_tokens", None) if usage else None
+        total_tokens = getattr(usage, "total_tokens", None) if usage else None
+
+        if not text:
+            _warn_empty_completion(
+                content=text,
+                usage=usage,
+                model_name=body.get("model", self.model_name),
+                example_id=usage_meta.get("example_id") if isinstance(usage_meta, dict) else None,
+                regime=usage_meta.get("regime") if isinstance(usage_meta, dict) else None,
+                context="sync",
+            )
+
+        meta = {
+            "context": "generation",
+            "backend": "openai",
+            "reasoning_effort": reasoning_effort,
+            "temperature_forwarded": body.get("temperature") if reasoning_effort == "none" else None,
+            "top_p_forwarded": body.get("top_p") if reasoning_effort == "none" else None,
+        }
+        if isinstance(usage_meta, dict):
+            meta.update(usage_meta)
+
+        _log_usage(
+            model_name=body.get("model", self.model_name),
+            prompt_tokens=prompt_tokens if prompt_tokens is not None else self._estimate_prompt_tokens(messages),
+            completion_tokens=completion_tokens if completion_tokens is not None else (len(text) // 4 if text else 0),
+            total_tokens=total_tokens,
+            meta=meta,
         )
-        return response.choices[0].message.content
+        return text or ""
+
+    def create_batch_job(
+        self,
+        input_file_id: str,
+        *,
+        completion_window: str = "24h",
+        metadata: Optional[Dict[str, str]] = None,
+        endpoint: str = "/v1/chat/completions",
+    ):
+        """Create a Batch job targeting Chat Completions."""
+        return self.client.batches.create(
+            input_file_id=input_file_id,
+            endpoint=endpoint,
+            completion_window=completion_window,
+            metadata=metadata,
+        )
 
 
 class LlamaModel(BaseModel):
-    def __init__(self, model_name: str = "meta-llama/Llama-3.1-8B-Instruct", load_in_8bit: bool = True):
+    def __init__(self, model_name: str = "meta-llama/Llama-3.1-8B-Instruct", load_in_8bit: bool = False):
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         model_load_kwargs = {"torch_dtype": torch.bfloat16, "device_map": "auto"}
-        if load_in_8bit:
-            quantization_config = BitsAndBytesConfig(load_in_8bit=True)
-            model_load_kwargs["quantization_config"] = quantization_config
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
+        usage_meta = kwargs.get("usage_meta") or {}
+        if "usage_meta" in kwargs:
+            kwargs = dict(kwargs)
+            kwargs.pop("usage_meta", None)
         temperature = kwargs.get("temperature", 0.0)
         top_p = kwargs.get("top_p", 0.95)
         top_k = kwargs.get("top_k", 64)
@@ -88,15 +231,12 @@ class LlamaModel(BaseModel):
 
 
 class QwenModel(BaseModel):
-    def __init__(self, model_name: str = "Qwen/Qwen3-8B", load_in_8bit: bool = True):
+    def __init__(self, model_name: str = "Qwen/Qwen3-8B", load_in_8bit: bool = False):
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         model_load_kwargs = {"torch_dtype": torch.bfloat16, "device_map": "auto"}
-        if load_in_8bit:
-            quantization_config = BitsAndBytesConfig(load_in_8bit=True)
-            model_load_kwargs["quantization_config"] = quantization_config
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
@@ -151,15 +291,12 @@ class QwenModel(BaseModel):
 
 
 class OLMoModel(BaseModel):
-    def __init__(self, model_name: str = "allenai/OLMo-2-1124-7B", load_in_8bit: bool = True):
+    def __init__(self, model_name: str = "allenai/OLMo-2-1124-7B", load_in_8bit: bool = False):
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         model_load_kwargs = {"torch_dtype": torch.bfloat16, "device_map": "auto"}
-        if load_in_8bit:
-            quantization_config = BitsAndBytesConfig(load_in_8bit=True)
-            model_load_kwargs["quantization_config"] = quantization_config
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
@@ -198,15 +335,12 @@ class OLMoModel(BaseModel):
 
 
 class GemmaModel(BaseModel):
-    def __init__(self, model_name: str = "google/gemma-3-4b-it", load_in_8bit: bool = True):
+    def __init__(self, model_name: str = "google/gemma-3-4b-it", load_in_8bit: bool = False):
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
         model_load_kwargs = {"torch_dtype": torch.bfloat16, "device_map": "auto"}
-        if load_in_8bit:
-            quantization_config = BitsAndBytesConfig(load_in_8bit=True)
-            model_load_kwargs["quantization_config"] = quantization_config
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **model_load_kwargs)
 
     def generate_answer(self, question: str, **kwargs) -> str:
@@ -308,12 +442,19 @@ class GeminiVertexModel(BaseModel):
         return str(content or "").strip()
 
     def generate_answer(self, question: str, **kwargs) -> str:
+        usage_meta = kwargs.get("usage_meta") or {}
+        if "usage_meta" in kwargs:
+            kwargs = dict(kwargs)
+            kwargs.pop("usage_meta", None)
         last_error: Optional[Exception] = None
         text: str = ""
+        def _estimate_prompt_tokens(messages: List[Dict[str, str]]) -> int:
+            joined = " ".join(m.get("content", "") for m in messages if isinstance(m, dict))
+            return max(1, len(joined) // 4) if joined else 0
         for attempt in range(1, self.max_retries + 1):
             try:
                 self._ensure_client()
-                temperature = max(0.0, kwargs.get("temperature", 0.2))
+                temperature = max(0.0, kwargs.get("temperature", 0.0))
                 max_tokens = (
                     kwargs.get("max_new_tokens")
                     or kwargs.get("max_tokens")
@@ -336,9 +477,29 @@ class GeminiVertexModel(BaseModel):
                     stop=kwargs.get("stop"),
                     extra_body=extra_body if extra_body else None,
                 )
+                usage = getattr(response, "usage", None)
+                prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None
+                completion_tokens = getattr(usage, "completion_tokens", None) if usage else None
+                total_tokens = getattr(usage, "total_tokens", None) if usage else None
                 message = response.choices[0].message if response.choices else None
                 text = self._extract_text(message)
                 if text:
+                    _log_usage(
+                        model_name=self.model_name,
+                        prompt_tokens=prompt_tokens if prompt_tokens is not None else _estimate_prompt_tokens(messages),
+                        completion_tokens=completion_tokens if completion_tokens is not None else len(text) // 4,
+                        total_tokens=total_tokens,
+                        meta={
+                            "context": "generation",
+                            "backend": "vertex-gemini",
+                            "attempt": attempt,
+                            "success": True,
+                            "temperature": temperature,
+                            "top_p": top_p,
+                            "top_k": top_k,
+                            **(usage_meta if isinstance(usage_meta, dict) else {}),
+                        },
+                    )
                     return text
                 print(f"⚠️  Gemini empty response (attempt {attempt}/{self.max_retries}). Retrying...")
             except Exception as exc:
@@ -347,6 +508,13 @@ class GeminiVertexModel(BaseModel):
                 self._refresh_client()
         if last_error:
             print(f"⚠️  Gemini exhausted retries: {last_error}")
+        _log_usage(
+            model_name=self.model_name,
+            prompt_tokens=_estimate_prompt_tokens([{"content": question}]),
+            completion_tokens=len(text) // 4 if text else 0,
+            total_tokens=None,
+            meta={"context": "generation", "backend": "vertex-gemini", "success": False},
+        )
         return text
 
 
@@ -374,10 +542,6 @@ class HFChatModel(BaseModel):
             "trust_remote_code": True,
             "cache_dir": cache_dir
         }
-        try:
-            load_args["quantization_config"] = BitsAndBytesConfig(load_in_8bit=True)
-        except Exception:
-            pass
         self.model = AutoModelForCausalLM.from_pretrained(model_name, **load_args)
 
     def apply_chat_template(self, user: str, system: Optional[str] = None) -> str:
@@ -407,7 +571,7 @@ class HFChatModel(BaseModel):
         temperature = kwargs.get("temperature", 0.0)
         top_p = kwargs.get("top_p", 0.95)
         top_k = kwargs.get("top_k", 64)
-        max_new_tokens = kwargs.get("max_new_tokens", 512)
+        max_new_tokens = kwargs.get("max_new_tokens", 1024)
         
         # Apply chat template with system prompt if provided
         prompt = self.apply_chat_template(question, system)
@@ -455,7 +619,15 @@ class HFChatModel(BaseModel):
         text = re.sub(r'<think>.*?</think>\s*', '', text, flags=re.DOTALL)
         text = re.sub(r'<thinking>.*?</thinking>\s*', '', text, flags=re.DOTALL)
         text = re.sub(r'\n\s*\n', '\n', text)
-        
+        prompt_tokens = inputs["input_ids"].shape[-1]
+        completion_tokens = generated_ids.shape[-1] if hasattr(generated_ids, "shape") else len(generated_ids)
+        _log_usage(
+            model_name=self.model_name,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            total_tokens=prompt_tokens + completion_tokens,
+            meta={"context": "generation", "backend": "hf-chat", **(usage_meta if isinstance(usage_meta, dict) else {})},
+        )
         return text.strip()
 
 class VLLMModel(BaseModel):
@@ -553,8 +725,12 @@ class VLLMModel(BaseModel):
         return extra_body
 
     def generate_answer(self, question: str, **kwargs) -> str:
+        usage_meta = kwargs.get("usage_meta") or {}
+        if "usage_meta" in kwargs:
+            kwargs = dict(kwargs)
+            kwargs.pop("usage_meta", None)
         temperature = max(0.0, kwargs.get("temperature", 0.0))
-        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 256))
+        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 1024))
 
         prompt_override = kwargs.get("prompt")
         if prompt_override is not None:
@@ -583,6 +759,21 @@ class VLLMModel(BaseModel):
                 result = fix_qwen3_spacing(result)
         except Exception:
             pass
+        usage = getattr(response, "usage", None)
+        prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None
+        completion_tokens = getattr(usage, "completion_tokens", None) if usage else None
+        total_tokens = getattr(usage, "total_tokens", None) if usage else None
+        if prompt_tokens is None:
+            prompt_tokens = len(" ".join(m["content"] for m in messages)) // 4
+        if completion_tokens is None:
+            completion_tokens = len(result) // 4
+        _log_usage(
+            model_name=self.model_name,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            total_tokens=total_tokens,
+            meta={"context": "generation", "backend": "vllm", **(usage_meta if isinstance(usage_meta, dict) else {})},
+        )
         return result.strip()
 
 
@@ -678,12 +869,16 @@ class VertexModel(BaseModel):
         """
         last_error: Optional[Exception] = None
         text: str = ""
+        usage_meta = kwargs.get("usage_meta") or {}
+        if "usage_meta" in kwargs:
+            kwargs = dict(kwargs)
+            kwargs.pop("usage_meta", None)
         
         # Extract parameters with defaults
         temperature = kwargs.get("temperature", 0.0)
         top_p = kwargs.get("top_p", 0.95)
         top_k = kwargs.get("top_k", 64)
-        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 512))
+        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 1024))
         
         for attempt in range(1, self.max_retries + 1):
             try:
@@ -725,3 +920,182 @@ class VertexModel(BaseModel):
 
 # Backwards compatibility alias for modules that expect GeminiModel
 GeminiModel = GeminiVertexModel
+
+# ---------------------------------------------------------------------
+# Token usage logging helper
+# ---------------------------------------------------------------------
+
+_TOKEN_LOG_PATH = Path(os.environ.get("TOKEN_LOG_PATH", "results/token_usage_log.jsonl"))
+
+
+def _log_usage(
+    *,
+    model_name: str,
+    prompt_tokens: Optional[int],
+    completion_tokens: Optional[int],
+    total_tokens: Optional[int] = None,
+    meta: Optional[Dict[str, Any]] = None,
+) -> None:
+    """Append a token-usage record; non-fatal on error."""
+    if os.environ.get("TOKEN_LOG_DISABLE"):
+        return
+    try:
+        pt = int(prompt_tokens or 0)
+        ct = int(completion_tokens or 0)
+        tt = int(total_tokens) if total_tokens is not None else pt + ct
+        _TOKEN_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        record = {
+            "timestamp": datetime.utcnow().isoformat() + "Z",
+            "model": model_name,
+            "prompt_tokens": pt,
+            "completion_tokens": ct,
+            "total_tokens": tt,
+            "meta": meta or {},
+        }
+        with _TOKEN_LOG_PATH.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(record) + "\n")
+    except Exception:
+        return
+
+
+# ---------------------------------------------------------------------
+# GPT-5.1 Batch helpers
+# ---------------------------------------------------------------------
+
+def build_gpt51_batch_line(
+    *,
+    custom_id: str,
+    question: str,
+    model_name: str = "gpt-5.1",
+    reasoning_effort: Optional[str] = None,
+    max_completion_tokens: Optional[int] = None,
+    stop: Optional[Iterable[str]] = None,
+    temperature: Optional[float] = None,
+    top_p: Optional[float] = None,
+    messages: Optional[List[Dict[str, str]]] = None,
+    system: Optional[str] = None,
+    user: Optional[str] = None,
+) -> str:
+    """Construct one JSONL line for a Chat Completions batch job.
+
+    Follows the same parameter gating rules as GPT51Model:
+    - When reasoning_effort != "none", temperature/top_p are omitted.
+    - Uses max_completion_tokens for output cap.
+    - Batch must point to /v1/chat/completions and contain only independent requests.
+    """
+    model = GPT51Model(model_name=model_name)  # lightweight; only for body construction
+    body = model._build_body(  # type: ignore[attr-defined]
+        question,
+        {
+            "messages": messages,
+            "system": system,
+            "user": user,
+            "reasoning_effort": reasoning_effort,
+            "max_completion_tokens": max_completion_tokens,
+            "temperature": temperature,
+            "top_p": top_p,
+            "stop": GPT51Model._normalize_stop(stop) if stop is not None else None,
+            "model_name": model_name,
+        },
+    )
+    return json.dumps(
+        {
+            "custom_id": custom_id,
+            "method": "POST",
+            "url": "/v1/chat/completions",
+            "body": body,
+        }
+    )
+
+
+def parse_gpt51_batch_output(jsonl_text: str) -> Dict[str, str]:
+    """Parse Batch output JSONL into {custom_id: assistant_text}.
+
+    Handles completed items only; ignores lines without a response or with errors.
+    """
+    results: Dict[str, str] = {}
+    for raw_line in jsonl_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            payload = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        custom_id = payload.get("custom_id") or payload.get("id") or None
+        if not custom_id:
+            continue
+        response = payload.get("response", {})
+        body = response.get("body") if isinstance(response, dict) else {}
+        choices = body.get("choices") if isinstance(body, dict) else None
+        if not choices:
+            continue
+        message = choices[0].get("message") if isinstance(choices[0], dict) else None
+        if message and isinstance(message, dict):
+            text = message.get("content") or ""
+            results[str(custom_id)] = text
+    return results
+
+
+def parse_gpt51_batch_output_with_usage(jsonl_text: str) -> Dict[str, Dict[str, Any]]:
+    """Parse Batch output JSONL into {custom_id: {content, usage, model}}."""
+    results: Dict[str, Dict[str, Any]] = {}
+    for raw_line in jsonl_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            payload = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        custom_id = payload.get("custom_id") or payload.get("id") or None
+        if not custom_id:
+            continue
+        response = payload.get("response", {})
+        body = response.get("body") if isinstance(response, dict) else {}
+        choices = body.get("choices") if isinstance(body, dict) else None
+        usage = body.get("usage") if isinstance(body, dict) else {}
+        model = body.get("model") if isinstance(body, dict) else None
+        if not choices:
+            continue
+        message = choices[0].get("message") if isinstance(choices[0], dict) else None
+        if message and isinstance(message, dict):
+            text = message.get("content") or ""
+            if not text:
+                _warn_empty_completion(
+                    content=text,
+                    usage=usage,
+                    model_name=model,
+                    example_id=str(custom_id).split("::", 1)[0] if "::" in str(custom_id) else None,
+                    regime=str(custom_id).split("::", 1)[1] if "::" in str(custom_id) else None,
+                    context="batch",
+                )
+            results[str(custom_id)] = {"content": text, "usage": usage or {}, "model": model}
+    return results
+
+
+def _warn_empty_completion(
+    *,
+    content: str,
+    usage: Any,
+    model_name: Optional[str],
+    example_id: Optional[str] = None,
+    regime: Optional[str] = None,
+    context: str = "sync",
+) -> None:
+    """Emit a warning when completion content is empty, especially if reasoning consumed the budget."""
+    if content:
+        return
+    usage = usage or {}
+    completion_tokens = usage.get("completion_tokens") if isinstance(usage, dict) else None
+    details = usage.get("completion_tokens_details", {}) if isinstance(usage, dict) else {}
+    reasoning_tokens = details.get("reasoning_tokens")
+    hint = ""
+    if completion_tokens and reasoning_tokens == completion_tokens:
+        hint = " (reasoning tokens consumed entire completion budget)"
+    prefix = "⚠️"
+    parts = [p for p in [example_id, regime] if p]
+    target = "::".join(parts) if parts else None
+    label = f"{target} " if target else ""
+    model_label = f"{model_name} " if model_name else ""
+    print(f"{prefix} Empty completion {label}via {context} on {model_label}{hint}.")

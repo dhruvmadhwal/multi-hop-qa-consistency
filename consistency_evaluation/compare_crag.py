@@ -126,6 +126,20 @@ def load_answers_file(file_path: str) -> List[Dict[str, Any]]:
     with open(file_path, 'r') as f:
         return json.load(f)
 
+def load_existing_comparisons(output_file: str) -> List[Dict[str, Any]]:
+    """Load existing comparison results for resume support."""
+    output_path = Path(output_file)
+    if not output_path.exists():
+        return []
+    try:
+        data = json.loads(output_path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return []
+    comparisons = data.get("comparisons", [])
+    if not isinstance(comparisons, list):
+        return []
+    return [item for item in comparisons if isinstance(item, dict)]
+
 def compare_answer_sets(
     client: OpenAI,
     file_a: str,
@@ -143,20 +157,29 @@ def compare_answer_sets(
     lookup_a = {item['id']: item for item in answers_a}
     lookup_b = {item['id']: item for item in answers_b}
     
-    # Find common IDs
-    common_ids = set(lookup_a.keys()) & set(lookup_b.keys())
+    # Find common IDs (deterministic ordering for resume)
+    common_ids = sorted(set(lookup_a.keys()) & set(lookup_b.keys()))
     print(f"Found {len(common_ids)} common question IDs")
     
     if limit:
-        common_ids = list(common_ids)[:limit]
+        common_ids = common_ids[:limit]
         print(f"Limited to first {limit} comparisons")
     
-    results = []
-    equivalent_count = 0
-    total_count = 0
-    
-    for i, question_id in enumerate(common_ids, 1):
-        print(f"Comparing {i}/{len(common_ids)}: {question_id}")
+    results = load_existing_comparisons(output_file)
+    completed_ids = {str(item.get("id")) for item in results if item.get("id") is not None}
+    if results:
+        print(f"Resuming from {output_file}: {len(completed_ids)} comparisons already present")
+
+    equivalent_count = sum(1 for item in results if item.get("equivalent") == 1)
+    total_count = len(results)
+
+    pending_ids = [qid for qid in common_ids if str(qid) not in completed_ids]
+    if not pending_ids:
+        save_comparison_results(results, output_file, equivalent_count, total_count, is_final=True)
+        return
+
+    for i, question_id in enumerate(pending_ids, 1):
+        print(f"Comparing {i}/{len(pending_ids)}: {question_id}")
         
         item_a = lookup_a[question_id]
         item_b = lookup_b[question_id]
