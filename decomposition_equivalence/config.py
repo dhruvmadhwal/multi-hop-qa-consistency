@@ -41,6 +41,37 @@ DEFAULT_JUDGE_MAX_TOKENS = int(os.environ.get("DECOMP_EQUIV_JUDGE_MAX_TOKENS", "
 DEFAULT_VLLM_BASE_URL = os.environ.get("VLLM_BASE_URL", "http://localhost:8000/v1")
 DEFAULT_VLLM_API_KEY = os.environ.get("VLLM_API_KEY") or os.environ.get("OPENAI_API_KEY") or "EMPTY"
 
+# Mirror generation presets so model slugs resolve to the same model names.
+MODEL_PRESETS: Dict[str, str] = {
+    "gpt5": "gpt-5.1",
+    "gemini": "google/gemini-2.5-flash",
+    "gemini-2.5-flash": "google/gemini-2.5-flash",
+    "gemini-2.5-pro": "google/gemini-2.5-pro",
+    "gemini-pro": "google/gemini-2.5-pro",
+    "qwen": "Qwen/Qwen3-8B",
+    "qwen3-8b": "Qwen/Qwen3-8B",
+    "qwen-3-8b": "Qwen/Qwen3-8B",
+    "qwen-2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
+    "qwen2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
+    "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "llama-3.1-8b-instruct": "meta-llama/Llama-3.1-8B-Instruct",
+    "llama-3.3-70b-instruct": "meta-llama/Llama-3.3-70B-Instruct",
+    "gemma": "google/gemma-3-4b-it",
+    "gemma-3-4b-it": "google/gemma-3-4b-it",
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3",
+    "mistralai/mistral-7b-instruct-v0.3": "mistralai/Mistral-7B-Instruct-v0.3",
+}
+
+
+def normalize_model_choice(choice: str) -> str:
+    """Normalize user-provided model choices for preset lookup."""
+    if not choice:
+        return ""
+    normalized = choice.strip().lower()
+    normalized = normalized.replace("_", "-")
+    normalized = re.sub(r"\s+", "-", normalized)
+    return normalized
+
 
 def slugify(text: str) -> str:
     """Create a filesystem-friendly slug from a model name or choice."""
@@ -67,5 +98,7 @@ __all__ = [
     "DEFAULT_JUDGE_MAX_TOKENS",
     "DEFAULT_VLLM_BASE_URL",
     "DEFAULT_VLLM_API_KEY",
+    "MODEL_PRESETS",
+    "normalize_model_choice",
     "slugify",
 ]

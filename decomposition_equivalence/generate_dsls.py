@@ -27,6 +27,8 @@ from decomposition_equivalence.config import (
     DEFAULT_GEN_TOP_P,
     DEFAULT_VLLM_API_KEY,
     DEFAULT_VLLM_BASE_URL,
+    MODEL_PRESETS,
+    normalize_model_choice,
     slugify,
 )
 from decomposition_equivalence.prompts import (
@@ -121,6 +123,20 @@ def infer_model_name(dataset: str, model_slug: str, generation_dir: Path) -> Opt
     return None
 
 
+def resolve_model_name_from_slug(model_slug: str) -> Optional[str]:
+    if not model_slug:
+        return None
+    normalized = normalize_model_choice(model_slug)
+    if normalized in MODEL_PRESETS:
+        return MODEL_PRESETS[normalized]
+    if model_slug in MODEL_PRESETS:
+        return MODEL_PRESETS[model_slug]
+    for preset_name in MODEL_PRESETS.values():
+        if slugify(preset_name) == model_slug:
+            return preset_name
+    return None
+
+
 def build_model(args: argparse.Namespace):
     if args.use_vertex:
         if not args.model_name:
@@ -165,8 +181,9 @@ def main() -> None:
         if inferred:
             args.model_name = inferred
         elif not args.model_name:
-            # Fall back to using the model slug directly when no generation files exist.
-            args.model_name = model_slug
+            args.model_name = resolve_model_name_from_slug(model_slug) or model_slug
+    elif not args.model_name:
+        args.model_name = resolve_model_name_from_slug(model_slug) or model_slug
 
     if args.model_name and not args.use_vertex and not args.use_gpt5:
         lowered = args.model_name.lower()
