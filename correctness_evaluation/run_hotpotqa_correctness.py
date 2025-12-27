@@ -38,7 +38,7 @@ def existing_regimes(model_dir: Path, regimes: Iterable[str]) -> List[str]:
     return available
 
 
-def run_correctness_batch(model_slug: str, regimes: Iterable[str], dsl_path: Path) -> None:
+def run_correctness_batch(model_slug: str, regimes: Iterable[str], dsl_path: Path, *, resume: bool = False) -> None:
     model_dir = RESULTS_HOTPOTQA_DIR / model_slug
     if not model_dir.exists():
         raise FileNotFoundError(f"Model directory not found: {model_dir}")
@@ -54,7 +54,7 @@ def run_correctness_batch(model_slug: str, regimes: Iterable[str], dsl_path: Pat
         answers_path = resolve_answers_path(model_dir, regime)
         output_path = default_output_path(model_slug, regime)
         print(f"  • {regime}: {answers_path.name} → {output_path.relative_to(REPO_ROOT)}")
-        run_correctness_eval(answers_path, dsl_path, output_path, client)
+        run_correctness_eval(answers_path, dsl_path, output_path, client, resume=resume)
 
 
 def parse_args() -> argparse.Namespace:
@@ -79,12 +79,17 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_DSL,
         help=f"Path to HotpotQA DSL gold file (default: {DEFAULT_DSL}).",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing correctness outputs instead of overwriting.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    run_correctness_batch(args.model, args.regimes, args.dsl.resolve())
+    run_correctness_batch(args.model, args.regimes, args.dsl.resolve(), resume=args.resume)
 
 
 if __name__ == "__main__":

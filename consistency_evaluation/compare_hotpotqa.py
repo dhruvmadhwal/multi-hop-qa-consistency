@@ -146,6 +146,8 @@ def compare_answer_sets(
     file_b: str,
     output_file: str,
     limit: Optional[int] = None,
+    *,
+    resume: bool = False,
 ) -> None:
     """Compare two sets of answers and save the comparison results."""
     
@@ -165,10 +167,17 @@ def compare_answer_sets(
         common_ids = common_ids[:limit]
         print(f"Limited to first {limit} comparisons")
     
-    results = load_existing_comparisons(output_file)
-    completed_ids = {str(item.get("id")) for item in results if item.get("id") is not None}
-    if results:
-        print(f"Resuming from {output_file}: {len(completed_ids)} comparisons already present")
+    results: List[Dict[str, Any]] = []
+    completed_ids: set[str] = set()
+    if resume:
+        results = load_existing_comparisons(output_file)
+        completed_ids = {str(item.get("id")) for item in results if item.get("id") is not None}
+        if results:
+            print(f"Resuming from {output_file}: {len(completed_ids)} comparisons already present")
+    else:
+        output_path = Path(output_file)
+        if output_path.exists():
+            output_path.unlink()
 
     equivalent_count = sum(1 for item in results if item.get("equivalent") == 1)
     total_count = len(results)

@@ -49,6 +49,7 @@ def run_comparisons(
     limit: Optional[int],
     *,
     client: Optional[OpenAI] = None,
+    resume: bool = False,
 ) -> None:
     model_dir = RESULTS_HOTPOTQA_DIR / model_slug
     if not model_dir.exists():
@@ -71,7 +72,14 @@ def run_comparisons(
         regime_path = resolve_generation_file(model_dir, regime)
         output_path = default_output_path(model_slug, regime, "open_ended")
         print(f"  • {regime}: {regime_path.name} ↔ {open_ended_path.name}")
-        compare_answer_sets(client, str(regime_path), str(open_ended_path), str(output_path), limit)
+        compare_answer_sets(
+            client,
+            str(regime_path),
+            str(open_ended_path),
+            str(output_path),
+            limit,
+            resume=resume,
+        )
 
 
 def parse_args() -> argparse.Namespace:
@@ -96,13 +104,18 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="Optional cap on number of comparisons (passed to compare_hotpotqa).",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing comparison outputs instead of overwriting.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
     regimes = args.regimes or DEFAULT_TARGET_REGIMES
-    run_comparisons(args.model, regimes, args.limit)
+    run_comparisons(args.model, regimes, args.limit, resume=args.resume)
 
 
 if __name__ == "__main__":

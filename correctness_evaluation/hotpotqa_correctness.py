@@ -99,6 +99,8 @@ def run_correctness_eval(
     dsl_path: Path,
     output_path: Path,
     client: OpenAI,
+    *,
+    resume: bool = False,
 ) -> Tuple[int, int]:
     """Evaluate HotpotQA sequential answers against DSL gold answers."""
     print(f"Loading answers from {answers_path}")
@@ -127,8 +129,11 @@ def run_correctness_eval(
 
     results = {}
     if output_path.exists():
-        print(f"Resuming from {output_path}")
-        results = load_json(output_path)
+        if resume:
+            print(f"Resuming from {output_path}")
+            results = load_json(output_path)
+        else:
+            output_path.unlink()
     evaluated_before = len(results)
 
     ids_to_score = list(iter_common_ids(answers_lookup, dsl_lookup))

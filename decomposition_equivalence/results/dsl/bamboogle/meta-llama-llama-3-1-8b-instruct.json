@@ -1,0 +1,162 @@
+[
+  {
+    "id": "bamboogle_0001_6e6f1060",
+    "question": "Who was president of the United States in the year that Citibank was founded?",
+    "dsl": "answer_1: str = qa_model('When was Citibank founded?')\nanswer_2: str = qa_model('{answer_1}', answer_1='1900') # placeholder value to avoid error \nanswer_3: str = qa_model('Who was US President in {answer_2}?', answer_2=qa_model(answer_1))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0002_175308b7",
+    "question": "What rocket was the first spacecraft that ever approached Uranus launched on?",
+    "dsl": "answer_1: str = qa_model(\"What is the first spacecraft to approach Uranus?\")\nanswer_2: str = qa_model(\"On what rocket was {answer_1} launched?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0003_891e0e7b",
+    "question": "In what year was the company that was founded as Sound of Music added to the S&P 500?",
+    "dsl": "answer_1: str = qa_model(\"What company was originally known by the name 'Sound of Music'?\")\nanswer_2: str = qa_model(\"{answer_1} was later renamed to what?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was {answer_2} added to the S&P 500 index?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0004_cf977e2d",
+    "question": "Who was the first African American mayor of the most populous city in the United States?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the most populous city in the United States?\")\nanswer_2: str = qa_model(\"Has an African American person ever been elected as the mayor of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}. If so, what is their name?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0005_8f814452",
+    "question": "When did the last king from Britain's House of Hanover die?",
+    "dsl": "answer_1: str = qa_model(\"Which royal house ruled Great Britain after the Stuart dynasty?\")\nanswer_2: str = qa_model(\"{answer_1} ended with the death of its last monarch.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_2}?\".format(answer_2=answer_2)) # note this line uses string formatting instead of f-string \nanswer_4: str = qa_model(\"The last king of {answer_1} was\", answer_1=answer_1)\nanswer_5: str = qa_model(\"{answer_4}. He died when he was\", answer_4=answer_4)\nanswer_6: str = qa_model(\"How old was {answer_5} when he died?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"This means he died in the year\", answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0006_3b420e8a",
+    "question": "When did the president who set the precedent of a two term limit enter office?",
+    "dsl": "answer_1: str = qa_model(\"Which U.S. President established the precedent of serving two terms before voluntarily stepping down?\")\nanswer_2: str = qa_model(\"When did {answer_1} take office?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0007_6e7bd693",
+    "question": "When did the president who set the precedent of a two term limit leave office?",
+    "dsl": "answer_1: str = qa_model(\"Which U.S. President established the tradition of serving two terms?\")\nanswer_2: str = qa_model(\"When did {answer_1} leave office?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0008_c3368d53",
+    "question": "How many people died in the second most powerful earthquake ever recorded?",
+    "dsl": "answer_1: str = qa_model('What is the name of the second strongest earthquake to occur?')\nanswer_2: str = qa_model(f\"What were the consequences of {answer_1}?\") \nanswer_3: str = qa_model(f\"How many deaths occurred due to {answer_2.split()[0]}?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0009_55b66085",
+    "question": "Can people who have celiac eat camel meat?",
+    "dsl": "answer_1: bool = qa_model(\"Is celiac disease an autoimmune disorder?\")\nanswer_2: bool = qa_model(\"{answer_1}. Is eating gluten-free sufficient to manage symptoms of this condition?\", answer_1=answer_1)\nanswer_3: bool = qa_model(\"Does camel meat contain gluten?\")\nanswer_4: bool = qa_model(\"Can individuals with {answer_2} safely consume {answer_3}\", answer_2=answer_2, answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0010_1a9c312e",
+    "question": "What was the final book written by the author of On the Origin of Species?",
+    "dsl": "answer_1: str = qa_model(\"Who authored the book 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the last published work of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0011_0671c011",
+    "question": "When was the company that built the first steam locomotive to carry passengers on a public rail line founded?",
+    "dsl": "answer_1: str = qa_model(\"Who built the first steam-powered locomotive to haul a train along a public railway?\")\nanswer_2: str = qa_model(\"On what date was {answer_1} established?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0012_3aefbc54",
+    "question": "Which Theranos whistleblower is not related to a senior American government official?",
+    "dsl": "answer_1: str = qa_model(\"Who were whistleblowers at Theranos?\")\nanswer_2: str = qa_model(\"{answer_1} who is not an immediate family member of a U.S. cabinet secretary\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0013_bbc4d2bd",
+    "question": "What is the fastest air-breathing manned aircraft mostly made out of?",
+    "dsl": "answer_1: str = qa_model('What is the fastest air-breathing manned aircraft?')\nanswer_2: str = qa_model('Of what material is {answer_1} mostly composed?', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0014_af764bd2",
+    "question": "Who built the fastest air-breathing manned aircraft?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the fastest air-breathing manned aircraft?\")\nanswer_2: str = qa_model(\"Who designed/build '{answer_1}'?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0015_ab770108",
+    "question": "When was the author of The Population Bomb born?",
+    "dsl": "answer_1: str = qa_model(\"Who authored the book 'The Population Bomb'?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0016_035dab06",
+    "question": "When did the author of Annabel Lee enlist in the army?",
+    "dsl": "answer_1: str = qa_model(\"Who is the author of the poem 'Annabel Lee'?\") \nanswer_2: str = qa_model(\"{answer_1} enlisted when?\", answer_1=\"Edgar Allan Poe\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0017_ba5fef1d",
+    "question": "What was the religion of the inventor of the Polio vaccine?",
+    "dsl": "answer_1: str = qa_model(\"Who invented the polio vaccine?\")\nanswer_2: str = qa_model(\"What was the religious affiliation of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0018_6de30b3d",
+    "question": "Who was the second wife of the founder of CNN?",
+    "dsl": "answer_1: str = qa_model(\"Who founded CNN?\")\nanswer_2: str = qa_model(\"Was {answer_1} married more than once?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If yes, then what were their names?\", answer_2=\"yes\") \nanswer_4: str = qa_model(\"Is there any information about the order of marriages of {answer_1}?\", answer_1=answer_1)\nanswer_5: str = qa_model(\"If yes, then what is the position of his second spouse among all spouses of {answer_1}?\", answer_4=\"yes\", answer_1=answer_1)\nanswer_6: str = qa_model(\"{answer_5}. Wife/husband of {answer_1}\", answer_5=answer_5, answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0019_68cc9ada",
+    "question": "When did the first prime minister of the Russian Empire come into office?",
+    "dsl": "answer_1: str = qa_model(\"Who was the first Prime Minister of Russia?\")\nanswer_2: str = qa_model(\"{answer_1}. In what year came {answer_1} to power?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bamboogle_0020_24d97e82",
+    "question": "What is the primary male hormone derived from?",
+    "dsl": "answer_1: str = qa_model(\"What is testosterone?\")\nanswer_2: str = qa_model(\"From what source is {answer_1} primarily derived?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  }
+]

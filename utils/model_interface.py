@@ -128,7 +128,40 @@ class GPT51Model(BaseModel):
         messages = body["messages"]
         reasoning_effort = body.get("reasoning_effort", self.default_reasoning_effort)
 
-        response = self.client.chat.completions.create(**body)
+        try:
+            response = self.client.chat.completions.create(**body)
+        except openai.BadRequestError as exc:
+            msg = str(exc)
+            if any(token in msg for token in ("max_tokens", "output limit", "Could not finish the message")):
+                _warn_empty_completion(
+                    content="",
+                    usage={},
+                    model_name=body.get("model", self.model_name),
+                    example_id=usage_meta.get("example_id") if isinstance(usage_meta, dict) else None,
+                    regime=usage_meta.get("regime") if isinstance(usage_meta, dict) else None,
+                    context="sync",
+                )
+                meta = {
+                    "context": "generation",
+                    "backend": "openai",
+                    "reasoning_effort": reasoning_effort,
+                    "temperature_forwarded": body.get("temperature") if reasoning_effort == "none" else None,
+                    "top_p_forwarded": body.get("top_p") if reasoning_effort == "none" else None,
+                    "error": "output_limit",
+                    "error_message": msg,
+                }
+                if isinstance(usage_meta, dict):
+                    meta.update(usage_meta)
+                _log_usage(
+                    model_name=body.get("model", self.model_name),
+                    prompt_tokens=self._estimate_prompt_tokens(messages),
+                    completion_tokens=0,
+                    total_tokens=None,
+                    meta=meta,
+                )
+                return ""
+            raise
+
         text = response.choices[0].message.content if response.choices else ""
         usage = getattr(response, "usage", None)
         prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None

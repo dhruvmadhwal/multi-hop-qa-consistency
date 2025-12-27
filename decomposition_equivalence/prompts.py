@@ -2,73 +2,70 @@
 
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import List
 
-DATASET_NOTES: Dict[str, str] = {
-    "musique": (
-        "MuSiQue questions are multi-hop and entity-centric. Prefer 2-4 hops that bridge entities "
-        "and attributes without adding extra detours."
-    ),
-    "mintaka": (
-        "Mintaka questions are multi-hop knowledge-base style. Keep each hop atomic and factual "
-        "(one lookup per hop)."
-    ),
-    "hotpotqa": (
-        "HotpotQA often relies on two supporting facts. Prefer 2 hops when possible, each hop answering "
-        "one supporting fact or bridge entity."
-    ),
-    "crag": (
-        "CRAG questions can be time-sensitive; avoid introducing time-dependent assumptions and keep hops factual."
-    ),
-    "fanout": (
-        "FanoutQA may require fan-out over multiple entities. Use a hop to retrieve the list, then hops that narrow or aggregate."
-    ),
-    "frames": (
-        "Frames questions often ask about event/role attributes. Keep hops aligned to entity/role lookups."
-    ),
-    "bamboogle": (
-        "Bamboogle questions are multi-hop trivia. Use short, concrete hops that are answerable with a single lookup."
-    ),
-}
+_GOLD_DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
-_BASE_EXAMPLES: List[str] = [
-    """
+def qa_model(question: str, **kwargs) -> str: ...
+
+Rules
+
+Output only DSL lines, no explanations.
+
+Use numbered variables: answer_1, answer_2, … (sequential, no gaps).
+
+All left-hand sides must be typed exactly as str. No lists, dicts, ints, or floats.
+
+Keep questions minimal and well-formed 
+
+Do not invent data
+
+Examples:
+
 # Q1. Where was the guitarist from R.E.M. born?
-answer_1: str = qa_model(\"Who is the guitarist for the band R.E.M.?\")
-answer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)
-""".strip(),
-    """
-# Q2. What is the population of the country where the 'Spanish Steps' are located?
-answer_1: str = qa_model(\"In which country are the 'Spanish Steps' located?\")
-answer_2: str = qa_model(\"What is the population of {answer_1}?\", answer_1=answer_1)
-""".strip(),
-    """
-# Q3. Who distributed the movie that's based on the Harry Potter book released in 2004?
-answer_1: str = qa_model(\"Which Harry Potter book was released in 2004?\")
-answer_2: str = qa_model(\"What is the title of the film based on '{answer_1}'?\", answer_1=answer_1)
-answer_3: str = qa_model(\"Who distributed the film '{answer_2}'?\", answer_2=answer_2)
-""".strip(),
-]
+answer_1: str = qa_model("Who is the guitarist for the band R.E.M.?")
+answer_2: str = qa_model("Where was {answer_1} born?", answer_1=answer_1)
 
+# Q2. What is the population of the country where the 'Spanish Steps' are located?
+answer_1: str = qa_model("In which country are the 'Spanish Steps' located?")
+answer_2: str = qa_model("What is the population of {answer_1}?", answer_1=answer_1)
+
+# Q3. What is the fourth main dungeon in the first Zelda game for the N64?
+answer_1: str = qa_model("What is the first Zelda game released for the Nintendo 64?")
+answer_2: str = qa_model("What is the fourth main dungeon in '{answer_1}'?", answer_1=answer_1)
+
+# Q4. Who is the protagonist in the eighth Final Fantasy game?
+answer_1: str = qa_model("What is the title of the eighth Final Fantasy game?")
+answer_2: str = qa_model("Who is the main protagonist of '{answer_1}'?", answer_1=answer_1)
+
+# Q5. How tall is the actor who played Deadpool?
+answer_1: str = qa_model("Who played Deadpool in the films?")
+answer_2: str = qa_model("How tall is {answer_1}?", answer_1=answer_1)
+
+# Q6. Who starred in the movie based on *Fear and Loathing in Las Vegas*?
+answer_1: str = qa_model("What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?")
+answer_2: str = qa_model("Who starred in '{answer_1}'?", answer_1=answer_1)
+
+# Q7. When did the author who wrote *Dubliners* die?
+answer_1: str = qa_model("Who wrote the book 'Dubliners'?")
+answer_2: str = qa_model("When did {answer_1} die?", answer_1=answer_1)
+
+# Q8. How many kids does the lead actor of *Troy* have?
+answer_1: str = qa_model("Who was the lead actor in the film 'Troy' (2004)?")
+answer_2: str = qa_model("How many children does {answer_1} have?", answer_1=answer_1)
+
+# Q9. Who was the first wife of Queen Elizabeth II's eldest son?
+answer_1: str = qa_model("Who is the eldest son of Queen Elizabeth II?")
+answer_2: str = qa_model("Who was the first wife of {answer_1}?", answer_1=answer_1)
+
+# Q10. Who distributed the movie that's based on the Harry Potter book released in 2004?
+answer_1: str = qa_model("Which Harry Potter book was released in 2004?")
+answer_2: str = qa_model("What is the title of the film based on '{answer_1}'?", answer_1=answer_1)
+answer_3: str = qa_model("Who distributed the film '{answer_2}'?", answer_2=answer_2)"""
 
 def build_generation_system_prompt(dataset: str) -> str:
     """Return the system prompt for DSL generation for a dataset."""
-    dataset_note = DATASET_NOTES.get(dataset, "")
-    rules = (
-        "You convert a single natural-language question into a sequence of intermediate questions "
-        "written in a Python-flavored DSL using:\n\n"
-        "def qa_model(question: str, **kwargs) -> str: ...\n\n"
-        "Rules:\n"
-        "- Output only DSL lines, no explanations.\n"
-        "- Use numbered variables: answer_1, answer_2, ... (sequential, no gaps).\n"
-        "- All left-hand sides must be typed exactly as str.\n"
-        "- Keep questions minimal and well-formed.\n"
-        "- Do not invent data; each hop must be answerable by a single lookup.\n"
-        "- Keep the decomposition linear (no branching syntax).\n"
-    )
-    examples = "\n\n".join(_BASE_EXAMPLES)
-    dataset_section = f"Dataset notes: {dataset_note}\n" if dataset_note else ""
-    return f"{rules}\n{dataset_section}\nExamples:\n\n{examples}\n"
+    return _GOLD_DSL_SYSTEM_PROMPT
 
 
 def build_generation_user_prompt(question: str) -> str:
@@ -77,15 +74,12 @@ def build_generation_user_prompt(question: str) -> str:
 
 def build_judge_system_prompt(dataset: str) -> str:
     """Return the system prompt for DSL equivalence judging."""
-    dataset_note = DATASET_NOTES.get(dataset, "")
     base = (
         "You are a careful evaluator of question decompositions. "
-        "You compare a gold decomposition to a model decomposition. "
         "Focus on semantic coverage, not exact wording.\n\n"
-        "Output must be strict JSON only (no markdown, no commentary)."
+        "Output must be strict JSON only (no markdown, no commentary， no explanation)."
     )
-    dataset_section = f"\nDataset notes: {dataset_note}" if dataset_note else ""
-    return base + dataset_section
+    return base
 
 
 def build_judge_user_prompt(
@@ -97,36 +91,34 @@ def build_judge_user_prompt(
     model_hops: List[str],
 ) -> str:
     """Build the user prompt for the LLM judge."""
-    gold_block = "\n".join([f"{i+1}. {hop}" for i, hop in enumerate(gold_hops)]) or "(none)"
-    model_block = "\n".join([f"{i+1}. {hop}" for i, hop in enumerate(model_hops)]) or "(none)"
+    gold_lines = [line.strip() for line in gold_dsl.splitlines() if line.strip()]
+    model_lines = [line.strip() for line in model_dsl.splitlines() if line.strip()]
+    gold_block = "\n".join([f"- {line}" for line in gold_lines]) or "(none)"
+    model_block = "\n".join([f"- {line}" for line in model_lines]) or "(none)"
 
     instructions = (
         "Task:\n"
-        "1) Decide if the two decompositions are semantically equivalent (would lead to the same final answer) "
-        "given the question. Return equivalent_final as 1 (yes), 0 (no), or -1 (uncertain).\n"
-        "2) Hop coverage: mark which gold hops are covered by any model hop.\n"
-        "3) Hop coverage: mark which model hops correspond to any gold hop.\n"
+        "1) Decide if the two decompositions are semantically equivalent, that is, if they would lead to the same final answer. "
+        "Given the question. Return equivalent_final as 1 (yes) or 0 (no).\n"
+        "2) Count how many gold hops are covered by some hop in the model decomposition.\n"
         "Coverage means the hop asks for the same intermediate information (allow paraphrase and minor scope differences).\n\n"
         "Return JSON with the following fields:\n"
-        "- equivalent_final: -1, 0, or 1\n"
-        "- gold_hops_covered: list of 1-based gold hop indices\n"
-        "- model_hops_covered: list of 1-based model hop indices\n"
-        "- coverage_pairs: list of objects {gold_index: int, model_index: int, note: str}\n"
-        "- notes: short string (optional)\n"
+        "- equivalent_final: 0 or 1\n"
+        "- matches: integer (# gold hops covered by some model hop)\n"
     )
 
     return (
+        f"{instructions}\n"
         f"Dataset: {dataset}\n"
         f"Question: {question}\n\n"
         "Gold DSL:\n"
         f"{gold_dsl.strip()}\n\n"
-        "Gold hops (indexed):\n"
+        "Gold DSL lines:\n"
         f"{gold_block}\n\n"
         "Model DSL:\n"
         f"{model_dsl.strip()}\n\n"
-        "Model hops (indexed):\n"
+        "Model DSL lines:\n"
         f"{model_block}\n\n"
-        f"{instructions}"
     )
 
 
@@ -135,5 +127,4 @@ __all__ = [
     "build_generation_user_prompt",
     "build_judge_system_prompt",
     "build_judge_user_prompt",
-    "DATASET_NOTES",
 ]

@@ -68,6 +68,11 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_DSL,
         help=f"Path to CRAG DSL gold file (default: {DEFAULT_DSL}).",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing evaluation outputs instead of overwriting.",
+    )
     return parser.parse_args()
 
 
@@ -76,13 +81,13 @@ def main() -> None:
 
     if not args.skip_consistency:
         regimes = args.consistency_regimes or DEFAULT_CONSISTENCY_REGIMES
-        run_comparisons(args.model, regimes, args.consistency_limit)
+        run_comparisons(args.model, regimes, args.consistency_limit, resume=args.resume)
     else:
         print("Skipping consistency evaluation as requested.")
 
     if args.run_correctness:
         regimes = args.correctness_regimes or CORRECTNESS_REGIMES
-        run_correctness_batch(args.model, regimes, args.dsl.resolve())
+        run_correctness_batch(args.model, regimes, args.dsl.resolve(), resume=args.resume)
     else:
         print("Skipping correctness evaluation (use --run-correctness to enable).")
 

@@ -10,8 +10,17 @@ from typing import Dict, Iterable, List, Optional
 
 import pandas as pd
 
-from .generate_summary_figures import aggregate_metrics, build_figures
-from .summary_utils import compute_analysis_tables
+try:
+    from .generate_summary_figures import aggregate_metrics, build_figures
+    from .summary_utils import compute_analysis_tables
+except ImportError:  # Allow direct script execution.
+    import sys as _sys
+    from pathlib import Path as _Path
+    _REPO_ROOT = _Path(__file__).resolve().parents[1]
+    if str(_REPO_ROOT) not in _sys.path:
+        _sys.path.append(str(_REPO_ROOT))
+    from analysis.generate_summary_figures import aggregate_metrics, build_figures  # type: ignore
+    from analysis.summary_utils import compute_analysis_tables  # type: ignore
 
 
 def _format_float(value: Optional[float], decimals: int = 3) -> str:

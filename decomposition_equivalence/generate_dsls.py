@@ -195,7 +195,13 @@ def main() -> None:
 
     results = list(existing)
 
-    for idx, item in enumerate(dataset, 1):
+    try:
+        from tqdm import tqdm  # type: ignore
+        iterator = tqdm(dataset, desc=f"{args.dataset}:{model_slug}", unit="ex")
+    except Exception:
+        iterator = dataset
+
+    for idx, item in enumerate(iterator, 1):
         example_id = str(item.get("id"))
         if args.resume and example_id in processed_ids:
             continue

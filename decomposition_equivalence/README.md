@@ -4,8 +4,8 @@ This folder builds DSL decompositions for multiple models and evaluates them aga
 
 ## What it does
 
-- **DSL generation** per dataset + model (dataset-specific prompt notes included).
-- **LLM judging** with Gemini 2.5 Flash: semantic equivalence + hop coverage.
+- **DSL generation** per dataset + model (same few-shot prompt as used to build gold DSLs).
+- **LLM judging** with Gemini 2.5 Flash: semantic equivalence + hop coverage count.
 - **Manual metrics** computed from judge output: hop count ratio/diff, precision/recall/F1.
 
 ## Inputs
@@ -62,11 +62,11 @@ Outputs:
 
 - **Hop count**: average ratio/difference between model and gold hops.
 - **Semantic equivalence**: `equivalent_final` from the LLM judge.
-- **Hop coverage**: judge returns `gold_hops_covered` and `model_hops_covered`.
-- **Precision / Recall / F1**: computed from coverage lists.
+- **Hop coverage**: judge returns `matches` = # gold hops covered by any model hop.
+- **Precision / Recall / F1**: computed from `matches`, gold hop count, and model hop count.
 
 ## Notes
 
-- The judge prompt is dataset-aware via short dataset notes in `prompts.py`.
+- Generation prompts match the gold DSL construction prompt (few-shot examples included).
 - Precision/recall/F1 are computed locally; coverage data comes from the LLM judge.
 - Use `--resume` to continue partial runs.

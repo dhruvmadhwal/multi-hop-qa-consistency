@@ -102,9 +102,9 @@ def normalize_index_list(indices: Any, max_len: int) -> List[int]:
     return cleaned
 
 
-def compute_metrics(gold_count: int, model_count: int, gold_cov: int, model_cov: int) -> Dict[str, float]:
-    precision = model_cov / model_count if model_count else 0.0
-    recall = gold_cov / gold_count if gold_count else 0.0
+def compute_metrics(gold_count: int, model_count: int, matches: int) -> Dict[str, float]:
+    precision = matches / model_count if model_count else 0.0
+    recall = matches / gold_count if gold_count else 0.0
     if precision + recall:
         f1 = 2 * precision * recall / (precision + recall)
     else:
@@ -194,10 +194,22 @@ def main() -> None:
         gold_count = len(gold_hops)
         model_count = len(model_hops)
 
-        gold_cov = normalize_index_list(parsed.get("gold_hops_covered"), gold_count)
-        model_cov = normalize_index_list(parsed.get("model_hops_covered"), model_count)
+        matches_raw = parsed.get("matches")
+        if isinstance(matches_raw, (int, float, str)):
+            try:
+                matches = int(float(matches_raw))
+            except Exception:
+                matches = 0
+        else:
+            matches = 0
 
-        metrics = compute_metrics(gold_count, model_count, len(gold_cov), len(model_cov))
+        # Backward-compat: infer matches from old judge format if present.
+        if matches <= 0 and "gold_hops_covered" in parsed:
+            gold_cov = normalize_index_list(parsed.get("gold_hops_covered"), gold_count)
+            matches = len(gold_cov)
+
+        matches = max(0, min(matches, gold_count, model_count))
+        metrics = compute_metrics(gold_count, model_count, matches)
         hop_ratio = (model_count / gold_count) if gold_count else None
         hop_diff = model_count - gold_count
 
@@ -214,8 +226,7 @@ def main() -> None:
             "hop_diff": hop_diff,
             "judge_raw": raw,
             "judge_parsed": parsed,
-            "gold_hops_covered": gold_cov,
-            "model_hops_covered": model_cov,
+            "matches": matches,
             "precision": metrics["precision"],
             "recall": metrics["recall"],
             "f1": metrics["f1"],
