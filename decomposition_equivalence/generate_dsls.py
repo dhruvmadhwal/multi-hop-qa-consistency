@@ -165,9 +165,8 @@ def main() -> None:
         if inferred:
             args.model_name = inferred
         elif not args.model_name:
-            raise ValueError(
-                f"Unable to infer model name from {generation_dir}. Provide --model-name."
-            )
+            # Fall back to using the model slug directly when no generation files exist.
+            args.model_name = model_slug
 
     if args.model_name and not args.use_vertex and not args.use_gpt5:
         lowered = args.model_name.lower()
