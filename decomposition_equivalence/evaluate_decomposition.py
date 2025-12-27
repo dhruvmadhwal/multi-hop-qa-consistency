@@ -8,6 +8,11 @@ import json
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.append(str(REPO_ROOT))
 
 from utils.model_interface import GeminiVertexModel
 
@@ -150,7 +155,13 @@ def main() -> None:
 
     results = list(existing)
 
-    for idx, example_id in enumerate(common_ids, 1):
+    try:
+        from tqdm import tqdm  # type: ignore
+        iterator = tqdm(common_ids, desc=f"{args.dataset}:{args.model_slug}", unit="ex")
+    except Exception:
+        iterator = common_ids
+
+    for idx, example_id in enumerate(iterator, 1):
         if args.resume and example_id in completed:
             continue
 

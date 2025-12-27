@@ -1,0 +1,3256 @@
+[
+  {
+    "id": "00255b3e-abb0-4a1d-9222-866460a52962",
+    "question": "which college did denzel washington attend?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which college did Denzel Washington attend?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which college did Denzel Washington attend?\")",
+    "gold_hops": [
+      "Which college did Denzel Washington attend?"
+    ],
+    "model_hops": [
+      "Which college did Denzel Washington attend?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "020f4f35-eb92-4e66-b3f4-71a85a3f37c4",
+    "question": "at what age did usher perform in the half time show of superbowl?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Usher perform at the Super Bowl halftime show?\")\nanswer_2: str = qa_model(\"When was Usher born?\")\nanswer_3: str = qa_model(\"How old was Usher on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"In which year did Usher perform in the Super Bowl halftime show?\")\nanswer_2: str = qa_model(\"What was Usher's age in {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When did Usher perform at the Super Bowl halftime show?",
+      "When was Usher born?",
+      "How old was Usher on {answer_1}?"
+    ],
+    "model_hops": [
+      "In which year did Usher perform in the Super Bowl halftime show?",
+      "What was Usher's age in {answer_1}?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 2,
+    "hop_ratio": 0.6666666666666666,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0281ab0c-116c-4f79-a46b-41f978ef0f17",
+    "question": "show me the founding members of the rolling stones",
+    "gold_dsl": "answer_1: str = qa_model(\"Who are the founding members of The Rolling Stones?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who were the original members of The Rolling Stones?\")",
+    "gold_hops": [
+      "Who are the founding members of The Rolling Stones?"
+    ],
+    "model_hops": [
+      "Who were the original members of The Rolling Stones?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0308e86f-757c-4eb7-8d3a-7084809a9b19",
+    "question": "which date did one direction release their first album?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the title of One Direction's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of One Direction's first album?\")\nanswer_2: str = qa_model(\"On what date was '{answer_1}' by One Direction released?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the title of One Direction's first album?",
+      "When was '{answer_1}' released?"
+    ],
+    "model_hops": [
+      "What is the name of One Direction's first album?",
+      "On what date was '{answer_1}' by One Direction released?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "03e3957a-3d2b-4386-a89f-1ad106512f3f",
+    "question": "what was the profession of kim kardashian's second spouse?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who was Kim Kardashian's second spouse?\")\nanswer_2: str = qa_model(\"What was the profession of {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who was Kim Kardashian's second spouse?\")\nanswer_2: str = qa_model(\"What was the profession of {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who was Kim Kardashian's second spouse?",
+      "What was the profession of {answer_1}?"
+    ],
+    "model_hops": [
+      "Who was Kim Kardashian's second spouse?",
+      "What was the profession of {answer_1}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0427e7bc-88c1-4c96-9f33-13d054ee085a",
+    "question": "who played the lead role in the movie \"forrest gump\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who played the lead role in the movie 'Forrest Gump'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who played the lead role in the movie 'Forrest Gump'?\")",
+    "gold_hops": [
+      "Who played the lead role in the movie 'Forrest Gump'?"
+    ],
+    "model_hops": [
+      "Who played the lead role in the movie 'Forrest Gump'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "04ddbcdf-cf5e-4331-8084-04f03540e0a1",
+    "question": "who did rihanna co-headline a tour with?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who did Rihanna co-headline a tour with?\")",
+    "model_dsl": "answer_1: str = qa_model(\"With whom has Rihanna co-headlined tours?\")\nanswer_2: str = qa_model(\"Did Rihanna co-headline any specific tour with {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who did Rihanna co-headline a tour with?"
+    ],
+    "model_hops": [
+      "With whom has Rihanna co-headlined tours?",
+      "Did Rihanna co-headline any specific tour with {answer_1}?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "04f641b1-86c8-4240-9b49-31d40456cd4f",
+    "question": "what's the name of the actor who played the role of a lawyer with no law degree in the tv show \"suits\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?\")\nanswer_2: str = qa_model(\"Who played the role of {answer_1} in the TV show 'Suits'?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who played the role of a lawyer with no law degree in the TV show 'Suits'?\")",
+    "gold_hops": [
+      "What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?",
+      "Who played the role of {answer_1} in the TV show 'Suits'?"
+    ],
+    "model_hops": [
+      "Who played the role of a lawyer with no law degree in the TV show 'Suits'?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0706fe40-1baf-4ceb-a0c2-3156b9af015d",
+    "question": "what companies were added to the dow jones industrial average in august 2020?",
+    "gold_dsl": "answer_1: str = qa_model(\"What companies were added to the Dow Jones Industrial Average in August 2020?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which companies were added to the Dow Jones Industrial Average in August 2020?\")",
+    "gold_hops": [
+      "What companies were added to the Dow Jones Industrial Average in August 2020?"
+    ],
+    "model_hops": [
+      "Which companies were added to the Dow Jones Industrial Average in August 2020?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "07904943-10fa-4160-a101-5305cd65669b",
+    "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the first trading day in January 2024?\")\nanswer_2: str = qa_model(\"What was the trading volume of EPRT on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the ticker symbol EPRT associated with?\")\nanswer_2: str = qa_model(\"On which stock exchange is {answer_1} traded?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the trading volume of {answer_1} on the first trading day of January 2024?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was the first trading day in January 2024?",
+      "What was the trading volume of EPRT on {answer_1}?"
+    ],
+    "model_hops": [
+      "What is the ticker symbol EPRT associated with?",
+      "On which stock exchange is {answer_1} traded?",
+      "What was the trading volume of {answer_1} on the first trading day of January 2024?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "088b8e27-660e-41c1-b8e4-9ce81ae52ad7",
+    "question": "what is a prime number?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is a prime number?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the definition of a prime number?\")",
+    "gold_hops": [
+      "What is a prime number?"
+    ],
+    "model_hops": [
+      "What is the definition of a prime number?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "097faedb-597e-46db-af53-15855dcf4f69",
+    "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which athletes have won a gold or silver medal in the Summer Olympic Games?\")\nanswer_2: str = qa_model(\"Which athletes have won a gold or silver medal in the Winter Olympic Games?\")\nanswer_3: str = qa_model(\"Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
+    "model_dsl": "answer_1: str = qa_model(\"Which athlete has won Olympic gold or silver medals in both Summer and Winter Games?\")\nanswer_2: str = qa_model(\"Are there any other athletes besides {answer_1} who have achieved this feat?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Which athletes have won a gold or silver medal in the Summer Olympic Games?",
+      "Which athletes have won a gold or silver medal in the Winter Olympic Games?",
+      "Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?"
+    ],
+    "model_hops": [
+      "Which athlete has won Olympic gold or silver medals in both Summer and Winter Games?",
+      "Are there any other athletes besides {answer_1} who have achieved this feat?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 2,
+    "hop_ratio": 0.6666666666666666,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 0.3333333333333333,
+    "f1": 0.4,
+    "equivalent_final": 0
+  },
+  {
+    "id": "09f0679a-e9f1-4e47-b92e-10aa39f0b86f",
+    "question": "was mengkuang dam being utilized in 1983?",
+    "gold_dsl": "answer_1: str = qa_model(\"Was Mengkuang Dam utilized in 1983?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Was Mengkuang Dam operational by 1983?\")\nanswer_2: str = qa_model(\"If {answer_1} is yes, what was Mengkuang Dam used for in 1983?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Was Mengkuang Dam utilized in 1983?"
+    ],
+    "model_hops": [
+      "Was Mengkuang Dam operational by 1983?",
+      "If {answer_1} is yes, what was Mengkuang Dam used for in 1983?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0a1393bf-a502-42a3-aaa6-f5f0e7b8e802",
+    "question": "what was the highest-grossing film in 2008?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the highest-grossing film in 2008?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What was the highest-grossing film in 2008?\")",
+    "gold_hops": [
+      "What was the highest-grossing film in 2008?"
+    ],
+    "model_hops": [
+      "What was the highest-grossing film in 2008?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0b0fa6ed-669a-42c7-822f-cc843ceef5a2",
+    "question": "what album did olivia rodrigo release in 2021, which included the songs \"traitor\" and \"deja vu\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"What album did Olivia Rodrigo release in 2021 that includes the songs 'traitor' and 'deja vu'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What album did Olivia Rodrigo release in 2021?\")\nanswer_2: str = qa_model(\"Does the album '{answer_1}' include the songs 'traitor' and 'deja vu'?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What album did Olivia Rodrigo release in 2021 that includes the songs 'traitor' and 'deja vu'?"
+    ],
+    "model_hops": [
+      "What album did Olivia Rodrigo release in 2021?",
+      "Does the album '{answer_1}' include the songs 'traitor' and 'deja vu'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "0bc90619-c2c7-4cf2-958a-1bf05d8dff72",
+    "question": "what album did bruno mars release in 2012, which included the songs \"locked out of heaven\" and \"when i was your man\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"What album by Bruno Mars includes the song 'Locked Out of Heaven'?\")\nanswer_2: str = qa_model(\"What album by Bruno Mars includes the song 'When I Was Your Man'?\")\nanswer_3: str = qa_model(\"What is the release year of the album '{answer_1}'?\", answer",
+    "model_dsl": "answer_1: str = qa_model(\"What albums did Bruno Mars release?\")\nanswer_2: str = qa_model(\"Which of Bruno Mars' albums includes the songs 'Locked Out of Heaven' and 'When I Was Your Man'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Was the album '{answer_2}' by Bruno Mars released in 2012?\", answer_2=answer_2)",
+    "gold_hops": [
+      "What album by Bruno Mars includes the song 'Locked Out of Heaven'?",
+      "What album by Bruno Mars includes the song 'When I Was Your Man'?",
+      "What is the release year of the album '{answer_1}'?"
+    ],
+    "model_hops": [
+      "What albums did Bruno Mars release?",
+      "Which of Bruno Mars' albums includes the songs 'Locked Out of Heaven' and 'When I Was Your Man'?",
+      "Was the album '{answer_2}' by Bruno Mars released in 2012?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 3,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 3\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 3
+    },
+    "matches": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "0da96dff-58b2-44ed-8970-c224a5a3b575",
+    "question": "who wrote the lyrics of go crazy?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who wrote the lyrics for the song 'Go Crazy'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who wrote the song 'Go Crazy'?\")",
+    "gold_hops": [
+      "Who wrote the lyrics for the song 'Go Crazy'?"
+    ],
+    "model_hops": [
+      "Who wrote the song 'Go Crazy'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "0e77ba15-581a-4f4d-b4ae-c9efa54a3282",
+    "question": "what day did beyonce die?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Beyoncé die?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Is Beyoncé alive or dead?\")\nanswer_2: str = qa_model(\"If {answer_1} is 'dead', when did she die?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When did Beyoncé die?"
+    ],
+    "model_hops": [
+      "Is Beyoncé alive or dead?",
+      "If {answer_1} is 'dead', when did she die?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1015c11e-ebfb-44aa-8dc1-7d8742b2feca",
+    "question": "what school won the women's gymnastics ncaa championship in 2022?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which school won the women's gymnastics NCAA championship in 2022?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who won the NCAA Women's Gymnastics Championship in 2022?\")",
+    "gold_hops": [
+      "Which school won the women's gymnastics NCAA championship in 2022?"
+    ],
+    "model_hops": [
+      "Who won the NCAA Women's Gymnastics Championship in 2022?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "109630e1-0687-4dc3-8e1c-e62df3868d45",
+    "question": "in 1990 who received the best actor oscar for their outstanding performance in a movie?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who received the Best Actor Oscar in 1990?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who won the Best Actor Oscar in 1990?\")\nanswer_2: str = qa_model(\"For which movie did {answer_1} win the Best Actor Oscar in 1990?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who received the Best Actor Oscar in 1990?"
+    ],
+    "model_hops": [
+      "Who won the Best Actor Oscar in 1990?",
+      "For which movie did {answer_1} win the Best Actor Oscar in 1990?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "116101ed-0d0b-4d98-ab92-4b0bfc8d4138",
+    "question": "who has won more nba finals mvp awards, michael jordan or larry bird?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many NBA Finals MVP awards did Michael Jordan win?\")\nanswer_2: str = qa_model(\"How many NBA Finals MVP awards did Larry Bird win?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many NBA Finals MVP awards has Michael Jordan won?\")\nanswer_2: str = qa_model(\"How many NBA Finals MVP awards has Larry Bird won?\")\nanswer_3: str = qa_model(\"Between Michael Jordan with {answer_1} and Larry Bird with {answer_2}, who has won more NBA Finals MVP awards?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "How many NBA Finals MVP awards did Michael Jordan win?",
+      "How many NBA Finals MVP awards did Larry Bird win?"
+    ],
+    "model_hops": [
+      "How many NBA Finals MVP awards has Michael Jordan won?",
+      "How many NBA Finals MVP awards has Larry Bird won?",
+      "Between Michael Jordan with {answer_1} and Larry Bird with {answer_2}, who has won more NBA Finals MVP awards?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "118896a1-8124-482a-9201-4aaf1903618d",
+    "question": "when was green day's third studio album released?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the third studio album by Green Day?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is Green Day's third studio album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the third studio album by Green Day?",
+      "When was '{answer_1}' released?"
+    ],
+    "model_hops": [
+      "What is Green Day's third studio album?",
+      "When was '{answer_1}' released?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "129da772-7047-418c-9871-98801c6dbee8",
+    "question": "in 2016, which movie was distinguished for its visual effects at the oscars?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which movie won the Oscar for Best Visual Effects in 2016?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which movie won the Oscar for Best Visual Effects in 2016?\")",
+    "gold_hops": [
+      "Which movie won the Oscar for Best Visual Effects in 2016?"
+    ],
+    "model_hops": [
+      "Which movie won the Oscar for Best Visual Effects in 2016?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "12a47336-9e10-4a00-a94b-fade06d41eb8",
+    "question": "who sang the hit song \"thriller\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who sang the hit song 'Thriller'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who sang the hit song 'Thriller'?\")",
+    "gold_hops": [
+      "Who sang the hit song 'Thriller'?"
+    ],
+    "model_hops": [
+      "Who sang the hit song 'Thriller'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "13098e66-904e-48cb-94d3-06524852eb51",
+    "question": "can you tell me who directed guns n' roses - live in paris?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who directed 'Guns N' Roses - Live in Paris'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who directed the Guns N' Roses concert film 'Live in Paris'?\")",
+    "gold_hops": [
+      "Who directed 'Guns N' Roses - Live in Paris'?"
+    ],
+    "model_hops": [
+      "Who directed the Guns N' Roses concert film 'Live in Paris'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "13e98c1b-0893-43c7-b414-375ab0842ba8",
+    "question": "which movie has a higher budget, poor things or bob marley one love?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the budget of the movie 'Poor Things'?\")\nanswer_2: str = qa_model(\"What is the budget of the movie 'Bob Marley: One Love'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the budget of the movie 'Poor Things'?\")\nanswer_2: str = qa_model(\"What is the budget of the movie 'Bob Marley One Love'?\")\nanswer_3: str = qa_model(\"Which number is larger between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is the budget of the movie 'Poor Things'?",
+      "What is the budget of the movie 'Bob Marley: One Love'?"
+    ],
+    "model_hops": [
+      "What is the budget of the movie 'Poor Things'?",
+      "What is the budget of the movie 'Bob Marley One Love'?",
+      "Which number is larger between {answer_1} and {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "13ea1049-2593-4f93-a46e-89dc336f1e91",
+    "question": "where did the lead designer of fortran get his m.s. from?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who was the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} get his M.S. degree from?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who is the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} get his M.S. from?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who was the lead designer of Fortran?",
+      "Where did {answer_1} get his M.S. degree from?"
+    ],
+    "model_hops": [
+      "Who is the lead designer of Fortran?",
+      "Where did {answer_1} get his M.S. from?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1443794f-87da-4e41-a425-ff08ab1b4640",
+    "question": "who founded rare beauty in 2019?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who founded Rare Beauty?\")\nanswer_2: str = qa_model(\"Was {answer_1} the founder of Rare Beauty in 2019?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who founded Rare Beauty in 2019?\")",
+    "gold_hops": [
+      "Who founded Rare Beauty?",
+      "Was {answer_1} the founder of Rare Beauty in 2019?"
+    ],
+    "model_hops": [
+      "Who founded Rare Beauty in 2019?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "144bd3d2-be2b-4fcb-afb1-66feaad6c4b8",
+    "question": "who is the last emperor of the yuan dynasty?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who was the last emperor of the Yuan Dynasty?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who is the last emperor of the Yuan Dynasty?\")",
+    "gold_hops": [
+      "Who was the last emperor of the Yuan Dynasty?"
+    ],
+    "model_hops": [
+      "Who is the last emperor of the Yuan Dynasty?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "14803ef8-2a6c-49cd-91bb-d2199afe9cb0",
+    "question": "who who won the nobel prize in literature in 2016?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who won the Nobel Prize in Literature in 2016?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who won the Nobel Prize in Literature in 2016?\")",
+    "gold_hops": [
+      "Who won the Nobel Prize in Literature in 2016?"
+    ],
+    "model_hops": [
+      "Who won the Nobel Prize in Literature in 2016?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "14a1ed3f-8a5e-4363-b257-a7dae2a65574",
+    "question": "who was the winner of more grammy awards up until 62nd grammy (2019), thomas rhett or loretta lynn?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many Grammy Awards did Thomas Rhett win up to the 2019 Grammy Awards?\")\nanswer_2: str = qa_model(\"How many Grammy Awards did Loretta Lynn win up to the 2019 Grammy Awards?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many Grammy Awards has Thomas Rhett won up to the 62nd Grammy Awards (2019)?\")\nanswer_2: str = qa_model(\"How many Grammy Awards has Loretta Lynn won up to the 62nd Grammy Awards (2019)?\")\nanswer_3: str = qa_model(\"Between Thomas Rhett and Loretta Lynn, who had more Grammy wins up to the 62nd Grammy Awards (2019)?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "How many Grammy Awards did Thomas Rhett win up to the 2019 Grammy Awards?",
+      "How many Grammy Awards did Loretta Lynn win up to the 2019 Grammy Awards?"
+    ],
+    "model_hops": [
+      "How many Grammy Awards has Thomas Rhett won up to the 62nd Grammy Awards (2019)?",
+      "How many Grammy Awards has Loretta Lynn won up to the 62nd Grammy Awards (2019)?",
+      "Between Thomas Rhett and Loretta Lynn, who had more Grammy wins up to the 62nd Grammy Awards (2019)?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "14cd0d39-403f-4ebb-84ea-2b0e366d2b7a",
+    "question": "what was the premiere date of titanic: 100 years on?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the premiere date of 'Titanic: 100 Years On'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the documentary titled 'Titanic: 100 Years On'?\")\nanswer_2: str = qa_model(\"What was the premiere date of '{answer_1}'?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was the premiere date of 'Titanic: 100 Years On'?"
+    ],
+    "model_hops": [
+      "What is the documentary titled 'Titanic: 100 Years On'?",
+      "What was the premiere date of '{answer_1}'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "14f02c7e-aae6-44ab-b8a5-57d40aeffae1",
+    "question": "by how many points did the tennessee titans beat the st. louis rams in the 2000 super bowl?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the final score of Super Bowl XXXIV (2000) between the Tennessee Titans and the St. Louis Rams?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What was the final score of the 2000 Super Bowl between the Tennessee Titans and the St. Louis Rams?\")\nanswer_2: str = qa_model(\"By how many points did the Tennessee Titans beat the St. Louis Rams with a score of {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was the final score of Super Bowl XXXIV (2000) between the Tennessee Titans and the St. Louis Rams?"
+    ],
+    "model_hops": [
+      "What was the final score of the 2000 Super Bowl between the Tennessee Titans and the St. Louis Rams?",
+      "By how many points did the Tennessee Titans beat the St. Louis Rams with a score of {answer_1}?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "152cd6c2-005f-4c8f-81ce-55fc7f13f477",
+    "question": "what are the five types of financial markets?",
+    "gold_dsl": "answer_1: str = qa_model(\"What are the five types of financial markets?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What are the five types of financial markets?\")",
+    "gold_hops": [
+      "What are the five types of financial markets?"
+    ],
+    "model_hops": [
+      "What are the five types of financial markets?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "156264cf-5c31-489b-ab35-7ed942252ba2",
+    "question": "what was the worldwide box office haul for i am legend?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the worldwide box office gross for the movie 'I Am Legend'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the worldwide box office gross for the movie 'I Am Legend'?\")",
+    "gold_hops": [
+      "What was the worldwide box office gross for the movie 'I Am Legend'?"
+    ],
+    "model_hops": [
+      "What is the worldwide box office gross for the movie 'I Am Legend'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
+    "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?\")\nanswer_2: str = qa_model(\"What was the total offensive scoring output for the Houston Rockets in December 2022?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What was Oklahoma City Thunder's total offensive scoring output in December 2022?\")\nanswer_2: str = qa_model(\"What was Houston Rockets' total offensive scoring output in December 2022?\")\nanswer_3: str = qa_model(\"Was {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?",
+      "What was the total offensive scoring output for the Houston Rockets in December 2022?"
+    ],
+    "model_hops": [
+      "What was Oklahoma City Thunder's total offensive scoring output in December 2022?",
+      "What was Houston Rockets' total offensive scoring output in December 2022?",
+      "Was {answer_1} greater than {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "164cce18-533e-4357-b884-91688f11abc8",
+    "question": "what's the name of nashville's hockey team?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the name of Nashville's hockey team?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of Nashville's NHL hockey team?\")",
+    "gold_hops": [
+      "What is the name of Nashville's hockey team?"
+    ],
+    "model_hops": [
+      "What is the name of Nashville's NHL hockey team?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "174454d9-0ce9-43ee-892d-14b100009176",
+    "question": "in which year was cosmopolitan (magazine) launched?",
+    "gold_dsl": "answer_1: str = qa_model(\"In which year was Cosmopolitan magazine launched?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was Cosmopolitan magazine first published?\")",
+    "gold_hops": [
+      "In which year was Cosmopolitan magazine launched?"
+    ],
+    "model_hops": [
+      "When was Cosmopolitan magazine first published?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "187352f8-025f-4725-b2a5-29cfd3a6ae64",
+    "question": "what's the birth date of david crosby?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the birth date of David Crosby?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is David Crosby's birth date?\")",
+    "gold_hops": [
+      "What is the birth date of David Crosby?"
+    ],
+    "model_hops": [
+      "What is David Crosby's birth date?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "18b80586-84df-4c04-aa35-16b849977a6d",
+    "question": "who played the role of james bond in the film \"skyfall\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who played James Bond in the film 'Skyfall'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who played James Bond in the film 'Skyfall'?\")",
+    "gold_hops": [
+      "Who played James Bond in the film 'Skyfall'?"
+    ],
+    "model_hops": [
+      "Who played James Bond in the film 'Skyfall'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1971dc12-ec22-4e16-a6a2-ce45c482d72f",
+    "question": "how many times has bjorn borg won the australian open singles title?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is Bjorn Borg's record in the Australian Open singles tournament?\")\nanswer_2: str = qa_model(\"How many times did {answer_1} result in a win?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Has Bjorn Borg ever won the Australian Open singles title?\")\nanswer_2: str = qa_model(\"If yes, how many times has Bjorn Borg won the Australian Open singles title?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is Bjorn Borg's record in the Australian Open singles tournament?",
+      "How many times did {answer_1} result in a win?"
+    ],
+    "model_hops": [
+      "Has Bjorn Borg ever won the Australian Open singles title?",
+      "If yes, how many times has Bjorn Borg won the Australian Open singles title?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "equivalent_final": 0
+  },
+  {
+    "id": "1a7bfbbe-6168-492f-9c83-afdd21a78301",
+    "question": "in 2021, how many victories did minnesota timberwolves record?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many victories did the Minnesota Timberwolves record in 2021?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many games did the Minnesota Timberwolves win in the 2021 NBA season?\")",
+    "gold_hops": [
+      "How many victories did the Minnesota Timberwolves record in 2021?"
+    ],
+    "model_hops": [
+      "How many games did the Minnesota Timberwolves win in the 2021 NBA season?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1aecf877-edff-49dd-bbe3-8bfa1af4b40b",
+    "question": "what was the date that jada pinkett married will smith?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Jada Pinkett marry Will Smith?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When did Jada Pinkett marry Will Smith?\")",
+    "gold_hops": [
+      "When did Jada Pinkett marry Will Smith?"
+    ],
+    "model_hops": [
+      "When did Jada Pinkett marry Will Smith?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1b35ee24-4959-47e1-9be4-d9b4fc070f23",
+    "question": "which university did natalie portman attend?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which university did Natalie Portman attend?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which university did Natalie Portman attend?\")",
+    "gold_hops": [
+      "Which university did Natalie Portman attend?"
+    ],
+    "model_hops": [
+      "Which university did Natalie Portman attend?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1bdaa458-9db5-4201-ad68-8ae4911891a7",
+    "question": "who were the producers of the bring it on movie?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who were the producers of the movie 'Bring It On'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the full title of the 'Bring It On' movie?\")\nanswer_2: str = qa_model(\"Who were the producers of '{answer_1}'?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who were the producers of the movie 'Bring It On'?"
+    ],
+    "model_hops": [
+      "What is the full title of the 'Bring It On' movie?",
+      "Who were the producers of '{answer_1}'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1bf1c214-f8f5-4dc8-9208-b68f140b5237",
+    "question": "which date was stephen amell born?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was Stephen Amell born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was Stephen Amell born?\")",
+    "gold_hops": [
+      "When was Stephen Amell born?"
+    ],
+    "model_hops": [
+      "When was Stephen Amell born?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1c682a75-335c-4a83-a580-9f582a13c7ff",
+    "question": "what is the source of the cooling system for the almaraz nuclear power plant?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the source of the cooling system for the Almaraz Nuclear Power Plant?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the river used for cooling at the Almaraz Nuclear Power Plant?\")\nanswer_2: str = qa_model(\"Is the {answer_1} River the primary source of water for the cooling system at the Almaraz Nuclear Power Plant?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the source of the cooling system for the Almaraz Nuclear Power Plant?"
+    ],
+    "model_hops": [
+      "What is the name of the river used for cooling at the Almaraz Nuclear Power Plant?",
+      "Is the {answer_1} River the primary source of water for the cooling system at the Almaraz Nuclear Power Plant?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "1cd2723b-8eb5-4d20-8aed-adba56e120bf",
+    "question": "what's the number of nations that mount elbrus covers?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many nations does Mount Elbrus cover?\")",
+    "model_dsl": "answer_1: str = qa_model(\"On which countries is Mount Elbrus located?\")\nanswer_2: str = qa_model(\"How many countries does Mount Elbrus cover?\", answer_1=answer_1)",
+    "gold_hops": [
+      "How many nations does Mount Elbrus cover?"
+    ],
+    "model_hops": [
+      "On which countries is Mount Elbrus located?",
+      "How many countries does Mount Elbrus cover?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "1fea9e2c-e608-484d-afd9-70081dda04a3",
+    "question": "how many times has tom weiskopf won the masters tournament?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many times has Tom Weiskopf won the Masters Tournament?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who is Tom Weiskopf?\")\nanswer_2: str = qa_model(\"How many times has {answer_1} won the Masters Tournament?\", answer_1=answer_1)",
+    "gold_hops": [
+      "How many times has Tom Weiskopf won the Masters Tournament?"
+    ],
+    "model_hops": [
+      "Who is Tom Weiskopf?",
+      "How many times has {answer_1} won the Masters Tournament?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
+    "question": "who are the original bad boy pistons?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which NBA team was known as the 'Bad Boy Pistons'?\")\nanswer_2: str = qa_model(\"Who were the original players on the {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who were the key players on the Detroit Pistons team known as the 'Bad Boys'?\")",
+    "gold_hops": [
+      "Which NBA team was known as the 'Bad Boy Pistons'?",
+      "Who were the original players on the {answer_1}?"
+    ],
+    "model_hops": [
+      "Who were the key players on the Detroit Pistons team known as the 'Bad Boys'?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "220d39cd-8df6-4c96-a5a3-618f39df8552",
+    "question": "can you let me know the film that won the oscar for best documentary feature film in 2011",
+    "gold_dsl": "answer_1: str = qa_model(\"Which film won the Oscar for Best Documentary Feature Film in 2011?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What film won the Oscar for Best Documentary Feature Film in 2011?\")",
+    "gold_hops": [
+      "Which film won the Oscar for Best Documentary Feature Film in 2011?"
+    ],
+    "model_hops": [
+      "What film won the Oscar for Best Documentary Feature Film in 2011?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "22325aa4-d63c-4229-b81d-c8d9b07c507e",
+    "question": "what is the death date of edward hopper?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the death date of Edward Hopper?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the death date of Edward Hopper?\")",
+    "gold_hops": [
+      "What is the death date of Edward Hopper?"
+    ],
+    "model_hops": [
+      "What is the death date of Edward Hopper?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "238128ae-937c-423b-a88d-7d7ec8ddbab8",
+    "question": "who is younger, timothee chalamet or tom holland?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is Timothée Chalamet's date of birth?\")\nanswer_2: str = qa_model(\"What is Tom Holland's date of birth?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is Timothée Chalamet's birth year?\")\nanswer_2: str = qa_model(\"What is Tom Holland's birth year?\")\nanswer_3: str = qa_model(\"Who is younger between Timothée Chalamet and Tom Holland given their birth years {answer_1} and {answer_2} respectively?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is Timothée Chalamet's date of birth?",
+      "What is Tom Holland's date of birth?"
+    ],
+    "model_hops": [
+      "What is Timothée Chalamet's birth year?",
+      "What is Tom Holland's birth year?",
+      "Who is younger between Timothée Chalamet and Tom Holland given their birth years {answer_1} and {answer_2} respectively?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "24228b70-8cee-4744-b922-5e29b4c8ce0e",
+    "question": "what movie was recognized with the best animated feature film award at the oscars in 2020?",
+    "gold_dsl": "answer_1: str = qa_model(\"What movie won the Best Animated Feature Film award at the Oscars in 2020?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What movie won the Best Animated Feature Film award at the Oscars in 2020?\")",
+    "gold_hops": [
+      "What movie won the Best Animated Feature Film award at the Oscars in 2020?"
+    ],
+    "model_hops": [
+      "What movie won the Best Animated Feature Film award at the Oscars in 2020?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "24e31555-f0f6-42c9-8f39-e89478668179",
+    "question": "which film secured the best visual effects oscar in 2005?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which film won the Best Visual Effects Oscar in 2005?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which film won the Oscar for Best Visual Effects in 2005?\")",
+    "gold_hops": [
+      "Which film won the Best Visual Effects Oscar in 2005?"
+    ],
+    "model_hops": [
+      "Which film won the Oscar for Best Visual Effects in 2005?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2541585d-77b9-4af7-b5f2-521f452942be",
+    "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?\")\nanswer_2: str = qa_model(\"What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the full name of the film about the assassination of Jesse James by Robert Ford?\")\nanswer_2: str = qa_model(\"When did the film '{answer_1}' premiere in theaters?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?",
+      "What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?"
+    ],
+    "model_hops": [
+      "What is the full name of the film about the assassination of Jesse James by Robert Ford?",
+      "When did the film '{answer_1}' premiere in theaters?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "equivalent_final": 0
+  },
+  {
+    "id": "257685a6-8efb-4a97-bd1f-be49934f6775",
+    "question": "who won the world series in 2004?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who won the World Series in 2004?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who won the World Series in 2004?\")",
+    "gold_hops": [
+      "Who won the World Series in 2004?"
+    ],
+    "model_hops": [
+      "Who won the World Series in 2004?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2654d54a-202e-438f-afa8-44738ebe40ce",
+    "question": "does a rhino or a grizzly bear weigh more?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the average weight of a rhino?\")\nanswer_2: str = qa_model(\"What is the average weight of a grizzly bear?\")\nanswer_3: str = qa_model(\"Does {answer_1} or {answer_2} weigh more?\", answer_1=answer_1, answer_2=answer_2)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the average weight of a rhinoceros?\")\nanswer_2: str = qa_model(\"What is the average weight of a grizzly bear?\")\nanswer_3: str = qa_model(\"Is {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is the average weight of a rhino?",
+      "What is the average weight of a grizzly bear?",
+      "Does {answer_1} or {answer_2} weigh more?"
+    ],
+    "model_hops": [
+      "What is the average weight of a rhinoceros?",
+      "What is the average weight of a grizzly bear?",
+      "Is {answer_1} greater than {answer_2}?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 3,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 3
+    },
+    "matches": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "26c71ab4-7e91-4fca-9ee0-bf37112a60e0",
+    "question": "in 2022, which team emerged as the winner more often: denver nuggets or atlanta hawks?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many games did the Denver Nuggets win in 2022?\")\nanswer_2: str = qa_model(\"How many games did the Atlanta Hawks win in 2022?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many games did the Denver Nuggets win in the 2022 season?\")\nanswer_2: str = qa_model(\"How many games did the Atlanta Hawks win in the 2022 season?\")\nanswer_3: str = qa_model(\"Between the Denver Nuggets with {answer_1} wins and the Atlanta Hawks with {answer_2} wins, which team won more often in 2022?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "How many games did the Denver Nuggets win in 2022?",
+      "How many games did the Atlanta Hawks win in 2022?"
+    ],
+    "model_hops": [
+      "How many games did the Denver Nuggets win in the 2022 season?",
+      "How many games did the Atlanta Hawks win in the 2022 season?",
+      "Between the Denver Nuggets with {answer_1} wins and the Atlanta Hawks with {answer_2} wins, which team won more often in 2022?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "26f0bdf5-b188-4d90-a3bc-5f823a659d22",
+    "question": "when did the movie \"blade runner\" take place?",
+    "gold_dsl": "answer_1: str = qa_model(\"When does the movie 'Blade Runner' take place?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When did the movie 'Blade Runner' take place?\")",
+    "gold_hops": [
+      "When does the movie 'Blade Runner' take place?"
+    ],
+    "model_hops": [
+      "When did the movie 'Blade Runner' take place?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2779366c-0c2c-4a62-aac7-e81670aea69c",
+    "question": "which type of cheese is higher in calcium content, cheddar or mozzarella?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the calcium content of cheddar cheese?\")\nanswer_2: str = qa_model(\"What is the calcium content of mozzarella cheese?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the calcium content per serving of cheddar cheese?\")\nanswer_2: str = qa_model(\"What is the calcium content per serving of mozzarella cheese?\")\nanswer_3: str = qa_model(\"Is the calcium content of cheddar cheese higher than that of mozzarella cheese?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is the calcium content of cheddar cheese?",
+      "What is the calcium content of mozzarella cheese?"
+    ],
+    "model_hops": [
+      "What is the calcium content per serving of cheddar cheese?",
+      "What is the calcium content per serving of mozzarella cheese?",
+      "Is the calcium content of cheddar cheese higher than that of mozzarella cheese?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "27f1b064-d2b5-40dd-a8d0-cb868e137868",
+    "question": "what did brian may play in queen?",
+    "gold_dsl": "answer_1: str = qa_model(\"What instrument did Brian May play in the band Queen?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What instrument did Brian May play in the band Queen?\")",
+    "gold_hops": [
+      "What instrument did Brian May play in the band Queen?"
+    ],
+    "model_hops": [
+      "What instrument did Brian May play in the band Queen?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2a233422-8f6c-4f97-8509-ccc71afb3794",
+    "question": "how old was leonardo dicaprio when he won best actor award?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Leonardo DiCaprio win the Best Actor award?\")\nanswer_2: str = qa_model(\"How old was Leonardo DiCaprio on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"When did Leonardo DiCaprio win his Best Actor Oscar?\")\nanswer_2: str = qa_model(\"What year was Leonardo DiCaprio born?\")\nanswer_3: str = qa_model(\"How old was Leonardo DiCaprio in {answer_1} if he was born in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "When did Leonardo DiCaprio win the Best Actor award?",
+      "How old was Leonardo DiCaprio on {answer_1}?"
+    ],
+    "model_hops": [
+      "When did Leonardo DiCaprio win his Best Actor Oscar?",
+      "What year was Leonardo DiCaprio born?",
+      "How old was Leonardo DiCaprio in {answer_1} if he was born in {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "2bd45683-a9a4-43fc-b437-d7b452d30822",
+    "question": "who has been in the movie industry the longest, nicole kidman or meryl streep?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Nicole Kidman begin her acting career?\")\nanswer_2: str = qa_model(\"When did Meryl Streep begin her acting career?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When did Nicole Kidman start her acting career?\")\nanswer_2: str = qa_model(\"When did Meryl Streep start her acting career?\")\nanswer_3: str = qa_model(\"Between Nicole Kidman and Meryl Streep, whose acting career started earlier, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "When did Nicole Kidman begin her acting career?",
+      "When did Meryl Streep begin her acting career?"
+    ],
+    "model_hops": [
+      "When did Nicole Kidman start her acting career?",
+      "When did Meryl Streep start her acting career?",
+      "Between Nicole Kidman and Meryl Streep, whose acting career started earlier, {answer_1} or {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "2c7b26b8-0963-4a62-8543-5b51eeb15a16",
+    "question": "what are the names of all the movies in the austin powers franchise?",
+    "gold_dsl": "answer_1: str = qa_model(\"What are the names of all the movies in the Austin Powers franchise?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the list of movies in the Austin Powers franchise?\")",
+    "gold_hops": [
+      "What are the names of all the movies in the Austin Powers franchise?"
+    ],
+    "model_hops": [
+      "What is the list of movies in the Austin Powers franchise?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
+    "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was CJ Stroud's rookie season?\")\nanswer_2: str = qa_model(\"What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who is CJ Stroud?\")\nanswer_2: str = qa_model(\"What team did {answer_1} play for in his rookie season?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was CJ Stroud's touchdown-to-interception ratio in his rookie season with the {answer_2}?\", answer_2=answer_2)",
+    "gold_hops": [
+      "When was CJ Stroud's rookie season?",
+      "What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?"
+    ],
+    "model_hops": [
+      "Who is CJ Stroud?",
+      "What team did {answer_1} play for in his rookie season?",
+      "What was CJ Stroud's touchdown-to-interception ratio in his rookie season with the {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.3333333333333333,
+    "recall": 0.5,
+    "f1": 0.4,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2d8bdc48-5286-4e13-aac5-2aeb0f089d12",
+    "question": "for the god makers ii, what was the original language used?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the original language of 'The God Makers II'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the full name of the documentary series 'The God Makers II'?\")\nanswer_2: str = qa_model(\"What was the original language used in '{answer_1}'?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was the original language of 'The God Makers II'?"
+    ],
+    "model_hops": [
+      "What is the full name of the documentary series 'The God Makers II'?",
+      "What was the original language used in '{answer_1}'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "2ea9f35a-7038-49b6-8c36-019720f40879",
+    "question": "can you list the movies that tom hanks has academy awards nominations as a leading role?",
+    "gold_dsl": "answer_1: str = qa_model(\"What movies did Tom Hanks receive Academy Award nominations for Best Actor?\")",
+    "model_dsl": "answer_1: str = qa_model(\"List the movies for which Tom Hanks received Academy Award nominations for Best Actor.\")",
+    "gold_hops": [
+      "What movies did Tom Hanks receive Academy Award nominations for Best Actor?"
+    ],
+    "model_hops": [
+      "List the movies for which Tom Hanks received Academy Award nominations for Best Actor."
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
+    "question": "how many actors were in the first matrix movie?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the title of the first Matrix movie?\")\nanswer_2: str = qa_model(\"How many actors were in '{answer_1}'?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the first Matrix movie?\")\nanswer_2: str = qa_model(\"How many actors were in '{answer_1}'?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the title of the first Matrix movie?",
+      "How many actors were in '{answer_1}'?"
+    ],
+    "model_hops": [
+      "What is the name of the first Matrix movie?",
+      "How many actors were in '{answer_1}'?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "2f324569-fe78-4923-97e4-4a9d7ce7abb9",
+    "question": "who is older, leonardo dicaprio or brad pitt?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was Leonardo DiCaprio born?\")\nanswer_2: str = qa_model(\"When was Brad Pitt born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is Leonardo DiCaprio's birth year?\")\nanswer_2: str = qa_model(\"What is Brad Pitt's birth year?\")\nanswer_3: str = qa_model(\"Is {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "When was Leonardo DiCaprio born?",
+      "When was Brad Pitt born?"
+    ],
+    "model_hops": [
+      "What is Leonardo DiCaprio's birth year?",
+      "What is Brad Pitt's birth year?",
+      "Is {answer_1} earlier than {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "3088c90a-3129-4f4a-9210-de714fbb6405",
+    "question": "which cars movie had the higher box office gross worldwide, the first or the second?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the worldwide box office gross of the movie 'Cars'?\")\nanswer_2: str = qa_model(\"What is the worldwide box office gross of the movie 'Cars 2'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the worldwide box office gross of Cars (2006)?\")\nanswer_2: str = qa_model(\"What is the worldwide box office gross of Cars 2 (2011)?\")\nanswer_3: str = qa_model(\"Which number has a higher value, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is the worldwide box office gross of the movie 'Cars'?",
+      "What is the worldwide box office gross of the movie 'Cars 2'?"
+    ],
+    "model_hops": [
+      "What is the worldwide box office gross of Cars (2006)?",
+      "What is the worldwide box office gross of Cars 2 (2011)?",
+      "Which number has a higher value, {answer_1} or {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
+    "question": "on which date did sgml distribute dividends the first time",
+    "gold_dsl": "answer_1: str = qa_model(\"What company does the ticker symbol 'SGML' refer to?\")\nanswer_2: str = qa_model(\"On which date did {answer_1} first distribute dividends?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"When did SGML first distribute dividends?\")",
+    "gold_hops": [
+      "What company does the ticker symbol 'SGML' refer to?",
+      "On which date did {answer_1} first distribute dividends?"
+    ],
+    "model_hops": [
+      "When did SGML first distribute dividends?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "3232aa24-337a-49b8-9319-c7cfa6cda344",
+    "question": "what was the total value of all initial public offerings in the americas for the materials sector in 2022?",
+    "gold_dsl": "answer_1: str = qa_model(\"List the initial public offerings in the materials sector in the Americas in 2022, including their offering values.\")",
+    "model_dsl": "answer_1: str = qa_model(\"What were the initial public offerings (IPOs) in the Americas for the Materials sector in 2022?\")\nanswer_2: str = qa_model(\"What was the total value of all IPOs listed in {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "List the initial public offerings in the materials sector in the Americas in 2022, including their offering values."
+    ],
+    "model_hops": [
+      "What were the initial public offerings (IPOs) in the Americas for the Materials sector in 2022?",
+      "What was the total value of all IPOs listed in {answer_1}?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
+    "question": "what score did elle get on the asat test in legally blonde?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who is the main character in the movie 'Legally Blonde'?\")\nanswer_2: str = qa_model(\"What score did {answer_1} get on the ASAT test in 'Legally Blonde'?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the standardized test Elle took in Legally Blonde?\")\nanswer_2: str = qa_model(\"What score did Elle get on the {answer_1} test in Legally Blonde?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who is the main character in the movie 'Legally Blonde'?",
+      "What score did {answer_1} get on the ASAT test in 'Legally Blonde'?"
+    ],
+    "model_hops": [
+      "What is the name of the standardized test Elle took in Legally Blonde?",
+      "What score did Elle get on the {answer_1} test in Legally Blonde?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "equivalent_final": 1
+  },
+  {
+    "id": "395d7562-c642-47a8-9072-1b1700c97ec0",
+    "question": "when did dolly parton's song, blown away, come out?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Dolly Parton's song 'Blown Away' come out?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was Dolly Parton's song 'Blown Away' released?\")",
+    "gold_hops": [
+      "When did Dolly Parton's song 'Blown Away' come out?"
+    ],
+    "model_hops": [
+      "When was Dolly Parton's song 'Blown Away' released?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "39760271-e915-4724-9c04-2dac182365dd",
+    "question": "what kind of tigers are extinct?",
+    "gold_dsl": "answer_1: str = qa_model(\"What kinds of tigers are extinct?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Which species of tigers are currently listed as extinct?\")",
+    "gold_hops": [
+      "What kinds of tigers are extinct?"
+    ],
+    "model_hops": [
+      "Which species of tigers are currently listed as extinct?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "39851c5f-c4ff-43a5-b597-eaa0084e4513",
+    "question": "what is the name of the show where danny mcbride plays kenny powers?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the name of the show where Danny McBride plays Kenny Powers?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the TV show where Danny McBride plays Kenny Powers?\")",
+    "gold_hops": [
+      "What is the name of the show where Danny McBride plays Kenny Powers?"
+    ],
+    "model_hops": [
+      "What is the name of the TV show where Danny McBride plays Kenny Powers?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "3a1c6d89-b757-4039-9a16-ff767d5ebb3d",
+    "question": "how many grammys did beyoncé win at the 52nd annual grammy awards?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many Grammys did Beyoncé win at the 52nd Annual Grammy Awards?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many Grammy Awards did Beyoncé win at the 52nd Annual Grammy Awards?\")",
+    "gold_hops": [
+      "How many Grammys did Beyoncé win at the 52nd Annual Grammy Awards?"
+    ],
+    "model_hops": [
+      "How many Grammy Awards did Beyoncé win at the 52nd Annual Grammy Awards?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "3d864252-76b2-4a8a-8bbe-9a6cdcdb8ce7",
+    "question": "which team did boston celtics take on in their matchup on 2023-05-29?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which team did the Boston Celtics play against on 2023-05-29?\")",
+    "model_dsl": "answer_1: str = qa_model(\"On what date did the Boston Celtics play a game against another team in 2023?\")\nanswer_2: str = qa_model(\"Who did the Boston Celtics play against on {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Which team did the Boston Celtics play against on 2023-05-29?"
+    ],
+    "model_hops": [
+      "On what date did the Boston Celtics play a game against another team in 2023?",
+      "Who did the Boston Celtics play against on {answer_1}?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "3e98d0db-69aa-49db-a187-884f178fb53a",
+    "question": "who are the original band members of pink floyd?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who were the original band members of Pink Floyd?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who were the original members of Pink Floyd?\")",
+    "gold_hops": [
+      "Who were the original band members of Pink Floyd?"
+    ],
+    "model_hops": [
+      "Who were the original members of Pink Floyd?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "3f95b7ca-b18c-4e5a-abae-a6ac3aec43f4",
+    "question": "when did nightbreed first become available for public viewing?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was the film 'Nightbreed' first released to the public?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was the horror film 'Nightbreed' first released to the public?\")",
+    "gold_hops": [
+      "When was the film 'Nightbreed' first released to the public?"
+    ],
+    "model_hops": [
+      "When was the horror film 'Nightbreed' first released to the public?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "3ff48ac7-5b59-4f17-9c42-44a91f4bf04b",
+    "question": "is memory management in rust (programming language) handled through garbage collection?",
+    "gold_dsl": "answer_1: str = qa_model(\"Is memory management in Rust handled through garbage collection?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Is Rust a programming language that uses garbage collection for memory management?\")",
+    "gold_hops": [
+      "Is memory management in Rust handled through garbage collection?"
+    ],
+    "model_hops": [
+      "Is Rust a programming language that uses garbage collection for memory management?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "40da23a9-d45d-4afa-b5d3-8da790da9d40",
+    "question": "who won the super bowl in 2019?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who won the Super Bowl in 2019?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who won the Super Bowl in 2019?\")",
+    "gold_hops": [
+      "Who won the Super Bowl in 2019?"
+    ],
+    "model_hops": [
+      "Who won the Super Bowl in 2019?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "42163b55-9bf6-4412-a3b5-bc36be43776c",
+    "question": "during the 2022-12 season, did  chicago bulls score more total points in games than milwaukee bucks?",
+    "gold_dsl": "answer_1: str = qa_model(\"What were the total points scored by the Chicago Bulls in the 2022-2023 NBA season?\")\nanswer_2: str = qa_model(\"What were the total points scored by the Milwaukee Bucks in the 2022-2023 NBA season?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What were the total points scored by Chicago Bulls in all games during the 2022-23 NBA season?\")\nanswer_2: str = qa_model(\"What were the total points scored by Milwaukee Bucks in all games during the 2022-23 NBA season?\")\nanswer_3: str = qa_model(\"Was the total points scored by Chicago Bulls ({answer_1}) greater than the total points scored by Milwaukee Bucks ({answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What were the total points scored by the Chicago Bulls in the 2022-2023 NBA season?",
+      "What were the total points scored by the Milwaukee Bucks in the 2022-2023 NBA season?"
+    ],
+    "model_hops": [
+      "What were the total points scored by Chicago Bulls in all games during the 2022-23 NBA season?",
+      "What were the total points scored by Milwaukee Bucks in all games during the 2022-23 NBA season?",
+      "Was the total points scored by Chicago Bulls ({answer_1}) greater than the total points scored by Milwaukee Bucks ({answer_2})?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "45037240-6762-488e-ae34-ebc58ed70a27",
+    "question": "in what movie did kelly gallant first start their acting career?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was Kelly Gallant's first movie?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who is Kelly Gallant?\")\nanswer_2: str = qa_model(\"What was the first movie in which {answer_1} appeared?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was Kelly Gallant's first movie?"
+    ],
+    "model_hops": [
+      "Who is Kelly Gallant?",
+      "What was the first movie in which {answer_1} appeared?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "45f2ad9e-aca7-41a6-b40f-b164a6489eb7",
+    "question": "is the business end: violence in cinema the name that this movie was initially released under?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the initial release name of the movie 'The Business End: Violence in Cinema'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the original release title of the movie 'The Business End: Violence in Cinema'?\")",
+    "gold_hops": [
+      "What was the initial release name of the movie 'The Business End: Violence in Cinema'?"
+    ],
+    "model_hops": [
+      "What is the original release title of the movie 'The Business End: Violence in Cinema'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "460aa570-f775-4b81-82c4-227c5db3c7f4",
+    "question": "what was the premiere date of freddy vs. jason vs. ash?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the premiere date of the film 'Freddy vs. Jason vs. Ash'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Is there a movie called 'Freddy vs. Jason vs. Ash'?\")\nanswer_2: str = qa_model(\"If so, what is the actual title of this movie?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the premiere date of the movie '{answer_2}'?\", answer_2=answer_2)",
+    "gold_hops": [
+      "What was the premiere date of the film 'Freddy vs. Jason vs. Ash'?"
+    ],
+    "model_hops": [
+      "Is there a movie called 'Freddy vs. Jason vs. Ash'?",
+      "If so, what is the actual title of this movie?",
+      "What was the premiere date of the movie '{answer_2}'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 3,
+    "hop_ratio": 3.0,
+    "hop_diff": 2,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "463d8fb9-dfe6-4ff8-9366-0dbd62554a16",
+    "question": "when was a special evening with elton john released for public access?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was 'A Special Evening with Elton John' released for public access?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the Elton John concert special?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released for public access?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When was 'A Special Evening with Elton John' released for public access?"
+    ],
+    "model_hops": [
+      "What is the name of the Elton John concert special?",
+      "When was '{answer_1}' released for public access?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "46dbf594-1883-4460-92ce-fbac8f8a5829",
+    "question": "when did pwfl first issue dividends to its shareholders?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did PWFL first issue dividends to its shareholders?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When did PWFL start issuing dividends to its shareholders?\")",
+    "gold_hops": [
+      "When did PWFL first issue dividends to its shareholders?"
+    ],
+    "model_hops": [
+      "When did PWFL start issuing dividends to its shareholders?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "47e21593-fc33-4224-b551-381153e75efd",
+    "question": "can you tell me the date that tom tykwer was born?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was Tom Tykwer born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was Tom Tykwer born?\")",
+    "gold_hops": [
+      "When was Tom Tykwer born?"
+    ],
+    "model_hops": [
+      "When was Tom Tykwer born?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
+    "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
+    "gold_dsl": "answer_1: str = qa_model(\"What NBA game did Hakeem Olajuwon play on 2000-11-09?\")\nanswer_2: str = qa_model(\"How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What was Hakeem Olajuwon's total score from jump shots in the NBA game on November 9, 2000?\")",
+    "gold_hops": [
+      "What NBA game did Hakeem Olajuwon play on 2000-11-09?",
+      "How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?"
+    ],
+    "model_hops": [
+      "What was Hakeem Olajuwon's total score from jump shots in the NBA game on November 9, 2000?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
+    "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many songs by The Beatles were recorded at Abbey Road Studios?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many songs did The Beatles record at Abbey Road Studios?\")",
+    "gold_hops": [
+      "How many songs by The Beatles were recorded at Abbey Road Studios?"
+    ],
+    "model_hops": [
+      "How many songs did The Beatles record at Abbey Road Studios?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4ae2cce0-de1c-49c4-b929-4952a02a260c",
+    "question": "what age did abraham lincoln begin his presidency?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Abraham Lincoln begin his presidency?\")\nanswer_2: str = qa_model(\"How old was Abraham Lincoln on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"When did Abraham Lincoln become president?\")\nanswer_2: str = qa_model(\"What was Abraham Lincoln's age when he became president?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When did Abraham Lincoln begin his presidency?",
+      "How old was Abraham Lincoln on {answer_1}?"
+    ],
+    "model_hops": [
+      "When did Abraham Lincoln become president?",
+      "What was Abraham Lincoln's age when he became president?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4afd82c6-af57-41b2-9848-f0ec9479efd5",
+    "question": "can you tell me what the lodger title was originally?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the original title of 'The Lodger'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the original title of 'The Lodger'?\")",
+    "gold_hops": [
+      "What was the original title of 'The Lodger'?"
+    ],
+    "model_hops": [
+      "What is the original title of 'The Lodger'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4b502503-d14a-4440-9e4c-79c749bf1a18",
+    "question": "how many games did new york knicks win in the 2021 season?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many games did the New York Knicks win in the 2021 NBA season?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many games did the New York Knicks win in the 2021 NBA season?\")",
+    "gold_hops": [
+      "How many games did the New York Knicks win in the 2021 NBA season?"
+    ],
+    "model_hops": [
+      "How many games did the New York Knicks win in the 2021 NBA season?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4c388032-fc74-44c9-8876-ee54bdd2b5b8",
+    "question": "how old was muhammad ali when he first started swimming?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Muhammad Ali first start swimming?\")\nanswer_2: str = qa_model(\"When was Muhammad Ali born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Did Muhammad Ali start swimming at any point in his life?\")\nanswer_2: str = qa_model(\"If so, how old was Muhammad Ali when he first started swimming?\", answer_1=answer_1)",
+    "gold_hops": [
+      "When did Muhammad Ali first start swimming?",
+      "When was Muhammad Ali born?"
+    ],
+    "model_hops": [
+      "Did Muhammad Ali start swimming at any point in his life?",
+      "If so, how old was Muhammad Ali when he first started swimming?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4c44f215-5991-401f-98d1-b9bcaaa5e091",
+    "question": "when was liam kyle sullivan born?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was Liam Kyle Sullivan born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When was Liam Kyle Sullivan born?\")",
+    "gold_hops": [
+      "When was Liam Kyle Sullivan born?"
+    ],
+    "model_hops": [
+      "When was Liam Kyle Sullivan born?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4d59e9dc-3b8c-487b-aa45-f61f5505ee9e",
+    "question": "which movie was created first, a walk to remember or the notebook?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was the movie 'A Walk to Remember' released?\")\nanswer_2: str = qa_model(\"When was the movie 'The Notebook' released?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model_dsl": "answer_1: str = qa_model(\"When was the movie 'A Walk to Remember' released?\")\nanswer_2: str = qa_model(\"When was the movie 'The Notebook' released?\")\nanswer_3: str = qa_model(\"Which movie was released earlier, 'A Walk to Remember' ({answer_1}) or 'The Notebook' ({answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "When was the movie 'A Walk to Remember' released?",
+      "When was the movie 'The Notebook' released?",
+      "Which of these dates came first: {answer_1} or {answer_2}?"
+    ],
+    "model_hops": [
+      "When was the movie 'A Walk to Remember' released?",
+      "When was the movie 'The Notebook' released?",
+      "Which movie was released earlier, 'A Walk to Remember' ({answer_1}) or 'The Notebook' ({answer_2})?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 3,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 3\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 3
+    },
+    "matches": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
+    "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who directed the movie 'Kim Possible: A Sitch in Time'?\")\nanswer_2: str = qa_model(\"Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the director of 'Kim Possible: A Sitch in Time'?\")\nanswer_2: str = qa_model(\"Was '{answer_1}' the director of 'Kim Possible: A Sitch in Time' in 2015?\", answer_1=answer_1)",
+    "gold_hops": [
+      "Who directed the movie 'Kim Possible: A Sitch in Time'?",
+      "Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?"
+    ],
+    "model_hops": [
+      "What is the name of the director of 'Kim Possible: A Sitch in Time'?",
+      "Was '{answer_1}' the director of 'Kim Possible: A Sitch in Time' in 2015?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4df24305-ca3a-4f34-b551-11d7efec60fe",
+    "question": "at first, when the clapper was released what was its original language?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is 'The Clapper'?\")\nanswer_2: str = qa_model(\"What was the original language of '{answer_1}'?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"When was the Clapper product first released?\")\nanswer_2: str = qa_model(\"What was the original language used in the marketing materials for the Clapper when it was first released in {answer_1}?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is 'The Clapper'?",
+      "What was the original language of '{answer_1}'?"
+    ],
+    "model_hops": [
+      "When was the Clapper product first released?",
+      "What was the original language used in the marketing materials for the Clapper when it was first released in {answer_1}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "4f4e80dc-ce30-4113-856b-1c5df4bedbdf",
+    "question": "what is the title that daniel isn't real had originally?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the original title of the film 'Daniel Isn't Real'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What was the original title of the movie 'Daniel Isn't Real'?\")",
+    "gold_hops": [
+      "What was the original title of the film 'Daniel Isn't Real'?"
+    ],
+    "model_hops": [
+      "What was the original title of the movie 'Daniel Isn't Real'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "4f79acf6-c0da-4e17-86a5-740e8ce8693e",
+    "question": "what are the names of kris jenner's children?",
+    "gold_dsl": "answer_1: str = qa_model(\"What are the names of Kris Jenner's children?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who are Kris Jenner's children?\")",
+    "gold_hops": [
+      "What are the names of Kris Jenner's children?"
+    ],
+    "model_hops": [
+      "Who are Kris Jenner's children?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "508a207a-f44d-4d4d-b875-4615878d250d",
+    "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
+    "gold_dsl": "answer_1: str = qa_model(\"What were Michael Ruffin's statistics for the game played on 2000-11-11?\")\nanswer_2: str = qa_model(\"How many free throw points did Michael Ruffin score based on {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What team did Michael Ruffin play for during the 2000 season?\")\nanswer_2: str = qa_model(\"What was the opponent of {answer_1} on November 11, 2000?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many free throw points did Michael Ruffin score in the game between {answer_1} and {answer_2} on November 11, 2000?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What were Michael Ruffin's statistics for the game played on 2000-11-11?",
+      "How many free throw points did Michael Ruffin score based on {answer_1}?"
+    ],
+    "model_hops": [
+      "What team did Michael Ruffin play for during the 2000 season?",
+      "What was the opponent of {answer_1} on November 11, 2000?",
+      "How many free throw points did Michael Ruffin score in the game between {answer_1} and {answer_2} on November 11, 2000?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "5154cd2b-bc9f-474e-8a91-c3212bd0e6df",
+    "question": "which female boxers have retired undefeated with at least 20 wins?",
+    "gold_dsl": "answer_1: str = qa_model(\"Which female boxers retired undefeated?\")\nanswer_2: str = qa_model(\"From the boxers listed in {answer_1}, which ones have at least 20 wins?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"List female boxers who have retired undefeated.\")\nanswer_2: str = qa_model(\"From the list of {answer_1}, filter those with at least 20 wins.\", answer_1=answer_1)",
+    "gold_hops": [
+      "Which female boxers retired undefeated?",
+      "From the boxers listed in {answer_1}, which ones have at least 20 wins?"
+    ],
+    "model_hops": [
+      "List female boxers who have retired undefeated.",
+      "From the list of {answer_1}, filter those with at least 20 wins."
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "519ed4a8-6930-4919-8304-b80b334e698b",
+    "question": "on which date was mavis staples born?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was Mavis Staples born?\")",
+    "model_dsl": "answer_1: str = qa_model(\"On what date was Mavis Staples born?\")",
+    "gold_hops": [
+      "When was Mavis Staples born?"
+    ],
+    "model_hops": [
+      "On what date was Mavis Staples born?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "5268e83b-ba85-44a3-b8eb-f3a494ed053f",
+    "question": "which hotel chain is paris hilton associated with?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the family name of Paris Hilton?\")\nanswer_2: str = qa_model(\"Which hotel chain is associated with the {answer_1} family?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What hotel chain is Paris Hilton associated with?\")",
+    "gold_hops": [
+      "What is the family name of Paris Hilton?",
+      "Which hotel chain is associated with the {answer_1} family?"
+    ],
+    "model_hops": [
+      "What hotel chain is Paris Hilton associated with?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "526dc363-0164-44ae-b807-9c849e561aaf",
+    "question": "what kind of meat do koalas eat?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the diet classification of a koala?\")\nanswer_2: str = qa_model(\"What kind of meat do {answer_1}s eat?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the diet of koalas?\")",
+    "gold_hops": [
+      "What is the diet classification of a koala?",
+      "What kind of meat do {answer_1}s eat?"
+    ],
+    "model_hops": [
+      "What is the diet of koalas?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 1,
+    "hop_ratio": 0.5,
+    "hop_diff": -1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "546101ec-c5fb-4d61-b242-c47894e669f7",
+    "question": "what is an roi?",
+    "gold_dsl": "answer_1: str = qa_model(\"What does ROI stand for and what is its definition?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the definition of ROI in business terms?\")",
+    "gold_hops": [
+      "What does ROI stand for and what is its definition?"
+    ],
+    "model_hops": [
+      "What is the definition of ROI in business terms?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
+    "question": "how long is the longest river in alabama?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the longest river in Alabama?\")\nanswer_2: str = qa_model(\"How long is {answer_1}?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the longest river in Alabama?\")\nanswer_2: str = qa_model(\"How long is the {answer_1} river?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the longest river in Alabama?",
+      "How long is {answer_1}?"
+    ],
+    "model_hops": [
+      "What is the name of the longest river in Alabama?",
+      "How long is the {answer_1} river?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "56748ddf-0440-4aa8-bae4-9ce38114f4f1",
+    "question": "which film is longer, knocked up or superbad?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the running time of the film 'Knocked Up'?\")\nanswer_2: str = qa_model(\"What is the running time of the film 'Superbad'?\")\nanswer_3: str = qa_model(\"Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the runtime of the film 'Knocked Up'?\")\nanswer_2: str = qa_model(\"What is the runtime of the film 'Superbad'?\")\nanswer_3: str = qa_model(\"Is the runtime of 'Knocked Up' ({answer_1}) greater than the runtime of 'Superbad' ({answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "What is the running time of the film 'Knocked Up'?",
+      "What is the running time of the film 'Superbad'?",
+      "Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?"
+    ],
+    "model_hops": [
+      "What is the runtime of the film 'Knocked Up'?",
+      "What is the runtime of the film 'Superbad'?",
+      "Is the runtime of 'Knocked Up' ({answer_1}) greater than the runtime of 'Superbad' ({answer_2})?"
+    ],
+    "gold_hop_count": 3,
+    "model_hop_count": 3,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "56c7d756-2d72-48bd-9574-9dea576d78e1",
+    "question": "what's the name of the actress who played the role of the girl character in the movie \"the matrix\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who is the main female character in the movie 'The Matrix'?\")\nanswer_2: str = qa_model(\"Who played {answer_1} in the movie 'The Matrix'?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"Who played the female lead角色 in the movie 'The Matrix'?\") \n\nNote: The word \"角色\" means \"role\" in Chinese. It seems there might be an encoding issue with your input. If you meant to ask about the English language version, it should read:\n```python\nanswer_1: str = qa_model(\"Who played the female lead role in the movie 'The Matrix'?\")\n```",
+    "gold_hops": [
+      "Who is the main female character in the movie 'The Matrix'?",
+      "Who played {answer_1} in the movie 'The Matrix'?"
+    ],
+    "model_hops": [
+      "Who played the female lead角色 in the movie 'The Matrix'?",
+      "Who played the female lead role in the movie 'The Matrix'?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 0.5,
+    "f1": 0.5,
+    "equivalent_final": 1
+  },
+  {
+    "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
+    "question": "what was the overall score of dallas mavericks during 2022-01?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was the win-loss record of the Dallas Mavericks in January 2022?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What were the Dallas Mavericks' games and scores during January 2022?\")\nanswer_2: str = qa_model(\"What was the overall score of the Dallas Mavericks during January 2022?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was the win-loss record of the Dallas Mavericks in January 2022?"
+    ],
+    "model_hops": [
+      "What were the Dallas Mavericks' games and scores during January 2022?",
+      "What was the overall score of the Dallas Mavericks during January 2022?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6666666666666666,
+    "equivalent_final": 0
+  },
+  {
+    "id": "586c731c-0d6b-480c-b0f5-2646d25616f9",
+    "question": "in what movie did ophelia lovibond first start their acting career?",
+    "gold_dsl": "answer_1: str = qa_model(\"What was Ophelia Lovibond's first movie?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What was Ophelia Lovibond's first acting role?\")\nanswer_2: str = qa_model(\"In which movie did {answer_1} appear?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What was Ophelia Lovibond's first movie?"
+    ],
+    "model_hops": [
+      "What was Ophelia Lovibond's first acting role?",
+      "In which movie did {answer_1} appear?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 2,
+    "hop_ratio": 2.0,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "589a531e-6644-4715-98a1-c148ddc5f07f",
+    "question": "in 2022, which basketball team had more overall victories, san antonio spurs or minnesota timberwolves?",
+    "gold_dsl": "answer_1: str = qa_model(\"How many overall victories did the San Antonio Spurs have in 2022?\")\nanswer_2: str = qa_model(\"How many overall victories did the Minnesota Timberwolves have in 2022?\")",
+    "model_dsl": "answer_1: str = qa_model(\"How many total wins did the San Antonio Spurs have in the 2022 season?\")\nanswer_2: str = qa_model(\"How many total wins did the Minnesota Timberwolves have in the 2022 season?\")\nanswer_3: str = qa_model(\"Between the San Antonio Spurs with {answer_1} wins and the Minnesota Timberwolves with {answer_2} wins, which team had more victories in 2022?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "How many overall victories did the San Antonio Spurs have in 2022?",
+      "How many overall victories did the Minnesota Timberwolves have in 2022?"
+    ],
+    "model_hops": [
+      "How many total wins did the San Antonio Spurs have in the 2022 season?",
+      "How many total wins did the Minnesota Timberwolves have in the 2022 season?",
+      "Between the San Antonio Spurs with {answer_1} wins and the Minnesota Timberwolves with {answer_2} wins, which team had more victories in 2022?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 1
+  },
+  {
+    "id": "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de",
+    "question": "was jen halley involved in the production of any movies that were released between 2001 and 2013?",
+    "gold_dsl": "answer_1: str = qa_model(\"What movies was Jen Halley involved in the production of, including their release years?\")\nanswer_2: str = qa_model(\"Were any of the movies listed in '{answer_1}' released between 2001 and 2013?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"List all movies Jen Halley has been involved in.\")\nanswer_2: str = qa_model(\"From the list {answer_1}, filter out the movies released between 2001 and 2013.\", answer_1=answer_1)",
+    "gold_hops": [
+      "What movies was Jen Halley involved in the production of, including their release years?",
+      "Were any of the movies listed in '{answer_1}' released between 2001 and 2013?"
+    ],
+    "model_hops": [
+      "List all movies Jen Halley has been involved in.",
+      "From the list {answer_1}, filter out the movies released between 2001 and 2013."
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 0
+    },
+    "matches": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "equivalent_final": 0
+  },
+  {
+    "id": "5a222059-4832-463e-97fb-c3585bb0f41d",
+    "question": "what's the name of the actor who played the role of harvey specter in the tv show \"suits\"?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who played Harvey Specter in the TV show 'Suits'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who played Harvey Specter in the TV show 'Suits'?\")",
+    "gold_hops": [
+      "Who played Harvey Specter in the TV show 'Suits'?"
+    ],
+    "model_hops": [
+      "Who played Harvey Specter in the TV show 'Suits'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "5a369ef1-ed17-403e-a7c1-0b3dacc404c1",
+    "question": "who was the director for great moments in aviation?",
+    "gold_dsl": "answer_1: str = qa_model(\"Who was the director for 'Great Moments in Aviation'?\")",
+    "model_dsl": "answer_1: str = qa_model(\"Who directed the documentary series 'Great Moments in Aviation'?\")",
+    "gold_hops": [
+      "Who was the director for 'Great Moments in Aviation'?"
+    ],
+    "model_hops": [
+      "Who directed the documentary series 'Great Moments in Aviation'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "5b960aa4-51dc-46e9-8dea-d845f2d169bf",
+    "question": "which artist has been performing for longer, shakira or machine gun kelly?",
+    "gold_dsl": "answer_1: str = qa_model(\"When did Shakira begin her music career?\")\nanswer_2: str = qa_model(\"When did Machine Gun Kelly begin his music career?\")",
+    "model_dsl": "answer_1: str = qa_model(\"When did Shakira start her music career?\")\nanswer_2: str = qa_model(\"When did Machine Gun Kelly start his music career?\")\nanswer_3: str = qa_model(\"Which date is earlier, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "gold_hops": [
+      "When did Shakira begin her music career?",
+      "When did Machine Gun Kelly begin his music career?"
+    ],
+    "model_hops": [
+      "When did Shakira start her music career?",
+      "When did Machine Gun Kelly start his music career?",
+      "Which date is earlier, {answer_1} or {answer_2}?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 3,
+    "hop_ratio": 1.5,
+    "hop_diff": 1,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 0,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 0.6666666666666666,
+    "recall": 1.0,
+    "f1": 0.8,
+    "equivalent_final": 0
+  },
+  {
+    "id": "5cc81cef-c6b0-4276-9406-2bfb2bda992a",
+    "question": "on what date was death race: inferno initially released?",
+    "gold_dsl": "answer_1: str = qa_model(\"When was 'Death Race: Inferno' initially released?\")",
+    "model_dsl": "answer_1: str = qa_model(\"What is the initial release date of the movie 'Death Race: Inferno'?\")",
+    "gold_hops": [
+      "When was 'Death Race: Inferno' initially released?"
+    ],
+    "model_hops": [
+      "What is the initial release date of the movie 'Death Race: Inferno'?"
+    ],
+    "gold_hop_count": 1,
+    "model_hop_count": 1,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 1
+    },
+    "matches": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  },
+  {
+    "id": "5cfddbeb-3adf-4d89-85dd-ccbea6074ea5",
+    "question": "how many feet is the place with the lowest elevation in vermont?",
+    "gold_dsl": "answer_1: str = qa_model(\"What is the place with the lowest elevation in Vermont?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1} in feet?\", answer_1=answer_1)",
+    "model_dsl": "answer_1: str = qa_model(\"What is the name of the place with the lowest elevation in Vermont?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1} in feet?\", answer_1=answer_1)",
+    "gold_hops": [
+      "What is the place with the lowest elevation in Vermont?",
+      "What is the elevation of {answer_1} in feet?"
+    ],
+    "model_hops": [
+      "What is the name of the place with the lowest elevation in Vermont?",
+      "What is the elevation of {answer_1} in feet?"
+    ],
+    "gold_hop_count": 2,
+    "model_hop_count": 2,
+    "hop_ratio": 1.0,
+    "hop_diff": 0,
+    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
+    "judge_parsed": {
+      "equivalent_final": 1,
+      "matches": 2
+    },
+    "matches": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "equivalent_final": 1
+  }
+]
