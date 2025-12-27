@@ -36,7 +36,10 @@ MODEL_ALIASES = {
     "llama-3.3-70b-instruct": "meta-llama-llama-3-3-70b-instruct",
     "mistral-7b-instruct-v0.3": "mistralai-mistral-7b-instruct-v0-3",
     "qwen-2.5-72b-instruct": "qwen-qwen2-5-72b-instruct",
+    "qwen3-8b": "qwen-qwen3-8b",
     "qwen-3-8b": "qwen-qwen3-8b",
+    "qwen3-32b": "qwen-qwen3-32b",
+    "qwen-3-32b": "qwen-qwen3-32b",
 }
 
 def _median(values: List[float]) -> Optional[float]:

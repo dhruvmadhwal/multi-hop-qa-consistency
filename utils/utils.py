@@ -310,7 +310,12 @@ def add_common_args(parser: argparse.ArgumentParser):
     )
 
     # Model name arguments
-    parser.add_argument("--qwen_model_name", type=str, default="Qwen/Qwen3-8B", help="Name of the Qwen model to use")
+    parser.add_argument(
+        "--qwen_model_name",
+        type=str,
+        default="Qwen/Qwen3-8B",
+        help="Name of the Qwen model to use (e.g., Qwen/Qwen3-8B, Qwen/Qwen3-32B)",
+    )
     parser.add_argument("--llama_model_name", type=str, default="meta-llama/Llama-3.1-8B-Instruct", help="Name of the Llama model to use")
     parser.add_argument("--gemma_model_name", type=str, default="google/gemma-3-4b-it", help="Name of the Gemma model to use")
     parser.add_argument("--gemini_model_name", type=str, default="google/gemini-2.5-flash", help="Name of the Gemini model to use")
@@ -328,7 +333,7 @@ def add_common_args(parser: argparse.ArgumentParser):
 
 def fix_qwen3_spacing(text: str) -> str:
     """
-    Fix the specific spacing issue from Qwen3-8B with vLLM where every character
+    Fix the specific spacing issue from Qwen3-8B/32B with vLLM where every character
     is separated by spaces: "* * A n s w e r : * *" -> "**Answer:**"
     Also handles: "< t h i n k >" -> "<think>", "K a m a l a H a r r i s" -> "Kamala Harris"
 

@@ -43,7 +43,7 @@ class SelfAskAgent:
             max_steps: Maximum number of question-answer steps
             temperature: Temperature for model generation
             dataset: Dataset name for specialized handling
-            model_name: Optional model name for special handling (e.g., "Qwen/Qwen3-8B")
+            model_name: Optional model name for special handling (e.g., "Qwen/Qwen3-8B", "Qwen/Qwen3-32B")
         """
         self.model = model
         self.max_steps = max_steps
@@ -71,12 +71,12 @@ class SelfAskAgent:
     def _is_qwen3_model(self) -> bool:
         """Check if the model is a Qwen3 model that needs /no_think."""
         # Check the explicitly passed model name first
-        if self.model_name and self.model_name == "Qwen/Qwen3-8B":
+        if self.model_name and self.model_name in ("Qwen/Qwen3-8B", "Qwen/Qwen3-32B"):
             return True
         
         # Fallback to checking the model's attribute
         return (hasattr(self.model, 'model_name') and 
-                self.model.model_name == "Qwen/Qwen3-8B")
+                self.model.model_name in ("Qwen/Qwen3-8B", "Qwen/Qwen3-32B"))
     
     def _add_no_think_if_qwen3(self, prompt: str) -> str:
         """Add /no_think to prompt if using Qwen3 model."""

@@ -28,6 +28,7 @@ hotpotqa_models=(
   "mistralai-mistral-7b-instruct-v0-3"
   "qwen-qwen2-5-72b-instruct"
   "qwen-qwen3-8b"
+  "qwen-qwen3-32b"
 )
 
 mintaka_models=(
@@ -36,6 +37,7 @@ mintaka_models=(
   "mistralai-mistral-7b-instruct-v0-3"
   "qwen-qwen2-5-72b-instruct"
   "qwen-qwen3-8b"
+  "qwen-qwen3-32b"
 )
 
 echo
@@ -58,4 +60,3 @@ done
 
 echo
 echo "All zero-equivalence repairs completed."
-

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import sys
@@ -14,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.append(str(REPO_ROOT))
 
-from utils.model_interface import GeminiVertexModel
+from utils.model_interface import GeminiVertexModel, VertexBatchHelper
 
 from decomposition_equivalence.config import (
     DATASET_FILES,
@@ -22,6 +24,7 @@ from decomposition_equivalence.config import (
     DSL_OUTPUT_ROOT,
     EVAL_OUTPUT_ROOT,
     SUMMARY_OUTPUT_ROOT,
+    BATCH_OUTPUT_ROOT,
     DEFAULT_JUDGE_MODEL,
     DEFAULT_JUDGE_TEMPERATURE,
     DEFAULT_JUDGE_MAX_TOKENS,
@@ -46,6 +49,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--judge-model", type=str, default=DEFAULT_JUDGE_MODEL)
     parser.add_argument("--judge-temperature", type=float, default=DEFAULT_JUDGE_TEMPERATURE)
     parser.add_argument("--judge-max-tokens", type=int, default=DEFAULT_JUDGE_MAX_TOKENS)
+    parser.add_argument("--batch", action="store_true", help="Use Vertex batch prediction for Gemini judge.")
+    parser.add_argument("--batch-fetch", action="store_true", help="Fetch and parse batch output instead of submitting.")
+    parser.add_argument("--batch-input-uri", type=str, default=None, help="GCS URI for batch input JSONL.")
+    parser.add_argument("--batch-output-uri", type=str, default=None, help="GCS URI prefix for batch output.")
+    parser.add_argument("--batch-upload", action="store_true", help="Upload local batch JSONL to GCS using gsutil.")
+    parser.add_argument("--batch-index", type=Path, default=None, help="Path to batch index JSON (optional).")
     parser.add_argument("--sleep", type=float, default=0.2)
     parser.add_argument("--debug", action="store_true")
     return parser.parse_args()
@@ -150,10 +159,156 @@ def main() -> None:
         if existing:
             print(f"Resuming from {output_path}: {len(completed)} examples")
 
+    results = list(existing)
+    pending_ids = [example_id for example_id in common_ids if example_id not in completed]
+
+    if args.batch or args.batch_fetch:
+        batch_dir = BATCH_OUTPUT_ROOT / args.dataset
+        batch_dir.mkdir(parents=True, exist_ok=True)
+        batch_input_path = batch_dir / f"{args.model_slug}.jsonl"
+        index_path = args.batch_index or (batch_dir / f"{args.model_slug}.index.json")
+
+        if args.batch_fetch:
+            if not args.batch_output_uri:
+                raise ValueError("--batch-output-uri is required for --batch-fetch.")
+            if not index_path.exists():
+                raise FileNotFoundError(f"Batch index not found: {index_path}")
+            with index_path.open("r", encoding="utf-8") as fp:
+                batch_index = json.load(fp)
+            if not isinstance(batch_index, list):
+                raise ValueError(f"Batch index must be a list: {index_path}")
+
+            output_files = VertexBatchHelper.list_gcs_jsonl(args.batch_output_uri)
+            if not output_files:
+                raise RuntimeError(f"No batch output JSONL files found under {args.batch_output_uri}")
+            output_lines: List[str] = []
+            for uri in output_files:
+                output_lines.extend(VertexBatchHelper.read_gcs_jsonl(uri))
+
+            if not output_lines:
+                raise RuntimeError("Batch output files were empty.")
+
+            for idx, line in enumerate(output_lines):
+                if idx >= len(batch_index):
+                    break
+                example_id = str(batch_index[idx])
+                if args.resume and example_id in completed:
+                    continue
+                gold_item = gold_lookup.get(example_id)
+                model_item = model_lookup.get(example_id)
+                if not gold_item or not model_item:
+                    continue
+
+                question = gold_item.get("question", "")
+                gold_dsl = str(gold_item.get("dsl", ""))
+                model_dsl = str(model_item.get("dsl", model_item.get("dsl_string", "")))
+
+                gold_hops = parse_dsl_hops(gold_dsl)
+                model_hops = parse_dsl_hops(model_dsl)
+
+                raw = line
+                parsed = parse_json_response(VertexBatchHelper.extract_text(json.loads(line)))
+
+                gold_count = len(gold_hops)
+                model_count = len(model_hops)
+
+                matches_raw = parsed.get("matches")
+                if isinstance(matches_raw, (int, float, str)):
+                    try:
+                        matches = int(float(matches_raw))
+                    except Exception:
+                        matches = 0
+                else:
+                    matches = 0
+                matches = max(0, min(matches, gold_count, model_count))
+
+                metrics = compute_metrics(gold_count, model_count, matches)
+                hop_ratio = (model_count / gold_count) if gold_count else None
+                hop_diff = model_count - gold_count
+
+                record = {
+                    "id": example_id,
+                    "question": question,
+                    "gold_dsl": gold_dsl,
+                    "model_dsl": model_dsl,
+                    "gold_hops": gold_hops,
+                    "model_hops": model_hops,
+                    "gold_hop_count": gold_count,
+                    "model_hop_count": model_count,
+                    "hop_ratio": hop_ratio,
+                    "hop_diff": hop_diff,
+                    "judge_raw": raw,
+                    "judge_parsed": parsed,
+                    "matches": matches,
+                    "precision": metrics["precision"],
+                    "recall": metrics["recall"],
+                    "f1": metrics["f1"],
+                    "equivalent_final": parsed.get("equivalent_final"),
+                }
+                results.append(record)
+
+            save_json(output_path, results)
+        else:
+            if not args.batch_input_uri or not args.batch_output_uri:
+                raise ValueError("--batch-input-uri and --batch-output-uri are required for --batch.")
+            if not pending_ids:
+                print("No pending examples to batch.")
+                return
+            system_prompt = build_judge_system_prompt(args.dataset)
+            batch_lines: List[Dict[str, Any]] = []
+            batch_index: List[str] = []
+            for example_id in pending_ids:
+                gold_item = gold_lookup[example_id]
+                model_item = model_lookup[example_id]
+
+                question = gold_item.get("question", "")
+                gold_dsl = str(gold_item.get("dsl", ""))
+                model_dsl = str(model_item.get("dsl", model_item.get("dsl_string", "")))
+
+                gold_hops = parse_dsl_hops(gold_dsl)
+                model_hops = parse_dsl_hops(model_dsl)
+
+                user_prompt = build_judge_user_prompt(
+                    args.dataset,
+                    question,
+                    gold_dsl,
+                    model_dsl,
+                    gold_hops,
+                    model_hops,
+                )
+
+                batch_lines.append(
+                    VertexBatchHelper.build_request(
+                        user_prompt,
+                        system_prompt,
+                        temperature=args.judge_temperature,
+                        max_tokens=args.judge_max_tokens,
+                    )
+                )
+                batch_index.append(example_id)
+
+            VertexBatchHelper.write_jsonl(batch_input_path, batch_lines)
+            index_path.parent.mkdir(parents=True, exist_ok=True)
+            with index_path.open("w", encoding="utf-8") as fp:
+                json.dump(batch_index, fp, indent=2)
+
+            if args.batch_upload:
+                VertexBatchHelper.upload_to_gcs(batch_input_path, args.batch_input_uri)
+
+            display_name = f"decomp-equiv-{args.dataset}-{args.model_slug}-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}"
+            job_name = VertexBatchHelper.submit_batch_job(
+                args.judge_model,
+                args.batch_input_uri,
+                args.batch_output_uri,
+                display_name,
+            )
+            print(f"Submitted batch job: {job_name}")
+            print(f"Batch input: {batch_input_path}")
+            print(f"Batch index: {index_path}")
+            return
+
     system_prompt = build_judge_system_prompt(args.dataset)
     judge = GeminiVertexModel(model_name=args.judge_model)
-
-    results = list(existing)
 
     try:
         from tqdm import tqdm  # type: ignore

@@ -53,6 +53,50 @@ python decomposition_equivalence/evaluate_decomposition.py \
   --model-slug llama-3.1-8B-Instruct
 ```
 
+### Batch judging (Gemini)
+
+Use Vertex batch prediction to reduce costs. This writes a JSONL input file, optionally uploads it to GCS, and submits a batch job.
+
+```bash
+# Qwen3-8B
+python decomposition_equivalence/evaluate_decomposition.py \
+  --dataset hotpotqa \
+  --model-slug qwen-qwen3-8b \
+  --batch \
+  --batch-input-uri gs://YOUR_BUCKET/decomp_equiv/hotpotqa/qwen-qwen3-8b.jsonl \
+  --batch-output-uri gs://YOUR_BUCKET/decomp_equiv/output/ \
+  --batch-upload
+
+# Qwen3-32B
+python decomposition_equivalence/evaluate_decomposition.py \
+  --dataset hotpotqa \
+  --model-slug qwen-qwen3-32b \
+  --batch \
+  --batch-input-uri gs://YOUR_BUCKET/decomp_equiv/hotpotqa/qwen-qwen3-32b.jsonl \
+  --batch-output-uri gs://YOUR_BUCKET/decomp_equiv/output/ \
+  --batch-upload
+```
+
+After the batch job finishes, fetch and parse outputs:
+
+```bash
+# Qwen3-8B
+python decomposition_equivalence/evaluate_decomposition.py \
+  --dataset hotpotqa \
+  --model-slug qwen-qwen3-8b \
+  --batch-fetch \
+  --batch-output-uri gs://YOUR_BUCKET/decomp_equiv/output/ \
+  --resume
+
+# Qwen3-32B
+python decomposition_equivalence/evaluate_decomposition.py \
+  --dataset hotpotqa \
+  --model-slug qwen-qwen3-32b \
+  --batch-fetch \
+  --batch-output-uri gs://YOUR_BUCKET/decomp_equiv/output/ \
+  --resume
+```
+
 Outputs:
 
 - Per-example results: `decomposition_equivalence/results/eval/<dataset>/<model_slug>.json`

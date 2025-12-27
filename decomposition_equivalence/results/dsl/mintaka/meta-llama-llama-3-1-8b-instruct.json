@@ -1678,5 +1678,725 @@
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
+  },
+  {
+    "id": "02074df8",
+    "question": "What is the fourth main dungeon in the first Zelda game for the N64?",
+    "dsl": "answer_1: str = \"What is the first Zelda game released for the Nintendo 64?\"\nanswer_2: str = \"What is the fourth main dungeon in '{}'\".format(answer_1) \nanswer_2: str = \"What is the fourth main dungeon in '{}'\" .format(answer_1) # alternative formatting",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "05d00f71",
+    "question": "Who was Genghis Khan's eldest son?",
+    "dsl": "answer_1: str = qa_model(\"Who is Genghis Khan?\")\nanswer_2: str = qa_model(\"What is the name of the eldest son of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "0d0d5bac",
+    "question": "How tall is the singer of \"3\"?",
+    "dsl": "answer_1: str = qa_model(\"What song has the lyrics 'I'm gonna tell you something I think you ought to know about your mother and mine?'\")\nanswer_2: str = qa_model(\"{answer_1} by what artist?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is this correct? The artist also sang the album '3'.\", answer_2=answer_2)\nanswer_4: str = qa_model(\"The artist who sings the album '3', how tall is he?\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "da635865",
+    "question": "How old was the lead singer of Guns N' Roses when their first album came out?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead singer of Guns N' Roses?\")\nanswer_2: str = qa_model(\"{answer_1}'s debut studio album\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date was {answer_2} released?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What year was {answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the birthdate of {answer_1}?\", answer_1=answer_1)\nanswer_6: str = qa_model(\"How many years old would {answer_1} be if they were alive at the release of {answer_4}?\", answer_1=answer_1, answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "47fb38e9",
+    "question": "Who is the protagonist in the eighth Final Fantasy game?",
+    "dsl": "answer_1: str = \"Final Fantasy VIII\"\nanswer_2: str = f\"What is the main protagonist of '{answer_1}'?\"",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d5d873a9",
+    "question": "When was the actor who played Iron Man born?",
+    "dsl": "answer_1: str = qa_model(\"Who has portrayed Tony Stark/Iron Man in live-action films?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c6729e41",
+    "question": "Which actress is the sister of the actor who played Peter Brand in Moneyball?",
+    "dsl": "answer_1: str = qa_model(\"Who played Peter Brand in the movie Moneyball?\")\nanswer_2: str = qa_model(\"Is there any information about siblings of {answer_1}?\") \nanswer_3: str = qa_model(\"Does {answer_2} mention an actress sibling?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "b68627e9",
+    "question": "Who is the famous singer who was from the 60s group that had the number five in its title?",
+    "dsl": "answer_1: str = qa_model('Which musical group has \"Number Five\" in their name and formed in the 1960s?')\nanswer_2: str = qa_model('{answer_1} members', answer_1=answer_1)\nanswer_3: str = qa_model('Famous singers among {answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1f1cac50",
+    "question": "Where was the author that wrote Harry Potter born?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the series 'Harry Potter'?\") \nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "961a46be",
+    "question": "When did the author who wrote Alice's Adventures in Wonderland die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the book 'Alice's Adventures in Wonderland'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6a3369b8",
+    "question": "How old was George W Bush's father when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who is the father of former US President George W. Bush?\")\nanswer_2: str = qa_model(\"{answer_1} was born in what year?\", answer_1=answer_1)\nanswer_3: int = qa_model(f\"What is the difference between {{answer_2}} and the year {qa_model('In what year did {answer_1} die?', answer_1=answer_1)}?\", answer_2=answer_2)\nanswer_4: str = f\"{answer_3}-year-old\" \nanswer_5: str = qa_model(\"Is this number correct to describe an age?\", value_to_check=answer_4)\nanswer_6: str = qa_model(\"If yes then how old\",value_to_check=answer_5)\nanswer_7:str=qa_model(\"Was it at this age that {answer_1} died?\", answer_1=answer_1,value_to_check=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "eda78dda",
+    "question": "How old is the lead singer of Aerosmith?",
+    "dsl": "answer_1: str = qa_model(\"Who is the lead singer of Aerosmith?\")\nanswer_2: str = qa_model(\"{answer_1} was born when?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"As of my knowledge cutoff date, what year would you get if I subtracted {answer_2} from 2023?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c20af019",
+    "question": "When was the director of Titanic born?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the film 'Titanic'?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6b65199c",
+    "question": "What is the date of birth of the first president of India?",
+    "dsl": "answer_1: str = qa_model(\"Who was the first President of India?\")\nanswer_2: str = qa_model(\"On what date was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1c572c13",
+    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
+    "dsl": "answer_1: str = qa_model('Who won Super Bowl XXX?')\nanswer_2: str = qa_model('{answer_1}\\'s starting quarterback was whom?', answer_1=answer_1)\nanswer_3: str = qa_model('Which player among {answer_2}s had the most passing yards?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bd1c9600",
+    "question": "Who is the love interest of Luigi's twin brother?",
+    "dsl": "answer_1: str = qa_model(\"Is Luigi an only child?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"\")\nelse:\n    answer_2: str = qa_model(\"Who is Luigi's twin brother?\")\nanswer_3: str = qa_model(\"What is the name of Mario's love interest?\")\nanswer_4: str = qa_model(\"{answer_3} is the love interest of\", answer_3=answer_3, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "b4aadf92",
+    "question": "What was the home city of the author of The Trial?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the novel 'The Trial'?\") \nanswer_2: str = qa_model(\"What was the hometown of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "7e554842",
+    "question": "How long did the longest serving mayor serve in New York?",
+    "dsl": "answer_1: str = qa_model(\"What city has Rudy Giuliani served as Mayor?\")\nanswer_2: str = qa_model(\"{answer_1}'s mayor with the most years served\", answer_1=\"New York City\") # Corrected this line \nanswer_3: str = qa_model(\"For how many years did {answer_2} serve as Mayor of {answer_1}?\", answer_2=answer_2, answer_1=\"New York City\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "9a123681",
+    "question": "When was the fifth game in the original Mega Man series released in the U.S.?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the original Mega Man video game series?\")\nanswer_2: str = qa_model(\"{answer_1}. Which one is the fifth installment?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date was '{answer_2}' released in the United States?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3c79e320",
+    "question": "What is the name of the kingdom that the love interest to Luigi's younger brother rules over?",
+    "dsl": "answer_1: str = qa_model(\"Is Mario married?\")\nanswer_2: bool = eval(answer_1.lower() == \"no\") # Convert string result to boolean value \nif answer_2:\n    answer_3: str = qa_model(\"Does Luigi have any siblings?\")\nelse:\n    answer_3: str = qa_model(\"Are there any brothers of Luigi?\")\n    \nanswer_4: str = qa_model(\"{answer_3} have any siblings?\", answer_3=answer_3)\nanswer_5: list[str] = [\"yes\", \"has\"]\nfor item in answer_5:\n    if item in answer_4.lower():\n        answer_6: str = qa_model(\"If yes, what is their sibling's relationship with Luigi?\")\n        break\n        \nanswer_7: str = qa_model(\"'s sibling has any notable relatives?\", answer_6=answer_6)\nanswer_8: list[str] = ['brother', 'younger']\nfor item in answer_8:\n    if item in answer_7.lower():\n        answer_9: str = qa_model(\"The relative is male.\")\n        break\n\nanswer_10: str = qa_model(\"This person is related to whom in Super Mario Bros.?\")\n\nanswer_11: str = qa_model(\"What is this character's role in the series?\")\nanswer_12: list[str] = ['love', 'interest']\nfor item in answer_12:\n    if item in answer_11.lower():\n        answer_13: str = qa_model(\"What kingdom do they rule over?\")\n        \nprint(f\"{answer_13}\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c11196a0",
+    "question": "Who played Dr Gonzo in the movie based on Fear and Loathing in Las Vegas?",
+    "dsl": "answer_1: str = qa_model(\"What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?\")\nanswer_2: str = qa_model(\"Who played Dr. Gonzo in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "168f5d6c",
+    "question": "What is Tifa Lockheart's childhood friend's first weapon called?",
+    "dsl": "answer_1: str = qa_model(\"Who is Cloud Strife's childhood friend in the Final Fantasy VII series?\")\nanswer_2: str = qa_model(\"{answer_1}'s name is actually\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is it true that {answer_2} is also known by another name?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"The other name for {answer_3} is actually\", answer_3=answer_3)\nanswer_5: str = qa_model(\"This person is friends with whom in FFVII?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"That character has a childhood friend named\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Does this childhood friend use an {answer_6} as their starting weapon?\", answer_6=answer_6)\nanswer_8: str = qa_model(\"What is the name of the {answer_7} used by this character at the beginning of the game?\", answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "0016e212",
+    "question": "When was the guitarist of Aerosmith born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the primary guitarist for Aerosmith?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3823137d",
+    "question": "What is the name of the dead river that flows through the capital city of India?",
+    "dsl": "answer_1: str = qa_model('What is the capital city of India?')\nanswer_2: str = qa_model('Is the Yamuna River dead?', answer_1=answer_1)\nanswer_3: str = qa_model('{answer_2}?'.format(answer_2=answer_2), answer_2=answer_2)\nanswer_4: str = qa_model('If yes then what is its name', answer_3=answer_3) \nanswer_5: str = qa_model('Does it flow through {answer_1}'.format(answer_1=answer_1), answer_1=answer_1)\nanswer_6: str = qa_model('{answer_4} if yes then what is its name'.format(answer_4=answer_4), answer_4=answer_4)\nanswer_7: str = qa_model('{answer_6} ?'.format(answer_6=answer_6), answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f1a5e729",
+    "question": "How many kids does the lead actress of Emma have?",
+    "dsl": "answer_1: str = qa_model(\"Who plays the lead role in the 2020 film 'Emma'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there any information about how many children {answer_2} has?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "afc0cfc2",
+    "question": "Who was the head coach of the team that won the NBA Championship in 2020?",
+    "dsl": "answer_1: str = qa_model(\"Which team won the NBA Championship in 2020?\")\nanswer_2: str = qa_model(\"Who was the head coach of {answer_1} in 2020?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bde0f41a",
+    "question": "What party did the president belong to who intervened in the Korean War?",
+    "dsl": "answer_1: str = qa_model(\"Who intervened in the Korean War?\")\nanswer_2: str = qa_model(\"What political party did {answer_1} belong to before becoming President?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d9a7bed4",
+    "question": "In what year did the novelization for the first Star Wars prequel release?",
+    "dsl": "answer_1: str = qa_model(\"Is there a novelization for any of the Star Wars prequels?\")\nanswer_2: str = qa_model(\"{answer_1}. If so, which one is it?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Was '{answer_2}' published before or after its corresponding film?\")\nanswer_4: str = qa_model(\"'If before', then when was '{answer_2}' published.\", condition=\"before\", reason=\"because we're looking for the first prequel.\")\nanswer_5: str = qa_model(\"'If after', then when was '{answer_2}' published.\", condition=\"after\", reason=\"\")\nif answer_3 == \"Yes\":\n    answer_4 \nelse:\n    answer_5",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c18486eb",
+    "question": "What is the name of the U.S. state with the biggest volcano?",
+    "dsl": "answer_1: str = qa_model(\"Is there an active volcano in the United States?\")\nanswer_2: bool = qa_model(answer_1)\nanswer_3: str = qa_model(\"If yes, what US state contains this volcano\", answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3}\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ed23da84",
+    "question": "When did the author who wrote Oliver Twist die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the novel 'Oliver Twist'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6a65e36f",
+    "question": "Who was the point guard of the team that won the NBA Finals in 2008?",
+    "dsl": "answer_1: str = qa_model(\"Which team won the NBA Finals in 2008?\")\nanswer_2: str = qa_model(\"Who were some key players for {answer_1} during their championship run?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Was there a specific player known to play point guard position among {answer_2}?\".format(answer_2=answer_2), answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a5730760",
+    "question": "When did the author who wrote Ulysses die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the novel 'Ulysses'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f46f9461",
+    "question": "What is the name of the state where the biggest dam in the USA is located?",
+    "dsl": "answer_1: str = qa_model(\"What is the largest dam by volume in the United States?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "83fe7be2",
+    "question": "What developer created the game that won The Game Awards 2018 Game of the Year award?",
+    "dsl": "answer_1: str = qa_model(\"What game won The Game Awards 2018 Game of the Year award?\")\nanswer_2: str = qa_model(\"Who developed '{answer_1}'?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d09fa446",
+    "question": "Who is the winning head coach of all time in the league that features Tom Brady as a player?",
+    "dsl": "answer_1: str = qa_model('Which professional sports league has featured Tom Brady as a player?')\nanswer_2: str = qa_model('{answer_1}', answer_1=answer_1)\nanswer_3: str = qa_model('Who is the winningest head coach in {answer_2}?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "90dd6ba6",
+    "question": "Who was the wife of the shortest-serving U.S. president?",
+    "dsl": "answer_1: str = qa_model(\"Who is the shortest serving President of the United States?\")\nanswer_2: str = qa_model(\"Was {answer_1} married during their presidency?\", answer_1=answer_1)\nif answer_2 == \"Yes\":\n    answer_3: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)\nelse:\n    answer_3: str = qa_model(\"Did {answer_1} ever get married?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c25ca16b",
+    "question": "How old was the singer of \"All Along the Watchtower\" when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who sang the song 'All Along the Watchtower'?\")\nanswer_2: str = qa_model(\"{answer_1} passed away at what age?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bb6aa601",
+    "question": "Who was the wife of the 38th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 38th President of the United States?\")\nanswer_2: str = qa_model(\"{answer_1}'s spouse\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4ded8418",
+    "question": "What's the tallest building in the state where Yosemite National Park is located?",
+    "dsl": "answer_1: str = qa_model(\"In what US state is Yosemite National Park located?\")\nanswer_2: str = qa_model(\"What is the name of the tallest building in {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5e25e816",
+    "question": "Where was the singer of Call Me Maybe born?",
+    "dsl": "answer_1: str = qa_model(\"Who sang the song 'Call Me Maybe'?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c3e5e7b8",
+    "question": "In what country was the author of the book that won the first Newbery Medal born?",
+    "dsl": "answer_1: str = qa_model(\"What book won the first Newbery Medal?\")\nanswer_2: str = qa_model(\"{answer_1}'s author\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what country was {answer_2} born?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "b5dc8995",
+    "question": "How many children does the director of Alice in Wonderland have?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the 2010 film 'Alice in Wonderland'?\")\nanswer_2: str = qa_model(\"How many children does {answer_1} have?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "2b204b39",
+    "question": "What female character debuted in the second game of the Street Fighter series?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the sequel to the original Street Fighter game?\")\nanswer_2: str = qa_model(\"What female characters appear in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(f\"Is {{answer_2}} correct about the debut of any female characters in '{{answer_1}}'? And if so what one.\", answer_2=answer_2, answer_1=answer_1) \nanswer_4: str = qa_model(f\"What other information can you find out about the female character mentioned in {{{{{answer_3}}}}} ?\") # This line may need some adjustments",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a0f63db0",
+    "question": "How old was the last emperor of Rome when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the last Emperor of Rome?\")\nanswer_2: str = qa_model(\"On what date did {answer_1} die?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was {answer_2}\", answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3}, how old was the last Emperor of Rome then?\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bc1f9c3f",
+    "question": "Where was the lead guitarist of Guns N' Roses born?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current lead guitarist for Guns N' Roses?\")\nanswer_2: str = qa_model(\"{answer_1}'s birthplace\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a9db545b",
+    "question": "Who was the vice president of the 40th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 40th President of the United States?\")\nanswer_2: str = qa_model(\"Who served as Vice President under {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d890595a",
+    "question": "Where was the director of Metropolis born?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the film 'Metropolis'?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "61bfab8c",
+    "question": "How old was the 16th president of the United States when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 16th President of the United States?\")\nanswer_2: str = qa_model(\"{answer_1} died at what age?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "db3375e8",
+    "question": "Exactly how old is the oldest river in the United States?",
+    "dsl": "answer_1: str = qa_model('What is the name of the oldest river in the United States?')\nanswer_2: str = qa_model('At what age is \"{answer_1}\" considered to be?', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "655db184",
+    "question": "Who was the pitcher for the winning team in the first World Series?",
+    "dsl": "answer_1: str = qa_model('What year was the first World Series held?')\nanswer_2: str = qa_model('{answer_1}', answer_1='1876') # The first world series \nanswer_3: str = qa_model('Who won the {answer_2}?', answer_2=answer_2)\nanswer_4: str = qa_model('What position do you play when pitching?', )\nanswer_5: str = qa_model('The player at this position for the {answer_3} was named what?', answer_3=answer_3, answer_4=answer_4 )",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6f62ab02",
+    "question": "How old is the current manager of the New York Mets?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current manager of the New York Mets?\")\nanswer_2: str = qa_model(\"What year was {answer_1} born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was {answer_2} born?\", answer_2=answer_2) \nanswer_4: int = qa_model(\"What is the difference between {answer_3} and this year?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_4}\", answer_4=str(answer_4)) # Convert to string",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1be89328",
+    "question": "Who was US president during the Great Depression?",
+    "dsl": "answer_1: str = qa_model(\"What event occurred between 1929 and the late 1930s in world history?\")\nanswer_2: str = qa_model(\"{answer_1} happened under which U.S. presidential administration?\", answer_1=\"The Great Depression\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "286d66d0",
+    "question": "Who was the last wife of the main character featured in the Last Samurai?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the historical figure portrayed by Tom Cruise in The Last Samurai?\")\nanswer_2: str = qa_model(\"Is it true that Algren had any wives?\")\nanswer_3: str = qa_model(\"{answer_2}\", answer_2=qa_model(answer_2))\nif answer_3 == \"Yes\":\n    answer_4: str = qa_model(\"Was there more than one wife?\")\n    if answer_4 == \"No\":\n        answer_5: str = qa_model(\"If yes then what was her name?\")\nelse:\n    answer_5: str = qa_model(\"Then who was his wife\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8c40b893",
+    "question": "How old is the quarterback of the Buffalo Bills?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current quarterback of the Buffalo Bills?\")\nanswer_2: str = qa_model(\"What year was {answer_1} born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How old is someone born in {answer_2}?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "30880c95",
+    "question": "When did the director of Avengers divorce his wife?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the Marvel Cinematic Universe film 'Avengers'?\")\nanswer_2: str = qa_model(\"Is {answer_1} married?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}? If so, when did they get divorced?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "2d8e2766",
+    "question": "How old is the director of Parasite?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the South Korean black comedy thriller film directed by Bong Joon-ho that won several Academy Awards at the 92nd Oscars?\")\nanswer_2: str = qa_model(\"Who directed '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date was {answer_2} born?\", answer_2=answer_2) \nanswer_4: str = qa_model(\"How old would {answer_3} be if they were alive today?\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "91ecebc6",
+    "question": "Who directed the movie that was also based on the first Star Wars book?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the first Star Wars novelization by George Lucas?\")\nanswer_2: str = qa_model(\"Is there more than one movie based on '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If yes to '{answer_2}', then what movies were those?, if no then skip\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who directed the movie '{answer_3}'?\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "513f3181",
+    "question": "What is the oldest monument in the capital of France?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of France?\")\nanswer_2: str = qa_model(\"What monuments exist within {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is any one of {answer_2} older than all others?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "7c9fbf32",
+    "question": "What is the tallest building in the capital of Texas?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of Texas?\")\nanswer_2: str = qa_model(\"What is the tallest building in {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "42dc16aa",
+    "question": "Who is the AI companion of the protagonist of Halo: Combat Evolved?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the protagonist in Halo: Combat Evolved?\")\nanswer_2: str = qa_model(\"{answer_1}'s AI companion is called what?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "456c8029",
+    "question": "How many times has the lead singer of the Rolling Stones been married?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current lead singer of the Rolling Stones?\")\nanswer_2: str = qa_model(\"{answer_1} has how many marriages?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "9ac70118",
+    "question": "How old was the youngest U.S. president when he died?",
+    "dsl": "answer_1: str = qa_model(\"Who was the youngest President of the United States?\")\nanswer_2: str = qa_model(\"{answer_1} died at what age?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "100a940f",
+    "question": "Who was the first president after the war that ended slavery in the U.S., not including the incumbent?",
+    "dsl": "answer_1: str = qa_model('What event marked the end of slavery in the United States?')\nanswer_2: str = qa_model('{answer_1} what was it called?', answer_1=answer_1)\nanswer_3: str = qa_model('Was there an immediate change to this law during its passage?')\nanswer_4: str = qa_model('If yes then when did this happen', answer_3=answer_3)\nanswer_5: str = qa_model('After {answer_4}, how long until another presidential election occurred?', answer_4=answer_4)\nanswer_6: str = qa_model('Did any presidents serve between these two elections? If so, list them.')\nanswer_7: str = qa_model('Not counting the last one mentioned, who won the next presidential election?', answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1429b85a",
+    "question": "In the original NES Castlevania, who is the boss of the level after the one with the giant bat?",
+    "dsl": "answer_1: str = qa_model('What is the name of the video game series that originally featured the character Simon Belmont?')\nanswer_2: str = qa_model('{answer_1} has how many games?', answer_1=answer_1)\nanswer_3: str = qa_model('The first game in the \"{answer_1}\" series was released on what console?', answer_1=answer_1)\nanswer_4: str = qa_model('On the \"{answer_3}\" console, what is the order of levels in the first game of the \"{answer_1}\" series?', answer_1=answer_1, answer_3=answer_3)\nanswer_5: str = qa_model('Which monster appears in the second level of the first \"{answer_1}\" game?', answer_1=answer_1)\nanswer_6: str = qa_model('After fighting against \"{answer_5}\", you will encounter another enemy before facing off against whom?', answer_5=answer_5)\nanswer_7: str = qa_model('Before encountering \"{answer_6}\", there is an area featuring a large flying creature.', answer_6=answer_6)\nanswer_8: str = qa_model('If we go back to the beginning of the castle, then move forward until reaching the location right after the room containing \"{answer_7}\", who would I fight next?', answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e6fb1f57",
+    "question": "Who was the 40th US president's VP?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 40th President of the United States?\")\nanswer_2: str = qa_model(\"Who was the Vice President under {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "16e73f4d",
+    "question": "How old is the current head coach of the New England Patriots?",
+    "dsl": "answer_1: str = qa_model(\"Who is the current head coach of the New England Patriots?\")\nanswer_2: str = qa_model(\"{answer_1} was born when?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"As of 2024, how old would someone be if they were born in {answer_2}?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "00823c3a",
+    "question": "Who was the wife of the 35th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 35th President of the United States?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "25441950",
+    "question": "Who was the wife of the 27th US president?",
+    "dsl": "answer_1: str = qa_model(\"Who was the 27th President of the United States?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ab026d77",
+    "question": "Where was the author of The Lord of the Rings born?",
+    "dsl": "answer_1: str = qa_model(\"Who authored the novel 'The Lord of the Rings'?\") \nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "0b061676",
+    "question": "In what city was the author of the second book to win the Franz Kafka Prize born?",
+    "dsl": "answer_1: str = qa_model(\"What is the title of the second book to win the Franz Kafka Prize?\")\nanswer_2: str = qa_model(\"Who is the author of '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what city was {answer_2} born?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "88f04611",
+    "question": "What's the name of the father of the director of Star Wars?",
+    "dsl": "answer_1: str = qa_model(\"Who directed the original Star Wars trilogy?\")\nanswer_2: str = qa_model(\"{answer_1}'s father is named what?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ac27f0ef",
+    "question": "How tall is the singer of \"Buddy Holly\"?",
+    "dsl": "answer_1: str = qa_model(\"Who sang the song 'Buddy Holly'?\") \nanswer_2: str = qa_model(\"What is the height of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "78a31f7a",
+    "question": "What is the current coach's name of the team that has won the most NCAA Division I Baseball Championships?",
+    "dsl": "answer_1: str = qa_model('Which college baseball program holds the record for the most NCAA Division I Baseball Championships?')\nanswer_2: str = qa_model('What is the current head coach of \"{answer_1}\"?', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "113d3038",
+    "question": "How old was the last king of France when he was executed in 1793?",
+    "dsl": "answer_1: str = qa_model(\"Who was the last king of France before the French Revolution?\")\nanswer_2: str = qa_model(\"{answer_1}. In what year was this person executed?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How old was {answer_1} in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8451615c",
+    "question": "When was the second Super Smash Bros released?",
+    "dsl": "answer_1: str = qa_model('What series features characters such as Mario and Link?')\nanswer_2: str = qa_model('How many games were there before \"Super Smash Bros.\"?', answer_1=answer_1)\nanswer_3: str = qa_model(f\"When was 'Super Smash Bros.{answer_2}' released?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "01af35b8",
+    "question": "How old is the current coach of the New England Patriots?",
+    "dsl": "answer_1: str = qa_model(\"Who is the head coach of the New England Patriots?\")\nanswer_2: str = qa_model(\"As of today, what year was {answer_1} born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How old would someone be if they were born in {answer_2}?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3548d16e",
+    "question": "When was the second game in the God of War series released?",
+    "dsl": "answer_1: str = qa_model('What is the name of the sequel to \"God of War\"?')\nanswer_2: str = qa_model(f\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4af81c8c",
+    "question": "Which awards was the latest Animal Crossing game nominated for at The Game Awards 2020?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the latest Animal Crossing game?\")\nanswer_2: str = qa_model(\"At what event were nominations announced in 2020?\")\nanswer_3: str = qa_model(\"{answer_1} was nominated for which awards at {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "7d62890c",
+    "question": "Who directed the movie that's based on the fourth Twilight book?",
+    "dsl": "answer_1: str = qa_model(\"What is the title of the fourth Twilight novel by Stephenie Meyer?\")\nanswer_2: str = qa_model(\"What movie is an adaption of '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who directed the film '{answer_2}'?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "2b7aada8",
+    "question": "Who was the US president when Lehman Brothers went bankrupt?",
+    "dsl": "answer_1: str = qa_model('When did Lehman Brothers go bankrupt?')\nanswer_2: str = qa_model('{answer_1}', answer_1='September 15, 2008') # hardcoded date to avoid another API call \nanswer_3: str = qa_model('Who was the President of the United States on September 15, 2008?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "249c69f3",
+    "question": "Who was the wife of the 21st president?",
+    "dsl": "answer_1: str = \"Who was the 21st President?\"\nanswer_2: str = f\"Who was the spouse of {{answer_1}}?\" \nanswer_3: str = f\"What was the name of {{answer_2}}\"",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "986b6ca6",
+    "question": "How many main pyramids are there in the capital city of Mexico?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital city of Mexico?\")\nanswer_2: str = qa_model(\"Is it true that the capital city of Mexico has any ancient pyramids?\")\nif answer_2 == \"yes\":\n    answer_3: str = qa_model(\"If yes, how many main pyramids are there in {answer_1}?\", answer_1=answer_1)\nelse:\n    answer_3: str = \"There are no main pyramids\"",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5bfe714a",
+    "question": "Where was the actress who played Hermonie born?",
+    "dsl": "answer_1: str = qa_model(\"Who plays Hermione Granger in the Harry Potter movies?\")\nanswer_2: str = qa_model(\"Where was {answer_1} born?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "cbc5ec09",
+    "question": "When did the author who wrote Gone with the Wind die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the novel 'Gone with the Wind'?\") \nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f7dcfbde",
+    "question": "In what year did the author of Romeo and Juliet die?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote Romeo and Juliet?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} die?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f54d1a2f",
+    "question": "What are the tallest buildings in the capital city of Malaysia?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital city of Malaysia?\")\nanswer_2: str = qa_model(\"What are some notable skyscrapers in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Are any of the following structures among {answer_2}: Petronas Twin Towers?\", answer_2=answer_2)\nanswer_4: list = [\"KL118\", \"Merdeka PNB118\"]\nanswer_5: bool = qa_model(\"{answer_4[0]} is taller than {answer_4[1]}\", answer_4=answer_4)\nif answer_5:\n    answer_6: str = qa_model(\"Is KL118 the tallest building in {answer_1}?\", answer_1=answer_1)\nelse:\n    answer_6: str = qa_model(\"Is Merdeka PNB118 the tallest building in {answer_1}?\", answer_1=answer_1)\nanswer_7: str = qa_model(\"If {answer_6}, what is its height?\", answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "92244aa2",
+    "question": "Who is the wife of the 45th president of the United States?",
+    "dsl": "answer_1: str = qa_model(\"Who is the 45th President of the United States?\")\nanswer_2: str = qa_model(\"{answer_1}'s spouse\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bf207389",
+    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the award given to science fiction excellence?\")\nanswer_2: str = qa_model(\"What year was the first Hugo Award presented?\")\nanswer_3: str = qa_model(\"For what category was the first Hugo Award awarded?\")\nanswer_4: str = qa_model(f\"What work won the {{answer_3}} category at the {{answer_2}} {{answer_1}}?\")\nanswer_5: str = qa_model(f\"The title of the book that won the {{answer_4}}\", answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d61d1f4e",
+    "question": "Where is the actor who played Bane in The Dark Knight Rises from?",
+    "dsl": "answer_1: str = qa_model(\"Who played Bane in the movie 'The Dark Knight Rises'?\")\nanswer_2: str = qa_model(\"From what city is {answer_1} originally?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d8abcbe1",
+    "question": "Who was the quarterback of the team that won Super Bowl 30?",
+    "dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the starting quarterback for {answer_1} during their win at Super Bowl 30?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
   }
 ]

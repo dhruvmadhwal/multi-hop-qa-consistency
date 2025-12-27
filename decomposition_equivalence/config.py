@@ -28,6 +28,7 @@ RESULTS_ROOT = REPO_ROOT / "decomposition_equivalence" / "results"
 DSL_OUTPUT_ROOT = RESULTS_ROOT / "dsl"
 EVAL_OUTPUT_ROOT = RESULTS_ROOT / "eval"
 SUMMARY_OUTPUT_ROOT = RESULTS_ROOT / "summary"
+BATCH_OUTPUT_ROOT = RESULTS_ROOT / "batch"
 
 DEFAULT_GEN_TEMPERATURE = float(os.environ.get("DECOMP_EQUIV_GEN_TEMPERATURE", "0.1"))
 DEFAULT_GEN_TOP_P = float(os.environ.get("DECOMP_EQUIV_GEN_TOP_P", "0.95"))
@@ -51,6 +52,8 @@ MODEL_PRESETS: Dict[str, str] = {
     "qwen": "Qwen/Qwen3-8B",
     "qwen3-8b": "Qwen/Qwen3-8B",
     "qwen-3-8b": "Qwen/Qwen3-8B",
+    "qwen3-32b": "Qwen/Qwen3-32B",
+    "qwen-3-32b": "Qwen/Qwen3-32B",
     "qwen-2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
     "qwen2.5-72b-instruct": "Qwen/Qwen2.5-72B-Instruct",
     "llama": "meta-llama/Llama-3.1-8B-Instruct",
@@ -89,6 +92,7 @@ __all__ = [
     "DSL_OUTPUT_ROOT",
     "EVAL_OUTPUT_ROOT",
     "SUMMARY_OUTPUT_ROOT",
+    "BATCH_OUTPUT_ROOT",
     "DEFAULT_GEN_TEMPERATURE",
     "DEFAULT_GEN_TOP_P",
     "DEFAULT_GEN_TOP_K",

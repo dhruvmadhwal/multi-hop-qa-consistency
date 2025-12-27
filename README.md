@@ -112,6 +112,12 @@ CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen3-8B \
   --max-model-len 8192 \
   --gpu-memory-utilization 0.85
 
+# Qwen3-32B
+CUDA_VISIBLE_DEVICES=4 vllm serve Qwen/Qwen3-32B \
+  --host 127.0.0.1 --port 8004 \
+  --max-model-len 8192 \
+  --gpu-memory-utilization 0.85
+
 # Gemma-3-4B-IT
 CUDA_VISIBLE_DEVICES=2 vllm serve google/gemma-3-4b-it \
   --host 127.0.0.1 --port 8002 \
@@ -143,6 +149,14 @@ python generate_answers/run_mintaka_regimes.py \
   --model-choice qwen \
   --no-launch-vllm-server \
   --vllm-base-url http://127.0.0.1:8001/v1
+
+# Qwen3-32B
+python generate_answers/run_mintaka_regimes.py \
+  --limit 300 \
+  --model-name Qwen/Qwen3-32B \
+  --model-choice qwen \
+  --no-launch-vllm-server \
+  --vllm-base-url http://127.0.0.1:8004/v1
 
 # Gemma-3-4B-IT
 python generate_answers/run_mintaka_regimes.py \
@@ -196,7 +210,7 @@ python generate_answers/run_mintaka_regimes.py \
 - Pairwise: same model judges equivalence vs. open-ended; outputs agreed answer or "I don't know."
 - Correctness judging for baselines uses Gemini 2.5 Flash by default (`CORRECTNESS_MODEL_NAME`), returning JSON with only `{ "correct": -1/0/1 }`.
 
-Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
+Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemini-2.5-pro`, `qwen3-8b`, `qwen3-32b`, `llama-3.1-8b-instruct`, `gemma-3-4b-it`, `mistralai/Mistral-7B-Instruct-v0.3`, `llama-3.3-70B-Instruct`, `qwen-2.5-72B-Instruct`. Legacy shorthands (`gemini`, `qwen`, `llama`, `gemma`, `mistral`) remain available, and you can still pass a fully custom `--model-name`.
 
 ### Bamboogle baselines
 
@@ -222,6 +236,7 @@ Supported `--model-choice` presets (case-insensitive): `gemini-2.5-flash`, `gemi
 **Example vLLM presets we used**
 
 - Qwen-3-8B (8001): `--model-choice qwen3-8b --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8001/v1`
+- Qwen-3-32B (8004): `--model-choice qwen3-32b --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8004/v1`
 - Gemma-3-4B-IT (8002): `--model-choice gemma --model-name google/gemma-3-4b-it --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8002/v1`
 - Mistral-7B (8003): `--model-name mistralai/Mistral-7B-Instruct-v0.3 --model-choice mistral --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8003/v1`
 - Llama-3.1-8B (8000): `--model-choice llama-3.1-8b-instruct --model-name meta-llama/Llama-3.1-8B-Instruct --no-launch-vllm-server --vllm-base-url http://127.0.0.1:8000/v1`
@@ -283,6 +298,11 @@ Follow the same two-step flow as Mintaka:
       --limit 200 \
       --model-choice qwen3-8b \
       --model-name Qwen/Qwen3-8B
+
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 200 \
+      --model-choice qwen3-32b \
+      --model-name Qwen/Qwen3-32B
     ```
   - Example sweep commands (mirroring the Mintaka setup):
     ```bash
@@ -303,6 +323,15 @@ Follow the same two-step flow as Mintaka:
       --no-launch-vllm-server \
       --vllm-base-url http://127.0.0.1:8001/v1 \
       --output results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_regimes_sample.jsonl
+
+    # Qwen3-32B
+    python generate_answers/run_hotpotqa_regimes.py \
+      --limit 300 \
+      --model-name Qwen/Qwen3-32B \
+      --model-choice qwen \
+      --no-launch-vllm-server \
+      --vllm-base-url http://127.0.0.1:8004/v1 \
+      --output results/generation/hotpotqa/qwen-qwen3-32b/hotpotqa_regimes_sample.jsonl
 
     # Gemma-3-4B-IT
     python generate_answers/run_hotpotqa_regimes.py \
@@ -333,19 +362,26 @@ Follow the same two-step flow as Mintaka:
   python consistency_evaluation/compare_hotpotqa.py \
     --file_a results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_sequential.json \
     --file_b results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_open_ended.json
+
+  python consistency_evaluation/compare_hotpotqa.py \
+    --file_a results/generation/hotpotqa/qwen-qwen3-32b/hotpotqa_sequential.json \
+    --file_b results/generation/hotpotqa/qwen-qwen3-32b/hotpotqa_open_ended.json
   ```
-  Batch vs open-ended: `python consistency_evaluation/run_hotpotqa_consistency.py --model qwen-qwen3-8b`
+  Batch vs open-ended: `python consistency_evaluation/run_hotpotqa_consistency.py --model qwen-qwen3-8b` (or `qwen-qwen3-32b`)
 
 - **Correctness (string-eval) scoring**  
   Single regime:  
   ```bash
   python correctness_evaluation/hotpotqa_correctness.py \
     --answers results/generation/hotpotqa/qwen-qwen3-8b/hotpotqa_sequential.json
+
+  python correctness_evaluation/hotpotqa_correctness.py \
+    --answers results/generation/hotpotqa/qwen-qwen3-32b/hotpotqa_sequential.json
   ```
-  Batch all regimes: `python correctness_evaluation/run_hotpotqa_correctness.py --model qwen-qwen3-8b`
+  Batch all regimes: `python correctness_evaluation/run_hotpotqa_correctness.py --model qwen-qwen3-8b` (or `qwen-qwen3-32b`)
 
 - **One-shot evaluation helper**  
-  `python run_hotpotqa_evaluations.py --model qwen-qwen3-8b --run-correctness` runs both consistency (assistive/sequential/model-generated vs open-ended) and all requested correctness regimes.
+  `python run_hotpotqa_evaluations.py --model qwen-qwen3-8b --run-correctness` (or `qwen-qwen3-32b`) runs both consistency (assistive/sequential/model-generated vs open-ended) and all requested correctness regimes.
 
 Outputs land in `results/correctness/hotpotqa/<model>/hotpotqa_<regime>_correctness.json` and `results/consistency/hotpotqa/<model>/hotpotqa_<regime_a>_vs_<regime_b>_consistency.json`.
 
@@ -377,6 +413,12 @@ CRAG now follows the exact same structure as Mintaka/HotpotQA:
 python generate_answers/run_crag_regimes.py \
   --model-choice qwen3-8b \
   --model-name Qwen/Qwen3-8B \
+  --limit 300 \
+  --resume
+
+python generate_answers/run_crag_regimes.py \
+  --model-choice qwen3-32b \
+  --model-name Qwen/Qwen3-32B \
   --limit 300 \
   --resume
 ```
@@ -428,6 +470,7 @@ python scripts/repair_consistency_api_errors.py --apply
 
 # Only repair a specific model
 python scripts/repair_consistency_api_errors.py --apply --only hotpotqa:qwen-qwen3-8b
+python scripts/repair_consistency_api_errors.py --apply --only hotpotqa:qwen-qwen3-32b
 ```
 
 Refresh your Vertex/ADC credentials via `gcloud auth application-default login` (or set `GOOGLE_APPLICATION_CREDENTIALS`) before running these scripts.

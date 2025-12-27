@@ -41,6 +41,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--judge-model", type=str, default=None)
     parser.add_argument("--judge-temperature", type=float, default=None)
     parser.add_argument("--judge-max-tokens", type=int, default=None)
+    parser.add_argument("--batch", action="store_true", help="Use Vertex batch prediction for Gemini judge.")
+    parser.add_argument("--batch-fetch", action="store_true", help="Fetch batch outputs instead of submitting.")
+    parser.add_argument("--batch-input-uri", type=str, default=None, help="GCS URI for batch input JSONL. Supports {dataset} and {model_slug}.")
+    parser.add_argument("--batch-output-uri", type=str, default=None, help="GCS URI prefix for batch output. Supports {dataset} and {model_slug}.")
+    parser.add_argument("--batch-upload", action="store_true", help="Upload batch input JSONL via gsutil.")
     parser.add_argument("--sleep", type=float, default=None)
     parser.add_argument("--debug", action="store_true")
     return parser.parse_args()
@@ -82,6 +87,16 @@ def build_command(dataset: str, model_slug: str, dsl_path: Path, args: argparse.
     _extend_flag(cmd, "--judge-model", args.judge_model)
     _extend_flag(cmd, "--judge-temperature", args.judge_temperature)
     _extend_flag(cmd, "--judge-max-tokens", args.judge_max_tokens)
+    if args.batch:
+        cmd.append("--batch")
+    if args.batch_fetch:
+        cmd.append("--batch-fetch")
+    if args.batch_upload:
+        cmd.append("--batch-upload")
+    if args.batch_input_uri:
+        cmd.extend(["--batch-input-uri", args.batch_input_uri.format(dataset=dataset, model_slug=model_slug)])
+    if args.batch_output_uri:
+        cmd.extend(["--batch-output-uri", args.batch_output_uri.format(dataset=dataset, model_slug=model_slug)])
     _extend_flag(cmd, "--sleep", args.sleep)
     if args.debug:
         cmd.append("--debug")

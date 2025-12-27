@@ -3,6 +3,9 @@ from typing import Any, Dict, Iterable, List, Optional
 
 import os
 import json
+import shutil
+import subprocess
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from dotenv import load_dotenv
@@ -264,7 +267,7 @@ class LlamaModel(BaseModel):
 
 
 class QwenModel(BaseModel):
-    def __init__(self, model_name: str = "Qwen/Qwen3-8B", load_in_8bit: bool = False):
+    def __init__(self, model_name: str = "Qwen/Qwen3-8B", load_in_8bit: bool = False):  # or Qwen/Qwen3-32B
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         if self.tokenizer.pad_token is None:
@@ -551,6 +554,149 @@ class GeminiVertexModel(BaseModel):
         return text
 
 
+class VertexBatchHelper:
+    """Helpers for Vertex batch prediction jobs (Gemini)."""
+
+    @staticmethod
+    def build_request(
+        user_prompt: str,
+        system_prompt: str,
+        *,
+        temperature: float,
+        max_tokens: int,
+        top_p: float = 0.95,
+        top_k: int = 64,
+    ) -> Dict[str, Any]:
+        request: Dict[str, Any] = {
+            "contents": [
+                {"role": "user", "parts": [{"text": user_prompt}]},
+            ],
+            "generationConfig": {
+                "temperature": max(0.0, temperature),
+                "topP": top_p,
+                "topK": top_k,
+                "maxOutputTokens": max_tokens,
+            },
+        }
+        if system_prompt:
+            request["systemInstruction"] = {"parts": [{"text": system_prompt}]}
+        return {"request": request}
+
+    @staticmethod
+    def write_jsonl(path: Path, lines: List[Dict[str, Any]]) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", encoding="utf-8") as fp:
+            for line in lines:
+                fp.write(json.dumps(line, ensure_ascii=False) + "\n")
+
+    @staticmethod
+    def upload_to_gcs(local_path: Path, gcs_uri: str) -> None:
+        if not gcs_uri.startswith("gs://"):
+            raise ValueError("Batch input URI must be a gs:// path.")
+        gsutil = shutil.which("gsutil")
+        if not gsutil:
+            raise RuntimeError("gsutil not found on PATH. Upload the JSONL to GCS manually.")
+        subprocess.run([gsutil, "cp", str(local_path), gcs_uri], check=True)
+
+    @staticmethod
+    def submit_batch_job(
+        model_name: str,
+        input_uri: str,
+        output_uri_prefix: str,
+        display_name: str,
+        *,
+        project_id: Optional[str] = None,
+        location: Optional[str] = None,
+    ) -> str:
+        from google.auth import default
+        from google.auth.transport.requests import Request
+
+        resolved_location = location or os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
+        resolved_project = project_id or os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT"))
+        if not resolved_project:
+            raise RuntimeError("Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT for batch jobs.")
+
+        model_path = model_name
+        if model_name.startswith("google/"):
+            model_path = f"publishers/google/models/{model_name.split('/', 1)[1]}"
+
+        if resolved_location == "global":
+            base = "https://aiplatform.googleapis.com"
+        else:
+            base = f"https://{resolved_location}-aiplatform.googleapis.com"
+
+        url = f"{base}/v1/projects/{resolved_project}/locations/{resolved_location}/batchPredictionJobs"
+
+        body = {
+            "displayName": display_name,
+            "model": model_path,
+            "inputConfig": {
+                "instancesFormat": "jsonl",
+                "gcsSource": {"uris": [input_uri]},
+            },
+            "outputConfig": {
+                "predictionsFormat": "jsonl",
+                "gcsDestination": {"outputUriPrefix": output_uri_prefix},
+            },
+        }
+
+        credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        credentials.refresh(Request())
+        data = json.dumps(body).encode("utf-8")
+        req = urllib.request.Request(url, data=data, method="POST")
+        req.add_header("Authorization", f"Bearer {credentials.token}")
+        req.add_header("Content-Type", "application/json")
+
+        with urllib.request.urlopen(req) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        name = payload.get("name", "")
+        if not name:
+            raise RuntimeError(f"Batch job creation failed: {payload}")
+        return name
+
+    @staticmethod
+    def list_gcs_jsonl(prefix: str) -> List[str]:
+        if not prefix.startswith("gs://"):
+            raise ValueError("Batch output URI must be a gs:// path.")
+        gsutil = shutil.which("gsutil")
+        if not gsutil:
+            raise RuntimeError("gsutil not found on PATH. Download batch output manually.")
+        result = subprocess.run([gsutil, "ls", prefix], check=True, capture_output=True, text=True)
+        return [line.strip() for line in result.stdout.splitlines() if line.strip().endswith(".jsonl")]
+
+    @staticmethod
+    def read_gcs_jsonl(uri: str) -> List[str]:
+        gsutil = shutil.which("gsutil")
+        if not gsutil:
+            raise RuntimeError("gsutil not found on PATH. Download batch output manually.")
+        result = subprocess.run([gsutil, "cat", uri], check=True, capture_output=True, text=True)
+        return [line for line in result.stdout.splitlines() if line.strip()]
+
+    @staticmethod
+    def extract_text(record: Dict[str, Any]) -> str:
+        candidate = None
+        response = record.get("response")
+        if isinstance(response, list) and response:
+            response = response[0]
+        if isinstance(response, dict):
+            candidate = response.get("candidates") or response.get("prediction") or response.get("predictions")
+        elif record.get("predictions"):
+            candidate = record.get("predictions")
+
+        if isinstance(candidate, list) and candidate:
+            candidate = candidate[0]
+        if isinstance(candidate, dict):
+            content = candidate.get("content")
+            if isinstance(content, dict):
+                parts = content.get("parts", [])
+                if isinstance(parts, list) and parts:
+                    text = parts[0].get("text")
+                    if text:
+                        return str(text).strip()
+            if "text" in candidate:
+                return str(candidate.get("text", "")).strip()
+        return ""
+
 class HFChatModel(BaseModel):
     def __init__(self, model_name: str, cache_dir: Optional[str] = None):
         if not HF_AVAILABLE:
@@ -814,9 +960,13 @@ def get_model(model_choice: str, model_name: Optional[str] = None) -> BaseModel:
     mc = (model_choice or "gemini").lower()
     if mc == "gemini":
         return GeminiVertexModel(model_name or "google/gemini-2.5-flash")
-    if mc in ("qwen", "llama", "gemma", "mistral", "olmo"):
+    if mc in ("qwen", "qwen3-8b", "qwen-3-8b", "qwen3-32b", "qwen-3-32b", "llama", "gemma", "mistral", "olmo"):
         name = model_name or {
             "qwen": "Qwen/Qwen3-8B",
+            "qwen3-8b": "Qwen/Qwen3-8B",
+            "qwen-3-8b": "Qwen/Qwen3-8B",
+            "qwen3-32b": "Qwen/Qwen3-32B",
+            "qwen-3-32b": "Qwen/Qwen3-32B",
             "llama": "meta-llama/Llama-3.1-8B-Instruct",
             "gemma": "google/gemma-3-4b-it",
             "mistral": "mistralai/Mistral-7B-Instruct-v0.3",

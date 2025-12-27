@@ -45,7 +45,7 @@ def add_shared_generation_args(parser: argparse.ArgumentParser) -> argparse.Argu
     )
     parser.add_argument(
         "--model-choice",
-        default="qwen3-8b",
+        default="qwen3-8b",  # qwen3-32b also supported
         help=(
             "Preset model choice (default: %(default)s). "
             "Supported presets include: " + ", ".join(PRIMARY_MODEL_CHOICES) + ". "
