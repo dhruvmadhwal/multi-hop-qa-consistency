@@ -110,40 +110,6 @@ def _safe_load_json(path: Path) -> Optional[dict]:
         return None
 
 
-def _compute_baseline_overlap(records: Iterable[dict]) -> Optional[Dict[str, object]]:
-    total = 0
-    tp = fp = fn = 0
-    for record in records:
-        if not isinstance(record, dict):
-            continue
-        total += 1
-        accepted = bool(record.get("accepted"))
-        try:
-            correct = int(record.get("correct"))
-        except Exception:
-            correct = 0
-        is_correct = correct == 1
-        if not accepted and not is_correct:
-            tp += 1
-        elif not accepted and is_correct:
-            fp += 1
-        elif accepted and not is_correct:
-            fn += 1
-    if total == 0:
-        return None
-    predicted_rejects = tp + fp
-    actual_incorrect = tp + fn
-    denom = tp + fp + fn
-    overlap_rate = (tp / denom) if denom else None
-    return {
-        "total": total,
-        "predicted_rejects": predicted_rejects,
-        "actual_incorrect": actual_incorrect,
-        "overlap": tp,
-        "overlap_rate": overlap_rate,
-    }
-
-
 def _tally_correctness_records(records: Iterable[dict]) -> Optional[Tuple[int, int, int, int]]:
     evaluated = 0
     correct = 0
@@ -315,7 +281,7 @@ def load_generation_counts(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def load_baseline_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+def load_baseline_reject_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
     rows: List[dict] = []
     base_dir = results_dir / "baselines"
     if not base_dir.exists():
@@ -323,13 +289,17 @@ def load_baseline_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
             columns=[
                 "dataset",
                 "model",
-                "baseline",
-                "total",
-                "predicted_rejects",
-                "actual_incorrect",
+                "baseline_a",
+                "baseline_b",
+                "rejects_a",
+                "rejects_b",
                 "overlap",
-                "overlap_rate",
-                "path",
+                "overlap_pct_a",
+                "overlap_pct_b",
+                "jaccard",
+                "incorrect_overlap",
+                "overlap_precision",
+                "overlap_recall",
             ]
         )
 
@@ -337,6 +307,8 @@ def load_baseline_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
         dataset = dataset_dir.name
         for model_dir in sorted(d for d in dataset_dir.iterdir() if d.is_dir()):
             model = canonicalize_model(model_dir.name) or model_dir.name
+            rejects_by_baseline: Dict[str, set] = {}
+            correctness_by_id: Dict[str, int] = {}
             for json_file in sorted(model_dir.glob("*.json")):
                 if "ic_idk_pools" in json_file.parts or "pool" in json_file.name:
                     continue
@@ -346,20 +318,60 @@ def load_baseline_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
                 records = payload.get("records")
                 if not isinstance(records, list):
                     continue
-                metrics = _compute_baseline_overlap(records)
-                if not metrics:
-                    continue
                 stem = json_file.stem
                 baseline = stem
                 if stem.startswith(f"{dataset}_"):
                     baseline = stem[len(dataset) + 1 :]
+                rejected = set()
+                for record in records:
+                    if not isinstance(record, dict):
+                        continue
+                    if not record.get("accepted"):
+                        ex_id = record.get("id")
+                        if isinstance(ex_id, str):
+                            rejected.add(ex_id)
+                    ex_id = record.get("id")
+                    if isinstance(ex_id, str) and ex_id not in correctness_by_id:
+                        correct_val = record.get("correct")
+                        if correct_val in (0, 1, -1):
+                            correctness_by_id[ex_id] = int(correct_val)
+                rejects_by_baseline[baseline] = rejected
+
+            if not rejects_by_baseline:
+                continue
+
+            total_incorrect = sum(1 for v in correctness_by_id.values() if v == 0)
+
+            baselines = sorted(rejects_by_baseline.keys())
+            for baseline_a in baselines:
+                for baseline_b in baselines:
+                    if baseline_a == baseline_b:
+                        continue
+                    rej_a = rejects_by_baseline.get(baseline_a, set())
+                    rej_b = rejects_by_baseline.get(baseline_b, set())
+                    overlap_set = rej_a & rej_b
+                    overlap = len(overlap_set)
+                    rejects_a = len(rej_a)
+                    rejects_b = len(rej_b)
+                    union = len(rej_a | rej_b)
+                    incorrect_overlap = sum(
+                        1 for ex_id in overlap_set if correctness_by_id.get(ex_id) == 0
+                    )
                 rows.append(
                     {
                         "dataset": dataset,
                         "model": model,
-                        "baseline": baseline,
-                        "path": str(json_file.relative_to(REPO_ROOT)),
-                        **metrics,
+                        "baseline_a": baseline_a,
+                        "baseline_b": baseline_b,
+                        "rejects_a": rejects_a,
+                        "rejects_b": rejects_b,
+                        "overlap": overlap,
+                        "overlap_pct_a": (overlap / rejects_a) if rejects_a else None,
+                        "overlap_pct_b": (overlap / rejects_b) if rejects_b else None,
+                        "jaccard": (overlap / union) if union else None,
+                        "incorrect_overlap": incorrect_overlap,
+                        "overlap_precision": (incorrect_overlap / overlap) if overlap else None,
+                        "overlap_recall": (incorrect_overlap / total_incorrect) if total_incorrect else None,
                     }
                 )
 
@@ -926,7 +938,7 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
     correctness_df = load_correctness_dataframe(results_dir)
     consistency_df = load_consistency_dataframe(results_dir)
     generation_df = load_generation_counts(results_dir)
-    baseline_overlap_df = load_baseline_overlap(results_dir)
+    baseline_overlap_df = load_baseline_reject_overlap(results_dir)
     steps_df = load_model_generated_steps(results_dir)
     coverage_df = _build_regime_coverage(generation_df, correctness_df, consistency_df)
     consistency_examples = build_consistency_correctness_examples(results_dir)

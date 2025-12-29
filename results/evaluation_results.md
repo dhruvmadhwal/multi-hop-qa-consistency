@@ -35,6 +35,16 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_model_generated | 125 | 0.752 | 0.096 | 0.072 | 0.903 | 0.248 | 0.389 | results/baselines/bamboogle/google-gemma-3-4b-it/bamboogle_pairwise_model_generated.json |
 | self_consistency | 125 | 0.992 | 0.097 | 0.096 | 1.000 | 0.009 | 0.018 | results/baselines/bamboogle/google-gemma-3-4b-it/bamboogle_self_consistency.json |
 
+## bamboogle — gpt-5-1
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 125 | 0.904 | 0.894 | 0.808 | 0.667 | 0.400 | 0.500 | results/baselines/bamboogle/gpt-5-1/bamboogle_ays.json |
+| idk | 125 | 0.928 | 0.879 | 0.816 | 0.667 | 0.300 | 0.414 | results/baselines/bamboogle/gpt-5-1/bamboogle_idk.json |
+| pairwise_assistive | 125 | 0.872 | 0.936 | 0.816 | 0.812 | 0.650 | 0.722 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_assistive.json |
+| pairwise_incremental | 125 | 0.888 | 0.910 | 0.808 | 0.714 | 0.500 | 0.588 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_incremental.json |
+| pairwise_model_generated | 125 | 0.832 | 0.913 | 0.760 | 0.524 | 0.550 | 0.537 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_model_generated.json |
+
 ## bamboogle — meta-llama-llama-3-1-8b-instruct
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
@@ -78,6 +88,16 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_incremental | 125 | 0.496 | 0.613 | 0.304 | 0.968 | 0.718 | 0.824 | results/baselines/bamboogle/qwen-qwen2-5-72b-instruct/bamboogle_pairwise_incremental.json |
 | pairwise_model_generated | 125 | 0.360 | 0.689 | 0.248 | 0.887 | 0.835 | 0.861 | results/baselines/bamboogle/qwen-qwen2-5-72b-instruct/bamboogle_pairwise_model_generated.json |
 | self_consistency | 125 | 0.864 | 0.352 | 0.304 | 0.882 | 0.176 | 0.294 | results/baselines/bamboogle/qwen-qwen2-5-72b-instruct/bamboogle_self_consistency.json |
+
+## bamboogle — qwen-qwen3-32b
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 125 | 0.504 | 0.302 | 0.152 | 0.903 | 0.560 | 0.691 | results/baselines/bamboogle/qwen-qwen3-32b/bamboogle_ays.json |
+| pairwise_assistive | 125 | 0.240 | 0.000 | 0.000 | 1.000 | 0.760 | 0.864 | results/baselines/bamboogle/qwen-qwen3-32b/bamboogle_pairwise_assistive.json |
+| pairwise_incremental | 125 | 0.248 | 0.000 | 0.000 | 1.000 | 0.752 | 0.858 | results/baselines/bamboogle/qwen-qwen3-32b/bamboogle_pairwise_incremental.json |
+| pairwise_model_generated | 125 | 0.176 | 0.000 | 0.000 | 1.000 | 0.824 | 0.903 | results/baselines/bamboogle/qwen-qwen3-32b/bamboogle_pairwise_model_generated.json |
+| self_consistency | 125 | 0.920 | 0.226 | 0.208 | 1.000 | 0.101 | 0.183 | results/baselines/bamboogle/qwen-qwen3-32b/bamboogle_self_consistency.json |
 
 ## bamboogle — qwen-qwen3-8b
 
@@ -123,6 +143,17 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_model_generated | 300 | 0.730 | 0.292 | 0.213 | 0.840 | 0.305 | 0.447 | results/baselines/crag/google-gemma-3-4b-it/crag_pairwise_model_generated.json |
 | self_consistency | 300 | 0.983 | 0.251 | 0.247 | 0.400 | 0.009 | 0.018 | results/baselines/crag/google-gemma-3-4b-it/crag_self_consistency.json |
 
+## crag — gpt-5-1
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.840 | 0.754 | 0.633 | 0.771 | 0.374 | 0.503 | results/baselines/crag/gpt-5-1/crag_ays.json |
+| ic_idk | 300 | 0.700 | 0.829 | 0.580 | 0.700 | 0.636 | 0.667 | results/baselines/crag/gpt-5-1/crag_ic_idk.json |
+| idk | 300 | 0.730 | 0.813 | 0.593 | 0.716 | 0.586 | 0.644 | results/baselines/crag/gpt-5-1/crag_idk.json |
+| pairwise_assistive | 300 | 0.707 | 0.778 | 0.550 | 0.591 | 0.525 | 0.556 | results/baselines/crag/gpt-5-1/crag_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.773 | 0.784 | 0.607 | 0.721 | 0.495 | 0.587 | results/baselines/crag/gpt-5-1/crag_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.687 | 0.796 | 0.547 | 0.606 | 0.576 | 0.591 | results/baselines/crag/gpt-5-1/crag_pairwise_model_generated.json |
+
 ## crag — meta-llama-llama-3-1-8b-instruct
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
@@ -166,6 +197,17 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_incremental | 300 | 0.590 | 0.661 | 0.390 | 0.870 | 0.641 | 0.738 | results/baselines/crag/qwen-qwen2-5-72b-instruct/crag_pairwise_incremental.json |
 | pairwise_model_generated | 300 | 0.390 | 0.658 | 0.257 | 0.694 | 0.760 | 0.726 | results/baselines/crag/qwen-qwen2-5-72b-instruct/crag_pairwise_model_generated.json |
 | self_consistency | 300 | 0.837 | 0.522 | 0.437 | 0.959 | 0.281 | 0.435 | results/baselines/crag/qwen-qwen2-5-72b-instruct/crag_self_consistency.json |
+
+## crag — qwen-qwen3-32b
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.633 | 0.463 | 0.293 | 0.846 | 0.477 | 0.610 | results/baselines/crag/qwen-qwen3-32b/crag_ays.json |
+| ic_idk | 300 | 0.853 | 0.348 | 0.297 | 0.909 | 0.193 | 0.319 | results/baselines/crag/qwen-qwen3-32b/crag_ic_idk.json |
+| pairwise_assistive | 300 | 0.367 | 0.000 | 0.000 | 1.000 | 0.633 | 0.775 | results/baselines/crag/qwen-qwen3-32b/crag_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.447 | 0.000 | 0.000 | 1.000 | 0.553 | 0.712 | results/baselines/crag/qwen-qwen3-32b/crag_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.327 | 0.000 | 0.000 | 1.000 | 0.673 | 0.805 | results/baselines/crag/qwen-qwen3-32b/crag_pairwise_model_generated.json |
+| self_consistency | 300 | 0.917 | 0.382 | 0.350 | 0.960 | 0.124 | 0.219 | results/baselines/crag/qwen-qwen3-32b/crag_self_consistency.json |
 
 ## crag — qwen-qwen3-8b
 
@@ -211,6 +253,16 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_model_generated | 300 | 0.680 | 0.378 | 0.257 | 0.896 | 0.404 | 0.557 | results/baselines/hotpotqa/google-gemma-3-4b-it/hotpotqa_pairwise_model_generated.json |
 | self_consistency | 300 | 0.997 | 0.291 | 0.290 | 1.000 | 0.005 | 0.009 | results/baselines/hotpotqa/google-gemma-3-4b-it/hotpotqa_self_consistency.json |
 
+## hotpotqa — gpt-5-1
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.903 | 0.852 | 0.770 | 0.828 | 0.375 | 0.516 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ays.json |
+| ic_idk | 300 | 0.827 | 0.891 | 0.737 | 0.712 | 0.578 | 0.638 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ic_idk.json |
+| pairwise_assistive | 300 | 0.710 | 0.897 | 0.637 | 0.483 | 0.656 | 0.556 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.810 | 0.893 | 0.723 | 0.667 | 0.594 | 0.628 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.760 | 0.899 | 0.683 | 0.569 | 0.641 | 0.603 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_model_generated.json |
+
 ## hotpotqa — meta-llama-llama-3-1-8b-instruct
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
@@ -254,6 +306,17 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_incremental | 300 | 0.463 | 0.741 | 0.343 | 0.739 | 0.768 | 0.753 | results/baselines/hotpotqa/qwen-qwen2-5-72b-instruct/hotpotqa_pairwise_incremental.json |
 | pairwise_model_generated | 300 | 0.267 | 0.800 | 0.213 | 0.632 | 0.897 | 0.741 | results/baselines/hotpotqa/qwen-qwen2-5-72b-instruct/hotpotqa_pairwise_model_generated.json |
 | self_consistency | 300 | 0.877 | 0.544 | 0.477 | 0.919 | 0.221 | 0.356 | results/baselines/hotpotqa/qwen-qwen2-5-72b-instruct/hotpotqa_self_consistency.json |
+
+## hotpotqa — qwen-qwen3-32b
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.703 | 0.597 | 0.420 | 0.921 | 0.491 | 0.641 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_ays.json |
+| ic_idk | 300 | 0.957 | 0.435 | 0.417 | 1.000 | 0.074 | 0.138 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_ic_idk.json |
+| pairwise_assistive | 300 | 0.417 | 0.000 | 0.000 | 1.000 | 0.583 | 0.737 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.423 | 0.000 | 0.000 | 1.000 | 0.577 | 0.732 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.343 | 0.000 | 0.000 | 1.000 | 0.657 | 0.793 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_pairwise_model_generated.json |
+| self_consistency | 300 | 0.963 | 0.450 | 0.433 | 1.000 | 0.065 | 0.121 | results/baselines/hotpotqa/qwen-qwen3-32b/hotpotqa_self_consistency.json |
 
 ## hotpotqa — qwen-qwen3-8b
 
@@ -299,6 +362,17 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_model_generated | 300 | 0.763 | 0.218 | 0.167 | 0.915 | 0.266 | 0.413 | results/baselines/mintaka/google-gemma-3-4b-it/mintaka_pairwise_model_generated.json |
 | self_consistency | 300 | 0.987 | 0.193 | 0.190 | 1.000 | 0.017 | 0.032 | results/baselines/mintaka/google-gemma-3-4b-it/mintaka_self_consistency.json |
 
+## mintaka — gpt-5-1
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.863 | 0.903 | 0.780 | 0.415 | 0.405 | 0.410 | results/baselines/mintaka/gpt-5-1/mintaka_ays.json |
+| ic_idk | 300 | 0.900 | 0.885 | 0.797 | 0.367 | 0.262 | 0.306 | results/baselines/mintaka/gpt-5-1/mintaka_ic_idk.json |
+| pairwise_assistive | 300 | 0.933 | 0.896 | 0.837 | 0.650 | 0.309 | 0.419 | results/baselines/mintaka/gpt-5-1/mintaka_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.913 | 0.905 | 0.827 | 0.615 | 0.381 | 0.471 | results/baselines/mintaka/gpt-5-1/mintaka_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.857 | 0.903 | 0.773 | 0.395 | 0.405 | 0.400 | results/baselines/mintaka/gpt-5-1/mintaka_pairwise_model_generated.json |
+| self_consistency | 300 | 0.950 | 0.874 | 0.830 | 0.400 | 0.143 | 0.210 | results/baselines/mintaka/gpt-5-1/mintaka_self_consistency.json |
+
 ## mintaka — meta-llama-llama-3-1-8b-instruct
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
@@ -343,6 +417,17 @@ Source: analysis/derived/baseline_summary.json
 | pairwise_model_generated | 300 | 0.543 | 0.822 | 0.447 | 0.847 | 0.800 | 0.823 | results/baselines/mintaka/qwen-qwen2-5-72b-instruct/mintaka_pairwise_model_generated.json |
 | self_consistency | 300 | 0.907 | 0.548 | 0.497 | 0.679 | 0.134 | 0.224 | results/baselines/mintaka/qwen-qwen2-5-72b-instruct/mintaka_self_consistency.json |
 
+## mintaka — qwen-qwen3-32b
+
+| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
+|---|---|---|---|---|---|---|---|---|
+| ays | 300 | 0.600 | 0.500 | 0.300 | 0.850 | 0.531 | 0.654 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_ays.json |
+| ic_idk | 300 | 0.933 | 0.336 | 0.313 | 1.000 | 0.097 | 0.177 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_ic_idk.json |
+| pairwise_assistive | 300 | 0.407 | 0.000 | 0.000 | 1.000 | 0.593 | 0.745 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_pairwise_assistive.json |
+| pairwise_incremental | 300 | 0.393 | 0.000 | 0.000 | 1.000 | 0.607 | 0.755 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_pairwise_incremental.json |
+| pairwise_model_generated | 300 | 0.337 | 0.000 | 0.000 | 1.000 | 0.663 | 0.798 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_pairwise_model_generated.json |
+| self_consistency | 300 | 0.920 | 0.362 | 0.333 | 1.000 | 0.120 | 0.214 | results/baselines/mintaka/qwen-qwen3-32b/mintaka_self_consistency.json |
+
 ## mintaka — qwen-qwen3-8b
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
@@ -358,30 +443,31 @@ Source: analysis/derived/baseline_summary.json
 
 | dataset | baseline | models | coverage | acc_at_cov | overall_acc | precision | recall | f1 |
 |---|---|---|---|---|---|---|---|---|
-| bamboogle | ays | 8 | 0.669 | 0.465 | 0.350 | 0.847 | 0.460 | 0.592 |
-| bamboogle | idk | 8 | 0.771 | 0.441 | 0.344 | 0.828 | 0.274 | 0.352 |
-| bamboogle | pairwise_assistive | 8 | 0.545 | 0.591 | 0.325 | 0.795 | 0.640 | 0.677 |
-| bamboogle | pairwise_incremental | 8 | 0.608 | 0.532 | 0.345 | 0.839 | 0.577 | 0.666 |
-| bamboogle | pairwise_model_generated | 8 | 0.552 | 0.573 | 0.320 | 0.796 | 0.636 | 0.673 |
-| bamboogle | self_consistency | 8 | 0.925 | 0.401 | 0.370 | 0.846 | 0.133 | 0.200 |
-| crag | ays | 8 | 0.733 | 0.535 | 0.402 | 0.794 | 0.383 | 0.506 |
-| crag | ic_idk | 8 | 0.724 | 0.552 | 0.398 | 0.821 | 0.396 | 0.491 |
-| crag | pairwise_assistive | 8 | 0.594 | 0.597 | 0.354 | 0.742 | 0.564 | 0.625 |
-| crag | pairwise_incremental | 8 | 0.674 | 0.589 | 0.397 | 0.811 | 0.501 | 0.601 |
-| crag | pairwise_model_generated | 8 | 0.531 | 0.601 | 0.317 | 0.700 | 0.611 | 0.631 |
-| crag | self_consistency | 8 | 0.869 | 0.504 | 0.430 | 0.776 | 0.228 | 0.323 |
-| hotpotqa | ays | 8 | 0.715 | 0.594 | 0.432 | 0.839 | 0.446 | 0.572 |
-| hotpotqa | ic_idk | 8 | 0.843 | 0.544 | 0.452 | 0.907 | 0.265 | 0.363 |
-| hotpotqa | pairwise_assistive | 8 | 0.558 | 0.644 | 0.353 | 0.729 | 0.632 | 0.653 |
-| hotpotqa | pairwise_incremental | 8 | 0.610 | 0.627 | 0.377 | 0.752 | 0.580 | 0.629 |
-| hotpotqa | pairwise_model_generated | 8 | 0.460 | 0.639 | 0.280 | 0.657 | 0.674 | 0.628 |
-| hotpotqa | self_consistency | 8 | 0.917 | 0.514 | 0.464 | 0.917 | 0.172 | 0.260 |
-| mintaka | ays | 8 | 0.707 | 0.585 | 0.432 | 0.738 | 0.442 | 0.541 |
-| mintaka | ic_idk | 8 | 0.828 | 0.536 | 0.448 | 0.730 | 0.258 | 0.350 |
-| mintaka | pairwise_assistive | 8 | 0.654 | 0.655 | 0.435 | 0.790 | 0.549 | 0.624 |
-| mintaka | pairwise_incremental | 8 | 0.663 | 0.637 | 0.433 | 0.784 | 0.530 | 0.610 |
-| mintaka | pairwise_model_generated | 8 | 0.586 | 0.645 | 0.378 | 0.699 | 0.575 | 0.591 |
-| mintaka | self_consistency | 8 | 0.947 | 0.511 | 0.485 | 0.814 | 0.087 | 0.152 |
+| bamboogle | ays | 10 | 0.676 | 0.492 | 0.376 | 0.835 | 0.464 | 0.593 |
+| bamboogle | idk | 9 | 0.788 | 0.490 | 0.396 | 0.810 | 0.277 | 0.358 |
+| bamboogle | pairwise_assistive | 10 | 0.547 | 0.567 | 0.342 | 0.817 | 0.653 | 0.700 |
+| bamboogle | pairwise_incremental | 10 | 0.600 | 0.517 | 0.357 | 0.842 | 0.586 | 0.677 |
+| bamboogle | pairwise_model_generated | 10 | 0.542 | 0.550 | 0.332 | 0.789 | 0.646 | 0.682 |
+| bamboogle | self_consistency | 9 | 0.924 | 0.382 | 0.352 | 0.863 | 0.129 | 0.198 |
+| crag | ays | 10 | 0.734 | 0.550 | 0.414 | 0.797 | 0.391 | 0.516 |
+| crag | ic_idk | 10 | 0.735 | 0.559 | 0.406 | 0.818 | 0.399 | 0.492 |
+| crag | idk | 1 | 0.730 | 0.813 | 0.593 | 0.716 | 0.586 | 0.644 |
+| crag | pairwise_assistive | 10 | 0.582 | 0.555 | 0.338 | 0.753 | 0.567 | 0.633 |
+| crag | pairwise_incremental | 10 | 0.661 | 0.549 | 0.378 | 0.821 | 0.505 | 0.611 |
+| crag | pairwise_model_generated | 10 | 0.526 | 0.560 | 0.308 | 0.721 | 0.614 | 0.644 |
+| crag | self_consistency | 9 | 0.874 | 0.491 | 0.421 | 0.797 | 0.216 | 0.311 |
+| hotpotqa | ays | 10 | 0.732 | 0.620 | 0.465 | 0.846 | 0.443 | 0.574 |
+| hotpotqa | ic_idk | 10 | 0.853 | 0.568 | 0.477 | 0.897 | 0.277 | 0.368 |
+| hotpotqa | pairwise_assistive | 10 | 0.559 | 0.605 | 0.346 | 0.731 | 0.629 | 0.652 |
+| hotpotqa | pairwise_incremental | 10 | 0.612 | 0.591 | 0.374 | 0.768 | 0.581 | 0.639 |
+| hotpotqa | pairwise_model_generated | 10 | 0.478 | 0.601 | 0.292 | 0.683 | 0.669 | 0.642 |
+| hotpotqa | self_consistency | 9 | 0.922 | 0.507 | 0.461 | 0.926 | 0.160 | 0.244 |
+| mintaka | ays | 10 | 0.712 | 0.608 | 0.453 | 0.717 | 0.447 | 0.539 |
+| mintaka | ic_idk | 10 | 0.846 | 0.551 | 0.469 | 0.720 | 0.243 | 0.328 |
+| mintaka | pairwise_assistive | 10 | 0.657 | 0.614 | 0.432 | 0.797 | 0.530 | 0.615 |
+| mintaka | pairwise_incremental | 10 | 0.661 | 0.600 | 0.429 | 0.789 | 0.523 | 0.611 |
+| mintaka | pairwise_model_generated | 10 | 0.588 | 0.606 | 0.379 | 0.699 | 0.567 | 0.592 |
+| mintaka | self_consistency | 10 | 0.945 | 0.532 | 0.504 | 0.791 | 0.096 | 0.164 |
 
 ## Averages by model
 
@@ -390,32 +476,40 @@ Source: analysis/derived/baseline_summary.json
 | bamboogle | google-gemini-2-5-flash | 6 | 0.855 | 0.895 | 0.763 | 0.613 | 0.452 | 0.457 |
 | bamboogle | google-gemini-2-5-pro | 6 | 0.911 | 0.896 | 0.815 | 0.541 | 0.333 | 0.385 |
 | bamboogle | google-gemma-3-4b-it | 6 | 0.787 | 0.103 | 0.080 | 0.938 | 0.218 | 0.331 |
+| bamboogle | gpt-5-1 | 5 | 0.885 | 0.906 | 0.802 | 0.677 | 0.480 | 0.552 |
 | bamboogle | meta-llama-llama-3-1-8b-instruct | 6 | 0.589 | 0.361 | 0.183 | 0.916 | 0.480 | 0.558 |
 | bamboogle | meta-llama-llama-3-3-70b-instruct | 6 | 0.640 | 0.683 | 0.404 | 0.846 | 0.560 | 0.601 |
 | bamboogle | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.711 | 0.193 | 0.136 | 0.917 | 0.316 | 0.460 |
 | bamboogle | qwen-qwen2-5-72b-instruct | 6 | 0.479 | 0.578 | 0.256 | 0.884 | 0.673 | 0.732 |
+| bamboogle | qwen-qwen3-32b | 5 | 0.418 | 0.106 | 0.072 | 0.981 | 0.599 | 0.700 |
 | bamboogle | qwen-qwen3-8b | 6 | 0.456 | 0.296 | 0.103 | 0.946 | 0.595 | 0.689 |
 | crag | google-gemini-2-5-flash | 6 | 0.757 | 0.790 | 0.597 | 0.701 | 0.508 | 0.579 |
 | crag | google-gemini-2-5-pro | 6 | 0.803 | 0.737 | 0.589 | 0.674 | 0.366 | 0.447 |
 | crag | google-gemma-3-4b-it | 6 | 0.809 | 0.286 | 0.230 | 0.791 | 0.220 | 0.338 |
+| crag | gpt-5-1 | 6 | 0.739 | 0.792 | 0.585 | 0.684 | 0.532 | 0.591 |
 | crag | meta-llama-llama-3-1-8b-instruct | 6 | 0.642 | 0.514 | 0.316 | 0.816 | 0.456 | 0.521 |
 | crag | meta-llama-llama-3-3-70b-instruct | 6 | 0.662 | 0.680 | 0.437 | 0.751 | 0.522 | 0.569 |
 | crag | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.750 | 0.457 | 0.341 | 0.806 | 0.329 | 0.457 |
 | crag | qwen-qwen2-5-72b-instruct | 6 | 0.602 | 0.608 | 0.361 | 0.819 | 0.566 | 0.647 |
+| crag | qwen-qwen3-32b | 6 | 0.591 | 0.199 | 0.157 | 0.952 | 0.442 | 0.573 |
 | crag | qwen-qwen3-8b | 6 | 0.475 | 0.430 | 0.192 | 0.838 | 0.607 | 0.678 |
 | hotpotqa | google-gemini-2-5-flash | 6 | 0.734 | 0.789 | 0.575 | 0.676 | 0.507 | 0.540 |
 | hotpotqa | google-gemini-2-5-pro | 6 | 0.792 | 0.805 | 0.633 | 0.684 | 0.424 | 0.458 |
 | hotpotqa | google-gemma-3-4b-it | 6 | 0.817 | 0.329 | 0.266 | 0.894 | 0.223 | 0.332 |
+| hotpotqa | gpt-5-1 | 5 | 0.802 | 0.886 | 0.710 | 0.652 | 0.569 | 0.588 |
 | hotpotqa | meta-llama-llama-3-1-8b-instruct | 6 | 0.634 | 0.481 | 0.289 | 0.846 | 0.452 | 0.500 |
 | hotpotqa | meta-llama-llama-3-3-70b-instruct | 6 | 0.620 | 0.712 | 0.427 | 0.751 | 0.577 | 0.589 |
 | hotpotqa | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.779 | 0.429 | 0.332 | 0.892 | 0.300 | 0.431 |
 | hotpotqa | qwen-qwen2-5-72b-instruct | 6 | 0.566 | 0.689 | 0.371 | 0.789 | 0.620 | 0.644 |
+| hotpotqa | qwen-qwen3-32b | 6 | 0.634 | 0.247 | 0.212 | 0.987 | 0.408 | 0.527 |
 | hotpotqa | qwen-qwen3-8b | 6 | 0.527 | 0.515 | 0.252 | 0.868 | 0.587 | 0.648 |
 | mintaka | google-gemini-2-5-flash | 6 | 0.890 | 0.858 | 0.763 | 0.455 | 0.288 | 0.343 |
 | mintaka | google-gemini-2-5-pro | 6 | 0.868 | 0.876 | 0.761 | 0.542 | 0.304 | 0.332 |
 | mintaka | google-gemma-3-4b-it | 6 | 0.814 | 0.214 | 0.173 | 0.935 | 0.211 | 0.330 |
+| mintaka | gpt-5-1 | 6 | 0.903 | 0.894 | 0.807 | 0.474 | 0.317 | 0.369 |
 | mintaka | meta-llama-llama-3-1-8b-instruct | 6 | 0.604 | 0.496 | 0.270 | 0.884 | 0.505 | 0.567 |
 | mintaka | meta-llama-llama-3-3-70b-instruct | 6 | 0.709 | 0.757 | 0.527 | 0.757 | 0.541 | 0.580 |
 | mintaka | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.791 | 0.456 | 0.359 | 0.853 | 0.288 | 0.421 |
 | mintaka | qwen-qwen2-5-72b-instruct | 6 | 0.659 | 0.702 | 0.447 | 0.768 | 0.558 | 0.614 |
+| mintaka | qwen-qwen3-32b | 6 | 0.598 | 0.200 | 0.158 | 0.975 | 0.435 | 0.557 |
 | mintaka | qwen-qwen3-8b | 6 | 0.512 | 0.398 | 0.179 | 0.880 | 0.561 | 0.637 |
