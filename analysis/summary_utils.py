@@ -110,6 +110,40 @@ def _safe_load_json(path: Path) -> Optional[dict]:
         return None
 
 
+def _compute_baseline_overlap(records: Iterable[dict]) -> Optional[Dict[str, object]]:
+    total = 0
+    tp = fp = fn = 0
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        total += 1
+        accepted = bool(record.get("accepted"))
+        try:
+            correct = int(record.get("correct"))
+        except Exception:
+            correct = 0
+        is_correct = correct == 1
+        if not accepted and not is_correct:
+            tp += 1
+        elif not accepted and is_correct:
+            fp += 1
+        elif accepted and not is_correct:
+            fn += 1
+    if total == 0:
+        return None
+    predicted_rejects = tp + fp
+    actual_incorrect = tp + fn
+    denom = tp + fp + fn
+    overlap_rate = (tp / denom) if denom else None
+    return {
+        "total": total,
+        "predicted_rejects": predicted_rejects,
+        "actual_incorrect": actual_incorrect,
+        "overlap": tp,
+        "overlap_rate": overlap_rate,
+    }
+
+
 def _tally_correctness_records(records: Iterable[dict]) -> Optional[Tuple[int, int, int, int]]:
     evaluated = 0
     correct = 0
@@ -277,6 +311,57 @@ def load_generation_counts(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
                     "path": str(json_file.relative_to(REPO_ROOT)),
                 }
             )
+
+    return pd.DataFrame(rows)
+
+
+def load_baseline_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFrame:
+    rows: List[dict] = []
+    base_dir = results_dir / "baselines"
+    if not base_dir.exists():
+        return pd.DataFrame(
+            columns=[
+                "dataset",
+                "model",
+                "baseline",
+                "total",
+                "predicted_rejects",
+                "actual_incorrect",
+                "overlap",
+                "overlap_rate",
+                "path",
+            ]
+        )
+
+    for dataset_dir in sorted(d for d in base_dir.iterdir() if d.is_dir()):
+        dataset = dataset_dir.name
+        for model_dir in sorted(d for d in dataset_dir.iterdir() if d.is_dir()):
+            model = canonicalize_model(model_dir.name) or model_dir.name
+            for json_file in sorted(model_dir.glob("*.json")):
+                if "ic_idk_pools" in json_file.parts or "pool" in json_file.name:
+                    continue
+                payload = _safe_load_json(json_file)
+                if not isinstance(payload, dict):
+                    continue
+                records = payload.get("records")
+                if not isinstance(records, list):
+                    continue
+                metrics = _compute_baseline_overlap(records)
+                if not metrics:
+                    continue
+                stem = json_file.stem
+                baseline = stem
+                if stem.startswith(f"{dataset}_"):
+                    baseline = stem[len(dataset) + 1 :]
+                rows.append(
+                    {
+                        "dataset": dataset,
+                        "model": model,
+                        "baseline": baseline,
+                        "path": str(json_file.relative_to(REPO_ROOT)),
+                        **metrics,
+                    }
+                )
 
     return pd.DataFrame(rows)
 
@@ -841,6 +926,7 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
     correctness_df = load_correctness_dataframe(results_dir)
     consistency_df = load_consistency_dataframe(results_dir)
     generation_df = load_generation_counts(results_dir)
+    baseline_overlap_df = load_baseline_overlap(results_dir)
     steps_df = load_model_generated_steps(results_dir)
     coverage_df = _build_regime_coverage(generation_df, correctness_df, consistency_df)
     consistency_examples = build_consistency_correctness_examples(results_dir)
@@ -849,6 +935,7 @@ def compute_analysis_tables(results_dir: Path = RESULTS_ROOT) -> Dict[str, pd.Da
         "correctness_raw": correctness_df,
         "consistency_raw": consistency_df,
         "generation_counts": generation_df,
+        "baseline_overlap": baseline_overlap_df,
         "model_generated_steps": steps_df,
         "regime_coverage": coverage_df,
         "correctness_by_dataset": _aggregate_correctness(correctness_df, ["dataset", "regime"]),

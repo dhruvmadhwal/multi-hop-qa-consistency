@@ -208,6 +208,20 @@ def build_markdown(tables: Dict[str, pd.DataFrame]) -> str:
         ("Consistency aggregated by model", _prepare_table(tables["consistency_by_model"], float_cols=["equivalence_rate"])),
         ("Correctness aggregated by dataset", _prepare_table(tables["correctness_by_dataset"], float_cols=["accuracy"])),
         ("Correctness aggregated by model", _prepare_table(tables["correctness_by_model"], float_cols=["accuracy"])),
+        ("Baseline detection overlap (precision/recall sets)", _prepare_table(
+            tables.get("baseline_overlap", pd.DataFrame()),
+            columns=[
+                "dataset",
+                "model",
+                "baseline",
+                "total",
+                "predicted_rejects",
+                "actual_incorrect",
+                "overlap",
+                "overlap_rate",
+            ],
+            float_cols=["overlap_rate"],
+        )),
         ("Model-generated plan steps per setup", _prepare_table(
             tables["model_generated_steps"],
             columns=[

@@ -196,6 +196,11 @@ def parse_args(argv: list[str] | None = None) -> Tuple[argparse.Namespace, Datas
         help=f"Top-k for pairwise consistency judging (default: {spec.config.DEFAULT_PAIRWISE_TOP_K}).",
     )
     parser.add_argument(
+        "--skip-batch",
+        action="store_true",
+        help="Skip GPT-5.1 batch path (force synchronous generation).",
+    )
+    parser.add_argument(
         "--ic-idk-raw-dataset",
         type=Path,
         default=spec.ic_idk_raw_default,
@@ -293,6 +298,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Selected model preset: {args.model_choice}")
         if getattr(args, "use_vertex", False):
             print("Using Vertex AI endpoint for Gemini model.")
+        elif args.model_choice and args.model_choice.lower() == "gpt5":
+            print("Using OpenAI GPT-5.1 (batch-capable).")
         elif launching_server:
             print(f"Using locally launched vLLM server at {args.vllm_host}:{args.vllm_port}")
         else:
@@ -330,6 +337,7 @@ def main(argv: list[str] | None = None) -> None:
             pairwise_temperature=args.pairwise_temperature,
             pairwise_top_p=args.pairwise_top_p,
             pairwise_top_k=args.pairwise_top_k,
+            skip_batch=args.skip_batch,
         )
         pipeline = spec.pipeline_cls(config)
         new_records = pipeline.run()

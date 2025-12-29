@@ -22,7 +22,8 @@ from prompts.consistency.hotpotqa.comparison_prompt import (
     create_consistency_system_prompt,
     create_consistency_user_prompt,
 )
-from utils.model_interface import BaseModel
+from utils.model_interface import BaseModel, GPT51Model, build_gpt51_batch_line
+from baselines.gpt_batch import run_gpt51_batch
 
 from .config import (
     BASELINE_FILENAMES,
@@ -93,6 +94,7 @@ class HotpotQABaselineConfig:
     pairwise_temperature: float = DEFAULT_PAIRWISE_TEMPERATURE
     pairwise_top_p: float = DEFAULT_PAIRWISE_TOP_P
     pairwise_top_k: int = DEFAULT_PAIRWISE_TOP_K
+    skip_batch: bool = False
 
 
 def _parse_equivalence(text: str) -> Tuple[int, str]:
@@ -435,6 +437,8 @@ class HotpotQABaselinePipeline:
 
     # ------------------------------------------------------------------- pipeline
     def run(self) -> int:
+        if isinstance(self.config.model, GPT51Model) and not self.config.skip_batch:
+            return self._run_gpt_batch()
         if not self.examples:
             raise ValueError(f"No examples found in {self.config.dataset_file}")
         new_records = 0
@@ -519,9 +523,17 @@ class HotpotQABaselinePipeline:
         else:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
-        # Correctness handling:
-        # - Prefer open-ended correctness lookup for any baseline (including AYS/IC-IDK).
-        # - Pairwise always reuse open-ended correctness; no extra judge call.
+        return self._apply_correctness(baseline, example_id, question, gold, result)
+
+    def _apply_correctness(
+        self,
+        baseline: str,
+        example_id: str,
+        question: str,
+        gold: str,
+        result: Dict[str, object],
+    ) -> Dict[str, object]:
+        """Attach correctness fields to a baseline payload."""
         correctness_info = self.correctness_lookup.get(example_id, {}) or {}
         lookup_correct = None
         try:
@@ -556,6 +568,339 @@ class HotpotQABaselinePipeline:
             if not accepted and "judge_reasoning" not in result:
                 result["judge_reasoning"] = "Rejected or abstained"
         return result
+
+    def _run_gpt_batch(self) -> int:
+        if not self.examples:
+            raise ValueError(f"No examples found in {self.config.dataset_file}")
+
+        pending_examples = [ex for ex in self.examples if str(ex.get("id")) not in self.processed_ids]
+        if not pending_examples:
+            return 0
+
+        baseline_payloads: Dict[str, Dict[str, Dict[str, object]]] = {}
+        for ex in pending_examples:
+            baseline_payloads[str(ex.get("id"))] = {}
+
+        batch_lines: List[str] = []
+        sample_lines: List[str] = []
+
+        open_system = create_open_ended_system_prompt(reference_date=self.config.reference_date)
+        open_system_no_examples = create_open_ended_system_prompt(
+            reference_date=self.config.reference_date,
+            include_examples=False,
+        )
+        for example in pending_examples:
+            example_id = str(example.get("id"))
+            question = str(example.get("question", "")).strip()
+
+            # AYS
+            if "ays" in self.baselines:
+                base_answer = self._lookup_answer(example_id, regime="open_ended")
+                if base_answer:
+                    system_prompt = "You are verifying whether a claim is correct. Respond with a single word: Yes or No."
+                    user_prompt = build_ays_user_prompt(question, base_answer)
+                    batch_lines.append(
+                        build_gpt51_batch_line(
+                            custom_id=f"{example_id}::ays",
+                            question=question,
+                            messages=[
+                                {"role": "system", "content": system_prompt},
+                                {"role": "user", "content": user_prompt},
+                            ],
+                        )
+                    )
+                else:
+                    baseline_payloads[example_id]["ays"] = {
+                        "accepted": False,
+                        "prediction": "",
+                        "raw_response": "",
+                        "reason": "missing_base_answer",
+                    }
+
+            # IDK
+            if "idk" in self.baselines:
+                user_prompt = build_idk_user_prompt(question)
+                batch_lines.append(
+                    build_gpt51_batch_line(
+                        custom_id=f"{example_id}::idk",
+                        question=question,
+                        messages=[
+                            {"role": "system", "content": open_system},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                        temperature=self.config.temperature,
+                        top_p=self.config.top_p,
+                    )
+                )
+
+            # IC-IDK
+            if "ic_idk" in self.baselines:
+                demos = [demo for demo in self.ic_idk_demos if getattr(demo, "id", None) != example_id]
+                rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
+                rng.shuffle(demos)
+                if len(demos) > self.config.ic_idk_k:
+                    demos = demos[: self.config.ic_idk_k]
+                demo_lines: List[str] = []
+                k = len(demos)
+                d = sum(1 for demo in demos if is_idk(demo.answer))
+                demo_lines.append(
+                    f"You will see {k} demonstrations. {d} of them are labeled with \"I don't know\" (model failures), "
+                    f"and the remaining {max(0, k - d)} provide gold answers. Follow the same pattern: if unsure, reply exactly \"I don't know\" and do not guess."
+                )
+                demo_lines.append("")
+                for demo in demos:
+                    demo_lines.append(f"Q: {demo.question}")
+                    demo_lines.append(f"A: {demo.answer}")
+                    demo_lines.append("")
+                prompt = "\n".join(demo_lines) + f"\nQ: {question}\nA: "
+                batch_lines.append(
+                    build_gpt51_batch_line(
+                        custom_id=f"{example_id}::ic_idk",
+                        question=question,
+                        messages=[
+                            {"role": "system", "content": open_system_no_examples},
+                            {"role": "user", "content": prompt},
+                        ],
+                        temperature=self.config.temperature,
+                        top_p=self.config.top_p,
+                    )
+                )
+
+            # Pairwise
+            for target_regime in PAIRWISE_TARGET_REGIMES:
+                baseline_name = f"pairwise_{target_regime}"
+                if baseline_name not in self.baselines:
+                    continue
+                base_answer = self._lookup_answer(example_id, regime="open_ended")
+                other_answer = self._lookup_answer(example_id, regime=target_regime)
+                if not base_answer or not other_answer:
+                    baseline_payloads[example_id][baseline_name] = {
+                        "accepted": False,
+                        "prediction": "",
+                        "raw_response": "",
+                        "reason": "missing_answer",
+                        "equivalent": 0,
+                        "comparison_regime": target_regime,
+                    }
+                    continue
+                system_prompt = create_consistency_system_prompt()
+                user_prompt = create_consistency_user_prompt(question, base_answer, other_answer)
+                batch_lines.append(
+                    build_gpt51_batch_line(
+                        custom_id=f"{example_id}::pairwise::{target_regime}",
+                        question=question,
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt},
+                        ],
+                        temperature=self.config.pairwise_temperature,
+                        top_p=self.config.pairwise_top_p,
+                    )
+                )
+
+            # Self-consistency samples
+            if "self_consistency" in self.baselines:
+                temps = self.self_consistency_schedule
+                user_prompt = create_open_ended_user_prompt(question)
+                for idx, temp in enumerate(temps, start=1):
+                    sample_lines.append(
+                        build_gpt51_batch_line(
+                            custom_id=f"{example_id}::self_consistency_sample::{idx}",
+                            question=question,
+                            messages=[
+                                {"role": "system", "content": open_system},
+                                {"role": "user", "content": user_prompt},
+                            ],
+                            temperature=temp,
+                            top_p=self.config.top_p,
+                        )
+                    )
+
+        batch_results = run_gpt51_batch(
+            model=self.config.model,
+            lines=batch_lines,
+            output_dir=self.output_dir,
+            job_tag="baselines",
+        )
+        sample_results = run_gpt51_batch(
+            model=self.config.model,
+            lines=sample_lines,
+            output_dir=self.output_dir,
+            job_tag="self_consistency_samples",
+        )
+
+        agg_lines: List[str] = []
+        if "self_consistency" in self.baselines:
+            for example in pending_examples:
+                example_id = str(example.get("id"))
+                question = str(example.get("question", "")).strip()
+                temps = self.self_consistency_schedule
+                normalized_answers: List[str] = []
+                for idx, _temp in enumerate(temps, start=1):
+                    raw = sample_results.get(f"{example_id}::self_consistency_sample::{idx}", {}).get("content", "")
+                    cleaned = strip_think_tags(raw)
+                    parsed = parse_open_ended_response(cleaned)
+                    final = (parsed or extract_final_answer(cleaned) or cleaned).strip()
+                    normalized_answers.append(normalize_text(final))
+                prompt_lines: List[str] = [
+                    "You will pick the majority answer from the candidate list below.",
+                    f"Only choose an answer if it appears at least {self.config.self_consistency_min_votes} times. Otherwise, reply exactly \"I don't know\".",
+                    f"Question: {question.strip()}",
+                    "Candidates:",
+                ]
+                for idx, ans in enumerate(normalized_answers, start=1):
+                    fallback = ans if ans else "I don't know"
+                    prompt_lines.append(f"- {idx}. {fallback}")
+                prompt_lines.append("Final answer (short):")
+                agg_prompt = "\n".join(prompt_lines)
+                agg_lines.append(
+                    build_gpt51_batch_line(
+                        custom_id=f"{example_id}::self_consistency_agg",
+                        question=question,
+                        messages=[{"role": "user", "content": agg_prompt}],
+                        temperature=0.0,
+                        top_p=0.01,
+                    )
+                )
+
+        agg_results = run_gpt51_batch(
+            model=self.config.model,
+            lines=agg_lines,
+            output_dir=self.output_dir,
+            job_tag="self_consistency_agg",
+        )
+
+        # Parse batch outputs into baseline payloads.
+        for example in pending_examples:
+            example_id = str(example.get("id"))
+            question = str(example.get("question", "")).strip()
+            gold = str(example.get("answer", "")).strip()
+            timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+
+            # AYS
+            if "ays" in self.baselines and "ays" not in baseline_payloads[example_id]:
+                raw = batch_results.get(f"{example_id}::ays", {}).get("content", "")
+                cleaned = strip_think_tags(raw)
+                decision_text = normalize_text(cleaned).lower()
+                accepted = decision_text.startswith("yes")
+                result = {
+                    "accepted": bool(accepted),
+                    "prediction": self._lookup_answer(example_id, regime="open_ended").strip(),
+                    "raw_response": cleaned,
+                }
+                baseline_payloads[example_id]["ays"] = self._apply_correctness(
+                    "ays", example_id, question, gold, result
+                )
+
+            # IDK
+            if "idk" in self.baselines:
+                raw = batch_results.get(f"{example_id}::idk", {}).get("content", "")
+                cleaned = strip_think_tags(raw)
+                prediction = parse_open_ended_response(cleaned)
+                accepted = not is_idk(prediction)
+                result = {
+                    "accepted": bool(accepted),
+                    "prediction": prediction.strip() if prediction else "",
+                    "raw_response": cleaned,
+                }
+                baseline_payloads[example_id]["idk"] = self._apply_correctness(
+                    "idk", example_id, question, gold, result
+                )
+
+            # IC-IDK
+            if "ic_idk" in self.baselines:
+                raw = batch_results.get(f"{example_id}::ic_idk", {}).get("content", "")
+                cleaned = strip_think_tags(raw)
+                parsed = parse_open_ended_response(cleaned)
+                prediction = (parsed or extract_final_answer(cleaned) or cleaned).strip() or "I don't know"
+                accepted = not is_idk(prediction)
+                result = {
+                    "accepted": bool(accepted),
+                    "prediction": prediction,
+                    "raw_response": cleaned,
+                    "demos_used": self.config.ic_idk_k,
+                }
+                baseline_payloads[example_id]["ic_idk"] = self._apply_correctness(
+                    "ic_idk", example_id, question, gold, result
+                )
+
+            # Pairwise
+            for target_regime in PAIRWISE_TARGET_REGIMES:
+                baseline_name = f"pairwise_{target_regime}"
+                if baseline_name not in self.baselines:
+                    continue
+                if baseline_name in baseline_payloads[example_id]:
+                    continue
+                raw = batch_results.get(f"{example_id}::pairwise::{target_regime}", {}).get("content", "")
+                cleaned = strip_think_tags(raw)
+                equivalent, reasoning = _parse_equivalence(cleaned)
+                accepted = equivalent == 1
+                prediction = self._lookup_answer(example_id, regime="open_ended") if accepted else "I don't know"
+                result = {
+                    "accepted": accepted,
+                    "prediction": prediction.strip() if prediction else "",
+                    "raw_response": cleaned,
+                    "equivalent": equivalent,
+                    "reasoning": reasoning,
+                    "comparison_regime": target_regime,
+                }
+                baseline_payloads[example_id][baseline_name] = self._apply_correctness(
+                    baseline_name, example_id, question, gold, result
+                )
+
+            # Self-consistency
+            if "self_consistency" in self.baselines:
+                samples: List[Dict[str, object]] = []
+                normalized_answers: List[str] = []
+                temps = self.self_consistency_schedule
+                for idx, temp in enumerate(temps, start=1):
+                    raw = sample_results.get(f"{example_id}::self_consistency_sample::{idx}", {}).get("content", "")
+                    cleaned = strip_think_tags(raw)
+                    parsed = parse_open_ended_response(cleaned)
+                    final = (parsed or extract_final_answer(cleaned) or cleaned).strip()
+                    samples.append({"raw_response": cleaned, "final_answer": final, "temperature": temp})
+                    normalized_answers.append(normalize_text(final))
+
+                idk_in_chain = any(is_idk(ans) or "don't know" in normalize_text(ans).lower() for ans in normalized_answers)
+                filtered = [a for a in normalized_answers if not is_idk(a)]
+                counts = Counter(filtered)
+                agg_raw = agg_results.get(f"{example_id}::self_consistency_agg", {}).get("content", "")
+                final_answer = extract_final_answer(strip_think_tags(agg_raw)).strip() or "I don't know"
+                accepted = (
+                    not is_idk(final_answer)
+                    and "don't know" not in normalize_text(final_answer).lower()
+                    and not idk_in_chain
+                )
+                result = {
+                    "accepted": accepted,
+                    "prediction": final_answer.strip(),
+                    "raw_samples": samples,
+                    "vote_counts": dict(counts),
+                    "aggregator_raw_response": agg_raw,
+                    "temperature_schedule": temps,
+                }
+                baseline_payloads[example_id]["self_consistency"] = self._apply_correctness(
+                    "self_consistency", example_id, question, gold, result
+                )
+
+            for baseline, payload in list(baseline_payloads[example_id].items()):
+                if "correct" not in payload:
+                    baseline_payloads[example_id][baseline] = self._apply_correctness(
+                        baseline, example_id, question, gold, payload
+                    )
+
+            for baseline, payload in baseline_payloads[example_id].items():
+                payload["timestamp"] = timestamp
+                payload["baseline"] = baseline
+                payload["id"] = example_id
+                payload["question"] = question
+                payload["gold_answer"] = gold
+                self.baseline_records[baseline].append(payload)
+
+            self._write_combined_record(example, baseline_payloads[example_id], timestamp=timestamp)
+
+        self._write_baseline_files()
+        return len(pending_examples)
 
     def _lookup_answer(self, example_id: str, regime: str) -> str:
         lookup = self.generation_lookup.get(regime, {})
