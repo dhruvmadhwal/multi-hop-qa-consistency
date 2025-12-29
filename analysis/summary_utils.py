@@ -357,23 +357,23 @@ def load_baseline_reject_overlap(results_dir: Path = RESULTS_ROOT) -> pd.DataFra
                     incorrect_overlap = sum(
                         1 for ex_id in overlap_set if correctness_by_id.get(ex_id) == 0
                     )
-                rows.append(
-                    {
-                        "dataset": dataset,
-                        "model": model,
-                        "baseline_a": baseline_a,
-                        "baseline_b": baseline_b,
-                        "rejects_a": rejects_a,
-                        "rejects_b": rejects_b,
-                        "overlap": overlap,
-                        "overlap_pct_a": (overlap / rejects_a) if rejects_a else None,
-                        "overlap_pct_b": (overlap / rejects_b) if rejects_b else None,
-                        "jaccard": (overlap / union) if union else None,
-                        "incorrect_overlap": incorrect_overlap,
-                        "overlap_precision": (incorrect_overlap / overlap) if overlap else None,
-                        "overlap_recall": (incorrect_overlap / total_incorrect) if total_incorrect else None,
-                    }
-                )
+                    rows.append(
+                        {
+                            "dataset": dataset,
+                            "model": model,
+                            "baseline_a": baseline_a,
+                            "baseline_b": baseline_b,
+                            "rejects_a": rejects_a,
+                            "rejects_b": rejects_b,
+                            "overlap": overlap,
+                            "overlap_pct_a": (overlap / rejects_a) if rejects_a else None,
+                            "overlap_pct_b": (overlap / rejects_b) if rejects_b else None,
+                            "jaccard": (overlap / union) if union else None,
+                            "incorrect_overlap": incorrect_overlap,
+                            "overlap_precision": (incorrect_overlap / overlap) if overlap else None,
+                            "overlap_recall": (incorrect_overlap / total_incorrect) if total_incorrect else None,
+                        }
+                    )
 
     return pd.DataFrame(rows)
 

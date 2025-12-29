@@ -40,7 +40,7 @@ Source: analysis/derived/baseline_summary.json
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
 |---|---|---|---|---|---|---|---|---|
 | ays | 125 | 0.904 | 0.894 | 0.808 | 0.667 | 0.400 | 0.500 | results/baselines/bamboogle/gpt-5-1/bamboogle_ays.json |
-| idk | 125 | 0.928 | 0.879 | 0.816 | 0.667 | 0.300 | 0.414 | results/baselines/bamboogle/gpt-5-1/bamboogle_idk.json |
+| idk | 125 | 0.920 | 0.887 | 0.816 | 0.700 | 0.350 | 0.467 | results/baselines/bamboogle/gpt-5-1/bamboogle_idk.json |
 | pairwise_assistive | 125 | 0.872 | 0.936 | 0.816 | 0.812 | 0.650 | 0.722 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_assistive.json |
 | pairwise_incremental | 125 | 0.888 | 0.910 | 0.808 | 0.714 | 0.500 | 0.588 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_incremental.json |
 | pairwise_model_generated | 125 | 0.832 | 0.913 | 0.760 | 0.524 | 0.550 | 0.537 | results/baselines/bamboogle/gpt-5-1/bamboogle_pairwise_model_generated.json |
@@ -147,10 +147,10 @@ Source: analysis/derived/baseline_summary.json
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
 |---|---|---|---|---|---|---|---|---|
-| ays | 300 | 0.840 | 0.754 | 0.633 | 0.771 | 0.374 | 0.503 | results/baselines/crag/gpt-5-1/crag_ays.json |
+| ays | 300 | 0.843 | 0.751 | 0.633 | 0.766 | 0.364 | 0.493 | results/baselines/crag/gpt-5-1/crag_ays.json |
 | ic_idk | 300 | 0.700 | 0.829 | 0.580 | 0.700 | 0.636 | 0.667 | results/baselines/crag/gpt-5-1/crag_ic_idk.json |
-| idk | 300 | 0.730 | 0.813 | 0.593 | 0.716 | 0.586 | 0.644 | results/baselines/crag/gpt-5-1/crag_idk.json |
-| pairwise_assistive | 300 | 0.707 | 0.778 | 0.550 | 0.591 | 0.525 | 0.556 | results/baselines/crag/gpt-5-1/crag_pairwise_assistive.json |
+| idk | 300 | 0.727 | 0.817 | 0.593 | 0.720 | 0.596 | 0.652 | results/baselines/crag/gpt-5-1/crag_idk.json |
+| pairwise_assistive | 300 | 0.710 | 0.779 | 0.553 | 0.598 | 0.525 | 0.559 | results/baselines/crag/gpt-5-1/crag_pairwise_assistive.json |
 | pairwise_incremental | 300 | 0.773 | 0.784 | 0.607 | 0.721 | 0.495 | 0.587 | results/baselines/crag/gpt-5-1/crag_pairwise_incremental.json |
 | pairwise_model_generated | 300 | 0.687 | 0.796 | 0.547 | 0.606 | 0.576 | 0.591 | results/baselines/crag/gpt-5-1/crag_pairwise_model_generated.json |
 
@@ -257,8 +257,8 @@ Source: analysis/derived/baseline_summary.json
 
 | baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |
 |---|---|---|---|---|---|---|---|---|
-| ays | 300 | 0.903 | 0.852 | 0.770 | 0.828 | 0.375 | 0.516 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ays.json |
-| ic_idk | 300 | 0.827 | 0.891 | 0.737 | 0.712 | 0.578 | 0.638 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ic_idk.json |
+| ays | 300 | 0.910 | 0.846 | 0.770 | 0.815 | 0.344 | 0.483 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ays.json |
+| ic_idk | 300 | 0.853 | 0.875 | 0.747 | 0.727 | 0.500 | 0.593 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_ic_idk.json |
 | pairwise_assistive | 300 | 0.710 | 0.897 | 0.637 | 0.483 | 0.656 | 0.556 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_assistive.json |
 | pairwise_incremental | 300 | 0.810 | 0.893 | 0.723 | 0.667 | 0.594 | 0.628 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_incremental.json |
 | pairwise_model_generated | 300 | 0.760 | 0.899 | 0.683 | 0.569 | 0.641 | 0.603 | results/baselines/hotpotqa/gpt-5-1/hotpotqa_pairwise_model_generated.json |
@@ -444,20 +444,20 @@ Source: analysis/derived/baseline_summary.json
 | dataset | baseline | models | coverage | acc_at_cov | overall_acc | precision | recall | f1 |
 |---|---|---|---|---|---|---|---|---|
 | bamboogle | ays | 10 | 0.676 | 0.492 | 0.376 | 0.835 | 0.464 | 0.593 |
-| bamboogle | idk | 9 | 0.788 | 0.490 | 0.396 | 0.810 | 0.277 | 0.358 |
+| bamboogle | idk | 9 | 0.788 | 0.491 | 0.396 | 0.814 | 0.283 | 0.364 |
 | bamboogle | pairwise_assistive | 10 | 0.547 | 0.567 | 0.342 | 0.817 | 0.653 | 0.700 |
 | bamboogle | pairwise_incremental | 10 | 0.600 | 0.517 | 0.357 | 0.842 | 0.586 | 0.677 |
 | bamboogle | pairwise_model_generated | 10 | 0.542 | 0.550 | 0.332 | 0.789 | 0.646 | 0.682 |
 | bamboogle | self_consistency | 9 | 0.924 | 0.382 | 0.352 | 0.863 | 0.129 | 0.198 |
-| crag | ays | 10 | 0.734 | 0.550 | 0.414 | 0.797 | 0.391 | 0.516 |
+| crag | ays | 10 | 0.734 | 0.549 | 0.414 | 0.796 | 0.390 | 0.515 |
 | crag | ic_idk | 10 | 0.735 | 0.559 | 0.406 | 0.818 | 0.399 | 0.492 |
-| crag | idk | 1 | 0.730 | 0.813 | 0.593 | 0.716 | 0.586 | 0.644 |
-| crag | pairwise_assistive | 10 | 0.582 | 0.555 | 0.338 | 0.753 | 0.567 | 0.633 |
+| crag | idk | 1 | 0.727 | 0.817 | 0.593 | 0.720 | 0.596 | 0.652 |
+| crag | pairwise_assistive | 10 | 0.583 | 0.555 | 0.339 | 0.754 | 0.567 | 0.633 |
 | crag | pairwise_incremental | 10 | 0.661 | 0.549 | 0.378 | 0.821 | 0.505 | 0.611 |
 | crag | pairwise_model_generated | 10 | 0.526 | 0.560 | 0.308 | 0.721 | 0.614 | 0.644 |
 | crag | self_consistency | 9 | 0.874 | 0.491 | 0.421 | 0.797 | 0.216 | 0.311 |
-| hotpotqa | ays | 10 | 0.732 | 0.620 | 0.465 | 0.846 | 0.443 | 0.574 |
-| hotpotqa | ic_idk | 10 | 0.853 | 0.568 | 0.477 | 0.897 | 0.277 | 0.368 |
+| hotpotqa | ays | 10 | 0.733 | 0.620 | 0.465 | 0.845 | 0.440 | 0.570 |
+| hotpotqa | ic_idk | 10 | 0.856 | 0.566 | 0.478 | 0.898 | 0.269 | 0.364 |
 | hotpotqa | pairwise_assistive | 10 | 0.559 | 0.605 | 0.346 | 0.731 | 0.629 | 0.652 |
 | hotpotqa | pairwise_incremental | 10 | 0.612 | 0.591 | 0.374 | 0.768 | 0.581 | 0.639 |
 | hotpotqa | pairwise_model_generated | 10 | 0.478 | 0.601 | 0.292 | 0.683 | 0.669 | 0.642 |
@@ -476,7 +476,7 @@ Source: analysis/derived/baseline_summary.json
 | bamboogle | google-gemini-2-5-flash | 6 | 0.855 | 0.895 | 0.763 | 0.613 | 0.452 | 0.457 |
 | bamboogle | google-gemini-2-5-pro | 6 | 0.911 | 0.896 | 0.815 | 0.541 | 0.333 | 0.385 |
 | bamboogle | google-gemma-3-4b-it | 6 | 0.787 | 0.103 | 0.080 | 0.938 | 0.218 | 0.331 |
-| bamboogle | gpt-5-1 | 5 | 0.885 | 0.906 | 0.802 | 0.677 | 0.480 | 0.552 |
+| bamboogle | gpt-5-1 | 5 | 0.883 | 0.908 | 0.802 | 0.683 | 0.490 | 0.563 |
 | bamboogle | meta-llama-llama-3-1-8b-instruct | 6 | 0.589 | 0.361 | 0.183 | 0.916 | 0.480 | 0.558 |
 | bamboogle | meta-llama-llama-3-3-70b-instruct | 6 | 0.640 | 0.683 | 0.404 | 0.846 | 0.560 | 0.601 |
 | bamboogle | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.711 | 0.193 | 0.136 | 0.917 | 0.316 | 0.460 |
@@ -486,7 +486,7 @@ Source: analysis/derived/baseline_summary.json
 | crag | google-gemini-2-5-flash | 6 | 0.757 | 0.790 | 0.597 | 0.701 | 0.508 | 0.579 |
 | crag | google-gemini-2-5-pro | 6 | 0.803 | 0.737 | 0.589 | 0.674 | 0.366 | 0.447 |
 | crag | google-gemma-3-4b-it | 6 | 0.809 | 0.286 | 0.230 | 0.791 | 0.220 | 0.338 |
-| crag | gpt-5-1 | 6 | 0.739 | 0.792 | 0.585 | 0.684 | 0.532 | 0.591 |
+| crag | gpt-5-1 | 6 | 0.740 | 0.793 | 0.586 | 0.685 | 0.532 | 0.591 |
 | crag | meta-llama-llama-3-1-8b-instruct | 6 | 0.642 | 0.514 | 0.316 | 0.816 | 0.456 | 0.521 |
 | crag | meta-llama-llama-3-3-70b-instruct | 6 | 0.662 | 0.680 | 0.437 | 0.751 | 0.522 | 0.569 |
 | crag | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.750 | 0.457 | 0.341 | 0.806 | 0.329 | 0.457 |
@@ -496,7 +496,7 @@ Source: analysis/derived/baseline_summary.json
 | hotpotqa | google-gemini-2-5-flash | 6 | 0.734 | 0.789 | 0.575 | 0.676 | 0.507 | 0.540 |
 | hotpotqa | google-gemini-2-5-pro | 6 | 0.792 | 0.805 | 0.633 | 0.684 | 0.424 | 0.458 |
 | hotpotqa | google-gemma-3-4b-it | 6 | 0.817 | 0.329 | 0.266 | 0.894 | 0.223 | 0.332 |
-| hotpotqa | gpt-5-1 | 5 | 0.802 | 0.886 | 0.710 | 0.652 | 0.569 | 0.588 |
+| hotpotqa | gpt-5-1 | 5 | 0.809 | 0.882 | 0.712 | 0.652 | 0.547 | 0.573 |
 | hotpotqa | meta-llama-llama-3-1-8b-instruct | 6 | 0.634 | 0.481 | 0.289 | 0.846 | 0.452 | 0.500 |
 | hotpotqa | meta-llama-llama-3-3-70b-instruct | 6 | 0.620 | 0.712 | 0.427 | 0.751 | 0.577 | 0.589 |
 | hotpotqa | mistralai-mistral-7b-instruct-v0-3 | 6 | 0.779 | 0.429 | 0.332 | 0.892 | 0.300 | 0.431 |

@@ -1,20 +1,20 @@
 {
   "summary": {
     "total": 300,
-    "coverage": 0.7067,
-    "overall_accuracy": 0.55,
-    "accuracy_at_coverage": 0.7783,
-    "precision": 0.5909,
+    "coverage": 0.71,
+    "overall_accuracy": 0.5533,
+    "accuracy_at_coverage": 0.7793,
+    "precision": 0.5977,
     "recall": 0.5253,
-    "f1": 0.5561
+    "f1": 0.5591
   },
   "records": [
     {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "",
-      "equivalent": 0,
-      "reasoning": "No reasoning provided",
+      "accepted": true,
+      "prediction": "2005-06: 4.7; 2007-08: 3.7; 2008-09: 2.9; 2009-10: 3.2",
+      "raw_response": "equivalent: 1\nreasoning: Both give four season averages with per-season values differing by at most 0.5 three-point attempts (within numeric tolerance); season labels in A are extra detail not required by the question.",
+      "equivalent": 1,
+      "reasoning": "Both give four season averages with per-season values differing by at most 0.5 three-point attempts (within numeric tolerance); season labels in A are extra detail not required by the question.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The gold answer provides an overall average of 4 3-point attempts per game. The prediction provides the individual averages for the relevant seasons (2005-06: 4.7; 2007-08: 3.7; 2008-09: 2.9; 2009-10: 3.2). Averaging these values gives (4.7 + 3.7 + 2.9 + 3.2) / 4 = 3.625. The difference between the gold (4) and the prediction's average (3.625) is 0.375. This is within the allowed numeric tolerance of max(0.5, 1% of 4 = 0.04) = 0.5. The prediction provides additional detail but does not contradict the gold and its implied average is numerically equivalent.",
