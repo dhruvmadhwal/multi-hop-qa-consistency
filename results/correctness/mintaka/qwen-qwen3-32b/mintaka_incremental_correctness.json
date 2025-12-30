@@ -1166,5 +1166,37 @@
   "fe87e76a": {
     "correct": 0,
     "reasoning": "Calendar dates must match exactly. The prediction '2009-05-26' is different from the gold '8-Mar-11'."
+  },
+  "16e73f4d": {
+    "correct": 1,
+    "reasoning": "The gold answer is 69 and the prediction is 71. For naturally drifting values like age, the numeric tolerance rule states that values within a 1-5.5 percentage-point window are equivalent. The percentage difference is |71 - 69| / max(69, 71) = 2 / 71 \u2248 0.02816 or 2.816%. This falls within the 1-5.5% window, so the values are considered equivalent."
+  },
+  "5d940b68": {
+    "correct": 0,
+    "reasoning": "The prediction 'George III' contradicts the gold answer 'Boris Johnson' as they are different individuals."
+  },
+  "70ab78eb": {
+    "correct": 0,
+    "reasoning": "The gold answer refers to the current president (Joe Biden), who is the oldest American president by age at inauguration, stating he is 'presently in office for a 4 year term'. The prediction provides the term dates for James K. Polk (1845-1849), who was not the oldest American president by age at inauguration (he was 49). Therefore, the prediction refers to a different president and is factually incorrect in the context of the question."
+  },
+  "9790068a": {
+    "correct": 1,
+    "reasoning": "The gold value is 7,705,281 and the prediction is 7.8 million (7,800,000). For naturally drifting values like population, the rule allows for a 1-5.5 percentage-point window. The absolute difference is 94,719. The percentage difference relative to the larger value (7,800,000) is (94,719 / 7,800,000) * 100 = 1.214%. This falls within the allowed 1-5.5 percentage-point window, so it is considered correct."
+  },
+  "f54d1a2f": {
+    "correct": 1,
+    "reasoning": "The prediction includes the gold answer 'Petronas Towers' and adds extra details ('Menara TM; Suria KLCC Tower'). Since the question asks 'What are the tallest buildings' (plural) and doesn't specify 'all' or a specific count, including additional correct buildings is acceptable and does not contradict the gold. This falls under Rule 8 (Extra detail) and Rule 9 (Subset allowance, where the gold can be seen as a subset of the prediction's valid answers)."
+  },
+  "28ce701d": {
+    "correct": 1,
+    "reasoning": "The prediction includes all genres mentioned in the gold answer ('Pop' and 'Country') and adds additional genres ('folk', 'rock'). Since the question does not ask for an exhaustive list and there is no contradiction, the prediction is considered correct under the subset allowance rule (Rule 9)."
+  },
+  "3b26d221": {
+    "correct": 0,
+    "reasoning": "The gold answer states 'Benito Mussolini' as the signer. The prediction includes 'Benito Mussolini' but also 'Pius XI'. While Benito Mussolini did sign the Lateran Treaty, Pius XI did not personally sign it; his Secretary of State, Cardinal Pietro Gasparri, signed on behalf of the Holy See. Therefore, including 'Pius XI' is a factual error, making the prediction incorrect despite also including the correct signer."
+  },
+  "730ae437": {
+    "correct": 1,
+    "reasoning": "The gold answer is 'Duck Hunt'. The prediction includes 'Duck Hunt' and also 'Wild Gunman'. Both 'Duck Hunt' and 'Wild Gunman' were games that came with the original NES and used a light gun. Since the prediction includes the gold answer and provides additional correct information without contradiction, it is considered correct."
   }
 }

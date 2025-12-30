@@ -1174,5 +1174,29 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The gold answer '8-Mar-11' and the prediction '2011-03-08' represent the exact same calendar date (March 8, 2011). Date formats are different but the underlying date is identical, satisfying the exact match requirement for dates."
+  },
+  "0e274298": {
+    "correct": 1,
+    "reasoning": "The gold and prediction are numerical values representing an age, which is a naturally drifting value. The absolute difference is 1 (|45 - 44| = 1). The percentage difference relative to the gold is (1 / 44) * 100% = 2.27%. According to the numeric expressions rule for naturally drifting values, differences within a 1\u20135.5 percentage-point window are considered equivalent. 2.27% falls within this window."
+  },
+  "1be89328": {
+    "correct": 1,
+    "reasoning": "The gold answer 'Herbert Hoover' is correct. The prediction includes 'Herbert Hoover' and adds 'Franklin D. Roosevelt', who also served as president during the Great Depression. This is additional correct information and does not contradict the gold fact, making the prediction acceptable."
+  },
+  "5c5e4201": {
+    "correct": 0,
+    "reasoning": "The gold answer '5'4\"' converts to approximately 162.56 cm. The prediction '168 cm' is outside the allowed numeric tolerance (1% of 162.56 cm is 1.6256 cm; the difference is 5.44 cm)."
+  },
+  "7d128d9d": {
+    "correct": 0,
+    "reasoning": "The gold answer '5'9\"' converts to approximately 175.26 cm. The prediction '185 cm' has an absolute difference of 9.74 cm from the gold. The standard numerical tolerance allows for a difference of up to max(0.5, 1% of reference), which is max(0.5, 1.7526) = 1.7526 cm. Since 9.74 cm is significantly greater than 1.7526 cm, the values are not considered equivalent. Even if treated as a 'naturally drifting value' with a 5.5% tolerance, the difference of 5.557% exceeds this window."
+  },
+  "c9ac50f7": {
+    "correct": 1,
+    "reasoning": "The prediction 'Buzz Aldrin' is the correct spelling of the name, while the gold answer 'Buzz Aldin' contains a common misspelling. Both refer to the same individual, making the prediction essentially the same fact."
+  },
+  "852d9a1a": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'10\"' converts to approximately 1.778 meters. The prediction is '1.85 m'. The absolute difference is |1.85 - 1.778| = 0.072 meters. According to the numeric expression rule, the tolerance is max(0.5, 1% of the reference). 1% of 1.778 m is 0.01778 m. So, the tolerance is max(0.5, 0.01778) = 0.5 meters. Since 0.072 m is less than or equal to 0.5 m, the prediction is within the allowed tolerance."
   }
 }

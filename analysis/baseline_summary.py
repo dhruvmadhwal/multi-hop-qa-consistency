@@ -33,6 +33,10 @@ def _compute_detection_metrics(records: Sequence[dict]) -> Dict[str, float]:
     if total == 0:
         return {
             "total": 0,
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
             "coverage": 0.0,
             "overall_accuracy": 0.0,
             "accuracy_at_coverage": 0.0,
@@ -72,6 +76,10 @@ def _compute_detection_metrics(records: Sequence[dict]) -> Dict[str, float]:
 
     return {
         "total": total,
+        "tp": tp,
+        "fp": fp,
+        "tn": tn,
+        "fn": fn,
         "coverage": _rnd(coverage),
         "overall_accuracy": _rnd(overall_acc),
         "accuracy_at_coverage": _rnd(acc_at_cov),
@@ -284,15 +292,16 @@ def main() -> None:
         for (dataset, model) in sorted(grouped):
             lines.append(f"## {dataset} — {model}")
             lines.append("")
-            lines.append("| baseline | total | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |")
-            lines.append("|---|---|---|---|---|---|---|---|---|")
+            lines.append("| baseline | total | tp | fp | tn | fn | coverage | acc_at_cov | overall_acc | precision | recall | f1 | path |")
+            lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
             for r in sorted(grouped[(dataset, model)], key=lambda x: str(x.get("baseline"))):
                 def fmt(val):
                     return f"{val:.3f}" if isinstance(val, (int, float)) else (str(val) if val is not None else "")
                 lines.append(
-                    f"| {r.get('baseline','')} | {r.get('total','')} | {fmt(r.get('coverage'))} | "
-                    f"{fmt(r.get('accuracy_at_coverage'))} | {fmt(r.get('overall_accuracy'))} | {fmt(r.get('precision'))} | "
-                    f"{fmt(r.get('recall'))} | {fmt(r.get('f1'))} | {r.get('path','')} |"
+                    f"| {r.get('baseline','')} | {r.get('total','')} | {r.get('tp','')} | {r.get('fp','')} | "
+                    f"{r.get('tn','')} | {r.get('fn','')} | {fmt(r.get('coverage'))} | {fmt(r.get('accuracy_at_coverage'))} | "
+                    f"{fmt(r.get('overall_accuracy'))} | {fmt(r.get('precision'))} | {fmt(r.get('recall'))} | {fmt(r.get('f1'))} | "
+                    f"{r.get('path','')} |"
                 )
             lines.append("")
         # Averages by baseline

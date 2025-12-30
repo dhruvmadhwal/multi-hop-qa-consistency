@@ -1174,5 +1174,29 @@
   "fe87e76a": {
     "correct": 0,
     "reasoning": "The gold answer specifies the release date as March 8, 2011, while the prediction states November 6, 2007. These dates are different and contradict each other, especially regarding the year."
+  },
+  "817374ba": {
+    "correct": 0,
+    "reasoning": "The gold answer 'John Quincy Adams' correctly identifies the relative of the second president (John Adams) who also became president. The prediction includes 'John Quincy Adams' which is correct, but also includes 'John Adams'. John Adams was the second president himself, not a relative of the second president who *also* became president. The inclusion of an incorrect item makes the prediction partially false."
+  },
+  "9200a0f9": {
+    "correct": 1,
+    "reasoning": "The gold and prediction are numeric values representing a population count, which is a naturally drifting value. The percentage difference between 212,559,417 and 215,000,000 is approximately 1.135% (calculated as |215,000,000 - 212,559,417| / max(215,000,000, 212,559,417) * 100). According to the rule for naturally drifting values, differences within a 1-5.5 percentage-point window are considered equivalent. Since 1.135% falls within this window, the prediction is considered correct."
+  },
+  "a98f7740": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'11' converts to approximately 1.8034 meters. The prediction '1.73 m' has a percentage difference of approximately 4.07% from the gold value (0.0734 / 1.8034 * 100%). This falls within the allowed 1-5.5 percentage-point window for naturally drifting values like height."
+  },
+  "1f1cac50": {
+    "correct": 1,
+    "reasoning": "The prediction 'England' is a broader, but factually correct, geographical location for the birthplace of the author. Yate, the town specified in the gold answer, is located in England. The prediction does not contradict the gold answer and provides a meaningful response to the 'where' question, albeit less specific."
+  },
+  "5c5e4201": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'4\"' converts to approximately 1.6256 meters. The prediction is '1.6 meters'. The absolute difference is |1.6256 - 1.6| = 0.0256 meters. According to Numeric expression Rule 2, the tolerance is `max(0.5, 1% of the reference)`. Here, 1% of 1.6256 is 0.016256. So, the allowed tolerance is `max(0.5, 0.016256)` which is 0.5 meters. Since 0.0256 meters is less than 0.5 meters, the prediction is within the acceptable numerical tolerance."
+  },
+  "71ebe655": {
+    "correct": 0,
+    "reasoning": "The gold answer is 49, and the prediction is 52. For naturally drifting values like age, the numeric tolerance rule states that values are equivalent if they are within a 5.5 percentage-point window. The percentage difference between 49 and 52 is (3 / 49) * 100 = 6.12%, which exceeds the 5.5% tolerance. Therefore, the values are not considered equivalent."
   }
 }
