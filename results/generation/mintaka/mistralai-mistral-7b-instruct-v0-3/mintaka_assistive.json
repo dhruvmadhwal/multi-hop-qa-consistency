@@ -914,24 +914,6 @@
     ]
   },
   {
-    "id": "7a8027b0",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the youngest player at the 1998 FIFA World Cup?\")",
-    "final_answer": "",
-    "intermediate_answers": {
-      "error": "malformed_json",
-      "raw": "{answer_1}"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "To find out who was the youngest player at the 1998 FIFA World Cup, we need to look up players from participating countries and their birthdates. Let's assume you have access to a database containing such data. Here's how you can approach this problem using the provided DSL:\n\n```python\n# Importing necessary libraries\nfrom datetime import datetime\n\n# Assuming you have a function get_player_data() which returns a list of tuples where each tuple contains [name, dob] for all players in the 1998 World Cup\nplayers_dob = get_player_data()\n\n# Sorting players by age (youngest first)\nsorted_players = sorted([(p[0], p[1]) for p in players_dob], key=lambda x: (datetime(1998, 6, 12) - x[1]).days)\n\n# Getting the name of the youngest player\nanswer_1 = sorted_players[-1][0]\nprint(f\"The youngest player at the 1998 FIFA World Cup was {answer_1}\")\n```\n\nSince",
-    "success": false,
-    "timestamp": "2025-11-12 03:12:03",
-    "intermediate_questions": [
-      "Who was the youngest player at the 1998 FIFA World Cup?"
-    ]
-  },
-  {
     "id": "b41432fc",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "question": "When did the author who wrote the Chronicles of Narnia die?",
@@ -1993,13 +1975,13 @@
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "question": "Who is the most popular in the last NBA 2k game?",
     "dsl_string": "answer_1: str = qa_model(\"What is the latest NBA 2k game?\")\nanswer_2: str = qa_model(\"Who is the cover athlete for '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Luka Don\u010di\u0107",
+    "final_answer": "Luka Dončić",
     "intermediate_answers": {
       "answer_1": "NBA 2K22",
-      "answer_2": "Luka Don\u010di\u0107"
+      "answer_2": "Luka Dončić"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"NBA 2K22\",\n  \"answer_2\": \"Luka Don\u010di\u0107\"\n}",
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"NBA 2K22\",\n  \"answer_2\": \"Luka Dončić\"\n}",
     "success": true,
     "timestamp": "2025-11-12 03:17:52",
     "intermediate_questions": [
@@ -2455,11 +2437,11 @@
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Louis Antoine Henri de Bourbon",
     "intermediate_answers": {
-      "answer_1": "Madame Royale Marie Th\u00e9r\u00e8se Charlotte",
+      "answer_1": "Madame Royale Marie Thérèse Charlotte",
       "answer_2": "Louis Antoine Henri de Bourbon"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Madame Royale Marie Th\u00e9r\u00e8se Charlotte\",\n  \"answer_2\": \"Louis Antoine Henri de Bourbon\"\n}",
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Madame Royale Marie Thérèse Charlotte\",\n  \"answer_2\": \"Louis Antoine Henri de Bourbon\"\n}",
     "success": true,
     "timestamp": "2025-11-12 03:20:15",
     "intermediate_questions": [
@@ -2734,22 +2716,6 @@
     ]
   },
   {
-    "id": "c6452b3f",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "How old was John Lennon when he died?",
-    "dsl_string": "answer_1: str = qa_model(\"What is John Lennon's date of birth?\")\nanswer_2: str = qa_model(\"What is John Lennon's date of death?\")\nanswer_3: str = qa_model(\"How old was a person born on {answer_1} who died on {answer_2}?\", answer_1=answer_1,",
-    "final_answer": "",
-    "intermediate_answers": {},
-    "gold_intermediate_answers": [],
-    "raw_response": "answer_1: \"1940-10-09\"\nanswer_2: \"1980-12-08\"\nanswer_3: \"40\"",
-    "success": false,
-    "timestamp": "2025-11-12 03:21:23",
-    "intermediate_questions": [
-      "What is John Lennon's date of birth?",
-      "What is John Lennon's date of death?"
-    ]
-  },
-  {
     "id": "0ae19309",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "question": "When did the singer of Alice In Chains die?",
@@ -2889,11 +2855,11 @@
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2020 Nobel Prize in Literature?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "77",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "77"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Louise Gl\u00fcck\",\n  \"answer_2\": \"77\"\n}",
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Louise Glück\",\n  \"answer_2\": \"77\"\n}",
     "success": true,
     "timestamp": "2025-11-12 03:22:14",
     "intermediate_questions": [
@@ -4025,21 +3991,6 @@
     ]
   },
   {
-    "id": "05d00f71",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Who was Genghis Khan's eldest son?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the eldest son of Genghis Khan?\")",
-    "final_answer": "",
-    "intermediate_answers": {},
-    "gold_intermediate_answers": [],
-    "raw_response": "answer_1: str = 'Jochi'",
-    "success": false,
-    "timestamp": "2025-11-12 03:27:19",
-    "intermediate_questions": [
-      "Who was the eldest son of Genghis Khan?"
-    ]
-  },
-  {
     "id": "0d0d5bac",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "question": "How tall is the singer of \"3\"?",
@@ -4269,21 +4220,6 @@
     "intermediate_questions": [
       "Who was the first president of India?",
       "What is the date of birth of {answer_1}?"
-    ]
-  },
-  {
-    "id": "1c572c13",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "dsl_string": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
-    "final_answer": "",
-    "intermediate_answers": {},
-    "gold_intermediate_answers": [],
-    "raw_response": "To find out which quarterback had the most passing yards in Super Bowl XXX, we need to look up historical data about Super Bowl performances. Let's assume that the quarterback with the most passing yards in Super Bowl XXX was Kurt Warner from the St. Louis Rams.\n\nHere's how you can structure your code using the provided guidelines:\n\n```python\nintermediate_answers = {}\n\n# Step 1 - Find the quarterback with the most passing yards in Super Bowl XXX\nanswer_1 = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")\n\n# Store the result\nintermediate_answers[\"answer_1\"] = answer_1\n```\n\nIn this case, `answer_1` would contain the name of the quarterback, e.g., \"Kurt Warner\".",
-    "success": false,
-    "timestamp": "2025-11-12 03:28:29",
-    "intermediate_questions": [
-      "Which quarterback had the most passing yards in Super Bowl XXX?"
     ]
   },
   {
@@ -5076,11 +5012,11 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the name of the movie based on the first Star Wars book?\")\nanswer_2: str = qa_model(\"Who directed the movie '{answer_1}'?\", answer_1=answer_1)",
     "final_answer": "George Lucas",
     "intermediate_answers": {
-      "answer_1": "Star Wars: Episode I \u2013 The Phantom Menace",
+      "answer_1": "Star Wars: Episode I – The Phantom Menace",
       "answer_2": "George Lucas"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Star Wars: Episode I \u2013 The Phantom Menace\",\n  \"answer_2\": \"George Lucas\"\n}",
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Star Wars: Episode I – The Phantom Menace\",\n  \"answer_2\": \"George Lucas\"\n}",
     "success": true,
     "timestamp": "2025-11-12 03:32:14",
     "intermediate_questions": [
@@ -5497,11 +5433,11 @@
     "final_answer": "Bill Condon",
     "intermediate_answers": {
       "answer_1": "Breaking Dawn - Part 1",
-      "answer_2": "The Twilight Saga: Breaking Dawn \u2013 Part 1",
+      "answer_2": "The Twilight Saga: Breaking Dawn – Part 1",
       "answer_3": "Bill Condon"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Breaking Dawn - Part 1\",\n  \"answer_2\": \"The Twilight Saga: Breaking Dawn \u2013 Part 1\",\n  \"answer_3\": \"Bill Condon\"\n}",
+    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Breaking Dawn - Part 1\",\n  \"answer_2\": \"The Twilight Saga: Breaking Dawn – Part 1\",\n  \"answer_3\": \"Bill Condon\"\n}",
     "success": true,
     "timestamp": "2025-11-12 03:34:21",
     "intermediate_questions": [
@@ -5660,21 +5596,6 @@
     "intermediate_questions": [
       "Who was the 45th president of the United States?",
       "Who is the wife of {answer_1}?"
-    ]
-  },
-  {
-    "id": "bf207389",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "dsl_string": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
-    "final_answer": "",
-    "intermediate_answers": {},
-    "gold_intermediate_answers": [],
-    "raw_response": "answer_1: str = 'The Demolished Man by Alfred Bester'",
-    "success": false,
-    "timestamp": "2025-11-12 03:35:02",
-    "intermediate_questions": [
-      "What book won the first Hugo Award for Best Novel?"
     ]
   },
   {

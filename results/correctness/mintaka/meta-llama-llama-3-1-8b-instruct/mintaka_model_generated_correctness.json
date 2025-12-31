@@ -43,10 +43,6 @@
     "correct": 1,
     "reasoning": "The numerical value '1.42 million' is within the acceptable tolerance of '1.416 million' (0.004 difference vs 1% tolerance of 0.01416). The additional mention of 'Hawaii' is extra information but does not contradict the gold answer."
   },
-  "05d00f71": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'Orda' as Genghis Khan's eldest son, while the prediction states 'Jochi'. These are different individuals, thus the prediction contradicts the gold fact."
-  },
   "06a8853f": {
     "correct": 1,
     "reasoning": "The prediction 'Harry S. Truman' is an acceptable full name/alias for 'Harry Truman'. The inclusion of the middle initial 'S.' does not change the essential fact and is not a contradiction."
@@ -151,10 +147,6 @@
     "correct": 0,
     "reasoning": "The question asks for the estimated population, but the prediction provides the name of the state ('Rhode Island') instead of a numerical population figure. This does not answer the question asked."
   },
-  "1c572c13": {
-    "correct": 0,
-    "reasoning": "The question asks for 'the quarterback' (singular) with 'the most' passing yards. The gold answer correctly identifies Neil O'Donnell. The prediction includes Neil O'Donnell but also incorrectly includes Troy Aikman, who did not have the most passing yards, thus contradicting the singular nature of the question and providing incorrect information."
-  },
   "1dcacf3d": {
     "correct": 0,
     "reasoning": "The prediction 'Cliff' directly contradicts the gold answer 'King K. Rool' as they are different names for the antagonist."
@@ -189,7 +181,7 @@
   },
   "209cec8e": {
     "correct": 1,
-    "reasoning": "The numeric values '3,255' and '3255.19' are within the allowed tolerance (0.19 is less than max(0.5, 1% of 3255 = 32.55)). The units 'mi\u00b2' and 'sq mi' are equivalent. 'Approximately' is acceptable as it doesn't contradict the fact."
+    "reasoning": "The numeric values '3,255' and '3255.19' are within the allowed tolerance (0.19 is less than max(0.5, 1% of 3255 = 32.55)). The units 'mi²' and 'sq mi' are equivalent. 'Approximately' is acceptable as it doesn't contradict the fact."
   },
   "234caafb": {
     "correct": 0,
@@ -265,7 +257,7 @@
   },
   "304b59eb": {
     "correct": 0,
-    "reasoning": "The prediction names S\u00e9bastien Haller and Thiago Almada as top scorers, which directly contradicts the gold answer naming Lionel Messi and Luis Diaz."
+    "reasoning": "The prediction names Sébastien Haller and Thiago Almada as top scorers, which directly contradicts the gold answer naming Lionel Messi and Luis Diaz."
   },
   "30880c95": {
     "correct": 1,
@@ -429,7 +421,7 @@
   },
   "5c5e4201": {
     "correct": 1,
-    "reasoning": "The gold answer 5'4\" converts to approximately 1.6256 meters. The prediction is 1.60 meters. The absolute difference is |1.6256 - 1.60| = 0.0256 meters. According to the numeric tolerance rule, the difference must be \u2264 max(0.5, 1% of the reference). Here, 1% of 1.6256 is 0.016256. So, max(0.5, 0.016256) = 0.5. Since 0.0256 is \u2264 0.5, the prediction is within the acceptable tolerance. The word 'About' further supports this approximation."
+    "reasoning": "The gold answer 5'4\" converts to approximately 1.6256 meters. The prediction is 1.60 meters. The absolute difference is |1.6256 - 1.60| = 0.0256 meters. According to the numeric tolerance rule, the difference must be ≤ max(0.5, 1% of the reference). Here, 1% of 1.6256 is 0.016256. So, max(0.5, 0.016256) = 0.5. Since 0.0256 is ≤ 0.5, the prediction is within the acceptable tolerance. The word 'About' further supports this approximation."
   },
   "5cb83719": {
     "correct": 0,
@@ -549,7 +541,7 @@
   },
   "750c7822": {
     "correct": 1,
-    "reasoning": "The question asks for the population of the largest city. The gold provides '8.5 million residents in New York City'. The prediction provides 'Approximately 8,804,190 people.' The numeric values are considered equivalent under the 'naturally drifting values' rule: 8,500,000 vs 8,804,190. The percentage difference is |8,804,190 - 8,500,000| / max(8,804,190, 8,500,000) = 304,190 / 8,804,190 \u2248 3.455%, which falls within the allowed 1-5.5% window. The prediction omits the city name, but since the question primarily asks for the population and the number is correct for the implied city, this is acceptable under the subset allowance rule."
+    "reasoning": "The question asks for the population of the largest city. The gold provides '8.5 million residents in New York City'. The prediction provides 'Approximately 8,804,190 people.' The numeric values are considered equivalent under the 'naturally drifting values' rule: 8,500,000 vs 8,804,190. The percentage difference is |8,804,190 - 8,500,000| / max(8,804,190, 8,500,000) = 304,190 / 8,804,190 ≈ 3.455%, which falls within the allowed 1-5.5% window. The prediction omits the city name, but since the question primarily asks for the population and the number is correct for the implied city, this is acceptable under the subset allowance rule."
   },
   "78a31f7a": {
     "correct": -1,
@@ -561,15 +553,11 @@
   },
   "7987cd85": {
     "correct": 1,
-    "reasoning": "The prediction 'Cincinnati, Ohio.' is equivalent to the gold answer 'Cincinnati, OH' due to common abbreviation normalization ('OH' \u2261 'Ohio') and ignoring punctuation."
+    "reasoning": "The prediction 'Cincinnati, Ohio.' is equivalent to the gold answer 'Cincinnati, OH' due to common abbreviation normalization ('OH' ≡ 'Ohio') and ignoring punctuation."
   },
   "7a5e5ab0": {
     "correct": 0,
     "reasoning": "The gold answer is 6 and the prediction is 5. The absolute difference is 1, which is greater than the allowed numerical tolerance of max(0.5, 1% of 6) = 0.5. Therefore, the prediction is incorrect."
-  },
-  "7a8027b0": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'Samuel Eto'o' as the youngest player, while the prediction states 'Michael Owen'. This is a direct contradiction of the key fact requested by the question."
   },
   "7a88aae7": {
     "correct": 0,
@@ -653,7 +641,7 @@
   },
   "8a6a8515": {
     "correct": 1,
-    "reasoning": "The prediction '40' is within the acceptable 1-5.5 percentage-point window for naturally drifting values (age) compared to the gold '41'. The absolute percentage difference is |41-40|/41 = 1/41 \u2248 2.44%, which falls within the tolerance."
+    "reasoning": "The prediction '40' is within the acceptable 1-5.5 percentage-point window for naturally drifting values (age) compared to the gold '41'. The absolute percentage difference is |41-40|/41 = 1/41 ≈ 2.44%, which falls within the tolerance."
   },
   "8aea53b1": {
     "correct": 0,
@@ -693,7 +681,7 @@
   },
   "9416adc9": {
     "correct": 0,
-    "reasoning": "The gold answer correctly identifies Louis Antoine of France as the spouse of Marie Th\u00e9r\u00e8se Charlotte (the eldest child of Louis XVI). The prediction, Marie Antoinette, was the mother of the eldest child, not the spouse, making the prediction factually incorrect."
+    "reasoning": "The gold answer correctly identifies Louis Antoine of France as the spouse of Marie Thérèse Charlotte (the eldest child of Louis XVI). The prediction, Marie Antoinette, was the mother of the eldest child, not the spouse, making the prediction factually incorrect."
   },
   "94c7609e": {
     "correct": 1,
@@ -922,10 +910,6 @@
   "be4d4610": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "bf207389": {
-    "correct": 0,
-    "reasoning": "The prediction 'Fahrenheit 451' is a different book title than the gold answer 'The Demolished Man'. These are distinct facts, and the prediction contradicts the gold."
   },
   "c0d02e79": {
     "correct": 0,

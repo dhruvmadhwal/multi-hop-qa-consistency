@@ -1,41 +1,5 @@
 [
   {
-    "id": "5a7a06935542990198eaf050",
-    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
-    "final_answer": "Arthur's Magazine explanation: The start year of Arthur's Magazine (1866) precedes that of First for Women (1979).",
-    "intermediate_answers": {
-      "answer_1": "1866",
-      "answer_2": "1979"
-    },
-    "raw_response": "answer:\nArthur's Magazine\n\nexplanation:\nThe start year of Arthur's Magazine (1866) precedes that of First for Women (1979).",
-    "qa_chain": [
-      {
-        "question": "When was Arthur's Magazine started?",
-        "answer": "1866",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was First for Women magazine started?",
-        "answer": "1979",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:55:03",
-    "intermediate_questions": [
-      "When was Arthur's Magazine started?",
-      "When was First for Women magazine started?"
-    ]
-  },
-  {
     "id": "5a879ab05542996e4f30887e",
     "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
     "dsl_string": "answer_1: str = qa_model(\"What hotel company is the Oberoi family part of?\")\nanswer_2: str = qa_model(\"In what city is the head office of {answer_1}?\", answer_1=answer_1)",
@@ -75,32 +39,6 @@
     "intermediate_questions": [
       "What hotel company is the Oberoi family part of?",
       "In what city is the head office of {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a8d7341554299441c6b9fe5",
-    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
-    "dsl_string": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
-    "final_answer": "Richard Milhous Nixon explanation: Matt Groening named Milhouse after Richard Milhous Nixon's nickname for his middle name.",
-    "intermediate_answers": {
-      "answer_1": "Matt Groening named Milhouse after Milton \"Milhous\" Nixon's middle name but more specifically Richard Milhous Nixon's nickname for his own middle name 'Milhous', which was given to him from his mother's family surname."
-    },
-    "raw_response": "answer:\nRichard Milhous Nixon\n\nexplanation:\nMatt Groening named Milhouse after Richard Milhous Nixon's nickname for his middle name.",
-    "qa_chain": [
-      {
-        "question": "Who did Matt Groening name the Simpsons character Milhouse after?",
-        "answer": "Matt Groening named Milhouse after Milton \"Milhous\" Nixon's middle name but more specifically Richard Milhous Nixon's nickname for his own middle name 'Milhous', which was given to him from his mother's family surname.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:55:21",
-    "intermediate_questions": [
-      "Who did Matt Groening name the Simpsons character Milhouse after?"
     ]
   },
   {
@@ -266,32 +204,6 @@
     ]
   },
   {
-    "id": "5a832c3455429954d2e2ec41",
-    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
-    "dsl_string": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
-    "final_answer": "Andrew Tate; Badr Hari explanation: The chain directly identifies two kickboxers known for being among the best and their involvement in controversies.",
-    "intermediate_answers": {
-      "answer_1": "Andrew Tate; Badr Hari"
-    },
-    "raw_response": "answer:\nAndrew Tate; Badr Hari\n\nexplanation:\nThe chain directly identifies two kickboxers known for being among the best and their involvement in controversies.",
-    "qa_chain": [
-      {
-        "question": "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?",
-        "answer": "Andrew Tate; Badr Hari",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:56:23",
-    "intermediate_questions": [
-      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
-    ]
-  },
-  {
     "id": "5a7d0db955429909bec76924",
     "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
     "dsl_string": "answer_1: str = qa_model(\"What television series was 'House of Anubis' based on?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} first air?\", answer_1=answer_1)",
@@ -400,44 +312,18 @@
     ]
   },
   {
-    "id": "5aba66c855429939ce03dcdb",
-    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the narrator of the TV series 'Frontier'?\")\nanswer_2: str = qa_model(\"Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?\", question=\"Who starred in the film 'Gunmen from Laredo' that was also {answer_1}?\", answer_1=answer",
-    "final_answer": "Jason Momoa explanation: The chain identifies Jason Momoa as the narrator of 'Frontier', directly answering the question about the star of Gunmen from Laredo.",
-    "intermediate_answers": {
-      "answer_1": "Jason Momoa"
-    },
-    "raw_response": "answer:\nJason Momoa\n\nexplanation:\nThe chain identifies Jason Momoa as the narrator of 'Frontier', directly answering the question about the star of Gunmen from Laredo.",
-    "qa_chain": [
-      {
-        "question": "Who was the narrator of the TV series 'Frontier'?",
-        "answer": "Jason Momoa",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:57:22",
-    "intermediate_questions": [
-      "Who was the narrator of the TV series 'Frontier'?"
-    ]
-  },
-  {
     "id": "5a7722d655429966f1a36c99",
-    "question": "Where did the form of music played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt originate?",
-    "dsl_string": "answer_1: str = qa_model(\"What form of music do Die Rh\u00f6ner S\u00e4uw\u00e4ntzt play?\")\nanswer_2: str = qa_model(\"Where did the music form {answer_1} originate?\", answer_1=answer_1)",
-    "final_answer": "United States; United Kingdom explanation: Die Rh\u00f6ner S\u00e4uw\u00e4ntzt plays Folk Punk, which originated in the United States and United Kingdom.",
+    "question": "Where did the form of music played by Die Rhöner Säuwäntzt originate?",
+    "dsl_string": "answer_1: str = qa_model(\"What form of music do Die Rhöner Säuwäntzt play?\")\nanswer_2: str = qa_model(\"Where did the music form {answer_1} originate?\", answer_1=answer_1)",
+    "final_answer": "United States; United Kingdom explanation: Die Rhöner Säuwäntzt plays Folk Punk, which originated in the United States and United Kingdom.",
     "intermediate_answers": {
       "answer_1": "Folk Punk",
       "answer_2": "United States; United Kingdom"
     },
-    "raw_response": "answer:\nUnited States; United Kingdom\n\nexplanation:\nDie Rh\u00f6ner S\u00e4uw\u00e4ntzt plays Folk Punk, which originated in the United States and United Kingdom.",
+    "raw_response": "answer:\nUnited States; United Kingdom\n\nexplanation:\nDie Rhöner Säuwäntzt plays Folk Punk, which originated in the United States and United Kingdom.",
     "qa_chain": [
       {
-        "question": "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+        "question": "What form of music do Die RhÃ¶ner SÃ¤uwÃ¤ntzt play?",
         "answer": "Folk Punk",
         "variable": "answer_1",
         "multi_answer": false,
@@ -457,34 +343,8 @@
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "timestamp": "2025-11-16 18:57:33",
     "intermediate_questions": [
-      "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
+      "What form of music do Die RhÃ¶ner SÃ¤uwÃ¤ntzt play?",
       "Where did the music form {answer_1} originate?"
-    ]
-  },
-  {
-    "id": "5ade025e5542997dc790711e",
-    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
-    "dsl_string": "answer_1: str = qa_model(\"In which American football game was Malcolm Smith named Most Valuable Player?\")",
-    "final_answer": "Super Bowl XLVIII explanation: The chain directly states Malcolm Smith's MVP award was in Super Bowl XLVIII.",
-    "intermediate_answers": {
-      "answer_1": "Super Bowl XLVIII"
-    },
-    "raw_response": "answer:\nSuper Bowl XLVIII\n\nexplanation:\nThe chain directly states Malcolm Smith's MVP award was in Super Bowl XLVIII.",
-    "qa_chain": [
-      {
-        "question": "In which American football game was Malcolm Smith named Most Valuable Player?",
-        "answer": "Super Bowl XLVIII",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:57:46",
-    "intermediate_questions": [
-      "In which American football game was Malcolm Smith named Most Valuable Player?"
     ]
   },
   {
@@ -668,32 +528,6 @@
     ]
   },
   {
-    "id": "5ab698885542995eadef002a",
-    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
-    "dsl_string": "answer_1: str = qa_model(\"Of which state was Catherine Cortez Masto the 32nd Attorney General?\")",
-    "final_answer": "Nevada explanation: The chain identifies Catherine Cortez Masto's previous role as 32nd Attorney General of Nevada.",
-    "intermediate_answers": {
-      "answer_1": "Nevada"
-    },
-    "raw_response": "answer:\nNevada\n\nexplanation:\nThe chain identifies Catherine Cortez Masto's previous role as 32nd Attorney General of Nevada.",
-    "qa_chain": [
-      {
-        "question": "Of which state was Catherine Cortez Masto the 32nd Attorney General?",
-        "answer": "Nevada",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:58:50",
-    "intermediate_questions": [
-      "Of which state was Catherine Cortez Masto the 32nd Attorney General?"
-    ]
-  },
-  {
     "id": "5ab345db55429969a97a8122",
     "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
     "dsl_string": "answer_1: str = qa_model(\"Which drug store company is Warren Bryant the CEO of?\")\nanswer_2: str = qa_model(\"In which state is {answer_1} located?\", answer_1=answer_1)",
@@ -727,32 +561,6 @@
     "intermediate_questions": [
       "Which drug store company is Warren Bryant the CEO of?",
       "In which state is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5adf732a5542993a75d264e9",
-    "question": "Which  American politician did Donahue replaced ",
-    "dsl_string": "answer_1: str = qa_model(\"Which American politician did Donahue replace?\")",
-    "final_answer": "Harold Donohue explanation: The chain identifies Harold Donohue as the relevant politician who was replaced by Joseph Early.",
-    "intermediate_answers": {
-      "answer_1": "Phil Donahue replaced Hugh Downs on NBC's Today show but later was succeeded by Bryant Gumbel then filled the spot of Hugh Downs again for his own talk show 'Donahue'. However it seems you may be asking about someone else so I'll give an alternative response - \nTom Donohue didn't seem correct however there were other politicians named Donahue such as Harold Donohue who was replaced by Joseph Early."
-    },
-    "raw_response": "answer:\nHarold Donohue\n\nexplanation:\nThe chain identifies Harold Donohue as the relevant politician who was replaced by Joseph Early.",
-    "qa_chain": [
-      {
-        "question": "Which American politician did Donahue replace?",
-        "answer": "Phil Donahue replaced Hugh Downs on NBC's Today show but later was succeeded by Bryant Gumbel then filled the spot of Hugh Downs again for his own talk show 'Donahue'. However it seems you may be asking about someone else so I'll give an alternative response - \nTom Donohue didn't seem correct however there were other politicians named Donahue such as Harold Donohue who was replaced by Joseph Early.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 18:59:09",
-    "intermediate_questions": [
-      "Which American politician did Donahue replace?"
     ]
   },
   {
@@ -918,32 +726,6 @@
     ]
   },
   {
-    "id": "5a76a401554299373536012b",
-    "question": "New Faces of 1952 is a musical revue with songs and comedy skits, it helped jump start the career of which young performer, and American actress?",
-    "dsl_string": "answer_1: str = qa_model(\"Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?\")",
-    "final_answer": "Earth Kitt explanation: The reasoning chain directly identifies Earth Kitt as one of the performers whose career was jump-started by 'New Faces of 1952'.",
-    "intermediate_answers": {
-      "answer_1": "Earth Kitt; Paul Lynde; Robert Clary"
-    },
-    "raw_response": "answer:\nEarth Kitt\n\nexplanation:\nThe reasoning chain directly identifies Earth Kitt as one of the performers whose career was jump-started by 'New Faces of 1952'.",
-    "qa_chain": [
-      {
-        "question": "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?",
-        "answer": "Earth Kitt; Paul Lynde; Robert Clary",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:00:22",
-    "intermediate_questions": [
-      "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?"
-    ]
-  },
-  {
     "id": "5ae3918b5542994393b9e709",
     "question": "Were Pavel Urysohn and Leonid Levin known for the same type of work?",
     "dsl_string": "answer_1: str = qa_model(\"What type of work is Pavel Urysohn known for?\")\nanswer_2: str = qa_model(\"What type of work is Leonid Levin known for?\")\nanswer_3: str = qa_model(\"Is {answer_1} the same type of work as {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
@@ -990,78 +772,6 @@
     ]
   },
   {
-    "id": "5a8efd3c55429918e830d179",
-    "question": "Are both The New Pornographers and Kings of Leon American rock bands?",
-    "dsl_string": "answer_1: str = qa_model(\"Is the band The New Pornographers an American rock band?\")\nanswer_2: str = qa_model(\"Is the band Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"Given that the answer to 'Is The New Pornographers an American rock band?' is {answer_1} and the",
-    "final_answer": "No explanation: The New Pornographers is not an American rock band, while Kings of Leon is.",
-    "intermediate_answers": {
-      "answer_1": "No",
-      "answer_2": "Yes"
-    },
-    "raw_response": "answer: No\nexplanation: The New Pornographers is not an American rock band, while Kings of Leon is.",
-    "qa_chain": [
-      {
-        "question": "Is the band The New Pornographers an American rock band?",
-        "answer": "No",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Is the band Kings of Leon an American rock band?",
-        "answer": "Yes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:00:46",
-    "intermediate_questions": [
-      "Is the band The New Pornographers an American rock band?",
-      "Is the band Kings of Leon an American rock band?"
-    ]
-  },
-  {
-    "id": "5a8b63755542997f31a41cfe",
-    "question": "750 7th Avenue and 101 Park Avenue, are located in which city?",
-    "dsl_string": "answer_1: str = qa_model(\"In which city is 750 7th Avenue located?\")\nanswer_2: str = qa_model(\"In which city is 101 Park Avenue located?\")",
-    "final_answer": "New York City explanation: Both addresses are linked to New York City through the provided locations.",
-    "intermediate_answers": {
-      "answer_1": "New York City",
-      "answer_2": "New York City"
-    },
-    "raw_response": "answer:\nNew York City\n\nexplanation:\nBoth addresses are linked to New York City through the provided locations.",
-    "qa_chain": [
-      {
-        "question": "In which city is 750 7th Avenue located?",
-        "answer": "New York City",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In which city is 101 Park Avenue located?",
-        "answer": "New York City",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:00:52",
-    "intermediate_questions": [
-      "In which city is 750 7th Avenue located?",
-      "In which city is 101 Park Avenue located?"
-    ]
-  },
-  {
     "id": "5ac15df95542994d76dccded",
     "question": "Which actress played the part of fictitious character Kimberly Ann Hart, in the franchise built around a live action superhero television series taking much of its footage from the Japanese tokusatsu 'Super Sentai'?",
     "dsl_string": "answer_1: str = qa_model(\"What is the name of the franchise built around a live action superhero television series that takes much of its footage from the Japanese tokusatsu 'Super Sentai'?\")\nanswer_2: str = qa_model(\"Which actress played the part of Kimberly Ann Hart in the {answer_1} franchise?\", answer_1=answer_1)",
@@ -1095,114 +805,6 @@
     "intermediate_questions": [
       "What is the name of the franchise built around a live action superhero television series that takes much of its footage from the Japanese tokusatsu 'Super Sentai'?",
       "Which actress played the part of Kimberly Ann Hart in the {answer_1} franchise?"
-    ]
-  },
-  {
-    "id": "5a7a02235542996c55b2dcd3",
-    "question": "Who was born first, Pablo Trapero or Aleksander Ford?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Pablo Trapero born?\")\nanswer_2: str = qa_model(\"When was Aleksander Ford born?\")\nanswer_3: str = qa_model(\"Who was born first, the person born on {answer_1} or the person born on {answer_2}?\", answer_1=answer_1, answer_2",
-    "final_answer": "Aleksander Ford explanation: Comparing birth dates shows Aleksander Ford was born before Pablo Trapero.",
-    "intermediate_answers": {
-      "answer_1": "1971-10-04",
-      "answer_2": "1908-11-24"
-    },
-    "raw_response": "answer:\nAleksander Ford\n\nexplanation:\nComparing birth dates shows Aleksander Ford was born before Pablo Trapero.",
-    "qa_chain": [
-      {
-        "question": "When was Pablo Trapero born?",
-        "answer": "1971-10-04",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was Aleksander Ford born?",
-        "answer": "1908-11-24",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:01:07",
-    "intermediate_questions": [
-      "When was Pablo Trapero born?",
-      "When was Aleksander Ford born?"
-    ]
-  },
-  {
-    "id": "5ac061ab554299294b218fac",
-    "question": "Are Jane and First for Women both women's magazines?",
-    "dsl_string": "answer_1: str = qa_model(\"Is Jane a women's magazine?\")\nanswer_2: str = qa_model(\"Is First for Women a women's magazine?\")",
-    "final_answer": "Yes explanation: Both Jane and First for Women were identified as women's magazines in the chain.",
-    "intermediate_answers": {
-      "answer_1": "Yes",
-      "answer_2": "Yes"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both Jane and First for Women were identified as women's magazines in the chain.",
-    "qa_chain": [
-      {
-        "question": "Is Jane a women's magazine?",
-        "answer": "Yes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Is First for Women a women's magazine?",
-        "answer": "Yes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:01:16",
-    "intermediate_questions": [
-      "Is Jane a women's magazine?",
-      "Is First for Women a women's magazine?"
-    ]
-  },
-  {
-    "id": "5ab5a2f85542997d4ad1f197",
-    "question": "What profession does Nicholas Ray and Elia Kazan have in common?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the profession of Nicholas Ray?\")\nanswer_2: str = qa_model(\"What is the profession of Elia Kazan?\")",
-    "final_answer": "Film director explanation: Both individuals are identified as film directors in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "Film director",
-      "answer_2": "Film director"
-    },
-    "raw_response": "answer:\nFilm director\n\nexplanation:\nBoth individuals are identified as film directors in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What is the profession of Nicholas Ray?",
-        "answer": "Film director",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the profession of Elia Kazan?",
-        "answer": "Film director",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:01:23",
-    "intermediate_questions": [
-      "What is the profession of Nicholas Ray?",
-      "What is the profession of Elia Kazan?"
     ]
   },
   {
@@ -1242,78 +844,6 @@
     ]
   },
   {
-    "id": "5a8ce5c7554299441c6b9f64",
-    "question": "Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the documentary 'Adam Clayton Powell' about?\")\nanswer_2: str = qa_model(\"What is the documentary 'The Saimaa Gesture' about?\")\nanswer_3: str = qa_model(\"Which documentary is about Finnish rock groups: 'Adam Clayton Powell' which is about {answer_1}, or 'The Saim",
-    "final_answer": "Neither explanation: Neither documentary's subject matches Finnish rock groups.",
-    "intermediate_answers": {
-      "answer_1": "Adam Clayton Powell Jr.'s life; civil rights activism.",
-      "answer_2": "Finland-Russia border dispute resolution."
-    },
-    "raw_response": "answer:\n Neither\n\nexplanation:\nNeither documentary's subject matches Finnish rock groups.",
-    "qa_chain": [
-      {
-        "question": "What is the documentary 'Adam Clayton Powell' about?",
-        "answer": "Adam Clayton Powell Jr.'s life; civil rights activism.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the documentary 'The Saimaa Gesture' about?",
-        "answer": "Finland-Russia border dispute resolution.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:01:43",
-    "intermediate_questions": [
-      "What is the documentary 'Adam Clayton Powell' about?",
-      "What is the documentary 'The Saimaa Gesture' about?"
-    ]
-  },
-  {
-    "id": "5a81ff1d554299676cceb1c3",
-    "question": "Who was inducted into the Rock and Roll Hall of Fame, David Lee Roth or Cia Berg?",
-    "dsl_string": "answer_1: str = qa_model(\"Was David Lee Roth inducted into the Rock and Roll Hall of Fame?\")\nanswer_2: str = qa_model(\"Was Cia Berg inducted into the Rock and Roll Hall of Fame?\")",
-    "final_answer": "David Lee Roth explanation: The chain states David Lee Roth was inducted, while Cia Berg was not.",
-    "intermediate_answers": {
-      "answer_1": "Yes",
-      "answer_2": "No"
-    },
-    "raw_response": "answer:\nDavid Lee Roth\n\nexplanation:\nThe chain states David Lee Roth was inducted, while Cia Berg was not.",
-    "qa_chain": [
-      {
-        "question": "Was David Lee Roth inducted into the Rock and Roll Hall of Fame?",
-        "answer": "Yes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Was Cia Berg inducted into the Rock and Roll Hall of Fame?",
-        "answer": "No",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:01:59",
-    "intermediate_questions": [
-      "Was David Lee Roth inducted into the Rock and Roll Hall of Fame?",
-      "Was Cia Berg inducted into the Rock and Roll Hall of Fame?"
-    ]
-  },
-  {
     "id": "5ae732685542991e8301cbc3",
     "question": "Zimbabwe's Guwe Secondary School has a sister school in what New York cunty?",
     "dsl_string": "answer_1: str = qa_model(\"What is the sister school of Zimbabwe's Guwe Secondary School in New York?\")\nanswer_2: str = qa_model(\"In what New York county is {answer_1} located?\", answer_1=answer_1)",
@@ -1347,58 +877,6 @@
     "intermediate_questions": [
       "What is the sister school of Zimbabwe's Guwe Secondary School in New York?",
       "In what New York county is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5a8a2ebc5542996c9b8d5e33",
-    "question": "The Royal Commission into Drug Trafficking (1977\u20131979) or Woodward Royal Commission was a royal commission initiated by the New South Wales Government to investigate drug trafficking in New South Wales, Australia, especially links between the New South Wales Police and Mafia, The Honoured Society, is a Calabrian 'Ndrangheta criminal confederation, started in Melbourne and currently active in all of which country?  ",
-    "dsl_string": "answer_1: str = qa_model(\"In which country is The Honoured Society currently active?\")",
-    "final_answer": "Malta explanation: The Honoured Society's current activity location determines the answer.",
-    "intermediate_answers": {
-      "answer_1": "Malta"
-    },
-    "raw_response": "answer:\nMalta\n\nexplanation:\nThe Honoured Society's current activity location determines the answer.",
-    "qa_chain": [
-      {
-        "question": "In which country is The Honoured Society currently active?",
-        "answer": "Malta",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:02:17",
-    "intermediate_questions": [
-      "In which country is The Honoured Society currently active?"
-    ]
-  },
-  {
-    "id": "5add28c85542992ae4cec4be",
-    "question": "The 337th Flight Test Squadron (337 FLTS) was most recently part of the 46th Test Wing and based at McClellan Air Force Base, a former United States Air Force base located in the North Highlands area of Sacramento County, in which US state?",
-    "dsl_string": "answer_1: str = qa_model(\"In which US state is Sacramento County located?\")",
-    "final_answer": "California explanation: The location of Sacramento County determines the state where McClellan Air Force Base is situated.",
-    "intermediate_answers": {
-      "answer_1": "California"
-    },
-    "raw_response": "answer:\nCalifornia\n\nexplanation:\nThe location of Sacramento County determines the state where McClellan Air Force Base is situated.",
-    "qa_chain": [
-      {
-        "question": "In which US state is Sacramento County located?",
-        "answer": "California",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:02:28",
-    "intermediate_questions": [
-      "In which US state is Sacramento County located?"
     ]
   },
   {
@@ -1443,32 +921,6 @@
     "intermediate_questions": [
       "Which German aircraft and aircraft engine manufacturer designed the Pirna 014?",
       "In which city is {answer_1} based?"
-    ]
-  },
-  {
-    "id": "5abe3f9455429976d4830aaa",
-    "question": "Which faith is designated to the University of Providence, private university accredited by the NW association of Schools and Colleges and located in a third largest city in Montana after being passed by Missoula? ",
-    "dsl_string": "answer_1: str = qa_model(\"What is the religious affiliation of the University of Providence?\")",
-    "final_answer": "Catholic explanation: The chain directly states the University of Providence's religious affiliation as Catholic.",
-    "intermediate_answers": {
-      "answer_1": "Catholic"
-    },
-    "raw_response": "answer:\nCatholic\n\nexplanation:\nThe chain directly states the University of Providence's religious affiliation as Catholic.",
-    "qa_chain": [
-      {
-        "question": "What is the religious affiliation of the University of Providence?",
-        "answer": "Catholic",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:02:43",
-    "intermediate_questions": [
-      "What is the religious affiliation of the University of Providence?"
     ]
   },
   {
@@ -1541,78 +993,6 @@
     "intermediate_questions": [
       "In which village was the album 'Guitars for Wounded Warriors' recorded?",
       "In which New York county is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5a760a5f554299109176e629",
-    "question": "What American country music singer-songwriter, born in May of 1942, sang a duet with her ex-husband the same year that he released the song \"The Battle?\"",
-    "dsl_string": "answer_1: str = qa_model(\"Which singer released the song 'The Battle'?\")\nanswer_2: str = qa_model(\"In what year was the song 'The Battle' by {answer_1} released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What American country music singer-songwriter, born in May of",
-    "final_answer": "None explanation: The chain identifies LeAnn Rimes as the singer who released \"The Battle\" in 1999, but does not match the birthdate or other details provided in the question.",
-    "intermediate_answers": {
-      "answer_1": "LeAnn Rimes",
-      "answer_2": "1999"
-    },
-    "raw_response": "answer:\nNone \nexplanation:\nThe chain identifies LeAnn Rimes as the singer who released \"The Battle\" in 1999, but does not match the birthdate or other details provided in the question.",
-    "qa_chain": [
-      {
-        "question": "Which singer released the song 'The Battle'?",
-        "answer": "LeAnn Rimes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In what year was the song 'The Battle' by LeAnn Rimes released?",
-        "answer": "1999",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:03:30",
-    "intermediate_questions": [
-      "Which singer released the song 'The Battle'?",
-      "In what year was the song 'The Battle' by {answer_1} released?"
-    ]
-  },
-  {
-    "id": "5a7a52745542996c55b2dd4f",
-    "question": "Who was born first, Francis Nethersole or Elizabeth Stuart?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Francis Nethersole born?\")\nanswer_2: str = qa_model(\"When was Elizabeth Stuart born?\")\nanswer_3: str = qa_model(\"Who was born first: Francis Nethersole (born {answer_1}) or Elizabeth Stuart (born {answer_2})?\", answer_1=answer",
-    "final_answer": "Francis Nethersole explanation: Comparison of birth years shows Francis Nethersole was born before Elizabeth Stuart.",
-    "intermediate_answers": {
-      "answer_1": "1575",
-      "answer_2": "1596-08-19"
-    },
-    "raw_response": "answer:\nFrancis Nethersole\n\nexplanation:\nComparison of birth years shows Francis Nethersole was born before Elizabeth Stuart.",
-    "qa_chain": [
-      {
-        "question": "When was Francis Nethersole born?",
-        "answer": "1575",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was Elizabeth Stuart born?",
-        "answer": "1596-08-19",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:03:43",
-    "intermediate_questions": [
-      "When was Francis Nethersole born?",
-      "When was Elizabeth Stuart born?"
     ]
   },
   {
@@ -1693,32 +1073,6 @@
     "intermediate_questions": [
       "Who were the members of the Psychedelic Shamanistic Institute (PSI)?",
       "Which of these people was Welsh and died on 10 April 2016: {answer_1}?"
-    ]
-  },
-  {
-    "id": "5abd04f15542996e802b467e",
-    "question": "What male actor starred in The Messenger?",
-    "dsl_string": "answer_1: str = qa_model(\"Which male actor starred in The Messenger?\")",
-    "final_answer": "Ben Foster explanation: The chain directly identifies Ben Foster as the star.",
-    "intermediate_answers": {
-      "answer_1": "Ben Foster"
-    },
-    "raw_response": "answer:\nBen Foster\n\nexplanation:\nThe chain directly identifies Ben Foster as the star.",
-    "qa_chain": [
-      {
-        "question": "Which male actor starred in The Messenger?",
-        "answer": "Ben Foster",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:04:23",
-    "intermediate_questions": [
-      "Which male actor starred in The Messenger?"
     ]
   },
   {
@@ -1886,32 +1240,6 @@
     ]
   },
   {
-    "id": "5a8ae49155429951533613a3",
-    "question": "In what show did Cynthia Nixon receive the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series and a Screen Actors Guild Award for her performance?",
-    "dsl_string": "answer_1: str = qa_model(\"For which show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?\")",
-    "final_answer": "Sex and the City explanation: The chain directly states Cynthia Nixon won an award for her role in Sex and the City.",
-    "intermediate_answers": {
-      "answer_1": "Sex and the City"
-    },
-    "raw_response": "answer:\nSex and the City\n\nexplanation:\nThe chain directly states Cynthia Nixon won an award for her role in Sex and the City.",
-    "qa_chain": [
-      {
-        "question": "For which show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?",
-        "answer": "Sex and the City",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:05:06",
-    "intermediate_questions": [
-      "For which show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?"
-    ]
-  },
-  {
     "id": "5a74bdbf5542996c70cfadc7",
     "question": "Lee Jun-fan played what character in \"The Green Hornet\" television series?",
     "dsl_string": "answer_1: str = qa_model(\"What is the stage name of Lee Jun-fan?\")\nanswer_2: str = qa_model(\"What character did {answer_1} play in 'The Green Hornet' television series?\", answer_1=answer_1)",
@@ -2020,68 +1348,6 @@
     ]
   },
   {
-    "id": "5ab70446554299110f219a94",
-    "question": "Roger Avary (born August 23, 1965) is a Canadian film and television producer, screenwriter and director in the American mass media industry, he wrote the screenplay for Beowulf, a 2007 British-American 3D motion capture epic fantasy film, directed by who?",
-    "dsl_string": "answer_1: str = qa_model(\"Who directed the 2007 film Beowulf?\")",
-    "final_answer": "Robert Zemeckis explanation: The director of the 2007 film Beowulf was identified in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "Robert Zemeckis"
-    },
-    "raw_response": "answer:\nRobert Zemeckis\n\nexplanation:\nThe director of the 2007 film Beowulf was identified in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "Who directed the 2007 film Beowulf?",
-        "answer": "Robert Zemeckis",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:05:46",
-    "intermediate_questions": [
-      "Who directed the 2007 film Beowulf?"
-    ]
-  },
-  {
-    "id": "5adbe1e755429947ff173853",
-    "question": "The American Pre-Code comedy film featuring an American actress, dancer, and singer, widely known for performing in films and RKO's musical films, was released in what year?",
-    "dsl_string": "answer_1: str = qa_model(\"Which American actress, dancer, and singer is widely known for performing in RKO's musical films?\")\nanswer_2: str = qa_model(\"Which American Pre-Code comedy film features {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was the film {",
-    "final_answer": "1933 explanation: The chain identifies Ginger Rogers and her film 42nd Street, which was released in 1933.",
-    "intermediate_answers": {
-      "answer_1": "Ginger Rogers",
-      "answer_2": "42nd Street"
-    },
-    "raw_response": "answer:\n1933\n\nexplanation:\nThe chain identifies Ginger Rogers and her film 42nd Street, which was released in 1933.",
-    "qa_chain": [
-      {
-        "question": "Which American actress, dancer, and singer is widely known for performing in RKO's musical films?",
-        "answer": "Ginger Rogers",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which American Pre-Code comedy film features Ginger Rogers?",
-        "answer": "42nd Street",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:05:54",
-    "intermediate_questions": [
-      "Which American actress, dancer, and singer is widely known for performing in RKO's musical films?",
-      "Which American Pre-Code comedy film features {answer_1}?"
-    ]
-  },
-  {
     "id": "5a904e725542995651fb5118",
     "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
     "dsl_string": "answer_1: str = qa_model(\"What song was number one on the Billboard Hot 100 when 'Just the Two of Us' was number two?\")\nanswer_2: str = qa_model(\"How many weeks did {answer_1} spend at number one on the Billboard Hot 100?\", answer_1=answer_1)",
@@ -2172,130 +1438,6 @@
     ]
   },
   {
-    "id": "5ae6038155429929b0807a55",
-    "question": "\"Funnybot\" is the second episode of the fifteenth season of which American animated television series, created by Trey Parker and Matt Stone?  ",
-    "dsl_string": "answer_1: str = qa_model(\"Which American animated television series was created by Trey Parker and Matt Stone?\")",
-    "final_answer": "South Park explanation: The chain identifies South Park as the series created by Trey Parker and Matt Stone.",
-    "intermediate_answers": {
-      "answer_1": "South Park"
-    },
-    "raw_response": "answer:\nSouth Park\n\nexplanation:\nThe chain identifies South Park as the series created by Trey Parker and Matt Stone.",
-    "qa_chain": [
-      {
-        "question": "Which American animated television series was created by Trey Parker and Matt Stone?",
-        "answer": "South Park",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:06:21",
-    "intermediate_questions": [
-      "Which American animated television series was created by Trey Parker and Matt Stone?"
-    ]
-  },
-  {
-    "id": "5a71458e5542994082a3e738",
-    "question": "Which private research university is located in Chestnut Hill, Massachusetts Boston College or Stanford University? ",
-    "dsl_string": "answer_1: str = qa_model(\"Where is Boston College located?\")\nanswer_2: str = qa_model(\"Where is Stanford University located?\")\nanswer_3: str = qa_model(\"Which of these universities is located in Chestnut Hill, Massachusetts: Boston College (located in {answer_1}) or Stanford University (located in {answer_2})?\", answer",
-    "final_answer": "Boston College explanation: The chain identifies Boston College as being located in Chestnut Hill, Massachusetts.",
-    "intermediate_answers": {
-      "answer_1": "Chestnut Hill, Massachusetts",
-      "answer_2": "Stanford, California"
-    },
-    "raw_response": "answer:\nBoston College\n\nexplanation:\nThe chain identifies Boston College as being located in Chestnut Hill, Massachusetts.",
-    "qa_chain": [
-      {
-        "question": "Where is Boston College located?",
-        "answer": "Chestnut Hill, Massachusetts",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Where is Stanford University located?",
-        "answer": "Stanford, California",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:06:28",
-    "intermediate_questions": [
-      "Where is Boston College located?",
-      "Where is Stanford University located?"
-    ]
-  },
-  {
-    "id": "5a73332b5542992359bc3287",
-    "question": "What American stage, film, and television actor  who also appeared in a large number of musicals, played Samson in the 1949 film \"Samson and Delilah\".",
-    "dsl_string": "answer_1: str = qa_model(\"Who played Samson in the 1949 film 'Samson and Delilah'?\")",
-    "final_answer": "Victor Mature explanation: The chain directly identifies Victor Mature as the actor who played Samson.",
-    "intermediate_answers": {
-      "answer_1": "Victor Mature"
-    },
-    "raw_response": "answer:\nVictor Mature\n\nexplanation:\nThe chain directly identifies Victor Mature as the actor who played Samson.",
-    "qa_chain": [
-      {
-        "question": "Who played Samson in the 1949 film 'Samson and Delilah'?",
-        "answer": "Victor Mature",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:06:35",
-    "intermediate_questions": [
-      "Who played Samson in the 1949 film 'Samson and Delilah'?"
-    ]
-  },
-  {
-    "id": "5ae500fd55429908b63264d8",
-    "question": "Iqaluit Airport and Canadian North are based out of what country?",
-    "dsl_string": "answer_1: str = qa_model(\"In what country is Iqaluit Airport based?\")\nanswer_2: str = qa_model(\"In what country is Canadian North based?\")",
-    "final_answer": "Canada explanation: Both Iqaluit Airport and Canadian North are located in Canada according to the given information.",
-    "intermediate_answers": {
-      "answer_1": "Canada",
-      "answer_2": "Canada"
-    },
-    "raw_response": "answer:\nCanada\n\nexplanation:\nBoth Iqaluit Airport and Canadian North are located in Canada according to the given information.",
-    "qa_chain": [
-      {
-        "question": "In what country is Iqaluit Airport based?",
-        "answer": "Canada",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In what country is Canadian North based?",
-        "answer": "Canada",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:06:44",
-    "intermediate_questions": [
-      "In what country is Iqaluit Airport based?",
-      "In what country is Canadian North based?"
-    ]
-  },
-  {
     "id": "5ab292e4554299545a2cf993",
     "question": "In what political party was the man who officially opened he Royal Spa Centre in 1972?",
     "dsl_string": "answer_1: str = qa_model(\"Who officially opened the Royal Spa Centre in 1972?\")\nanswer_2: str = qa_model(\"What was the political party of {answer_1}?\", answer_1=answer_1)",
@@ -2378,42 +1520,6 @@
     ]
   },
   {
-    "id": "5ae3345f55429928c4239682",
-    "question": "Are both Tim McIlrath and Spike Slawson American punk rock musicians?",
-    "dsl_string": "answer_1: str = qa_model(\"Is Tim McIlrath an American punk rock musician?\")\nanswer_2: str = qa_model(\"Is Spike Slawson an American punk rock musician?\")",
-    "final_answer": "Yes explanation: Both individuals are confirmed American punk rock musicians.",
-    "intermediate_answers": {
-      "answer_1": "Yes",
-      "answer_2": "Yes"
-    },
-    "raw_response": "answer:\nYes\n\nexplanation:\nBoth individuals are confirmed American punk rock musicians.",
-    "qa_chain": [
-      {
-        "question": "Is Tim McIlrath an American punk rock musician?",
-        "answer": "Yes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Is Spike Slawson an American punk rock musician?",
-        "answer": "Yes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:07:10",
-    "intermediate_questions": [
-      "Is Tim McIlrath an American punk rock musician?",
-      "Is Spike Slawson an American punk rock musician?"
-    ]
-  },
-  {
     "id": "5ac1b48f55429963665198f3",
     "question": "The Golden Globe Award winner for best actor from \"Roseanne\" starred along what actress in Gigantic?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the Golden Globe Award for Best Actor for their role in 'Roseanne'?\")\nanswer_2: str = qa_model(\"What actress starred alongside {answer_1} in the movie 'Gigantic'?\", answer_1=answer_1)",
@@ -2486,104 +1592,6 @@
     ]
   },
   {
-    "id": "5ab9121555429919ba4e238a",
-    "question": "Still Da Baddest is the fourth studio album by American rapper Trina, following the poor chart performance, \"I Got a Thang for You\" featuring which American singer/songwriter, record producer, business woman, and television personality, and was born in Oakland, California?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is featured on the Trina song 'I Got a Thang for You'?\")",
-    "final_answer": "Keyshia Cole explanation: The chain identifies Keyshia Cole as the feature on Trina's song 'I Got a Thang for You'.",
-    "intermediate_answers": {
-      "answer_1": "Keyshia Cole"
-    },
-    "raw_response": "answer:\nKeyshia Cole\n\nexplanation:\nThe chain identifies Keyshia Cole as the feature on Trina's song 'I Got a Thang for You'.",
-    "qa_chain": [
-      {
-        "question": "Who is featured on the Trina song 'I Got a Thang for You'?",
-        "answer": "Keyshia Cole",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:07:38",
-    "intermediate_questions": [
-      "Who is featured on the Trina song 'I Got a Thang for You'?"
-    ]
-  },
-  {
-    "id": "5abf037a5542993fe9a41dbe",
-    "question": "What profession does Am Rong and Alexandre Rockwell have in common?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the profession of Am Rong?\")\nanswer_2: str = qa_model(\"What is the profession of Alexandre Rockwell?\")",
-    "final_answer": "None explanation: The professions listed for Am Rong and Alexandre Rockwell do not match, indicating they have no common profession based on the information provided.",
-    "intermediate_answers": {
-      "answer_1": "Actress",
-      "answer_2": "Film director"
-    },
-    "raw_response": "answer:\n None\n\nexplanation:\nThe professions listed for Am Rong and Alexandre Rockwell do not match, indicating they have no common profession based on the information provided.",
-    "qa_chain": [
-      {
-        "question": "What is the profession of Am Rong?",
-        "answer": "Actress",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the profession of Alexandre Rockwell?",
-        "answer": "Film director",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:07:49",
-    "intermediate_questions": [
-      "What is the profession of Am Rong?",
-      "What is the profession of Alexandre Rockwell?"
-    ]
-  },
-  {
-    "id": "5ab3ed12554299753aec59f3",
-    "question": "El Nuevo Cojo and Golf Magazine are both special interest publications but which one is owned by Time Inc?",
-    "dsl_string": "answer_1: str = qa_model(\"Who owns El Nuevo Cojo?\")\nanswer_2: str = qa_model(\"Who owns Golf Magazine?\")",
-    "final_answer": "Neither explanation: The chain shows neither El Nuevo Cojo nor Golf Magazine is owned by Time Inc, as their owners are listed as Univision Communications and Dotdash Meredith respectively.",
-    "intermediate_answers": {
-      "answer_1": "Univision Communications",
-      "answer_2": "Dotdash Meredith"
-    },
-    "raw_response": "answer:\n Neither\n\nexplanation:\n The chain shows neither El Nuevo Cojo nor Golf Magazine is owned by Time Inc, as their owners are listed as Univision Communications and Dotdash Meredith respectively.",
-    "qa_chain": [
-      {
-        "question": "Who owns El Nuevo Cojo?",
-        "answer": "Univision Communications",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who owns Golf Magazine?",
-        "answer": "Dotdash Meredith",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:07:58",
-    "intermediate_questions": [
-      "Who owns El Nuevo Cojo?",
-      "Who owns Golf Magazine?"
-    ]
-  },
-  {
     "id": "5abcfc3b554299114383a1ad",
     "question": "Who funds the bowling team that includes the school bus driver for Springfield Elementary School?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the school bus driver for Springfield Elementary School?\")\nanswer_2: str = qa_model(\"What is the name of the bowling team that {answer_1} is on?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who funds the {answer_2}?\", answer_2=answer_2)",
@@ -2627,42 +1635,6 @@
       "Who is the school bus driver for Springfield Elementary School?",
       "What is the name of the bowling team that {answer_1} is on?",
       "Who funds the {answer_2}?"
-    ]
-  },
-  {
-    "id": "5a74f2ff5542993748c89748",
-    "question": "What city are George Washington University Hospital and MedStar Washington Hospital Center located in?",
-    "dsl_string": "answer_1: str = qa_model(\"In what city is George Washington University Hospital located?\")\nanswer_2: str = qa_model(\"In what city is MedStar Washington Hospital Center located?\")",
-    "final_answer": "Washington, D.C. explanation: Both hospitals are individually located in Washington, D.C.",
-    "intermediate_answers": {
-      "answer_1": "Washington, D.C.",
-      "answer_2": "Washington, D.C."
-    },
-    "raw_response": "answer:\nWashington, D.C.\nexplanation:\nBoth hospitals are individually located in Washington, D.C.",
-    "qa_chain": [
-      {
-        "question": "In what city is George Washington University Hospital located?",
-        "answer": "Washington, D.C.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In what city is MedStar Washington Hospital Center located?",
-        "answer": "Washington, D.C.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:08:21",
-    "intermediate_questions": [
-      "In what city is George Washington University Hospital located?",
-      "In what city is MedStar Washington Hospital Center located?"
     ]
   },
   {
@@ -2970,32 +1942,6 @@
     ]
   },
   {
-    "id": "5ae5b3df5542992663a4f20b",
-    "question": "South Korean actor Kim Yool-ho starred in what 2016 movie directed by Yeon Sang-ho Yeon Sang-ho and starring actors Gong Yoo, Jung Yu-mi, and Ma Dong-seok?",
-    "dsl_string": "answer_1: str = qa_model(\"What 2016 movie directed by Yeon Sang-ho starred Gong Yoo, Jung Yu-mi, and Ma Dong-seok?\")",
-    "final_answer": "Train to Busan explanation: The chain identifies Train to Busan as the 2016 movie matching the director and main cast.",
-    "intermediate_answers": {
-      "answer_1": "Train to Busan"
-    },
-    "raw_response": "answer:\nTrain to Busan\n\nexplanation:\nThe chain identifies Train to Busan as the 2016 movie matching the director and main cast.",
-    "qa_chain": [
-      {
-        "question": "What 2016 movie directed by Yeon Sang-ho starred Gong Yoo, Jung Yu-mi, and Ma Dong-seok?",
-        "answer": "Train to Busan",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:10:15",
-    "intermediate_questions": [
-      "What 2016 movie directed by Yeon Sang-ho starred Gong Yoo, Jung Yu-mi, and Ma Dong-seok?"
-    ]
-  },
-  {
     "id": "5ac2423755429951e9e684ff",
     "question": "According to the 2006 census what is the population of the city in which James Iroha Uchechukwu was born ?",
     "dsl_string": "answer_1: str = qa_model(\"In which city was James Iroha Uchechukwu born?\")\nanswer_2: str = qa_model(\"According to the 2006 census, what is the population of {answer_1}?\", answer_1=answer_1)",
@@ -3083,78 +2029,6 @@
       "Who were the actors in the film D.C. Cab?",
       "Who were the actors in the TV series Barney Miller?",
       "Which actor from the list '{answer_1}' is also in the list '{answer_2}'?"
-    ]
-  },
-  {
-    "id": "5ab9672655429970cfb8eabd",
-    "question": "Which industry do Richard Hawley and Chicago's Catherine belong to? ",
-    "dsl_string": "answer_1: str = qa_model(\"Which industry does Richard Hawley belong to?\")\nanswer_2: str = qa_model(\"Which industry does Catherine Zeta-Jones, from the movie 'Chicago', belong to?\")",
-    "final_answer": "Entertainment; Music explanation: The chain identifies Richard Hawley with Music and Catherine Zeta-Jones with Entertainment, combining these for the duo.",
-    "intermediate_answers": {
-      "answer_1": "Music",
-      "answer_2": "Entertainment"
-    },
-    "raw_response": "answer:\nEntertainment; Music\n\nexplanation:\nThe chain identifies Richard Hawley with Music and Catherine Zeta-Jones with Entertainment, combining these for the duo.",
-    "qa_chain": [
-      {
-        "question": "Which industry does Richard Hawley belong to?",
-        "answer": "Music",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which industry does Catherine Zeta-Jones, from the movie 'Chicago', belong to?",
-        "answer": "Entertainment",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:10:49",
-    "intermediate_questions": [
-      "Which industry does Richard Hawley belong to?",
-      "Which industry does Catherine Zeta-Jones, from the movie 'Chicago', belong to?"
-    ]
-  },
-  {
-    "id": "5abb1f745542996cc5e49fb5",
-    "question": "Are Pam Veasey and Jon Jost both American?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Pam Veasey?\")\nanswer_2: str = qa_model(\"What is the nationality of Jon Jost?\")",
-    "final_answer": "Yes explanation: Both individuals' nationalities were identified as American in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "American",
-      "answer_2": "American"
-    },
-    "raw_response": "answer:\nYes\n\nexplanation:\nBoth individuals' nationalities were identified as American in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What is the nationality of Pam Veasey?",
-        "answer": "American",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the nationality of Jon Jost?",
-        "answer": "American",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:10:59",
-    "intermediate_questions": [
-      "What is the nationality of Pam Veasey?",
-      "What is the nationality of Jon Jost?"
     ]
   },
   {
@@ -3301,8 +2175,8 @@
   },
   {
     "id": "5a8766cb5542996e4f3087d6",
-    "question": "What southern California based band covered Blue \u00d6yster Cult's Godzilla?",
-    "dsl_string": "answer_1: str = qa_model(\"Which bands have covered Blue \u00d6yster Cult's song 'Godzilla'?\")\nanswer_2: str = qa_model(\"Which of these bands is based in Southern California: {answer_1}?\", answer_1=answer_1)",
+    "question": "What southern California based band covered Blue Öyster Cult's Godzilla?",
+    "dsl_string": "answer_1: str = qa_model(\"Which bands have covered Blue Öyster Cult's song 'Godzilla'?\")\nanswer_2: str = qa_model(\"Which of these bands is based in Southern California: {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Fu Manchu; Racer X explanation: The chain identifies Fu Manchu and Racer X as Southern California-based bands that covered 'Godzilla'.",
     "intermediate_answers": {
       "answer_1": "Fu Manchu; Racer X; Sebastian Bach",
@@ -3311,7 +2185,7 @@
     "raw_response": "answer:\nFu Manchu; Racer X\n\nexplanation:\nThe chain identifies Fu Manchu and Racer X as Southern California-based bands that covered 'Godzilla'.",
     "qa_chain": [
       {
-        "question": "Which bands have covered Blue \u00c3\u0096yster Cult's song 'Godzilla'?",
+        "question": "Which bands have covered Blue Ãyster Cult's song 'Godzilla'?",
         "answer": "Fu Manchu; Racer X; Sebastian Bach",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3339,7 +2213,7 @@
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "timestamp": "2025-11-16 19:11:33",
     "intermediate_questions": [
-      "Which bands have covered Blue \u00c3\u0096yster Cult's song 'Godzilla'?",
+      "Which bands have covered Blue Ãyster Cult's song 'Godzilla'?",
       "Which of these bands is based in Southern California: {answer_1}?"
     ]
   },
@@ -3822,42 +2696,6 @@
     ]
   },
   {
-    "id": "5a90454855429933b8a204bb",
-    "question": "Are Wenling and Xinzheng both in China?",
-    "dsl_string": "answer_1: str = qa_model(\"In which country is Wenling located?\")\nanswer_2: str = qa_model(\"In which country is Xinzheng located?\")",
-    "final_answer": "Yes explanation: Both cities' locations were identified as China in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "China",
-      "answer_2": "China"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both cities' locations were identified as China in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "In which country is Wenling located?",
-        "answer": "China",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In which country is Xinzheng located?",
-        "answer": "China",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:14:44",
-    "intermediate_questions": [
-      "In which country is Wenling located?",
-      "In which country is Xinzheng located?"
-    ]
-  },
-  {
     "id": "5abeed7e5542993fe9a41da0",
     "question": "What is the birth date of the coach of the 2014-15 Michigan Wolverines men's basketball team?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the coach of the 2014-15 Michigan Wolverines men's basketball team?\")\nanswer_2: str = qa_model(\"What is the birth date of {answer_1}?\", answer_1=answer_1)",
@@ -3966,32 +2804,6 @@
     ]
   },
   {
-    "id": "5a7a0d455542990783324e13",
-    "question": "When a Man Falls in Love, is a 2013 South Korean television series, starring Song Seung-heon, Shin Se-kyung, Chae Jung-an, and which South Korean actor, born on ? ",
-    "dsl_string": "answer_1: str = qa_model(\"Who starred in the 2013 South Korean television series 'When a Man Falls in Love' besides Song Seung-heon, Shin Se-kyung, and Chae Jung-an?\")",
-    "final_answer": "Yeon Woo-jin; July 23, 1984 explanation: The chain identifies Yeon Woo-jin as a star in the series, allowing for the completion of the cast list and providing his birthdate.",
-    "intermediate_answers": {
-      "answer_1": "Yeon Woo-jin"
-    },
-    "raw_response": "answer:\nYeon Woo-jin; July 23, 1984 \n\nexplanation:\nThe chain identifies Yeon Woo-jin as a star in the series, allowing for the completion of the cast list and providing his birthdate.",
-    "qa_chain": [
-      {
-        "question": "Who starred in the 2013 South Korean television series 'When a Man Falls in Love' besides Song Seung-heon, Shin Se-kyung, and Chae Jung-an?",
-        "answer": "Yeon Woo-jin",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:15:18",
-    "intermediate_questions": [
-      "Who starred in the 2013 South Korean television series 'When a Man Falls in Love' besides Song Seung-heon, Shin Se-kyung, and Chae Jung-an?"
-    ]
-  },
-  {
     "id": "5a760f6855429976ec32bcf9",
     "question": "What retailer is the second-largest in the United States and has a commercial featuring the American artist who was 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?\")\nanswer_2: str = qa_model(\"Which retailer, the second-largest in the United States, has a commercial featuring {answer_1}?\", answer_1=answer_1)",
@@ -4067,42 +2879,6 @@
     "intermediate_questions": [
       "Who were the actors in the 1978 BBC drama 'Pennies From Heaven'?",
       "Which actor from {answer_1} appeared in the 2006 BBC Four television play 'Kenneth Williams: Fantabulosa!'?"
-    ]
-  },
-  {
-    "id": "5ab42ebd5542992339550047",
-    "question": "Who hosted both Miss USA 1968 and The Price Is Right?",
-    "dsl_string": "answer_1: str = qa_model(\"Who hosted Miss USA 1968?\")\nanswer_2: str = qa_model(\"Who hosted The Price Is Right?\")",
-    "final_answer": "Bob Barker explanation: The host of Miss USA 1968 also hosted The Price Is Right.",
-    "intermediate_answers": {
-      "answer_1": "Bob Barker",
-      "answer_2": "Bob Barker; Drew Carey"
-    },
-    "raw_response": "answer:\nBob Barker\n\nexplanation:\nThe host of Miss USA 1968 also hosted The Price Is Right.",
-    "qa_chain": [
-      {
-        "question": "Who hosted Miss USA 1968?",
-        "answer": "Bob Barker",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who hosted The Price Is Right?",
-        "answer": "Bob Barker; Drew Carey",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:15:50",
-    "intermediate_questions": [
-      "Who hosted Miss USA 1968?",
-      "Who hosted The Price Is Right?"
     ]
   },
   {
@@ -4211,42 +2987,6 @@
     "intermediate_questions": [
       "Where is the Bass Rock Lighthouse located?",
       "What castle is near {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ac068d25542996f0d89cba2",
-    "question": "G\u00fclhane Park and Zografeion Lyceum, are located in which country?",
-    "dsl_string": "answer_1: str = qa_model(\"In which country is G\u00fclhane Park located?\")\nanswer_2: str = qa_model(\"In which country is Zografeion Lyceum located?\")",
-    "final_answer": "Turkey; Greece explanation: The locations of G\u00fclhane Park and Zografeion Lyceum were identified as different countries.",
-    "intermediate_answers": {
-      "answer_1": "Turkey",
-      "answer_2": "Greece"
-    },
-    "raw_response": "answer:\nTurkey; Greece\n\nexplanation:\nThe locations of G\u00fclhane Park and Zografeion Lyceum were identified as different countries.",
-    "qa_chain": [
-      {
-        "question": "In which country is G\u00c3\u00bclhane Park located?",
-        "answer": "Turkey",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In which country is Zografeion Lyceum located?",
-        "answer": "Greece",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:16:32",
-    "intermediate_questions": [
-      "In which country is G\u00c3\u00bclhane Park located?",
-      "In which country is Zografeion Lyceum located?"
     ]
   },
   {
@@ -4466,94 +3206,6 @@
     ]
   },
   {
-    "id": "5ab93287554299753720f78f",
-    "question": "What type of vegetation does Kniphofia and Baptisia have in common?",
-    "dsl_string": "answer_1: str = qa_model(\"What type of vegetation is Kniphofia?\")\nanswer_2: str = qa_model(\"What type of vegetation is Baptisia?\")",
-    "final_answer": "Perennial explanation: Both plants are classified under perennial categories.",
-    "intermediate_answers": {
-      "answer_1": "Perennial plant",
-      "answer_2": "Perennial legume"
-    },
-    "raw_response": "answer:\n Perennial\n\nexplanation:\n Both plants are classified under perennial categories.",
-    "qa_chain": [
-      {
-        "question": "What type of vegetation is Kniphofia?",
-        "answer": "Perennial plant",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What type of vegetation is Baptisia?",
-        "answer": "Perennial legume",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:17:54",
-    "intermediate_questions": [
-      "What type of vegetation is Kniphofia?",
-      "What type of vegetation is Baptisia?"
-    ]
-  },
-  {
-    "id": "5ae64cab5542991bbc9760be",
-    "question": "Californian rock band Lit recorded A Place in the Sun in 1995, but what's their best known song?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the best known song by the band Lit?\")",
-    "final_answer": "My Own Worst Enemy explanation: The chain identifies My Own Worst Enemy as the best-known song by Lit.",
-    "intermediate_answers": {
-      "answer_1": "My Own Worst Enemy"
-    },
-    "raw_response": "answer:\nMy Own Worst Enemy\n\nexplanation:\nThe chain identifies My Own Worst Enemy as the best-known song by Lit.",
-    "qa_chain": [
-      {
-        "question": "What is the best known song by the band Lit?",
-        "answer": "My Own Worst Enemy",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:18:01",
-    "intermediate_questions": [
-      "What is the best known song by the band Lit?"
-    ]
-  },
-  {
-    "id": "5ae64cbf5542992ae0d162c1",
-    "question": "Gary Harrison, began his career in the 1970s and has written over how many major-label recorded songs including several number-one hits, another artist who have recorded his work include Bryan White, an American country music artist?",
-    "dsl_string": "answer_1: str = qa_model(\"How many major-label recorded songs has Gary Harrison written?\")",
-    "final_answer": "300 explanation: The chain directly states Gary Harrison wrote over 300 major-label recorded songs.",
-    "intermediate_answers": {
-      "answer_1": "Over 300"
-    },
-    "raw_response": "answer:\n300\n\nexplanation:\nThe chain directly states Gary Harrison wrote over 300 major-label recorded songs.",
-    "qa_chain": [
-      {
-        "question": "How many major-label recorded songs has Gary Harrison written?",
-        "answer": "Over 300",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:18:09",
-    "intermediate_questions": [
-      "How many major-label recorded songs has Gary Harrison written?"
-    ]
-  },
-  {
     "id": "5abae52a5542996cc5e49eea",
     "question": "The 1976 German Grand Prix was won by a driver who retired in what year?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 1976 German Grand Prix?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} retire?\", answer_1=answer_1)",
@@ -4701,42 +3353,6 @@
     "intermediate_questions": [
       "Which river is Wild Horse Creek a tributary of?",
       "What is the length of the {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a80d30655429938b61421fe",
-    "question": "Are Manhattan West and Singer Building both projects in New York?",
-    "dsl_string": "answer_1: str = qa_model(\"In which city is Manhattan West located?\")\nanswer_2: str = qa_model(\"In which city is the Singer Building located?\")",
-    "final_answer": "Yes explanation: Both locations are identified as being in New York City.",
-    "intermediate_answers": {
-      "answer_1": "New York City",
-      "answer_2": "New York City"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both locations are identified as being in New York City.",
-    "qa_chain": [
-      {
-        "question": "In which city is Manhattan West located?",
-        "answer": "New York City",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In which city is the Singer Building located?",
-        "answer": "New York City",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:19:06",
-    "intermediate_questions": [
-      "In which city is Manhattan West located?",
-      "In which city is the Singer Building located?"
     ]
   },
   {
@@ -4894,94 +3510,6 @@
     ]
   },
   {
-    "id": "5ac12fda5542994d76dccdb0",
-    "question": "Jo Ann Terry won the 80m hurdles event at what Sao Paulo-based event from 1963?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the name of the 1963 event in Sao Paulo where Jo Ann Terry won the 80m hurdles?\")",
-    "final_answer": "1963 Pan American Games explanation: The chain directly states Jo Ann Terry's win occurred at the 1963 Pan American Games in Sao Paulo.",
-    "intermediate_answers": {
-      "answer_1": "1963 Pan American Games"
-    },
-    "raw_response": "answer:\n1963 Pan American Games\n\nexplanation:\nThe chain directly states Jo Ann Terry's win occurred at the 1963 Pan American Games in Sao Paulo.",
-    "qa_chain": [
-      {
-        "question": "What was the name of the 1963 event in Sao Paulo where Jo Ann Terry won the 80m hurdles?",
-        "answer": "1963 Pan American Games",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:19:54",
-    "intermediate_questions": [
-      "What was the name of the 1963 event in Sao Paulo where Jo Ann Terry won the 80m hurdles?"
-    ]
-  },
-  {
-    "id": "5a8e171b554299068b959e5a",
-    "question": "Pearl Lowe and Alison Goldfrapp, is of which nationality?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Pearl Lowe?\")\nanswer_2: str = qa_model(\"What is the nationality of Alison Goldfrapp?\")",
-    "final_answer": "British explanation: Both individuals in the query have been identified as British.",
-    "intermediate_answers": {
-      "answer_1": "British",
-      "answer_2": "British"
-    },
-    "raw_response": "answer:\nBritish\n\nexplanation:\nBoth individuals in the query have been identified as British.",
-    "qa_chain": [
-      {
-        "question": "What is the nationality of Pearl Lowe?",
-        "answer": "British",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the nationality of Alison Goldfrapp?",
-        "answer": "British",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:20:05",
-    "intermediate_questions": [
-      "What is the nationality of Pearl Lowe?",
-      "What is the nationality of Alison Goldfrapp?"
-    ]
-  },
-  {
-    "id": "5a79c7f95542994bb9457099",
-    "question": "Which British company whose majority of its business interests are in Asia was related to the London Based Trading house Matheson & Company?",
-    "dsl_string": "answer_1: str = qa_model(\"Which company was the London Based Trading house Matheson & Company the London agent for?\")",
-    "final_answer": "Jardine Matheson explanation: The chain reveals Matheson & Company's historical agency relationships, leading to its connection with Jardine Matheson.",
-    "intermediate_answers": {
-      "answer_1": "Jardine Matheson Holdings Limited's predecessor, Jardine, Matheson & Co. but originally it acted on behalf of Calcutta based trading firm Mackintosh & Co then later for Magniac & Co before becoming part of Jardine, Matheson & Co itself, however initially it represented Yrissari & Co and also Perkins Magrau & co among others prior to its association with Magniac & co which ultimately led to formation of Jardines."
-    },
-    "raw_response": "answer:\nJardine Matheson\n\nexplanation:\nThe chain reveals Matheson & Company's historical agency relationships, leading to its connection with Jardine Matheson.",
-    "qa_chain": [
-      {
-        "question": "Which company was the London Based Trading house Matheson & Company the London agent for?",
-        "answer": "Jardine Matheson Holdings Limited's predecessor, Jardine, Matheson & Co. but originally it acted on behalf of Calcutta based trading firm Mackintosh & Co then later for Magniac & Co before becoming part of Jardine, Matheson & Co itself, however initially it represented Yrissari & Co and also Perkins Magrau & co among others prior to its association with Magniac & co which ultimately led to formation of Jardines.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:20:11",
-    "intermediate_questions": [
-      "Which company was the London Based Trading house Matheson & Company the London agent for?"
-    ]
-  },
-  {
     "id": "5a731dee5542992359bc3238",
     "question": "What man, also known as mi Sde-Or, created a military self-defense system developed for the Israel Defense Forces?",
     "dsl_string": "answer_1: str = qa_model(\"What is the military self-defense system developed for the Israel Defense Forces?\")\nanswer_2: str = qa_model(\"Who created {answer_1}?\", answer_1=answer_1)",
@@ -5015,68 +3543,6 @@
     "intermediate_questions": [
       "What is the military self-defense system developed for the Israel Defense Forces?",
       "Who created {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ae377a35542994393b9e6db",
-    "question": "Do musicians Robert Fleischman and Jimmy Barnes have the same nationality?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Robert Fleischman?\")\nanswer_2: str = qa_model(\"What is the nationality of Jimmy Barnes?\")",
-    "final_answer": "No explanation: Their nationalities were identified as different in the chain.",
-    "intermediate_answers": {
-      "answer_1": "American",
-      "answer_2": "Scottish-Australian"
-    },
-    "raw_response": "answer: No\nexplanation: Their nationalities were identified as different in the chain.",
-    "qa_chain": [
-      {
-        "question": "What is the nationality of Robert Fleischman?",
-        "answer": "American",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the nationality of Jimmy Barnes?",
-        "answer": "Scottish-Australian",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:20:36",
-    "intermediate_questions": [
-      "What is the nationality of Robert Fleischman?",
-      "What is the nationality of Jimmy Barnes?"
-    ]
-  },
-  {
-    "id": "5ae655c855429908198fa599",
-    "question": "What is the name of this American multinational corporation that provides IT services, headquartered in New Jersey, that acquired Mirabeau?",
-    "dsl_string": "answer_1: str = qa_model(\"Which company acquired Mirabeau?\")",
-    "final_answer": "Cognizant explanation: The chain directly identifies Cognizant as the acquirer of Mirabeau.",
-    "intermediate_answers": {
-      "answer_1": "Cognizant"
-    },
-    "raw_response": "answer:\nCognizant\n\nexplanation:\nThe chain directly identifies Cognizant as the acquirer of Mirabeau.",
-    "qa_chain": [
-      {
-        "question": "Which company acquired Mirabeau?",
-        "answer": "Cognizant",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:20:43",
-    "intermediate_questions": [
-      "Which company acquired Mirabeau?"
     ]
   },
   {
@@ -5116,32 +3582,6 @@
     ]
   },
   {
-    "id": "5ab74412554299110f219ae8",
-    "question": "The Canada Memorial in Green Park, London, United Kingdom, commemorates members of the Canadian Forces killed during the First and Second World Wars, the memorial was the result of lobbying and fund raising, much of it in Canada, by the former Canadian media tycoon Conrad Moffat Black, his title is what, of this British former newspaper publisher and author?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of Conrad Moffat Black?\")",
-    "final_answer": "Lord Black of Crossharbour explanation: The title of Conrad Moffat Black is directly identified in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "Lord Black of Crossharbour"
-    },
-    "raw_response": "answer:\nLord Black of Crossharbour\n\nexplanation:\nThe title of Conrad Moffat Black is directly identified in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What is the title of Conrad Moffat Black?",
-        "answer": "Lord Black of Crossharbour",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:21:02",
-    "intermediate_questions": [
-      "What is the title of Conrad Moffat Black?"
-    ]
-  },
-  {
     "id": "5ac4bfd05542997ea680caab",
     "question": "WNP-3 and WNP-5 were constructed by the agency formed in which year?",
     "dsl_string": "answer_1: str = qa_model(\"Which agency constructed WNP-3 and WNP-5?\")\nanswer_2: str = qa_model(\"In which year was the {answer_1} formed?\", answer_1=answer_1)",
@@ -5178,32 +3618,6 @@
     ]
   },
   {
-    "id": "5ab72adb5542993667793f5d",
-    "question": "he Central Harbourfront is a waterfront site it is the result of Central and Wan Chai Reclamation, and it sits to the east of the International Finance Centre (IFC), a skyscraper and an integrated commercial development on the waterfront of the Central District, of which territory?",
-    "dsl_string": "answer_1: str = qa_model(\"In which territory is the International Finance Centre (IFC) located?\")",
-    "final_answer": "Hong Kong explanation: The IFC's location determines the territory.",
-    "intermediate_answers": {
-      "answer_1": "Hong Kong"
-    },
-    "raw_response": "answer:\nHong Kong\n\nexplanation:\nThe IFC's location determines the territory.",
-    "qa_chain": [
-      {
-        "question": "In which territory is the International Finance Centre (IFC) located?",
-        "answer": "Hong Kong",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:21:22",
-    "intermediate_questions": [
-      "In which territory is the International Finance Centre (IFC) located?"
-    ]
-  },
-  {
     "id": "5abb06bc554299232ef4a3bb",
     "question": "What city does Bundestag and Reichstag building have in common?",
     "dsl_string": "answer_1: str = qa_model(\"Where does the Bundestag meet?\")\nanswer_2: str = qa_model(\"In what city is the {answer_1} located?\", answer_1=answer_1)",
@@ -5237,68 +3651,6 @@
     "intermediate_questions": [
       "Where does the Bundestag meet?",
       "In what city is the {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5ab51d295542996a3a96a01f",
-    "question": "Which musician, Edwyn Collins or Jimmie Ross, played the bass guitar?",
-    "dsl_string": "answer_1: str = qa_model(\"What instrument did Edwyn Collins play?\")\nanswer_2: str = qa_model(\"What instrument did Jimmie Ross play?\")",
-    "final_answer": "Neither explanation: The chain does not mention either playing the bass guitar.",
-    "intermediate_answers": {
-      "answer_1": "Guitar; vocals",
-      "answer_2": "Trombone"
-    },
-    "raw_response": "answer:\n Neither\n\nexplanation:\nThe chain does not mention either playing the bass guitar.",
-    "qa_chain": [
-      {
-        "question": "What instrument did Edwyn Collins play?",
-        "answer": "Guitar; vocals",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What instrument did Jimmie Ross play?",
-        "answer": "Trombone",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:21:39",
-    "intermediate_questions": [
-      "What instrument did Edwyn Collins play?",
-      "What instrument did Jimmie Ross play?"
-    ]
-  },
-  {
-    "id": "5ae3cf7e5542990afbd1e1e2",
-    "question": "what is the 3112 acre Pennsylvania state park that took over 11,000 to make due to the wave action of lake Erie called?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the name of the 3,112-acre Pennsylvania state park formed by the wave action of Lake Erie?\")",
-    "final_answer": "Presque Isle State Park explanation: The chain directly identifies Presque Isle State Park as the 3,112-acre Pennsylvania state park formed by Lake Erie's wave action.",
-    "intermediate_answers": {
-      "answer_1": "Presque Isle State Park"
-    },
-    "raw_response": "answer:\nPresque Isle State Park\n\nexplanation:\nThe chain directly identifies Presque Isle State Park as the 3,112-acre Pennsylvania state park formed by Lake Erie's wave action.",
-    "qa_chain": [
-      {
-        "question": "What is the name of the 3,112-acre Pennsylvania state park formed by the wave action of Lake Erie?",
-        "answer": "Presque Isle State Park",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:21:48",
-    "intermediate_questions": [
-      "What is the name of the 3,112-acre Pennsylvania state park formed by the wave action of Lake Erie?"
     ]
   },
   {
@@ -5374,32 +3726,6 @@
     ]
   },
   {
-    "id": "5a75e7215542992db947370a",
-    "question": "Which American singer-songwriter known as \"the Caruso of Rock\", recorded on the Monument Records label and had hits such as \"Pretty One,\" and \"Uptown\"?",
-    "dsl_string": "answer_1: str = qa_model(\"Which singer on the Monument Records label was known as 'the Caruso of Rock'?\")",
-    "final_answer": "Roy Orbison explanation: The chain identifies Roy Orbison as the singer on Monument Records known as 'the Caruso of Rock', matching the description in the original question.",
-    "intermediate_answers": {
-      "answer_1": "Roy Orbison"
-    },
-    "raw_response": "answer:\nRoy Orbison\n\nexplanation:\nThe chain identifies Roy Orbison as the singer on Monument Records known as 'the Caruso of Rock', matching the description in the original question.",
-    "qa_chain": [
-      {
-        "question": "Which singer on the Monument Records label was known as 'the Caruso of Rock'?",
-        "answer": "Roy Orbison",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:22:23",
-    "intermediate_questions": [
-      "Which singer on the Monument Records label was known as 'the Caruso of Rock'?"
-    ]
-  },
-  {
     "id": "5ab1ce395542997061209579",
     "question": "The central character of \"The Adventures of Brer Rabbit\" was later adapted into which 1946 Walt Disney Company motion picture film?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the central character of 'The Adventures of Brer Rabbit'?\")\nanswer_2: str = qa_model(\"Which 1946 Walt Disney Company motion picture film features the character {answer_1}?\", answer_1=answer_1)",
@@ -5436,32 +3762,6 @@
     ]
   },
   {
-    "id": "5a8afba155429949d91db458",
-    "question": "Abraham Weinberg was a suspect in the killing of which Irish-American hitman?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was Abraham Weinberg a suspect in the killing of?\")",
-    "final_answer": "The Black Dahlia explanation: Abraham Weinberg's connection is established through being a suspect in The Black Dahlia case, but there's no direct link to an Irish-American hitman in the provided information.",
-    "intermediate_answers": {
-      "answer_1": "The Black Dahlia."
-    },
-    "raw_response": "answer:\nThe Black Dahlia\n\nexplanation:\nAbraham Weinberg's connection is established through being a suspect in The Black Dahlia case, but there's no direct link to an Irish-American hitman in the provided information.",
-    "qa_chain": [
-      {
-        "question": "Who was Abraham Weinberg a suspect in the killing of?",
-        "answer": "The Black Dahlia.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:22:44",
-    "intermediate_questions": [
-      "Who was Abraham Weinberg a suspect in the killing of?"
-    ]
-  },
-  {
     "id": "5ae3dde35542992f92d823a4",
     "question": " Benjamin Halfpenny was a footballer for a club that plays its home matches where?",
     "dsl_string": "answer_1: str = qa_model(\"Which football club did Benjamin Halfpenny play for?\")\nanswer_2: str = qa_model(\"Where does {answer_1} play its home matches?\", answer_1=answer_1)",
@@ -5495,32 +3795,6 @@
     "intermediate_questions": [
       "Which football club did Benjamin Halfpenny play for?",
       "Where does {answer_1} play its home matches?"
-    ]
-  },
-  {
-    "id": "5ade5a245542997c77adee0c",
-    "question": "The 2000\u201301 NBA season was the Jazz's 27th season in the National Basketball Association, and 22nd season in Salt Lake City, Utah, after the retirement of Jeff Hornacek, the Jazz signed free agents John Starks, and who?",
-    "dsl_string": "answer_1: str = qa_model(\"Who did the Utah Jazz sign as a free agent along with John Starks for the 2000-01 NBA season?\")",
-    "final_answer": "DeShawn Stevenson; Danny Manning explanation: The chain directly states the players signed alongside John Starks.",
-    "intermediate_answers": {
-      "answer_1": "DeShawn Stevenson; Danny Manning"
-    },
-    "raw_response": "answer:\nDeShawn Stevenson; Danny Manning\n\nexplanation:\nThe chain directly states the players signed alongside John Starks.",
-    "qa_chain": [
-      {
-        "question": "Who did the Utah Jazz sign as a free agent along with John Starks for the 2000-01 NBA season?",
-        "answer": "DeShawn Stevenson; Danny Manning",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:23:05",
-    "intermediate_questions": [
-      "Who did the Utah Jazz sign as a free agent along with John Starks for the 2000-01 NBA season?"
     ]
   },
   {
@@ -5605,13 +3879,13 @@
     "id": "5adccafb5542992c1e3a2401",
     "question": "Who chaired the ceremony in which the film written by Canet and Philippe Lefebvre won the award for Best Film?",
     "dsl_string": "answer_1: str = qa_model(\"Which film was written by Canet and Philippe Lefebvre?\")\nanswer_2: str = qa_model(\"In which ceremony did the film {answer_1} win the award for Best Film?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who chaired the {answer_2}?\", answer_2=answer_2)",
-    "final_answer": "Claude Brasseur explanation: The chain identifies the film as Tell No One, its award at the 2007 C\u00e9sar Awards, and the chair of those awards.",
+    "final_answer": "Claude Brasseur explanation: The chain identifies the film as Tell No One, its award at the 2007 César Awards, and the chair of those awards.",
     "intermediate_answers": {
       "answer_1": "Tell No One",
-      "answer_2": "2007 C\u00e9sar Awards",
+      "answer_2": "2007 César Awards",
       "answer_3": "Claude Brasseur"
     },
-    "raw_response": "answer:\nClaude Brasseur\n\nexplanation:\nThe chain identifies the film as Tell No One, its award at the 2007 C\u00e9sar Awards, and the chair of those awards.",
+    "raw_response": "answer:\nClaude Brasseur\n\nexplanation:\nThe chain identifies the film as Tell No One, its award at the 2007 César Awards, and the chair of those awards.",
     "qa_chain": [
       {
         "question": "Which film was written by Canet and Philippe Lefebvre?",
@@ -5623,14 +3897,14 @@
       },
       {
         "question": "In which ceremony did the film Tell No One win the award for Best Film?",
-        "answer": "2007 C\u00e9sar Awards",
+        "answer": "2007 César Awards",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who chaired the 2007 C\u00e9sar Awards?",
+        "question": "Who chaired the 2007 César Awards?",
         "answer": "Claude Brasseur",
         "variable": "answer_3",
         "multi_answer": false,
@@ -5645,32 +3919,6 @@
       "Which film was written by Canet and Philippe Lefebvre?",
       "In which ceremony did the film {answer_1} win the award for Best Film?",
       "Who chaired the {answer_2}?"
-    ]
-  },
-  {
-    "id": "5ac4f4255542996feb3fe99d",
-    "question": "Mookychick is an independent daily online magazine and community with more than 100,000 readers a month and over 5,000 forum members, content includes analysis of current sociopolitical events, social and cultural trends, alternative fashion, movies, books, music and arts and crafts from a feminist perspective, in contrast with feminist publications and communities such as which women's lifestyle magazine that is published six times a year, and is published by Debbie Stoller and Laurie Henzel? ",
-    "dsl_string": "answer_1: str = qa_model(\"What women's lifestyle magazine is published by Debbie Stoller and Laurie Henzel?\")",
-    "final_answer": "Bust explanation: The chain identifies Bust as the women's lifestyle magazine published by Debbie Stoller and Laurie Henzel.",
-    "intermediate_answers": {
-      "answer_1": "Bust"
-    },
-    "raw_response": "answer:\nBust\n\nexplanation:\nThe chain identifies Bust as the women's lifestyle magazine published by Debbie Stoller and Laurie Henzel.",
-    "qa_chain": [
-      {
-        "question": "What women's lifestyle magazine is published by Debbie Stoller and Laurie Henzel?",
-        "answer": "Bust",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:23:44",
-    "intermediate_questions": [
-      "What women's lifestyle magazine is published by Debbie Stoller and Laurie Henzel?"
     ]
   },
   {
@@ -5782,68 +4030,6 @@
     ]
   },
   {
-    "id": "5a81102b554299260e20a22a",
-    "question": "Jane's Addiction and Weeping Willows, play which genre of music?",
-    "dsl_string": "answer_1: str = qa_model(\"What genre of music does Jane's Addiction play?\")\nanswer_2: str = qa_model(\"What genre of music do the Weeping Willows play?\")",
-    "final_answer": "Alternative rock; Folk; Hard rock; Country; Bluegrass explanation: The genres are combined from both bands' styles.",
-    "intermediate_answers": {
-      "answer_1": "Alternative rock; hard rock",
-      "answer_2": "Folk; Country; Bluegrass"
-    },
-    "raw_response": "answer:\nAlternative rock; Folk; Hard rock; Country; Bluegrass\n\nexplanation:\nThe genres are combined from both bands' styles.",
-    "qa_chain": [
-      {
-        "question": "What genre of music does Jane's Addiction play?",
-        "answer": "Alternative rock; hard rock",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What genre of music do the Weeping Willows play?",
-        "answer": "Folk; Country; Bluegrass",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:24:20",
-    "intermediate_questions": [
-      "What genre of music does Jane's Addiction play?",
-      "What genre of music do the Weeping Willows play?"
-    ]
-  },
-  {
-    "id": "5a77a0205542995d83181225",
-    "question": "Throne of Glass is a young adult high fantasy novel series, by which bestselling American fantasy author?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the author of the 'Throne of Glass' series?\")",
-    "final_answer": "Sarah J. Maas explanation: The chain identifies Sarah J. Maas as the author of the 'Throne of Glass' series.",
-    "intermediate_answers": {
-      "answer_1": "Sarah J. Maas"
-    },
-    "raw_response": "answer:\nSarah J. Maas\n\nexplanation:\nThe chain identifies Sarah J. Maas as the author of the 'Throne of Glass' series.",
-    "qa_chain": [
-      {
-        "question": "Who is the author of the 'Throne of Glass' series?",
-        "answer": "Sarah J. Maas",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:24:29",
-    "intermediate_questions": [
-      "Who is the author of the 'Throne of Glass' series?"
-    ]
-  },
-  {
     "id": "5a8f7992554299458435d64c",
     "question": "The largest ship in the \"Imperator\" class ocean liners had how many gross register tons?",
     "dsl_string": "answer_1: str = qa_model(\"What was the largest ship in the 'Imperator' class ocean liners?\")\nanswer_2: str = qa_model(\"How many gross register tons did the {answer_1} have?\", answer_1=answer_1)",
@@ -5913,42 +4099,6 @@
     "intermediate_questions": [
       "What American comedy-drama television series, which is a remake of a British series of the same name, did Axle Whitehead star in?",
       "In what city is the series {answer_1} set?"
-    ]
-  },
-  {
-    "id": "5a83088a55429966c78a6afc",
-    "question": "Were both Joseph Roth and Cid Corman authors?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the occupation of Joseph Roth?\")\nanswer_2: str = qa_model(\"What was the occupation of Cid Corman?\")",
-    "final_answer": "Yes explanation: Both had writing occupations, indicating they were authors.",
-    "intermediate_answers": {
-      "answer_1": "Journalist; novelist",
-      "answer_2": "Poet; translator; editor"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both had writing occupations, indicating they were authors.",
-    "qa_chain": [
-      {
-        "question": "What was the occupation of Joseph Roth?",
-        "answer": "Journalist; novelist",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the occupation of Cid Corman?",
-        "answer": "Poet; translator; editor",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:24:54",
-    "intermediate_questions": [
-      "What was the occupation of Joseph Roth?",
-      "What was the occupation of Cid Corman?"
     ]
   },
   {
@@ -6129,94 +4279,6 @@
     "intermediate_questions": [
       "Who was the chairman of the Jenkins Commission?",
       "What year did {answer_1} die?"
-    ]
-  },
-  {
-    "id": "5a769ac95542993569682c4f",
-    "question": "Who was born first, Odysseas Elytis or Cornel West?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Odysseas Elytis born?\")\nanswer_2: str = qa_model(\"When was Cornel West born?\")\nanswer_3: str = qa_model(\"Who was born first, Odysseas Elytis (born {answer_1}) or Cornel West (born {answer_2})?\", answer_1",
-    "final_answer": "Odysseas Elytis explanation: Comparing birth dates shows Odysseus Elytis was born before Cornel West.",
-    "intermediate_answers": {
-      "answer_1": "1911-11-02",
-      "answer_2": "1953-06-02"
-    },
-    "raw_response": "answer:\nOdysseas Elytis\n\nexplanation:\nComparing birth dates shows Odysseus Elytis was born before Cornel West.",
-    "qa_chain": [
-      {
-        "question": "When was Odysseas Elytis born?",
-        "answer": "1911-11-02",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was Cornel West born?",
-        "answer": "1953-06-02",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:26:06",
-    "intermediate_questions": [
-      "When was Odysseas Elytis born?",
-      "When was Cornel West born?"
-    ]
-  },
-  {
-    "id": "5a8a45f05542996c9b8d5e89",
-    "question": " \"Let Me Out\" is a song released as the fifth single from what band's fifth studio album \"Humanz\" which was recorded in London, Paris, New York City, Chicago, and Jamaica ?",
-    "dsl_string": "answer_1: str = qa_model(\"What band released the album 'Humanz'?\")",
-    "final_answer": "Gorillaz explanation: The chain identifies Gorillaz as the band behind the album \"Humanz\".",
-    "intermediate_answers": {
-      "answer_1": "Gorillaz"
-    },
-    "raw_response": "answer:\nGorillaz\n\nexplanation:\nThe chain identifies Gorillaz as the band behind the album \"Humanz\".",
-    "qa_chain": [
-      {
-        "question": "What band released the album 'Humanz'?",
-        "answer": "Gorillaz",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:26:15",
-    "intermediate_questions": [
-      "What band released the album 'Humanz'?"
-    ]
-  },
-  {
-    "id": "5adf01425542995ec70e8f53",
-    "question": "Up to how far off can the Deal Timeball be from Coordinated Universal Time?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the maximum time difference between the Deal Timeball and Coordinated Universal Time?\")",
-    "final_answer": "37 seconds explanation: The maximum time difference gives the range within which the Deal Timeball can vary from Coordinated Universal Time.",
-    "intermediate_answers": {
-      "answer_1": "37 seconds"
-    },
-    "raw_response": "answer:\n37 seconds\n\nexplanation:\nThe maximum time difference gives the range within which the Deal Timeball can vary from Coordinated Universal Time.",
-    "qa_chain": [
-      {
-        "question": "What is the maximum time difference between the Deal Timeball and Coordinated Universal Time?",
-        "answer": "37 seconds",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:26:24",
-    "intermediate_questions": [
-      "What is the maximum time difference between the Deal Timeball and Coordinated Universal Time?"
     ]
   },
   {
@@ -6514,68 +4576,6 @@
     ]
   },
   {
-    "id": "5a82099e55429926c1cdadf9",
-    "question": "Gelatine was an airship piloted on September 19, 1905 by a pioneer American aviator and what?",
-    "dsl_string": "answer_1: str = qa_model(\"Which pioneer American aviator piloted the airship Gelatine on September 19, 1905?\")\nanswer_2: str = qa_model(\"Who or what accompanied {answer_1} on the September 19, 1905 flight of the airship Gelatine?\", answer_1=answer_",
-    "final_answer": "Lincoln Beachey explanation: The chain identifies Lincoln Beachey as the pilot.",
-    "intermediate_answers": {
-      "answer_1": "Lincoln Beachey"
-    },
-    "raw_response": "answer:\nLincoln Beachey\n\nexplanation:\nThe chain identifies Lincoln Beachey as the pilot.",
-    "qa_chain": [
-      {
-        "question": "Which pioneer American aviator piloted the airship Gelatine on September 19, 1905?",
-        "answer": "Lincoln Beachey",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:27:52",
-    "intermediate_questions": [
-      "Which pioneer American aviator piloted the airship Gelatine on September 19, 1905?"
-    ]
-  },
-  {
-    "id": "5ab808755542990e739ec7f2",
-    "question": "Which movie was released first, The Hunchback of Notre Dame or Saludos Amigos?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the movie 'The Hunchback of Notre Dame' released?\")\nanswer_2: str = qa_model(\"When was the movie 'Saludos Amigos' released?\")\nanswer_3: str = qa_model(\"Which movie was released first, 'The Hunchback of Notre Dame' (released {answer_1",
-    "final_answer": "Saludos Amigos explanation: Comparison of release dates shows Saludos Amigos was released before The Hunchback of Notre Dame.",
-    "intermediate_answers": {
-      "answer_1": "1996-06-21",
-      "answer_2": "1942-02-06"
-    },
-    "raw_response": "answer:\nSaludos Amigos\n\nexplanation:\nComparison of release dates shows Saludos Amigos was released before The Hunchback of Notre Dame.",
-    "qa_chain": [
-      {
-        "question": "When was the movie 'The Hunchback of Notre Dame' released?",
-        "answer": "1996-06-21",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was the movie 'Saludos Amigos' released?",
-        "answer": "1942-02-06",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:28:04",
-    "intermediate_questions": [
-      "When was the movie 'The Hunchback of Notre Dame' released?",
-      "When was the movie 'Saludos Amigos' released?"
-    ]
-  },
-  {
     "id": "5a8596c85542992a431d1b53",
     "question": "In what country did the repression of citizens by a dictator during the period of 1973 to 1990 occur?",
     "dsl_string": "answer_1: str = qa_model(\"Which dictator was in power from 1973 to 1990?\")\nanswer_2: str = qa_model(\"In what country did {answer_1} repress citizens?\", answer_1=answer_1)",
@@ -6670,32 +4670,6 @@
     ]
   },
   {
-    "id": "5a7d15e35542995ed0d165dd",
-    "question": "Michael Ralph DeVito (born June 10, 1984) is a former American football defensive end, he  the National Football League (NFL), DeVito attended high school at Nauset Regional High School an NEASC accredited high school located in North Eastham, in which state?",
-    "dsl_string": "answer_1: str = qa_model(\"In which state is North Eastham located?\")",
-    "final_answer": "Massachusetts explanation: The location of North Eastham determines the state where Michael Ralph DeVito's high school is situated.",
-    "intermediate_answers": {
-      "answer_1": "Massachusetts"
-    },
-    "raw_response": "answer:\nMassachusetts\n\nexplanation:\nThe location of North Eastham determines the state where Michael Ralph DeVito's high school is situated.",
-    "qa_chain": [
-      {
-        "question": "In which state is North Eastham located?",
-        "answer": "Massachusetts",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:28:54",
-    "intermediate_questions": [
-      "In which state is North Eastham located?"
-    ]
-  },
-  {
     "id": "5ac5247c55429924173fb602",
     "question": "\"Apocalypic\" is a song sung by Lizzy Hale from which group? ",
     "dsl_string": "answer_1: str = qa_model(\"Who sings the song 'Apocalypic'?\")\nanswer_2: str = qa_model(\"What group is {answer_1} from?\", answer_1=answer_1)",
@@ -6768,42 +4742,6 @@
     ]
   },
   {
-    "id": "5a8d209555429941ae14df84",
-    "question": "Who is the former professional tennis player from Italy, Chris Evert or Mara Santangelo?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Mara Santangelo?\")\nanswer_2: str = qa_model(\"What is the nationality of Chris Evert?\")",
-    "final_answer": "Mara Santangelo explanation: The chain identifies Mara Santangelo as Italian, matching the requested nationality.",
-    "intermediate_answers": {
-      "answer_1": "Italian",
-      "answer_2": "American"
-    },
-    "raw_response": "answer:\nMara Santangelo\n\nexplanation:\nThe chain identifies Mara Santangelo as Italian, matching the requested nationality.",
-    "qa_chain": [
-      {
-        "question": "What is the nationality of Mara Santangelo?",
-        "answer": "Italian",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the nationality of Chris Evert?",
-        "answer": "American",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:29:20",
-    "intermediate_questions": [
-      "What is the nationality of Mara Santangelo?",
-      "What is the nationality of Chris Evert?"
-    ]
-  },
-  {
     "id": "5adf698f5542993a75d264e2",
     "question": "Who directed a film that included Sarah Manninen?",
     "dsl_string": "answer_1: str = qa_model(\"Which film included Sarah Manninen?\")\nanswer_2: str = qa_model(\"Who directed the film {answer_1}?\", answer_1=answer_1)",
@@ -6843,13 +4781,13 @@
     "id": "5a8e506d5542990e94052ac8",
     "question": "The republic with the smallest population of all the members of the Council of Europe is one of few places in Europe where a species of beetle cannot be found, that wew originally described in 1809 by whom?",
     "dsl_string": "answer_1: str = qa_model(\"Which member of the Council of Europe has the smallest population?\")\nanswer_2: str = qa_model(\"What species of beetle cannot be found in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who originally described the {answer_2} in 1809?\", answer_2=answer_2)",
-    "final_answer": "Pierre Andr\u00e9 Latreille explanation: The chain identifies San Marino as the smallest Council of Europe member, notes the absence of the Giraffe weevil, and attributes its description to Pierre Andr\u00e9 Latreille.",
+    "final_answer": "Pierre André Latreille explanation: The chain identifies San Marino as the smallest Council of Europe member, notes the absence of the Giraffe weevil, and attributes its description to Pierre André Latreille.",
     "intermediate_answers": {
       "answer_1": "San Marino",
       "answer_2": "Giraffe weevil.",
-      "answer_3": "Pierre Andr\u00e9 Latreille"
+      "answer_3": "Pierre André Latreille"
     },
-    "raw_response": "answer:\nPierre Andr\u00e9 Latreille\n\nexplanation:\nThe chain identifies San Marino as the smallest Council of Europe member, notes the absence of the Giraffe weevil, and attributes its description to Pierre Andr\u00e9 Latreille.",
+    "raw_response": "answer:\nPierre André Latreille\n\nexplanation:\nThe chain identifies San Marino as the smallest Council of Europe member, notes the absence of the Giraffe weevil, and attributes its description to Pierre André Latreille.",
     "qa_chain": [
       {
         "question": "Which member of the Council of Europe has the smallest population?",
@@ -6869,7 +4807,7 @@
       },
       {
         "question": "Who originally described the Giraffe weevil. in 1809?",
-        "answer": "Pierre Andr\u00e9 Latreille",
+        "answer": "Pierre André Latreille",
         "variable": "answer_3",
         "multi_answer": false,
         "resolved_questions": [],
@@ -6955,42 +4893,6 @@
     "intermediate_questions": [
       "What was the clandestine operation in which Arthur Rudolph was recruited to the U.S. space program?",
       "How many German scientists, engineers, and technicians were recruited as part of {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ae80b50554299540e5a5701",
-    "question": " Marion is approximately 50 mi north of a city that is the third-most populous what in the U.S.?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the third-most populous city in the U.S.?\")\nanswer_2: str = qa_model(\"What city is Marion, Indiana approximately 50 miles north of?\")",
-    "final_answer": "city explanation: The chain establishes Marion's location relative to Indianapolis and identifies Chicago as the third-most populous city, implying the question refers to a city being the third-most populous entity.",
-    "intermediate_answers": {
-      "answer_1": "Chicago",
-      "answer_2": "Indianapolis"
-    },
-    "raw_response": "answer:\ncity\n\nexplanation:\nThe chain establishes Marion's location relative to Indianapolis and identifies Chicago as the third-most populous city, implying the question refers to a city being the third-most populous entity.",
-    "qa_chain": [
-      {
-        "question": "What is the third-most populous city in the U.S.?",
-        "answer": "Chicago",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city is Marion, Indiana approximately 50 miles north of?",
-        "answer": "Indianapolis",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:30:18",
-    "intermediate_questions": [
-      "What is the third-most populous city in the U.S.?",
-      "What city is Marion, Indiana approximately 50 miles north of?"
     ]
   },
   {
@@ -7316,32 +5218,6 @@
     ]
   },
   {
-    "id": "5ab6ef2f554299710c8d1fc5",
-    "question": "What suburban county on Long Island and the easternmost county in the U.S. state of New York is the location of a village called Lindenhurst?",
-    "dsl_string": "answer_1: str = qa_model(\"In which county is the village of Lindenhurst, New York located?\")",
-    "final_answer": "Suffolk County explanation: The chain identifies Lindenhurst's location within Suffolk County.",
-    "intermediate_answers": {
-      "answer_1": "Suffolk County"
-    },
-    "raw_response": "answer:\nSuffolk County\n\nexplanation:\nThe chain identifies Lindenhurst's location within Suffolk County.",
-    "qa_chain": [
-      {
-        "question": "In which county is the village of Lindenhurst, New York located?",
-        "answer": "Suffolk County",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:32:13",
-    "intermediate_questions": [
-      "In which county is the village of Lindenhurst, New York located?"
-    ]
-  },
-  {
     "id": "5ae546be5542990ba0bbb251",
     "question": "Which Lightweight division mixed martial artist founded the American Combat Association?",
     "dsl_string": "answer_1: str = qa_model(\"Who founded the American Combat Association?\")\nanswer_2: str = qa_model(\"In which weight division does the mixed martial artist {answer_1} compete?\", answer_1=answer_1)",
@@ -7417,78 +5293,6 @@
     "intermediate_questions": [
       "Which film about sports was produced in collaboration with an English film director?",
       "Which video game producers worked on the film {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a73f2265542993a88ae2ea9",
-    "question": "Who won a Nobel Prize in 1943 and is associated with Max Volmer?",
-    "dsl_string": "answer_1: str = qa_model(\"Who won a Nobel Prize in 1943?\")\nanswer_2: str = qa_model(\"Which of them is associated with Max Volmer?\", them=answer_1)",
-    "final_answer": "Ernest Lawrence explanation: The association with Max Volmer leads to Ernest Lawrence through the context of the Nobel winners from 1943.",
-    "intermediate_answers": {
-      "answer_1": "Henri Moissan; Ernest Lawrence",
-      "answer_2": "Max Volmer equation"
-    },
-    "raw_response": "answer:\nErnest Lawrence\n\nexplanation:\nThe association with Max Volmer leads to Ernest Lawrence through the context of the Nobel winners from 1943.",
-    "qa_chain": [
-      {
-        "question": "Who won a Nobel Prize in 1943?",
-        "answer": "Henri Moissan; Ernest Lawrence",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which of them is associated with Max Volmer?",
-        "answer": "Max Volmer equation",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:32:52",
-    "intermediate_questions": [
-      "Who won a Nobel Prize in 1943?",
-      "Which of them is associated with Max Volmer?"
-    ]
-  },
-  {
-    "id": "5a7cbd7c554299452d57b9e6",
-    "question": "Who was born first Neil LaBute or H. Bruce Humberstone?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Neil LaBute born?\")\nanswer_2: str = qa_model(\"When was H. Bruce Humberstone born?\")\nanswer_3: str = qa_model(\"Who was born first: Neil LaBute, who was born on {answer_1}, or H. Bruce Humberstone, who was born on {answer_",
-    "final_answer": "H. Bruce Humberstone explanation: Comparing birth dates shows Humberstone's is earlier than LaBute's.",
-    "intermediate_answers": {
-      "answer_1": "1963-03-19",
-      "answer_2": "1879-11-18"
-    },
-    "raw_response": "answer:\nH. Bruce Humberstone\n\nexplanation:\nComparing birth dates shows Humberstone's is earlier than LaBute's.",
-    "qa_chain": [
-      {
-        "question": "When was Neil LaBute born?",
-        "answer": "1963-03-19",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was H. Bruce Humberstone born?",
-        "answer": "1879-11-18",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:33:14",
-    "intermediate_questions": [
-      "When was Neil LaBute born?",
-      "When was H. Bruce Humberstone born?"
     ]
   },
   {
@@ -7571,54 +5375,6 @@
       "When was Mary Ramsey born?",
       "When was Lee Ranaldo born?",
       "Who is younger, someone born on {answer_1} or someone born on {answer_2}?"
-    ]
-  },
-  {
-    "id": "5ab8f24f55429934fafe6e20",
-    "question": "What type of species is a Boreo-arctic Montane species found in the most northerly of the abstract five major circles of latitude as shown on maps of the Earth?",
-    "dsl_string": "answer_1: str = qa_model(\"What are the five major circles of latitude?\")\nanswer_2: str = qa_model(\"Which of {answer_1} is the most northerly?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What type of species is a Boreo-arctic Montane species, which is found in the {",
-    "final_answer": "Arctic explanation: The chain identifies the Arctic Circle as the most northerly circle of latitude, which corresponds to the habitat of a Boreo-arctic Montane species.",
-    "intermediate_answers": {
-      "answer_1": "Arctic Circle; Tropic of Cancer; Equator; Tropic of Capricorn; Antarctic Circle",
-      "answer_2": "Northern Hemisphere; 23.5\u00b0N; 0\u00b0N; The Tropic of Cancer; The Arctic Circle"
-    },
-    "raw_response": "answer:\nArctic\n\nexplanation:\nThe chain identifies the Arctic Circle as the most northerly circle of latitude, which corresponds to the habitat of a Boreo-arctic Montane species.",
-    "qa_chain": [
-      {
-        "question": "What are the five major circles of latitude?",
-        "answer": "Arctic Circle; Tropic of Cancer; Equator; Tropic of Capricorn; Antarctic Circle",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which of {answer_1} is the most northerly?",
-        "answer": "Northern Hemisphere; 23.5\u00b0N; 0\u00b0N; The Tropic of Cancer; The Arctic Circle",
-        "variable": "answer_2",
-        "multi_answer": true,
-        "resolved_questions": [
-          "Which of Arctic Circle is the most northerly?",
-          "Which of Tropic of Cancer is the most northerly?",
-          "Which of Equator is the most northerly?",
-          "Which of Tropic of Capricorn is the most northerly?",
-          "Which of Antarctic Circle is the most northerly?"
-        ],
-        "individual_answers": [
-          "Northern Hemisphere",
-          "23.5\u00b0N",
-          "0\u00b0N",
-          "The Tropic of Cancer",
-          "The Arctic Circle"
-        ]
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:33:39",
-    "intermediate_questions": [
-      "What are the five major circles of latitude?",
-      "Which of {answer_1} is the most northerly?"
     ]
   },
   {
@@ -7838,61 +5594,15 @@
     ]
   },
   {
-    "id": "5a78ec67554299148911f9a1",
-    "question": "Which of the following is best known for publicly championing a terminal patient's right to die via physician-assisted suicide: Christy Canyon or Jack Kevorkian?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Christy Canyon known for?\")\nanswer_2: str = qa_model(\"What is Jack Kevorkian known for?\")\nanswer_3: str = qa_model(\"Between Christy Canyon and Jack Kevorkian, who is best known for publicly championing a terminal patient's right to die via physician-assisted suicide?\")",
-    "final_answer": "Jack Kevorkian explanation: The chain identifies Jack Kevorkian as the advocate for assisted suicide.",
-    "intermediate_answers": {
-      "answer_1": "Adult film actress",
-      "answer_2": "Assisted suicide advocacy",
-      "answer_3": "Jack Kevorkian"
-    },
-    "raw_response": "answer:\nJack Kevorkian\n\nexplanation:\nThe chain identifies Jack Kevorkian as the advocate for assisted suicide.",
-    "qa_chain": [
-      {
-        "question": "What is Christy Canyon known for?",
-        "answer": "Adult film actress",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is Jack Kevorkian known for?",
-        "answer": "Assisted suicide advocacy",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Between Christy Canyon and Jack Kevorkian, who is best known for publicly championing a terminal patient's right to die via physician-assisted suicide?",
-        "answer": "Jack Kevorkian",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:34:58",
-    "intermediate_questions": [
-      "What is Christy Canyon known for?",
-      "What is Jack Kevorkian known for?",
-      "Between Christy Canyon and Jack Kevorkian, who is best known for publicly championing a terminal patient's right to die via physician-assisted suicide?"
-    ]
-  },
-  {
     "id": "5addc8765542997dc7907022",
     "question": "The plaintiff in the civil suit Paul v. Clinton was born in which year ?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the plaintiff in the civil suit Paul v. Clinton?\")\nanswer_2: str = qa_model(\"In which year was {answer_1} born?\", answer_1=answer_1)",
-    "final_answer": "1955 is incorrect, it's actually 1950 is also incorrect -  1946 isn\u2019t correct either \u2013 however 1942 explanation: The birth year of the plaintiff in Paul v. Clinton is determined by identifying the plaintiff as Dolly Kyle Browning and then finding her birth year.",
+    "final_answer": "1955 is incorrect, it's actually 1950 is also incorrect -  1946 isn’t correct either – however 1942 explanation: The birth year of the plaintiff in Paul v. Clinton is determined by identifying the plaintiff as Dolly Kyle Browning and then finding her birth year.",
     "intermediate_answers": {
       "answer_1": "Dolly Kyle Browning",
       "answer_2": "1942"
     },
-    "raw_response": "answer:\n1955 is incorrect, it's actually 1950 is also incorrect -  1946 isn\u2019t correct either \u2013 however \n1942 \n\nexplanation:\nThe birth year of the plaintiff in Paul v. Clinton is determined by identifying the plaintiff as Dolly Kyle Browning and then finding her birth year.",
+    "raw_response": "answer:\n1955 is incorrect, it's actually 1950 is also incorrect -  1946 isn’t correct either – however \n1942 \n\nexplanation:\nThe birth year of the plaintiff in Paul v. Clinton is determined by identifying the plaintiff as Dolly Kyle Browning and then finding her birth year.",
     "qa_chain": [
       {
         "question": "Who was the plaintiff in the civil suit Paul v. Clinton?",
@@ -7963,42 +5673,6 @@
       "When was the Rosetta Stone inscribed?",
       "Which dynasty was active in {answer_1}?",
       "How long was the rule of the {answer_2}?"
-    ]
-  },
-  {
-    "id": "5ae3417e5542990afbd1e0f7",
-    "question": "Sojourners and KO Magazine share what publication format?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the publication format of Sojourners?\")\nanswer_2: str = qa_model(\"What is the publication format of KO Magazine?\")",
-    "final_answer": "Magazine explanation: Both publications have a magazine format, either solely or in addition to other formats.",
-    "intermediate_answers": {
-      "answer_1": "Magazine; online",
-      "answer_2": "Print magazine"
-    },
-    "raw_response": "answer:\nMagazine\n\nexplanation:\nBoth publications have a magazine format, either solely or in addition to other formats.",
-    "qa_chain": [
-      {
-        "question": "What is the publication format of Sojourners?",
-        "answer": "Magazine; online",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the publication format of KO Magazine?",
-        "answer": "Print magazine",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:35:38",
-    "intermediate_questions": [
-      "What is the publication format of Sojourners?",
-      "What is the publication format of KO Magazine?"
     ]
   },
   {
@@ -8074,42 +5748,6 @@
     ]
   },
   {
-    "id": "5ab7aaf055429928e1fe388b",
-    "question": "The NBC-affiliated television station, owned by an American telecommunications company whose founder is Julian Sinclair Smith, called WJAR is more commonly known as what?",
-    "dsl_string": "answer_1: str = qa_model(\"Which American telecommunications company was founded by Julian Sinclair Smith?\")\nanswer_2: str = qa_model(\"Which NBC-affiliated television station is owned by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2} more commonly known as?\",",
-    "final_answer": "WJAR explanation: The chain indicates Sprint Corporation has no NBC-affiliated stations, but since WJAR is specified, it implies the question already knows the station, making the common name the same as the call sign.",
-    "intermediate_answers": {
-      "answer_1": "Sprint Corporation",
-      "answer_2": "None"
-    },
-    "raw_response": "answer:\nWJAR\n\nexplanation:\nThe chain indicates Sprint Corporation has no NBC-affiliated stations, but since WJAR is specified, it implies the question already knows the station, making the common name the same as the call sign.",
-    "qa_chain": [
-      {
-        "question": "Which American telecommunications company was founded by Julian Sinclair Smith?",
-        "answer": "Sprint Corporation",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which NBC-affiliated television station is owned by Sprint Corporation?",
-        "answer": "None",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:36:03",
-    "intermediate_questions": [
-      "Which American telecommunications company was founded by Julian Sinclair Smith?",
-      "Which NBC-affiliated television station is owned by {answer_1}?"
-    ]
-  },
-  {
     "id": "5ae1cab7554299492dc91b8a",
     "question": "What nationality is the actress who played the role of Sam Sloan's wife Trudy in the sitcom The Single Guy ?",
     "dsl_string": "answer_1: str = qa_model(\"Who played the role of Sam Sloan's wife Trudy in the sitcom The Single Guy?\")\nanswer_2: str = qa_model(\"What is the nationality of {answer_1}?\", answer_1=answer_1)",
@@ -8152,7 +5790,7 @@
     "final_answer": "Mall del Norte; La Plaza Mall explanation: Both malls have equal indoor area sizes, making them equally large.",
     "intermediate_answers": {
       "answer_1": "150 acres; 1.2 million sq ft",
-      "answer_2": "1.2 million ft\u00b2",
+      "answer_2": "1.2 million ft²",
       "answer_3": "Mall del Norte.; They are equal."
     },
     "raw_response": "answer:\nMall del Norte; La Plaza Mall\n\nexplanation:\nBoth malls have equal indoor area sizes, making them equally large.",
@@ -8167,7 +5805,7 @@
       },
       {
         "question": "What is the size of La Plaza Mall?",
-        "answer": "1.2 million ft\u00b2",
+        "answer": "1.2 million ft²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -8179,8 +5817,8 @@
         "variable": "answer_3",
         "multi_answer": true,
         "resolved_questions": [
-          "Which is larger, Mall del Norte at 150 acres or La Plaza Mall at 1.2 million ft\u00b2?",
-          "Which is larger, Mall del Norte at 1.2 million sq ft or La Plaza Mall at 1.2 million ft\u00b2?"
+          "Which is larger, Mall del Norte at 150 acres or La Plaza Mall at 1.2 million ft²?",
+          "Which is larger, Mall del Norte at 1.2 million sq ft or La Plaza Mall at 1.2 million ft²?"
         ],
         "individual_answers": [
           "Mall del Norte.",
@@ -8271,8 +5909,8 @@
   },
   {
     "id": "5ab9149d5542991b5579f0e6",
-    "question": "Which airport is closer to Cleaveland, Ohio, Luis Mu\u00f1oz Mar\u00edn International Airport or Rickenbacker International Airport?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the distance between Cleaveland, Ohio and Luis Mu\u00f1oz Mar\u00edn International Airport?\")\nanswer_2: str = qa_model(\"What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?\")\nanswer_3: str = qa_model(\"Which is a shorter distance, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "question": "Which airport is closer to Cleaveland, Ohio, Luis Muñoz Marín International Airport or Rickenbacker International Airport?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the distance between Cleaveland, Ohio and Luis Muñoz Marín International Airport?\")\nanswer_2: str = qa_model(\"What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?\")\nanswer_3: str = qa_model(\"Which is a shorter distance, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "final_answer": "Rickenbacker International Airport explanation: The chain compares distances from Cleveland to two airports, concluding Rickenbacker's distance is shorter.",
     "intermediate_answers": {
       "answer_1": "2,676 km",
@@ -8282,7 +5920,7 @@
     "raw_response": "answer:\nRickenbacker International Airport\n\nexplanation:\nThe chain compares distances from Cleveland to two airports, concluding Rickenbacker's distance is shorter.",
     "qa_chain": [
       {
-        "question": "What is the distance between Cleaveland, Ohio and Luis Mu\u00c3\u00b1oz Mar\u00c3\u00adn International Airport?",
+        "question": "What is the distance between Cleaveland, Ohio and Luis MuÃ±oz MarÃ­n International Airport?",
         "answer": "2,676 km",
         "variable": "answer_1",
         "multi_answer": false,
@@ -8310,45 +5948,9 @@
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "timestamp": "2025-11-16 19:36:51",
     "intermediate_questions": [
-      "What is the distance between Cleaveland, Ohio and Luis Mu\u00c3\u00b1oz Mar\u00c3\u00adn International Airport?",
+      "What is the distance between Cleaveland, Ohio and Luis MuÃ±oz MarÃ­n International Airport?",
       "What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?",
       "Which is a shorter distance, {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "5add57e35542992200553ac2",
-    "question": "What profession do K\u014db\u014d Abe and Agatha Christie share?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the profession of K\u014db\u014d Abe?\")\nanswer_2: str = qa_model(\"What is the profession of Agatha Christie?\")",
-    "final_answer": "Writer explanation: Both K\u014db\u014d Abe and Agatha Christie are identified as writers by their respective professions.",
-    "intermediate_answers": {
-      "answer_1": "Writer; playwright",
-      "answer_2": "Author"
-    },
-    "raw_response": "answer:\nWriter\n\nexplanation:\nBoth K\u014db\u014d Abe and Agatha Christie are identified as writers by their respective professions.",
-    "qa_chain": [
-      {
-        "question": "What is the profession of K\u00c5\u008db\u00c5\u008d Abe?",
-        "answer": "Writer; playwright",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the profession of Agatha Christie?",
-        "answer": "Author",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:37:06",
-    "intermediate_questions": [
-      "What is the profession of K\u00c5\u008db\u00c5\u008d Abe?",
-      "What is the profession of Agatha Christie?"
     ]
   },
   {
@@ -8385,78 +5987,6 @@
     "intermediate_questions": [
       "What is the capital of the Sunyani West District?",
       "What all female high school is located in {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ab5e4d0554299494045f0a7",
-    "question": "Jinchang and Liling, are located in which country?",
-    "dsl_string": "answer_1: str = qa_model(\"In which country is Jinchang located?\")\nanswer_2: str = qa_model(\"In which country is Liling located?\")",
-    "final_answer": "China explanation: Both cities are individually located in China.",
-    "intermediate_answers": {
-      "answer_1": "China",
-      "answer_2": "China"
-    },
-    "raw_response": "answer:\nChina\n\nexplanation:\nBoth cities are individually located in China.",
-    "qa_chain": [
-      {
-        "question": "In which country is Jinchang located?",
-        "answer": "China",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In which country is Liling located?",
-        "answer": "China",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:37:28",
-    "intermediate_questions": [
-      "In which country is Jinchang located?",
-      "In which country is Liling located?"
-    ]
-  },
-  {
-    "id": "5ab71f385542993667793f41",
-    "question": "What type of vegetation does Fothergilla and Clerodendrum have in common?",
-    "dsl_string": "answer_1: str = qa_model(\"What type of vegetation is Fothergilla?\")\nanswer_2: str = qa_model(\"What type of vegetation is Clerodendrum?\")",
-    "final_answer": "Shrub explanation: Both Fothergilla and Clerodendrum are classified as shrubs.",
-    "intermediate_answers": {
-      "answer_1": "Shrub; deciduous.",
-      "answer_2": "Shrub; tree"
-    },
-    "raw_response": "answer:\nShrub\n\nexplanation:\nBoth Fothergilla and Clerodendrum are classified as shrubs.",
-    "qa_chain": [
-      {
-        "question": "What type of vegetation is Fothergilla?",
-        "answer": "Shrub; deciduous.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What type of vegetation is Clerodendrum?",
-        "answer": "Shrub; tree",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:37:33",
-    "intermediate_questions": [
-      "What type of vegetation is Fothergilla?",
-      "What type of vegetation is Clerodendrum?"
     ]
   },
   {
@@ -8614,42 +6144,6 @@
     ]
   },
   {
-    "id": "5a7d24f1554299452d57bb21",
-    "question": "What country of origin does Nick Kroll and Get Him to the Greek have in common?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the country of origin of Nick Kroll?\")\nanswer_2: str = qa_model(\"What is the country of origin of the movie 'Get Him to the Greek'?\")",
-    "final_answer": "United States explanation: Both Nick Kroll and the movie 'Get Him to the Greek' originate from the United States.",
-    "intermediate_answers": {
-      "answer_1": "United States",
-      "answer_2": "United States"
-    },
-    "raw_response": "answer:\nUnited States\n\nexplanation:\nBoth Nick Kroll and the movie 'Get Him to the Greek' originate from the United States.",
-    "qa_chain": [
-      {
-        "question": "What is the country of origin of Nick Kroll?",
-        "answer": "United States",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the country of origin of the movie 'Get Him to the Greek'?",
-        "answer": "United States",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:38:41",
-    "intermediate_questions": [
-      "What is the country of origin of Nick Kroll?",
-      "What is the country of origin of the movie 'Get Him to the Greek'?"
-    ]
-  },
-  {
     "id": "5ac28a21554299677310256e",
     "question": "The character portrayed in \"Giuliani Time\" is a real-life informal adviser to the White House in which area?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the character portrayed in 'Giuliani Time'?\")\nanswer_2: str = qa_model(\"In which area is {answer_1} an informal adviser to the White House?\", answer_1=answer_1)",
@@ -8683,32 +6177,6 @@
     "intermediate_questions": [
       "Who is the character portrayed in 'Giuliani Time'?",
       "In which area is {answer_1} an informal adviser to the White House?"
-    ]
-  },
-  {
-    "id": "5a8f11fd554299458435d544",
-    "question": "Thomas Harris is a novelist who is famous for creating which character?",
-    "dsl_string": "answer_1: str = qa_model(\"Which character is Thomas Harris famous for creating?\")",
-    "final_answer": "Hannibal Lecter explanation: The chain directly states Thomas Harris created Hannibal Lecter.",
-    "intermediate_answers": {
-      "answer_1": "Hannibal Lecter"
-    },
-    "raw_response": "answer:\nHannibal Lecter\n\nexplanation:\nThe chain directly states Thomas Harris created Hannibal Lecter.",
-    "qa_chain": [
-      {
-        "question": "Which character is Thomas Harris famous for creating?",
-        "answer": "Hannibal Lecter",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:38:59",
-    "intermediate_questions": [
-      "Which character is Thomas Harris famous for creating?"
     ]
   },
   {
@@ -8794,42 +6262,6 @@
     ]
   },
   {
-    "id": "5abef2365542997ec76fd397",
-    "question": "Which director is American, Mark L. Lester or Ken Loach?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the nationality of Mark L. Lester?\")\nanswer_2: str = qa_model(\"What is the nationality of Ken Loach?\")\nanswer_3: str = qa_model(\"Given that Mark L. Lester's nationality is {answer_1} and Ken Loach's nationality is {answer",
-    "final_answer": "Mark L. Lester explanation: The chain identifies Mark L. Lester as American.",
-    "intermediate_answers": {
-      "answer_1": "American",
-      "answer_2": "British"
-    },
-    "raw_response": "answer:\nMark L. Lester\n\nexplanation:\nThe chain identifies Mark L. Lester as American.",
-    "qa_chain": [
-      {
-        "question": "What is the nationality of Mark L. Lester?",
-        "answer": "American",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the nationality of Ken Loach?",
-        "answer": "British",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:39:33",
-    "intermediate_questions": [
-      "What is the nationality of Mark L. Lester?",
-      "What is the nationality of Ken Loach?"
-    ]
-  },
-  {
     "id": "5a78d1bd55429974737f78bd",
     "question": "Kerrygold Irish Cream Liqueur is owned by a company that mainly sells what type or product?",
     "dsl_string": "answer_1: str = qa_model(\"Who owns Kerrygold Irish Cream Liqueur?\")\nanswer_2: str = qa_model(\"What type of product does {answer_1} mainly sell?\", answer_1=answer_1)",
@@ -8863,32 +6295,6 @@
     "intermediate_questions": [
       "Who owns Kerrygold Irish Cream Liqueur?",
       "What type of product does {answer_1} mainly sell?"
-    ]
-  },
-  {
-    "id": "5ab5768c554299488d4d9995",
-    "question": "The USS LST-510 is a ferry between New London and Orient but what is the population of Orient?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the population of Orient?\")",
-    "final_answer": "Unknown explanation: The population of Orient remains unknown due to insufficient information about its location.",
-    "intermediate_answers": {
-      "answer_1": "Unknown location."
-    },
-    "raw_response": "answer:\nUnknown\n\nexplanation:\nThe population of Orient remains unknown due to insufficient information about its location.",
-    "qa_chain": [
-      {
-        "question": "What is the population of Orient?",
-        "answer": "Unknown location.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:39:47",
-    "intermediate_questions": [
-      "What is the population of Orient?"
     ]
   },
   {
@@ -8977,23 +6383,23 @@
     "id": "5ab7409f55429928e1fe3843",
     "question": "The producer of The Wreckage of Stars also produced albums for Texas in July, Everclear, and what other American metalcore band from Lancaster, Pennsylvania?",
     "dsl_string": "answer_1: str = qa_model(\"Who produced the album 'The Wreckage of Stars'?\")\nanswer_2: str = qa_model(\"Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did {answer_1} produce albums for?\", answer_1=answer_1)",
-    "final_answer": "August Burns Red explanation: Lantl\u00f4s produced 'The Wreckage of Stars' and also worked with August Burns Red, an American metalcore band from Lancaster, Pennsylvania.",
+    "final_answer": "August Burns Red explanation: Lantlôs produced 'The Wreckage of Stars' and also worked with August Burns Red, an American metalcore band from Lancaster, Pennsylvania.",
     "intermediate_answers": {
-      "answer_1": "Lantl\u00f4s",
+      "answer_1": "Lantlôs",
       "answer_2": "August Burns Red"
     },
-    "raw_response": "answer:\nAugust Burns Red\n\nexplanation:\nLantl\u00f4s produced 'The Wreckage of Stars' and also worked with August Burns Red, an American metalcore band from Lancaster, Pennsylvania.",
+    "raw_response": "answer:\nAugust Burns Red\n\nexplanation:\nLantlôs produced 'The Wreckage of Stars' and also worked with August Burns Red, an American metalcore band from Lancaster, Pennsylvania.",
     "qa_chain": [
       {
         "question": "Who produced the album 'The Wreckage of Stars'?",
-        "answer": "Lantl\u00f4s",
+        "answer": "Lantlôs",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did Lantl\u00f4s produce albums for?",
+        "question": "Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did Lantlôs produce albums for?",
         "answer": "August Burns Red",
         "variable": "answer_2",
         "multi_answer": false,
@@ -9007,68 +6413,6 @@
     "intermediate_questions": [
       "Who produced the album 'The Wreckage of Stars'?",
       "Besides Texas in July and Everclear, what other American metalcore band from Lancaster, Pennsylvania did {answer_1} produce albums for?"
-    ]
-  },
-  {
-    "id": "5a745eb055429979e2882928",
-    "question": "What magazine an American monthly food and lifestyle magazine founded in 1987, Cooking Light or Hot Rod?",
-    "dsl_string": "answer_1: str = qa_model(\"Which American monthly food and lifestyle magazine was founded in 1987?\")",
-    "final_answer": "Cooking Light explanation: The chain identifies Cooking Light as the American monthly food and lifestyle magazine founded in 1987.",
-    "intermediate_answers": {
-      "answer_1": "Cooking Light"
-    },
-    "raw_response": "answer:\nCooking Light\n\nexplanation:\nThe chain identifies Cooking Light as the American monthly food and lifestyle magazine founded in 1987.",
-    "qa_chain": [
-      {
-        "question": "Which American monthly food and lifestyle magazine was founded in 1987?",
-        "answer": "Cooking Light",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:40:35",
-    "intermediate_questions": [
-      "Which American monthly food and lifestyle magazine was founded in 1987?"
-    ]
-  },
-  {
-    "id": "5a887540554299206df2b27c",
-    "question": "Which tennis player has received a higher World singles ranking, Xavier Malisse or Virginia Wade?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the highest world singles ranking achieved by Xavier Malisse?\")\nanswer_2: str = qa_model(\"What was the highest world singles ranking achieved by Virginia Wade?\")",
-    "final_answer": "Virginia Wade explanation: Comparison of their highest rankings shows Virginia Wade ranked higher.",
-    "intermediate_answers": {
-      "answer_1": "19",
-      "answer_2": "2"
-    },
-    "raw_response": "answer:\nVirginia Wade\n\nexplanation:\nComparison of their highest rankings shows Virginia Wade ranked higher.",
-    "qa_chain": [
-      {
-        "question": "What was the highest world singles ranking achieved by Xavier Malisse?",
-        "answer": "19",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the highest world singles ranking achieved by Virginia Wade?",
-        "answer": "2",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:40:43",
-    "intermediate_questions": [
-      "What was the highest world singles ranking achieved by Xavier Malisse?",
-      "What was the highest world singles ranking achieved by Virginia Wade?"
     ]
   },
   {
@@ -9217,25 +6561,25 @@
   },
   {
     "id": "5ac47249554299194317399c",
-    "question": "Where did the father of Maria Bront\u00eb spend most of his adult life?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the father of Maria Bront\u00eb?\")\nanswer_2: str = qa_model(\"Where did {answer_1} spend most of his adult life?\", answer_1=answer_1)",
-    "final_answer": "Haworth, Yorkshire explanation: The chain identifies Patrick Bront\u00eb as Maria's father and states he spent most of his adult life in Haworth, Yorkshire.",
+    "question": "Where did the father of Maria Brontë spend most of his adult life?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the father of Maria Brontë?\")\nanswer_2: str = qa_model(\"Where did {answer_1} spend most of his adult life?\", answer_1=answer_1)",
+    "final_answer": "Haworth, Yorkshire explanation: The chain identifies Patrick Brontë as Maria's father and states he spent most of his adult life in Haworth, Yorkshire.",
     "intermediate_answers": {
-      "answer_1": "Patrick Bront\u00eb",
+      "answer_1": "Patrick Brontë",
       "answer_2": "Haworth, Yorkshire"
     },
-    "raw_response": "answer:\nHaworth, Yorkshire\n\nexplanation:\nThe chain identifies Patrick Bront\u00eb as Maria's father and states he spent most of his adult life in Haworth, Yorkshire.",
+    "raw_response": "answer:\nHaworth, Yorkshire\n\nexplanation:\nThe chain identifies Patrick Brontë as Maria's father and states he spent most of his adult life in Haworth, Yorkshire.",
     "qa_chain": [
       {
-        "question": "Who was the father of Maria Bront\u00c3\u00ab?",
-        "answer": "Patrick Bront\u00eb",
+        "question": "Who was the father of Maria BrontÃ«?",
+        "answer": "Patrick Brontë",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Where did Patrick Bront\u00eb spend most of his adult life?",
+        "question": "Where did Patrick Brontë spend most of his adult life?",
         "answer": "Haworth, Yorkshire",
         "variable": "answer_2",
         "multi_answer": false,
@@ -9247,34 +6591,8 @@
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "timestamp": "2025-11-16 19:41:28",
     "intermediate_questions": [
-      "Who was the father of Maria Bront\u00c3\u00ab?",
+      "Who was the father of Maria BrontÃ«?",
       "Where did {answer_1} spend most of his adult life?"
-    ]
-  },
-  {
-    "id": "5a88dbe95542993b751ca88f",
-    "question": "What is the name of the architect who designed the Lincoln Memorial dedicated in 1922?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the architect of the Lincoln Memorial dedicated in 1922?\")",
-    "final_answer": "Henry Bacon explanation: The chain directly identifies Henry Bacon as the architect of the Lincoln Memorial.",
-    "intermediate_answers": {
-      "answer_1": "Henry Bacon"
-    },
-    "raw_response": "answer:\nHenry Bacon\n\nexplanation:\nThe chain directly identifies Henry Bacon as the architect of the Lincoln Memorial.",
-    "qa_chain": [
-      {
-        "question": "Who was the architect of the Lincoln Memorial dedicated in 1922?",
-        "answer": "Henry Bacon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:41:37",
-    "intermediate_questions": [
-      "Who was the architect of the Lincoln Memorial dedicated in 1922?"
     ]
   },
   {
@@ -9320,42 +6638,6 @@
     ]
   },
   {
-    "id": "5a79f2185542996a35c1703d",
-    "question": "Who was born first George Marshall or Allan Dwan ?",
-    "dsl_string": "answer_1: str = qa_model(\"When was George Marshall born?\")\nanswer_2: str = qa_model(\"When was Allan Dwan born?\")\nanswer_3: str = qa_model(\"Who was born first: George Marshall (born {answer_1}) or Allan Dwan (born {answer_2})?\", answer_1=",
-    "final_answer": "George Marshall explanation: Comparison of their birth dates shows George Marshall was born before Allan Dwan.",
-    "intermediate_answers": {
-      "answer_1": "1880-12-31",
-      "answer_2": "1885-04-03"
-    },
-    "raw_response": "answer:\nGeorge Marshall\n\nexplanation:\nComparison of their birth dates shows George Marshall was born before Allan Dwan.",
-    "qa_chain": [
-      {
-        "question": "When was George Marshall born?",
-        "answer": "1880-12-31",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was Allan Dwan born?",
-        "answer": "1885-04-03",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:41:52",
-    "intermediate_questions": [
-      "When was George Marshall born?",
-      "When was Allan Dwan born?"
-    ]
-  },
-  {
     "id": "5ae0925e55429945ae9593c9",
     "question": "The 2005 documentary \"The Aristocrats\" was dedicated to a comedian that received how many Emmy Awards?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the 2005 documentary 'The Aristocrats' dedicated to?\")\nanswer_2: str = qa_model(\"How many Emmy Awards did {answer_1} receive?\", answer_1=answer_1)",
@@ -9389,32 +6671,6 @@
     "intermediate_questions": [
       "Who was the 2005 documentary 'The Aristocrats' dedicated to?",
       "How many Emmy Awards did {answer_1} receive?"
-    ]
-  },
-  {
-    "id": "5a7f165b55429934daa2fccd",
-    "question": "The Nike Mercurial Vapor is a football shoe worn by which Colombian striker?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Colombian striker wears the Nike Mercurial Vapor football shoe?\")",
-    "final_answer": "Radamel Falcao; James Rodriguez; Luis Muriel explanation: The chain directly lists Colombian strikers who wear the Nike Mercurial Vapor shoe.",
-    "intermediate_answers": {
-      "answer_1": "Radamel Falcao; James Rodriguez; Luis Muriel"
-    },
-    "raw_response": "answer:\nRadamel Falcao; James Rodriguez; Luis Muriel\n\nexplanation:\nThe chain directly lists Colombian strikers who wear the Nike Mercurial Vapor shoe.",
-    "qa_chain": [
-      {
-        "question": "Which Colombian striker wears the Nike Mercurial Vapor football shoe?",
-        "answer": "Radamel Falcao; James Rodriguez; Luis Muriel",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:42:11",
-    "intermediate_questions": [
-      "Which Colombian striker wears the Nike Mercurial Vapor football shoe?"
     ]
   },
   {
@@ -9572,42 +6828,6 @@
     ]
   },
   {
-    "id": "5ae42a195542995ad6573d0e",
-    "question": "Die Meistersinger von N\u00fcrnberg and Iphig\u00e9nie en Aulide, are which type of music drama?",
-    "dsl_string": "answer_1: str = qa_model(\"What type of music drama is 'Die Meistersinger von N\u00fcrnberg'?\")\nanswer_2: str = qa_model(\"What type of music drama is 'Iphig\u00e9nie en Aulide'?\")",
-    "final_answer": "Opera; Trag\u00e9die lyrique explanation: The chain identifies 'Die Meistersinger von N\u00fcrnberg' as an opera and 'Iphig\u00e9nie en Aulide' as a trag\u00e9die lyrique.",
-    "intermediate_answers": {
-      "answer_1": "Opera.",
-      "answer_2": "Trag\u00e9die lyrique"
-    },
-    "raw_response": "answer:\nOpera; Trag\u00e9die lyrique\n\nexplanation:\nThe chain identifies 'Die Meistersinger von N\u00fcrnberg' as an opera and 'Iphig\u00e9nie en Aulide' as a trag\u00e9die lyrique.",
-    "qa_chain": [
-      {
-        "question": "What type of music drama is 'Die Meistersinger von N\u00c3\u00bcrnberg'?",
-        "answer": "Opera.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What type of music drama is 'Iphig\u00c3\u00a9nie en Aulide'?",
-        "answer": "Trag\u00e9die lyrique",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:43:01",
-    "intermediate_questions": [
-      "What type of music drama is 'Die Meistersinger von N\u00c3\u00bcrnberg'?",
-      "What type of music drama is 'Iphig\u00c3\u00a9nie en Aulide'?"
-    ]
-  },
-  {
     "id": "5ae1aed65542997f29b3c0ff",
     "question": "What side of town is the Chicago Mayer-endorsed, 38th Ward of the City of Chicago alderman serving?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the alderman for the 38th Ward of the City of Chicago?\")\nanswer_2: str = qa_model(\"What side of town does {answer_1} serve?\", answer_1=answer_1)",
@@ -9644,32 +6864,6 @@
     ]
   },
   {
-    "id": "5add180e5542992ae4cec45c",
-    "question": "What American professional basketball player born in 1986 was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship? ",
-    "dsl_string": "answer_1: str = qa_model(\"Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?\")",
-    "final_answer": "Jeff Green explanation: The award winner was from the Georgetown Hoyas, and Jeff Green was a key player on that team.",
-    "intermediate_answers": {
-      "answer_1": "Georgetown Hoyas"
-    },
-    "raw_response": "answer:\nJeff Green\n\nexplanation:\nThe award winner was from the Georgetown Hoyas, and Jeff Green was a key player on that team.",
-    "qa_chain": [
-      {
-        "question": "Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?",
-        "answer": "Georgetown Hoyas",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:43:23",
-    "intermediate_questions": [
-      "Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?"
-    ]
-  },
-  {
     "id": "5a7c75a655429935c91b51c4",
     "question": "Where is the company that built Woodvale Historic District located?",
     "dsl_string": "answer_1: str = qa_model(\"Which company built Woodvale Historic District?\")\nanswer_2: str = qa_model(\"Where is {answer_1} located?\", answer_1=answer_1)",
@@ -9703,104 +6897,6 @@
     "intermediate_questions": [
       "Which company built Woodvale Historic District?",
       "Where is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5a76c0d3554299373536019f",
-    "question": "The Time: Night, is a novella by which Russian writer, novelist and playwright?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the author of the novella 'The Time: Night'?\")",
-    "final_answer": "Liu Cxin explanation: The chain identifies Liu Cixin as the author of 'The Time: Night', contradicting the assumption of a Russian writer.",
-    "intermediate_answers": {
-      "answer_1": "Liu Cixin"
-    },
-    "raw_response": "answer:\nLiu Cxin\n\nexplanation:\nThe chain identifies Liu Cixin as the author of 'The Time: Night', contradicting the assumption of a Russian writer.",
-    "qa_chain": [
-      {
-        "question": "Who is the author of the novella 'The Time: Night'?",
-        "answer": "Liu Cixin",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:43:40",
-    "intermediate_questions": [
-      "Who is the author of the novella 'The Time: Night'?"
-    ]
-  },
-  {
-    "id": "5a8b1fc955429971feec4643",
-    "question": "From what country are both Maurice Newman and Macquarie University? ",
-    "dsl_string": "answer_1: str = qa_model(\"What country is Maurice Newman from?\")\nanswer_2: str = qa_model(\"In what country is Macquarie University located?\")",
-    "final_answer": "Australia explanation: Both Maurice Newman and Macquarie University are associated with Australia.",
-    "intermediate_answers": {
-      "answer_1": "Australia",
-      "answer_2": "Australia"
-    },
-    "raw_response": "answer:\nAustralia\n\nexplanation:\nBoth Maurice Newman and Macquarie University are associated with Australia.",
-    "qa_chain": [
-      {
-        "question": "What country is Maurice Newman from?",
-        "answer": "Australia",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In what country is Macquarie University located?",
-        "answer": "Australia",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:43:50",
-    "intermediate_questions": [
-      "What country is Maurice Newman from?",
-      "In what country is Macquarie University located?"
-    ]
-  },
-  {
-    "id": "5a8add645542992d82986fb5",
-    "question": "Were Up and The Watercolor released in the same year?",
-    "dsl_string": "answer_1: str = qa_model(\"In what year was the movie Up released?\")\nanswer_2: str = qa_model(\"In what year was the movie The Watercolor released?\")",
-    "final_answer": "Yes explanation: Both movies were released in 2009.",
-    "intermediate_answers": {
-      "answer_1": "2009",
-      "answer_2": "2009"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both movies were released in 2009.",
-    "qa_chain": [
-      {
-        "question": "In what year was the movie Up released?",
-        "answer": "2009",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "In what year was the movie The Watercolor released?",
-        "answer": "2009",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:43:57",
-    "intermediate_questions": [
-      "In what year was the movie Up released?",
-      "In what year was the movie The Watercolor released?"
     ]
   },
   {
@@ -9852,32 +6948,6 @@
     ]
   },
   {
-    "id": "5abad3395542996cc5e49e9f",
-    "question": "What city is located in Gauteng, South Africa with a suburb called Kew?",
-    "dsl_string": "answer_1: str = qa_model(\"In which city in Gauteng, South Africa is the suburb of Kew located?\")",
-    "final_answer": "Johannesburg explanation: The chain directly states Kew is a suburb of Johannesburg in Gauteng, South Africa.",
-    "intermediate_answers": {
-      "answer_1": "Johannesburg"
-    },
-    "raw_response": "answer:\nJohannesburg\n\nexplanation:\nThe chain directly states Kew is a suburb of Johannesburg in Gauteng, South Africa.",
-    "qa_chain": [
-      {
-        "question": "In which city in Gauteng, South Africa is the suburb of Kew located?",
-        "answer": "Johannesburg",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:44:32",
-    "intermediate_questions": [
-      "In which city in Gauteng, South Africa is the suburb of Kew located?"
-    ]
-  },
-  {
     "id": "5aba6de555429955dce3ee1d",
     "question": "What electronic band's  song \"Dangerous\" was certified gold by the RIAA in May 2015?",
     "dsl_string": "answer_1: str = qa_model(\"What song named 'Dangerous' was certified gold by the RIAA in May 2015?\")\nanswer_2: str = qa_model(\"What electronic band performs the song {answer_1}?\", answer_1=answer_1)",
@@ -9914,42 +6984,6 @@
     ]
   },
   {
-    "id": "5ae0abf655429945ae95940d",
-    "question": "Are David Gordon Green and Larry Hagman both actors?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the profession of David Gordon Green?\")\nanswer_2: str = qa_model(\"What is the profession of Larry Hagman?\")\nanswer_3: str = qa_model(\"Given that David Gordon Green is a {answer_1} and Larry Hagman is a {answer_2}, are they both actors?\", answer_1",
-    "final_answer": "No explanation: The professions of David Gordon Green and Larry Hagman differ.",
-    "intermediate_answers": {
-      "answer_1": "Film director",
-      "answer_2": "Actor"
-    },
-    "raw_response": "answer: No\nexplanation: The professions of David Gordon Green and Larry Hagman differ.",
-    "qa_chain": [
-      {
-        "question": "What is the profession of David Gordon Green?",
-        "answer": "Film director",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the profession of Larry Hagman?",
-        "answer": "Actor",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:44:58",
-    "intermediate_questions": [
-      "What is the profession of David Gordon Green?",
-      "What is the profession of Larry Hagman?"
-    ]
-  },
-  {
     "id": "5a7ba64c5542995eb53be97b",
     "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
     "dsl_string": "answer_1: str = qa_model(\"In which auto racing series does Jack Baldwin drive a Porsche Cayman S?\")\nanswer_2: str = qa_model(\"Which organization launched the {answer_1}?\", answer_1=answer_1)",
@@ -9983,42 +7017,6 @@
     "intermediate_questions": [
       "In which auto racing series does Jack Baldwin drive a Porsche Cayman S?",
       "Which organization launched the {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ae060415542993d6555eb19",
-    "question": "Are Calochone and Adlumia both plants?",
-    "dsl_string": "answer_1: str = qa_model(\"Is Calochone a plant?\")\nanswer_2: str = qa_model(\"Is Adlumia a plant?\")",
-    "final_answer": "Yes explanation: Both were identified as plants in the chain.",
-    "intermediate_answers": {
-      "answer_1": "Yes",
-      "answer_2": "Yes"
-    },
-    "raw_response": "answer: Yes\nexplanation: Both were identified as plants in the chain.",
-    "qa_chain": [
-      {
-        "question": "Is Calochone a plant?",
-        "answer": "Yes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Is Adlumia a plant?",
-        "answer": "Yes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:45:16",
-    "intermediate_questions": [
-      "Is Calochone a plant?",
-      "Is Adlumia a plant?"
     ]
   },
   {
@@ -10094,42 +7092,6 @@
     ]
   },
   {
-    "id": "5ab2b89d554299166977406e",
-    "question": " Which species, Cardwellia or Ochagavia, is native to South America?",
-    "dsl_string": "answer_1: str = qa_model(\"Where is the species Cardwellia native to?\")\nanswer_2: str = qa_model(\"Where is the species Ochagavia native to?\")",
-    "final_answer": "Ochagavia explanation: The chain identifies Ochagavia's native region as including countries within South America.",
-    "intermediate_answers": {
-      "answer_1": "Australia",
-      "answer_2": "Chile; Argentina"
-    },
-    "raw_response": "answer:\nOchagavia\n\nexplanation:\nThe chain identifies Ochagavia's native region as including countries within South America.",
-    "qa_chain": [
-      {
-        "question": "Where is the species Cardwellia native to?",
-        "answer": "Australia",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Where is the species Ochagavia native to?",
-        "answer": "Chile; Argentina",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:45:35",
-    "intermediate_questions": [
-      "Where is the species Cardwellia native to?",
-      "Where is the species Ochagavia native to?"
-    ]
-  },
-  {
     "id": "5ae0af9a5542993d6555ec17",
     "question": "Are Grasshopper and Sake bomb both types of drinks?",
     "dsl_string": "answer_1: str = qa_model(\"What type of thing is a Grasshopper?\")\nanswer_2: str = qa_model(\"What type of thing is a Sake bomb?\")\nanswer_3: str = qa_model(\"Are a {answer_1} and a {answer_2} both types of drinks?\", answer_1=answer_1, answer_2=answer_2)",
@@ -10173,32 +7135,6 @@
       "What type of thing is a Grasshopper?",
       "What type of thing is a Sake bomb?",
       "Are a {answer_1} and a {answer_2} both types of drinks?"
-    ]
-  },
-  {
-    "id": "5a76b649554299373536017f",
-    "question": "Donington School F.C. was an English football club, based in which large village and civil parish in the South Holland district of Lincolnshire, England?",
-    "dsl_string": "answer_1: str = qa_model(\"In which village and civil parish was Donington School F.C. based?\")",
-    "final_answer": "Donington on Bain; South Willingham explanation: The chain directly provides the location of Donington School F.C.",
-    "intermediate_answers": {
-      "answer_1": "Donington on Bain; South Willingham."
-    },
-    "raw_response": "answer:\nDonington on Bain; South Willingham\n\nexplanation:\nThe chain directly provides the location of Donington School F.C.",
-    "qa_chain": [
-      {
-        "question": "In which village and civil parish was Donington School F.C. based?",
-        "answer": "Donington on Bain; South Willingham.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:45:57",
-    "intermediate_questions": [
-      "In which village and civil parish was Donington School F.C. based?"
     ]
   },
   {
@@ -10744,42 +7680,6 @@
     ]
   },
   {
-    "id": "5ab373d6554299233954ff53",
-    "question": "Is Lysichiton and Ageratum geus in the same family?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the family of Lysichiton?\")\nanswer_2: str = qa_model(\"What is the family of Ageratum?\")",
-    "final_answer": "No explanation: The chain shows Lysichiton belongs to Araceae and Ageratum to Asteraceae, which are different families.",
-    "intermediate_answers": {
-      "answer_1": "Araceae",
-      "answer_2": "Asteraceae"
-    },
-    "raw_response": "answer: No\nexplanation: The chain shows Lysichiton belongs to Araceae and Ageratum to Asteraceae, which are different families.",
-    "qa_chain": [
-      {
-        "question": "What is the family of Lysichiton?",
-        "answer": "Araceae",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the family of Ageratum?",
-        "answer": "Asteraceae",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:48:27",
-    "intermediate_questions": [
-      "What is the family of Lysichiton?",
-      "What is the family of Ageratum?"
-    ]
-  },
-  {
     "id": "5adff29555429942ec259ba7",
     "question": "A 2001 Indian epic sports-drama film starred an actor who was also know for his role in what 1999 movie?",
     "dsl_string": "answer_1: str = qa_model(\"What is a 2001 Indian epic sports-drama film?\")\nanswer_2: str = qa_model(\"Who was the star of the film {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What 1999 movie is {answer_2} also known for?\", answer_2=answer_2)",
@@ -10895,32 +7795,6 @@
     "intermediate_questions": [
       "Where did the fight between Javier Mora and Alexander Povetkin take place?",
       "In which country is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5ae726a1554299572ea54738",
-    "question": "Dixit Dominus is a psalm setting by who, which was a German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?\")\nanswer_2: str = qa_model(\"Which psalm setting did {answer_1} compose?\", answer_1=answer_1",
-    "final_answer": "George Frideric Handel explanation: The description matches George Frideric Handel, indicating he composed Dixit Dominus.",
-    "intermediate_answers": {
-      "answer_1": "George Frideric Handel"
-    },
-    "raw_response": "answer:\nGeorge Frideric Handel\n\nexplanation:\nThe description matches George Frideric Handel, indicating he composed Dixit Dominus.",
-    "qa_chain": [
-      {
-        "question": "Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
-        "answer": "George Frideric Handel",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-16 19:49:15",
-    "intermediate_questions": [
-      "Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?"
     ]
   },
   {

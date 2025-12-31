@@ -384,14 +384,6 @@
     "success": true
   },
   {
-    "id": "7a8027b0",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "dsl": "answer_1: str = qa_model(\"In what year was the FIFA World Cup held that you're asking about?\")\nanswer_2: str = qa_model(\"Who participated in the FIFA World Cup in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Select the players from the list who were part of the team that participated in the FIFA World Cup in '{answer_1}'\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Find the age of each player in the list '{answer_3}'\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Identify the player with the minimum age among those listed in '{answer_4}'\", answer_4=answer_4)\nanswer_6: str = qa_model(\"What is the name of the player identified in step {answer_5}?\", answer_5=answer_5)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "b41432fc",
     "question": "When did the author who wrote the Chronicles of Narnia die?",
     "dsl": "answer_1: str = qa_model(\"Who wrote the Chronicles of Narnia?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
@@ -1144,14 +1136,6 @@
     "success": true
   },
   {
-    "id": "c6452b3f",
-    "question": "How old was John Lennon when he died?",
-    "dsl": "answer_1: str = qa_model(\"When did John Lennon die?\")\nanswer_2: str = qa_model(\"What year was it when {answer_1} occurred?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Subtract his birth year from the death year to get age at death.\", birth_year=\"1940\")\nanswer_4: str = qa_model(\"Evaluate the expression calculated in step {answer_3}\", answer_3=answer_3)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "0ae19309",
     "question": "When did the singer of Alice In Chains die?",
     "dsl": "answer_1: str = qa_model(\"Who is the singer of Alice In Chains?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
@@ -1688,14 +1672,6 @@
     "success": true
   },
   {
-    "id": "05d00f71",
-    "question": "Who was Genghis Khan's eldest son?",
-    "dsl": "answer_1: str = qa_model(\"Who is Genghis Khan?\")\nanswer_2: str = qa_model(\"Who were the sons of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which one is the eldest among {answer_2}?\", answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "0d0d5bac",
     "question": "How tall is the singer of \"3\"?",
     "dsl": "answer_1: str = qa_model(\"Who sings '3'?\")\nanswer_2: str = qa_model(\"How tall is {answer_1}?\", answer_1=answer_1)",
@@ -1787,14 +1763,6 @@
     "id": "6b65199c",
     "question": "What is the date of birth of the first president of India?",
     "dsl": "answer_1: str = qa_model(\"Who was the first President of India?\")\nanswer_2: str = qa_model(\"On what date was {answer_1} born?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "1c572c13",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "dsl": "answer_1: str = qa_model(\"Which Super Bowl is number XXX?\")\nanswer_2: str = qa_model(\"Who was the quarterback for each team in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who threw more passing yards between {answer_2[0]} and {answer_2[1]} in '{answer_1}'?\", answer_1=answer_1, answer_2=(answer_2[0], answer_2[1]))",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -2371,14 +2339,6 @@
     "id": "92244aa2",
     "question": "Who is the wife of the 45th president of the United States?",
     "dsl": "answer_1: str = qa_model(\"Who was the 45th president of the United States?\")\nanswer_2: str = qa_model(\"Who is the spouse of {answer_1}?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "bf207389",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "dsl": "answer_1: str = qa_model(\"Who presented the first Hugo Award for Best Novel?\")\nanswer_2: str = qa_model(\"For what category did they present the award?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What year was the first Hugo Award given?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Find the winner of the first Hugo Award for Best Novel in {answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the title of the winning novel by {answer_4}?\", answer_4=answer_4)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true

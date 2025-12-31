@@ -1,37 +1,5 @@
 [
   {
-    "id": "5a71458e5542994082a3e738",
-    "question": "Which private research university is located in Chestnut Hill, Massachusetts Boston College or Stanford University? ",
-    "gold_dsl": "answer_1: str = qa_model(\"Where is Boston College located?\")\nanswer_2: str = qa_model(\"Where is Stanford University located?\")\nanswer_3: str = qa_model(\"Which of these universities is located in Chestnut Hill, Massachusetts: Boston College (located in {answer_1}) or Stanford University (located in {answer_2})?\", answer",
-    "model_dsl": "answer_1: str = qa_model(\"Where is Boston College located?\")\nanswer_2: str = qa_model(\"Is {answer_1} in Chestnut Hill, Massachusetts?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where is Stanford University located?\")\nanswer_4: str = qa_model(\"Is {answer_3} in Chestnut Hill, Massachusetts?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Which private research university is located in Chestnut Hill, Massachusetts?\", answer_1=answer_1, answer_3=answer_3)",
-    "gold_hops": [
-      "Where is Boston College located?",
-      "Where is Stanford University located?",
-      "Which of these universities is located in Chestnut Hill, Massachusetts: Boston College (located in {answer_1}) or Stanford University (located in {answer_2})?"
-    ],
-    "model_hops": [
-      "Where is Boston College located?",
-      "Is {answer_1} in Chestnut Hill, Massachusetts?",
-      "Where is Stanford University located?",
-      "Is {answer_3} in Chestnut Hill, Massachusetts?",
-      "Which private research university is located in Chestnut Hill, Massachusetts?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 5,
-    "hop_ratio": 1.6666666666666667,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.4,
-    "recall": 0.6666666666666666,
-    "f1": 0.5,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a7272eb5542997f827839d7",
     "question": "How old is the female main protagonist of Catching Fire?",
     "gold_dsl": "answer_1: str = qa_model(\"Who is the female main protagonist of 'Catching Fire'?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
@@ -170,32 +138,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a73332b5542992359bc3287",
-    "question": "What American stage, film, and television actor  who also appeared in a large number of musicals, played Samson in the 1949 film \"Samson and Delilah\".",
-    "gold_dsl": "answer_1: str = qa_model(\"Who played Samson in the 1949 film 'Samson and Delilah'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who played Samson in the 1949 film 'Samson and Delilah'?\") answer_2: str = qa_model(\"Is {answer_1} an American stage , film , and television actor who also appeared in a large number of musicals?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "Who played Samson in the 1949 film 'Samson and Delilah'?"
-    ],
-    "model_hops": [
-      "Who played Samson in the 1949 film 'Samson and Delilah'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a73589d55429901807dafd1",
     "question": "Where is the band that wrote \"The Drug in Me Is You\" based in?",
     "gold_dsl": "answer_1: str = qa_model(\"Which band wrote the song 'The Drug in Me Is You'?\")\nanswer_2: str = qa_model(\"Where is the band {answer_1} based?\", answer_1=answer_1)",
@@ -281,33 +223,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a73f2265542993a88ae2ea9",
-    "question": "Who won a Nobel Prize in 1943 and is associated with Max Volmer?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who won a Nobel Prize in 1943?\")\nanswer_2: str = qa_model(\"Which of them is associated with Max Volmer?\", them=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Max Volmer associated with?\") answer_2: str = qa_model(\"Who won a Nobel Prize in 1943 and is related to {answer_1}?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "Who won a Nobel Prize in 1943?",
-      "Which of them is associated with Max Volmer?"
-    ],
-    "model_hops": [
-      "Who is Max Volmer associated with?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a74248855429929fddd83e5",
     "question": "Don Barry Mason was the founder of the Psychedelic Shamanistic Institute (PSI), which other member that's Welsh, that died on 10 April 2016?",
     "gold_dsl": "answer_1: str = qa_model(\"Who were the members of the Psychedelic Shamanistic Institute (PSI)?\")\nanswer_2: str = qa_model(\"Which of these people was Welsh and died on 10 April 2016: {answer_1}?\", answer_1=answer_1)",
@@ -333,33 +248,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a745eb055429979e2882928",
-    "question": "What magazine an American monthly food and lifestyle magazine founded in 1987, Cooking Light or Hot Rod?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which American monthly food and lifestyle magazine was founded in 1987?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of the American monthly food and lifestyle magazine founded in 1987?\")\nanswer_2: str = qa_model(\"Is {answer_1} equal to 'Cooking Light' or 'Hot Rod'?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which American monthly food and lifestyle magazine was founded in 1987?"
-    ],
-    "model_hops": [
-      "What is the name of the American monthly food and lifestyle magazine founded in 1987?",
-      "Is {answer_1} equal to 'Cooking Light' or 'Hot Rod'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
     "equivalent_final": 1
   },
   {
@@ -419,35 +307,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a74f2ff5542993748c89748",
-    "question": "What city are George Washington University Hospital and MedStar Washington Hospital Center located in?",
-    "gold_dsl": "answer_1: str = qa_model(\"In what city is George Washington University Hospital located?\")\nanswer_2: str = qa_model(\"In what city is MedStar Washington Hospital Center located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Where is George Washington University Hospital located?\")\nanswer_2: str = qa_model(\"Where is MedStar Washington Hospital Center located?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} located in the same city?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In what city is George Washington University Hospital located?",
-      "In what city is MedStar Washington Hospital Center located?"
-    ],
-    "model_hops": [
-      "Where is George Washington University Hospital located?",
-      "Where is MedStar Washington Hospital Center located?",
-      "Are {answer_1} and {answer_2} located in the same city?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a74fbe55542996c70cfae63",
     "question": "Is Children's National Medical Center or MedStar Washington Hospital Center the largest private hospital in Washington, D.C.?",
     "gold_dsl": "answer_1: str = qa_model(\"How many beds does Children's National Medical Center have?\")\nanswer_2: str = qa_model(\"How many beds does MedStar Washington Hospital Center have?\")\nanswer_3: str = qa_model(\"Which is the largest private hospital in Washington, D.C. between Children's National Medical Center with {answer_1} beds and MedStar Washington Hospital Center with {answer_2} beds?\", answer_1=answer_1, answer_2=answer_2)",
@@ -505,32 +364,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a75e7215542992db947370a",
-    "question": "Which American singer-songwriter known as \"the Caruso of Rock\", recorded on the Monument Records label and had hits such as \"Pretty One,\" and \"Uptown\"?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which singer on the Monument Records label was known as 'the Caruso of Rock'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which American singer-songwriter is known as 'the Caruso of Rock'?\") answer_2: str = qa_model(\"Did {answer_1} record on the Monument Records label?\" , answer_1=answer_1) answer_3: str = qa_model(\"Did {answer_1} have a hit song called 'Pretty One'?\" , answer_1=answer_1) answer_4: str = qa_model(\"Did {answer_1} have a hit song called 'Uptown'?\" , answer_1=answer_1) answer_5: str = qa_model(\"{answer_1} recorded on the Monument Records label and had hits such as 'Pretty One , ' and 'Uptown'. Who is {answer_1}?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "Which singer on the Monument Records label was known as 'the Caruso of Rock'?"
-    ],
-    "model_hops": [
-      "Which American singer-songwriter is known as 'the Caruso of Rock'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a76059155429976ec32bce6",
     "question": "What shopping mall is the largest in south Texas, Malle del Norte or La Plaza Mall?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the size of Mall del Norte?\")\nanswer_2: str = qa_model(\"What is the size of La Plaza Mall?\")\nanswer_3: str = qa_model(\"Which is larger, Mall del Norte at {answer_1} or La Plaza Mall at {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
@@ -560,33 +393,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a760a5f554299109176e629",
-    "question": "What American country music singer-songwriter, born in May of 1942, sang a duet with her ex-husband the same year that he released the song \"The Battle?\"",
-    "gold_dsl": "answer_1: str = qa_model(\"Which singer released the song 'The Battle'?\")\nanswer_2: str = qa_model(\"In what year was the song 'The Battle' by {answer_1} released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What American country music singer-songwriter, born in May of",
-    "model_dsl": "answer_1: str = qa_model(\"Who is an American country music singer-songwriter born in May 1942?\") answer_2: str = qa_model(\"Who was the husband of {answer_1}?\") , answer_1=answer_1 answer_3: str = qa_model(\"Did {answer_1} sing a duet with {answer_2} in the same year that {answer_2} released the song 'The Battle'?\") , answer_1=answer_1 , answer_2=answer_2 answer_4: str = qa_model(\"If yes , what is the name of {answer_1}?\") , answer_1=answer_1 , answer_2=answer_2",
-    "gold_hops": [
-      "Which singer released the song 'The Battle'?",
-      "In what year was the song 'The Battle' by {answer_1} released?"
-    ],
-    "model_hops": [
-      "Who is an American country music singer-songwriter born in May 1942?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a760f6855429976ec32bcf9",
     "question": "What retailer is the second-largest in the United States and has a commercial featuring the American artist who was 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?",
     "gold_dsl": "answer_1: str = qa_model(\"Who was the 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?\")\nanswer_2: str = qa_model(\"Which retailer, the second-largest in the United States, has a commercial featuring {answer_1}?\", answer_1=answer_1)",
@@ -614,115 +420,6 @@
     "recall": 0.5,
     "f1": 0.4,
     "equivalent_final": 0
-  },
-  {
-    "id": "5a769ac95542993569682c4f",
-    "question": "Who was born first, Odysseas Elytis or Cornel West?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was Odysseas Elytis born?\")\nanswer_2: str = qa_model(\"When was Cornel West born?\")\nanswer_3: str = qa_model(\"Who was born first, Odysseas Elytis (born {answer_1}) or Cornel West (born {answer_2})?\", answer_1",
-    "model_dsl": "answer_1: str = qa_model(\"When was Odysseas Elytis born?\")\nanswer_2: str = qa_model(\"When was Cornel West born?\")\nanswer_3: str = qa_model(\"Was {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was Odysseas Elytis born?",
-      "When was Cornel West born?",
-      "Who was born first, Odysseas Elytis (born {answer_1}) or Cornel West (born {answer_2})?"
-    ],
-    "model_hops": [
-      "When was Odysseas Elytis born?",
-      "When was Cornel West born?",
-      "Was {answer_1} earlier than {answer_2}?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 3,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a76a401554299373536012b",
-    "question": "New Faces of 1952 is a musical revue with songs and comedy skits, it helped jump start the career of which young performer, and American actress?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who was the young performer and American actress featured in the musical revue 'New Faces of 1952'?\")",
-    "gold_hops": [
-      "Which young performer and American actress's career was jump-started by the musical revue 'New Faces of 1952'?"
-    ],
-    "model_hops": [
-      "Who was the young performer and American actress featured in the musical revue 'New Faces of 1952'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a76b649554299373536017f",
-    "question": "Donington School F.C. was an English football club, based in which large village and civil parish in the South Holland district of Lincolnshire, England?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which village and civil parish was Donington School F.C. based?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Where was Donington School F.C. based?\")\nanswer_2: str = qa_model(\"In which large village and civil parish in the South Holland district of Lincolnshire, England is {answer_1} located?\", answer_1=answer_1)",
-    "gold_hops": [
-      "In which village and civil parish was Donington School F.C. based?"
-    ],
-    "model_hops": [
-      "Where was Donington School F.C. based?",
-      "In which large village and civil parish in the South Holland district of Lincolnshire, England is {answer_1} located?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a76c0d3554299373536019f",
-    "question": "The Time: Night, is a novella by which Russian writer, novelist and playwright?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the author of the novella 'The Time: Night'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the author of the novella 'The Time: Night'?\")",
-    "gold_hops": [
-      "Who is the author of the novella 'The Time: Night'?"
-    ],
-    "model_hops": [
-      "Who is the author of the novella 'The Time: Night'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
   },
   {
     "id": "5a7722d655429966f1a36c99",
@@ -809,32 +506,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a77a0205542995d83181225",
-    "question": "Throne of Glass is a young adult high fantasy novel series, by which bestselling American fantasy author?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the author of the 'Throne of Glass' series?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the bestselling American fantasy author of the 'Throne of Glass' series?\")",
-    "gold_hops": [
-      "Who is the author of the 'Throne of Glass' series?"
-    ],
-    "model_hops": [
-      "Who is the bestselling American fantasy author of the 'Throne of Glass' series?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a77bd595542995d83181291",
     "question": "Between two tennis players Kim Clijsters and Mary Pierce, who is older?",
     "gold_dsl": "answer_1: str = qa_model(\"When was Kim Clijsters born?\")\nanswer_2: str = qa_model(\"When was Mary Pierce born?\")\nanswer_3: str = qa_model(\"Who is older, a person born on {answer_1} or a person born on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
@@ -893,34 +564,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a78ec67554299148911f9a1",
-    "question": "Which of the following is best known for publicly championing a terminal patient's right to die via physician-assisted suicide: Christy Canyon or Jack Kevorkian?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is Christy Canyon known for?\")\nanswer_2: str = qa_model(\"What is Jack Kevorkian known for?\")\nanswer_3: str = qa_model(\"Between Christy Canyon and Jack Kevorkian, who is best known for publicly championing a terminal patient's right to die via physician-assisted suicide?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Christy Canyon?\") answer_2: str = qa_model(\"Who is Jack Kevorkian?\") answer_3: str = qa_model(\"Which of {answer_1} or {answer_2} is best known for publicly championing a terminally ill patient's right to die via physician-assisted suicide?\" , answer_1=answer_1 , answer_2=answer_2)",
-    "gold_hops": [
-      "What is Christy Canyon known for?",
-      "What is Jack Kevorkian known for?",
-      "Between Christy Canyon and Jack Kevorkian, who is best known for publicly championing a terminal patient's right to die via physician-assisted suicide?"
-    ],
-    "model_hops": [
-      "Who is Christy Canyon?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 1,
-    "hop_ratio": 0.3333333333333333,
-    "hop_diff": -2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.3333333333333333,
-    "f1": 0.5,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a7906f55542990784727792",
     "question": "When was Fannie Lee Chaney's son born?",
     "gold_dsl": "answer_1: str = qa_model(\"Who is the son of Fannie Lee Chaney?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
@@ -947,33 +590,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5a79c7f95542994bb9457099",
-    "question": "Which British company whose majority of its business interests are in Asia was related to the London Based Trading house Matheson & Company?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which company was the London Based Trading house Matheson & Company the London agent for?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which British company has its majority of business interests in Asia?\")\nanswer_2: str = qa_model(\"Is {answer_1} related to the London-based trading house Matheson & Company?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which company was the London Based Trading house Matheson & Company the London agent for?"
-    ],
-    "model_hops": [
-      "Which British company has its majority of business interests in Asia?",
-      "Is {answer_1} related to the London-based trading house Matheson & Company?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
   },
   {
     "id": "5a79cc3c5542994bb94570b6",
@@ -1004,95 +620,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a79f2185542996a35c1703d",
-    "question": "Who was born first George Marshall or Allan Dwan ?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was George Marshall born?\")\nanswer_2: str = qa_model(\"When was Allan Dwan born?\")\nanswer_3: str = qa_model(\"Who was born first: George Marshall (born {answer_1}) or Allan Dwan (born {answer_2})?\", answer_1=",
-    "model_dsl": "answer_1: str = qa_model(\"When was George Marshall born?\")  \nanswer_2: str = qa_model(\"When was Allan Dwan born?\")  \nanswer_3: str = qa_model(\"Was {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was George Marshall born?",
-      "When was Allan Dwan born?",
-      "Who was born first: George Marshall (born {answer_1}) or Allan Dwan (born {answer_2})?"
-    ],
-    "model_hops": [
-      "When was George Marshall born?",
-      "When was Allan Dwan born?",
-      "Was {answer_1} earlier than {answer_2}?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 0.6666666666666666,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a7a02235542996c55b2dcd3",
-    "question": "Who was born first, Pablo Trapero or Aleksander Ford?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was Pablo Trapero born?\")\nanswer_2: str = qa_model(\"When was Aleksander Ford born?\")\nanswer_3: str = qa_model(\"Who was born first, the person born on {answer_1} or the person born on {answer_2}?\", answer_1=answer_1, answer_2",
-    "model_dsl": "answer_1: str = qa_model(\"When was Pablo Trapero born?\")\nanswer_2: str = qa_model(\"When was Aleksander Ford born?\")\nanswer_3: str = qa_model(\"Was {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was Pablo Trapero born?",
-      "When was Aleksander Ford born?",
-      "Who was born first, the person born on {answer_1} or the person born on {answer_2}?"
-    ],
-    "model_hops": [
-      "When was Pablo Trapero born?",
-      "When was Aleksander Ford born?",
-      "Was {answer_1} earlier than {answer_2}?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 3
-    },
-    "matches": 3,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a7a06935542990198eaf050",
-    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women magazine started?\")\nanswer_3: str = qa_model(\"Which magazine was started first: Arthur's Magazine, which started in {answer_1}, or First for Women, which started in {answer_2",
-    "model_dsl": "answer_1: str = qa_model(\"When was Arthur's Magazine started?\")\nanswer_2: str = qa_model(\"When was First for Women started?\")\nanswer_3: str = qa_model(\"Which magazine has an earlier start date: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was Arthur's Magazine started?",
-      "When was First for Women magazine started?"
-    ],
-    "model_hops": [
-      "When was Arthur's Magazine started?",
-      "When was First for Women started?",
-      "Which magazine has an earlier start date: {answer_1} or {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a7a0a965542996c55b2dce7",
     "question": "The Southern Railway runs from Vienna to Graz and the border with Slovenia at Spielfeld via the first mountain railway built in Europe to use what kind of track?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the first mountain railway built in Europe?\")\nanswer_2: str = qa_model(\"What kind of track was the {answer_1} the first to use?\", answer_1=answer_1)",
@@ -1120,32 +647,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a7a0d455542990783324e13",
-    "question": "When a Man Falls in Love, is a 2013 South Korean television series, starring Song Seung-heon, Shin Se-kyung, Chae Jung-an, and which South Korean actor, born on ? ",
-    "gold_dsl": "answer_1: str = qa_model(\"Who starred in the 2013 South Korean television series 'When a Man Falls in Love' besides Song Seung-heon, Shin Se-kyung, and Chae Jung-an?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the fourth主演 of the 2013 South Korean TV series 'When a Man Falls in Love'?\") answer_2: str = qa_model(\"When was {answer_1} born?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "Who starred in the 2013 South Korean television series 'When a Man Falls in Love' besides Song Seung-heon, Shin Se-kyung, and Chae Jung-an?"
-    ],
-    "model_hops": [
-      "Who is the fourth主演 of the 2013 South Korean TV series 'When a Man Falls in Love'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a7a0d665542990783324e14",
     "question": "Who was born first, Joe Manganiello or Kirk Kerkorian?",
     "gold_dsl": "answer_1: str = qa_model(\"When was Joe Manganiello born?\")\nanswer_2: str = qa_model(\"When was Kirk Kerkorian born?\")\nanswer_3: str = qa_model(\"Who was born first, Joe Manganiello (born {answer_1}) or Kirk Kerkorian (born {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
@@ -1158,36 +659,6 @@
     "model_hops": [
       "When was Joe Manganiello born?",
       "When was Kirk Kerkorian born?",
-      "Was {answer_1} earlier than {answer_2}?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 0.6666666666666666,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a7a52745542996c55b2dd4f",
-    "question": "Who was born first, Francis Nethersole or Elizabeth Stuart?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was Francis Nethersole born?\")\nanswer_2: str = qa_model(\"When was Elizabeth Stuart born?\")\nanswer_3: str = qa_model(\"Who was born first: Francis Nethersole (born {answer_1}) or Elizabeth Stuart (born {answer_2})?\", answer_1=answer",
-    "model_dsl": "answer_1: str = qa_model(\"When was Francis Nethersole born?\")\nanswer_2: str = qa_model(\"When was Elizabeth Stuart born?\")\nanswer_3: str = qa_model(\"Was {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was Francis Nethersole born?",
-      "When was Elizabeth Stuart born?",
-      "Who was born first: Francis Nethersole (born {answer_1}) or Elizabeth Stuart (born {answer_2})?"
-    ],
-    "model_hops": [
-      "When was Francis Nethersole born?",
-      "When was Elizabeth Stuart born?",
       "Was {answer_1} earlier than {answer_2}?"
     ],
     "gold_hop_count": 3,
@@ -1462,35 +933,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a7cbd7c554299452d57b9e6",
-    "question": "Who was born first Neil LaBute or H. Bruce Humberstone?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was Neil LaBute born?\")\nanswer_2: str = qa_model(\"When was H. Bruce Humberstone born?\")\nanswer_3: str = qa_model(\"Who was born first: Neil LaBute, who was born on {answer_1}, or H. Bruce Humberstone, who was born on {answer_",
-    "model_dsl": "answer_1: str = qa_model(\"When was Neil LaBute born?\")\nanswer_2: str = qa_model(\"When was H. Bruce Humberstone born?\")\nanswer_3: str = qa_model(\"Was {answer_1} earlier than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was Neil LaBute born?",
-      "When was H. Bruce Humberstone born?"
-    ],
-    "model_hops": [
-      "When was Neil LaBute born?",
-      "When was H. Bruce Humberstone born?",
-      "Was {answer_1} earlier than {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a7ccec9554299452d57ba72",
     "question": "What video game published by Sierra Entertainment includes an antagonist figure who's mystery is the core of the series? ",
     "gold_dsl": "answer_1: str = qa_model(\"Which antagonist figure's mystery is the core of a video game series published by Sierra Entertainment?\")\nanswer_2: str = qa_model(\"What video game published by Sierra Entertainment features the antagonist {answer_1}?\", answer_1=answer_1)",
@@ -1547,32 +989,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a7d15e35542995ed0d165dd",
-    "question": "Michael Ralph DeVito (born June 10, 1984) is a former American football defensive end, he  the National Football League (NFL), DeVito attended high school at Nauset Regional High School an NEASC accredited high school located in North Eastham, in which state?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which state is North Eastham located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which state is North Eastham located in?\")",
-    "gold_hops": [
-      "In which state is North Eastham located?"
-    ],
-    "model_hops": [
-      "Which state is North Eastham located in?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a7d231555429909bec76986",
     "question": "La Barredora was a gang that declared war on the leader of the cartel based where?",
     "gold_dsl": "answer_1: str = qa_model(\"Which cartel leader did the gang La Barredora declare war on?\")\nanswer_2: str = qa_model(\"Where was the cartel led by {answer_1} based?\", answer_1=answer_1)",
@@ -1599,35 +1015,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5a7d24f1554299452d57bb21",
-    "question": "What country of origin does Nick Kroll and Get Him to the Greek have in common?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the country of origin of Nick Kroll?\")\nanswer_2: str = qa_model(\"What is the country of origin of the movie 'Get Him to the Greek'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the country of origin for Nick Kroll?\")\nanswer_2: str = qa_model(\"What is the country of origin for the movie 'Get Him to the Greek'?\")\nanswer_3: str = qa_model(\"What is the common country between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the country of origin of Nick Kroll?",
-      "What is the country of origin of the movie 'Get Him to the Greek'?"
-    ],
-    "model_hops": [
-      "What is the country of origin for Nick Kroll?",
-      "What is the country of origin for the movie 'Get Him to the Greek'?",
-      "What is the common country between {answer_1} and {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
   },
   {
     "id": "5a7d90195542991319bc93cf",
@@ -1776,33 +1163,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a7f165b55429934daa2fccd",
-    "question": "The Nike Mercurial Vapor is a football shoe worn by which Colombian striker?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which Colombian striker wears the Nike Mercurial Vapor football shoe?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the Colombian striker known for wearing the Nike Mercurial Vapor?\")\nanswer_2: str = qa_model(\"Which football shoe is the Nike Mercurial Vapor associated with?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which Colombian striker wears the Nike Mercurial Vapor football shoe?"
-    ],
-    "model_hops": [
-      "Who is the Colombian striker known for wearing the Nike Mercurial Vapor?",
-      "Which football shoe is the Nike Mercurial Vapor associated with?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a7f8a535542994857a76778",
     "question": "The Pineground Bridge formerly carried Depot Road over the Suncook River into a town with a population of what?",
     "gold_dsl": "answer_1: str = qa_model(\"Into which town did the Pineground Bridge carry Depot Road?\")\nanswer_2: str = qa_model(\"What is the population of {answer_1}?\", answer_1=answer_1)",
@@ -1946,62 +1306,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a80d30655429938b61421fe",
-    "question": "Are Manhattan West and Singer Building both projects in New York?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which city is Manhattan West located?\")\nanswer_2: str = qa_model(\"In which city is the Singer Building located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Manhattan West a project in New York?\") answer_2: str = qa_model(\"Is Singer Building a project in New York?\") answer_3: str = qa_model(\"Are {answer_1} and {answer_2} both true?\" , answer_1=answer_1 , answer_2=answer_2)",
-    "gold_hops": [
-      "In which city is Manhattan West located?",
-      "In which city is the Singer Building located?"
-    ],
-    "model_hops": [
-      "Is Manhattan West a project in New York?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a81102b554299260e20a22a",
-    "question": "Jane's Addiction and Weeping Willows, play which genre of music?",
-    "gold_dsl": "answer_1: str = qa_model(\"What genre of music does Jane's Addiction play?\")\nanswer_2: str = qa_model(\"What genre of music do the Weeping Willows play?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What genre of music does the band Jane's Addiction play?\")\nanswer_2: str = qa_model(\"What genre of music does the band Weeping Willows play?\")\nanswer_3: str = qa_model(\"What genre of music do both {answer_1} and {answer_2} play?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What genre of music does Jane's Addiction play?",
-      "What genre of music do the Weeping Willows play?"
-    ],
-    "model_hops": [
-      "What genre of music does the band Jane's Addiction play?",
-      "What genre of music does the band Weeping Willows play?",
-      "What genre of music do both {answer_1} and {answer_2} play?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a817221554299260e20a28d",
     "question": "British band The Wanted's third album includes a song with a title about which Barbadian superstar?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the third album by the band The Wanted?\")\nanswer_2: str = qa_model(\"Which Barbadian superstar is a song on the album '{answer_1}' named after?\", answer_1=answer_1)",
@@ -2081,63 +1385,6 @@
     "recall": 0.5,
     "f1": 0.6666666666666666,
     "equivalent_final": 1
-  },
-  {
-    "id": "5a81ff1d554299676cceb1c3",
-    "question": "Who was inducted into the Rock and Roll Hall of Fame, David Lee Roth or Cia Berg?",
-    "gold_dsl": "answer_1: str = qa_model(\"Was David Lee Roth inducted into the Rock and Roll Hall of Fame?\")\nanswer_2: str = qa_model(\"Was Cia Berg inducted into the Rock and Roll Hall of Fame?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Was David Lee Roth inducted into the Rock and Roll Hall of Fame?\")\nanswer_2: str = qa_model(\"Was Cia Berg inducted into the Rock and Roll Hall of Fame?\")\nanswer_3: str = qa_model(\"Who was inducted into the Rock and Roll Hall of Fame between David Lee Roth and Cia Berg?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "Was David Lee Roth inducted into the Rock and Roll Hall of Fame?",
-      "Was Cia Berg inducted into the Rock and Roll Hall of Fame?"
-    ],
-    "model_hops": [
-      "Was David Lee Roth inducted into the Rock and Roll Hall of Fame?",
-      "Was Cia Berg inducted into the Rock and Roll Hall of Fame?",
-      "Who was inducted into the Rock and Roll Hall of Fame between David Lee Roth and Cia Berg?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a82099e55429926c1cdadf9",
-    "question": "Gelatine was an airship piloted on September 19, 1905 by a pioneer American aviator and what?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which pioneer American aviator piloted the airship Gelatine on September 19, 1905?\")\nanswer_2: str = qa_model(\"Who or what accompanied {answer_1} on the September 19, 1905 flight of the airship Gelatine?\", answer_1=answer_",
-    "model_dsl": "answer_1: str = qa_model(\"Who was the pioneer American aviator who piloted an airship on September 19, 1905?\")\nanswer_2: str = qa_model(\"What was the full name of the person mentioned in {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which pioneer American aviator piloted the airship Gelatine on September 19, 1905?",
-      "Who or what accompanied {answer_1} on the September 19, 1905 flight of the airship Gelatine?"
-    ],
-    "model_hops": [
-      "Who was the pioneer American aviator who piloted an airship on September 19, 1905?",
-      "What was the full name of the person mentioned in {answer_1}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "5a82171f5542990a1d231f4a",
@@ -2252,35 +1499,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a83088a55429966c78a6afc",
-    "question": "Were both Joseph Roth and Cid Corman authors?",
-    "gold_dsl": "answer_1: str = qa_model(\"What was the occupation of Joseph Roth?\")\nanswer_2: str = qa_model(\"What was the occupation of Cid Corman?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Was Joseph Roth an author?\")\nanswer_2: str = qa_model(\"Was Cid Corman an author?\")\nanswer_3: str = qa_model(\"Were both {answer_1} and {answer_2} true?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What was the occupation of Joseph Roth?",
-      "What was the occupation of Cid Corman?"
-    ],
-    "model_hops": [
-      "Was Joseph Roth an author?",
-      "Was Cid Corman an author?",
-      "Were both {answer_1} and {answer_2} true?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a83168855429966c78a6b2e",
     "question": "Dua Lipa, an English singer, songwriter and model, the album spawned the number-one single \"New Rules\" is a song by English singer Dua Lipa from her eponymous debut studio album, released in what year?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the name of Dua Lipa's debut studio album?\")\nanswer_2: str = qa_model(\"In what year was the album {answer_1} released?\", answer_1=answer_1)",
@@ -2305,34 +1523,6 @@
     "precision": 1.0,
     "recall": 0.5,
     "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a832c3455429954d2e2ec41",
-    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
-    "gold_dsl": "answer_1: str = qa_model(\"Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who was once considered the best kickboxer in the world?\")  \nanswer_2: str = qa_model(\"Has {answer_1} been involved in any controversies related to unsportsmanlike conduct or crimes of violence?\", answer_1=answer_1)  \nanswer_3: str = qa_model(\"Who is known for being the best kickboxer in the world but also for controversies involving unsportsmanlike conduct and violent crimes?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which kickboxer, once considered the best in the world, has been involved in controversies for unsportsmanlike conduct and crimes of violence?"
-    ],
-    "model_hops": [
-      "Who was once considered the best kickboxer in the world?",
-      "Has {answer_1} been involved in any controversies related to unsportsmanlike conduct or crimes of violence?",
-      "Who is known for being the best kickboxer in the world but also for controversies involving unsportsmanlike conduct and violent crimes?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 3,
-    "hop_ratio": 3.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.3333333333333333,
-    "recall": 1.0,
-    "f1": 0.5,
     "equivalent_final": 1
   },
   {
@@ -2645,61 +1835,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a887540554299206df2b27c",
-    "question": "Which tennis player has received a higher World singles ranking, Xavier Malisse or Virginia Wade?",
-    "gold_dsl": "answer_1: str = qa_model(\"What was the highest world singles ranking achieved by Xavier Malisse?\")\nanswer_2: str = qa_model(\"What was the highest world singles ranking achieved by Virginia Wade?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is Xavier Malisse's highest World singles ranking?\")\nanswer_2: str = qa_model(\"What is Virginia Wade's highest World singles ranking?\")\nanswer_3: str = qa_model(\"Has {answer_1} been higher than {answer_2}?\",\n                         answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What was the highest world singles ranking achieved by Xavier Malisse?",
-      "What was the highest world singles ranking achieved by Virginia Wade?"
-    ],
-    "model_hops": [
-      "What is Xavier Malisse's highest World singles ranking?",
-      "What is Virginia Wade's highest World singles ranking?",
-      "Has {answer_1} been higher than {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a88dbe95542993b751ca88f",
-    "question": "What is the name of the architect who designed the Lincoln Memorial dedicated in 1922?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the architect of the Lincoln Memorial dedicated in 1922?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who designed the Lincoln Memorial dedicated in 1922?\")",
-    "gold_hops": [
-      "Who was the architect of the Lincoln Memorial dedicated in 1922?"
-    ],
-    "model_hops": [
-      "Who designed the Lincoln Memorial dedicated in 1922?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a89372855429951533612e6",
     "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
     "gold_dsl": "answer_1: str = qa_model(\"At which track was the 2013 Liqui Moly Bathurst 12 Hour staged?\")\nanswer_2: str = qa_model(\"What is the length of the {answer_1} track?\", answer_1=answer_1)",
@@ -2750,32 +1885,6 @@
       "matches": 2
     },
     "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a8a2ebc5542996c9b8d5e33",
-    "question": "The Royal Commission into Drug Trafficking (1977–1979) or Woodward Royal Commission was a royal commission initiated by the New South Wales Government to investigate drug trafficking in New South Wales, Australia, especially links between the New South Wales Police and Mafia, The Honoured Society, is a Calabrian 'Ndrangheta criminal confederation, started in Melbourne and currently active in all of which country?  ",
-    "gold_dsl": "answer_1: str = qa_model(\"In which country is The Honoured Society currently active?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which country is the Honoured Society , a Calabrian 'Ndrangheta criminal confederation , currently active in all of?\") answer_2: str = qa_model(\"The Royal Commission into Drug Trafficking (1977–1979) or Woodward Royal Commission was a royal commission initiated by the New South Wales Government to investigate drug trafficking in New South Wales , Australia , especially links between the New South Wales Police and Mafia , The Honoured Society , a Calabrian 'Ndrangheta criminal confederation , started in Melbourne and currently active in all of {answer_1}?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "In which country is The Honoured Society currently active?"
-    ],
-    "model_hops": [
-      "Which country is the Honoured Society , a Calabrian 'Ndrangheta criminal confederation , currently active in all of?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
@@ -2838,35 +1947,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a8a45f05542996c9b8d5e89",
-    "question": " \"Let Me Out\" is a song released as the fifth single from what band's fifth studio album \"Humanz\" which was recorded in London, Paris, New York City, Chicago, and Jamaica ?",
-    "gold_dsl": "answer_1: str = qa_model(\"What band released the album 'Humanz'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which band released the song 'Let Me Out' as their fifth single?\")\nanswer_2: str = qa_model(\"Which band's fifth studio album is titled 'Humanz'?\")\nanswer_3: str = qa_model(\"In which cities was the band's fifth studio album 'Humanz' recorded?\")\nanswer_4: str = qa_model(\"Which band's fifth studio album 'Humanz' was recorded in London, Paris, New York City, Chicago, and Jamaica?\")",
-    "gold_hops": [
-      "What band released the album 'Humanz'?"
-    ],
-    "model_hops": [
-      "Which band released the song 'Let Me Out' as their fifth single?",
-      "Which band's fifth studio album is titled 'Humanz'?",
-      "In which cities was the band's fifth studio album 'Humanz' recorded?",
-      "Which band's fifth studio album 'Humanz' was recorded in London, Paris, New York City, Chicago, and Jamaica?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 4,
-    "hop_ratio": 4.0,
-    "hop_diff": 3,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.25,
-    "recall": 1.0,
-    "f1": 0.4,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a8a698255429930ff3c0dcf",
     "question": "In what year was the company that co-developed and distributed the BlackBerry DTEK60 founded?",
     "gold_dsl": "answer_1: str = qa_model(\"Which company co-developed and distributed the BlackBerry DTEK60?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} founded?\", answer_1=answer_1)",
@@ -2892,88 +1972,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a8add645542992d82986fb5",
-    "question": "Were Up and The Watercolor released in the same year?",
-    "gold_dsl": "answer_1: str = qa_model(\"In what year was the movie Up released?\")\nanswer_2: str = qa_model(\"In what year was the movie The Watercolor released?\")",
-    "model_dsl": "answer_1: str = qa_model(\"In what year was the album 'Up' by Fleetwood Mac released?\")\nanswer_2: str = qa_model(\"In what year was the song 'The Watercolor' released?\")\nanswer_3: str = qa_model(\"Were {answer_1} and {answer_2} released in the same year?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In what year was the movie Up released?",
-      "In what year was the movie The Watercolor released?"
-    ],
-    "model_hops": [
-      "In what year was the album 'Up' by Fleetwood Mac released?",
-      "In what year was the song 'The Watercolor' released?",
-      "Were {answer_1} and {answer_2} released in the same year?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a8ae49155429951533613a3",
-    "question": "In what show did Cynthia Nixon receive the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series and a Screen Actors Guild Award for her performance?",
-    "gold_dsl": "answer_1: str = qa_model(\"For which show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?\")",
-    "model_dsl": "answer_1: str = qa_model(\"For which TV show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?\") answer_2: str = qa_model(\"Did Cynthia Nixon also win a Screen Actors Guild Award for her performance in {answer_1}?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "For which show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?"
-    ],
-    "model_hops": [
-      "For which TV show did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a8afba155429949d91db458",
-    "question": "Abraham Weinberg was a suspect in the killing of which Irish-American hitman?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was Abraham Weinberg a suspect in the killing of?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who was Abraham Weinberg suspected of killing?\")\nanswer_2: str = qa_model(\"Was {answer_1} an Irish-American hitman?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who was Abraham Weinberg a suspect in the killing of?"
-    ],
-    "model_hops": [
-      "Who was Abraham Weinberg suspected of killing?",
-      "Was {answer_1} an Irish-American hitman?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
     "equivalent_final": 0
   },
   {
@@ -3005,64 +2003,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a8b1fc955429971feec4643",
-    "question": "From what country are both Maurice Newman and Macquarie University? ",
-    "gold_dsl": "answer_1: str = qa_model(\"What country is Maurice Newman from?\")\nanswer_2: str = qa_model(\"In what country is Macquarie University located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"From what country is Maurice Newman from?\")\nanswer_2: str = qa_model(\"From what country is Macquarie University located?\")\nanswer_3: str = qa_model(\"What is the common country between {answer_1} and {answer_2}?\",\n                         answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What country is Maurice Newman from?",
-      "In what country is Macquarie University located?"
-    ],
-    "model_hops": [
-      "From what country is Maurice Newman from?",
-      "From what country is Macquarie University located?",
-      "What is the common country between {answer_1} and {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a8b63755542997f31a41cfe",
-    "question": "750 7th Avenue and 101 Park Avenue, are located in which city?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which city is 750 7th Avenue located?\")\nanswer_2: str = qa_model(\"In which city is 101 Park Avenue located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"In which city is 750 7th Avenue located?\")\nanswer_2: str = qa_model(\"In which city is 101 Park Avenue located?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} the same city?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In which city is 750 7th Avenue located?",
-      "In which city is 101 Park Avenue located?"
-    ],
-    "model_hops": [
-      "In which city is 750 7th Avenue located?",
-      "In which city is 101 Park Avenue located?",
-      "Are {answer_1} and {answer_2} the same city?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a8ba62d554299240d9c205c",
     "question": "Lendley C. Black is Chancellor of a university offering how many majors?",
     "gold_dsl": "answer_1: str = qa_model(\"Which university is Lendley C. Black the Chancellor of?\")\nanswer_2: str = qa_model(\"How many majors does {answer_1} offer?\", answer_1=answer_1)",
@@ -3088,62 +2028,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a8ce5c7554299441c6b9f64",
-    "question": "Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the documentary 'Adam Clayton Powell' about?\")\nanswer_2: str = qa_model(\"What is the documentary 'The Saimaa Gesture' about?\")\nanswer_3: str = qa_model(\"Which documentary is about Finnish rock groups: 'Adam Clayton Powell' which is about {answer_1}, or 'The Saim",
-    "model_dsl": "answer_1: str = qa_model(\"Is 'Adam Clayton Powell' a documentary about Finnish rock groups?\") answer_2: str = qa_model(\"Is 'The Saimaa Gesture' a documentary about Finnish rock groups?\") answer_3: str = qa_model(\"Which of 'Adam Clayton Powell' or 'The Saimaa Gesture' is a documentary about Finnish rock groups?\" , answer_1=answer_1 , answer_2=answer_2)",
-    "gold_hops": [
-      "What is the documentary 'Adam Clayton Powell' about?",
-      "What is the documentary 'The Saimaa Gesture' about?"
-    ],
-    "model_hops": [
-      "Is 'Adam Clayton Powell' a documentary about Finnish rock groups?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a8d209555429941ae14df84",
-    "question": "Who is the former professional tennis player from Italy, Chris Evert or Mara Santangelo?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the nationality of Mara Santangelo?\")\nanswer_2: str = qa_model(\"What is the nationality of Chris Evert?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Chris Evert from Italy?\")\nanswer_2: str = qa_model(\"Is Mara Santangelo from Italy?\")\nanswer_3: str = qa_model(\"Who is the former professional tennis player from Italy between Chris Evert and Mara Santangelo?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the nationality of Mara Santangelo?",
-      "What is the nationality of Chris Evert?"
-    ],
-    "model_hops": [
-      "Is Chris Evert from Italy?",
-      "Is Mara Santangelo from Italy?",
-      "Who is the former professional tennis player from Italy between Chris Evert and Mara Santangelo?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
     "equivalent_final": 1
   },
   {
@@ -3175,33 +2059,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a8d7341554299441c6b9fe5",
-    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who did Matt Groening name the Simpsons character Milhouse after?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who did Matt Groening name the 'Milhouse' character after?\")\nanswer_2: str = qa_model(\"What is the full name of the person {answer_1} refers to?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who did Matt Groening name the Simpsons character Milhouse after?"
-    ],
-    "model_hops": [
-      "Who did Matt Groening name the 'Milhouse' character after?",
-      "What is the full name of the person {answer_1} refers to?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a8dfbeb5542995085b3736e",
     "question": "Who performed the lead single on the album Friends in Low Places, No Fences, that reached #1 on Billboard?",
     "gold_dsl": "answer_1: str = qa_model(\"What was the lead single from the album 'No Fences' that reached #1 on Billboard?\")\nanswer_2: str = qa_model(\"Who performed the song {answer_1}?\", answer_1=answer_1)",
@@ -3226,35 +2083,6 @@
     "precision": 0.5,
     "recall": 1.0,
     "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5a8e171b554299068b959e5a",
-    "question": "Pearl Lowe and Alison Goldfrapp, is of which nationality?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the nationality of Pearl Lowe?\")\nanswer_2: str = qa_model(\"What is the nationality of Alison Goldfrapp?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the nationality of Pearl Lowe?\")\nanswer_2: str = qa_model(\"What is the nationality of Alison Goldfrapp?\")\nanswer_3: str = qa_model(\"Is {answer_1} the same as {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the nationality of Pearl Lowe?",
-      "What is the nationality of Alison Goldfrapp?"
-    ],
-    "model_hops": [
-      "What is the nationality of Pearl Lowe?",
-      "What is the nationality of Alison Goldfrapp?",
-      "Is {answer_1} the same as {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
     "equivalent_final": 0
   },
   {
@@ -3342,62 +2170,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5a8efd3c55429918e830d179",
-    "question": "Are both The New Pornographers and Kings of Leon American rock bands?",
-    "gold_dsl": "answer_1: str = qa_model(\"Is the band The New Pornographers an American rock band?\")\nanswer_2: str = qa_model(\"Is the band Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"Given that the answer to 'Is The New Pornographers an American rock band?' is {answer_1} and the",
-    "model_dsl": "answer_1: str = qa_model(\"Is The New Pornographers an American rock band?\")\nanswer_2: str = qa_model(\"Is Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"Are both {answer_1} and {answer_2} true?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "Is the band The New Pornographers an American rock band?",
-      "Is the band Kings of Leon an American rock band?"
-    ],
-    "model_hops": [
-      "Is The New Pornographers an American rock band?",
-      "Is Kings of Leon an American rock band?",
-      "Are both {answer_1} and {answer_2} true?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5a8f11fd554299458435d544",
-    "question": "Thomas Harris is a novelist who is famous for creating which character?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which character is Thomas Harris famous for creating?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which fictional character is most associated with Thomas Harris?\")\nanswer_2: str = qa_model(\"For which novel is {answer_1} best known?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which character is Thomas Harris famous for creating?"
-    ],
-    "model_hops": [
-      "Which fictional character is most associated with Thomas Harris?",
-      "For which novel is {answer_1} best known?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
   },
   {
     "id": "5a8f20d655429924144829dc",
@@ -3542,35 +2314,6 @@
     "recall": 0.5,
     "f1": 0.5,
     "equivalent_final": 0
-  },
-  {
-    "id": "5a90454855429933b8a204bb",
-    "question": "Are Wenling and Xinzheng both in China?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which country is Wenling located?\")\nanswer_2: str = qa_model(\"In which country is Xinzheng located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Wenling in China?\")\nanswer_2: str = qa_model(\"Is Xinzheng in China?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} both true?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In which country is Wenling located?",
-      "In which country is Xinzheng located?"
-    ],
-    "model_hops": [
-      "Is Wenling in China?",
-      "Is Xinzheng in China?",
-      "Are {answer_1} and {answer_2} both true?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
   },
   {
     "id": "5a904e725542995651fb5118",
@@ -3797,33 +2540,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ab2b89d554299166977406e",
-    "question": " Which species, Cardwellia or Ochagavia, is native to South America?",
-    "gold_dsl": "answer_1: str = qa_model(\"Where is the species Cardwellia native to?\")\nanswer_2: str = qa_model(\"Where is the species Ochagavia native to?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which species, Cardwellia or Ochagavia, is native to South America?\")",
-    "gold_hops": [
-      "Where is the species Cardwellia native to?",
-      "Where is the species Ochagavia native to?"
-    ],
-    "model_hops": [
-      "Which species, Cardwellia or Ochagavia, is native to South America?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ab3020e55429976abd1bc1a",
     "question": "Javier Mora, is a Mexican boxer in the Heavyweight division, he was defeated by Alexander Vladimirovich \"Sasha\" Povetkin, by a 5-round TKO, in which country?",
     "gold_dsl": "answer_1: str = qa_model(\"Where did the fight between Javier Mora and Alexander Povetkin take place?\")\nanswer_2: str = qa_model(\"In which country is {answer_1} located?\", answer_1=answer_1)",
@@ -3910,35 +2626,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ab373d6554299233954ff53",
-    "question": "Is Lysichiton and Ageratum geus in the same family?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the family of Lysichiton?\")\nanswer_2: str = qa_model(\"What is the family of Ageratum?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What family does Lysichiton belong to?\")\nanswer_2: str = qa_model(\"What family does Ageratum belong to?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} the same family?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the family of Lysichiton?",
-      "What is the family of Ageratum?"
-    ],
-    "model_hops": [
-      "What family does Lysichiton belong to?",
-      "What family does Ageratum belong to?",
-      "Are {answer_1} and {answer_2} the same family?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ab381b155429969a97a816b",
     "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
     "gold_dsl": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
@@ -4022,64 +2709,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ab3ed12554299753aec59f3",
-    "question": "El Nuevo Cojo and Golf Magazine are both special interest publications but which one is owned by Time Inc?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who owns El Nuevo Cojo?\")\nanswer_2: str = qa_model(\"Who owns Golf Magazine?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which publication is owned by Time Inc., El Nuevo Cojo or Golf Magazine?\")\nanswer_2: str = qa_model(\"Is El Nuevo Cojo owned by Time Inc.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is Golf Magazine owned by Time Inc.\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who owns El Nuevo Cojo?",
-      "Who owns Golf Magazine?"
-    ],
-    "model_hops": [
-      "Which publication is owned by Time Inc., El Nuevo Cojo or Golf Magazine?",
-      "Is El Nuevo Cojo owned by Time Inc.",
-      "Is Golf Magazine owned by Time Inc."
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab42ebd5542992339550047",
-    "question": "Who hosted both Miss USA 1968 and The Price Is Right?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who hosted Miss USA 1968?\")\nanswer_2: str = qa_model(\"Who hosted The Price Is Right?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who won Miss USA 1968?\")\nanswer_2: str = qa_model(\"Who hosted The Price Is Right?\")\nanswer_3: str = qa_model(\"Did {answer_1} and {answer_2} host together?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "Who hosted Miss USA 1968?",
-      "Who hosted The Price Is Right?"
-    ],
-    "model_hops": [
-      "Who won Miss USA 1968?",
-      "Who hosted The Price Is Right?",
-      "Did {answer_1} and {answer_2} host together?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.3333333333333333,
-    "recall": 0.5,
-    "f1": 0.4,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ab433675542991751b4d6e6",
     "question": "Where does Lance Stephenson of the Indiana Pacers basketball team play his home games?",
     "gold_dsl": "answer_1: str = qa_model(\"What basketball team does Lance Stephenson play for?\")\nanswer_2: str = qa_model(\"Where does the {answer_1} play their home games?\", answer_1=answer_1)",
@@ -4133,34 +2762,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab51d295542996a3a96a01f",
-    "question": "Which musician, Edwyn Collins or Jimmie Ross, played the bass guitar?",
-    "gold_dsl": "answer_1: str = qa_model(\"What instrument did Edwyn Collins play?\")\nanswer_2: str = qa_model(\"What instrument did Jimmie Ross play?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Did Edwyn Collins play the bass guitar?\")\nanswer_2: str = qa_model(\"Did Jimmie Ross play the bass guitar?\")",
-    "gold_hops": [
-      "What instrument did Edwyn Collins play?",
-      "What instrument did Jimmie Ross play?"
-    ],
-    "model_hops": [
-      "Did Edwyn Collins play the bass guitar?",
-      "Did Jimmie Ross play the bass guitar?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
     "equivalent_final": 1
   },
   {
@@ -4221,118 +2822,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ab5768c554299488d4d9995",
-    "question": "The USS LST-510 is a ferry between New London and Orient but what is the population of Orient?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the population of Orient?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Where is Orient located?\")\nanswer_2: str = qa_model(\"What is the population of {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is the population of Orient?"
-    ],
-    "model_hops": [
-      "Where is Orient located?",
-      "What is the population of {answer_1}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ab5a2f85542997d4ad1f197",
-    "question": "What profession does Nicholas Ray and Elia Kazan have in common?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the profession of Nicholas Ray?\")\nanswer_2: str = qa_model(\"What is the profession of Elia Kazan?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What profession did Nicholas Ray have?\")\nanswer_2: str = qa_model(\"What profession did Elia Kazan have?\")\nanswer_3: str = qa_model(\"What profession do {answer_1} and {answer_2} have in common?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the profession of Nicholas Ray?",
-      "What is the profession of Elia Kazan?"
-    ],
-    "model_hops": [
-      "What profession did Nicholas Ray have?",
-      "What profession did Elia Kazan have?",
-      "What profession do {answer_1} and {answer_2} have in common?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab5e4d0554299494045f0a7",
-    "question": "Jinchang and Liling, are located in which country?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which country is Jinchang located?\")\nanswer_2: str = qa_model(\"In which country is Liling located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"In which country is Jinchang located?\")\nanswer_2: str = qa_model(\"In which country is Liling located?\")\nanswer_3: str = qa_model(\"Are Jinchang and Liling located in the same country?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In which country is Jinchang located?",
-      "In which country is Liling located?"
-    ],
-    "model_hops": [
-      "In which country is Jinchang located?",
-      "In which country is Liling located?",
-      "Are Jinchang and Liling located in the same country?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab698885542995eadef002a",
-    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
-    "gold_dsl": "answer_1: str = qa_model(\"Of which state was Catherine Cortez Masto the 32nd Attorney General?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Catherine Cortez Masto?\")\nanswer_2: str = qa_model(\"Where did {answer_1} previously serve as the 32nd Attorney General?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Of which state was Catherine Cortez Masto the 32nd Attorney General?"
-    ],
-    "model_hops": [
-      "Who is Catherine Cortez Masto?",
-      "Where did {answer_1} previously serve as the 32nd Attorney General?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ab6ad2855429953192ad35e",
     "question": "The lead singer and guitarist in the Portland, Oregon rock band consisting of John Gourley, Zach Carothers, Kyle O'Quin, Jason Sechrist and Eric Howk, goes by what alias?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the name of the rock band from Portland, Oregon with members John Gourley, Zach Carothers, Kyle O'Quin, Jason Sechrist and Eric Howk?\")\nanswer_2: str = qa_model(\"Who is the lead singer and guitarist for {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What alias does {answer_2} go by?\", answer_2=answer_2)",
@@ -4390,88 +2879,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ab6ef2f554299710c8d1fc5",
-    "question": "What suburban county on Long Island and the easternmost county in the U.S. state of New York is the location of a village called Lindenhurst?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which county is the village of Lindenhurst, New York located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which suburban county on Long Island is the location of a village called Lindenhurst?\") answer_2: str = qa_model(\"Is {answer_1} the easternmost county in the U.S. state of New York?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "In which county is the village of Lindenhurst, New York located?"
-    ],
-    "model_hops": [
-      "Which suburban county on Long Island is the location of a village called Lindenhurst?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ab70446554299110f219a94",
-    "question": "Roger Avary (born August 23, 1965) is a Canadian film and television producer, screenwriter and director in the American mass media industry, he wrote the screenplay for Beowulf, a 2007 British-American 3D motion capture epic fantasy film, directed by who?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who directed the 2007 film Beowulf?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who directed the 2007 film 'Beowulf'?\")\nanswer_2: str = qa_model(\"Who is the director of the 2007 film 'Beowulf'?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who directed the 2007 film Beowulf?"
-    ],
-    "model_hops": [
-      "Who directed the 2007 film 'Beowulf'?",
-      "Who is the director of the 2007 film 'Beowulf'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab71f385542993667793f41",
-    "question": "What type of vegetation does Fothergilla and Clerodendrum have in common?",
-    "gold_dsl": "answer_1: str = qa_model(\"What type of vegetation is Fothergilla?\")\nanswer_2: str = qa_model(\"What type of vegetation is Clerodendrum?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What type of vegetation does Fotherglla belong to?\")\nanswer_2: str = qa_model(\"What type of vegetation does Clerodendrum belong to?\")\nanswer_3: str = qa_model(\"What is the common vegetation type between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What type of vegetation is Fothergilla?",
-      "What type of vegetation is Clerodendrum?"
-    ],
-    "model_hops": [
-      "What type of vegetation does Fotherglla belong to?",
-      "What type of vegetation does Clerodendrum belong to?",
-      "What is the common vegetation type between {answer_1} and {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ab728e45542992aa3b8c7b4",
     "question": "The Thoen Stone is on display at a museum in what county?",
     "gold_dsl": "answer_1: str = qa_model(\"At which museum is the Thoen Stone on display?\")\nanswer_2: str = qa_model(\"In what county is the {answer_1} located?\", answer_1=answer_1)",
@@ -4497,33 +2904,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab72adb5542993667793f5d",
-    "question": "he Central Harbourfront is a waterfront site it is the result of Central and Wan Chai Reclamation, and it sits to the east of the International Finance Centre (IFC), a skyscraper and an integrated commercial development on the waterfront of the Central District, of which territory?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which territory is the International Finance Centre (IFC) located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What district is the International Finance Centre (IFC) located in?\")\nanswer_2: str = qa_model(\"Of which territory is the Central District part?\", answer_1=answer_1)",
-    "gold_hops": [
-      "In which territory is the International Finance Centre (IFC) located?"
-    ],
-    "model_hops": [
-      "What district is the International Finance Centre (IFC) located in?",
-      "Of which territory is the Central District part?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
     "equivalent_final": 1
   },
   {
@@ -4555,62 +2935,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ab74412554299110f219ae8",
-    "question": "The Canada Memorial in Green Park, London, United Kingdom, commemorates members of the Canadian Forces killed during the First and Second World Wars, the memorial was the result of lobbying and fund raising, much of it in Canada, by the former Canadian media tycoon Conrad Moffat Black, his title is what, of this British former newspaper publisher and author?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the title of Conrad Moffat Black?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Conrad Moffat Black?\")\nanswer_2: str = qa_model(\"What is the title of {answer_1}, a British former newspaper publisher and author?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is the title of Conrad Moffat Black?"
-    ],
-    "model_hops": [
-      "Who is Conrad Moffat Black?",
-      "What is the title of {answer_1}, a British former newspaper publisher and author?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab7aaf055429928e1fe388b",
-    "question": "The NBC-affiliated television station, owned by an American telecommunications company whose founder is Julian Sinclair Smith, called WJAR is more commonly known as what?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which American telecommunications company was founded by Julian Sinclair Smith?\")\nanswer_2: str = qa_model(\"Which NBC-affiliated television station is owned by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is {answer_2} more commonly known as?\",",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of the American telecommunications company founded by Julian Sinclair Smith?\")\nanswer_2: str = qa_model(\"What is the common name of the NBC-affiliated television station WJAR owned by {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which American telecommunications company was founded by Julian Sinclair Smith?",
-      "Which NBC-affiliated television station is owned by {answer_1}?",
-      "What is {answer_2} more commonly known as?"
-    ],
-    "model_hops": [
-      "What is the name of the American telecommunications company founded by Julian Sinclair Smith?",
-      "What is the common name of the NBC-affiliated television station WJAR owned by {answer_1}?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 2,
-    "hop_ratio": 0.6666666666666666,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 0.6666666666666666,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ab7f030554299366779405a",
     "question": "Atoms for Peace are an English-American experimental rock supergroup comprising Radiohead singer Thom Yorke, is an English musician and composer, best known as the singer and principal songwriter of which band?",
     "gold_dsl": "answer_1: str = qa_model(\"Who is the singer of the band Atoms for Peace?\")\nanswer_2: str = qa_model(\"{answer_1} is best known as the singer and principal songwriter of which band?\", answer_1=answer_1)",
@@ -4637,62 +2961,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 0
-  },
-  {
-    "id": "5ab808755542990e739ec7f2",
-    "question": "Which movie was released first, The Hunchback of Notre Dame or Saludos Amigos?",
-    "gold_dsl": "answer_1: str = qa_model(\"When was the movie 'The Hunchback of Notre Dame' released?\")\nanswer_2: str = qa_model(\"When was the movie 'Saludos Amigos' released?\")\nanswer_3: str = qa_model(\"Which movie was released first, 'The Hunchback of Notre Dame' (released {answer_1",
-    "model_dsl": "answer_1: str = qa_model(\"What year was 'The Hunchback of Notre Dame' released?\")\nanswer_2: str = qa_model(\"What year was 'Saludos Amigos' released?\")\nanswer_3: str = qa_model(\"Which movie was released first: '{answer_1}' or '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "When was the movie 'The Hunchback of Notre Dame' released?",
-      "When was the movie 'Saludos Amigos' released?"
-    ],
-    "model_hops": [
-      "What year was 'The Hunchback of Notre Dame' released?",
-      "What year was 'Saludos Amigos' released?",
-      "Which movie was released first: '{answer_1}' or '{answer_2}'?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ab8f24f55429934fafe6e20",
-    "question": "What type of species is a Boreo-arctic Montane species found in the most northerly of the abstract five major circles of latitude as shown on maps of the Earth?",
-    "gold_dsl": "answer_1: str = qa_model(\"What are the five major circles of latitude?\")\nanswer_2: str = qa_model(\"Which of {answer_1} is the most northerly?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What type of species is a Boreo-arctic Montane species, which is found in the {",
-    "model_dsl": "answer_1: str = qa_model(\"What are the five major circles of latitude on maps of the Earth?\") answer_2: str = qa_model(\"Which circle of latitude is considered the most northerly among the five major ones?\" , answer_1=answer_1) answer_3: str = qa_model(\"What type of species is classified as a Boreo-arctic Montane species found in the most northerly of the five major circles of latitude?\" , answer_2=answer_2)",
-    "gold_hops": [
-      "What are the five major circles of latitude?",
-      "Which of {answer_1} is the most northerly?"
-    ],
-    "model_hops": [
-      "What are the five major circles of latitude on maps of the Earth?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
   },
   {
     "id": "5ab8f5685542991b5579f096",
@@ -4753,32 +3021,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ab9121555429919ba4e238a",
-    "question": "Still Da Baddest is the fourth studio album by American rapper Trina, following the poor chart performance, \"I Got a Thang for You\" featuring which American singer/songwriter, record producer, business woman, and television personality, and was born in Oakland, California?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is featured on the Trina song 'I Got a Thang for You'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which American singer/songwriter , record producer , businesswoman , and television personality is featured on Trina's song 'I Got a Thang for You'?\") answer_2: str = qa_model(\"Where was {answer_1} born?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "Who is featured on the Trina song 'I Got a Thang for You'?"
-    ],
-    "model_hops": [
-      "Which American singer/songwriter , record producer , businesswoman , and television personality is featured on Trina's song 'I Got a Thang for You'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ab9149d5542991b5579f0e6",
     "question": "Which airport is closer to Cleaveland, Ohio, Luis Muñoz Marín International Airport or Rickenbacker International Airport?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the distance between Cleaveland, Ohio and Luis Muñoz Marín International Airport?\")\nanswer_2: str = qa_model(\"What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?\")\nanswer_3: str = qa_model(\"Which is a shorter distance, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
@@ -4806,64 +3048,6 @@
     "precision": 0.6666666666666666,
     "recall": 0.6666666666666666,
     "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ab93287554299753720f78f",
-    "question": "What type of vegetation does Kniphofia and Baptisia have in common?",
-    "gold_dsl": "answer_1: str = qa_model(\"What type of vegetation is Kniphofia?\")\nanswer_2: str = qa_model(\"What type of vegetation is Baptisia?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What type of vegetation is characteristic of Kniphofia?\")\nanswer_2: str = qa_model(\"What type of vegetation is characteristic of Baptisia?\")\nanswer_3: str = qa_model(\"What type of vegetation do Kniphofia and Baptisia have in common?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What type of vegetation is Kniphofia?",
-      "What type of vegetation is Baptisia?"
-    ],
-    "model_hops": [
-      "What type of vegetation is characteristic of Kniphofia?",
-      "What type of vegetation is characteristic of Baptisia?",
-      "What type of vegetation do Kniphofia and Baptisia have in common?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ab9672655429970cfb8eabd",
-    "question": "Which industry do Richard Hawley and Chicago's Catherine belong to? ",
-    "gold_dsl": "answer_1: str = qa_model(\"Which industry does Richard Hawley belong to?\")\nanswer_2: str = qa_model(\"Which industry does Catherine Zeta-Jones, from the movie 'Chicago', belong to?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What genre of music does Richard Hawley specialize in?\")\nanswer_2: str = qa_model(\"What genre of music does Catherine from Chicago specialize in?\")\nanswer_3: str = qa_model(\"Which industry encompasses artists specializing in {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "Which industry does Richard Hawley belong to?",
-      "Which industry does Catherine Zeta-Jones, from the movie 'Chicago', belong to?"
-    ],
-    "model_hops": [
-      "What genre of music does Richard Hawley specialize in?",
-      "What genre of music does Catherine from Chicago specialize in?",
-      "Which industry encompasses artists specializing in {answer_1} and {answer_2}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
     "equivalent_final": 0
   },
   {
@@ -4951,34 +3135,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5aba66c855429939ce03dcdb",
-    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the narrator of the TV series 'Frontier'?\")\nanswer_2: str = qa_model(\"Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?\", question=\"Who starred in the film 'Gunmen from Laredo' that was also {answer_1}?\", answer_1=answer",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the narrator of 'Frontier'?\")  \nanswer_2: str = qa_model(\"Which narrator of 'Frontier' did the gunmen from Laredo star with?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who was the narrator of the TV series 'Frontier'?",
-      "Who starred in the film 'Gunmen from Laredo' that also narrated 'Frontier'?"
-    ],
-    "model_hops": [
-      "Who is the narrator of 'Frontier'?",
-      "Which narrator of 'Frontier' did the gunmen from Laredo star with?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "5aba6de555429955dce3ee1d",
     "question": "What electronic band's  song \"Dangerous\" was certified gold by the RIAA in May 2015?",
     "gold_dsl": "answer_1: str = qa_model(\"What song named 'Dangerous' was certified gold by the RIAA in May 2015?\")\nanswer_2: str = qa_model(\"What electronic band performs the song {answer_1}?\", answer_1=answer_1)",
@@ -5004,32 +3160,6 @@
     "recall": 0.0,
     "f1": 0.0,
     "equivalent_final": 0
-  },
-  {
-    "id": "5abad3395542996cc5e49e9f",
-    "question": "What city is located in Gauteng, South Africa with a suburb called Kew?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which city in Gauteng, South Africa is the suburb of Kew located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What cities are located in Gauteng , South Africa?\") answer_2: str = qa_model(\"Does {answer_1} have a suburb called Kew?\" , answer_1=answer_1) answer_3: str = qa_model(\"What city in Gauteng , South Africa has a suburb called Kew?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "In which city in Gauteng, South Africa is the suburb of Kew located?"
-    ],
-    "model_hops": [
-      "What cities are located in Gauteng , South Africa?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
   },
   {
     "id": "5abae52a5542996cc5e49eea",
@@ -5118,35 +3248,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5abb1f745542996cc5e49fb5",
-    "question": "Are Pam Veasey and Jon Jost both American?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the nationality of Pam Veasey?\")\nanswer_2: str = qa_model(\"What is the nationality of Jon Jost?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Pam Veasey American?\")\nanswer_2: str = qa_model(\"Is Jon Jost American?\")\nanswer_3: str = qa_model(\"Are both Pam Veasey and Jon Jost American?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the nationality of Pam Veasey?",
-      "What is the nationality of Jon Jost?"
-    ],
-    "model_hops": [
-      "Is Pam Veasey American?",
-      "Is Jon Jost American?",
-      "Are both Pam Veasey and Jon Jost American?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "5abbbd0f55429931dba144d5",
     "question": "Maurice Hines and his brother were famous for what?",
     "gold_dsl": "answer_1: str = qa_model(\"Who is Maurice Hines's brother?\")\nanswer_2: str = qa_model(\"What were Maurice Hines and {answer_1} famous for?\", answer_1=answer_1)",
@@ -5231,32 +3332,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5abd04f15542996e802b467e",
-    "question": "What male actor starred in The Messenger?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which male actor starred in The Messenger?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who starred in the movie 'The Messenger'?\")",
-    "gold_hops": [
-      "Which male actor starred in The Messenger?"
-    ],
-    "model_hops": [
-      "Who starred in the movie 'The Messenger'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "5abd40585542993062266c3e",
@@ -5397,34 +3472,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5abe3f9455429976d4830aaa",
-    "question": "Which faith is designated to the University of Providence, private university accredited by the NW association of Schools and Colleges and located in a third largest city in Montana after being passed by Missoula? ",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the religious affiliation of the University of Providence?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of the third largest city in Montana after Missoula?\")\nanswer_2: str = qa_model(\"Which private university is accredited by the Northwest Association of Schools and Colleges and located in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which faith is associated with the University of Providence?\", answer_2=answer_2)",
-    "gold_hops": [
-      "What is the religious affiliation of the University of Providence?"
-    ],
-    "model_hops": [
-      "What is the name of the third largest city in Montana after Missoula?",
-      "Which private university is accredited by the Northwest Association of Schools and Colleges and located in {answer_1}?",
-      "Which faith is associated with the University of Providence?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 3,
-    "hop_ratio": 3.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.3333333333333333,
-    "recall": 1.0,
-    "f1": 0.5,
-    "equivalent_final": 1
-  },
-  {
     "id": "5abeb68d5542994516f453f9",
     "question": "The John Messer Barn is a historic structure within the Great Smoky Mountains National Park in Sevier County, Tennessee, this barn is a different Messer Barn in which valley, in the Great Smoky Mountains of North Carolina, located in the Southeastern United States?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the name of the Messer Barn located in the Great Smoky Mountains of North Carolina?\")\nanswer_2: str = qa_model(\"In which valley is the {answer_1} located?\", answer_1=answer_1)",
@@ -5509,64 +3556,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5abef2365542997ec76fd397",
-    "question": "Which director is American, Mark L. Lester or Ken Loach?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the nationality of Mark L. Lester?\")\nanswer_2: str = qa_model(\"What is the nationality of Ken Loach?\")\nanswer_3: str = qa_model(\"Given that Mark L. Lester's nationality is {answer_1} and Ken Loach's nationality is {answer",
-    "model_dsl": "answer_1: str = qa_model(\"Is Mark L. Lester an American director?\")\nanswer_2: str = qa_model(\"Is Ken Loach an American director?\")\nanswer_3: str = qa_model(\"Which director between Mark L. Lester and Ken Loach is American?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the nationality of Mark L. Lester?",
-      "What is the nationality of Ken Loach?"
-    ],
-    "model_hops": [
-      "Is Mark L. Lester an American director?",
-      "Is Ken Loach an American director?",
-      "Which director between Mark L. Lester and Ken Loach is American?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5abf037a5542993fe9a41dbe",
-    "question": "What profession does Am Rong and Alexandre Rockwell have in common?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the profession of Am Rong?\")\nanswer_2: str = qa_model(\"What is the profession of Alexandre Rockwell?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is Am Rong's profession?\")\nanswer_2: str = qa_model(\"What is Alexandre Rockwell's profession?\")\nanswer_3: str = qa_model(\"What profession do {answer_1} and {answer_2} have in common?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the profession of Am Rong?",
-      "What is the profession of Alexandre Rockwell?"
-    ],
-    "model_hops": [
-      "What is Am Rong's profession?",
-      "What is Alexandre Rockwell's profession?",
-      "What profession do {answer_1} and {answer_2} have in common?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
-  },
-  {
     "id": "5abffc58554299012d1db552",
     "question": "Which American college that has sent students to Centre for Medieval and Renaissance Studies was founded in 1874?",
     "gold_dsl": "answer_1: str = qa_model(\"Which American colleges have sent students to the Centre for Medieval and Renaissance Studies?\")\nanswer_2: str = qa_model(\"Which of these colleges was founded in 1874: {answer_1}?\", answer_1=answer_1)",
@@ -5620,89 +3609,6 @@
     "recall": 0.5,
     "f1": 0.6666666666666666,
     "equivalent_final": 0
-  },
-  {
-    "id": "5ac061ab554299294b218fac",
-    "question": "Are Jane and First for Women both women's magazines?",
-    "gold_dsl": "answer_1: str = qa_model(\"Is Jane a women's magazine?\")\nanswer_2: str = qa_model(\"Is First for Women a women's magazine?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Jane a women's magazine?\") answer_2: str = qa_model(\"Is First for Women a women's magazine?\") answer_3: str = qa_model(\"Are both {answer_1} and {answer_2} true?\" , answer_1=answer_1 , answer_2=answer_2)",
-    "gold_hops": [
-      "Is Jane a women's magazine?",
-      "Is First for Women a women's magazine?"
-    ],
-    "model_hops": [
-      "Is Jane a women's magazine?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ac068d25542996f0d89cba2",
-    "question": "Gülhane Park and Zografeion Lyceum, are located in which country?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which country is Gülhane Park located?\")\nanswer_2: str = qa_model(\"In which country is Zografeion Lyceum located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"In which country is Gülhane Park located?\")\nanswer_2: str = qa_model(\"In which country is Zografeion Lyceum located?\")\nanswer_3: str = qa_model(\"Are Gülhane Park and Zografeion Lyceum located in the same country?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In which country is Gülhane Park located?",
-      "In which country is Zografeion Lyceum located?"
-    ],
-    "model_hops": [
-      "In which country is Gülhane Park located?",
-      "In which country is Zografeion Lyceum located?",
-      "Are Gülhane Park and Zografeion Lyceum located in the same country?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ac12fda5542994d76dccdb0",
-    "question": "Jo Ann Terry won the 80m hurdles event at what Sao Paulo-based event from 1963?",
-    "gold_dsl": "answer_1: str = qa_model(\"What was the name of the 1963 event in Sao Paulo where Jo Ann Terry won the 80m hurdles?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What Sao Paulo-based event featured the 80m hurdles event in 1963?\")\nanswer_2: str = qa_model(\"At which Sao Paulo-based event did Jo Ann Terry win the 80m hurdles event in 1963?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What was the name of the 1963 event in Sao Paulo where Jo Ann Terry won the 80m hurdles?"
-    ],
-    "model_hops": [
-      "What Sao Paulo-based event featured the 80m hurdles event in 1963?",
-      "At which Sao Paulo-based event did Jo Ann Terry win the 80m hurdles event in 1963?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
   },
   {
     "id": "5ac13d745542991316484a91",
@@ -6353,32 +4259,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ac4f4255542996feb3fe99d",
-    "question": "Mookychick is an independent daily online magazine and community with more than 100,000 readers a month and over 5,000 forum members, content includes analysis of current sociopolitical events, social and cultural trends, alternative fashion, movies, books, music and arts and crafts from a feminist perspective, in contrast with feminist publications and communities such as which women's lifestyle magazine that is published six times a year, and is published by Debbie Stoller and Laurie Henzel? ",
-    "gold_dsl": "answer_1: str = qa_model(\"What women's lifestyle magazine is published by Debbie Stoller and Laurie Henzel?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which women's lifestyle magazine is published six times a year and is published by Debbie Stoller and Laurie Henzel?\") answer_2: str = qa_model(\"In contrast with feminist publications and communities such as {answer_1} , what is the name of the independent daily online magazine and community mentioned?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "What women's lifestyle magazine is published by Debbie Stoller and Laurie Henzel?"
-    ],
-    "model_hops": [
-      "Which women's lifestyle magazine is published six times a year and is published by Debbie Stoller and Laurie Henzel?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ac5247c55429924173fb602",
     "question": "\"Apocalypic\" is a song sung by Lizzy Hale from which group? ",
     "gold_dsl": "answer_1: str = qa_model(\"Who sings the song 'Apocalypic'?\")\nanswer_2: str = qa_model(\"What group is {answer_1} from?\", answer_1=answer_1)",
@@ -6434,35 +4314,6 @@
     "recall": 0.0,
     "f1": 0.0,
     "equivalent_final": 0
-  },
-  {
-    "id": "5adbe1e755429947ff173853",
-    "question": "The American Pre-Code comedy film featuring an American actress, dancer, and singer, widely known for performing in films and RKO's musical films, was released in what year?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which American actress, dancer, and singer is widely known for performing in RKO's musical films?\")\nanswer_2: str = qa_model(\"Which American Pre-Code comedy film features {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was the film {",
-    "model_dsl": "answer_1: str = qa_model(\"Who is an American actress, dancer, and singer widely known for performing in films and RKO's musical films?\")\nanswer_2: str = qa_model(\"What is the name of the American pre-code comedy film featuring {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was the film '{answer_2}' released?\", answer_2=answer_2)",
-    "gold_hops": [
-      "Which American actress, dancer, and singer is widely known for performing in RKO's musical films?",
-      "Which American Pre-Code comedy film features {answer_1}?"
-    ],
-    "model_hops": [
-      "Who is an American actress, dancer, and singer widely known for performing in films and RKO's musical films?",
-      "What is the name of the American pre-code comedy film featuring {answer_1}?",
-      "In what year was the film '{answer_2}' released?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
   },
   {
     "id": "5adc1309554299438c868d3b",
@@ -6608,60 +4459,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5add180e5542992ae4cec45c",
-    "question": "What American professional basketball player born in 1986 was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship? ",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who won the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?\")\nanswer_2: str = qa_model(\"What American professional basketball player born in 1986 is {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?"
-    ],
-    "model_hops": [
-      "Who won the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship?",
-      "What American professional basketball player born in 1986 is {answer_1}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5add28c85542992ae4cec4be",
-    "question": "The 337th Flight Test Squadron (337 FLTS) was most recently part of the 46th Test Wing and based at McClellan Air Force Base, a former United States Air Force base located in the North Highlands area of Sacramento County, in which US state?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which US state is Sacramento County located?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Where is McClellan Air Force Base located?\")\nanswer_2: str = qa_model(\"In which U.S. state is {answer_1} located?\", answer_1=answer_1)",
-    "gold_hops": [
-      "In which US state is Sacramento County located?"
-    ],
-    "model_hops": [
-      "Where is McClellan Air Force Base located?",
-      "In which U.S. state is {answer_1} located?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5add3b665542997545bbbcd2",
     "question": "The Boren-McCurdy proposals were partially brought about by which Oklahoma politician in 1992?",
     "gold_dsl": "answer_1: str = qa_model(\"Who were the Boren-McCurdy proposals named after?\")\nanswer_2: str = qa_model(\"Which of {answer_1} was an Oklahoma politician in 1992?\", answer_1=answer_1)",
@@ -6687,35 +4484,6 @@
     "recall": 0.5,
     "f1": 0.6666666666666666,
     "equivalent_final": 1
-  },
-  {
-    "id": "5add57e35542992200553ac2",
-    "question": "What profession do Kōbō Abe and Agatha Christie share?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the profession of Kōbō Abe?\")\nanswer_2: str = qa_model(\"What is the profession of Agatha Christie?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is Kōbō Abe known for?\")\nanswer_2: str = qa_model(\"What is Agatha Christie known for?\")\nanswer_3: str = qa_model(\"What profession do {answer_1} and {answer_2} share?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the profession of Kōbō Abe?",
-      "What is the profession of Agatha Christie?"
-    ],
-    "model_hops": [
-      "What is Kōbō Abe known for?",
-      "What is Agatha Christie known for?",
-      "What profession do {answer_1} and {answer_2} share?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 0
   },
   {
     "id": "5add624c5542992200553adf",
@@ -6858,32 +4626,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ade025e5542997dc790711e",
-    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which American football game was Malcolm Smith named Most Valuable Player?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which American football game featured Malcolm Smith as a key player?\") answer_2: str = qa_model(\"Was Malcolm Smith named Most Valuable Player in the {answer_1}?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "In which American football game was Malcolm Smith named Most Valuable Player?"
-    ],
-    "model_hops": [
-      "Which American football game featured Malcolm Smith as a key player?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ade14735542990dbb2f7f49",
     "question": "Alamgir joined Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge on which popular show?",
     "gold_dsl": "answer_1: str = qa_model(\"On which popular show were Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan judges?\")\nanswer_2: str = qa_model(\"On which show did Alamgir join Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge?\", answer_1=answer_1)",
@@ -6941,32 +4683,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ade5a245542997c77adee0c",
-    "question": "The 2000–01 NBA season was the Jazz's 27th season in the National Basketball Association, and 22nd season in Salt Lake City, Utah, after the retirement of Jeff Hornacek, the Jazz signed free agents John Starks, and who?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who did the Utah Jazz sign as a free agent along with John Starks for the 2000-01 NBA season?\")",
-    "model_dsl": "answer_1: str = qa_model(\"After the retirement of Jeff Hornacek, who else did the Jazz sign along with John Starks as free agents?\")",
-    "gold_hops": [
-      "Who did the Utah Jazz sign as a free agent along with John Starks for the 2000-01 NBA season?"
-    ],
-    "model_hops": [
-      "After the retirement of Jeff Hornacek, who else did the Jazz sign along with John Starks as free agents?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ade8f5e55429975fa854f11",
     "question": "What is the name of the movie in which Edwin Brown plays a man that executed at least 400 people, including William Joyce and John Amery?",
     "gold_dsl": "answer_1: str = qa_model(\"Who executed William Joyce and John Amery?\")\nanswer_2: str = qa_model(\"In which movie did Edwin Brown play {answer_1}?\", answer_1=answer_1)",
@@ -6991,32 +4707,6 @@
     "precision": 1.0,
     "recall": 0.5,
     "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5adf01425542995ec70e8f53",
-    "question": "Up to how far off can the Deal Timeball be from Coordinated Universal Time?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the maximum time difference between the Deal Timeball and Coordinated Universal Time?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the maximum possible time difference between the Deal Timeball and Coordinated Universal Time?\")",
-    "gold_hops": [
-      "What is the maximum time difference between the Deal Timeball and Coordinated Universal Time?"
-    ],
-    "model_hops": [
-      "What is the maximum possible time difference between the Deal Timeball and Coordinated Universal Time?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
     "equivalent_final": 1
   },
   {
@@ -7097,32 +4787,6 @@
       "matches": 2
     },
     "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5adf732a5542993a75d264e9",
-    "question": "Which  American politician did Donahue replaced ",
-    "gold_dsl": "answer_1: str = qa_model(\"Which American politician did Donahue replace?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who did Donohue replace as an American politician?\")",
-    "gold_hops": [
-      "Which American politician did Donahue replace?"
-    ],
-    "model_hops": [
-      "Who did Donohue replace as an American politician?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
@@ -7270,33 +4934,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ae060415542993d6555eb19",
-    "question": "Are Calochone and Adlumia both plants?",
-    "gold_dsl": "answer_1: str = qa_model(\"Is Calochone a plant?\")\nanswer_2: str = qa_model(\"Is Adlumia a plant?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Calochone a plant?\") answer_2: str = qa_model(\"Is Adlumia a plant?\") answer_3: str = qa_model(\"Are both {answer_1} and {answer_2} true?\" , answer_1=answer_1 , answer_2=answer_2)",
-    "gold_hops": [
-      "Is Calochone a plant?",
-      "Is Adlumia a plant?"
-    ],
-    "model_hops": [
-      "Is Calochone a plant?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 1,
-    "hop_ratio": 0.5,
-    "hop_diff": -1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 1,
-    "precision": 1.0,
-    "recall": 0.5,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ae0925e55429945ae9593c9",
     "question": "The 2005 documentary \"The Aristocrats\" was dedicated to a comedian that received how many Emmy Awards?",
     "gold_dsl": "answer_1: str = qa_model(\"Who was the 2005 documentary 'The Aristocrats' dedicated to?\")\nanswer_2: str = qa_model(\"How many Emmy Awards did {answer_1} receive?\", answer_1=answer_1)",
@@ -7319,36 +4956,6 @@
       "matches": 2
     },
     "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ae0abf655429945ae95940d",
-    "question": "Are David Gordon Green and Larry Hagman both actors?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the profession of David Gordon Green?\")\nanswer_2: str = qa_model(\"What is the profession of Larry Hagman?\")\nanswer_3: str = qa_model(\"Given that David Gordon Green is a {answer_1} and Larry Hagman is a {answer_2}, are they both actors?\", answer_1",
-    "model_dsl": "answer_1: str = qa_model(\"Is David Gordon Green an actor?\")\nanswer_2: str = qa_model(\"Is Larry Hagman an actor?\")\nanswer_3: str = qa_model(\"Are both {answer_1} and {answer_2} true?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the profession of David Gordon Green?",
-      "What is the profession of Larry Hagman?",
-      "Given that David Gordon Green is a {answer_1} and Larry Hagman is a {answer_2}, are they both actors?"
-    ],
-    "model_hops": [
-      "Is David Gordon Green an actor?",
-      "Is Larry Hagman an actor?",
-      "Are both {answer_1} and {answer_2} true?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 3
-    },
-    "matches": 3,
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
@@ -7610,93 +5217,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ae3345f55429928c4239682",
-    "question": "Are both Tim McIlrath and Spike Slawson American punk rock musicians?",
-    "gold_dsl": "answer_1: str = qa_model(\"Is Tim McIlrath an American punk rock musician?\")\nanswer_2: str = qa_model(\"Is Spike Slawson an American punk rock musician?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is Tim McIlrath an American punk rock musician?\")\nanswer_2: str = qa_model(\"Is Spike Slawson an American punk rock musician?\")\nanswer_3: str = qa_model(\"Are both {answer_1} and {answer_2} true?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "Is Tim McIlrath an American punk rock musician?",
-      "Is Spike Slawson an American punk rock musician?"
-    ],
-    "model_hops": [
-      "Is Tim McIlrath an American punk rock musician?",
-      "Is Spike Slawson an American punk rock musician?",
-      "Are both {answer_1} and {answer_2} true?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ae3417e5542990afbd1e0f7",
-    "question": "Sojourners and KO Magazine share what publication format?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the publication format of Sojourners?\")\nanswer_2: str = qa_model(\"What is the publication format of KO Magazine?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What type of publication is Sojourners?\")\nanswer_2: str = qa_model(\"What type of publication is KO Magazine?\")\nanswer_3: str = qa_model(\"What publication format do Sojourners and KO Magazine share?\", sojourners_format=answer_1, ko_magazine_format=answer_2)",
-    "gold_hops": [
-      "What is the publication format of Sojourners?",
-      "What is the publication format of KO Magazine?"
-    ],
-    "model_hops": [
-      "What type of publication is Sojourners?",
-      "What type of publication is KO Magazine?",
-      "What publication format do Sojourners and KO Magazine share?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ae377a35542994393b9e6db",
-    "question": "Do musicians Robert Fleischman and Jimmy Barnes have the same nationality?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the nationality of Robert Fleischman?\")\nanswer_2: str = qa_model(\"What is the nationality of Jimmy Barnes?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is Robert Fleischman's nationality?\")\nanswer_2: str = qa_model(\"What is Jimmy Barnes's nationality?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} the same?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is the nationality of Robert Fleischman?",
-      "What is the nationality of Jimmy Barnes?"
-    ],
-    "model_hops": [
-      "What is Robert Fleischman's nationality?",
-      "What is Jimmy Barnes's nationality?",
-      "Are {answer_1} and {answer_2} the same?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ae3918b5542994393b9e709",
     "question": "Were Pavel Urysohn and Leonid Levin known for the same type of work?",
     "gold_dsl": "answer_1: str = qa_model(\"What type of work is Pavel Urysohn known for?\")\nanswer_2: str = qa_model(\"What type of work is Leonid Levin known for?\")\nanswer_3: str = qa_model(\"Is {answer_1} the same type of work as {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
@@ -7755,32 +5275,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ae3cf7e5542990afbd1e1e2",
-    "question": "what is the 3112 acre Pennsylvania state park that took over 11,000 to make due to the wave action of lake Erie called?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the name of the 3,112-acre Pennsylvania state park formed by the wave action of Lake Erie?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of a Pennsylvania state park that covers 3112 acres?\") answer_2: str = qa_model(\"How many people were involved in creating {answer_1} due to the wave action of Lake Erie?\" , answer_1=answer_1) answer_3: str = qa_model(\"What is the name of the Pennsylvania state park that required 11 , 000 workers and was affected by the wave action of Lake Erie?\" , answer_1=answer_1)",
-    "gold_hops": [
-      "What is the name of the 3,112-acre Pennsylvania state park formed by the wave action of Lake Erie?"
-    ],
-    "model_hops": [
-      "What is the name of a Pennsylvania state park that covers 3112 acres?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 1,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ae3dde35542992f92d823a4",
     "question": " Benjamin Halfpenny was a footballer for a club that plays its home matches where?",
     "gold_dsl": "answer_1: str = qa_model(\"Which football club did Benjamin Halfpenny play for?\")\nanswer_2: str = qa_model(\"Where does {answer_1} play its home matches?\", answer_1=answer_1)",
@@ -7792,34 +5286,6 @@
     "model_hops": [
       "Which football club did Benjamin Halfpenny play for?",
       "Where do {answer_1} play their home matches?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ae42a195542995ad6573d0e",
-    "question": "Die Meistersinger von Nürnberg and Iphigénie en Aulide, are which type of music drama?",
-    "gold_dsl": "answer_1: str = qa_model(\"What type of music drama is 'Die Meistersinger von Nürnberg'?\")\nanswer_2: str = qa_model(\"What type of music drama is 'Iphigénie en Aulide'?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What type of music drama is 'Die Meistersinger von Nürnberg'?\")  \nanswer_2: str = qa_model(\"What type of music drama is 'Iphigénie en Aulide'?\")",
-    "gold_hops": [
-      "What type of music drama is 'Die Meistersinger von Nürnberg'?",
-      "What type of music drama is 'Iphigénie en Aulide'?"
-    ],
-    "model_hops": [
-      "What type of music drama is 'Die Meistersinger von Nürnberg'?",
-      "What type of music drama is 'Iphigénie en Aulide'?"
     ],
     "gold_hop_count": 2,
     "model_hop_count": 2,
@@ -7893,34 +5359,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ae500fd55429908b63264d8",
-    "question": "Iqaluit Airport and Canadian North are based out of what country?",
-    "gold_dsl": "answer_1: str = qa_model(\"In what country is Iqaluit Airport based?\")\nanswer_2: str = qa_model(\"In what country is Canadian North based?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which country is Iqaluit Airport located in?\")\nanswer_2: str = qa_model(\"Is Canadian North based out of {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "In what country is Iqaluit Airport based?",
-      "In what country is Canadian North based?"
-    ],
-    "model_hops": [
-      "Which country is Iqaluit Airport located in?",
-      "Is Canadian North based out of {answer_1}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ae546be5542990ba0bbb251",
     "question": "Which Lightweight division mixed martial artist founded the American Combat Association?",
     "gold_dsl": "answer_1: str = qa_model(\"Who founded the American Combat Association?\")\nanswer_2: str = qa_model(\"In which weight division does the mixed martial artist {answer_1} compete?\", answer_1=answer_1)",
@@ -7946,33 +5384,6 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "5ae5b3df5542992663a4f20b",
-    "question": "South Korean actor Kim Yool-ho starred in what 2016 movie directed by Yeon Sang-ho Yeon Sang-ho and starring actors Gong Yoo, Jung Yu-mi, and Ma Dong-seok?",
-    "gold_dsl": "answer_1: str = qa_model(\"What 2016 movie directed by Yeon Sang-ho starred Gong Yoo, Jung Yu-mi, and Ma Dong-seok?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the title of the 2016 movie directed by Yeon Sang-ho and starring Gong Yoo, Jung Yu-mi, and Ma Dong-seok?\")\nanswer_2: str = qa_model(\"Did Kim Yool-ho star in {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What 2016 movie directed by Yeon Sang-ho starred Gong Yoo, Jung Yu-mi, and Ma Dong-seok?"
-    ],
-    "model_hops": [
-      "What is the title of the 2016 movie directed by Yeon Sang-ho and starring Gong Yoo, Jung Yu-mi, and Ma Dong-seok?",
-      "Did Kim Yool-ho star in {answer_1}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
     "equivalent_final": 1
   },
   {
@@ -8004,33 +5415,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5ae6038155429929b0807a55",
-    "question": "\"Funnybot\" is the second episode of the fifteenth season of which American animated television series, created by Trey Parker and Matt Stone?  ",
-    "gold_dsl": "answer_1: str = qa_model(\"Which American animated television series was created by Trey Parker and Matt Stone?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which American animated television series, created by Trey Parker and Matt Stone, has 'Funnybot' as its second episode?\")\nanswer_2: str = qa_model(\"What is the title of the series that includes 'Funnybot' as the second episode of its fifteenth season?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which American animated television series was created by Trey Parker and Matt Stone?"
-    ],
-    "model_hops": [
-      "Which American animated television series, created by Trey Parker and Matt Stone, has 'Funnybot' as its second episode?",
-      "What is the title of the series that includes 'Funnybot' as the second episode of its fifteenth season?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5ae6053c55429929b0807a60",
     "question": "What is the historical name of the acid that dissolves phenazine?",
     "gold_dsl": "answer_1: str = qa_model(\"Which acid dissolves phenazine?\")\nanswer_2: str = qa_model(\"What is the historical name of {answer_1}?\", answer_1=answer_1)",
@@ -8058,87 +5442,6 @@
     "recall": 1.0,
     "f1": 0.8,
     "equivalent_final": 1
-  },
-  {
-    "id": "5ae64cab5542991bbc9760be",
-    "question": "Californian rock band Lit recorded A Place in the Sun in 1995, but what's their best known song?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the best known song by the band Lit?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the best-known song by the band Lit?\")\nanswer_2: str = qa_model(\"Did the song '{answer_1}' appear on Lit's album 'A Place in the Sun'?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is the best known song by the band Lit?"
-    ],
-    "model_hops": [
-      "What is the best-known song by the band Lit?",
-      "Did the song '{answer_1}' appear on Lit's album 'A Place in the Sun'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ae64cbf5542992ae0d162c1",
-    "question": "Gary Harrison, began his career in the 1970s and has written over how many major-label recorded songs including several number-one hits, another artist who have recorded his work include Bryan White, an American country music artist?",
-    "gold_dsl": "answer_1: str = qa_model(\"How many major-label recorded songs has Gary Harrison written?\")",
-    "model_dsl": "answer_1: str = qa_model(\"How many major-label recorded songs has Gary Harrison written?\")\nanswer_2: str = qa_model(\"Who else besides Bryan White has recorded Gary Harrison's work?\", answer_1=answer_1)",
-    "gold_hops": [
-      "How many major-label recorded songs has Gary Harrison written?"
-    ],
-    "model_hops": [
-      "How many major-label recorded songs has Gary Harrison written?",
-      "Who else besides Bryan White has recorded Gary Harrison's work?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ae655c855429908198fa599",
-    "question": "What is the name of this American multinational corporation that provides IT services, headquartered in New Jersey, that acquired Mirabeau?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which company acquired Mirabeau?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of an American multinational corporation providing IT services, headquartered in New Jersey?\")\nanswer_2: str = qa_model(\"Did {answer_1} acquire Mirabeau?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which company acquired Mirabeau?"
-    ],
-    "model_hops": [
-      "What is the name of an American multinational corporation providing IT services, headquartered in New Jersey?",
-      "Did {answer_1} acquire Mirabeau?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "5ae65d055542996d980e7b14",
@@ -8223,34 +5526,6 @@
     "recall": 0.5,
     "f1": 0.5,
     "equivalent_final": 0
-  },
-  {
-    "id": "5ae726a1554299572ea54738",
-    "question": "Dixit Dominus is a psalm setting by who, which was a German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?\")\nanswer_2: str = qa_model(\"Which psalm setting did {answer_1} compose?\", answer_1=answer_1",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the German, later British, Baroque composer known for his operas, oratorios, anthems, and organ concertos?\")\nanswer_2: str = qa_model(\"Who composed the psalm setting titled 'Dixit Dominus'?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who is the German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
-      "Which psalm setting did {answer_1} compose?"
-    ],
-    "model_hops": [
-      "Who is the German, later British, Baroque composer known for his operas, oratorios, anthems, and organ concertos?",
-      "Who composed the psalm setting titled 'Dixit Dominus'?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
   },
   {
     "id": "5ae732685542991e8301cbc3",
@@ -8392,33 +5667,5 @@
     "recall": 0.0,
     "f1": 0.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5ae80b50554299540e5a5701",
-    "question": " Marion is approximately 50 mi north of a city that is the third-most populous what in the U.S.?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the third-most populous city in the U.S.?\")\nanswer_2: str = qa_model(\"What city is Marion, Indiana approximately 50 miles north of?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the third-most populous city in the U.S.?\")\nanswer_2: str = qa_model(\"Which city is approximately 50 miles south of {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is the third-most populous city in the U.S.?",
-      "What city is Marion, Indiana approximately 50 miles north of?"
-    ],
-    "model_hops": [
-      "What is the third-most populous city in the U.S.?",
-      "Which city is approximately 50 miles south of {answer_1}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 0
   }
 ]

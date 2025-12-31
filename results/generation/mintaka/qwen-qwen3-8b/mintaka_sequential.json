@@ -1738,32 +1738,6 @@
     ]
   },
   {
-    "id": "7a8027b0",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the youngest player at the 1998 FIFA World Cup?\")",
-    "final_answer": "Zinedine Zidane explanation: The reasoning chain directly identifies Zinedine Zidane as the youngest player at the 1998 FIFA World Cup.",
-    "intermediate_answers": {
-      "answer_1": "Zinedine Zidane"
-    },
-    "raw_response": "answer: Zinedine Zidane  \nexplanation: The reasoning chain directly identifies Zinedine Zidane as the youngest player at the 1998 FIFA World Cup.",
-    "qa_chain": [
-      {
-        "question": "Who was the youngest player at the 1998 FIFA World Cup?",
-        "answer": "Zinedine Zidane",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-16 19:28:43",
-    "intermediate_questions": [
-      "Who was the youngest player at the 1998 FIFA World Cup?"
-    ]
-  },
-  {
     "id": "b41432fc",
     "question": "When did the author who wrote the Chronicles of Narnia die?",
     "dsl_string": "answer_1: str = qa_model(\"Who wrote the Chronicles of Narnia?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
@@ -2445,12 +2419,12 @@
     "id": "209cec8e",
     "question": "How many square miles is the capital of Alaska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Alaska?\")\nanswer_2: str = qa_model(\"How many square miles is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "567.89 mi\u00b2 explanation: The capital of Alaska is Juneau, which has an area of 567.89 square miles.",
+    "final_answer": "567.89 mi² explanation: The capital of Alaska is Juneau, which has an area of 567.89 square miles.",
     "intermediate_answers": {
       "answer_1": "Juneau",
-      "answer_2": "567.89 mi\u00b2"
+      "answer_2": "567.89 mi²"
     },
-    "raw_response": "answer: 567.89 mi\u00b2  \nexplanation: The capital of Alaska is Juneau, which has an area of 567.89 square miles.",
+    "raw_response": "answer: 567.89 mi²  \nexplanation: The capital of Alaska is Juneau, which has an area of 567.89 square miles.",
     "qa_chain": [
       {
         "question": "What is the capital of Alaska?",
@@ -2462,7 +2436,7 @@
       },
       {
         "question": "How many square miles is Juneau?",
-        "answer": "567.89 mi\u00b2",
+        "answer": "567.89 mi²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4456,7 +4430,7 @@
     "final_answer": "43 BCE explanation: The lover of Marc Anthony and ruler of Egypt was Cleopatra VII, who died in 43 BCE.",
     "intermediate_answers": {
       "answer_1": "Cleopatra VII; Mark Antony",
-      "answer_2": "\u516c\u5143\u524d30\u5e74; 43 BCE"
+      "answer_2": "公元前30年; 43 BCE"
     },
     "raw_response": "answer: 43 BCE  \nexplanation: The lover of Marc Anthony and ruler of Egypt was Cleopatra VII, who died in 43 BCE.",
     "qa_chain": [
@@ -4470,7 +4444,7 @@
       },
       {
         "question": "In what year did {answer_1} die?",
-        "answer": "\u516c\u5143\u524d30\u5e74; 43 BCE",
+        "answer": "公元前30年; 43 BCE",
         "variable": "answer_2",
         "multi_answer": true,
         "resolved_questions": [
@@ -4478,7 +4452,7 @@
           "In what year did Mark Antony die?"
         ],
         "individual_answers": [
-          "\u516c\u5143\u524d30\u5e74",
+          "公元前30年",
           "43 BCE"
         ]
       }
@@ -4705,14 +4679,14 @@
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Francisco Pizarro; Louis Philippe I of France explanation: The eldest child of King Louis XVI had two spouses listed in the chain.",
     "intermediate_answers": {
-      "answer_1": "Marie-Th\u00e9r\u00e8se d'Autriche; Marie Jos\u00e9phine de France",
+      "answer_1": "Marie-Thérèse d'Autriche; Marie Joséphine de France",
       "answer_2": "Francisco Pizarro; Louis Philippe I of France"
     },
     "raw_response": "answer: Francisco Pizarro; Louis Philippe I of France explanation: The eldest child of King Louis XVI had two spouses listed in the chain.",
     "qa_chain": [
       {
         "question": "Who was the eldest child of King Louis XVI?",
-        "answer": "Marie-Th\u00e9r\u00e8se d'Autriche; Marie Jos\u00e9phine de France",
+        "answer": "Marie-Thérèse d'Autriche; Marie Joséphine de France",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4724,8 +4698,8 @@
         "variable": "answer_2",
         "multi_answer": true,
         "resolved_questions": [
-          "Who was the spouse of Marie-Th\u00e9r\u00e8se d'Autriche?",
-          "Who was the spouse of Marie Jos\u00e9phine de France?"
+          "Who was the spouse of Marie-Thérèse d'Autriche?",
+          "Who was the spouse of Marie Joséphine de France?"
         ],
         "individual_answers": [
           "Francisco Pizarro",
@@ -5246,42 +5220,6 @@
     ]
   },
   {
-    "id": "c6452b3f",
-    "question": "How old was John Lennon when he died?",
-    "dsl_string": "answer_1: str = qa_model(\"What is John Lennon's date of birth?\")\nanswer_2: str = qa_model(\"What is John Lennon's date of death?\")\nanswer_3: str = qa_model(\"How old was a person born on {answer_1} who died on {answer_2}?\", answer_1=answer_1,",
-    "final_answer": "39 years explanation: Calculated by subtracting his birth year from his death year.",
-    "intermediate_answers": {
-      "answer_1": "1940-09-09",
-      "answer_2": "1980-12-08"
-    },
-    "raw_response": "answer: 39 years\nexplanation: Calculated by subtracting his birth year from his death year.",
-    "qa_chain": [
-      {
-        "question": "What is John Lennon's date of birth?",
-        "answer": "1940-09-09",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is John Lennon's date of death?",
-        "answer": "1980-12-08",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-16 19:34:59",
-    "intermediate_questions": [
-      "What is John Lennon's date of birth?",
-      "What is John Lennon's date of death?"
-    ]
-  },
-  {
     "id": "0ae19309",
     "question": "When did the singer of Alice In Chains die?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the singer of the band Alice In Chains?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
@@ -5501,23 +5439,23 @@
     "id": "88c5cc4f",
     "question": "How old is the current manager of Barcelona FC?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of Barcelona FC?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "35 years old explanation: The current manager of Barcelona FC is Xavi Hern\u00e1ndez, who is 35 years old.",
+    "final_answer": "35 years old explanation: The current manager of Barcelona FC is Xavi Hernández, who is 35 years old.",
     "intermediate_answers": {
-      "answer_1": "Xavi Hern\u00e1ndez",
+      "answer_1": "Xavi Hernández",
       "answer_2": "35 years old"
     },
-    "raw_response": "answer: 35 years old  \nexplanation: The current manager of Barcelona FC is Xavi Hern\u00e1ndez, who is 35 years old.",
+    "raw_response": "answer: 35 years old  \nexplanation: The current manager of Barcelona FC is Xavi Hernández, who is 35 years old.",
     "qa_chain": [
       {
         "question": "Who is the current manager of Barcelona FC?",
-        "answer": "Xavi Hern\u00e1ndez",
+        "answer": "Xavi Hernández",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "How old is Xavi Hern\u00e1ndez?",
+        "question": "How old is Xavi Hernández?",
         "answer": "35 years old",
         "variable": "answer_2",
         "multi_answer": false,
@@ -5537,23 +5475,23 @@
     "id": "32b9d2f8",
     "question": "How old is the winner of the 2020 Nobel Prize in Literature?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2020 Nobel Prize in Literature?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "85 years old explanation: The winner of the 2020 Nobel Prize in Literature is Louise Gl\u00fcck, who is 85 years old.",
+    "final_answer": "85 years old explanation: The winner of the 2020 Nobel Prize in Literature is Louise Glück, who is 85 years old.",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "85 years old"
     },
-    "raw_response": "answer: 85 years old  \nexplanation: The winner of the 2020 Nobel Prize in Literature is Louise Gl\u00fcck, who is 85 years old.",
+    "raw_response": "answer: 85 years old  \nexplanation: The winner of the 2020 Nobel Prize in Literature is Louise Glück, who is 85 years old.",
     "qa_chain": [
       {
         "question": "Who won the 2020 Nobel Prize in Literature?",
-        "answer": "Louise Gl\u00fcck",
+        "answer": "Louise Glück",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "How old is Louise Gl\u00fcck?",
+        "question": "How old is Louise Glück?",
         "answer": "85 years old",
         "variable": "answer_2",
         "multi_answer": false,
@@ -7133,23 +7071,23 @@
     "id": "e5070390",
     "question": "How old was the singer of Dreaming of You when she married Chris Perez?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the singer of the song 'Dreaming of You'?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when she married Chris Perez?\", answer_1=answer_1)",
-    "final_answer": "25 explanation: The singer of \"Dreaming of You\" is Selena Quintanilla-P\u00e9rez, who was 25 when she married Chris P\u00e9rez.",
+    "final_answer": "25 explanation: The singer of \"Dreaming of You\" is Selena Quintanilla-Pérez, who was 25 when she married Chris Pérez.",
     "intermediate_answers": {
-      "answer_1": "Selena Quintanilla-P\u00e9rez",
+      "answer_1": "Selena Quintanilla-Pérez",
       "answer_2": "25; 1992"
     },
-    "raw_response": "answer: 25  \nexplanation: The singer of \"Dreaming of You\" is Selena Quintanilla-P\u00e9rez, who was 25 when she married Chris P\u00e9rez.",
+    "raw_response": "answer: 25  \nexplanation: The singer of \"Dreaming of You\" is Selena Quintanilla-Pérez, who was 25 when she married Chris Pérez.",
     "qa_chain": [
       {
         "question": "Who is the singer of the song 'Dreaming of You'?",
-        "answer": "Selena Quintanilla-P\u00e9rez",
+        "answer": "Selena Quintanilla-Pérez",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "How old was Selena Quintanilla-P\u00e9rez when she married Chris Perez?",
+        "question": "How old was Selena Quintanilla-Pérez when she married Chris Perez?",
         "answer": "25; 1992",
         "variable": "answer_2",
         "multi_answer": false,
@@ -7208,7 +7146,7 @@
     "final_answer": "6 ft 1 in explanation: The singer of \"Dear Mama\" is Mary J. Blige, who is 6 ft 1 in tall.",
     "intermediate_answers": {
       "answer_1": "Mary J. Blige",
-      "answer_2": "6\u00a0ft 1\u00a0in"
+      "answer_2": "6 ft 1 in"
     },
     "raw_response": "answer: 6 ft 1 in  \nexplanation: The singer of \"Dear Mama\" is Mary J. Blige, who is 6 ft 1 in tall.",
     "qa_chain": [
@@ -7222,7 +7160,7 @@
       },
       {
         "question": "How tall is Mary J. Blige?",
-        "answer": "6\u00a0ft 1\u00a0in",
+        "answer": "6 ft 1 in",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -7748,32 +7686,6 @@
     ]
   },
   {
-    "id": "05d00f71",
-    "question": "Who was Genghis Khan's eldest son?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the eldest son of Genghis Khan?\")",
-    "final_answer": "Tem\u00fcjin explanation: The reasoning chain directly identifies Tem\u00fcjin as Genghis Khan's eldest son.",
-    "intermediate_answers": {
-      "answer_1": "Tem\u00fcjin"
-    },
-    "raw_response": "answer: Tem\u00fcjin  \nexplanation: The reasoning chain directly identifies Tem\u00fcjin as Genghis Khan's eldest son.",
-    "qa_chain": [
-      {
-        "question": "Who was the eldest son of Genghis Khan?",
-        "answer": "Tem\u00fcjin",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-16 19:38:33",
-    "intermediate_questions": [
-      "Who was the eldest son of Genghis Khan?"
-    ]
-  },
-  {
     "id": "0d0d5bac",
     "question": "How tall is the singer of \"3\"?",
     "dsl_string": "answer_1: str = qa_model(\"Who sang the song '3'?\")\nanswer_2: str = qa_model(\"How tall is {answer_1}?\", answer_1=answer_1)",
@@ -8229,32 +8141,6 @@
     "intermediate_questions": [
       "Who was the first president of India?",
       "What is the date of birth of {answer_1}?"
-    ]
-  },
-  {
-    "id": "1c572c13",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "dsl_string": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
-    "final_answer": "Tom Brady explanation: The reasoning chain directly provides Tom Brady as the answer.",
-    "intermediate_answers": {
-      "answer_1": "Tom Brady; Peyton Manning"
-    },
-    "raw_response": "answer: Tom Brady  \nexplanation: The reasoning chain directly provides Tom Brady as the answer.",
-    "qa_chain": [
-      {
-        "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-        "answer": "Tom Brady; Peyton Manning",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-16 19:39:14",
-    "intermediate_questions": [
-      "Which quarterback had the most passing yards in Super Bowl XXX?"
     ]
   },
   {
@@ -9750,7 +9636,7 @@
     "final_answer": "Notre-Dame de Paris explanation: The capital of France is Paris, and among listed monuments, Notre-Dame de Paris is identified as the oldest.",
     "intermediate_answers": {
       "answer_1": "Paris",
-      "answer_2": "Notre-Dame de Paris; Sacr\u00e9-C\u0153ur Basilica; Panth\u00e9on; Arc de Triomphe; Eiffel Tower"
+      "answer_2": "Notre-Dame de Paris; Sacré-Cœur Basilica; Panthéon; Arc de Triomphe; Eiffel Tower"
     },
     "raw_response": "answer: Notre-Dame de Paris  \nexplanation: The capital of France is Paris, and among listed monuments, Notre-Dame de Paris is identified as the oldest.",
     "qa_chain": [
@@ -9764,7 +9650,7 @@
       },
       {
         "question": "What is the oldest monument in Paris?",
-        "answer": "Notre-Dame de Paris; Sacr\u00e9-C\u0153ur Basilica; Panth\u00e9on; Arc de Triomphe; Eiffel Tower",
+        "answer": "Notre-Dame de Paris; Sacré-Cœur Basilica; Panthéon; Arc de Triomphe; Eiffel Tower",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -10893,32 +10779,6 @@
     "intermediate_questions": [
       "Who was the 45th president of the United States?",
       "Who is the wife of {answer_1}?"
-    ]
-  },
-  {
-    "id": "bf207389",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "dsl_string": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
-    "final_answer": "Foundation explanation: The reasoning chain directly provides the title of the book that won the first Hugo Award for Best Novel.",
-    "intermediate_answers": {
-      "answer_1": "Foundation; Isaac Asimov"
-    },
-    "raw_response": "answer: Foundation  \nexplanation: The reasoning chain directly provides the title of the book that won the first Hugo Award for Best Novel.",
-    "qa_chain": [
-      {
-        "question": "What book won the first Hugo Award for Best Novel?",
-        "answer": "Foundation; Isaac Asimov",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-16 19:43:30",
-    "intermediate_questions": [
-      "What book won the first Hugo Award for Best Novel?"
     ]
   },
   {

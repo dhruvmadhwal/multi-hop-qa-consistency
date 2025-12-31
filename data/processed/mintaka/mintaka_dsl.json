@@ -336,13 +336,6 @@
     "success": true
   },
   {
-    "id": "7a8027b0",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "answer": "Samuel Eto'o",
-    "dsl": "answer_1: str = qa_model(\"Who was the youngest player at the 1998 FIFA World Cup?\")",
-    "success": true
-  },
-  {
     "id": "b41432fc",
     "question": "When did the author who wrote the Chronicles of Narnia die?",
     "answer": "1963",
@@ -1001,13 +994,6 @@
     "success": true
   },
   {
-    "id": "c6452b3f",
-    "question": "How old was John Lennon when he died?",
-    "answer": "40",
-    "dsl": "answer_1: str = qa_model(\"What is John Lennon's date of birth?\")\nanswer_2: str = qa_model(\"What is John Lennon's date of death?\")\nanswer_3: str = qa_model(\"How old was a person born on {answer_1} who died on {answer_2}?\", answer_1=answer_1,",
-    "success": true
-  },
-  {
     "id": "0ae19309",
     "question": "When did the singer of Alice In Chains die?",
     "answer": "5-Apr-02",
@@ -1477,13 +1463,6 @@
     "success": true
   },
   {
-    "id": "05d00f71",
-    "question": "Who was Genghis Khan's eldest son?",
-    "answer": "Orda",
-    "dsl": "answer_1: str = qa_model(\"Who was the eldest son of Genghis Khan?\")",
-    "success": true
-  },
-  {
     "id": "0d0d5bac",
     "question": "How tall is the singer of \"3\"?",
     "answer": "5'4\"",
@@ -1565,13 +1544,6 @@
     "question": "What is the date of birth of the first president of India?",
     "answer": "December 3, 1884",
     "dsl": "answer_1: str = qa_model(\"Who was the first president of India?\")\nanswer_2: str = qa_model(\"What is the date of birth of {answer_1}?\", answer_1=answer_1)",
-    "success": true
-  },
-  {
-    "id": "1c572c13",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "answer": "Neil O'Donnell",
-    "dsl": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
     "success": true
   },
   {
@@ -2079,13 +2051,6 @@
     "success": true
   },
   {
-    "id": "bf207389",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "answer": "The Demolished Man",
-    "dsl": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
-    "success": true
-  },
-  {
     "id": "d61d1f4e",
     "question": "Where is the actor who played Bane in The Dark Knight Rises from?",
     "answer": "England",
@@ -2097,6 +2062,41 @@
     "question": "Who was the quarterback of the team that won Super Bowl 30?",
     "answer": "Troy Aikman",
     "dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the quarterback for the {answer_1} in Super Bowl 30?\", answer_1=answer_1)",
+    "success": true
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "answer": "",
+    "dsl": "answer_1: str = qa_model(\"How tall is Brad Pitt?\")\nanswer_2: str = qa_model(\"How tall is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"Is {answer_1} taller than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "success": true
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "answer": "",
+    "dsl": "answer_1: str = qa_model(\"What year was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1998?\", answer_1=answer_1)",
+    "success": true
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "answer": "",
+    "dsl": "answer_1: str = qa_model(\"When was Pulp Fiction released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1992?\", answer_1=answer_1)",
+    "success": true
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "answer": "",
+    "dsl": "answer_1: str = qa_model(\"When was Kill Bill: Vol. 1 released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out after 2004?\", answer_1=answer_1)",
+    "success": true
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "answer": "",
+    "dsl": "answer_1: str = qa_model(\"When was True Romance released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1995?\", answer_1=answer_1)",
     "success": true
   }
 ]

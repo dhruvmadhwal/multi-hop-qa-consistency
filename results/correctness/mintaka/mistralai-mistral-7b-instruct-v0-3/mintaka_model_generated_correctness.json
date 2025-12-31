@@ -9,7 +9,7 @@
   },
   "01af35b8": {
     "correct": 1,
-    "reasoning": "The gold value is 69 and the prediction is 70. For naturally drifting values like age, the rule states to compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent. The relative difference is |69 - 70| / max(69, 70) = 1 / 70 \u2248 0.0143 or 1.43%. Since 1.43% is within the 5.5% tolerance window, the prediction is considered correct. The unit 'years' is ignored as per unit normalization."
+    "reasoning": "The gold value is 69 and the prediction is 70. For naturally drifting values like age, the rule states to compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent. The relative difference is |69 - 70| / max(69, 70) = 1 / 70 ≈ 0.0143 or 1.43%. Since 1.43% is within the 5.5% tolerance window, the prediction is considered correct. The unit 'years' is ignored as per unit normalization."
   },
   "02074df8": {
     "correct": -1,
@@ -38,10 +38,6 @@
   "04906548": {
     "correct": 1,
     "reasoning": "Numeric expressions: 'Once' is equivalent to '1' as per rule 2 (words vs digits)."
-  },
-  "05d00f71": {
-    "correct": 0,
-    "reasoning": "The prediction 'Jochi' is a different name than the gold answer 'Orda', indicating a contradiction regarding the identity of Genghis Khan's eldest son."
   },
   "06a8853f": {
     "correct": 1,
@@ -85,7 +81,7 @@
   },
   "0d5042b0": {
     "correct": 1,
-    "reasoning": "The gold answer is 54 and the prediction is 55. For naturally drifting values like age, the rule states to compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent. The percentage difference is |55 - 54| / max(54, 55) = 1 / 55 \u2248 0.01818 or 1.818%. This falls within the 1-5.5 percentage-point window, so it is considered correct."
+    "reasoning": "The gold answer is 54 and the prediction is 55. For naturally drifting values like age, the rule states to compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent. The percentage difference is |55 - 54| / max(54, 55) = 1 / 55 ≈ 0.01818 or 1.818%. This falls within the 1-5.5 percentage-point window, so it is considered correct."
   },
   "0d56074a": {
     "correct": 0,
@@ -133,11 +129,11 @@
   },
   "16e73f4d": {
     "correct": 1,
-    "reasoning": "The gold answer is 69 and the prediction is 70. For naturally drifting values like age, the difference is 1. The percentage difference is |70 - 69| / max(70, 69) = 1/70 \u2248 1.43%. This falls within the allowed 1-5.5 percentage-point window for equivalence, as per Numeric expressions rule 2."
+    "reasoning": "The gold answer is 69 and the prediction is 70. For naturally drifting values like age, the difference is 1. The percentage difference is |70 - 69| / max(70, 69) = 1/70 ≈ 1.43%. This falls within the allowed 1-5.5 percentage-point window for equivalence, as per Numeric expressions rule 2."
   },
   "1812ba81": {
     "correct": 1,
-    "reasoning": "The prediction '70' is within the 1-5.5% tolerance window for naturally drifting values (age) compared to the gold '67'. The percentage difference is approximately 4.29% (calculated as |67-70|/max(67,70) = 3/70 \u2248 0.0429)."
+    "reasoning": "The prediction '70' is within the 1-5.5% tolerance window for naturally drifting values (age) compared to the gold '67'. The percentage difference is approximately 4.29% (calculated as |67-70|/max(67,70) = 3/70 ≈ 0.0429)."
   },
   "18dfddd1": {
     "correct": 0,
@@ -154,10 +150,6 @@
   "1be89328": {
     "correct": 0,
     "reasoning": "The prediction names a different individual (Franklin D. Roosevelt) than the gold answer (Herbert Hoover). While both were presidents during the Great Depression, the prediction contradicts the specific name provided in the gold answer."
-  },
-  "1c572c13": {
-    "correct": 0,
-    "reasoning": "The gold answer states Neil O'Donnell had the most passing yards, while the prediction states Troy Aikman had more passing yards than Neil O'Donnell, directly contradicting the gold's identification of the quarterback with the most yards."
   },
   "1dcacf3d": {
     "correct": -1,
@@ -189,7 +181,7 @@
   },
   "209cec8e": {
     "correct": 0,
-    "reasoning": "The numerical values '3,255' and '34.6' are vastly different and fall outside the allowed numeric tolerance. The units 'mi\u00b2' and 'sq mi' are equivalent, but the core numerical fact is incorrect."
+    "reasoning": "The numerical values '3,255' and '34.6' are vastly different and fall outside the allowed numeric tolerance. The units 'mi²' and 'sq mi' are equivalent, but the core numerical fact is incorrect."
   },
   "234caafb": {
     "correct": 0,
@@ -377,7 +369,7 @@
   },
   "4ad6bafd": {
     "correct": 0,
-    "reasoning": "The gold answer is '11' and the prediction is 'Four' (4). These numerical values are not equivalent as they fall outside the allowed tolerance for numerical expressions (|11 - 4| = 7, which is not \u2264 max(0.5, 1% of 11))."
+    "reasoning": "The gold answer is '11' and the prediction is 'Four' (4). These numerical values are not equivalent as they fall outside the allowed tolerance for numerical expressions (|11 - 4| = 7, which is not ≤ max(0.5, 1% of 11))."
   },
   "4af81c8c": {
     "correct": -1,
@@ -575,10 +567,6 @@
     "correct": -1,
     "reasoning": "The prediction refuses to answer the question directly by stating the information cannot be definitively verified, which falls under the 'not meaningful' category."
   },
-  "7a8027b0": {
-    "correct": -1,
-    "reasoning": "The prediction provides a method to find the answer rather than directly stating the name of the youngest player, which is what the question asks for. Therefore, it is not meaningful."
-  },
   "7a88aae7": {
     "correct": 0,
     "reasoning": "The gold answer specifies April 14, 2001, while the prediction states November 15, 2001. Calendar dates must match exactly according to Rule 2, and these dates are different."
@@ -709,7 +697,7 @@
   },
   "9416adc9": {
     "correct": 1,
-    "reasoning": "The prediction provides the correct name 'Louis Antoine' and adds a title 'Duke of Angoul\u00eame', which is extra, non-contradictory detail about the same person identified in the gold answer 'Louis Antoine of France'. This falls under the 'Extra detail' rule."
+    "reasoning": "The prediction provides the correct name 'Louis Antoine' and adds a title 'Duke of Angoulême', which is extra, non-contradictory detail about the same person identified in the gold answer 'Louis Antoine of France'. This falls under the 'Extra detail' rule."
   },
   "94c7609e": {
     "correct": 1,
@@ -761,7 +749,7 @@
   },
   "9d2a6039": {
     "correct": 1,
-    "reasoning": "The prediction '63 years' is an age, which is a naturally drifting value. The difference between the gold (62) and the prediction (63) is 1. The percentage difference is |62 - 63| / max(62, 63) = 1 / 63 \u2248 1.587%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making it equivalent."
+    "reasoning": "The prediction '63 years' is an age, which is a naturally drifting value. The difference between the gold (62) and the prediction (63) is 1. The percentage difference is |62 - 63| / max(62, 63) = 1 / 63 ≈ 1.587%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making it equivalent."
   },
   "9d4dccb3": {
     "correct": 0,
@@ -877,7 +865,7 @@
   },
   "b38b982c": {
     "correct": 0,
-    "reasoning": "The gold answer states the age is 48, while the prediction states the age is 51. For naturally drifting values like age, the difference must be within a 5.5 percentage-point window. The difference here is |48 - 51| = 3, and 3/51 \u2248 5.88%, which exceeds the 5.5% tolerance. Therefore, the values are not considered equivalent."
+    "reasoning": "The gold answer states the age is 48, while the prediction states the age is 51. For naturally drifting values like age, the difference must be within a 5.5 percentage-point window. The difference here is |48 - 51| = 3, and 3/51 ≈ 5.88%, which exceeds the 5.5% tolerance. Therefore, the values are not considered equivalent."
   },
   "b41432fc": {
     "correct": 0,
@@ -943,10 +931,6 @@
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
   },
-  "bf207389": {
-    "correct": -1,
-    "reasoning": "The prediction states that the title cannot be determined, which is a refusal to answer the question and directly contradicts the gold answer which provides the title. Therefore, it is not meaningful."
-  },
   "c0d02e79": {
     "correct": 0,
     "reasoning": "The gold answer identifies 'the Combine' as the antagonist *organization* in *Half-Life 2*. The prediction names 'Barney Calhoun', who is a character, not an organization, and places him in a different game (*Half-Life: Opposing Force*), directly contradicting the gold answer and the question's specifics."
@@ -982,10 +966,6 @@
   "c5d31018": {
     "correct": 1,
     "reasoning": "The prediction is identical to the gold answer."
-  },
-  "c6452b3f": {
-    "correct": 0,
-    "reasoning": "The gold answer is 40, and the prediction is 38. The absolute difference is 2. The numerical tolerance rule states |a - b| \u2264 max(0.5, 1% of the reference). Here, 1% of 40 is 0.4, so max(0.5, 0.4) = 0.5. Since 2 is not \u2264 0.5, the values are not considered equivalent. Ages are generally expected to be exact or very close, and a 2-year difference is significant."
   },
   "c6729e41": {
     "correct": 0,
@@ -1137,7 +1117,7 @@
   },
   "eda78dda": {
     "correct": 1,
-    "reasoning": "The gold answer is 73 and the prediction is 74. For naturally drifting values like age, the rule states to compute the percentage difference `|a - b| / max(|a|, |b|)` and treat values within a 1\u20135.5 percentage-point window as equivalent. Here, the difference is `|73 - 74| / max(73, 74) = 1 / 74 \u2248 0.0135` or 1.35%. This falls within the 1-5.5 percentage-point window, so the values are considered equivalent. The extra detail in the prediction (Steven Tyler, date) does not contradict the core fact."
+    "reasoning": "The gold answer is 73 and the prediction is 74. For naturally drifting values like age, the rule states to compute the percentage difference `|a - b| / max(|a|, |b|)` and treat values within a 1–5.5 percentage-point window as equivalent. Here, the difference is `|73 - 74| / max(73, 74) = 1 / 74 ≈ 0.0135` or 1.35%. This falls within the 1-5.5 percentage-point window, so the values are considered equivalent. The extra detail in the prediction (Steven Tyler, date) does not contradict the core fact."
   },
   "f01745e8": {
     "correct": 0,
@@ -1165,7 +1145,7 @@
   },
   "f750e2bc": {
     "correct": 0,
-    "reasoning": "The gold answer is 5'11\" (71 inches). The prediction is 'Approximately 6 feet' (72 inches). The absolute difference is 1 inch. The numeric tolerance rule states 'Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)'. For a reference of 71 inches, 1% is 0.71 inches. Therefore, the maximum allowed difference is max(0.5, 0.71) = 0.71 inches. Since the actual difference of 1 inch is greater than 0.71 inches, the prediction falls outside the specified numeric tolerance. The word 'approximately' does not explicitly override this defined tolerance in the rules."
+    "reasoning": "The gold answer is 5'11\" (71 inches). The prediction is 'Approximately 6 feet' (72 inches). The absolute difference is 1 inch. The numeric tolerance rule states 'Accept |a − b| ≤ max(0.5, 1% of the reference)'. For a reference of 71 inches, 1% is 0.71 inches. Therefore, the maximum allowed difference is max(0.5, 0.71) = 0.71 inches. Since the actual difference of 1 inch is greater than 0.71 inches, the prediction falls outside the specified numeric tolerance. The word 'approximately' does not explicitly override this defined tolerance in the rules."
   },
   "f7dcfbde": {
     "correct": 0,

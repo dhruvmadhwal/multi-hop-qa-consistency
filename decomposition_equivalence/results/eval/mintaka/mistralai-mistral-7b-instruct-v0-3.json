@@ -317,34 +317,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "05d00f71",
-    "question": "Who was Genghis Khan's eldest son?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the eldest son of Genghis Khan?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Genghis Khan?\")\nanswer_2: str = qa_model(\"Who were the sons of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which one is the eldest among {answer_2}?\", answer_2=answer_2)",
-    "gold_hops": [
-      "Who was the eldest son of Genghis Khan?"
-    ],
-    "model_hops": [
-      "Who is Genghis Khan?",
-      "Who were the sons of {answer_1}?",
-      "Which one is the eldest among {answer_2}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 3,
-    "hop_ratio": 3.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "06a8853f",
     "question": "Who was the U.S. president when the an atomic bomb was detonated in Japan?",
     "gold_dsl": "answer_1: str = qa_model(\"When was an atomic bomb detonated in Japan?\")\nanswer_2: str = qa_model(\"Who was the U.S. president in {answer_1}?\", answer_1=answer_1)",
@@ -1151,34 +1123,6 @@
     "recall": 1.0,
     "f1": 0.8,
     "equivalent_final": 1
-  },
-  {
-    "id": "1c572c13",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Which Super Bowl is number XXX?\")\nanswer_2: str = qa_model(\"Who was the quarterback for each team in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who threw more passing yards between {answer_2[0]} and {answer_2[1]} in '{answer_1}'?\", answer_1=answer_1, answer_2=(answer_2[0], answer_2[1]))",
-    "gold_hops": [
-      "Which quarterback had the most passing yards in Super Bowl XXX?"
-    ],
-    "model_hops": [
-      "Which Super Bowl is number XXX?",
-      "Who was the quarterback for each team in '{answer_1}'?",
-      "Who threw more passing yards between {answer_2[0]} and {answer_2[1]} in '{answer_1}'?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 3,
-    "hop_ratio": 3.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "1dcacf3d",
@@ -4226,37 +4170,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "7a8027b0",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the youngest player at the 1998 FIFA World Cup?\")",
-    "model_dsl": "answer_1: str = qa_model(\"In what year was the FIFA World Cup held that you're asking about?\")\nanswer_2: str = qa_model(\"Who participated in the FIFA World Cup in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Select the players from the list who were part of the team that participated in the FIFA World Cup in '{answer_1}'\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Find the age of each player in the list '{answer_3}'\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Identify the player with the minimum age among those listed in '{answer_4}'\", answer_4=answer_4)\nanswer_6: str = qa_model(\"What is the name of the player identified in step {answer_5}?\", answer_5=answer_5)",
-    "gold_hops": [
-      "Who was the youngest player at the 1998 FIFA World Cup?"
-    ],
-    "model_hops": [
-      "In what year was the FIFA World Cup held that you're asking about?",
-      "Who participated in the FIFA World Cup in '{answer_1}'?",
-      "Select the players from the list who were part of the team that participated in the FIFA World Cup in '{answer_1}'",
-      "Find the age of each player in the list '{answer_3}'",
-      "Identify the player with the minimum age among those listed in '{answer_4}'",
-      "What is the name of the player identified in step {answer_5}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 6,
-    "hop_ratio": 6.0,
-    "hop_diff": 5,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.16666666666666666,
-    "recall": 1.0,
-    "f1": 0.2857142857142857,
-    "equivalent_final": 1
-  },
-  {
     "id": "7a88aae7",
     "question": "When was the first Animal Crossing game released?",
     "gold_dsl": "answer_1: str = qa_model(\"What was the first Animal Crossing game?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
@@ -6880,36 +6793,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "bf207389",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "gold_dsl": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who presented the first Hugo Award for Best Novel?\")\nanswer_2: str = qa_model(\"For what category did they present the award?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What year was the first Hugo Award given?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Find the winner of the first Hugo Award for Best Novel in {answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the title of the winning novel by {answer_4}?\", answer_4=answer_4)",
-    "gold_hops": [
-      "What book won the first Hugo Award for Best Novel?"
-    ],
-    "model_hops": [
-      "Who presented the first Hugo Award for Best Novel?",
-      "For what category did they present the award?",
-      "What year was the first Hugo Award given?",
-      "Find the winner of the first Hugo Award for Best Novel in {answer_3}",
-      "What is the title of the winning novel by {answer_4}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 5,
-    "hop_ratio": 5.0,
-    "hop_diff": 4,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.2,
-    "recall": 1.0,
-    "f1": 0.33333333333333337,
-    "equivalent_final": 1
-  },
-  {
     "id": "c0d02e79",
     "question": "What organization was Gordon Freeman's primary antagonist in the second Half-Life game?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the title of the second Half-Life game?\")\nanswer_2: str = qa_model(\"What organization was Gordon Freeman's primary antagonist in '{answer_1}'?\", answer_1=answer_1)",
@@ -7175,37 +7058,6 @@
     "recall": 0.5,
     "f1": 0.4,
     "equivalent_final": 0
-  },
-  {
-    "id": "c6452b3f",
-    "question": "How old was John Lennon when he died?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is John Lennon's date of birth?\")\nanswer_2: str = qa_model(\"What is John Lennon's date of death?\")\nanswer_3: str = qa_model(\"How old was a person born on {answer_1} who died on {answer_2}?\", answer_1=answer_1,",
-    "model_dsl": "answer_1: str = qa_model(\"When did John Lennon die?\")\nanswer_2: str = qa_model(\"What year was it when {answer_1} occurred?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Subtract his birth year from the death year to get age at death.\", birth_year=\"1940\")\nanswer_4: str = qa_model(\"Evaluate the expression calculated in step {answer_3}\", answer_3=answer_3)",
-    "gold_hops": [
-      "What is John Lennon's date of birth?",
-      "What is John Lennon's date of death?",
-      "How old was a person born on {answer_1} who died on {answer_2}?"
-    ],
-    "model_hops": [
-      "When did John Lennon die?",
-      "What year was it when {answer_1} occurred?",
-      "Subtract his birth year from the death year to get age at death.",
-      "Evaluate the expression calculated in step {answer_3}"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 4,
-    "hop_ratio": 1.3333333333333333,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.25,
-    "recall": 0.3333333333333333,
-    "f1": 0.28571428571428575,
-    "equivalent_final": 1
   },
   {
     "id": "c6729e41",

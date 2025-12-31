@@ -312,33 +312,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "05d00f71",
-    "question": "Who was Genghis Khan's eldest son?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the eldest son of Genghis Khan?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Genghis Khan?\")\nanswer_2: str = qa_model(\"What is the name of the eldest son of {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who was the eldest son of Genghis Khan?"
-    ],
-    "model_hops": [
-      "Who is Genghis Khan?",
-      "What is the name of the eldest son of {answer_1}?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 2,
-    "hop_ratio": 2.0,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "06a8853f",
     "question": "Who was the U.S. president when the an atomic bomb was detonated in Japan?",
     "gold_dsl": "answer_1: str = qa_model(\"When was an atomic bomb detonated in Japan?\")\nanswer_2: str = qa_model(\"Who was the U.S. president in {answer_1}?\", answer_1=answer_1)",
@@ -1156,34 +1129,6 @@
     "recall": 0.5,
     "f1": 0.5,
     "equivalent_final": 1
-  },
-  {
-    "id": "1c572c13",
-    "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which quarterback had the most passing yards in Super Bowl XXX?\")",
-    "model_dsl": "answer_1: str = qa_model('Who won Super Bowl XXX?')\nanswer_2: str = qa_model('{answer_1}\\'s starting quarterback was whom?', answer_1=answer_1)\nanswer_3: str = qa_model('Which player among {answer_2}s had the most passing yards?', answer_2=answer_2)",
-    "gold_hops": [
-      "Which quarterback had the most passing yards in Super Bowl XXX?"
-    ],
-    "model_hops": [
-      "Who won Super Bowl XXX?",
-      "{answer_1}'s starting quarterback was whom?",
-      "Which player among {answer_2}s had the most passing yards?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 3,
-    "hop_ratio": 3.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "1dcacf3d",
@@ -4258,38 +4203,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "7a8027b0",
-    "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who was the youngest player at the 1998 FIFA World Cup?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What year was the FIFA World Cup held?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who won the FIFA World Cup in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"At what age was the team captain of {answer_3} during the tournament?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Was there any younger player than the team captain of {answer_3} during the tournament?\", answer_3=answer_3)\nanswer_6: str = qa_model(\"If yes, how young was this player compared to the team captain of {answer_3} during the tournament?\", answer_3=answer_3, answer_5='yes')\nanswer_7: str = qa_model(\"Who was the youngest player at the FIFA World Cup in the year 1998?\", answer_5='no', answer_6='') \nif answer_5 == \"yes\":\n    print(answer_7)\nelse:\n    print(f\"The final answer is ${answer_7}.\")",
-    "gold_hops": [
-      "Who was the youngest player at the 1998 FIFA World Cup?"
-    ],
-    "model_hops": [
-      "What year was the FIFA World Cup held?",
-      "{answer_1}",
-      "Who won the FIFA World Cup in {answer_2}?",
-      "At what age was the team captain of {answer_3} during the tournament?",
-      "Was there any younger player than the team captain of {answer_3} during the tournament?",
-      "If yes, how young was this player compared to the team captain of {answer_3} during the tournament?",
-      "Who was the youngest player at the FIFA World Cup in the year 1998?"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 7,
-    "hop_ratio": 7.0,
-    "hop_diff": 6,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.14285714285714285,
-    "recall": 1.0,
-    "f1": 0.25,
-    "equivalent_final": 0
-  },
-  {
     "id": "7a88aae7",
     "question": "When was the first Animal Crossing game released?",
     "gold_dsl": "answer_1: str = qa_model(\"What was the first Animal Crossing game?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
@@ -6975,36 +6888,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "bf207389",
-    "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-    "gold_dsl": "answer_1: str = qa_model(\"What book won the first Hugo Award for Best Novel?\")",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of the award given to science fiction excellence?\")\nanswer_2: str = qa_model(\"What year was the first Hugo Award presented?\")\nanswer_3: str = qa_model(\"For what category was the first Hugo Award awarded?\")\nanswer_4: str = qa_model(f\"What work won the {{answer_3}} category at the {{answer_2}} {{answer_1}}?\")\nanswer_5: str = qa_model(f\"The title of the book that won the {{answer_4}}\", answer_4=answer_4)",
-    "gold_hops": [
-      "What book won the first Hugo Award for Best Novel?"
-    ],
-    "model_hops": [
-      "What is the name of the award given to science fiction excellence?",
-      "What year was the first Hugo Award presented?",
-      "For what category was the first Hugo Award awarded?",
-      "What work won the {answer_3} category at the {answer_2} {answer_1}?",
-      "The title of the book that won the {answer_4}"
-    ],
-    "gold_hop_count": 1,
-    "model_hop_count": 5,
-    "hop_ratio": 5.0,
-    "hop_diff": 4,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.2,
-    "recall": 1.0,
-    "f1": 0.33333333333333337,
-    "equivalent_final": 0
-  },
-  {
     "id": "c0d02e79",
     "question": "What organization was Gordon Freeman's primary antagonist in the second Half-Life game?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the title of the second Half-Life game?\")\nanswer_2: str = qa_model(\"What organization was Gordon Freeman's primary antagonist in '{answer_1}'?\", answer_1=answer_1)",
@@ -7261,36 +7144,6 @@
     "precision": 0.3333333333333333,
     "recall": 0.5,
     "f1": 0.4,
-    "equivalent_final": 0
-  },
-  {
-    "id": "c6452b3f",
-    "question": "How old was John Lennon when he died?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is John Lennon's date of birth?\")\nanswer_2: str = qa_model(\"What is John Lennon's date of death?\")\nanswer_3: str = qa_model(\"How old was a person born on {answer_1} who died on {answer_2}?\", answer_1=answer_1,",
-    "model_dsl": "answer_1: str = qa_model(\"When did John Lennon die?\")\nanswer_2: str = qa_model(\"What year was John Lennon born?\")\nanswer_3: str = qa_model(\"{answer_1} - {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "What is John Lennon's date of birth?",
-      "What is John Lennon's date of death?",
-      "How old was a person born on {answer_1} who died on {answer_2}?"
-    ],
-    "model_hops": [
-      "When did John Lennon die?",
-      "What year was John Lennon born?",
-      "{answer_1} - {answer_2}"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 3,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 0.6666666666666666,
-    "f1": 0.6666666666666666,
     "equivalent_final": 0
   },
   {

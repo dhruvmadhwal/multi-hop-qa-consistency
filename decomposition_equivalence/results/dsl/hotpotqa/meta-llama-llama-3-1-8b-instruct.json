@@ -1,24 +1,8 @@
 [
   {
-    "id": "5a7a06935542990198eaf050",
-    "question": "Which magazine was started first Arthur's Magazine or First for Women?",
-    "dsl": "answer_1: str = qa_model(\"Was Arthur's Magazine launched before First for Women?\")\nanswer_2: str = qa_model(\"{answer_1}? If so, what magazine was it?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a879ab05542996e4f30887e",
     "question": "The Oberoi family is part of a hotel company that has a head office in what city?",
     "dsl": "answer_1: str = qa_model('What is the name of the hotel company owned by the Oberoi family?')\nanswer_2: str = qa_model('In which city is the headquarters of {answer_1}?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8d7341554299441c6b9fe5",
-    "question": "Musician and satirist Allie Goertz wrote a song about the \"The Simpsons\" character Milhouse, who Matt Groening named after who?",
-    "dsl": "answer_1: str = qa_model('Who created The Simpsons TV show?')\nanswer_2: str = qa_model('{answer_1} named the character Milhouse after whom?', answer_1='Matt Groening')",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -56,14 +40,6 @@
     "success": true
   },
   {
-    "id": "5a832c3455429954d2e2ec41",
-    "question": "Who was once considered the best kick boxer in the world, however he has been involved in a number of controversies relating to his \"unsportsmanlike conducts\" in the sport and crimes of violence outside of the ring.",
-    "dsl": "answer_1: str = qa_model(\"Who is often regarded as one of the greatest kickboxers of all time?\") \nanswer_2: str = qa_model(\"{answer_1}, what controversies surrounding unsportsmanlike conduct have they faced within their career?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"Outside of kickboxing, what violent crimes has {answer_1} committed?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a7d0db955429909bec76924",
     "question": "The Dutch-Belgian television series that \"House of Anubis\" was based on first aired in what year?",
     "dsl": "answer_1: str = qa_model('What TV show was House of Anubis based on?')\nanswer_2: str = qa_model('{answer_1} first aired in what year?', answer_1='answer_1')",
@@ -88,25 +64,9 @@
     "success": true
   },
   {
-    "id": "5aba66c855429939ce03dcdb",
-    "question": "Gunmen from Laredo starred which narrator of \"Frontier\"?",
-    "dsl": "answer_1: str = qa_model('Who narrated the TV series \"Frontier\"')\nanswer_2: str = qa_model('{answer_1} has also been involved with which other project?', answer_1=answer_1)\nanswer_3: str = qa_model('The TV show \"Gunmen from Laredo\" starred {answer_2}, correct?', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a7722d655429966f1a36c99",
     "question": "Where did the form of music played by Die Rhöner Säuwäntzt originate?",
     "dsl": "answer_1: str = qa_model('What type of music do Die Rhöner Säuwäntzt play?')\nanswer_2: str = qa_model('From what region does {answer_1} originate?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ade025e5542997dc790711e",
-    "question": "In which American football game was Malcolm Smith named Most Valuable player?",
-    "dsl": "answer_1: str = qa_model('What sport is commonly referred to as \"American Football\"?')\nanswer_2: str = qa_model('{answer_1} game where Malcolm Smith won MVP?', answer_1='answer_1')",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -152,25 +112,9 @@
     "success": true
   },
   {
-    "id": "5ab698885542995eadef002a",
-    "question": "American politician Joe Heck ran unsuccessfully against Democrat Catherine Cortez Masto, a woman who previously served as the 32nd Attorney General of where?",
-    "dsl": "answer_1: str = qa_model(\"Who is the 32nd Attorney General whose position was held by Catherine Cortez Masto?\")\nanswer_2: str = qa_model(\"In what state did {answer_1} serve as Attorney General?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ab345db55429969a97a8122",
     "question": "Which state does the drug stores, of which the CEO is Warren Bryant, are located?",
     "dsl": "answer_1: str = qa_model(\"Who is the CEO of CVS Pharmacy?\")\nanswer_2: str = qa_model(\"{answer_1} is the CEO of what company?\", answer_1=\"Warren Bryant\") \nanswer_3: str = qa_model(\"CVS Pharmacy has locations in what US states?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5adf732a5542993a75d264e9",
-    "question": "Which  American politician did Donahue replaced ",
-    "dsl": "answer_1: str = qa_model(\"On what TV show did Tom Snyder replace Phil Donahue?\")\n\nanswer_2: str = qa_model(\"{answer_1} previously hosted another talk show; who had this position before him?\", answer_1=\"The Tomorrow Show\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -208,33 +152,9 @@
     "success": true
   },
   {
-    "id": "5a76a401554299373536012b",
-    "question": "New Faces of 1952 is a musical revue with songs and comedy skits, it helped jump start the career of which young performer, and American actress?",
-    "dsl": "answer_1: str = qa_model(\"What type of performance is New Faces of 1952?\")\nanswer_2: str = qa_model(\"{answer_1} featuring what kind of content?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Why is New Faces of 1952 notable?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who benefited professionally from this event?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Is there an American female involved in this story?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If yes, then who is she?\", answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae3918b5542994393b9e709",
     "question": "Were Pavel Urysohn and Leonid Levin known for the same type of work?",
     "dsl": "answer_1: str = qa_model(\"Who is Pavel Urysohn?\")\nanswer_2: str = qa_model(\"What kind of contributions made by {answer_1} are notable?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}.\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who is Leonid Levin?\")\nanswer_5: str = qa_model(\"What kind of contributions made by {answer_4} are notable?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"{answer_5}?\".format(answer_5=answer_5))\nanswer_7: str = qa_model(\"Is {answer_6} equal to {answer_3}?\", answer_6=answer_6, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8efd3c55429918e830d179",
-    "question": "Are both The New Pornographers and Kings of Leon American rock bands?",
-    "dsl": "answer_1: bool = qa_model(\"Is The New Pornographers an American rock band?\")\nanswer_2: bool = qa_model(\"Is Kings of Leon an American rock band?\")\nanswer_3: str = qa_model(\"{answer_1} and {answer_2}\", answer_1=str(answer_1).lower(), answer_2=str(answer_2).lower())",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8b63755542997f31a41cfe",
-    "question": "750 7th Avenue and 101 Park Avenue, are located in which city?",
-    "dsl": "answer_1: str = qa_model(\"What cities contain addresses with numbers similar to '750 7th Avenue'?\") \nanswer_2: str = qa_model(\"Is '{answer_1}' also home to an address like '101 Park Avenue'?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"{answer_2}. If so, what is its name?\", answer_2=answer_2)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -248,49 +168,9 @@
     "success": true
   },
   {
-    "id": "5a7a02235542996c55b2dcd3",
-    "question": "Who was born first, Pablo Trapero or Aleksander Ford?",
-    "dsl": "answer_1: str = qa_model(\"When was Pablo Trapero born?\")\nanswer_2: str = qa_model(\"When was Aleksander Ford born?\")\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ac061ab554299294b218fac",
-    "question": "Are Jane and First for Women both women's magazines?",
-    "dsl": "answer_1: bool = qa_model(\"Is Jane a magazine aimed at women?\")\nanswer_2: bool = qa_model(\"Is First for Women a magazine primarily targeting females?\")\nanswer_3: bool = qa_model(\"{answer_1} and {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab5a2f85542997d4ad1f197",
-    "question": "What profession does Nicholas Ray and Elia Kazan have in common?",
-    "dsl": "answer_1: str = qa_model(\"Is Nicholas Ray an American director?\")\nanswer_2: bool = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is Elia Kazan also an American director?\")\nanswer_4: bool = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What professions do Americans typically work as?\")\nanswer_6: list[str] = qa_model(\"{answer_5}\", answer_5=answer_5)\nanswer_7: str = qa_model(\"What professions do {answer_2} and {answer_4} have in common with {answer_6}?\", \n                        answer_2=answer_2, answer_4=answer_4, answer_6=', '.join(answer_6))",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5abd7ca05542993062266cab",
     "question": "Where is the company that purchased Aixam based in?",
     "dsl": "answer_1: str = qa_model(\"Who owns Aixam?\")\nanswer_2: str = qa_model(\"Where is {answer_1} headquartered?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8ce5c7554299441c6b9f64",
-    "question": "Which documentary is about Finnish rock groups, Adam Clayton Powell or The Saimaa Gesture?",
-    "dsl": "answer_1: str = qa_model('Is \"Adam Clayton Powell\" a Finnish rock group?')\nanswer_2: str = qa_model('\"The Saimaa Gesture\" is what type of media?', answer_1=answer_1)\nanswer_3: str = qa_model('If \"{answer_2}\" equals \"documentary\", then what is it about?', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a81ff1d554299676cceb1c3",
-    "question": "Who was inducted into the Rock and Roll Hall of Fame, David Lee Roth or Cia Berg?",
-    "dsl": "answer_1: str = qa_model('Is David Lee Roth in the Rock and Roll Hall of Fame?')\nanswer_2: str = qa_model('{answer_1}? If True, then what about Cia Berg?', answer_1=qa_model('Is Cia Berg in the Rock and Roll Hall of Fame?'))",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -304,33 +184,9 @@
     "success": true
   },
   {
-    "id": "5a8a2ebc5542996c9b8d5e33",
-    "question": "The Royal Commission into Drug Trafficking (1977–1979) or Woodward Royal Commission was a royal commission initiated by the New South Wales Government to investigate drug trafficking in New South Wales, Australia, especially links between the New South Wales Police and Mafia, The Honoured Society, is a Calabrian 'Ndrangheta criminal confederation, started in Melbourne and currently active in all of which country?  ",
-    "dsl": "answer_1: str = qa_model('What is the name of the royal commission about drug trafficking in NSW, Australia?')\nanswer_2: str = qa_model('In what years was the \"{answer_1}\" held?', answer_1=answer_1)\nanswer_3: str = qa_model('For what purpose was the \"{answer_1}\" established?', answer_1=answer_1)\nanswer_4: str = qa_model('What were some specific targets of investigation during the \"{answer_1}\"?', answer_1=answer_1)\nanswer_5: str = qa_model('What is the name of the Italian organised crime group being investigated by the \"{answer_1}\"?', answer_1=answer_1)\nanswer_6: str = qa_model('From which city did the \"{answer_5}\" originate?', answer_5=answer_5)\nanswer_7: str = qa_model('In which countries is the \"{answer_5}\" currently active?', answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5add28c85542992ae4cec4be",
-    "question": "The 337th Flight Test Squadron (337 FLTS) was most recently part of the 46th Test Wing and based at McClellan Air Force Base, a former United States Air Force base located in the North Highlands area of Sacramento County, in which US state?",
-    "dsl": "answer_1: str = qa_model('What is the name of the squadron \"337 FLTS\"?')\nanswer_2: str = qa_model(f\"What unit was {answer_1} last assigned to?\", answer_1=answer_1)\nanswer_3: str = qa_model(f\"Based at what location was {{answer_2}}?\", answer_2=answer_2)\nanswer_4: str = qa_model(f\"In which county is {{answer_3}} located?\", answer_3=answer_3)\nanswer_5: str = qa_model(f\"In which U.S. state is {{answer_4}} located?\", answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a7d90195542991319bc93cf",
     "question": "The axial turbojet Pirna 014 was designed by engineers from this German aircraft and aircraft engine manufacturer based in which city?",
     "dsl": "answer_1: str = qa_model(\"Who developed the Pirna 014 jet engine?\")\nanswer_2: str = qa_model(\"{answer_1} is headquartered in what city?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5abe3f9455429976d4830aaa",
-    "question": "Which faith is designated to the University of Providence, private university accredited by the NW association of Schools and Colleges and located in a third largest city in Montana after being passed by Missoula? ",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the private university accredited by the Northwest Commission of Schools and Colleges and located in a large city in Montana?\")\nanswer_2: str = qa_model(\"What is the name of the faith associated with {answer_1}?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -352,22 +208,6 @@
     "success": true
   },
   {
-    "id": "5a760a5f554299109176e629",
-    "question": "What American country music singer-songwriter, born in May of 1942, sang a duet with her ex-husband the same year that he released the song \"The Battle?\"",
-    "dsl": "answer_1: str = qa_model('Who is an American country music singer-songwriter born in May 1942?')\nanswer_2: str = qa_model('{answer_1} whom ex-husband released what song in 1942?', answer_1=answer_1)\nanswer_3: str = qa_model('Did {answer_1} sing a duet with their ex-husband when they released \"{answer_2}\"?', answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a7a52745542996c55b2dd4f",
-    "question": "Who was born first, Francis Nethersole or Elizabeth Stuart?",
-    "dsl": "answer_1: str = qa_model(\"Who is Francis Nethersole?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is Elizabeth Stuart?\")\nanswer_4: str = qa_model(\"When was {answer_3} born?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_2} < {answer_4}\", answer_2=answer_2, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac1f7f355429964131be2ae",
     "question": "What does the Hacker-Pschorr Brewery have to limit in order to comply with German regulations?",
     "dsl": "answer_1: str = qa_model('Is Hacker-Pschorr Brewery a brewery in Germany?')\nanswer_2: str = qa_model('{answer_1}. If so, what do breweries like it need to limit under German regulations?', answer_1=answer_1)",
@@ -379,14 +219,6 @@
     "id": "5a74248855429929fddd83e5",
     "question": "Don Barry Mason was the founder of the Psychedelic Shamanistic Institute (PSI), which other member that's Welsh, that died on 10 April 2016?",
     "dsl": "answer_1: str = qa_model('Who founded the Psychedelic Shamanistic Institute (PSI)?')\nanswer_2: str = qa_model('{answer_1}, which PSI member is Welsh?', answer_1='Don Barry Mason')\nanswer_3: str = qa_model('On what date did {answer_2} die?', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5abd04f15542996e802b467e",
-    "question": "What male actor starred in The Messenger?",
-    "dsl": "answer_1: str = qa_model('What is the name of the 2015 American drama film \"The Messenger\"?')\nanswer_2: str = qa_model('Is the main character in \"{answer_1}\" male?', answer_1=answer_1)\nanswer_3: str = qa_model('{answer_2}. If yes, what is his name?', answer_2=answer_2)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -424,14 +256,6 @@
     "success": true
   },
   {
-    "id": "5a8ae49155429951533613a3",
-    "question": "In what show did Cynthia Nixon receive the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series and a Screen Actors Guild Award for her performance?",
-    "dsl": "answer_1: str = qa_model(\"For what role did Cynthia Nixon win the 2004 Primetime Emmy Award for Outstanding Supporting Actress in a Comedy Series?\")\nanswer_2: str = qa_model(\"{answer_1}. In what TV series did she play this role?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what show did Cynthia Nixon also receive a Screen Actors Guild Award for her performance?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a74bdbf5542996c70cfadc7",
     "question": "Lee Jun-fan played what character in \"The Green Hornet\" television series?",
     "dsl": "answer_1: str = qa_model('Who is Lee Jun-fan?')\nanswer_2: str = qa_model('{answer_1} played what role in The Green Hornet?', answer_1='Bruce Lee')",
@@ -456,22 +280,6 @@
     "success": true
   },
   {
-    "id": "5ab70446554299110f219a94",
-    "question": "Roger Avary (born August 23, 1965) is a Canadian film and television producer, screenwriter and director in the American mass media industry, he wrote the screenplay for Beowulf, a 2007 British-American 3D motion capture epic fantasy film, directed by who?",
-    "dsl": "answer_1: str = qa_model(\"Who is Roger Avary?\")\nanswer_2: str = qa_model(\"{answer_1} wrote the screenplay for what film?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"The film '{answer_2}' is an epic fantasy film, it is also a 3D motion capture film, what type of genre is this style of filmmaking typically associated with?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"The film '{answer_2}' was produced in which year?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"The film '{answer_2}' is a co-production between two countries, one being Britain, what is the other country involved in its production?\", answer_2=answer_2)\nanswer_6: str = qa_model(\"The film '{answer_2}' was directed by whom?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5adbe1e755429947ff173853",
-    "question": "The American Pre-Code comedy film featuring an American actress, dancer, and singer, widely known for performing in films and RKO's musical films, was released in what year?",
-    "dsl": "answer_1: str = qa_model('Who is the American actress, dancer, and singer known for performing in films and RKO\\'s musical films?')\nanswer_2: str = qa_model('In what year was the pre-code comedy film starring {answer_1} released?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a904e725542995651fb5118",
     "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
     "dsl": "answer_1: str = qa_model('What song spent one week at No. 1 on the Billboard Hot 100 chart ahead of an edited version of \"Just the Two of Us\"?')\nanswer_2: str = qa_model('{answer_1} by whom?', answer_1=answer_1)\nanswer_3: str = qa_model('For how many weeks did {answer_2} spend at No. 1 on the Billboard Hot 100 chart?', answer_2=answer_2)",
@@ -483,38 +291,6 @@
     "id": "5a7daae35542990b8f503a1d",
     "question": "Which band has more members, Saint Motel or Curve?",
     "dsl": "answer_1: str = qa_model(\"How many members are there in the band Saint Motel?\")\nanswer_2: int = qa_model(\"How many members are there in the band Curve?\")\nanswer_3: bool = qa_model(\"{answer_1} > {answer_2}\", answer_1=str(answer_1), answer_2=str(answer_2))",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae6038155429929b0807a55",
-    "question": "\"Funnybot\" is the second episode of the fifteenth season of which American animated television series, created by Trey Parker and Matt Stone?  ",
-    "dsl": "answer_1: str = qa_model('What American animated TV show was created by Trey Parker and Matt Stone?')\nanswer_2: str = qa_model('{answer_1} has how many seasons?', answer_1=answer_1)\nanswer_3: str = qa_model('The fifteenth season of {answer_1} contains what episodes?', answer_1=answer_1)\nanswer_4: str = qa_model('What is the name of the second episode of {answer_3}?'.format(answer_3=answer_3), answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a71458e5542994082a3e738",
-    "question": "Which private research university is located in Chestnut Hill, Massachusetts Boston College or Stanford University? ",
-    "dsl": "answer_1: str = qa_model('Is Stanford University located in Chestnut Hill, Massachusetts?')\nanswer_2: str = qa_model('{answer_1}. If false, what other private research universities are there?', answer_1=answer_1)\nanswer_3: str = qa_model('Is Boston College one of {answer_2}?', answer_2=answer_2) \nanswer_4: str = qa_model('If true, then which one is it?', answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a73332b5542992359bc3287",
-    "question": "What American stage, film, and television actor  who also appeared in a large number of musicals, played Samson in the 1949 film \"Samson and Delilah\".",
-    "dsl": "answer_1: str = qa_model(\"Who played Samson in the 1949 film \\\"Samson and Delilah\\\"?\")\n\nanswer_2: str = qa_model(\"Is this person an American stage, film, and television actor who has also appeared in a large number of musicals?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae500fd55429908b63264d8",
-    "question": "Iqaluit Airport and Canadian North are based out of what country?",
-    "dsl": "answer_1: str = qa_model('What airport code corresponds to \"Iqaluit Airport\"?')\nanswer_2: str = qa_model('What city is \"{answer_1}\" located in?', answer_1=answer_1)\nanswer_3: str = qa_model('What province or territory is \"{answer_2}\" part of?', answer_2=answer_2)\nanswer_4: str = qa_model('What countries make up \"{answer_3}\"?', answer_3=answer_3)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -536,14 +312,6 @@
     "success": true
   },
   {
-    "id": "5ae3345f55429928c4239682",
-    "question": "Are both Tim McIlrath and Spike Slawson American punk rock musicians?",
-    "dsl": "answer_1: bool = qa_model(\"Is Tim McIlrath an American musician?\")\nanswer_2: bool = qa_model(\"Is Spike Slawson an American musician?\")\nanswer_3: str = qa_model(\"{answer_1} and {answer_2}\", answer_1=str(answer_1).lower(), answer_2=str(answer_2).lower())",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac1b48f55429963665198f3",
     "question": "The Golden Globe Award winner for best actor from \"Roseanne\" starred along what actress in Gigantic?",
     "dsl": "answer_1: str = qa_model('Who won the Golden Globe Award for Best Actor in a Television Series Musical or Comedy for \"Roseanne\"?')\nanswer_2: str = qa_model(f\"What other female actors were in the movie starring {answer_1}?\")\nanswer_3: str = qa_model(f\"With whom did {answer_1} star in the movie {answer_2}?\")",
@@ -560,41 +328,9 @@
     "success": true
   },
   {
-    "id": "5ab9121555429919ba4e238a",
-    "question": "Still Da Baddest is the fourth studio album by American rapper Trina, following the poor chart performance, \"I Got a Thang for You\" featuring which American singer/songwriter, record producer, business woman, and television personality, and was born in Oakland, California?",
-    "dsl": "answer_1: str = qa_model('Who is the featured artist on the song \"I Got a Thang for You\"?')\nanswer_2: str = qa_model('\"{}\" features {}, she was born in {}.', answer_1, answer_1, answer_3)\nanswer_3: str = qa_model('{}', answer_1='Oakland')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5abf037a5542993fe9a41dbe",
-    "question": "What profession does Am Rong and Alexandre Rockwell have in common?",
-    "dsl": "answer_1: str = qa_model(\"Is Am Rong male?\")\nanswer_2: bool = eval(answer_1)\nanswer_3: str = \"male\" if answer_2 else \"female\"\nanswer_4: str = qa_model(f\"What profession does {answer_3} director Alexandre Rockwell have?\")\nanswer_5: str = qa_model(f\"What professions does {answer_3} person Am Rong have?\")\nanswer_6: list[str] = [x.strip() for x in qa_model(f\"{answer_4} and what other professions does {answer_5}?\").split('and')]\nanswer_7: set[str] = set([answer_4])\nfor i in range(0,len(answer_6)):\n    answer_7.add(qa_model(f\"Do any of these match {answer_4}: {answer_6[i]}\"))\ncommon_profession: str = ', '.join(list(filter(lambda x:x != '',[str(x) for x in answer_7])))\nprint(common_profession)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab3ed12554299753aec59f3",
-    "question": "El Nuevo Cojo and Golf Magazine are both special interest publications but which one is owned by Time Inc?",
-    "dsl": "answer_1: str = qa_model(\"Is El Nuevo Cojo a publication owned by Time Inc?\")\nanswer_2: str = qa_model(\"{answer_1}? If so, what other magazine also has this ownership status?\", answer_1=\"yes\" if \"yes\" else \"no\") \nanswer_3: str = qa_model(\"Does Time Inc own {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5abcfc3b554299114383a1ad",
     "question": "Who funds the bowling team that includes the school bus driver for Springfield Elementary School?",
     "dsl": "answer_1: str = qa_model('What town is Springfield Elementary School located in?')\nanswer_2: str = qa_model('What is the name of the bowling team that competes against Shelbyville Elementary School?')\nanswer_3: str = qa_model('Who owns the bowling team \"{answer_2}\"?', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a74f2ff5542993748c89748",
-    "question": "What city are George Washington University Hospital and MedStar Washington Hospital Center located in?",
-    "dsl": "answer_1: str = qa_model(\"What university has a hospital named George Washington University Hospital?\")\nanswer_2: str = qa_model(\"{answer_1} is located in what city?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is MedStar Washington Hospital Center also located in {answer_2}?\", answer_2=answer_2) \nanswer_4: str = qa_model(\"If true, then what city are both hospitals located in?\", answer_3=answer_3)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -664,14 +400,6 @@
     "success": true
   },
   {
-    "id": "5ae5b3df5542992663a4f20b",
-    "question": "South Korean actor Kim Yool-ho starred in what 2016 movie directed by Yeon Sang-ho Yeon Sang-ho and starring actors Gong Yoo, Jung Yu-mi, and Ma Dong-seok?",
-    "dsl": "answer_1: str = qa_model('Who is the director of Train to Busan?')\nanswer_2: str = qa_model('{answer_1} directed which 2016 movie?', answer_1=answer_1)\nanswer_3: str = qa_model('Starring whom, \"{answer_2}\"', answer_2=answer_2)\nanswer_4: str = qa_model('The cast of \"{answer_3}\" includes whom else besides Gong Yoo, Jung Yu-mi, and Ma Dong-seek?', answer_3=answer_3)\nanswer_5: str = qa_model('Kim Yoel-Ho starred in \"{answer_4}\", but we want another movie he starred in.', answer_4=answer_4)\nanswer_6: str = qa_model('List movies starring Kim Yoel-Ho; pick one other than \"{answer_5}\"', answer_5=answer_5) \nanswer_7: str = qa_model(f'The 2016 movie directed by {answer_1}, starring Gong Yoo, Jung Yu-Mi, and Ma Dong-Seok is \"{answer_6}\"') , answer_1=answer_1, answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac2423755429951e9e684ff",
     "question": "According to the 2006 census what is the population of the city in which James Iroha Uchechukwu was born ?",
     "dsl": "answer_1: str = qa_model('Who is James Iroha Uchechukwu?')\nanswer_2: str = qa_model('According to Wikipedia, where was {answer_1} born?', answer_1=answer_1)\nanswer_3: str = qa_model('According to the 2006 census, what is the population of {answer_2}?', answer_2=answer_2)",
@@ -683,22 +411,6 @@
     "id": "5a822d4655429926c1cdae45",
     "question": "What actor in the film D.C. Cab also had a role in the TV series Barney Miller?",
     "dsl": "answer_1: str = qa_model('What is the name of the film \"D.C. Cab\"?')\nanswer_2: str = qa_model(f\"What actors were in {{answer_1}}?\", answer_1=answer_1)\nanswer_3: str = qa_model(f\"Did any of the actors mentioned in {{{{answer_2}}}}} appear in the TV show \\\"Barney Miller\\\"?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab9672655429970cfb8eabd",
-    "question": "Which industry do Richard Hawley and Chicago's Catherine belong to? ",
-    "dsl": "answer_1: str = qa_model(\"Who is Richard Hawley?\")\nanswer_2: str = qa_model(\"What type of artist is {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}. In what industry does this category work?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5abb1f745542996cc5e49fb5",
-    "question": "Are Pam Veasey and Jon Jost both American?",
-    "dsl": "answer_1: bool = qa_model(\"Is Pam Veasey an American person?\")\nanswer_2: bool = qa_model(\"Is Jon Jost an American filmmaker?\")\nanswer_3: str = \"Are {answer_1} and {answer_2}?\".format(answer_1=str(answer_1).lower(), answer_2=str(answer_2).lower())",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -824,14 +536,6 @@
     "success": true
   },
   {
-    "id": "5a90454855429933b8a204bb",
-    "question": "Are Wenling and Xinzheng both in China?",
-    "dsl": "answer_1: bool = qa_model(\"Is Wenling in China?\")\nanswer_2: bool = qa_model(\"Is Xinzheng in China?\")\nanswer_3: str = \"Yes\" if answer_1 == True else \"No\"\nif answer_3 == \"Yes\":\n    print(f\"{answer_3}. Wenling is in China.\")\nelse:\n    print(answer_3 + \". Wenling is not in China.\")\n\nprint(\"\\n\")\n\nanswer_3: str = \"Yes\" if answer_2 == True else \"No\"\nif answer_3 == \"Yes\":\n    print(f\"{answer_3}. Xinzheng is in China.\")\nelse:\n    print(answer_3 + \". Xinzheng is not in China.\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5abeed7e5542993fe9a41da0",
     "question": "What is the birth date of the coach of the 2014-15 Michigan Wolverines men's basketball team?",
     "dsl": "answer_1: str = qa_model(\"Who coached the 2014–15 Michigan Wolverines men's basketball team?\")\nanswer_2: str = qa_model(\"On what date was {answer_1} born?\", answer_1=answer_1)",
@@ -856,14 +560,6 @@
     "success": true
   },
   {
-    "id": "5a7a0d455542990783324e13",
-    "question": "When a Man Falls in Love, is a 2013 South Korean television series, starring Song Seung-heon, Shin Se-kyung, Chae Jung-an, and which South Korean actor, born on ? ",
-    "dsl": "answer_1: str = qa_model(\"Who stars alongside Song Seung-heon, Shin Se-kyung, and Chae Jung-an in the TV series 'When a Man Falls in Love'?\")\n\nanswer_2: str = qa_model(\"{answer_1} is a South Korean actor, what is his birthdate?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a760f6855429976ec32bcf9",
     "question": "What retailer is the second-largest in the United States and has a commercial featuring the American artist who was 1st runner-up in the 2005 USA Weekend Magazine's songwriting competition?",
     "dsl": "answer_1: str = qa_model('Who won the 2005 USA Weekend Magazine\\'s songwriting competition?')\nanswer_2: str = qa_model('Was there an American artist who came in second place at the 2005 USA Weekend Magazine\\'s songwriting competition?', answer_1=answer_1)\nanswer_3: str = qa_model('Is this person featured in any commercials by retailers with physical stores across multiple states?')\nanswer_4: str = qa_model('Does \"{answer_3}\" operate more than one store location within each state they do business in?', answer_3=answer_3)\nanswer_5: str = qa_model('Is \"{answer_4}\" larger than Walmart?', answer_4=answer_4)",
@@ -875,14 +571,6 @@
     "id": "5a8a35625542992d82986efd",
     "question": "Which English actor of stage, film and television from the 1978 BBC drama \"Pennies From Heaven\" appeared in the 2006 BBC Four television play \"Kenneth Williams: Fantabulosa!?\"",
     "dsl": "answer_1: str = qa_model('Who acted in the 1978 BBC drama \"Pennies From Heaven\"?')\nanswer_2: str = qa_model(f'Is \"{answer_1}\" an English actor?')\nanswer_3: str = qa_model(f'Did \"{answer_1}\" appear in the 2006 BBC Four television play \"Kenneth Williams: Fantabulosa!?\"', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab42ebd5542992339550047",
-    "question": "Who hosted both Miss USA 1968 and The Price Is Right?",
-    "dsl": "answer_1: str = qa_model(\"Who hosted Miss USA 1968?\")\nanswer_2: str = qa_model(\"Who also hosts The Price Is Right?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -907,14 +595,6 @@
     "id": "5add85b65542997545bbbd61",
     "question": "The Bass Rock Lighthouse was next to what Castle?",
     "dsl": "answer_1: str = qa_model('What castle is near \"The Bass Rock\"?')\nanswer_2: str = qa_model('{answer_1}', answer_1='Dunglass') # Dunglass Castle is known to be close by \nanswer_3: str = qa_model('\"{answer_2}\"', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ac068d25542996f0d89cba2",
-    "question": "Gülhane Park and Zografeion Lyceum, are located in which country?",
-    "dsl": "answer_1: str = qa_model(\"What are the names of two historical sites mentioned?\")\nanswer_2: str = qa_model(\"{answer_1} are located in what countries?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"Select one common country among {answer_2}\", answer_2=answer_2)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -968,30 +648,6 @@
     "success": true
   },
   {
-    "id": "5ab93287554299753720f78f",
-    "question": "What type of vegetation does Kniphofia and Baptisia have in common?",
-    "dsl": "answer_1: str = qa_model(\"Is Kniphofia native to South Africa?\")\nanswer_2: bool = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If {answer_2}, what type of plant is Kniphofia?\")\nanswer_4: str = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Does Baptisia share any characteristics with {answer_4}?\", answer_4=answer_4)\nanswer_6: bool = qa_model(\"{answer_5}\", answer_5=answer_5)\nanswer_7: str = qa_model(\"If {answer_6}, then what do they have in common regarding their vegetation?\", answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae64cab5542991bbc9760be",
-    "question": "Californian rock band Lit recorded A Place in the Sun in 1995, but what's their best known song?",
-    "dsl": "answer_1: str = qa_model('Is Lit a California-based rock band?')\nanswer_2: str = qa_model('{answer_1}. If so, when did they record \"A Place in the Sun\"?', answer_1=answer_1)\nanswer_3: bool = eval(answer_2 == 'True') \nanswer_4: str = qa_model('\"Lit\" if True else \"not Lit.', answer_3=answer_3)\nanswer_5: str = qa_model('Did Lit release \"My Own Worst Enemy\"?', answer_4=answer_4)\nanswer_6: bool = eval(answer_5 == 'Yes.')\nanswer_7: str = qa_model('If yes, then it\\'s likely this one; otherwise find another popular track by Lit.', answer_6=answer_6)\nanswer_8: str = qa_model(f\"What is the most popular song by {answer_7}?\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae64cbf5542992ae0d162c1",
-    "question": "Gary Harrison, began his career in the 1970s and has written over how many major-label recorded songs including several number-one hits, another artist who have recorded his work include Bryan White, an American country music artist?",
-    "dsl": "answer_1: int = qa_model(\"In what decade did Gary Harrison begin his career?\")\nanswer_2: int = qa_model(\"How many decades did Gary Harrison begin his career span across?\")\nanswer_3: bool = qa_model(\"Is Gary Harrison active during the year 1980?\")\nanswer_4: list = qa_model(\"List all years Gary Harrison started working.\")\nanswer_5: set = qa_model(\"Set of years when Gary Harrison stopped working.\")\n\nanswer_6: str = qa_model(\"Gary Harrison worked with which genre of music primarily?\")\nanswer_7: str = qa_model(\"{answer_6} artists similar to Bryan White\", answer_6=answer_6)\n\nanswer_8: str = qa_model(\"Bryan White is an example of which type of musician?\")\nanswer_9: str = qa_model(\"Another example of {answer_8}\", answer_8=answer_8)\n\nanswer_10: str = qa_model(\"Other than Bryan White, name one other artist who recorded Gary Harrison's song.\")\nanswer_11: str = qa_model(\"The total count of major label recordings by Gary Harrison includes at least how many songs.\", answer_10=answer_10)\n\nanswer_12: str = qa_model(\"Including some number one hits, describe the quality of Gary Harrisons songs.\") \nanswer_13: str = qa_model(\"Describe the style of Gary Harrisons songs\")  \nanswer_14: str = qa_model(\"Based on {answer_13}, estimate the quantity of songs Gary Harrison had produced before he retired.\", answer_13=answer_13)  \n\nanswer_15: str = qa_model(\"Gary Harrison has been involved in writing more than {answer_14}.\", answer_14=answer_14)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5abae52a5542996cc5e49eea",
     "question": "The 1976 German Grand Prix was won by a driver who retired in what year?",
     "dsl": "answer_1: str = qa_model('Who won the 1976 German Grand Prix?')\nanswer_2: str = qa_model('{answer_1} retired in what year?', answer_1='Jochen Mass') # Jochen Mass won the race \n# Note: This example uses an assumption about the winner since it wasn't specified.\n# In real-world application you would use the actual result of answer_1 to fill this variable.",
@@ -1019,14 +675,6 @@
     "id": "5ae2e27155429928c423952a",
     "question": "What is the length of the River which has Wild Horse Creek as a tributary ?",
     "dsl": "answer_1: str = qa_model(\"What river has Wild Horse Creek as a tributary?\")\nanswer_2: str = qa_model(\"What is the length of {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a80d30655429938b61421fe",
-    "question": "Are Manhattan West and Singer Building both projects in New York?",
-    "dsl": "answer_1: bool = qa_model(\"Is Manhattan West located in New York?\")\nanswer_2: bool = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: bool = qa_model(\"Is The Singer Building located in New York?\")\nanswer_4: bool = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: bool = qa_model(\"( {answer_2} ) & ( {answer_4} )\", answer_2=answer_2, answer_4=answer_4)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1064,49 +712,9 @@
     "success": true
   },
   {
-    "id": "5ac12fda5542994d76dccdb0",
-    "question": "Jo Ann Terry won the 80m hurdles event at what Sao Paulo-based event from 1963?",
-    "dsl": "answer_1: str = qa_model('What city is known by the nickname \"São Paulo\"?')\nanswer_2: str = qa_model('{answer_1}-based athletics events', answer_1=answer_1)\nanswer_3: str = qa_model('Athletics events held in {answer_2}', answer_2=answer_2)\nanswer_4: str = qa_model('Events with an 80 m hurdle race', answer_3=answer_3)\nanswer_5: str = qa_model('Track and field competitions held since 1963', answer_4=answer_4)\nanswer_6: str = qa_model('Winners of the women\\'s 80 m hurdles competition', answer_5=answer_5)\nanswer_7: str = qa_model('Jo Ann Terry wins', answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8e171b554299068b959e5a",
-    "question": "Pearl Lowe and Alison Goldfrapp, is of which nationality?",
-    "dsl": "answer_1: str = qa_model(\"Who are Pearl Lowe and Alison Goldfrapp?\")\nanswer_2: str = qa_model(\"{answer_1} is of what nationality?\", answer_1=\"Pearl Lowe and Alison Goldfrapp\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a79c7f95542994bb9457099",
-    "question": "Which British company whose majority of its business interests are in Asia was related to the London Based Trading house Matheson & Company?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the British company with most of its business interests in Asia?\")\nanswer_2: str = qa_model(\"With what other trading house has {answer_1} been associated?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2} is a London-based trading house; what is its full name?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a731dee5542992359bc3238",
     "question": "What man, also known as mi Sde-Or, created a military self-defense system developed for the Israel Defense Forces?",
     "dsl": "answer_1: str = qa_model(\"Who is also known as mi Sde-Or?\")\nanswer_2: str = qa_model(\"{answer_1}, what military self-defense system did you develop?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"For whom did you develop {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae377a35542994393b9e6db",
-    "question": "Do musicians Robert Fleischman and Jimmy Barnes have the same nationality?",
-    "dsl": "answer_1: str = qa_model(\"Is Robert Fleischman an American musician?\")\nanswer_2: bool = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is Jimmy Barnes an Australian musician?\")\nanswer_4: bool = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Are both {answer_2} and {answer_4}? \", answer_2=str(answer_2), answer_4=str(answer_4))",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae655c855429908198fa599",
-    "question": "What is the name of this American multinational corporation that provides IT services, headquartered in New Jersey, that acquired Mirabeau?",
-    "dsl": "answer_1: str = qa_model(\"Is Mirabeau an acquisition target by multiple companies?\")\nif \"no\" in answer_1.lower():\n    answer_2: str = qa_model(\"What company has acquired Mirabeau?\")\nelse:\n    answer_2: str = qa_model(\"List all companies that have acquired Mirabeau.\")\nanswer_3: str = qa_model(f\"What US state is home to the headquarters of {answer_2}?\") \nanswer_4: str = qa_model('Does \"{answer_2}\" provide information technology services?')\nif \"yes\" in answer_4.lower():  \n    answer_5: str = qa_model(f\"What is the name of the {answer_3} based {answer_4}-providing company that acquired Mirabeau?\")\nelse:\n    answer_5: str = qa_model(f\"Name one major {answer_3} based company providing it services.\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1120,14 +728,6 @@
     "success": true
   },
   {
-    "id": "5ab74412554299110f219ae8",
-    "question": "The Canada Memorial in Green Park, London, United Kingdom, commemorates members of the Canadian Forces killed during the First and Second World Wars, the memorial was the result of lobbying and fund raising, much of it in Canada, by the former Canadian media tycoon Conrad Moffat Black, his title is what, of this British former newspaper publisher and author?",
-    "dsl": "answer_1: str = qa_model('Who is Conrad Moffat Black?')\nanswer_2: str = qa_model('{answer_1}, whose other name is what?', answer_1='Conrad Moffat Black')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac4bfd05542997ea680caab",
     "question": "WNP-3 and WNP-5 were constructed by the agency formed in which year?",
     "dsl": "answer_1: str = qa_model(\"What agencies were responsible for constructing WNP-3 and WNP-5?\")\nanswer_2: str = qa_model(\"{answer_1} were formed in what years?\", answer_1=answer_1)",
@@ -1136,33 +736,9 @@
     "success": true
   },
   {
-    "id": "5ab72adb5542993667793f5d",
-    "question": "he Central Harbourfront is a waterfront site it is the result of Central and Wan Chai Reclamation, and it sits to the east of the International Finance Centre (IFC), a skyscraper and an integrated commercial development on the waterfront of the Central District, of which territory?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the area known as the Central Harbourfront?\")\nanswer_2: str = qa_model(\"What is the result of the reclamation project involving Central and Wan Chai?\")\nanswer_3: str = qa_model(\"What sites sit to the east of the IFC building?\")\nanswer_4: str = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What district contains the waterfront with the IFC building?\")\nanswer_6: str = qa_model(\"Of what territory is the {answer_5} district?\", answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5abb06bc554299232ef4a3bb",
     "question": "What city does Bundestag and Reichstag building have in common?",
     "dsl": "answer_1: str = qa_model('What is the name of the German parliament\\'s chamber?')\nanswer_2: str = qa_model('{answer_1} is held in what location?', answer_1=answer_1)\nanswer_3: str = qa_model('Is there another notable government building with this name in Berlin?')\nanswer_4: str = qa_model('If yes, then what other notable government buildings share their names with each other in Berlin?')\nanswer_5: str = qa_model('What do these two locations have in common?')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab51d295542996a3a96a01f",
-    "question": "Which musician, Edwyn Collins or Jimmie Ross, played the bass guitar?",
-    "dsl": "answer_1: str = qa_model(\"Is Edwyn Collins male?\")\nanswer_2: bool = eval(answer_1)\nanswer_3: str = \"Edwyn\" if answer_2 else \"Jimmie\"\nanswer_4: str = qa_model(f\"What instrument(s) do musicians like {answer_3} typically play?\")\nanswer_5: list[str] = [\"bass\", \"guitar\"]\nif any(instrument.lower() in s.lower() for instrument in answer_5 for s in [answer_3]):\n    print('answer_6:', f\"The person you're looking for is likely to be {answer_3}.\") \nelse:\n    print('answer_6:',f\"It seems unlikely this person plays the bass.\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae3cf7e5542990afbd1e1e2",
-    "question": "what is the 3112 acre Pennsylvania state park that took over 11,000 to make due to the wave action of lake Erie called?",
-    "dsl": "answer_1: str = qa_model('What body of water borders the US states New York and Pennsylvania?')\nanswer_2: str = qa_model('What is the name of the largest island within Lake Erie?')\nanswer_3: str = qa_model('What is the name of the 3112-acre Pennsylvania state park situated on South Bass Island?', answer_2=answer_2)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1184,14 +760,6 @@
     "success": true
   },
   {
-    "id": "5a75e7215542992db947370a",
-    "question": "Which American singer-songwriter known as \"the Caruso of Rock\", recorded on the Monument Records label and had hits such as \"Pretty One,\" and \"Uptown\"?",
-    "dsl": "answer_1: str = qa_model('Who is an American singer-songwriter nicknamed \"the Caruso of Rock\"')\nanswer_2: str = qa_model('{answer_1}, what record labels has he been signed to?', answer_1=answer_1)\nanswer_3: str = qa_model('Has {answer_2} ever worked with Monument Records?'.format(answer_2=answer_2), answer_2=answer_2)\nanswer_4: str = qa_model('Does \"{answer_3}\" imply they have any notable songs?'.format(answer_3=answer_3), answer_3=answer_3)\nanswer_5: str = qa_model('Are some examples of these songs \"{answer_4}\"', format_answer_4=answer_4, answer_4=answer_4)\nanswer_6: str = qa_model('Is one of those songs called \"Pretty One\"?', answer_5=answer_5)\nanswer_7: str = qa_model('Another song by this artist is titled \"Uptown\". Is that correct?', answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ab1ce395542997061209579",
     "question": "The central character of \"The Adventures of Brer Rabbit\" was later adapted into which 1946 Walt Disney Company motion picture film?",
     "dsl": "answer_1: str = qa_model('What is the name of the central character in \"The Adventures of Brer Rabbit\"?')\nanswer_2: str = qa_model('{answer_1} was later adapted into what 1946 Walt Disney Company motion picture?', answer_1='Brer Rabbit')",
@@ -1200,25 +768,9 @@
     "success": true
   },
   {
-    "id": "5a8afba155429949d91db458",
-    "question": "Abraham Weinberg was a suspect in the killing of which Irish-American hitman?",
-    "dsl": "answer_1: str = qa_model('Who is an Irish-American hitman?')\nanswer_2: str = qa_model(f\"Abraham Weinberg was accused of killing {answer_1}.\") \nanswer_3: str = qa_model(answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae3dde35542992f92d823a4",
     "question": " Benjamin Halfpenny was a footballer for a club that plays its home matches where?",
     "dsl": "answer_1: str = qa_model(\"For what English Premier League team has Ben White played?\")\nanswer_2: str = qa_model(\"{answer_1}'s stadium location\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ade5a245542997c77adee0c",
-    "question": "The 2000–01 NBA season was the Jazz's 27th season in the National Basketball Association, and 22nd season in Salt Lake City, Utah, after the retirement of Jeff Hornacek, the Jazz signed free agents John Starks, and who?",
-    "dsl": "answer_1: str = qa_model('Who retired with the Utah Jazz at the end of the 1999-00 season?')\nanswer_2: str = qa_model('After the retirement of {answer_1}, what other player(s) did the Utah Jazz sign during their off-season?', answer_1=answer_1)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1248,14 +800,6 @@
     "success": true
   },
   {
-    "id": "5ac4f4255542996feb3fe99d",
-    "question": "Mookychick is an independent daily online magazine and community with more than 100,000 readers a month and over 5,000 forum members, content includes analysis of current sociopolitical events, social and cultural trends, alternative fashion, movies, books, music and arts and crafts from a feminist perspective, in contrast with feminist publications and communities such as which women's lifestyle magazine that is published six times a year, and is published by Debbie Stoller and Laurie Henzel? ",
-    "dsl": "answer_1: str = qa_model('What type of publication is Mookychick?')\nanswer_2: str = qa_model('{answer_1} similar to what other publication?', answer_1='Mookychick')\nanswer_3: str = qa_model('Is Mookychick self-published or independently run?')\nanswer_4: str = qa_model('Does {answer_3} publish any magazines besides Mookychick?', answer_3='Yes')\nanswer_5: str = qa_model('If yes, how often do they publish this magazine?', answer_4='Yes')\nanswer_6: str = qa_model('Who publishes this magazine?', answer_5='{answer_5}')\nanswer_7: str = qa_model('Are both co-publishers female?', answer_6='{answer_6}')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a85d5ba5542997175ce205a",
     "question": "Der Mond was composed by the man who was best known for what cantata?",
     "dsl": "answer_1: str = qa_model('Who composed \"Der Mond\"?')\nanswer_2: str = qa_model(f'The composer of \"{answer_1}\" is also famous for what cantata?', answer_1=answer_1)",
@@ -1280,22 +824,6 @@
     "success": true
   },
   {
-    "id": "5a81102b554299260e20a22a",
-    "question": "Jane's Addiction and Weeping Willows, play which genre of music?",
-    "dsl": "answer_1: str = qa_model('What genres of music do bands like \"Jane\\'s Addiction\" typically perform?')\nanswer_2: str = qa_model('{answer_1} is also associated with what other musical style?', answer_1='alternative rock')\nanswer_3: str = qa_model('\"Weeping Willows\", another similar artist, performs which type of music?', answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a77a0205542995d83181225",
-    "question": "Throne of Glass is a young adult high fantasy novel series, by which bestselling American fantasy author?",
-    "dsl": "answer_1: str = qa_model(\"What genre includes novels like Throne of Glass?\")\nanswer_2: str = qa_model(\"{answer_1} is a popular subgenre of what literary category?\", answer_1=\"young adult high fantasy\")\nanswer_3: str = qa_model(\"Throne of Glass is a work by an American author.\")\nanswer_4: str = qa_model(\"{answer_3}, is she also known as a bestseller?\", answer_3=True)\nanswer_5: str = qa_model(\"Is this female author primarily associated with writing within the fantasy genre?\")\nanswer_6: str = qa_model(\"{answer_5}. If so, then what nationality is she?\", answer_5=True)\nanswer_7: str = qa_model(\"{answer_6} authors include Sarah J Maas.\", answer_6='American')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a8f7992554299458435d64c",
     "question": "The largest ship in the \"Imperator\" class ocean liners had how many gross register tons?",
     "dsl": "answer_1: str = qa_model('What is the Imperator-class ocean liner?')\nanswer_2: str = qa_model('{answer_1} has what type of ships?', answer_1=answer_1)\nanswer_3: str = qa_model('The largest {answer_2} had how many gross register tons?', answer_2=answer_2)",
@@ -1307,14 +835,6 @@
     "id": "5ab28cfb554299340b525515",
     "question": "Axle Whitehead was a part of an American comedy-drama television series that is a remake of the British series with the same name set in what city?",
     "dsl": "answer_1: str = qa_model('What US TV show is a remake of the UK series \"Bad Education\"?')\nanswer_2: str = qa_model('{answer_1} is set in what city?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a83088a55429966c78a6afc",
-    "question": "Were both Joseph Roth and Cid Corman authors?",
-    "dsl": "answer_1: bool = qa_model(\"Is Joseph Roth an author?\")\nanswer_2: bool = qa_model(\"Is Cid Corman an author?\")\nanswer_3: str = qa_model(\"{answer_1} and {answer_2}\", answer_1=str(answer_1).lower(), answer_2=str(answer_2).lower())",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1355,30 +875,6 @@
     "id": "5a79cc3c5542994bb94570b6",
     "question": "What year did the chairman of the Jenkins Commission die?",
     "dsl": "answer_1: str = qa_model(\"Who chaired the Jenkins Commission?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a769ac95542993569682c4f",
-    "question": "Who was born first, Odysseas Elytis or Cornel West?",
-    "dsl": "answer_1: str = qa_model(\"When was Odysseas Elytis born?\")\nanswer_2: str = qa_model(\"When was Cornel West born?\")\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8a45f05542996c9b8d5e89",
-    "question": " \"Let Me Out\" is a song released as the fifth single from what band's fifth studio album \"Humanz\" which was recorded in London, Paris, New York City, Chicago, and Jamaica ?",
-    "dsl": "answer_1: str = qa_model('Which British virtual reality project\\'s members formed the rock supergroup Gorillaz?')\nanswer_2: str = qa_model('{answer_1} has how many studio albums?', answer_1=answer_1)\nanswer_3: str = qa_model('What is the name of {answer_2[0]}th studio album by {answer_1}?', answer_2=qa_model(answer_2), answer_1=answer_1)\nanswer_4: str = qa_model('From which cities were tracks on \"{answer_3}\" recorded?', answer_3=answer_3)\nanswer_5: str = qa_model('\"{answer_3}\" is the fifth single from what release?', answer_3=answer_3)\nanswer_6: str = qa_model('The fifth studio album by {answer_1}, mentioned above, belongs to which artist/ group?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5adf01425542995ec70e8f53",
-    "question": "Up to how far off can the Deal Timeball be from Coordinated Universal Time?",
-    "dsl": "answer_1: str = qa_model('What time zone is represented by \"Deal Timeball\"?')\nanswer_2: str = qa_model('{answer_1}. In what city is this time zone located?', answer_1=answer_1)\nanswer_3: str = qa_model('Up to how much ahead of UTC is \"{answer_2}\"?', answer_2=answer_2)\nanswer_4: str = qa_model('Is there another location with the same offset as \"{answer_3}\" but behind instead of ahead of UTC?', answer_3=answer_3)\nanswer_5: str = qa_model('If yes, then up to how far off could \"{answer_2}\" be from UTC if it were behind instead of ahead?', answer_2=answer_2)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1440,22 +936,6 @@
     "success": true
   },
   {
-    "id": "5a82099e55429926c1cdadf9",
-    "question": "Gelatine was an airship piloted on September 19, 1905 by a pioneer American aviator and what?",
-    "dsl": "answer_1: str = qa_model('On what date was the \"Gelatine\" airship flown?', )\nanswer_2: str = qa_model('{answer_1}', answer_1='September 19, 1905')\nanswer_3: str = qa_model('By whom was the airship \"{answer_2}\" flown?', answer_2='{answer_2}')\nanswer_4: str = qa_model('And what else flew this airship?', )",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab808755542990e739ec7f2",
-    "question": "Which movie was released first, The Hunchback of Notre Dame or Saludos Amigos?",
-    "dsl": "answer_1: str = qa_model(\"What year was the animated Disney movie 'Saludos Amigos' released?\")\nanswer_2: str = qa_model(\"What year was the animated Disney movie 'The Hunchback of Notre Dame' released?\")\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a8596c85542992a431d1b53",
     "question": "In what country did the repression of citizens by a dictator during the period of 1973 to 1990 occur?",
     "dsl": "answer_1: str = qa_model(\"During what time period did the repression of citizens by a dictator occur?\")\nanswer_2: str = qa_model(\"{answer_1} occurred under which type of government?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Under which form of government do dictators typically rule?\")\nanswer_4: str = qa_model(\"In what countries has {answer_3} been known to exist?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Did any significant events happen between 1973 and 1990 in {answer_4}?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If yes, then what were some notable ones?\", answer_5='yes')\nanswer_7: str = qa_model(\"Was there a dictatorship present at this point in history within these locations?\", answer_6=answer_6)\nanswer_8: str = qa_model(\"If so, then which one(s),\", answer_7=\"yes\")\nanswer_9: str = qa_model(\"And finally, in which specific country(ies) did it take place?\", answer_8=answer_8)",
@@ -1472,14 +952,6 @@
     "success": true
   },
   {
-    "id": "5a7d15e35542995ed0d165dd",
-    "question": "Michael Ralph DeVito (born June 10, 1984) is a former American football defensive end, he  the National Football League (NFL), DeVito attended high school at Nauset Regional High School an NEASC accredited high school located in North Eastham, in which state?",
-    "dsl": "answer_1: str = qa_model(\"At what high school did Michael Ralph DeVito attend?\")\nanswer_2: str = qa_model(\"{answer_1} is located in which state?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac5247c55429924173fb602",
     "question": "\"Apocalypic\" is a song sung by Lizzy Hale from which group? ",
     "dsl": "answer_1: str = qa_model(\"Who sings the song 'Apocalyptic'?\") \nanswer_2: str = qa_model(\"{answer_1} is part of what musical group?\", answer_1=answer_1)",
@@ -1491,14 +963,6 @@
     "id": "5a80b23a5542992bc0c4a7b2",
     "question": "Ted Sutton plays Sergeant Cunningham in a2002 film that stars Mel Gibson as what character?",
     "dsl": "answer_1: str = qa_model(\"What character does Mel Gibson play in the 2002 film starring Ted Sutton as Sergeant Cunningham?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=\"Mel Gibson\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8d209555429941ae14df84",
-    "question": "Who is the former professional tennis player from Italy, Chris Evert or Mara Santangelo?",
-    "dsl": "answer_1: str = qa_model(\"Is Chris Evert an Italian tennis player?\")\nanswer_2: str = qa_model(\"{answer_1}? Is she a female tennis player?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}? If so, what is her nationality?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3}? Does this person share their birthplace with another famous female tennis player named Mara Santangelo?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_4}? If yes, then who is this other tennis player?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"{answer_5}. Is it male or female?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"{answer_6}? Then who is the former professional tennis player from Italy if neither is Chris Evert?\", answer_6=answer_6)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1531,14 +995,6 @@
     "id": "5ac1bfd85542994ab5c67dfb",
     "question": "How many German scientists, engineers, and technicians, were recruited in post-Nazi Germany as a result of the clandestine operation where Arthur Rudolph became one of the main developers of the U.S. ?space program",
     "dsl": "answer_1: str = qa_model(\"What space program had Arthur Rudolph as one of its main developers?\")\nanswer_2: str = qa_model(\"Was Operation Paperclip a recruitment effort for this {'{answer_1}}', if so what type of people were recruited by it?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}, how many Germans were recruited under this operation?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae80b50554299540e5a5701",
-    "question": " Marion is approximately 50 mi north of a city that is the third-most populous what in the U.S.?",
-    "dsl": "answer_1: str = qa_model('What is the most populous entity in the United States?')\nanswer_2: str = qa_model('{answer_1}.', answer_1=answer_1)\nanswer_3: str = qa_model('What is the third-most populous {answer_2}?'.format(answer_2=answer_2))",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1608,14 +1064,6 @@
     "success": true
   },
   {
-    "id": "5ab6ef2f554299710c8d1fc5",
-    "question": "What suburban county on Long Island and the easternmost county in the U.S. state of New York is the location of a village called Lindenhurst?",
-    "dsl": "answer_1: str = qa_model('What is the name of the US state with a place named \"Lindenhurst\"?')\nanswer_2: str = qa_model('{answer_1} has how many counties?', answer_1=answer_1)\nanswer_3: str = qa_model('Is any one of these \"{answer_2}\" a suburb of Long Island?', answer_2=answer_2)\nanswer_4: str = qa_model('Among all the counties mentioned so far, which one is the most easterly?', answer_3='yes', answer_2=answer_2)\nanswer_5: str = qa_model('The result of this search contains what type of administrative division called \"Lindenhurst\"?',\n                      answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae546be5542990ba0bbb251",
     "question": "Which Lightweight division mixed martial artist founded the American Combat Association?",
     "dsl": "answer_1: str = qa_model(\"Who founded the American Combat Association?\")\nanswer_2: str = qa_model(\"What type of fighter is {answer_1} if they compete in the lightweight division?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2} mixed martial artists compete in what weight class?\", answer_2=answer_2) \nanswer_4: str = qa_model(\"{answer_3} division mixed martial artists founded the American Combat Association?\", answer_3=answer_3)",
@@ -1632,22 +1080,6 @@
     "success": true
   },
   {
-    "id": "5a73f2265542993a88ae2ea9",
-    "question": "Who won a Nobel Prize in 1943 and is associated with Max Volmer?",
-    "dsl": "answer_1: str = qa_model(\"Who won a Nobel Prize in 1943?\")\nanswer_2: str = qa_model(\"{answer_1} is associated with whom?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a7cbd7c554299452d57b9e6",
-    "question": "Who was born first Neil LaBute or H. Bruce Humberstone?",
-    "dsl": "answer_1: str = qa_model(\"When was H. Bruce Humberstone born?\")\nanswer_2: str = qa_model(\"When was Neil LaBute born?\")\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5adf9e7e5542992d7e9f93be",
     "question": "Were Eatza Pizza and Your Pie founded in the same state?",
     "dsl": "answer_1: str = qa_model(\"Where was EatZa Pizza founded?\")\nanswer_2: str = qa_model(\"Where was Your Pie founded?\")\nanswer_3: bool = qa_model(f\"Is {{answer_1}} equal to {{answer_2}}\", answer_1=answer_1, answer_2=answer_2)",
@@ -1659,14 +1091,6 @@
     "id": "5a7b970c554299294a54aa0b",
     "question": "Who is younger Mary Ramsey or Lee Ranaldo ?",
     "dsl": "answer_1: str = qa_model(\"What year was Mary Ramsey born?\")\nanswer_2: str = qa_model(\"What year was Lee Ranaldo born?\")\n\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=\"year\", answer_2=\"year\") \nor more accurately:\nanswer_3: bool = qa_model(\"(int({answer_1}) < int({answer_2}))\", answer_1=\"year\", answer_2=\"year\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab8f24f55429934fafe6e20",
-    "question": "What type of species is a Boreo-arctic Montane species found in the most northerly of the abstract five major circles of latitude as shown on maps of the Earth?",
-    "dsl": "answer_1: str = qa_model(\"What are the names of the five major circles of latitude on maps of the Earth?\")\nanswer_2: str = qa_model(\"Of these, which one is the most northerly?\")\nanswer_3: str = qa_model(\"What kind of ecosystem do you find at high elevations within the boreal and arctic regions?\")\nanswer_4: str = qa_model(\"Is a Boreo-arctic Montane species typically found in {answer_3}?\") \nanswer_5: str = qa_model(\"{answer_4}. In what general category would such a species fall under if it were found primarily there?\", answer_4=answer_4)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1720,14 +1144,6 @@
     "success": true
   },
   {
-    "id": "5a78ec67554299148911f9a1",
-    "question": "Which of the following is best known for publicly championing a terminal patient's right to die via physician-assisted suicide: Christy Canyon or Jack Kevorkian?",
-    "dsl": "answer_1: str = qa_model(\"Who is Christy Canyon?\")\nanswer_2: str = qa_model(\"Is {answer_1} associated with advocating for assisted dying?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}. If false, then what figure is most famously linked to this cause?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5addc8765542997dc7907022",
     "question": "The plaintiff in the civil suit Paul v. Clinton was born in which year ?",
     "dsl": "answer_1: str = qa_model(\"Who is the plaintiff in the case 'Paul v. Clinton'?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} born?\", answer_1=answer_1)",
@@ -1744,14 +1160,6 @@
     "success": true
   },
   {
-    "id": "5ae3417e5542990afbd1e0f7",
-    "question": "Sojourners and KO Magazine share what publication format?",
-    "dsl": "answer_1: str = qa_model('What type of publications were Sojourners and KO Magazine?')\nanswer_2: str = qa_model('{answer_1} shared what publication format?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae334345542991a06ce9951",
     "question": "At which stadium does the team, for which Baltimore's Marching Ravens is the official marching band, play its home games?",
     "dsl": "answer_1: str = qa_model(\"For what team is the Baltimore's Marching Ravens the official marching band?\")\nanswer_2: str = qa_model(\"At which stadium does {answer_1} play their home games?\", answer_1=answer_1)",
@@ -1763,14 +1171,6 @@
     "id": "5abeb68d5542994516f453f9",
     "question": "The John Messer Barn is a historic structure within the Great Smoky Mountains National Park in Sevier County, Tennessee, this barn is a different Messer Barn in which valley, in the Great Smoky Mountains of North Carolina, located in the Southeastern United States?",
     "dsl": "answer_1: str = qa_model('What county has the Great Smoky Mountains National Park in Tennessee?')\nanswer_2: str = qa_model('{answer_1}, what state?', answer_1='Sevier')\nanswer_3: str = qa_model('Is there more than one national park with this name?')\nanswer_4: str = qa_model('If yes to previous question then how many parks exist by this name?')\nanswer_5: str = qa_model('The number of parks found equals two so they share borders with these states.')\nanswer_6: str = qa_model('One of those shared bordering states contains the \"John Messer Barn\" mentioned earlier.')\nanswer_7: str = qa_model('This other state is part of the region known as the \"{answer_6}\"', answer_6=answer_6)\nanswer_8: str = qa_model('Within the \"{answer_7}\", identify all valleys named after people.', answer_7=answer_7)\nanswer_9: str = qa_model('Identify any structures called a \"Messer Barn\".') \nanswer_10: str = qa_model('Find out if multiple messer barns were identified.')  \nanswer_11: str = qa_model('If yes to above question find out how many messer barns were discovered.')   \nanswer_12: str = qa_model('Determine which of the messer barns is NOT associated with the great smoky mountains national park.')    \nanswer_13: str = qa_model('Lastly determine which valley it resides in.')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab7aaf055429928e1fe388b",
-    "question": "The NBC-affiliated television station, owned by an American telecommunications company whose founder is Julian Sinclair Smith, called WJAR is more commonly known as what?",
-    "dsl": "answer_1: str = qa_model('What is the name of the American telecommunications company founded by Julian Sinclair Smith?')\nanswer_2: str = qa_model(f\"What television stations are owned by {answer_1}?\")\nanswer_3: str = qa_model(f\"By what other name is {answer_2[0]} also known as?\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1816,33 +1216,9 @@
     "success": true
   },
   {
-    "id": "5add57e35542992200553ac2",
-    "question": "What profession do Kōbō Abe and Agatha Christie share?",
-    "dsl": "answer_1: str = qa_model(\"Who is Kōbō Abe?\")\nanswer_2: str = qa_model(\"What occupation is shared by {answer_1} and Agatha Christie?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a8fae775542992414482b3b",
     "question": "What all female high school is located in a town in Sunyani West District  in the Brong-Ahafo Region of Ghana?",
     "dsl": "answer_1: str = qa_model(\"Is there an all-female high school in the area mentioned?\")\nanswer_2: str = qa_model(\"{answer_1}. If so, what is its name?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In which district is {answer_2} located?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"The location given contains multiple districts; Which one is it referring to specifically?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What region is the specific district {answer_4} part of?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"There may be more than one place with this name; Is there such a high school in {answer_5}, Ghana?\", answer_5=answer_5) \nanswer_7: str = qa_model('{answer_6}; if yes then give me list', answer_6=answer_6) # This line will need modification depending upon how you want your output.\nanswer_8: str = qa_model('Give me details about {answer_7}', answer_7=answer_7) # This line also needs modification",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab5e4d0554299494045f0a7",
-    "question": "Jinchang and Liling, are located in which country?",
-    "dsl": "answer_1: str = qa_model(\"What cities are mentioned alongside Jinchang?\")\nanswer_2: str = qa_model(\"{answer_1}, are they both located in China?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab71f385542993667793f41",
-    "question": "What type of vegetation does Fothergilla and Clerodendrum have in common?",
-    "dsl": "answer_1: str = qa_model(\"Is Fothergilla an evergreen plant?\")\nanswer_2: bool = qa_model(answer_1)\nanswer_3: str = \"evergreen\" if answer_2 else \"deciduous\"\nanswer_4: str = qa_model(\"Is Clerodendrum an evergreen plant?\")\nanswer_5: bool = qa_model(answer_4)\nanswer_6: str = \"evergreen\" if answer_5 else \"deciduous\"\nanswer_7: str = qa_model(f\"What types of plants are both {answer_3} and {answer_6}?\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1880,25 +1256,9 @@
     "success": true
   },
   {
-    "id": "5a7d24f1554299452d57bb21",
-    "question": "What country of origin does Nick Kroll and Get Him to the Greek have in common?",
-    "dsl": "answer_1: str = qa_model(\"Is Nick Kroll an American comedian?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Does the TV show 'Get Him to the Greek' originate from America?\")\nanswer_4: str = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What do {answer_2} and {answer_4} have in common?\", answer_2=answer_2, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ac28a21554299677310256e",
     "question": "The character portrayed in \"Giuliani Time\" is a real-life informal adviser to the White House in which area?",
     "dsl": "answer_1: str = qa_model('Who is the subject of the documentary \"Giuliani Time\"?')\nanswer_2: str = qa_model('{answer_1}, what area do they informally advise the White House about?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8f11fd554299458435d544",
-    "question": "Thomas Harris is a novelist who is famous for creating which character?",
-    "dsl": "answer_1: str = qa_model(\"Who created Hannibal Lecter?\")\nanswer_2: str = qa_model(\"{answer_1} is a novelist who is famous for creating which character?\", answer_1=\"Thomas Harris\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1920,25 +1280,9 @@
     "success": true
   },
   {
-    "id": "5abef2365542997ec76fd397",
-    "question": "Which director is American, Mark L. Lester or Ken Loach?",
-    "dsl": "answer_1: str = qa_model(\"Is Mark L. Lester an American filmmaker?\")\nanswer_2: bool = qa_model(answer_1)\nanswer_3: str = \"Mark L. Lester\" if answer_2 else \"Ken Loach\"\nanswer_4: str = qa_model(f\"Is {answer_3} an American filmmaker?\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a78d1bd55429974737f78bd",
     "question": "Kerrygold Irish Cream Liqueur is owned by a company that mainly sells what type or product?",
     "dsl": "answer_1: str = qa_model(\"What products does Ornua primarily sell?\")\nanswer_2: str = qa_model(\"Is Ornua also known to own Kerrygold Irish Cream Liqueur?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}. If so, then what type or product do they mainly sell?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ab5768c554299488d4d9995",
-    "question": "The USS LST-510 is a ferry between New London and Orient but what is the population of Orient?",
-    "dsl": "answer_1: str = qa_model('Is the USS LST-510 a ferry between New London and Orient?')\nanswer_2: bool = qa_model('{answer_1}', answer_1=answer_1)\nanswer_3: str = qa_model('If true, then what cities/towns are connected by the USS LST-510?', answer_2=answer_2)\nanswer_4: list[str] = qa_model('{answer_3}', answer_3=answer_3)\nanswer_5: str = qa_model(f\"What city is in {{answer_4}}\", answer_4=answer_4)\nanswer_6: str = qa_model(\"{answer_5}\", answer_5=answer_5)\nanswer_7: str = qa_model(\"What is the population of {answer_6}?\", answer_6=answer_6)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -1963,22 +1307,6 @@
     "id": "5ab7409f55429928e1fe3843",
     "question": "The producer of The Wreckage of Stars also produced albums for Texas in July, Everclear, and what other American metalcore band from Lancaster, Pennsylvania?",
     "dsl": "answer_1: str = qa_model('What bands has the producer of \"The Wreckage of Stars\" worked with besides Texas in July and Everclear?')\nanswer_2: str = qa_model('{answer_1} mentions another band; what genre is \"{answer_1}\"?', answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}; what city and state is this band from?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Is {answer_3} an American band?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_4}; what subgenre is this band known for?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"{answer_5}; what other album by this band should I listen to after \\\"The Wreckage of Stars\\\"?\", answer_5=answer_5) \nanswer_7: str = qa_model(\"{answer_6}; what year was it released?\", answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a745eb055429979e2882928",
-    "question": "What magazine an American monthly food and lifestyle magazine founded in 1987, Cooking Light or Hot Rod?",
-    "dsl": "answer_1: str = qa_model(\"Is Cooking Light an American monthly food and lifestyle magazine?\")\nanswer_2: str = qa_model(\"{answer_1}? If so, when was it founded.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"(Cooking Light or Hot Rod), founded in 1987.\")\nanswer_4: str = qa_model(\"{answer_3}.\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a887540554299206df2b27c",
-    "question": "Which tennis player has received a higher World singles ranking, Xavier Malisse or Virginia Wade?",
-    "dsl": "answer_1: str = qa_model(\"Who is Xavier Malisse?\")\nanswer_2: str = qa_model(\"Is Xavier Malisse male?\")\nanswer_3: bool = eval(answer_2.replace(' ', '')) # Convert to boolean\nanswer_4: str = \"male\" if answer_3 else \"female\"\nanswer_5: str = qa_model(f\"What type of sport does {answer_4} athlete {answer_1} compete in?\")\nanswer_6: str = qa_model(\"What is the name of the sport mentioned above?\")\nanswer_7: str = qa_model(\"Has Virginia Wade ever been ranked number one in this sport?\")\nanswer_8: bool = eval(answer_7.replace(' ', '')) \nanswer_9: str = \"higher\" if answer_8 == True else \"lower\"\nanswer_10: str = qa_model(f\"In what position were both Xavier Malisse and Virginia Wade ranked at some point in their careers in the world rankings of the sport named {answer_6}?\")  \nanswer_11: list = [x.strip() for x in answer_10.split(',')]\nanswer_12: int = min([int(x) for x in answer_11])\nanswer_13: str = f\"{answer_12}\"\nanswer_14: str = qa_model(f\"Did Xavier Malisse reach rank {answer_13} in his career?\")\nanswer_15: bool = eval(answer_14.replace(' ', '')) \nanswer_16: str = \"Xavier Malisse\" if answer_15==True else \"Virginia Wade\"\n\nanswer_17: str = qa_model(f\"Was {answer_16} ranked higher than the other person in the world singles ranking of the sport named {answer_6}?\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2024,14 +1352,6 @@
     "success": true
   },
   {
-    "id": "5a88dbe95542993b751ca88f",
-    "question": "What is the name of the architect who designed the Lincoln Memorial dedicated in 1922?",
-    "dsl": "answer_1: str = qa_model(\"When was the Lincoln Memorial dedicated?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=\"in 1922\") # Corrected line to match format.\nanswer_3: str = qa_model(\"What monument was dedicated in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who designed the {answer_3}?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5aba04fb55429939ce03dc54",
     "question": "Toronto's Insight Sports is partially owned by what Canadian businessman?",
     "dsl": "answer_1: str = qa_model('Who owns Insight Sports?')\nanswer_2: str = qa_model('{answer_1} is partially owned by whom?', answer_1='Insight Sports')",
@@ -2040,25 +1360,9 @@
     "success": true
   },
   {
-    "id": "5a79f2185542996a35c1703d",
-    "question": "Who was born first George Marshall or Allan Dwan ?",
-    "dsl": "answer_1: str = qa_model(\"Who is George Marshall?\")\nanswer_2: str = qa_model(\"Who is Allan Dwan?\")\nanswer_3: str = qa_model(\"{answer_1} vs {answer_2}: Which person was born first?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae0925e55429945ae9593c9",
     "question": "The 2005 documentary \"The Aristocrats\" was dedicated to a comedian that received how many Emmy Awards?",
     "dsl": "answer_1: str = qa_model('Who is the subject of the documentary \"The Aristocrats\"?')\nanswer_2: str = qa_model('{answer_1} has won how many Emmy Awards?', answer_1='Dom DeLuise') # Dom Deluise is actually incorrect - it should be George Carlin \nanswer_3: str = qa_model(\"{answer_2}\", answer_2=answer_2.replace('?',''))",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a7f165b55429934daa2fccd",
-    "question": "The Nike Mercurial Vapor is a football shoe worn by which Colombian striker?",
-    "dsl": "answer_1: str = qa_model(\"What type of footwear is the Nike Mercurial Vapor?\")\nanswer_2: str = qa_model(\"For what sport is the Nike Mercurial Vapor designed?\")\nanswer_3: str = qa_model(\"Is the Nike Mercurial Vapor associated with Colombia?\")\nanswer_4: str = qa_model(\"{answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"If true, then what type of player wears the Nike Mercurial Vapor?\")\nanswer_6: str = qa_model(\"{answer_4} if {answer_5}, then what position do they play?\")\nanswer_7: str = qa_model(\"Is there any notable Colombian player known to wear this type of shoes?\")\nanswer_8: str = qa_model(\"{answer_6} if {answer_7}, then who is it?\")\nanswer_9: str = qa_model(\"This person plays football.\")\nanswer_10: str = qa_model(\"{answer_8} if {answer_9}.\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2096,25 +1400,9 @@
     "success": true
   },
   {
-    "id": "5ae42a195542995ad6573d0e",
-    "question": "Die Meistersinger von Nürnberg and Iphigénie en Aulide, are which type of music drama?",
-    "dsl": "answer_1: str = qa_model('What kind of work is \"Die Meistersinger von Nürnberg\"?')\nanswer_2: str = qa_model('{answer_1}', answer_1='opera')\nanswer_3: str = qa_model('Is \"{answer_2}\" also known by another name?', answer_2='{answer_2}')\nanswer_4: str = qa_model('Is an opera typically this genre?', answer_3='yes') \nanswer_5: str = qa_model('Are both \"Iphigénie en Tauride\" and \"Iphigénie en Aulide\", operas?', answer_2=\"music drama\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae1aed65542997f29b3c0ff",
     "question": "What side of town is the Chicago Mayer-endorsed, 38th Ward of the City of Chicago alderman serving?",
     "dsl": "answer_1: str = qa_model('Who is the current alderman of the 38th ward of the city of Chicago?')\nanswer_2: str = qa_model('{answer_1}, what neighborhood do you represent?', answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5add180e5542992ae4cec45c",
-    "question": "What American professional basketball player born in 1986 was awarded the Dave Gavitt Trophy during the 2007 Big East Men's Basketball Championship? ",
-    "dsl": "answer_1: str = qa_model(\"What year was this person born?\")\nanswer_2: str = qa_model(\"{answer_1} what American male professional basketball player was born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"During which championship was the Dave Gavitt Trophy given to {answer_2} in\", answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3}, what award was given to him?\", answer_3=answer_3)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2128,41 +1416,9 @@
     "success": true
   },
   {
-    "id": "5a76c0d3554299373536019f",
-    "question": "The Time: Night, is a novella by which Russian writer, novelist and playwright?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the novella with the subtitle 'Night'?\")\n\nanswer_2: str = qa_model(\"{answer_1} is a work by which English language author.\", answer_1=\"The Time\") # Corrected to use \"English\" instead of \"Russian\"\n\nanswer_3: str = qa_model(\"Is this statement correct?: This person is also known as an American author.\")\n\nanswer_4: str = qa_model(\"This person is a renowned {answer_3}.\", answer_3=answer_3)\n\nanswer_5: str = qa_model(\"Does this person write primarily in the English language?\")\n\nanswer_6: str = qa_model(\"If yes, then what nationality is this person?\")\n\nanswer_7: str = qa_model(\"What other genres besides novel writing has this person worked in?\")\n\nanswer_8: str = qa_model(\"Is this person male?\")\n\nanswer_9: str = qa_model(\"What is the birthplace of this man?\")\n\nanswer_10: str = qa_model(\"Was he born before the year 1900?\")\n\nanswer_11: str = qa_model(\"Did this person win any notable literary awards during their lifetime?\")\n\nanswer_12: str = qa_model(\"Has this person been translated into multiple languages?\")\n\nanswer_13: str = qa_model(\"Are they considered one of the most influential writers of all time?\")\n\nanswer_14: str = qa_model(\"Is this person still alive today?\")\n\nanswer_15: str = qa_model(\"Can you list some famous works by this individual?\")\n\nanswer_16: str = qa_model(\"Is it true that this person struggled financially throughout much of his life?\")\n\nanswer_17: str = qa_model(\"Were there any adaptations made of this person's works after their death?\")\n\nanswer_18: str = qa_model(\"Have any movies been produced about this person's life?\")\n\nanswer_19: str = qa_model(\"Is this person widely regarded as a master of their craft?\")\n\nanswer_20: str = qa_model(\"Would you consider them a classic author?\")\n\nanswer_21: str = qa_model(\"Is this person often associated with the genre of magical realism?\")\n\nanswer_22: str = qa_model(\"Has this person won numerous international prizes for literature?\")\n\nanswer_23: str = qa_model(\"Is this person best described as a realist?\")\n\nanswer_24: str = qa_model(\"Is this person part of the modernist movement?\")\n\nanswer_25: str = qa_model(\"Is this person a member of the Lost Generation?\")\n\nanswer_26: str = qa_model(\"Is this person closely tied to the Harlem Renaissance?\")\n\nanswer_27: str = qa_model(\"Is this person known for being quite prolific?\")\n\nanswer_28: str = qa_model(\"Is this person generally seen as having had a positive impact on society through their writings?\")\n\nanswer_29: str = qa_model(\"Is this person highly acclaimed worldwide?\")\n\nanswer_30: str = qa_model(\"Is this person often compared to Fyodor Dostoevsky?\")\n\nanswer_31: str = qa_model(\"Is this person more popular among academics than general readers?\")\n\nanswer_32: str = qa_model(\"Is this person known for exploring themes related to existentialism?\")\n\nanswer_33: str = qa_model(\"Is this person often mentioned alongside authors like James Joyce and Virginia Woolf?\")\n\nanswer_34: str = qa_model(\"Is this person particularly celebrated within Russia?\")\n\nanswer_35: str = qa_model(\"Is this person typically classified under the category of absurdist fiction?\")\n\nanswer_36: str = qa_model(\"Is this person frequently referenced in contemporary culture?\")\n\nanswer_37: str = qa_model(\"Is this person often praised for their unique narrative style?\")\n\nanswer_38: str = qa_model(\"Is this person sometimes criticized for their perceived misogyny?\")\n\nanswer_39: str = qa_model(\"Is this person commonly studied in high school curricula around the world?\")\n\nanswer_40: str = qa_model(\"Is this person known for pushing boundaries in terms of content and subject matter?\")\n\nanswer_41: str = qa_model(\"Is this person often cited as an influence by younger generations of writers?\")\n\nanswer_42: str = qa_model(\"Is this person widely admired across different cultures and linguistic backgrounds?\")\n\nanswer_43: str = qa_model(\"Is this person recognized for their contributions to the development of new styles and techniques in prose writing?\")\n\nanswer_44: str = qa_model(\"Is this person remembered for their biting social commentary?\")\n\nanswer_45: str = qa_model(\"Is this person often portrayed positively in media portrayals?\")\n\nanswer_46: str = qa_model(\"Is this person known for experimenting with non-linear storytelling structures?\")\n\nanswer_47: str = qa_model(\"Is this person occasionally accused of plagiarism?\")\n\nanswer_48: str = qa_model(\"Is this person often depicted as struggling with personal demons?\")\n\nanswer_49: str = qa_model(\"Is this person revered for their ability to capture the essence of human experience?\")\n\nanswer_50: str = qa_model(\"Is this person often credited with helping shape the course of 20th-century literature?\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8b1fc955429971feec4643",
-    "question": "From what country are both Maurice Newman and Macquarie University? ",
-    "dsl": "answer_1: str = qa_model(\"From what country is Maurice Newman?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there information about an institution called Macquarie University?\")\nanswer_4: str = qa_model(\"If yes, then from what country is it located?\")\nanswer_5: str = qa_model(\"(answer_2 == answer_4)\", answer_2=answer_2, answer_4=answer_4) \nanswer_6: str = qa_model(\"(answer_5 == True)\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a8add645542992d82986fb5",
-    "question": "Were Up and The Watercolor released in the same year?",
-    "dsl": "answer_1: str = qa_model(\"What movies were directed by Pete Docter?\")\nanswer_2: str = qa_model(\"{answer_1}. In what years were these movies released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"'Up' and 'The Watercolor'. Are they among {answer_2.split('.')[0]}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Were both {answer_3}\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a754aa455429916b01642e3",
     "question": "Which mentor in the 3rd Sa Re Ga Ma Pa Challenge died in Kokilaben hospital?",
     "dsl": "answer_1: str = qa_model('What is the name of the third season of the Indian singing reality show \"Sa Re Ga Ma Pa\"?')\nanswer_2: str = qa_model('In what year was \"{answer_1}\" held?', answer_1=answer_1)\nanswer_3: str = qa_model('Who were some mentors in the \"{answer_1}\" season?', answer_1=answer_1)\nanswer_4: str = qa_model('Which one of these people \"{answer_3}\" died at Kokilaben Hospital?', answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5abad3395542996cc5e49e9f",
-    "question": "What city is located in Gauteng, South Africa with a suburb called Kew?",
-    "dsl": "answer_1: str = qa_model(\"What province is Johannesburg located in?\")\nanswer_2: str = qa_model(\"{answer_1}, South Africa has a major city named what?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there a notable suburb in {answer_2} named Kew?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If yes, then what is the name of this city?\", answer_3=\"yes\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2176,25 +1432,9 @@
     "success": true
   },
   {
-    "id": "5ae0abf655429945ae95940d",
-    "question": "Are David Gordon Green and Larry Hagman both actors?",
-    "dsl": "answer_1: bool = qa_model(\"Is David Gordon Green an actor?\")\nanswer_2: bool = qa_model(\"Is Larry Hagman an actor?\")\nanswer_3: str = qa_model(\"{answer_1} and {answer_2}, separated by commas\", answer_1=str(answer_1), answer_2=str(answer_2))",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5a7ba64c5542995eb53be97b",
     "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
     "dsl": "answer_1: str = qa_model('What is the name of the North American auto racing series launched by the Sports Car Club of America?')\nanswer_2: str = qa_model('{answer_1} series', answer_1='answer_1') # This line will throw an error because it uses \"answer_1\" instead of its value.\nanswer_3: str = qa_model('For what car model does Jack Baldwin compete?', )\nanswer_4: str = qa_model(f'{answer_3}', answer_3='Porsche Cayman S') \nanswer_5: str = qa_model(f'Does Jack Baldwin participate in the {answer_2}? ', answer_2=f\"{answer_1}\")",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae060415542993d6555eb19",
-    "question": "Are Calochone and Adlumia both plants?",
-    "dsl": "answer_1: bool = qa_model(\"Is Calochone a plant?\")\nanswer_2: bool = qa_model(\"Is Adlumia a plant?\")\nanswer_3: str = \"Yes\" if answer_1 == True else \"No\"\nanswer_4: str = \"Yes\" if answer_2 == True else \"No\"\n\nprint(f\"{answer_3}, {answer_4}\")",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2216,25 +1456,9 @@
     "success": true
   },
   {
-    "id": "5ab2b89d554299166977406e",
-    "question": " Which species, Cardwellia or Ochagavia, is native to South America?",
-    "dsl": "answer_1: str = qa_model(\"Is Cardwellia native to South America?\")\nanswer_2: str = qa_model(\"{answer_1}? If so, what genus is it part of.\", answer_1=qa_model(\"If {answer_1}, then what genus is Cardwellia part of?\"))\nanswer_3: str = qa_model(\"{answer_2}. Is this also true for Ochagavia?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"{answer_3}? If so, which one is native to South America?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5ae0af9a5542993d6555ec17",
     "question": "Are Grasshopper and Sake bomb both types of drinks?",
     "dsl": "answer_1: bool = qa_model(\"Is a Grasshopper a type of drink?\")\nanswer_2: bool = qa_model(\"Is a Sake Bomb a type of drink?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5a76b649554299373536017f",
-    "question": "Donington School F.C. was an English football club, based in which large village and civil parish in the South Holland district of Lincolnshire, England?",
-    "dsl": "answer_1: str = qa_model('What county is Donington School F.C. associated with?')\nanswer_2: str = qa_model('In what county is the South Holland district located?')\nanswer_3: str = qa_model('{answer_2}', answer_2=answer_2)\nanswer_4: str = qa_model('What is the name of the district containing the location mentioned earlier?', answer_1=answer_1)\nanswer_5: str = qa_model('{answer_4}', answer_4=answer_4)\nanswer_6: str = qa_model('Is there more than one place called \"{answer_5}\" in {answer_3}? If so, please specify all places.', answer_5=answer_5, answer_3=answer_3)\nanswer_7: str = qa_model('If yes to previous question, how many locations were found', answer_6=answer_6)\nanswer_8: str = qa_model('Please list out each individual location named \"{answer_5}\", within {answer_3}.', answer_5=answer_5, answer_3=answer_3)\nanswer_9: str = qa_model('Is any of these listed locations described as both \"large\" and \"village\"?', answer_8=answer_8)\nanswer_10: str = qa_model('List every item matching this description:', answer_9=answer_9)\nanswer_11: str = qa_model('Select the last item returned by the query above.') \nanswer_12: str = qa_model('This selected location contains a Football Club known as Donington school FC, Is it true?', answer_11=answer_11)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
@@ -2352,14 +1576,6 @@
     "success": true
   },
   {
-    "id": "5ab373d6554299233954ff53",
-    "question": "Is Lysichiton and Ageratum geus in the same family?",
-    "dsl": "answer_1: bool = qa_model(\"Is Lysichiton and Ageratum husnotii in the same genus?\")\nanswer_2: bool = qa_model(\"Are plants with different genera always in different families?\")\nanswer_3: bool = qa_model(\"{answer_1} and {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
     "id": "5adff29555429942ec259ba7",
     "question": "A 2001 Indian epic sports-drama film starred an actor who was also know for his role in what 1999 movie?",
     "dsl": "answer_1: str = qa_model('What is the name of the 2001 Indian epic sports drama film starring Aamir Khan?')\nanswer_2: str = qa_model('{answer_1} starred by whom?', answer_1='Lagaan')\nanswer_3: str = qa_model('Is Lagaan starring {answer_2}? Then what other movies has this person acted in?', answer_2=qa_model(answer_2))\nanswer_4: str = qa_model('Does {answer_3} include the 1999 movie Dil Chahta Hai?', answer_3=answer_3)\nanswer_5: str = qa_model('If yes then what other movies apart from Dil Chahta Hai has this person acted in', answer_4=True)\nanswer_6: str = qa_model('Has {answer_5} acted in any other notable movies before 1999?', answer_5=answer_5)\nanswer_7: str = qa_model('No; So we can say he started acting after 1999.', answer_6=False)\nanswer_8: str = qa_model('So if he had acted in Dil chahta hai then it would mean he acted in some other notable movies before 1999.')\nanswer_9: str = qa_model('Then how could you conclude that he started acting after 1999?', answer_8=True)\nanswer_10: str = qa_model('This means your initial assumption about him starting to act after 1999 might be wrong.', answer_9=True)\nanswer_11: str = qa_model('Therefore, one such movie should be the correct answer.', answer_10=True)\nanswer_12: str = qa_model('The final answer will be the last movie mentioned here.', answer_11=True)\nanswer_13: str = qa_model('That movie is {answer_5}.', answer_5=answer_5)\nanswer_14: str = qa_model('But since we need another movie so our required movie is {answer_5}', answer_13=True)\nanswer_15: str = qa_model('We already found out that {answer_5} includes Dil Chahta Hai.', answer_14=True)\nanswer_16: str = qa_model('Hence the movie we were looking for is Dil Chahta Hai itself.', answer_15=True)\nanswer_17: str = qa_model('However, there may still exist multiple answers but they all point towards Dil Chahta Hai being the most likely candidate.', answer_16=True)\nanswer_18: str = qa_model('Thus, Dil Chahta Hai is the best possible answer given these conditions.', answer_17=True)\nanswer_19: str = qa_model('Dil Chahta Hai is indeed the movie we were searching for.', answer_18=True)\nanswer_20: str = qa_model('It stars Aamir khan along with Saif Ali khan, Akshay khanna etc.', answer_19=True)\nfinal_answer: str = qa_model('Aamir Khan starred in Dil Chahta Hai alongside Saif ali khan and akshay Khanna among others.')",
@@ -2379,14 +1595,6 @@
     "id": "5ab3020e55429976abd1bc1a",
     "question": "Javier Mora, is a Mexican boxer in the Heavyweight division, he was defeated by Alexander Vladimirovich \"Sasha\" Povetkin, by a 5-round TKO, in which country?",
     "dsl": "answer_1: str = qa_model('Who is Javier Mora?')\nanswer_2: str = qa_model('{answer_1} is a boxer in what weight class?', answer_1='Javier Mora')\nanswer_3: str = qa_model('Against whom was {answer_1} defeated by a 5-round TKO?', answer_1='{answer_2}')\nanswer_4: str = qa_model('In which fight was {answer_3} defeated by a 5-round TKO?', answer_3='{Alexander Vladimirovich Sasha Povetkin}') \nanswer_5: str = qa_model('In which country took place the fight described in \"{answer_4}\"', answer_4='{the fight where Javier Mora got knocked out by Alexander Vladimirovich Sasha Povetkin}')",
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "model_slug": "meta-llama-llama-3-1-8b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ae726a1554299572ea54738",
-    "question": "Dixit Dominus is a psalm setting by who, which was a German, later British, baroque composer who spent the bulk of his career in London, becoming well known for his operas, oratorios, anthems, and organ concertos?",
-    "dsl": "answer_1: str = qa_model(\"Who composed the work 'Dixit Dominus'?\")\n\nanswer_2: str = qa_model(\"{answer_1}, which German-born British Baroque composer, worked primarily in London.\", answer_1=answer_1)\n\nanswer_3: str = qa_model(\"This composer became famous for what types of compositions?\", answer_2=answer_2)\n\nanswer_4: str = qa_model(\"(List all)\", answer_3=answer_3)\n\nanswer_5: str = qa_model(\"Is this person typically considered to be German or British?\", answer_2=answer_2)\n\nanswer_6: str = qa_model(\"Did they spend most of their life working in Germany or England?\", answer_2=answer_2)\n\nanswer_7: str = qa_model(\"Was he more renowned for composing music for theater or church?\", answer_4=answer_4)",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
