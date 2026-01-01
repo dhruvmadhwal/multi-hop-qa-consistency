@@ -2358,5 +2358,45 @@
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl": "answer_1: str = qa_model(\"Who is Brad Pitt?\")\nanswer_2: str = qa_model(\"Who is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"What is the height of {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What is the height of {answer_2}?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Is {answer_3} greater than {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl": "answer_1: str = qa_model(\"When was the movie 'The Matrix' released?\")\nanswer_2: str = qa_model(\"Is {answer_1} before 1998?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl": "answer_1: str = qa_model(\"What is the release year of the movie 'Pulp Fiction'?\")\nanswer_2: bool = qa_model(\"Is {answer_1} less than 1992?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl": "answer_1: str = qa_model(\"What is the title of the movie Kill Bill: Vol. 1?\")\nanswer_2: str = qa_model(\"When was {answer_1} released?\", answer_1=answer_1)\nanswer_3: bool = qa_model(\"Is the year greater than 2004 in {answer_2}?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl": "answer_1: str = qa_model(\"What is the release year of the movie 'True Romance'?\")\nanswer_2: int = eval(answer_1)\nanswer_3: bool = qa_model(\"Did {} < 1995\".format(str(answer_2)))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
   }
 ]

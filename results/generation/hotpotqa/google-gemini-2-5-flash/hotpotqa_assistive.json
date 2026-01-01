@@ -5316,5 +5316,795 @@
       "What Disney film has a screenplay by Maurice Harry Rapf?",
       "What young character does '{answer_1}' follow and where do they visit?"
     ]
+  },
+  {
+    "id": "5a7d48a05542991319bc9385",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who founded the fast food chain whom Joshua Goez appeared in the \"Ranch Tooth\" commercials for?",
+    "dsl_string": "answer_1: str = qa_model(\"Which fast food chain had 'Ranch Tooth' commercials featuring Joshua Goez?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Forrest Raffel; Leroy Raffel",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Arby's",
+      "answer_2": "Forrest Raffel; Leroy Raffel"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Arby's\",\n  \"answer_2\": \"Forrest Raffel; Leroy Raffel\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:44:12",
+    "intermediate_questions": [
+      "Which fast food chain had 'Ranch Tooth' commercials featuring Joshua Goez?",
+      "Who founded {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8cac72554299240d9c21d0",
+    "model": "google/gemini-2.5-flash",
+    "question": "The news program \"International Desk\" is broadcast from a building adjacent to what park?",
+    "dsl_string": "answer_1: str = qa_model(\"From which building is the news program 'International Desk' broadcast?\")\nanswer_2: str = qa_model(\"What park is adjacent to {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Freedom Park",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Newseum",
+      "answer_2": "Freedom Park"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Newseum\",\n  \"answer_2\": \"Freedom Park\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:44:18",
+    "intermediate_questions": [
+      "From which building is the news program 'International Desk' broadcast?",
+      "What park is adjacent to {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a72d98f5542992359bc31ac",
+    "model": "google/gemini-2.5-flash",
+    "question": "Torrens Bridge railway station was located east of a park named after who?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the park located east of Torrens Bridge railway station?\")\nanswer_2: str = qa_model(\"Who was {answer_1} named after?\", answer_1=answer_1)",
+    "final_answer": "Sir Thomas Elder",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Elder Park",
+      "answer_2": "Sir Thomas Elder"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Elder Park\",\n  \"answer_2\": \"Sir Thomas Elder\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:44:27",
+    "intermediate_questions": [
+      "What is the name of the park located east of Torrens Bridge railway station?",
+      "Who was {answer_1} named after?"
+    ]
+  },
+  {
+    "id": "5ab7ecea55429928e1fe3938",
+    "model": "google/gemini-2.5-flash",
+    "question": "This American actress, singer, and songwriters film roles include a road-comedy-adventure film released by who?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the American actress, singer, and songwriter whose film roles include a road-comedy-adventure film?\")\nanswer_2: str = qa_model(\"What is a road-comedy-adventure film starring {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who released the film '{answer_2}'?\", answer_2=answer_2)",
+    "final_answer": "Orion Pictures",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Cher",
+      "answer_2": "Mermaids",
+      "answer_3": "Orion Pictures"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Cher\",\n  \"answer_2\": \"Mermaids\",\n  \"answer_3\": \"Orion Pictures\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:44:42",
+    "intermediate_questions": [
+      "Who is the American actress, singer, and songwriter whose film roles include a road-comedy-adventure film?",
+      "What is a road-comedy-adventure film starring {answer_1}?",
+      "Who released the film '{answer_2}'?"
+    ]
+  },
+  {
+    "id": "5ae770d75542997b22f6a766",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which animator from Canada served as an assistant director on an American animated television series that ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?",
+    "dsl_string": "answer_1: str = qa_model(\"What American animated television series ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?\")\nanswer_2: str = qa_model(\"Who was an assistant director for '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which of the assistant directors for '{answer_1}' is an animator from Canada?\", answer_1=answer_1)",
+    "final_answer": "",
+    "explanation": "",
+    "intermediate_answers": {
+      "error": "malformed_json",
+      "raw": "```json\n{\n  \"answer_1\": \"The Big O\",\n  \"answer_2\": \"Takahiro Ikezoe\",\n  \"answer_3\": \"None",
+      "error_detail": "unable_to_parse"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Big O\",\n  \"answer_2\": \"Takahiro Ikezoe\",\n  \"answer_3\": \"None",
+    "success": false,
+    "timestamp": "2025-12-31 18:45:24",
+    "intermediate_questions": [
+      "What American animated television series ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?",
+      "Who was an assistant director for '{answer_1}'?",
+      "Which of the assistant directors for '{answer_1}' is an animator from Canada?"
+    ]
+  },
+  {
+    "id": "5abc6fde55429959677d6ab7",
+    "model": "google/gemini-2.5-flash",
+    "question": "Jake Roberts is an English film editor best known for his works on a British drama film based on what 2010 play?",
+    "dsl_string": "answer_1: str = qa_model(\"What British drama film edited by Jake Roberts is based on a 2010 play?\")\nanswer_2: str = qa_model(\"What 2010 play is '{answer_1}' based on?\", answer_1=answer_1)",
+    "final_answer": "Journey's End",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Journey's End",
+      "answer_2": "Journey's End"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Journey's End\",\n  \"answer_2\": \"Journey's End\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:45:50",
+    "intermediate_questions": [
+      "What British drama film edited by Jake Roberts is based on a 2010 play?",
+      "What 2010 play is '{answer_1}' based on?"
+    ]
+  },
+  {
+    "id": "5ac3b6d85542995ef918c201",
+    "model": "google/gemini-2.5-flash",
+    "question": "Are Afrikan t\u00e4hti and Cluedo both boardgames?",
+    "dsl_string": "answer_1: str = qa_model(\"What type of game is Afrikan t\u00e4hti?\")\nanswer_2: str = qa_model(\"Is Cluedo also a {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "board game",
+      "answer_2": "yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"board game\",\n  \"answer_2\": \"yes\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:07",
+    "intermediate_questions": [
+      "What type of game is Afrikan t\u00c3\u00a4hti?",
+      "Is Cluedo also a {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ab279c9554299340b5254d9",
+    "model": "google/gemini-2.5-flash",
+    "question": "Paul A. Freund is known for his writings on what supreme law of the United States of America?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the supreme law of the United States of America?\")\nanswer_2: str = qa_model(\"What specific aspect of {answer_1} is Paul A. Freund known for his writings on?\", answer_1=answer_1)",
+    "final_answer": "Constitutional law",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "United States Constitution",
+      "answer_2": "Constitutional law"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"United States Constitution\",\n  \"answer_2\": \"Constitutional law\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:12",
+    "intermediate_questions": [
+      "What is the supreme law of the United States of America?",
+      "What specific aspect of {answer_1} is Paul A. Freund known for his writings on?"
+    ]
+  },
+  {
+    "id": "5a76353d5542994ccc918715",
+    "model": "google/gemini-2.5-flash",
+    "question": "When was the artist who did the cover art of The Savage Frontier born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who did the cover art for 'The Savage Frontier'?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "final_answer": "1954-01-01",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jeff Easley",
+      "answer_2": "1954-01-01"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Jeff Easley\",\n  \"answer_2\": \"1954-01-01\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:22",
+    "intermediate_questions": [
+      "Who did the cover art for 'The Savage Frontier'?",
+      "When was {answer_1} born?"
+    ]
+  },
+  {
+    "id": "5ab4f58b55429942dd415fb2",
+    "model": "google/gemini-2.5-flash",
+    "question": "What was the father of Ruth Bryan Owen often called?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was Ruth Bryan Owen's father?\")\nanswer_2: str = qa_model(\"What was {answer_1} often called?\", answer_1=answer_1)",
+    "final_answer": "The Great Commoner",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "William Jennings Bryan",
+      "answer_2": "The Great Commoner"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"William Jennings Bryan\",\n  \"answer_2\": \"The Great Commoner\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:28",
+    "intermediate_questions": [
+      "Who was Ruth Bryan Owen's father?",
+      "What was {answer_1} often called?"
+    ]
+  },
+  {
+    "id": "5a8baf235542996e8ac889c2",
+    "model": "google/gemini-2.5-flash",
+    "question": "Jon Bokenkamp wrote the screen play for the film starring which two actors?",
+    "dsl_string": "answer_1: str = qa_model(\"Name a film for which Jon Bokenkamp wrote the screenplay.\")\nanswer_2: str = qa_model(\"Which two actors starred in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Halle Berry; Abigail Breslin",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Call",
+      "answer_2": "Halle Berry; Abigail Breslin"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Call\",\n  \"answer_2\": \"Halle Berry; Abigail Breslin\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:34",
+    "intermediate_questions": [
+      "Name a film for which Jon Bokenkamp wrote the screenplay.",
+      "Which two actors starred in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5a7f445c5542992e7d278cd6",
+    "model": "google/gemini-2.5-flash",
+    "question": "What highway is the closest town to Montague Island located on?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the closest town to Montague Island?\")\nanswer_2: str = qa_model(\"What highway is {answer_1} located on?\", answer_1=answer_1)",
+    "final_answer": "Princes Highway",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Narooma",
+      "answer_2": "Princes Highway"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Narooma\",\n  \"answer_2\": \"Princes Highway\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:45",
+    "intermediate_questions": [
+      "What is the closest town to Montague Island?",
+      "What highway is {answer_1} located on?"
+    ]
+  },
+  {
+    "id": "5abe75d255429976d4830b1e",
+    "model": "google/gemini-2.5-flash",
+    "question": "The heir to the Du Pont family fortune sponsored what wrestling team?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the heir to the Du Pont family fortune who sponsored a wrestling team?\")\nanswer_2: str = qa_model(\"What wrestling team did {answer_1} sponsor?\", answer_1=answer_1)",
+    "final_answer": "Foxcatcher",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "John du Pont",
+      "answer_2": "Foxcatcher"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"John du Pont\",\n  \"answer_2\": \"Foxcatcher\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:46:55",
+    "intermediate_questions": [
+      "Who is the heir to the Du Pont family fortune who sponsored a wrestling team?",
+      "What wrestling team did {answer_1} sponsor?"
+    ]
+  },
+  {
+    "id": "5a81a4fd5542990a1d231e3d",
+    "model": "google/gemini-2.5-flash",
+    "question": "John M. Dwyer was nominated for an Academy Award after directing a film that told the story of which country music singers life?",
+    "dsl_string": "answer_1: str = qa_model(\"What film directed by John M. Dwyer earned him an Academy Award nomination?\")\nanswer_2: str = qa_model(\"Which country music singer's life story is told in the film '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Johnny Cash",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Walk the Line",
+      "answer_2": "Johnny Cash"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Walk the Line\",\n  \"answer_2\": \"Johnny Cash\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:47:02",
+    "intermediate_questions": [
+      "What film directed by John M. Dwyer earned him an Academy Award nomination?",
+      "Which country music singer's life story is told in the film '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5add11315542992c1e3a2532",
+    "model": "google/gemini-2.5-flash",
+    "question": "Barry Orton, is an American actor, musician, and former professional wrestler who has a son Bob Orton who plays in what sport?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of Barry Orton's son?\")\nanswer_2: str = qa_model(\"What sport does {answer_1} play?\", answer_1=answer_1)",
+    "final_answer": "N/A",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Barry Orton did not have a son",
+      "answer_2": "N/A"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Barry Orton did not have a son\",\n  \"answer_2\": \"N/A\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:47:25",
+    "intermediate_questions": [
+      "What is the name of Barry Orton's son?",
+      "What sport does {answer_1} play?"
+    ]
+  },
+  {
+    "id": "5abf1a6d5542990832d3a122",
+    "model": "google/gemini-2.5-flash",
+    "question": "What should you do to show respect when walking the trail Oahu trial that leads to a 150 foot waterfall, on the night of Kane, Ku, Lono, or Kanaloa at sunset and just before the sunrises?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the trail on Oahu that leads to a 150-foot waterfall?\")\nanswer_2: str = qa_model(\"What are the respectful practices for {answer_1} during the nights of Kane, Ku, Lono, or Kanaloa, specifically at sunset and just before sunrise?\", answer_1=answer_1)",
+    "final_answer": "Avoid the area or be extremely respectful and quiet, as these nights and times are traditionally considered sacred or kapu (forbidden/restricted) in Hawaiian culture.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Manoa Falls Trail",
+      "answer_2": "Avoid the area or be extremely respectful and quiet, as these nights and times are traditionally considered sacred or kapu (forbidden/restricted) in Hawaiian culture."
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Manoa Falls Trail\",\n  \"answer_2\": \"Avoid the area or be extremely respectful and quiet, as these nights and times are traditionally considered sacred or kapu (forbidden/restricted) in Hawaiian culture.\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:47:38",
+    "intermediate_questions": [
+      "What is the name of the trail on Oahu that leads to a 150-foot waterfall?",
+      "What are the respectful practices for {answer_1} during the nights of Kane, Ku, Lono, or Kanaloa, specifically at sunset and just before sunrise?"
+    ]
+  },
+  {
+    "id": "5ae784735542994a481bbd36",
+    "model": "google/gemini-2.5-flash",
+    "question": "What year was the formation of the Finnish metal band that wrote the song \"I'm Not Jesus\"",
+    "dsl_string": "answer_1: str = qa_model(\"Which band wrote the song 'I'm Not Jesus'?\")\nanswer_2: str = qa_model(\"What year was {answer_1} formed?\", answer_1=answer_1)",
+    "final_answer": "1993",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Apocalyptica",
+      "answer_2": "1993"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Apocalyptica\",\n  \"answer_2\": \"1993\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:47:58",
+    "intermediate_questions": [
+      "Which band wrote the song 'I'm Not Jesus'?",
+      "What year was {answer_1} formed?"
+    ]
+  },
+  {
+    "id": "5a726ff55542997f827839cd",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which rule-class city located along US 60 and interstate 64 is located north of Cave Run Lake?",
+    "dsl_string": "answer_1: str = qa_model(\"Which city is located along US 60 and Interstate 64 and is north of Cave Run Lake?\")\nanswer_2: str = qa_model(\"Is {answer_1} a rule-class city?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Morehead",
+      "answer_2": "Yes"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Morehead\",\n  \"answer_2\": \"Yes\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:04",
+    "intermediate_questions": [
+      "Which city is located along US 60 and Interstate 64 and is north of Cave Run Lake?",
+      "Is {answer_1} a rule-class city?"
+    ]
+  },
+  {
+    "id": "5ac1c79f5542994ab5c67e15",
+    "model": "google/gemini-2.5-flash",
+    "question": "Are Thunbergia and Melicytus in the same family?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the family of Thunbergia?\")\nanswer_2: str = qa_model(\"What is the family of Melicytus?\")\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} the same?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Acanthaceae",
+      "answer_2": "Violaceae",
+      "answer_3": "No"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Acanthaceae\",\n  \"answer_2\": \"Violaceae\",\n  \"answer_3\": \"No\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:33",
+    "intermediate_questions": [
+      "What is the family of Thunbergia?",
+      "What is the family of Melicytus?",
+      "Are {answer_1} and {answer_2} the same?"
+    ]
+  },
+  {
+    "id": "5a8c7137554299240d9c2166",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the name of the founder of the famous chain of survey triangulations stretching from Hammerfest to the Black Sea?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the famous chain of survey triangulations stretching from Hammerfest to the Black Sea?\")\nanswer_2: str = qa_model(\"Who founded {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Friedrich Georg Wilhelm von Struve",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Struve Geodetic Arc",
+      "answer_2": "Friedrich Georg Wilhelm von Struve"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Struve Geodetic Arc\",\n  \"answer_2\": \"Friedrich Georg Wilhelm von Struve\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:40",
+    "intermediate_questions": [
+      "What is the name of the famous chain of survey triangulations stretching from Hammerfest to the Black Sea?",
+      "Who founded {answer_1}?"
+    ]
+  },
+  {
+    "id": "5abfd0505542993fe9a41e81",
+    "model": "google/gemini-2.5-flash",
+    "question": "What company is associated with the UK but also was founded in the US?",
+    "dsl_string": "answer_1: str = qa_model(\"Name a company that is associated with the UK.\")\nanswer_2: str = qa_model(\"Which of these companies was founded in the US: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "None",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Rolls-Royce",
+      "answer_2": "None"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Rolls-Royce\",\n  \"answer_2\": \"None\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:46",
+    "intermediate_questions": [
+      "Name a company that is associated with the UK.",
+      "Which of these companies was founded in the US: {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae8067d5542994a481bbe8d",
+    "model": "google/gemini-2.5-flash",
+    "question": "What actress was featured in Dreamer, and was nominated for a Screen Actors Guild Award at age eight?",
+    "dsl_string": "answer_1: str = qa_model(\"Which actresses were featured in the movie Dreamer?\")\nanswer_2: str = qa_model(\"Which of these actresses was nominated for a Screen Actors Guild Award at age eight? {answer_1}\", answer_1=answer_1)",
+    "final_answer": "Dakota Fanning",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dakota Fanning; Elisabeth Shue",
+      "answer_2": "Dakota Fanning"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Dakota Fanning; Elisabeth Shue\",\n  \"answer_2\": \"Dakota Fanning\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:49:07",
+    "intermediate_questions": [
+      "Which actresses were featured in the movie Dreamer?",
+      "Which of these actresses was nominated for a Screen Actors Guild Award at age eight? {answer_1}"
+    ]
+  },
+  {
+    "id": "5ac3711f5542995ef918c18e",
+    "model": "google/gemini-2.5-flash",
+    "question": "Where did a French film director direct a 2005 British-French martial arts action thriller starring Jet Li?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the 2005 British-French martial arts action thriller film starring Jet Li?\")\nanswer_2: str = qa_model(\"Who directed '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Where did {answer_2} direct '{answer_1}'?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "France",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Unleashed",
+      "answer_2": "Louis Leterrier",
+      "answer_3": "France"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Unleashed\",\n  \"answer_2\": \"Louis Leterrier\",\n  \"answer_3\": \"France\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:49:29",
+    "intermediate_questions": [
+      "What is the 2005 British-French martial arts action thriller film starring Jet Li?",
+      "Who directed '{answer_1}'?",
+      "Where did {answer_2} direct '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5a8f182255429924144829ae",
+    "model": "google/gemini-2.5-flash",
+    "question": "What year did the author of Eiger Dreams attempt to climb Mount Everest?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'Eiger Dreams'?\")\nanswer_2: str = qa_model(\"What year did {answer_1} attempt to climb Mount Everest?\", answer_1=answer_1)",
+    "final_answer": "1996",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jon Krakauer",
+      "answer_2": "1996"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Jon Krakauer\",\n  \"answer_2\": \"1996\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:49:38",
+    "intermediate_questions": [
+      "Who is the author of 'Eiger Dreams'?",
+      "What year did {answer_1} attempt to climb Mount Everest?"
+    ]
+  },
+  {
+    "id": "5ae7e7115542994a481bbdf8",
+    "model": "google/gemini-2.5-flash",
+    "question": "Burn the Witch was a song from the Radiohead album that was released on which date?",
+    "dsl_string": "answer_1: str = qa_model(\"Which Radiohead album features the song 'Burn the Witch'?\")\nanswer_2: str = qa_model(\"When was {answer_1} released?\", answer_1=answer_1)",
+    "final_answer": "2016-05-08",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "A Moon Shaped Pool",
+      "answer_2": "2016-05-08"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"A Moon Shaped Pool\",\n  \"answer_2\": \"2016-05-08\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:49:45",
+    "intermediate_questions": [
+      "Which Radiohead album features the song 'Burn the Witch'?",
+      "When was {answer_1} released?"
+    ]
+  },
+  {
+    "id": "5ab466f95542996a3a969f7d",
+    "model": "google/gemini-2.5-flash",
+    "question": "A studio album by I Killed the Prom Queen reached the top 30 in ARIA Albums Chart, on what date was that album released?",
+    "dsl_string": "answer_1: str = qa_model(\"Which studio album by I Killed the Prom Queen reached the top 30 in the ARIA Albums Chart?\")\nanswer_2: str = qa_model(\"What is the release date of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "2006-07-31",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Music for the Recently Deceased",
+      "answer_2": "2006-07-31"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Music for the Recently Deceased\",\n  \"answer_2\": \"2006-07-31\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:49:51",
+    "intermediate_questions": [
+      "Which studio album by I Killed the Prom Queen reached the top 30 in the ARIA Albums Chart?",
+      "What is the release date of {answer_1}?"
+    ]
+  },
+  {
+    "id": "5ae3756e5542994393b9e6ce",
+    "model": "google/gemini-2.5-flash",
+    "question": "In which state is the Seattle Redhawks women's basketball team found?",
+    "dsl_string": "answer_1: str = qa_model(\"What city is home to the Seattle Redhawks women's basketball team?\")\nanswer_2: str = qa_model(\"In which state is {answer_1} located?\", answer_1=answer_1)",
+    "final_answer": "Washington",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Seattle",
+      "answer_2": "Washington"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Seattle\",\n  \"answer_2\": \"Washington\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:50:04",
+    "intermediate_questions": [
+      "What city is home to the Seattle Redhawks women's basketball team?",
+      "In which state is {answer_1} located?"
+    ]
+  },
+  {
+    "id": "5a89e1585542992e4fca842e",
+    "model": "google/gemini-2.5-flash",
+    "question": "Pakistan Idol included a singer and philanthropist who has performed at what British landmark?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is a singer and philanthropist associated with Pakistan Idol?\")\nanswer_2: str = qa_model(\"At what British landmark has {answer_1} performed?\", answer_1=answer_1)",
+    "final_answer": "Royal Albert Hall",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Atif Aslam",
+      "answer_2": "Royal Albert Hall"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Atif Aslam\",\n  \"answer_2\": \"Royal Albert Hall\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:50:08",
+    "intermediate_questions": [
+      "Who is a singer and philanthropist associated with Pakistan Idol?",
+      "At what British landmark has {answer_1} performed?"
+    ]
+  },
+  {
+    "id": "5ab5afd8554299637185c5db",
+    "model": "google/gemini-2.5-flash",
+    "question": "In 2006 \"Strictly Dance Fever\" promoted a modern afro-Cuban partner dance derived from the works of which composer?",
+    "dsl_string": "answer_1: str = qa_model(\"What modern afro-Cuban partner dance was promoted by \\\"Strictly Dance Fever\\\" in 2006?\")\nanswer_2: str = qa_model(\"Which composer's works is {answer_1} derived from?\", answer_1=answer_1)",
+    "final_answer": "No single composer",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Salsa",
+      "answer_2": "No single composer"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Salsa\",\n  \"answer_2\": \"No single composer\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:50:20",
+    "intermediate_questions": [
+      "What modern afro-Cuban partner dance was promoted by \"Strictly Dance Fever\" in 2006?",
+      "Which composer's works is {answer_1} derived from?"
+    ]
+  },
+  {
+    "id": "5a80b418554299485f5986ce",
+    "model": "google/gemini-2.5-flash",
+    "question": "Georges Favre, the French composer, was a student of which composer of \"The Sorcerer's Apprentice\"?",
+    "dsl_string": "answer_1: str = qa_model(\"Who composed 'The Sorcerer's Apprentice'?\")\nanswer_2: str = qa_model(\"Who was Georges Favre a student of, among composers including {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Paul Dukas",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Paul Dukas",
+      "answer_2": "Paul Dukas"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Paul Dukas\",\n  \"answer_2\": \"Paul Dukas\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:50:44",
+    "intermediate_questions": [
+      "Who composed 'The Sorcerer's Apprentice'?",
+      "Who was Georges Favre a student of, among composers including {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a77db0d5542997042120b5a",
+    "model": "google/gemini-2.5-flash",
+    "question": "Which Indian television series was broadcast first, Kkusum or Baal Veer?",
+    "dsl_string": "answer_1: str = qa_model(\"When was the Indian television series Kkusum first broadcast?\")\nanswer_2: str = qa_model(\"When was the Indian television series Baal Veer first broadcast?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "2001-12-27",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2001-12-27",
+      "answer_2": "2012-10-08",
+      "answer_3": "2001-12-27"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"2001-12-27\",\n  \"answer_2\": \"2012-10-08\",\n  \"answer_3\": \"2001-12-27\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:50:59",
+    "intermediate_questions": [
+      "When was the Indian television series Kkusum first broadcast?",
+      "When was the Indian television series Baal Veer first broadcast?",
+      "Which of these dates came first: {answer_1} or {answer_2}?"
+    ]
+  },
+  {
+    "id": "5a7a61d355429941d65f25fd",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who directed the movie that Jack Covin played Dr. Ardmore in?",
+    "dsl_string": "answer_1: str = qa_model(\"What movie did Jack Covin play Dr. Ardmore in?\")\nanswer_2: str = qa_model(\"Who directed '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Rick Rosenthal",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Halloween II",
+      "answer_2": "Rick Rosenthal"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Halloween II\",\n  \"answer_2\": \"Rick Rosenthal\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:07",
+    "intermediate_questions": [
+      "What movie did Jack Covin play Dr. Ardmore in?",
+      "Who directed '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5ae5301f5542990ba0bbb1f4",
+    "model": "google/gemini-2.5-flash",
+    "question": "In what year was the fairy tale of which the plot of \"Tears Were Falling\" can be viewed as a modern interpretation first published?",
+    "dsl_string": "answer_1: str = qa_model(\"What fairy tale is 'Tears Were Falling' a modern interpretation of?\")\nanswer_2: str = qa_model(\"In what year was '{answer_1}' first published?\", answer_1=answer_1)",
+    "final_answer": "1837",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Little Mermaid",
+      "answer_2": "1837"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Little Mermaid\",\n  \"answer_2\": \"1837\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:12",
+    "intermediate_questions": [
+      "What fairy tale is 'Tears Were Falling' a modern interpretation of?",
+      "In what year was '{answer_1}' first published?"
+    ]
+  },
+  {
+    "id": "5ae7d707554299540e5a5660",
+    "model": "google/gemini-2.5-flash",
+    "question": "In what year did the writer of the music for \"Love Life\" die?",
+    "dsl_string": "answer_1: str = qa_model(\"Who wrote the music for 'Love Life'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "1950",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Kurt Weill",
+      "answer_2": "1950"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Kurt Weill\",\n  \"answer_2\": \"1950\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:27",
+    "intermediate_questions": [
+      "Who wrote the music for 'Love Life'?",
+      "In what year did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "5a8b62cd55429949d91db588",
+    "model": "google/gemini-2.5-flash",
+    "question": "What is the platform-adventure video game created by independent developer D-Pad Studio, and included in 2016 new intellectual properties releases notable for?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the platform-adventure video game created by independent developer D-Pad Studio?\")\nanswer_2: str = qa_model(\"What is '{answer_1}' notable for, specifically regarding 2016 new intellectual property releases?\", answer_1=answer_1)",
+    "final_answer": "One of the highest-rated new intellectual property releases of 2016",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Owlboy",
+      "answer_2": "One of the highest-rated new intellectual property releases of 2016"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Owlboy\",\n  \"answer_2\": \"One of the highest-rated new intellectual property releases of 2016\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:32",
+    "intermediate_questions": [
+      "What is the platform-adventure video game created by independent developer D-Pad Studio?",
+      "What is '{answer_1}' notable for, specifically regarding 2016 new intellectual property releases?"
+    ]
+  },
+  {
+    "id": "5ae5002d55429913cc204567",
+    "model": "google/gemini-2.5-flash",
+    "question": "Ragnall ua \u00cdmair was the grandson of a Viking leader that died in what year?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the grandfather of Ragnall ua \u00cdmair?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} die?\", answer_1=answer_1)",
+    "final_answer": "873",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\u00cdmar",
+      "answer_2": "873"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"\u00cdmar\",\n  \"answer_2\": \"873\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:40",
+    "intermediate_questions": [
+      "Who was the grandfather of Ragnall ua \u00c3\u008dmair?",
+      "In what year did {answer_1} die?"
+    ]
+  },
+  {
+    "id": "5ac3a74e554299391541388b",
+    "model": "google/gemini-2.5-flash",
+    "question": "Who helped develop nuclear power, and also worked with Ernest Walton?",
+    "dsl_string": "answer_1: str = qa_model(\"Who worked with Ernest Walton?\")\nanswer_2: str = qa_model(\"Which of these people helped develop nuclear power: {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "John Cockcroft",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "John Cockcroft",
+      "answer_2": "John Cockcroft"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"John Cockcroft\",\n  \"answer_2\": \"John Cockcroft\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:51:49",
+    "intermediate_questions": [
+      "Who worked with Ernest Walton?",
+      "Which of these people helped develop nuclear power: {answer_1}?"
+    ]
+  },
+  {
+    "id": "5a8c4ca95542996e8ac88a56",
+    "model": "google/gemini-2.5-flash",
+    "question": "What was the first album released by the same boy band that released Ex'Act?",
+    "dsl_string": "answer_1: str = qa_model(\"Which boy band released the album 'Ex'Act'?\")\nanswer_2: str = qa_model(\"What was the first album released by {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "XOXO",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "EXO",
+      "answer_2": "XOXO"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"EXO\",\n  \"answer_2\": \"XOXO\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:52:03",
+    "intermediate_questions": [
+      "Which boy band released the album 'Ex'Act'?",
+      "What was the first album released by {answer_1}?"
+    ]
+  },
+  {
+    "id": "5abcd21c5542993a06baf973",
+    "model": "google/gemini-2.5-flash",
+    "question": "The most famous guest at the Hotel Lester-Lester Cafe won four Olympic golds at what Games?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is the most famous guest at the Hotel Lester-Lester Cafe?\")\nanswer_2: str = qa_model(\"At what Olympic Games did {answer_1} win four gold medals?\", answer_1=answer_1)",
+    "final_answer": "1936 Berlin Olympics",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Jesse Owens",
+      "answer_2": "1936 Berlin Olympics"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Jesse Owens\",\n  \"answer_2\": \"1936 Berlin Olympics\"\n}\n```",
+    "success": true,
+    "timestamp": "2025-12-31 18:52:12",
+    "intermediate_questions": [
+      "Who is the most famous guest at the Hotel Lester-Lester Cafe?",
+      "At what Olympic Games did {answer_1} win four gold medals?"
+    ]
   }
 ]

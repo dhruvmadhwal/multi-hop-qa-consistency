@@ -10760,6 +10760,150 @@
     ]
   },
   {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1998?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1999",
+      "answer_2": "Yes"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What year was The Matrix released?",
+        "answer": "1999",
+        "raw_completion": "1999",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Was 1999 before 1998?",
+        "answer": "Yes",
+        "raw_completion": "Yes",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "answer: Yes",
+    "raw_response": "answer: Yes",
+    "model": "google/gemma-3-4b-it",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:20",
+    "intermediate_questions": [
+      "What year was The Matrix released?",
+      "Was {answer_1} before 1998?"
+    ]
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Pulp Fiction released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1992?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1994-10-14",
+      "answer_2": "Yes"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When was Pulp Fiction released?",
+        "answer": "1994-10-14",
+        "raw_completion": "1994-10-14",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Did 1994-10-14 come out before 1992?",
+        "answer": "Yes",
+        "raw_completion": "Yes",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "answer: Yes",
+    "raw_response": "answer: Yes",
+    "model": "google/gemma-3-4b-it",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:21",
+    "intermediate_questions": [
+      "When was Pulp Fiction released?",
+      "Did {answer_1} come out before 1992?"
+    ]
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Kill Bill: Vol. 1 released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out after 2004?\", answer_1=answer_1)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2003-06-05",
+      "answer_2": "No"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When was Kill Bill: Vol. 1 released?",
+        "answer": "2003-06-05",
+        "raw_completion": "2003-06-05",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Did 2003-06-05 come out after 2004?",
+        "answer": "No",
+        "raw_completion": "No",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "answer: No",
+    "raw_response": "answer: No",
+    "model": "google/gemma-3-4b-it",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:22",
+    "intermediate_questions": [
+      "When was Kill Bill: Vol. 1 released?",
+      "Did {answer_1} come out after 2004?"
+    ]
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl_string": "answer_1: str = qa_model(\"When was True Romance released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1995?\", answer_1=answer_1)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1993-08-13",
+      "answer_2": "Yes"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When was True Romance released?",
+        "answer": "1993-08-13",
+        "raw_completion": "1993-08-13",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Did 1993-08-13 come out before 1995?",
+        "answer": "Yes",
+        "raw_completion": "Yes",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "answer: Yes",
+    "raw_response": "answer: Yes",
+    "model": "google/gemma-3-4b-it",
+    "success": true,
+    "timestamp": "2025-12-31 18:48:23",
+    "intermediate_questions": [
+      "When was True Romance released?",
+      "Did {answer_1} come out before 1995?"
+    ]
+  },
+  {
     "id": "d8abcbe1",
     "question": "Who was the quarterback of the team that won Super Bowl 30?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the quarterback for the {answer_1} in Super Bowl 30?\", answer_1=answer_1)",
@@ -10789,7 +10933,7 @@
     "raw_response": "answer: Matt Hasselbeck",
     "model": "google/gemma-3-4b-it",
     "success": true,
-    "timestamp": "2025-12-31 18:26:58",
+    "timestamp": "2025-12-31 18:54:24",
     "intermediate_questions": [
       "Which team won Super Bowl 30?",
       "Who was the quarterback for the {answer_1} in Super Bowl 30?"
@@ -10833,155 +10977,11 @@
     "raw_response": "answer: Equal",
     "model": "google/gemma-3-4b-it",
     "success": true,
-    "timestamp": "2025-12-31 18:26:59",
+    "timestamp": "2025-12-31 18:54:25",
     "intermediate_questions": [
       "How tall is Brad Pitt?",
       "How tall is Robert Downey Jr.?",
       "Is {answer_1} taller than {answer_2}?"
-    ]
-  },
-  {
-    "id": "d8eaa37c",
-    "question": "Did The Matrix come out before 1998?",
-    "dsl_string": "answer_1: str = qa_model(\"What year was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1998?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1999",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "What year was The Matrix released?",
-        "answer": "1999",
-        "raw_completion": "1999",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Was 1999 before 1998?",
-        "answer": "Yes",
-        "raw_completion": "Yes",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer: Yes",
-    "raw_response": "answer: Yes",
-    "model": "google/gemma-3-4b-it",
-    "success": true,
-    "timestamp": "2025-12-31 18:27:01",
-    "intermediate_questions": [
-      "What year was The Matrix released?",
-      "Was {answer_1} before 1998?"
-    ]
-  },
-  {
-    "id": "fef562a9",
-    "question": "Did Pulp Fiction come out before 1992?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Pulp Fiction released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1992?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1994-10-14",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "When was Pulp Fiction released?",
-        "answer": "1994-10-14",
-        "raw_completion": "1994-10-14",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Did 1994-10-14 come out before 1992?",
-        "answer": "Yes",
-        "raw_completion": "Yes",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer: Yes",
-    "raw_response": "answer: Yes",
-    "model": "google/gemma-3-4b-it",
-    "success": true,
-    "timestamp": "2025-12-31 18:27:02",
-    "intermediate_questions": [
-      "When was Pulp Fiction released?",
-      "Did {answer_1} come out before 1992?"
-    ]
-  },
-  {
-    "id": "3723563b",
-    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Kill Bill: Vol. 1 released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out after 2004?\", answer_1=answer_1)",
-    "final_answer": "No",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2003-06-06",
-      "answer_2": "No"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "When was Kill Bill: Vol. 1 released?",
-        "answer": "2003-06-06",
-        "raw_completion": "2003-06-06",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Did 2003-06-06 come out after 2004?",
-        "answer": "No",
-        "raw_completion": "No",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer: No",
-    "raw_response": "answer: No",
-    "model": "google/gemma-3-4b-it",
-    "success": true,
-    "timestamp": "2025-12-31 18:27:03",
-    "intermediate_questions": [
-      "When was Kill Bill: Vol. 1 released?",
-      "Did {answer_1} come out after 2004?"
-    ]
-  },
-  {
-    "id": "100e5d98",
-    "question": "Did True Romance come out before 1995?",
-    "dsl_string": "answer_1: str = qa_model(\"When was True Romance released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1995?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1993-08-17",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "When was True Romance released?",
-        "answer": "1993-08-17",
-        "raw_completion": "1993-08-17",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Did 1993-08-17 come out before 1995?",
-        "answer": "Yes",
-        "raw_completion": "Yes",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer: Yes",
-    "raw_response": "answer: Yes",
-    "model": "google/gemma-3-4b-it",
-    "success": true,
-    "timestamp": "2025-12-31 18:27:04",
-    "intermediate_questions": [
-      "When was True Romance released?",
-      "Did {answer_1} come out before 1995?"
     ]
   }
 ]

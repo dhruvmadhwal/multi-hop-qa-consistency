@@ -2358,5 +2358,45 @@
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl": "answer_1: float = qa_model(\"What height is associated with Brad Pitt?\")\nanswer_2: float = qa_model(\"What height is associated with Robert Downey Jr.\")\nanswer_3: bool = qa_model(\"{answer_1} > {answer_2}\", answer_1=str(answer_1), answer_2=str(answer_2))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl": "answer_1: bool = qa_model(\"Is The Matrix older than 1998?\")\nanswer_2: int = qa_model(\"What year was The Matrix released?\")\nanswer_1 = qa_model(str(answer_2 < 1998), answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl": "answer_1: bool = qa_model(\"Is True Romance older than Pulp Fiction?\")\nanswer_2: bool = qa_model(\"{answer_1} implies Pulp Fiction came after 1992\", answer_1=answer_1) \nanswer_3: bool = qa_model(\"Pulp Fiction came out after True Romance\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl": "answer_1: bool = qa_model('Is \"Kill Bill: Vol. 1\" older than 2004?', **{'older_than': 2004})\nanswer_2: str = qa_model('\"{}\"'.format(answer_1))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl": "answer_1: bool = qa_model('Is \"True Romance\" an older release than 1990?')\nanswer_2: int = qa_model('In what year was \"{answer_1}\" released?', answer_1=answer_1)\nanswer_3: bool = qa_model('\"199{answer_2}\" < 1995', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
   }
 ]

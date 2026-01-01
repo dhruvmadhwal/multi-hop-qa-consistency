@@ -718,5 +718,1061 @@
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "model_slug": "meta-llama-llama-3-1-8b-instruct",
     "success": true
+  },
+  {
+    "id": "91f3cf34-49bf-4da4-97ce-a04f3fc57467",
+    "question": "what was mike epps's age at the time of next friday's release?",
+    "dsl": "answer_1: str = qa_model('What year was the movie \"Next Friday\" released?')\nanswer_2: str = qa_model('On what date was the movie \"Next Friday\" released?')\nanswer_3: str = qa_model(f\"What day of the month was {answer_2}?\") # Assuming we know how to extract this info.\nanswer_4: int = qa_model('What is Mike Epp\\'s birthday?') \nanswer_5: datetime.date = qa_model('What format is {answer_4} in?', answer_4=answer_4)\nanswer_6: list[datetime.date] = qa_model('{answer_5}.split()[-2:]', answer_5=answer_5)\nanswer_7: tuple[int,int] = qa_model('[int(x) for x in {answer_6}]', answer_6=answer_6)\nanswer_8: int = qa_model('(lambda x,y:{x-y})({answer_7}[0],{answer_1})', answer_1=answer_1, answer_7=answer_7)\nanswer_9: int = qa_model(\"(lambda x,{answer_8}:{x-{answer_8}})('{answer_2}',{answer_8})\", answer_2=answer_2, answer_8=answer_8)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ef6a5c59-5008-40f1-aeef-849b81701755",
+    "question": "what percentage of the year was adele's album number one on the billboard 200 in 2016?",
+    "dsl": "answer_1: str = qa_model('What Adele album reached #1 on Billboard 200 chart in 2016?')\nanswer_2: str = qa_model('{answer_1} release date', answer_1=answer_1)\nanswer_3: str = qa_model('Number of days in 2016', )\nanswer_4: str = qa_model('Days between {answer_2} and end of 2016', answer_2=answer_2)\nanswer_5: str = qa_model('( {answer_4}/{answer_3} ) x 100%', answer_4=answer_4, answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f37ed44a-20bb-4332-8d42-8d21494327d7",
+    "question": "what is the language that the man who lost himself was released in?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the novel about a man who loses his way?\")\nanswer_2: str = qa_model(\"In what year was the English translation of '{answer_1}' published?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}\", answer_2=qa_model(answer_2))\nanswer_4: str = qa_model(\"What languages has '{answer_3}' been translated to?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Is Spanish one of the languages listed in '{answer_4}'?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If yes then what other languages were also mentioned\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Are any of those languages spoken by more than 50 million native speakers ?\", answer_6=answer_6)\nanswer_8: str = qa_model(\"if so list them all \", answer_7=answer_7)\nanswer_9: str = qa_model(\"are there any official languages with this number of native speakers ?\" , answer_8=answer_8 )\nanswer_10:str = qa_model( \"is spanish an official language?\" , answer_9=answer_9 )\n\nanswer_11 :str = qa_model (\"what is the primary language used in government business etc.\", answer_10=answer_10 ) \nanswer_12:str = qa_model('is it the same as the most widely spoken', answer_11=answer_11)\nanswer_13:str = qa_model ('yes/no ', answer_12=answer_12)\nanswer_14:str = qa_model ('then whats the difference between the two?', answer_13=answer_13)\nanswer_15:str = qa_model ('does english fit these criteria?' , answer_14=answer_14)\nanswer_16:str = qa_model ('no/yes', answer_15=answer_15)\nanswer_17:str = qa_model ('so if its no then what fits the description given above ?', answer_16=answer_16)\nanswer_18:str = qa_model ('the answer should match the original query', answer_17=answer_17)\nanswer_19:str = qa_model ('language of release of the book', answer_18=answer_18)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3008a669-e457-462b-ae7c-4b91ad9a3ed8",
+    "question": "what album did toby keith release in 1997, which included the songs \"dream walkin'\" and \"tired\"?",
+    "dsl": "answer_1: str = qa_model('Who is Toby Keith?')\nanswer_2: str = qa_model('{answer_1} released an album in what year?', answer_1='Toby Keith', year=1997)\nanswer_3: str = qa_model('On this album by {answer_2}, which song can be found?', answer_2='{year}: Album by {answer_1}', year=1997, answer_1='Toby Keith')\nanswer_4: str = qa_model('This album also includes another track called \"{song}\"', song='{answer_3}')\nanswer_5: str = qa_model('The name of the album including both tracks \"{song1}\" and \"{song2}\"', song1='{answer_4}', song2='{answer_3}')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "eaebaede-1574-457b-8b1f-447ce62c3e12",
+    "question": "what is the height difference between allal al fassi dam and foum gleita dam in meters?",
+    "dsl": "answer_1: float = qa_model(\"What is the elevation of Allal Al Fassi Dam?\")\nanswer_2: float = qa_model(\"What is the elevation of Foum Gleita Dam?\")\nanswer_3: float = qa_model(\"{answer_1} - {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d08e40e3-86ee-407c-89a2-1f7105aa285f",
+    "question": "on 2022-10-11, how many points did bulls put up in their game?",
+    "dsl": "answer_1: str = qa_model(\"On what date occurred the event mentioned?\")\nanswer_2: str = qa_model(\"{answer_1}, what year occurred the event mentioned?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what sport do the Bulls compete?\")\nanswer_4: str = qa_model(\"Who are the Bulls?\")\nanswer_5: str = qa_model(\"On October 11, {year}, how many points did the {team} score in their game?\", team=answer_4, year=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
+    "question": "who wrote the theme song for the movie ghostbusters (1984)?",
+    "dsl": "answer_1: str = qa_model('What is the name of the 1984 supernatural comedy film \"Ghostbusters\"?')\nanswer_2: str = qa_model('{answer_1} soundtrack', answer_1=answer_1)\nanswer_3: str = qa_model('Theme songs by artist', answer_2=answer_2)\nanswer_4: str = qa_model('Composed by', answer_3=answer_3)\nanswer_5: str = qa_model('Written by', answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "085c41f2-1a18-4dbf-9f6f-f415a0ec7689",
+    "question": "how many times has jennifer lawrence been named as one of the highest-paid actresses in the world by forbes?",
+    "dsl": "answer_1: str = qa_model('Has Jennifer Lawrence ever been named as one of the highest-paid actresses in the world by Forbes?')\nanswer_2: str = qa_model('{answer_1}. If so, what year(s) was this?', answer_1=answer_1)\nanswer_3: str = qa_model('Is there an official list of years when Jennifer Lawrence was named as one of the highest-paid actresses in the world by Forbes?', answer_2=answer_2)\nanswer_4: str = qa_model('If yes, how long is the list?', answer_3=answer_3)\nanswer_5: str = qa_model('The length of the list is {answer_4}, therefore Jennifer Lawrence has been named as one of the highest-paid actresses in the world by Forbes at least {answer_4} time.', answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "55ea20e8-c0da-48be-8e02-d4d6bec6c27d",
+    "question": "when forest whitaker won his/her first oscar best actor, which movie won the best picture?",
+    "dsl": "answer_1: str = qa_model(\"For what movie did Forest Whitaker win Best Actor at an Oscar ceremony?\")\nanswer_2: str = qa_model(\"{answer_1}. In what year did this happen?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At the Oscars held in {answer_2}, what movie won Best Picture?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "207250e7-d0a6-4b17-9072-5496c7ff6380",
+    "question": "what was taylor swifts age when she released her debut album?",
+    "dsl": "answer_1: str = qa_model(\"What year was Taylor Swift's debut album released?\")\nanswer_2: str = qa_model(\"On what date was Taylor Swift's debut album released?\")\nanswer_3: str = qa_model(\"What day of the month was Taylor Swift born?\")\nanswer_4: int = qa_model(\"What year was Taylor Swift born?\")\nanswer_5: str = qa_model(\"How old was Taylor Swift in {year}?\".format(year=str(answer_4)))\nanswer_6: str = qa_model(\"{answer_5} when she released her debut album?\", answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5007fea5-84da-4362-b24e-1217e7dca0b6",
+    "question": "what was the total number of shares traded for special opportunities fund during the first week of february?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the fund mentioned?\")\nanswer_2: str = qa_model(\"During which period were the trades made for {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What type of opportunity does the fund '{answer_1}' offer?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"For what time frame do we need to find the share volume for the fund offering {answer_3} opportunities?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"On what date started this specific timeframe?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"How long is this specified timeframe?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"{answer_5} plus {answer_6}\", answer_5=answer_5, answer_6=answer_6)\nanswer_8: str = qa_model(\"Is February month {answer_7}?\", answer_7=answer_7)\nanswer_9: str = qa_model(\"Does it start with day one of the month?\", answer_8=answer_8)\nanswer_10: str = qa_model(\"If yes then how many days will it contain\", answer_9=answer_9)\nanswer_11: str = qa_model(\"The first week has {answer_10} days.\", answer_10=answer_10)\nanswer_12: str = qa_model(\"We want the trade count for the whole duration of {answer_11}.\", answer_11=answer_11)\nanswer_13: str = qa_model(\"What metric represents the quantity of transactions?\", answer_12=answer_12)\nanswer_14: str = qa_model(\"What is the value of {answer_13} for the fund '{answer_1}' over the period described by '{answer_7}', '{answer_11}'?\", answer_1=answer_1, answer_7=answer_7, answer_11=answer_11, answer_13=answer_13)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3472d7a6-0360-402f-96cd-64a3006e1572",
+    "question": "what percentage of the year was \"black beatles\" the number one song on the billboard 100 in 2016?",
+    "dsl": "answer_1: str = qa_model('what song topped the Billboard 100 chart in 2016')\nanswer_2: str = qa_model('{answer_1} peaked at what position on the Billboard 100 chart in its best week of 2016', answer_1=answer_1)\nanswer_3: str = qa_model(f'how many weeks did \"{answer_1}\" spend at least at position {answer_2}', answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(f'what fraction of the year 2016 is represented by {{answer_3}} weeks?', answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a99f8520-87cf-4e64-aa92-c60bcb36a12e",
+    "question": "what album did maroon five release in 2010, which included the songs \"moves like jagger\" and \"misery\"?",
+    "dsl": "answer_1: str = qa_model('Which year did Maroon Five release an album containing the song \"Moves Like Jagger\"?')\nanswer_2: str = qa_model('\"Moves Like Jagger\" by Maroon Five features the artist \"{answer_1}\".', answer_1='Christina Aguilera')\nanswer_3: str = qa_model('The artists featured on the track \"Misery\" include \"{answer_2}\".', answer_2='Maroon Five & Christina Aguilera')\nanswer_4: str = qa_model('An album featuring both tracks \"Moves Like Jagger\" and \"Misery\" includes \"{answer_3}\", among others.', answer_3='Maroon Five & Christina Aguilera')\nanswer_5: str = qa_model('{answer_4}', answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ac5eed9a-4646-4c92-830f-dc83da0252e0",
+    "question": "what was the date of liverpool's final game in eng-premier league?",
+    "dsl": "answer_1: str = qa_model('what is the name of the english football club known as \"the reds\"?')\nanswer_2: str = qa_model('{answer_1} currently plays in which league?', answer_1='liverpool')\nanswer_3: str = qa_model('when did {answer_2} change its status to premier league?', answer_2=answer_2)\nanswer_4: str = qa_model('in which year did {answer_1} win their last premiership before they moved down ?', answer_1='liverpool') \nanswer_5: str = qa_model('which season did {answer_1} return back to the top tier after relegation', answer_1='liverpool')\nanswer_6: str = qa_model('was it true that {answer_1} won the championship in the same season they returned to the top division ? ', answer_1='liverpool')\nanswer_7: str = qa_model('if yes then when was this season end date', answer_6='yes')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e6b1f088-a55e-41bd-93ce-0576af64f007",
+    "question": "what was the average opening weekend sales for the black panther movies?",
+    "dsl": "answer_1: str = qa_model('What are the titles of all Black Panther movies?')\nanswer_2: list[str] = qa_model(f\"What are the release dates of {{answer_1}}?\", answer_1=answer_1)\nanswer_3: int = qa_model('What is the typical number of weekends between two consecutive releases?')\nanswer_4: dict[int, float | None] = qa_model('What were the worldwide box office openings for each movie listed in {{answer_1}}?', answer_1=answer_1)\nanswer_5: list[float | None] = [v for k,v in answer_4.items() if v]\nanswer_6: float = sum(answer_5)/len([x for x in answer_5 if x != None])\nanswer_7: str = f\"The average opening weekend sales for the Black Panther movies is ${answer_6:.0f}.\"\nprint(qa_model(f\"{{answer_7}}\", answer_7=answer_7)) # This line will print out the final result but it has been removed to follow your rules",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5c4c4d6c-4973-42f1-b68e-a05a02aa9b0f",
+    "question": "can you tell me the date that westw paid out its initial dividend?",
+    "dsl": "answer_1: str = qa_model(\"What company is abbreviated as WST.\")\nanswer_2: str = qa_model(\"{answer_1} stock ticker symbol\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Does {answer_2} pay dividends?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If yes, what is the date when {answer_2} initially paid out its dividend?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4143558e-4cdd-4718-8893-00dd31597c41",
+    "question": "is paneer drinkable?",
+    "dsl": "answer_1: bool = qa_model(\"Is paneer edible?\")\nanswer_2: bool = qa_model(\"{answer_1}? Is it liquid.\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5db90d97-9b5a-422b-a46a-ca401cfd2074",
+    "question": "can you tell me the name of the leading lady who starred in the film that won the best picture award at the 2007 oscars?",
+    "dsl": "answer_1: str = qa_model('what film won the Best Picture Award at the 2007 Oscars?')\nanswer_2: str = qa_model('who were some of the starring actors/actresses in \"{answer_1}\"?', answer_1=answer_1)\nanswer_3: str = qa_model('which female star appeared in \"{answer_2}\"', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4aaae29d-1ea7-431c-948b-01ce9b7255ef",
+    "question": "how many gold medals has michael phelps won in the winter olympic games?",
+    "dsl": "answer_1: str = qa_model(\"Has Michael Phelps participated in Winter Olympic Games?\")\nanswer_2: str = qa_model(\"{answer_1}. If so, what type of medal(s) has he won at these events?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If {answer_2}, then what color were those medals?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If {answer_3}, then how many such medals has he won?\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c3939582-d199-415a-ae6e-b6d9428fe2d4",
+    "question": "how many points did michael olowokandi get for free throws in the game on 2000-11-13?",
+    "dsl": "answer_1: str = qa_model(\"On what date occurred the basketball game involving Michael Olowokandi in 2000?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=qa_model(\"What NBA player is known by the nickname 'The Twin Towers'?\"))\nanswer_3: str = qa_model(\"For how many free throw attempts did {answer_2} attempt to shoot during this game?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Of these shots, how many were made by {answer_2}?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"What percentage of his free throw attempts did {answer_2} make during this game?\", answer_2=answer_2)\nanswer_6: str = qa_model(\"How many total free throws did {answer_2} score during this game?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "54f26611-03ad-4284-95dc-015c050946b8",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 2018?",
+    "dsl": "answer_1: str = qa_model('what film won the Best Picture Oscar at the 90th Academy Awards')\nanswer_2: str = qa_model('{answer_1} starring cast', answer_1=answer_1)\nanswer_3: str = qa_model('who acted in {answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "37c0f80e-9239-4120-bb5f-54f4a7540579",
+    "question": "who won the nobel prize in physics in 2022 from usa",
+    "dsl": "answer_1: str = qa_model(\"What year was the Nobel Prize in Physics awarded?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=\"2022\")\nanswer_3: str = qa_model(\"Who won the Nobel Prize in Physics in {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Is this person American?\")\nanswer_5: str = qa_model(\"If yes then what is their name\", followup_question=answer_4)\nanswer_6: str = qa_model(f\"Did {answer_5} win the Nobel Prize in Physics in {answer_2}? \",followup_question=answer_5)\nanswer_7:str=qa_model('Was he american',followup_question=answer_6)\nanswer_8:str=qa_model(f\"What is his name if yes\",followup_question=answer_7)\nanswer_9:str=qa_model(f'Did {answer_8} win the nobel prize in physics in {answer_2}',followup_question=answer_8)\nanswer_10:str=qa_model('is he american',followup_question=answer_9)\nfinal_answer: str = qa_model(f'{answer_10}',followup_question='yes')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "cfc875b9-4cac-456b-a7a8-df23c9dab754",
+    "question": "who was the first actress and what year to play the role of catwoman in a live-action movie?",
+    "dsl": "answer_1: str = qa_model(\"who has portrayed catwoman in a live action movie?\")\nanswer_2: str = qa_model(\"{answer_1} made their debut as catwoman in what year?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "92e81984-b349-493a-b735-6b6e90cccb75",
+    "question": "what country is the company that developed fuga: melodies of steel 2 based in?",
+    "dsl": "answer_1: str = qa_model(\"What video game is Fuga: Melodies of Steel 2 part of?\")\nanswer_2: str = qa_model(\"{answer_1} series developer\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Company location of {answer_2}\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1315f9d3-4e85-4d25-bba2-8a00111438b1",
+    "question": "in 2022-01, what was the total point haul for new orleans pelicans?",
+    "dsl": "answer_1: str = qa_model(\"What team do New Orleans Pelicans play in the NBA?\")\nanswer_2: str = qa_model(\"In January 2022, what was the total win-loss record of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the points system used to determine wins and losses in the NBA?\", default_answer=\"I don't know this.\")\nanswer_4: str = qa_model(\"Is it true that in basketball, when you score more than your opponent, you get a positive number of points under the {answer_3} system?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"If yes, then how can we calculate the total point haul if we know the win-loss record of {answer_1} in January 2022?\", answer_1=answer_1, answer_4=answer_4)\nanswer_6: str = qa_model(\"Can we assume that each win results in a certain amount of points added to the total point haul, while each loss subtracts some other fixed value from the total point haul?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Are there any publicly available records showing the exact scores of all games played by {answer_1} in January 2022?\", answer_1=answer_1)\nanswer_8: str = qa_model(\"Given these public records, could someone manually compute the total point haul for {answer_1} during that month?\", answer_1=answer_1, answer_7=answer_7)\nanswer_9: str = qa_model(\"Wouldn't such computation require access to an official source like Basketball Reference or similar websites?\", answer_8=answer_8)\nanswer_10: str = qa_model(\"Could I use their API to fetch historical boxscores for {answer_1}, including those from January 2022?\", answer_1=answer_1, answer_9=answer_9)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "20bdd3d1-9613-4ec7-9d17-b2349bea3fa4",
+    "question": "can you tell me the original language of the pact?",
+    "dsl": "answer_1: str = qa_model(\"What is the Pact?\")\nanswer_2: str = qa_model(\"In what languages was '{answer_1}' originally published?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is one of the languages listed in {answer_2} an original language of the Pact?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "7cb140ae-971a-43ae-a4ab-f07d8ee5d04f",
+    "question": "by how many points did the san francisco 49ers win the 2020 super bowl?",
+    "dsl": "answer_1: int = qa_model(\"Did the San Francisco 49ers win the Super Bowl in 2020?\")\nif answer_1 == \"yes\":\n    answer_2: float = qa_model(\"{answer_1}. By what margin did they win if so?\", answer_1=\"They won it.\")\nelse:\n    answer_2 = None",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c6fa5bdd-ff66-442e-96c1-41f624396b38",
+    "question": "which movie has a longer runtime, the lord of the rings: the return of the king or ben-hur?",
+    "dsl": "answer_1: str = qa_model(\"What is the runtime of The Lord of the Rings: The Return of the King?\")\nanswer_2: str = qa_model(\"What is the runtime of Ben-Hur?\")\nanswer_3: str = qa_model(\"{answer_1} minutes vs {answer_2} minutes, which one is longer?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bcc1b26d-c642-4df4-8262-a913f5a94371",
+    "question": "what is the market cap of tesla when they did their most recent stock split",
+    "dsl": "answer_1: str = qa_model('When did Tesla do its last stock split?')\nanswer_2: str = qa_model('{answer_1}', answer_1=answer_1)\nanswer_3: str = qa_model('On what date did the stock split occur?', answer_1=answer_2)\nanswer_4: str = qa_model('What were the details of the stock split that occurred on {answer_3}?', answer_3=answer_3)\nanswer_5: str = qa_model('Before this split, how many shares outstanding did Tesla have?', answer_4=answer_4)\nanswer_6: str = qa_model('After this split, how many shares outstanding did Tesla have?', answer_4=answer_4)\nanswer_7: str = qa_model('What was the price per share before the split?', answer_4=answer_4)\nanswer_8: str = qa_model('What was the total value of all pre-split shares at the price per share just before the split?', answer_4=answer_4, answer_5=answer_5, answer_7=answer_7)\nanswer_9: str = qa_model('The number of post-split shares multiplied by the post-split price equals the same result as multiplying the number of pre-split shares by the pre-split price.', answer_4=answer_4, answer_5=answer_5, answer_6=answer_6, answer_7=answer_7)\nanswer_10: str = qa_model('Solve for the post-split price to find it equaling {answer_8}/{answer_9}.', answer_8=answer_8, answer_9=answer_9)\nanswer_11: str = qa_model('If we multiply the post-split price by the number of post-split shares, then divide by the number of pre-split shares, we get the market capitalization after the split.')\nanswer_12: str = qa_model('We know the pre-split market capitalization is {answer_8}, so if we set up an equation with the knowns and unknowns like below, solve for the final variable:', answer_8=answer_8, answer_9=answer_9, answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model('(pre_split_market_cap)*(number_of_pre_split_shares)/(post_split_price*(number_of_post_split_shares))=(market_cap_after_split)', answer_8=answer_8, answer_9=answer_9, answer_10=answer_10, answer_11=answer_11)\nanswer_14: str = qa_model('Since we already calculated the post-split price earlier ({answer_10}), substitute that here and simplify the expression to isolate the new market cap:', answer_8=answer_8, answer_9=answer_9, answer_10=answer_10, answer_11=answer_11, answer_13=answer_13)\nanswer_15: str = qa_model('This simplifies down to {(pre_split_market_cap)*(number_of_pre_split_shares)} / {(number_of_post_split_shares)}, since the denominator cancels out the numerator\\'s portion related to the post-split price.', answer_8=answer_8, answer_9=answer_9, answer_10=answer_10, answer_11=answer_11, answer_13=answer_13, answer_14=answer_14)\nanswer_16: str = qa_model('Substitute our previously found values back into the simplified formula above to calculate the exact market capitalization after the latest stock split:', answer_4=answer_4, answer_5=answer_5, answer_6=answer_6, answer_8=answer_8, answer_9=answer_9, answer_15=answer_15)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "480bd505-54b7-4150-aa41-8408fdd00a1e",
+    "question": "which basketball team came out on top in terms of total victories in 2022, miami heat or chicago bulls?",
+    "dsl": "answer_1: str = qa_model('Which city has an NBA team called \"Miami Heat\"?')\nanswer_2: str = qa_model('Which city has an NBA team called \"Chicago Bulls\"?')\nanswer_3: str = qa_model('{answer_1} vs {answer_2}: Which team won more games in the 2021-22 season?', answer_1=answer_1, answer_2=answer_2) \nanswer_4: str = qa_model('Is {answer_3} correct about the number of wins by each team in the 2021-22 season?', answer_3=answer_3) \nanswer_5: str = qa_model('If yes then what were the total number of wins by {answer_3}', answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5c727dee-a307-4c15-a03e-b4bbb87ad7f5",
+    "question": "how many meters taller is wadi wishka dam than wadi kaam dam?",
+    "dsl": "answer_1: float = qa_model(\"What is the height of Wadi Wishka Dam?\")\nanswer_2: float = qa_model(\"What is the height of Wadi Kaam Dam?\")\nanswer_3: str = qa_model(\"{answer_1} - {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d5d3d46b-cde4-43a2-9d5a-49c3c2d46cab",
+    "question": "what movies did craig robinson appear in for 2013?",
+    "dsl": "answer_1: str = qa_model(\"Who is Craig Robinson?\")\nanswer_2: str = qa_model(\"What genre of media does {answer_1} primarily work with?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What year did {answer_1} release an album called 'He Got Game (Music From & Inspired By The Motion Picture)'\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Is {answer_1} also known by any other names?\", answer_1=answer_1)\nanswer_5: str = qa_model(\"{answer_4}. In what field do they work?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"What type of role(s) has {answer_5} typically portrayed throughout their career?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Has {answer_5} appeared in any notable TV shows?\", answer_5=answer_5)\nanswer_8: str = qa_model(\"Did {answer_5} star in the show 'The Office'\", answer_5=answer_5)\nanswer_9: str = qa_model(\"If yes to previous question then what years were you part of this cast?\", answer_8=answer_8)\nanswer_10: str = qa_model(\"Are there any movies featuring {answer_5}\", answer_5=answer_5)\nanswer_11: str = qa_model(\"Were these movies released in the year 2013?\", answer_10=answer_10)\nanswer_12: str = qa_model(\"List all titles of movies starring {answer_5}, released in 2013.\", answer_5=answer_5, answer_11=answer_11)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e04341c6-c7f6-415f-bd2b-e2a6d3f9f395",
+    "question": "which team's home arena has more capacity, the new york knicks or the chicago bulls?",
+    "dsl": "answer_1: str = qa_model(\"Who owns the New York Knicks?\")\nanswer_2: str = qa_model(\"{answer_1}. Which teams do they own?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the home arena of the {answer_2[0]}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"The home arena of the Chicago Bulls is called what?\")\nanswer_5: str = qa_model(\"What is the seating capacity of {answer_3}?\", answer_3=answer_3)\nanswer_6: str = qa_model(\"What is the seating capacity of {answer_4}?\", answer_4=answer_4)\nanswer_7: str = qa_model(\"Is {answer_5} greater than {answer_6}?\", answer_5=answer_5, answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e6fe70a3-61b9-4b6f-b953-9ec181806b7d",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 1993?",
+    "dsl": "answer_1: str = qa_model('what film won the best picture Oscar in 1993')\nanswer_2: str = qa_model('{answer_1} starring cast', answer_1=answer_1)\nanswer_3: str = qa_model('who acted in {answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "24695d99-530d-4096-a1ea-2d9295dc06d3",
+    "question": "when did roger taylor play drums for the band u2?",
+    "dsl": "answer_1: str = qa_model(\"Is Roger Taylor a member of U2?\")\nif answer_1 == \"no\":\n    print(f\"No further questions needed.\")\nelse:\n    answer_2: str = qa_model(\"If true, what position(s) has Roger Taylor held within U2?\")\n    if answer_2 != \"drums\" :\n        print(f\"No further questions needed.\") \n    else:\n        answer_3: str = qa_model(\"For how long did Roger Taylor hold the drumming position in U2?\")\n        pass",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5ecf9e6b-2630-421a-8297-68f5873510ef",
+    "question": "on which date did kth distribute dividends the first time",
+    "dsl": "answer_1: str = qa_model(\"Is KTH listed on a stock exchange?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"On what date did companies like KTH list their shares publicly for the first time?\")\nelse:\n    answer_2: str = qa_model(\"Does KTH pay out any kind of dividend to its shareholders?\")\n\nanswer_3: str = qa_model(\"If yes, then when did they do this for the very first time?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c5a83340-c95a-4b9d-9470-4f5238b10111",
+    "question": "what was the trading volume of glst on the first trading day of 2024?",
+    "dsl": "answer_1: str = qa_model(\"What stock has ticker symbol GLST?\")\nanswer_2: str = qa_model(\"{answer_1} had its first trading day when?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On {answer_2}, what was the trading volume of {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "98890ab7-3e71-4e94-8b44-afd672c23662",
+    "question": "which date saw the final game of crystal palace in eng-premier league?",
+    "dsl": "answer_1: str = qa_model('What year did Crystal Palace last play in the Premier League?')\nanswer_2: str = qa_model('{answer_1}-01-01', answer_1=answer_1)\nanswer_3: str = qa_model('On what day of the week fell {answer_2}?', answer_2=answer_2)\nanswer_4: str = qa_model('Is {answer_3} a weekday?', answer_3=answer_3)\nanswer_5: str = qa_model('If yes then what is the next Monday after {answer_3}', answer_3=answer_3)\nanswer_6: str = qa_model('The final matchday of the season will be two weeks before this date.', answer_5=answer_5)\nanswer_7: str = qa_model('This means the final matchday will fall on either {answer_6}+7 or {answer_6}+14', answer_6=answer_6)\nanswer_8: str = qa_model('Check if both dates given above are weekends', answer_7=answer_7)\nanswer_9: str = qa_model('If one of them is weekend then it should be the other date otherwise we need to check the fixtures table to find out when they actually finished', answer_8=answer_8)\nanswer_10: str = qa_model(answer_9, answer_9=answer_9) # This line may require some modification depending upon how you want your code to behave",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bd59f4e9-e5eb-49f1-af0a-333bca58c48c",
+    "question": "how much did the more popular wholesale store make in 2020?",
+    "dsl": "answer_1: str = qa_model(\"Which retail chain is often considered to be one of the most successful big-box stores by sales volume?\")\nanswer_2: str = qa_model(\"{answer_1} is also known as what other name?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"According to reports, what were the annual revenues of {answer_2} in 2020?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6bafd51e-ba95-4f7f-b06f-4a1661f788a8",
+    "question": "when tom hanks won their first academy award for best actor, which film was recognized as the best picture?",
+    "dsl": "answer_1: str = qa_model(\"Tom Hanks has how many Academy Awards for Best Actor?\")\nanswer_2: str = qa_model(\"{answer_1}. Which year was Tom Hanks' first win for Best Actor at the Oscars?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"The winner of Best Picture at the {year} Oscars.\", year=qa_model(answer_2))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "725f8e6c-0731-48fc-a867-67f3be3899ef",
+    "question": "which film was more expensive to shoot, tangled or justice league?",
+    "dsl": "answer_1: str = qa_model(\"What is the budget of Tangled (2010)?\")\nanswer_2: str = qa_model(\"What is the production budget of Justice League (2017)?\")\nanswer_3: str = qa_model(\"{answer_1} < {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "461bb1ce-c717-4522-8ec0-cb20671c5bb1",
+    "question": "for how long did rihanna take a break from making music?",
+    "dsl": "answer_1: str = qa_model('When did Rihanna release her last album before taking a hiatus?')\nanswer_2: str = qa_model('When did Rihanna release an album after her hiatus?', answer_1=answer_1)\nanswer_3: str = qa_model('For how long did Rihanna go without releasing new music between \"{answer_1}\" and \"{answer_2}\"', answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "abe0b63e-9f44-496b-a668-a10bf85cbb85",
+    "question": "what is the language movie  came in originally?",
+    "dsl": "answer_1: str = qa_model(\"What is the original name of the movie 'Language'?\")\nanswer_2: str = qa_model(\"In what language was '{answer_1}' made?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e042412e-c4f6-4a2e-b8c2-e550cbb3a144",
+    "question": "who was the first actress to play the role of a female assassin in a live-action movie?",
+    "dsl": "answer_1: str = qa_model('Who has portrayed an assassins character in a live action film?')\nanswer_2: str = qa_model('Is there any evidence that {answer_1} acted before them?', answer_1=answer_1)\nanswer_3: str = qa_model('{answer_2}. If so, what was their most notable role prior to playing an assassin?', answer_2=answer_2)\nanswer_4: str = qa_model('Was {answer_3} also a female assassin?', answer_3=answer_3)\nanswer_5: str = qa_model('If yes then was she the first one', answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "fd3e847c-5742-46fd-be45-3a07189f226a",
+    "question": "who finished in second the year max verstappen won his first championship?",
+    "dsl": "answer_1: str = qa_model('Who won their first Formula One World Drivers\\' Championship in 2021?')\nanswer_2: int = qa_model('{answer_1}. In what position did they finish?', answer_1=answer_1)\nanswer_3: str = qa_model('The winner of the drivers\\' championship in 2021 was Max Verstappen.')\nanswer_4: str = qa_model('Who finished in {answer_2}-th place in the season when {answer_3} won their first championship?', answer_2=str(2-answer_2), answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "27e0cabb-842e-49f4-87a9-4438230e058a",
+    "question": "how many dog life spans are in a single human life span?",
+    "dsl": "answer_1: int = qa_model(\"How long do dogs typically live?\")\nanswer_2: float = qa_model(\"How long do humans typically live?\")\nanswer_3: str = qa_model('If one human lives for \"{answer_2}\" years, approximately how many dogs can fit inside this time frame assuming each dog lives for \"{answer_1}\" years?', answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1a61961d-ff2b-4b7f-aceb-05a58428c95d",
+    "question": "has joel embiid ever played in all regular season games of any season?",
+    "dsl": "answer_1: bool = qa_model(\"Is Joel Embiid a player with perfect attendance in an NBA season?\")\nanswer_2: int = qa_model(\"If {answer_1}, what year was it?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"List years when every team had at least one player with perfect attendance.\")\nanswer_4: set[int] = qa_model(\"Get seasons since 2010-11 without injuries forcing players to miss more than two consecutive games per team.\")\nanswer_5: list[dict[str, object]] = qa_model(\"Find records of teams having each player participate in all scheduled contests during their respective seasons.\")\nanswer_6: dict[str, object] = qa_model(\"Fetch information about Joel Embiid's injury history.\")\nanswer_7: bool = qa_model(\"Has Joel Embiid participated in all regular-season games of any season?\", answer_6=answer_6) \nif answer_1 == \"True\":\n    print(answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "278fe73e-7fb1-4cac-a42b-969a5957dbd8",
+    "question": "which stock had higher pretax income in the 4th quarter of 2023? apple or microsoft",
+    "dsl": "answer_1: str = qa_model('What company has the ticker symbol \"AAPL\"?')\nanswer_2: str = qa_model('What company has the ticker symbol \"MSFT\"?')\nanswer_3: str = qa_model('{answer_1}\\'s pretax income in the 4th quarter of 2023', answer_1=answer_1)\nanswer_4: str = qa_model('{answer_2}\\'s pretax income in the 4th quarter of 2023', answer_2=answer_2)\nanswer_5: str = qa_model('Is {answer_3} greater than {answer_4}?', answer_3=answer_3, answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a2e7c886-58b7-49e8-977a-d5a343981d3f",
+    "question": "how many nations does mount takahe stretch across?",
+    "dsl": "answer_1: str = qa_model(\"What mountain stretches across multiple countries in Oceania?\")\nanswer_2: str = qa_model(\"Across how many national borders does {answer_1} extend?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3dbed55e-66a3-4dcd-907d-096f49387e41",
+    "question": "is microsoft office 2019 available in a greater number of languages than microsoft office 2013?",
+    "dsl": "answer_1: int = qa_model(\"How many languages were supported by Microsoft Office 2013?\")\nanswer_2: int = qa_model(\"How many languages were supported by Microsoft Office 2019?\")\nanswer_3: bool = qa_model(\"{answer_2} > {answer_1}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "096bba0f-0cc3-4c8f-b775-6dfb9b8b6786",
+    "question": "can you tell me the original language of jane austen's mafia!?",
+    "dsl": "answer_1: str = qa_model('Is Jane Austen\\'s work related to \"The Godfather\" series?')\nanswer_2: str = qa_model('\"The Godfather\" is part of what genre of media?', answer_1='no')\nanswer_3: str = qa_model('Jane Austen is known for writing works primarily in what language?', answer_2='film')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "a794bc1d-82e5-4711-b91c-0a4243d38590",
+    "question": "on which date did opp distribute dividends the first time",
+    "dsl": "answer_1: str = qa_model(\"Who is OPP?\")\nanswer_2: str = qa_model(\"{answer_1} distributes what?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On which dates has {answer_2} been distributed by companies?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Was {answer_3} ever used to refer to dividend distribution dates?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Did any company use {answer_4} to announce their first dividend payout date?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If yes, then when was it announced?\", answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3a8c8685-73ee-467b-9e26-119ebd5bb17d",
+    "question": "who has been in more critically acclaimed tv shows, viola davis or meryl streep?",
+    "dsl": "answer_1: str = qa_model('Has Viola Davis won any Academy Awards?')\nanswer_2: int = qa_model('{answer_1}', answer_1=answer_1).lower().count('yes') \nanswer_3: bool = qa_model('Is Meryl Streep an American actress?', default_answer='no').lower() == 'yes'\nanswer_4: list[str] = ['The Help', 'Fences']\nanswer_5: list[str] = ['Sophie\\'s Choice', 'Kramer vs Kramer', 'Adaptation', 'Angels in America', 'Big Little Lies', 'The Devil Wears Prada', 'It\\'s Complicated', 'Into the Woods', 'Ricki and the Flash', 'Florence Foster Jenkins', 'The Post', 'Mary Poppins Returns', 'Little Women']\nanswer_6: dict[str,int] = {'Viola Davis':0,'Meryl Streep':0}\nfor show in answer_4:\n    answer_6['Viola Davis'] += qa_model(f'Did \"{show}\" win any Golden Globe awards?',default_answer='no').lower()== 'yes'\nfor show in answer_5:\n    answer_6['Meryl Streep']+=qa_model(f'did \"{show}\" win any golden globe award?',default_answer='no').lower()=='yes'\n\nif answer_6['Viola Davis']>answer_6['Meryl Streep']:\n    print(answer_7:str=qa_model('who has been in more critically acclaimed TV shows'))\nelse:\n    print(answer_8:str=qa_model('who has been in less critically acclaimed TV shows'))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5ea388a2-e93b-4056-ab17-945e29f75aa6",
+    "question": "how many meters taller is vajont dam than grand ethiopian renaissance dam?",
+    "dsl": "answer_1: float = qa_model(\"What is the height of Vajont Dam?\")\nanswer_2: float = qa_model(\"What is the height of Grand Ethiopian Renaissance Dam?\")\nanswer_3: str = qa_model(\"Subtract {answer_2} from {answer_1}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3c9ced00-7204-4bae-b218-a03917b014e6",
+    "question": "what was the time gap of the release dates of matrix 1 and matrix 2 movies?",
+    "dsl": "answer_1: str = qa_model(\"What are the titles of the two Matrix movies starring Keanu Reeves?\")\nanswer_2: str = qa_model(\"What year was the second Matrix movie released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What year was the first Matrix movie released?\", answer_1=answer_1)\nanswer_4: str = qa_model(f\"What is the difference between {answer_2} and {answer_3}?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "dca3fb08-48e8-4be0-b2bc-1e7c60536360",
+    "question": "what was the distance traveled if it went at a speed of 87 miles per hour in 30 minutes?",
+    "dsl": "answer_1: float = qa_model(\"What is the value of 87 miles per hour multiplied by 0.5 hours?\")\nanswer_2: str = qa_model(\"What is the result of multiplying {answer_1} by 60 to get seconds then dividing by 3600 to get hours?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"{answer_2} equals how far\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5242efe2-5991-4022-8d41-250b2242f6a0",
+    "question": "which movie has a higher number of original songs, grease or la la land?",
+    "dsl": "answer_1: str = qa_model('Is Grease a musical film?')\nanswer_2: int = qa_model('{answer_1}', answer_1=answer_1)\nanswer_3: bool = qa_model('Does La La Land contain any non-original music?', answer_2=answer_2)\nanswer_4: int = qa_model('How many original songs are there in La La Land if {answer_3}?', answer_3=answer_3)\nanswer_5: int = qa_model('How many original songs are there in Grease?')\nanswer_6: comparison_result_t = qa_model('Is {answer_5} greater than {answer_4}?', answer_4=answer_4, answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "b93bb968-3cc4-40c4-b11e-7fc5418cb9b5",
+    "question": "how many points did darius miles get for free throws in the game on 2000-11-02?",
+    "dsl": "answer_1: str = qa_model(\"On what date occurred the basketball event involving Darius Miles in 2000?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What team(s) were involved in this basketball event with Darius Miles on {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Darius Miles stats for Free Throws made during the game against {answer_3} on November 2nd, 2000\", answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8b7c2e34-b210-4a0a-aaaa-eeeada61dae5",
+    "question": "when was elton john the keyboardist for the band pink floyd?",
+    "dsl": "answer_1: str = qa_model(\"Was Elton John ever part of Pink Floyd?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"If yes, what years was he with them?\")\nelse:\n    print('Elton John has never been a member of Pink Floyd.') \nanswer_3: str = qa_model(\"If available, what year did {answer_2} start/stop?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "fd057d6e-392e-4a36-bd6b-a87eef8ea009",
+    "question": "how many gold medals has michael phelps won in the olympic 100m breaststroke event?",
+    "dsl": "answer_1: str = qa_model(\"Has Michael Phelps ever competed in the Olympic 100m Breaststroke event?\")\nanswer_2: str = qa_model(\"If yes, what events has Michael Phelps participated in at the Olympics?\", answer_1=\"yes\" if answer_1 else \"no\")\nanswer_3: str = qa_model(\"How many times has Michael Phelps won an individual Gold Medal in his career?\")\nanswer_4: str = qa_model(\"Is there any overlap between the list of events mentioned in {answer_2} and the list of individual events listed in {answer_3}?\", answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"Does the result of {answer_4} imply that he may have won a gold medal in the 100m BreastStroke event?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Was the implication made by {answer_5} correct?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Did Michael Phelps win more than one gold medal in the same event throughout his entire competitive swimming career?\", answer_6=\"yes\" if answer_6 == \"true\" else \"no\") \nif answer_7 == \"yes\":\n    print('The final answer to your question is more than 1')\nelse:\n    answer_8: str = qa_model(\"How many gold medals has Michael Phelps won overall in the Olympic Games?\")\n    answer_9: str = qa_model(\"Are you asking about the number of gold medals won specifically in the 100m Breaststroke event?\", answer_8=answer_8)\n    answer_10: str = qa_model(\"{answer_9}. If so, then we can infer that this count will likely be less than or equal to the total count provided in {answer_8}\", answer_9=answer_9, answer_8=answer_8)\n    answer_11: str = qa_model(\"Can we safely assume that the difference between these two counts would give us our desired value?\", answer_10=answer_10)\n    answer_12: str = qa_model(\"Would it make sense given the context of the original query?\", answer_11=answer_11)\n    answer_13: str = qa_model(\"Given all previous answers, do we know enough information to determine whether Michael Phelps has won multiple golds in the 100m Breaststroke event?\", answer_12=answer_12)\n    if answer_13 == \"yes\":  \n        print(f'The final answer to your question is {int(answer_8)-1}')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8a109816-86fe-470b-b578-40ce7750447d",
+    "question": "what were the total in sales for the worldwide box office for beats?",
+    "dsl": "answer_1: str = qa_model('what is the name of the 2019 Taylor Swift album')\nanswer_2: str = qa_model('{answer_1} by Taylor Swift', answer_1=answer_1)\nanswer_3: str = qa_model('what are the total sales at the worldwide box office for {answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f85c8bbf-e588-4050-9498-c82bb263adce",
+    "question": "what is the other language georgetown came out in originally?",
+    "dsl": "answer_1: str = qa_model('What video game is Georgetown part of?')\nanswer_2: str = qa_model('{answer_1} original release languages', answer_1=answer_1)\nanswer_3: str = qa_model('Other than English, what language was {answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "aaee6095-17ca-47d6-8ff5-1f275c3cb0ea",
+    "question": "how many free throws did timofey mozgov get score in game on 2014-10-21?",
+    "dsl": "answer_1: str = qa_model(\"Who is Timofey Mozgov?\")\nanswer_2: str = qa_model(\"{answer_1} plays what sport?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there an NBA player named {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"If yes, then what position(s) do they play in the NBA?\", answer_3=\"yes\")\nanswer_5: str = qa_model(\"Are there any games with both date and opponent available for this player in the year 2014?\")\nanswer_6: str = qa_model(\"Get all stats for {answer_5}\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Filter by stat type='free throw made'\", answer_6=answer_6)\nanswer_8: str = qa_model(\"For the given date '2014-10-21', filter the results to include only rows where the value is greater than zero\", answer_7=answer_7)\nanswer_9: str = qa_model(\"Count the number of rows returned after filtering\", answer_8=answer_8)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "758a8ddc-41d5-4175-a41c-c31fb1e1fc97",
+    "question": "how did the nasdaq composite index perform the year of the covid crash?",
+    "dsl": "answer_1: str = qa_model('what is the name of the global pandemic that occurred around 2020')\nanswer_2: str = qa_model('{answer_1} happened what year?', answer_1=answer_1)\nanswer_3: str = qa_model('what is the name of the stock market index often referred to by its ticker symbol ^IXIC?')\nanswer_4: str = qa_model('how did {answer_3} perform in {answer_2}? ', answer_3=answer_3, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "9ef005c2-cb7e-48db-8461-b0e1e75f72c2",
+    "question": "what are the five highest-grossing movies at the box office directed by nancy meyers?",
+    "dsl": "answer_1: str = qa_model(\"Who is Nancy Meyers?\")\nanswer_2: str = qa_model(\"Is there any information about her career as a director?\")\nanswer_3: str = qa_model(\"Are you able to list all the movies she has directed?\")\nanswer_4: str = qa_model(\"Can we filter this list to include only movies with their respective worldwide gross revenue listed online?\")\nanswer_5: str = qa_model(\"Of these movies, how do they rank when ordered from highest to lowest grossing?\")\nanswer_6: str = qa_model(\"How many movies meet this ranking criteria?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"List out the titles of the top {answer_6} results.\", answer_6=answer_6)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "b6116610-58fc-4b8d-9c63-987c98d0e1c1",
+    "question": "which of these actors if younger in age, willow johnson or stephen graham?",
+    "dsl": "answer_1: str = qa_model(\"What year was Willow Johnson born?\")\nanswer_2: int = qa_model(\"What year was Stephen Graham born?\", return_type=\"int\")\n\nanswer_3: bool = qa_model(\"{answer_1} > {answer_2}\", answer_1=str(2010), answer_2=int(answer_2)) \nanswer_4: str = \"Willow\" if not answer_3 else \"Stephen\"\nanswer_5: str = qa_model(f\"Is {answer_4} Johnson younger than Stephen Graham?\", answer_4=answer_4, answer_5=answer_4 + \" Johnson\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "40feef80-732c-49dd-a521-db8a041a18c6",
+    "question": "how many grammys did baby blue receive until 62nd grammy (2019)?",
+    "dsl": "answer_1: str = qa_model('Who is Baby Blue?')\nanswer_2: str = qa_model('{answer_1} won how many Grammy Awards?', answer_1=answer_1)\nanswer_3: str = qa_model('The 62nd Annual Grammy Awards were held in what year', )\nanswer_4: str = qa_model(f\"How many total awards had been given to {answer_1} by the end of the {answer_3}\", answer_1=answer_1, answer_3=answer_3 )",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "765b506f-a77a-406e-88ad-05a08b549b02",
+    "question": "what is the symbol of the constellation that includes altair?",
+    "dsl": "answer_1: str = qa_model(\"What constellations include Altair?\")\nanswer_2: str = qa_model(\"{answer_1}. What is its symbol?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "82f96187-432e-407d-a793-79cbc5aa713c",
+    "question": "how many jump shots did darius miles score with in the game on 2000-11-08?",
+    "dsl": "answer_1: str = qa_model(\"Who is Darius Miles?\")\nanswer_2: str = qa_model(\"{answer_1} played basketball for what team(s)?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date did the game take place?: 2000-11-08\")\nanswer_4: str = qa_model(\"Did Darius Miles play in an NBA game on {answer_3}? Or another league?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"If yes to previous question then what position(s) did he usually play at?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Is there any information about his performance statistics available online regarding this specific date?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Can you provide me with all stats related to shooting made by him during games including three-pointers shot on November 8th, 2000.\", answer_6=answer_6)\nanswer_8: str = qa_model(\"Filtering out non-jumpshot types like layups etc., extract number of successful jumpshots scored by Darius Miles on given day.\", answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "847ecdc7-6623-4186-b77e-7fc9a287ec22",
+    "question": "on what date did the remake of the wizard of gore first hit theaters?",
+    "dsl": "answer_1: str = qa_model('What is the name of the 2001 horror film inspired by \"The Wizard of Gore\"?')\nanswer_2: str = qa_model('{answer_1} release year', answer_1=answer_1)\nanswer_3: str = qa_model('On what date did movies with the release year \"{answer_2}\" come out?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37",
+    "question": "can you tell me which country the artist who won the best new artist in 54th grammy (2011) was born?",
+    "dsl": "answer_1: str = qa_model('At what year Grammy Awards did Bon Iver win Best New Artist?')\nanswer_2: str = qa_model('{answer_1}', answer_1='54th')\nanswer_3: str = qa_model('In what year was Bon Iver formed?', answer_1='Bon Iver')\nanswer_4: str = qa_model('Where was Justin Vernon born?', answer_1='Justin Vernon')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "556c5117-6344-4588-b95f-a92f641617ad",
+    "question": "what is the total screentime of emma watson in the 9 original harry potter movies?",
+    "dsl": "answer_1: str = qa_model(\"How many movies were made about the character Harry Potter?\")\nanswer_2: str = qa_model(\"What are the titles of all the movies mentioned in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is Emma Watson an actress featured in any of these movies?: {answer_2}\", answer_2=answer_2)\nanswer_4: list[str] = qa_model(\"List the names of actresses who appeared in at least one of the following movies: The Philosopher's Stone, Chamber of Secrets, Prisoner of Azkaban, Goblet of Fire, Order of Phoenix, Half-Blood Prince, Deathly Hallows – Part 1, Deathly Hallows – Part 2\", )\nanswer_5: bool = qa_model(f\"Does '{answer_4[0]}' equal '{answer_3}'?\", answer_3=answer_3, answer_4=answer_4[0])\nassert(answer_5 == True)\nanswer_6: int = qa_model(\"How many minutes long is each Harry Potter movie?\", )\nanswer_7: float = qa_model(\"What percentage of the runtime of each Harry Potter movie is spent with Emma Watson on screen?\", answer_6=answer_6)\nanswer_8: dict[int,float] = qa_model(\"For each Harry Potter movie, calculate the product of its length in minutes and the proportion of time it spends showing Emma Watson.\", answer_6=answer_6, answer_7=answer_7)\nanswer_9: float = sum( [value for value in answer_8.values()] )\n\nanswer_1\nanswer_2\nanswer_3\nanswer_4\nanswer_5\nanswer_6\nanswer_7\nanswer_8\nanswer_9",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c333a50d-cb70-4680-b52f-c8a0666221ee",
+    "question": "can you tell me the year yellowhammer was designated as the state bird of florida?",
+    "dsl": "answer_1: str = qa_model(\"What is the official state bird of Florida?\")\nanswer_2: str = qa_model(\"{answer_1} was designated as the state bird when?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6fbabf39-5b5a-45f1-bdb9-f5d113ebd3ae",
+    "question": "in 2022, which team came out on top in terms of total wins, phoenix suns or san antonio spurs?",
+    "dsl": "answer_1: str = qa_model(\"Did the Phoenix Suns win more games than the San Antonio Spurs in the 2021-22 season?\")\nanswer_2: str = qa_model(\"If {answer_1}, what team won more games?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"{answer_2}\", answer_2=answer_2) \nanswer_4: str = qa_model(\"Was it the Phoenix Suns or the San Antonio Spurs that were {answer_3}?\", answer_3=answer_3) \nanswer_5: str = qa_model(\"{answer_4}\", answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "725b1236-3426-43f8-9fa0-c162e4eae35b",
+    "question": "how much did toyota invest in tesla stock in may 2010?",
+    "dsl": "answer_1: str = qa_model('Did Toyota ever invest in Tesla stocks?')\nanswer_2: str = qa_model('{answer_1}. If yes, when did they start investing?', answer_1=answer_1)\nanswer_3: str = qa_model('If {answer_2}, then what were their investments like before May 2010?', answer_2=answer_2)\nanswer_4: str = qa_model('Were there any specific details about Toyota\\'s investment in Tesla during May 2010?', answer_3=answer_3)\nanswer_5: str = qa_model('Can you provide more information about {answer_4}', answer_4=answer_4) \nanswer_6: str = qa_model('Was it possible to find out how much money Toyota invested in Tesla at this time', answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "da801ccb-1aa8-4499-a410-cc7596f0669f",
+    "question": "which movie had the larger budget, jurassic park or star wars: episode iv - a new hope?",
+    "dsl": "answer_1: str = qa_model(\"What is the title of the original Star Wars film released in 1977?\")\nanswer_2: str = qa_model(\"What is the production budget of the movie '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the title of the Jurassic Park film directed by Steven Spielberg?\")\nanswer_4: str = qa_model(\"What is the production budget of the movie '{answer_3}'?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_2} vs {answer_4}: Which has a higher value?\", answer_2=answer_2, answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1c559535-021d-4424-a1e8-fce00e4beae5",
+    "question": "is alvin and the squirrels the original title of that cinema?",
+    "dsl": "answer_1: str = qa_model('What is the name of this cinema?')\nanswer_2: str = qa_model('{answer_1} originally known as?', answer_1=answer_1) \nanswer_3: str = qa_model(\"{answer_2} == 'Alvin and the Squirrels'?\".replace(\"'\", \"\"), answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6592cf9e-13cb-4be4-9548-1f3be30764ec",
+    "question": "what album did outkast release in 2000, which included the songs \"ms. jackson\" and \"so fresh, so clean\"?",
+    "dsl": "answer_1: str = qa_model('What year did OutKast release an album including the song \"Ms. Jackson\"?')\nanswer_2: str = qa_model('{answer_1}, what were some popular tracks by OutKast?', answer_1=answer_1)\nanswer_3: str = qa_model('On their \"{answer_2}\" album, what other hit track can we find besides \"So Fresh So Clean\"?', answer_2=answer_2)\nanswer_4: str = qa_model('The albums with both \"Ms. Jackson\" and \"So Fresh So Clean\", when were they released?', answer_3=answer_3)\nanswer_5: str = qa_model('OutKast released one such album in \"{answer_4}\", what\\'s its name?', answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "80edf63b-3e26-480b-8acd-14dd05e1e30a",
+    "question": "who is the oldest member of nickelback?",
+    "dsl": "answer_1: str = qa_model(\"What year was Nickelback formed?\")\nanswer_2: str = qa_model(\"Who were the original members of Nickelback when it was founded?\")\nanswer_3: str = qa_model(\"Is Chad Kroeger still part of Nickelback?\")\nanswer_4: str = qa_model(\"{answer_2}. If any of them are deceased, what year did they pass away?.\", answer_2=answer_2)\nanswer_5: str = qa_model(\"(If there is more than one person deceased), find out how old each of those people would've been if alive today.\")\nanswer_6: str = qa_model(\"(Find the age of all living members). Find the maximum value between answer_5 and answer_6 to determine the oldest member.\") \nanswer_7: str = qa_model(answer_6 + \"s birthdate\") # assuming this will return multiple values so we use s at end.\nanswer_8: str = qa_model(\"what is the current date\")\nanswer_9: str = qa_model(f\"calculate the difference between {answer_8} and {answer_7}\")\nanswer_10: str = qa_model(\"how do you calculate years since someone has passed away\") # This line should probably just be removed because its redundant with previous steps.\nanswer_11: str = qa_model(\"who is the oldest member of Nickelback\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "7d02db15-45be-4168-99da-a5e0a48fbd9e",
+    "question": "what is the top artist in the most popular music genre in 2015?",
+    "dsl": "answer_1: str = qa_model('What were the most popular genres of music in 2015?')\nanswer_2: str = qa_model('{answer_1}. Which one had the highest number of listeners?', answer_1=answer_1)\nanswer_3: str = qa_model('Who was the best-selling artist in \"{answer_2}\" in 2015?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "59241775-8bcd-436b-9c99-04ced1031345",
+    "question": "how many seasons in his career did tony romo play and start in every game?",
+    "dsl": "answer_1: str = qa_model(\"Who is Tony Romo?\")\nanswer_2: str = qa_model(\"How long did {answer_1} play football professionally?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Did {answer_1} ever miss any starts during their NFL career?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"{answer_3}? If yes, then what number.\", answer_3=answer_3)\nanswer_5: str = qa_model(\"If {answer_4} == 0, then return total number of games started by {answer_1}.\", answer_4=answer_4, answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6883ee02-a25b-4c7e-9d95-a38b3c60ab4f",
+    "question": "for polar, what was the original language used?",
+    "dsl": "answer_1: str = qa_model(\"what programming language was originally developed by Henry Brodsky to implement the Polar compiler?\")\nanswer_2: str = qa_model(\"{answer_1}\", answer_1=answer_1) \nanswer_3: str = qa_model('{answer_2}', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8b99c68d-1422-4a25-aed6-da67e3010a39",
+    "question": "what color was mr. incredibles suit at the beginning of the first incredibles movie?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the superhero father in The Incredibles?\")\nanswer_2: str = qa_model(\"What color is Mr.{answer_1}'s costume initially?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8b8e04d5-a26a-4d6d-9b2d-080473391fd7",
+    "question": "when was prince, brother of michael jackson, born?",
+    "dsl": "answer_1: str = qa_model(\"Is Prince Rogers Nelson related to Michael Jackson?\")\nanswer_2: bool = qa_model(answer_1)\nanswer_3: str = qa_model(\"If {answer_2}, then what is the birthdate of Prince Rogers Nelson?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "152ac37f-9b4b-4fe9-8df0-1a2bf51a22d2",
+    "question": "who was the lead actor in stranger things in 2024?",
+    "dsl": "answer_1: str = qa_model(\"Is Stranger Things still an ongoing series in 2024?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"If yes, what year will it end with?\")\nelse:\n    answer_2: str = qa_model(\"What year did Stranger Things officially conclude?\")\n    \nanswer_3: str = qa_model(\"Was there any new season release after its official conclusion?\")\nif answer_3 == \"no\":\n    print(\"No further information available.\")\nelif answer_3 == \"yes\": \n    answer_4: str = qa_model(\"Did this final season premiere before 2024?\")\n    if answer_4 == \"yes\":\n        answer_5: str = qa_model(\"Who were some of the cast members in the last season?\")\n    else:\n        answer_5: str = qa_model(\"Will you provide me more details about upcoming seasons?\")\n        \nprint(answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8a1e02c0-4f7e-415d-afc3-63771ca1a9bd",
+    "question": "why does tom hanks play so many parts in polar express?",
+    "dsl": "answer_1: str = qa_model('Is Tom Hanks involved with \"The Polar Express\"?')\nanswer_2: str = qa_model('{answer_1}. If yes, what role(s) does he play?', answer_1=answer_1)\nanswer_3: str = qa_model('Why do actors often voice multiple characters in animated movies like \"{answer_2}\"?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f8fc2c1a-4bcb-48be-857c-1b0dcf07034e",
+    "question": "what is the other language between heaven and hell came out in originally?",
+    "dsl": "answer_1: str = qa_model('what is the video game \"heaven and hell\" part of')\nanswer_2: str = qa_model('{answer_1} release date', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6bc7a0ef-f5be-4dc0-bbd1-1bf39c5c2584",
+    "question": "why is the movie review rating for \"inception\" 60%?",
+    "dsl": "answer_1: str = qa_model('what is the name of the movie directed by christopher nolan that involves dream sharing')\nanswer_2: str = qa_model('{answer_1} release year', answer_1=answer_1)\nanswer_3: str = qa_model('on what date was {answer_2} released?', answer_2=answer_2)\nanswer_4: str = qa_model('how many reviews were there for {answer_3}', answer_3=answer_3)\nanswer_5: str = qa_model('what percentage of reviewers gave {answer_3} a positive review', answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "67a1ef25-0e22-4224-a90e-f9fc9374a479",
+    "question": "at the time gary oldman won their first best actor oscar, which movie was honored with the best picture award?",
+    "dsl": "answer_1: str = qa_model(\"At what year did Gary Oldman win his first Best Actor Oscar?\")\nanswer_2: str = qa_model(\"What movie won the Best Picture award at the same ceremony as {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "470ed1c7-8a71-4c0c-9be8-bb1fe82ce59f",
+    "question": "what is the elevation of the capital of ohio?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of Ohio?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "2118bc07-be93-4f0c-a5b7-f6556b4c99bc",
+    "question": "at what year did roddy rich sing \"don't stop believing\"?",
+    "dsl": "answer_1: str = qa_model('Who sang the song \"Don\\'t Stop Believin\\'\"?')\nanswer_2: str = qa_model('{answer_1} is a member of which musical group?', answer_1=answer_1)\nanswer_3: str = qa_model('At what year were {answer_2} formed?', answer_2=answer_2)\nanswer_4: str = qa_model('Roddy Ricch has been active since when?', )\nanswer_5: str = qa_model(f'{answer_4}, but he also sang \"{answer_1}\"', answer_4=answer_4, answer_1=answer_1) \nanswer_6: str = qa_model('No, Roddy Ricch never sang \"{answer_1}\", so there is no such year.', answer_1=answer_1) # This line will likely return False",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "05b6bfd4-e39f-456a-a299-30f677ea6441",
+    "question": "in 2022, which basketball team had more overall wins, new york knicks or dallas mavericks?",
+    "dsl": "answer_1: int = qa_model(\"What were the total number of games won by the New York Knicks in the NBA season 2021-2022?\")\nanswer_2: int = qa_model(\"What were the total number of games won by the Dallas Mavericks in the NBA season 2021-2022?\")\nif answer_1 > answer_2:\n    print(f\"The New York Knicks had more overall wins than the Dallas Mavericks.\")\nelif answer_2 > answer_1:\n    print(f\"The Dallas Mavericks had more overall wins than the New York Knicks.\")\nelse:\n    print(\"Both teams had an equal number of overall wins.\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "31349920-bbc4-423d-a166-0af294c61490",
+    "question": "who has won more nba titles as a player and coach, steve kerr or phil jackson?",
+    "dsl": "answer_1: str = qa_model('Has Steve Kerr ever been an NBA head coach?')\nanswer_2: int = qa_model('{answer_1}. If true, how many NBA championships did he win as a head coach?', answer_1=answer_1)\nanswer_3: int = qa_model('Did Phil Jackson ever play in the NBA?')\nanswer_4: int = qa_model('{answer_3}. If true, how many NBA championships did he win as a player?', answer_3=answer_3)\nanswer_5: int = qa_model('Did Phil Jackson ever become an NBA head coach?')\nanswer_6: int = qa_model('{answer_5}. If true, how many NBA championships did he win as a head coach?', answer_5=answer_5)\nanswer_7: int = qa_model('Is {answer_6} greater than {answer_2}? Or is it less than {answer_2},', \n                       answer_6=answer_6,\n                       answer_2=answer_2)\nanswer_8: bool = qa_model('{answer_7}. Is True if yes.', answer_7=answer_7)\nanswer_9: int = qa_model('If {answer_8}: Did Steve Kerr ever play in the NBA?',\n                        answer_8=answer_8)\nanswer_10: int = qa_model('{answer_9}. If true, how many NBA championships did he win as a player.',\n                         answer_9=answer_9)\nanswer_11: int = qa_model('If {answer_8}: Has Phil Jackson ever coached Steve Kerr?',\n                          answer_8=answer_8)\nanswer_12: int = qa_model('{answer_11}. If true, how many NBA championships did Steve Kerr win under him?',\n                          answer_11=answer_11)\nanswer_13: int = qa_model('(if {answer_8}) ({answer_10} + {answer_12}). Else (({answer_4}+{answer_6}))',\n                          answer_8=answer_8,\n                          answer_10=answer_10,\n                          answer_4=answer_4,\n                          answer_6=answer_6)\nprint(answer_13)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e2a1bb5b-c274-4c7a-8fbf-734bbe86d3c6",
+    "question": "what's the trading volume does agrify corporation's stock have on the day it distributed dividends the last time?",
+    "dsl": "answer_1: str = qa_model(\"What company name is Agrify Corporation also known by?\")\nanswer_2: str = qa_model(\"{answer_1} has traded under what ticker symbol?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Under what exchange can you find shares of {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"On what date did {answer_3} distribute its most recent dividend payout?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What were the total number of shares outstanding for {answer_3} on {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_6: str = qa_model(\"What was the closing price per share of {answer_3} on {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_7: str = qa_model(\"What is the formula to calculate the trading volume of {answer_3} on {answer_4} if we know the opening price, high price, low price, close price, adjusted close price, volume, and split correction factors?\", answer_3=answer_3)\nanswer_8: str = qa_model(\"Given the following values open_price_{answer_4}=open_price,high_price_{answer_4}=high_price,low_price_{answer_4}=low_price,closing_price_{answer_4}=close_price,adjusted_close_price_{answer_4}=adj_close_price,volume_{answer_4}=volume,splits={split_correction_factors},calculate the value of the expression given in {answer_7}\", \n    answer_3=answer_3,\n    answer_4=answer_4,\n    open_price=\"opening_price\",\n    high_price=\"highest_price\",\n    low_price=\"lowest_price\",\n    close_price=\"closing_price\",\n    adj_close_price=\"adjusted_closing_price\",\n    volume=\"trading_volume\",\n    split_correction_factors=\"\"\n)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c4f62d39-f289-4ab5-9ca7-92e3606f76da",
+    "question": "what is the price of microsoft when they ipo?",
+    "dsl": "answer_1: float = qa_model(\"On what date did Microsoft go public with their IPO?\")\nanswer_2: str = qa_model(\"At what initial offering price per share did Microsoft stock trade at its IPO on {answer_1}?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "5532c0f7-add9-40d9-a178-407a5e317bb3",
+    "question": "when did tom cruise win their first academy award?",
+    "dsl": "answer_1: str = qa_model(\"Has Tom Cruise ever won an Academy Award?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"If yes, what year was this achievement?\")\nelse:\n    answer_2: str = qa_model(\"Why has he never received one yet?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c94b089a-3007-4843-b113-89bfc27160cd",
+    "question": "how many artist are in the \"we are the world\" song?",
+    "dsl": "answer_1: str = qa_model('What is the name of the charity super hit recorded by USA for Africa?')\nanswer_2: str = qa_model('How many artists contributed to \"{answer_1}\"?', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "9db3fe70-c7e9-4f0d-bba7-647bb246df99",
+    "question": "at what age was michelle trachtenberg in her film debut?",
+    "dsl": "answer_1: str = qa_model('What is Michelle Trachtenberg\\'s film debut?')\nanswer_2: str = qa_model('At what year was {answer_1}?'.format(answer_1=answer_1))\nanswer_3: str = qa_model('In what year was an individual born to turn {answer_2} years old?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "da48e9e3-f71b-498d-af6b-d0d53dd6930a",
+    "question": "during 2015, which movie was awarded the oscar for its visual effects?",
+    "dsl": "answer_1: str = qa_model('what year was the oscars held in 2015')\nanswer_2: str = qa_model('{answer_1}, what category were the oscars given out for at the ceremony?', answer_1=answer_1)\nanswer_3: str = qa_model('which award won best visual effects at the {answer_2}', answer_2=answer_2)\nanswer_4: str = qa_model('in what year was the film \"{answer_3}\" released', answer_3=answer_3)\nanswer_5: str = qa_model('was there an oscar win by \"{answer_3}\" in any other categories besides visual effects in {answer_4}? if so list them.', answer_3=answer_3, answer_4=answer_4)\nanswer_6: str = qa_model('is it true that \"{answer_3}\" also received awards from other organizations such as bafta or golden globes in addition to the academy awards in {answer_4}. If yes please name those awards.', answer_3=answer_3, answer_4=answer_4)\nanswer_7: str = qa_model('who directed the film \"{answer_3}\"', answer_3=answer_3)\nanswer_8: str = qa_model('how much money did the film \"{answer_3}\" make worldwide', answer_3=answer_3)\nanswer_9: str = qa_model('who produced the film \"{answer_3}\"', answer_3=answer_3)\nanswer_10: str = qa_model('where was the film \"{answer_3}\" filmed', answer_3=answer_3)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "294bc587-4511-4770-a666-dcee5065df46",
+    "question": "during the time of 2023-01, how many of their games as home team did denver nuggets lose?",
+    "dsl": "answer_1: int = qa_model(\"What year is it currently?\")\nanswer_2: bool = qa_model(f\"Is {answer_1} greater than 2020?\")\nanswer_3: str = \"NBA\"\nanswer_4: str = \"Denver Nuggets\"\nanswer_5: str = f\"{answer_1}-01\"\nanswer_6: str = f\"'{answer_5}' season\"\nanswer_7: str = f\"The '{answer_6}' schedule for the '{answer_4}' as a home team\"\n\nif answer_2:\n    answer_8: str = qa_model(f\"How many games did the '{answer_4}' lose at home during the '{answer_5}' NBA season?\")\nelse:\n    answer_8: str = qa_model(f\"What were some notable events in the '{answer_5}' NBA season involving the '{answer_4}' as a home team?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "528ad580-4462-45f6-a152-d783d80069eb",
+    "question": "for the fall of saigon, can you tell me who was the main director?",
+    "dsl": "answer_1: str = qa_model('What event occurred at Saigon in April 1975?')\nanswer_2: str = qa_model('For what historical event is the Fall of Saigon used to describe?', answer_1=answer_1)\nanswer_3: str = qa_model('What type of media is the \"{answer_2}\" directed by?', answer_2=answer_2)\nanswer_4: str = qa_model('Is there more than one work with this name?', answer_3=answer_3)\nanswer_5: str = qa_model('{answer_4}? If so list them', answer_4=answer_4)\nanswer_6: str = qa_model('If yes then how many works were found?', answer_5=answer_5)\nanswer_7: str = qa_model('The number returned was {answer_6}. Is it greater than zero?', answer_6=answer_6)\nanswer_8: str = qa_model('Yes if true else no', answer_7=answer_7)\nanswer_9: str = qa_model('Then return all items in the list', answer_8=answer_8)\nanswer_10: str = qa_model('Return item #0 from the previous response.', answer_9=answer_9)\nanswer_11: str = qa_model('Does the word \"director\" appear anywhere within the text of \"{answer_10}\" ?', answer_10=answer_10)\nanswer_12: str = qa_model('yes if true otherwise no', answer_11=answer_11)\nanswer_13: str = qa_model('if yes extract the directors name', answer_12=answer_12)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ddcb4224-dc1e-4d5c-bc00-d6b91c56b189",
+    "question": "how many jump shots did antonio davis score with in the game on 2000-11-04?",
+    "dsl": "answer_1: str = qa_model(\"Who is Antonio Davis?\")\nanswer_2: str = qa_model(\"{answer_1} played basketball for what team(s)?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date did the game take place?: 2000-11-04\")\nanswer_4: str = qa_model(\"What type of shot is a jump shot?\")\nanswer_5: str = qa_model(\"How do you calculate the number of jump shots scored by an athlete in a specific game?\")\nanswer_6: str = qa_model(\"What statistics are available about Antonio Davis' performance in games he participated in?\")\nanswer_7: str = qa_model(\"Is there any information available about Antonio Davis' scoring stats for the specified date?, {answer_3}, {answer_4}\", answer_3=answer_3, answer_4=answer_4)\nanswer_8: str = qa_model(\"If yes, then provide me the exact value of {answer_7}.\", answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "21da19e6-56a8-439a-92ec-09d3af005ac6",
+    "question": "when did drake release his first album?",
+    "dsl": "answer_1: str = qa_model(\"Who is Drake?\")\nanswer_2: str = qa_model(\"{answer_1} is a musician, what genre(s) do they primarily produce music in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What style of hip hop artist typically releases their debut studio albums at around age 20-22?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"At approximately what year would this type of artist likely release their first major-label studio album?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"When did Drake release an album titled 'Thank Me Later'?\", answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1b4e6ba6-f847-432b-a109-83b191589bc4",
+    "question": "who was head coach of the colts in peyton manning's rookie year?",
+    "dsl": "answer_1: str = qa_model(\"What team drafted Peyton Manning in the NFL draft.\")\nanswer_2: str = qa_model(\"{answer_1} has which city in their name?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What years were Peyton Manning with the Indianapolis Colts?\")\nanswer_4: str = qa_model(\"(Year - Year) format\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the first year in {answer_4}?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Who was the head coach of the Indianapolis Colts in {answer_5}?\", answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "fb88f9d9-068b-4c7f-b9fb-8aa45910059c",
+    "question": "on which date did the new york yankees win the 2020 super bowl?",
+    "dsl": "answer_1: str = qa_model(\"Did the New York Yankees win the Super Bowl in 2020?\")\nanswer_2: str = qa_model(\"{answer_1}. If so, what sport do they play?\", answer_1=answer_1)\nanswer_3: str = qa_model('\"{answer_2}\" is incorrect; it\\'s actually \"{answer_2}\". Which league do the New York Yankees belong to?', answer_2='baseball')\nanswer_4: str = qa_model('The New York Yankees belong to the American League. Did the Tampa Bay Buccaneers win the Superbowl in 2020?', answer_3=answer_3)\nanswer_5: str = qa_model('{answer_4}. If so, against whom did they win the championship?', answer_4=True)\nanswer_6: str = qa_model('\"{answer_5}\" is incorrect; it\\'s actually \"Kansas City Chiefs\". On what date did the Kansas City Chiefs win the Super Bowl in 2020?', answer_5='San Francisco 49ers') \nanswer_7: str = qa_model('The Kansas City Chiefs won the Super Bowl in 2020. The final match took place at what venue.', answer_6=answer_6)\nanswer_8: str = qa_model('\"{answer_7}\" is incorrect; it\\'s actually \"Hard Rock Stadium\" but also \"Super Bowl LIV\", which took place at Hard Rock Stadium. However, since you asked about the NY Yankees winning the superbowl we can conclude there isn\\'t an answer', answer_7=\"Mercedes-Benz Superdome\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "aaaab7df-4fa8-48fb-a665-92e69517402d",
+    "question": "what was average gross for the first three pixar movies in the us and canada?",
+    "dsl": "answer_1: str = qa_model(\"What were the titles of Pixar's first three feature-length animated films?\")\nanswer_2: str = qa_model(\"What was the total worldwide box office gross for each of '{answer_1}', '{answer_1[0]}', and '{answer_1[-1]}'?\")\nanswer_3: str = qa_model(\"What percentage of '{answer_2}' came from the US and Canada?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Calculate (({answer_3}) / 100) * ({answer_2})\", answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"Average ({answer_4}), ({answer_4}, {answer_4})\", answer_4=answer_4)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3f2e079f-7e7e-42f5-afdd-769827463a34",
+    "question": "what time did the noto earthquake in japan happened in january of 2022",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the major earthquake that occurred in Japan in January 2022?\")\nanswer_2: str = qa_model(\"{answer_1} occurred when?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At what local time did {answer_2} occur?\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4bc68379-b1eb-46b1-8504-1d5aa799871c",
+    "question": "what dance movie were jessica alba and nicki minaj in together?",
+    "dsl": "answer_1: str = qa_model(\"Has Jessica Alba ever been in a dance movie with Nicki Minaj?\")\nanswer_2: str = qa_model(\"If yes, then what is the name of this dance movie?\", answer_1=\"yes\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "90b1defb-9141-464e-a2fc-0c697129a0bf",
+    "question": "when was stevie wonder the keyboardist for the band the rolling stones?",
+    "dsl": "answer_1: str = qa_model(\"Is Stevie Wonder ever been a member of The Rolling Stones?\")\nif answer_1 == \"no\":\n    print(f\"No further questions needed.\")\nelse:\n    answer_2: str = qa_model(\"If true, what position did Stevie Wonder hold within The Rolling Stones?\")\n    if answer_2 != \"keyboardist\":\n        print(f\"Further investigation required to determine correct role.\")\n    else:\n        answer_3: str = qa_model(\"For how long was Stevie Wonder the keyboardist for The Rolling Stones?\")\n        answer_4: str = qa_model(\"When did this period start?\")\n        answer_5: str = qa_model(\"When did it end?\")\n        print(f\"When were answers_{4} and answers_{5}?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e1685144-072d-498c-a0bf-d2ca9ad939fa",
+    "question": "what is the first song on drake's second album?",
+    "dsl": "answer_1: str = qa_model('What is the name of Drake\\'s second studio album?')\nanswer_2: str = qa_model('What songs are included in \"{answer_1}\"?', answer_1=answer_1)\nanswer_3: str = qa_model('Is \"{answer_2}\" the first track listed under \"Songs\" in \"{answer_1}\"?', answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8617a58c-73c6-4751-9a6e-4b6333b75afe",
+    "question": "how many actors did it take to star in both heavy metal: louder than life and metallica: cunning stunts?",
+    "dsl": "answer_1: str = qa_model(\"Is there an overlap between the casts of 'Heavy Metal: Louder Than Life' and 'Metallica: Cunning Stunts'?\")\n\nanswer_2: str = qa_model(\"If {answer_1}, then what is their count?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "9f6ac80b-541d-433a-a296-8cd76227a4f9",
+    "question": "why is amsterdam generally considered the smallest city of the netherlands?",
+    "dsl": "answer_1: str = qa_model('What is Amsterdam\\'s status within the Netherlands?')\nanswer_2: str = qa_model('{answer_1}. Why?', answer_1=answer_1)\nanswer_3: str = qa_model('Why is Amsterdam often referred to as such if it is actually not the case?', answer_2=answer_2) \nanswer_4: str = qa_model('Is this common perception due to its size compared to other cities in the Netherlands?', answer_3=answer_3)\nanswer_5: str = qa_model('Does being \"generally\" considered imply there may be some variation among people regarding Amsterdam''s size relative to other Dutch cities?', answer_4=answer_4)\nanswer_6: str = qa_model('Are there any specific reasons why Amsterdam might be perceived as smaller than other major Dutch cities despite possibly having more inhabitants?', answer_5=answer_5)\nanswer_7: str = qa_model('Can you provide an example of another large city in the Netherlands with similar characteristics to Amsterdam but larger in terms of area/population?', answer_6=answer_6)\nanswer_8: str = qa_model('If we compare Amsterdam to your chosen example, what makes one city appear relatively smaller than the other even though they share similarities?', answer_7=answer_7)\nanswer_9: str = qa_model('Considering these factors, how would you describe Amsterdam in relation to other significant urban areas in the Netherlands?', answer_8=answer_8)\nanswer_10: str = qa_model('Based on our conversation so far, can you explain why Amsterdam is commonly regarded as the smallest city in the Netherlands?', answer_9=answer_9)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8b5b18ec-269d-4be9-8fcb-6eebacd3ddd2",
+    "question": "what school did the 2016 heisman trophy winner play for?",
+    "dsl": "answer_1: str = qa_model(\"Who won the Heisman Trophy in 2016?\")\nanswer_2: str = qa_model(\"At which university did {answer_1} attend?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6ffd040c-b9d2-4e64-b8d6-4bd2bea20af4",
+    "question": "how many actors had roles in both life stinks and city slickers?",
+    "dsl": "answer_1: str = qa_model('What movies feature Dan Aykroyd and Ernie Hudson?')\nanswer_2: str = qa_model('{answer_1}, what other movies do they appear in?', answer_1=answer_1)\nanswer_3: str = qa_model('What movies star Billy Crystal and Daniel Stern?')\nanswer_4: str = qa_model('{answer_3}, what other movies do they appear in?', answer_3=answer_3)\nanswer_5: str = qa_model('List all unique titles mentioned in answers 2 & 4.') \nanswer_6: str = qa_model(f\"How many people appeared in at least one of these movies: {answer_5}?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "41dea43b-d187-4844-b33a-a46e3879dd96",
+    "question": "how many locations were filmed in the bourne movie released in 2004?",
+    "dsl": "answer_1: str = qa_model(\"What Bourne movie was released in 2004?\")\nanswer_2: str = qa_model(\"In what year was the movie '{answer_1}' released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many locations were filmed in the movie '{answer_1}' if it was indeed released in {answer_2}? else None\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "4965a083-a358-4ce5-8a0a-7d4b6a59b4f8",
+    "question": "when did elon musk step down from ceo of tesla?",
+    "dsl": "answer_1: str = qa_model(\"Is Elon Musk currently CEO of Tesla?\")\nif answer_1 == \"yes\":\n    answer_2: str = qa_model(\"If Elon Musk stepped down as CEO of Tesla, then when did he do so?\")\nelse:\n    answer_2: str = \"\"",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "249f3e3f-b42c-45c4-bd59-cb82da716a18",
+    "question": "was the song winter wonderland released prior to 2018?",
+    "dsl": "answer_1: bool = qa_model(\"Is 'Winter Wonderland' an old Christmas carol?\")\nanswer_2: int = qa_model(\"In what year was {answer_1} composed?\", answer_1=answer_1)\nanswer_3: bool = qa_model(\"{answer_2} < 2018\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "6a3a0484-ffd2-4b57-8e1b-32b84962ee2f",
+    "question": "can you tell me if this is the original title, the fast and the fierce?",
+    "dsl": "answer_1: str = qa_model('Is \"The Fast and Fierce\" an original title?') \nanswer_2: str = qa_model('{answer_1}? If false, what is the original title?', answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "8895f09f-1ccf-49fe-9ab0-dbeabc3a2d54",
+    "question": "what country is prince harry's wife from?",
+    "dsl": "answer_1: str = qa_model(\"Who is Prince Harry married to?\")\nanswer_2: str = qa_model(\"{answer_1}'s birthplace\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Country of origin of {answer_2}\", answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "acdc0d6c-a361-4c4e-af11-86c86a6956b0",
+    "question": "how many jump shots did vlade divac score with in the game on 2000-11-06?",
+    "dsl": "answer_1: str = qa_model(\"Who is Vlade Divac?\")\nanswer_2: str = qa_model(\"{answer_1} played basketball for what team(s)?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there an NBA player named {answer_2}? Or maybe they play(ed) another sport like football, baseball etc.\", answer_2=answer_2)\nanswer_4: bool = qa_model(f\"Did {answer_3} play in the NBA during the year 2000?\")\nanswer_5: str = qa_model(\"On November 6th, 2000, what teams played each other in the NBA?\")\nanswer_6: str = qa_model(\"What type of shot is called a 'jump shot'?\")\nanswer_7: str = qa_model(\"Are you looking for information about a specific athlete's performance in a particular game?\")\nanswer_8: bool = qa_model(f\"{answer_7}\")\nanswer_9: str = qa_model(\"If yes then please provide more context.\")\nanswer_10: str = qa_model(answer_9)\nanswer_11: str = qa_model( f\"What were some stats recorded by {answer_1} when he scored against {answer_5.split(' vs ')[0]} at {answer_5.split(' vs ')[1]}\", answer_1=answer_1, answer_5=answer_5 )\nanswer_12: list[str] = qa_model(\"Can we find any statistics related to this event such as points scored per quarter?\")\nanswer_13: int | None = -1 # This will need to be replaced with actual code.\nfor i in range(len(answer_12)):\n    if \"Jump Shot\" in answer_12[i]:\n        answer_13=i+1 \nif answer_4:\n    answer_14: str = qa_model(f\"How many Jump Shots did {answer_1} make on {answer_5}?\", answer_1=answer_1, answer_5=answer_5)\nelse:\n    answer_14=\"No Data Found\"\nprint(answer_14)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "1638f232-833c-4a56-b6c8-81985760e973",
+    "question": "which movie won the academy award for best picture in 2018, categorized under the fantasy genre?",
+    "dsl": "answer_1: str = qa_model(\"what year were the 90th academy awards held?\")\nanswer_2: str = qa_model(\"which category received the most nominations at the 90th academy awards?\")\nanswer_3: str = qa_model(\"{answer_2} what categories\", answer_2=answer_2)\nanswer_4: str = qa_model(\"in what genres can movies win an oscar for best picture?\")\nanswer_5: str = qa_model(\"is one of the genres listed in {answer_4}\", answer_4=answer_4)\nanswer_6: str = qa_model(\"what movie won the oscar for best picture in {answer_1}? \", answer_1=answer_1)\nanswer_7: str = qa_model(\"how many oscars did {answer_6} win including best picture?\", answer_6=answer_6)\nanswer_8: str = qa_model(\"was any of those oscars given to a movie in the {answer_5} genre?\", answer_5=answer_5)\nanswer_9: str = qa_model(\"if yes then name it else say none\", answer_8=answer_8) \nanswer_10: str = qa_model(\"did {answer_9} receive more than zero nominations at the 90th academy awards?\", answer_9=answer_9)\nanswer_11: str = qa_model(\"if yes then how many if no then say zero\", answer_10=answer_10)\nanswer_12: str = qa_model(\"does this number include the nomination for best picture?\", answer_11=answer_11)\nanswer_13: str = qa_model(\"if yes then subtract one otherwise leave unchanged\", answer_12=answer_12)\nanswer_14: str = qa_model(\"is the result equal to zero after subtraction?\", answer_13=answer_13)\nanswer_15: str = qa_model(\"if yes then return {answer_9}, otherwise continue with next step\", answer_9=answer_9, answer_14=answer_14)\nanswer_16: str = qa_model(\"list all nominees for best picture at the 90th academy awards\")\nanswer_17: str = qa_model(\"filter out non-fantasy entries from {answer_16}\", answer_16=answer_16)\nanswer_18: str = qa_model(\"return the last entry in the list {answer_17}\", answer_17=answer_17)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "53e50e7b-7ba0-4227-9467-ff14e401c8fb",
+    "question": "how long chad smith play drums for the band queen?",
+    "dsl": "answer_1: str = qa_model(\"Is Chad Smith part of the rock band Red Hot Chili Peppers?\")\nanswer_2: bool = eval(answer_1.lower() == \"true\")\n\nif answer_2:\n    answer_3: str = qa_model(\"Does the drummer for Red Hot Chili Peppers also drum for another notable band?\")\n    answer_4: list[str] = [\"Queen\", \"Fishbone\"]\n    answer_4_str: str = \", \".join([x.strip() for x in answer_4 if x])\n    \n    if answer_4_str != \"\":\n        answer_5: str = qa_model(f\"Has Chad Smith ever been the drummer for any bands besides Red Hot Chili Peppers ({answer_4_str})?\")\n        \n        if eval(answer_5.lower().replace(\",\", \"\").split()[0].strip() + \" True\"):\n            answer_6: str = qa_model(\"For what duration has Chad Smith been playing with his current primary band?\")\n            \nelse:\n    answer_6: str = qa_model(\"Chad Smith has never been known to play drums for this band\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "655d2141-1090-4aab-8180-39c2aea5a724",
+    "question": "how many successful bands was chris cornell in?",
+    "dsl": "answer_1: str = qa_model('Who is Chris Cornell?')\nanswer_2: str = qa_model('{answer_1} was part of what musical groups?', answer_1=answer_1)\nanswer_3: str = qa_model('How many of these were considered \"successful\"?', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d",
+    "question": "can you tell me the name of the artist who won the award for song of the year in 49th grammy (2006)?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the event held annually to recognize excellence in music?\")\nanswer_2: str = qa_model(\"{answer_1} awards what prize every year?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What category at the {answer_2} is awarded for the best musical composition?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What number edition of the {answer_2} took place in 2006?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"What award was given out during the {answer_4} edition of the {answer_2}?\", answer_2=answer_2, answer_4=answer_4)\nanswer_6: str = qa_model(\"What type of award is the {answer_5}?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"At the {answer_4} edition of the {answer_2}, what specific {answer_6} went to an individual artist?\", answer_2=answer_2, answer_4=answer_4, answer_6=answer_6)\nanswer_8: str = qa_model(\"Who received the {answer_7} at the {answer_4} edition of the {answer_2}?\", answer_2=answer_2, answer_4=answer_4, answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "f61f65c6-3fc6-484c-b77c-087f4fa4a148",
+    "question": "how many free throw points did damian jones score in the game on 2022-10-03?",
+    "dsl": "answer_1: str = qa_model(\"Who is Damian Jones?\")\nanswer_2: str = qa_model(\"{answer_1} plays what sport?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is there an athlete named {answer_1} who played on October 3rd, 2022?\", answer_1=qa_model(answer_2))\nanswer_4: str = qa_model(\"On what date did {answer_3} play?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"{answer_4} is in what year?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Was {answer_5} equal to 2022?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"Did {answer_3} play on October 3rd, 2022?\", answer_3=answer_3)\nanswer_8: str = qa_model(\"Does {answer_7} mean yes?\", answer_7=answer_7)\nanswer_9: str = qa_model(\"If yes then what position do players like {answer_1} usually play?\", answer_1=answer_1)\nanswer_10: str = qa_model(\"Are free throws relevant to positions like {answer_9}?\", answer_9=answer_9)\nanswer_11: str = qa_model(\"Were free throws scored by {answer_3} on October 3rd, 2022?\", answer_3=answer_3)\nanswer_12: str = qa_model(\"Can we find out how many free throws were made by {answer_3} on October 3rd, 2022?\", answer_3=answer_3)\nanswer_13: str = qa_model(\"Will this information include statistics about free throws?\", answer_12=answer_12)\nanswer_14: str = qa_model(\"Should we look up stats related to free throws for {answer_3} on October 3rd, 2022 if they exist?\", answer_12=answer_12)\nanswer_15: str = qa_model(\"Would looking it up give us the number of free throws made by {answer_3} on October 3rd, 2022?\", answer_12=answer_12)\nanswer_16: str = qa_model(\"We should get info about free throws because {answer_14}\", answer_14=answer_14)\nanswer_17: str = qa_model(\"Looking it up will provide the desired outcome\", answer_15=answer_15)\nanswer_18: str = qa_model(\"The final step would indeed return the amount of free throws made by {answer_3} on October 3rd, 2022.\", answer_17=answer_17)\nanswer_19: str = qa_model(\"This means our goal has been reached with the following query:\", answer_18=answer_18)\nanswer_20: str = qa_model('How many \"free throw\" points did \"{answer_3}\" score in the game on {answer_4}?'.format(answer_3=answer_3, answer_4=answer_4))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "cca073d8-5e32-4594-ab27-453612701000",
+    "question": "who sang the chorus in the song \"no church in the wild\"?",
+    "dsl": "answer_1: str = qa_model('What is the name of the Kanye West album featuring the song \"No Church in the Wild\"')\nanswer_2: str = qa_model('What songs feature Jay-Z on the album \"{answer_1}\"', answer_1=answer_1)\nanswer_3: str = qa_model('Who sings with Frank Ocean on the track \"{answer_2}\"', answer_2=answer_2)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "e1c2208c-e2f0-42b4-8d29-685c32cde2c8",
+    "question": "how many years older is khloé kardashian compared to her youngest sister?",
+    "dsl": "answer_1: int = qa_model(\"How old is Khloe Kardashian?\")\nanswer_2: int = qa_model(\"How old is Kim Kardashians youngest daughter?\")\nanswer_3: str = qa_model(\"{answer_1} - {answer_2}\", answer_1=str(answer_1), answer_2=str(answer_2))",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "ff48957c-4a01-4d6d-a454-403af4ba4093",
+    "question": "when did miley cyrus win grammy best new artist award?",
+    "dsl": "answer_1: str = qa_model('Who won Best New Artist at the Grammy Awards?')\nanswer_2: str = qa_model('{answer_1} won this award in what year?', answer_1='Miley Cyrus')",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "aa127476-2ba7-4109-9a32-a07c3822d529",
+    "question": "what year did ant-man and the wasp win the most academy awards in a single year?",
+    "dsl": "answer_1: str = qa_model('What movies feature Ant-Man and The Wasp characters?')\nanswer_2: str = qa_model('{answer_1} which one won Academy Awards?', answer_1=answer_1)\nanswer_3: str = qa_model('How many Academy Awards did \"{answer_2}\" win?', answer_2=answer_2)\nanswer_4: str = qa_model('Did any other movie win more than {answer_3} Academy Awards in the same year?', answer_3=answer_3)\nanswer_5: str = qa_model('If yes then which movie(s), if no then what year did \"{answer_2}\" win its highest number of Oscars?', answer_4=answer_4)\nanswer_6: str = qa_model('In what year did \"{answer_5}\" win its highest number of Academy Awards?', answer_5=answer_5)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "c44cd2d7-fbcb-41a2-9e70-d9ea18bb2823",
+    "question": "how many receiving touchdowns does kawhi leonard have?",
+    "dsl": "answer_1: int = qa_model(\"Is Kawhi Leonard an American football player?\")\nif answer_1 == \"no\":\n    answer_2: str = qa_model(\"How many sports has Kawhi Leonard participated in professionally?\")\n    if \"football\" not in answer_2.lower():\n        print(\"No relevant information found.\")\nelse:\n    answer_2: str = qa_model(\"Has Kawhi Leonard ever scored any touchdown receptions in his NFL career?\")\n    if answer_2.lower() != \"yes\":\n        print(\"No relevant information found.\") \n    else:\n        answer_3: int = qa_model(\"How many touchdown receptions has Kawhi Leonard had throughout his NFL career?\")",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "d7bcbd24-a0fb-4139-8028-66125de6634d",
+    "question": "which track runner ran a faster 100m, bolt or lewis?",
+    "dsl": "answer_1: str = qa_model(\"Who is Usain Bolt?\")\nanswer_2: str = qa_model(\"Who is Carl Lewis?\")\nanswer_3: str = qa_model(\"What distance does Usain Bolt specialize in running?\")\nanswer_4: str = qa_model(\"{answer_1} vs {answer_2}: Which one specializes in {answer_3}?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"Is it true that {answer_1} holds multiple world records in his specialty event?\", answer_1=answer_1)\nanswer_6: str = qa_model(\"Does {answer_2} hold any world records in his specialty event?\", answer_2=answer_2)\nanswer_7: str = qa_model(\"If yes to both {answer_5} and {answer_6}, then what time did each athlete achieve their respective record times over 100 meters?\", answer_5=answer_5, answer_6=answer_6)\nanswer_8: str = qa_model(\"Compare the two athletes' 100 meter run times mentioned above.\", answer_7=answer_7)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
+  },
+  {
+    "id": "3a777c4a-61d7-4c95-bdec-021849a76791",
+    "question": "what language is the music never stopped originally in?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the song 'The Music Never Stopped'?\")\n\nanswer_2: str = qa_model(\"In what language is the song '{answer_1}' by Grateful Dead primarily sung?\", answer_1=answer_1)",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "model_slug": "meta-llama-llama-3-1-8b-instruct",
+    "success": true
   }
 ]

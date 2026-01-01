@@ -5013,45 +5013,6 @@
     "gold_intermediate_answers": []
   },
   {
-    "id": "d8abcbe1",
-    "question": "Who was the quarterback of the team that won Super Bowl 30?",
-    "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the quarterback for the {answer_1} in Super Bowl 30?\", answer_1=answer_1)",
-    "final_answer": "Troy Aikman",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Dallas Cowboys",
-      "answer_2": "Troy Aikman"
-    },
-    "raw_response": "intermediate_answers:\n{\n  \"answer_1\": \"Dallas Cowboys\",\n  \"answer_2\": \"Troy Aikman\"\n}",
-    "model": "google/gemini-2.5-flash",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": [],
-    "gold_intermediate_answers": []
-  },
-  {
-    "id": "6fcc9216",
-    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
-    "dsl_string": "answer_1: str = qa_model(\"How tall is Brad Pitt?\")\nanswer_2: str = qa_model(\"How tall is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"Is {answer_1} taller than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1.8 m",
-      "answer_2": "1.74 m",
-      "answer_3": "yes"
-    },
-    "raw_response": "```json\n{\n  \"answer_1\": \"1.8 m\",\n  \"answer_2\": \"1.74 m\",\n  \"answer_3\": \"yes\"\n}\n```",
-    "model": "google/gemini-2.5-flash",
-    "success": true,
-    "timestamp": "2025-12-31 18:30:32",
-    "intermediate_questions": [
-      "How tall is Brad Pitt?",
-      "How tall is Robert Downey Jr.?",
-      "Is {answer_1} taller than {answer_2}?"
-    ],
-    "gold_intermediate_answers": []
-  },
-  {
     "id": "d8eaa37c",
     "question": "Did The Matrix come out before 1998?",
     "dsl_string": "answer_1: str = qa_model(\"What year was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1998?\", answer_1=answer_1)",
@@ -5064,7 +5025,7 @@
     "raw_response": "```json\n{\n  \"answer_1\": \"1999\",\n  \"answer_2\": \"no\"\n}\n```",
     "model": "google/gemini-2.5-flash",
     "success": true,
-    "timestamp": "2025-12-31 18:30:41",
+    "timestamp": "2025-12-31 18:52:52",
     "intermediate_questions": [
       "What year was The Matrix released?",
       "Was {answer_1} before 1998?"
@@ -5084,7 +5045,7 @@
     "raw_response": "```json\n{\n  \"answer_1\": \"1994-05-21\",\n  \"answer_2\": \"No\"\n}\n```",
     "model": "google/gemini-2.5-flash",
     "success": true,
-    "timestamp": "2025-12-31 18:30:46",
+    "timestamp": "2025-12-31 18:52:57",
     "intermediate_questions": [
       "When was Pulp Fiction released?",
       "Did {answer_1} come out before 1992?"
@@ -5104,7 +5065,7 @@
     "raw_response": "```json\n{\n  \"answer_1\": \"2003-10-10\",\n  \"answer_2\": \"No\"\n}\n```",
     "model": "google/gemini-2.5-flash",
     "success": true,
-    "timestamp": "2025-12-31 18:30:51",
+    "timestamp": "2025-12-31 18:53:02",
     "intermediate_questions": [
       "When was Kill Bill: Vol. 1 released?",
       "Did {answer_1} come out after 2004?"
@@ -5124,10 +5085,52 @@
     "raw_response": "```json\n{\n  \"answer_1\": \"1993-09-10\",\n  \"answer_2\": \"Yes\"\n}\n```",
     "model": "google/gemini-2.5-flash",
     "success": true,
-    "timestamp": "2025-12-31 18:30:56",
+    "timestamp": "2025-12-31 18:53:07",
     "intermediate_questions": [
       "When was True Romance released?",
       "Did {answer_1} come out before 1995?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "d8abcbe1",
+    "question": "Who was the quarterback of the team that won Super Bowl 30?",
+    "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 30?\")\nanswer_2: str = qa_model(\"Who was the quarterback for the {answer_1} in Super Bowl 30?\", answer_1=answer_1)",
+    "final_answer": "Troy Aikman",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Dallas Cowboys",
+      "answer_2": "Troy Aikman"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"Dallas Cowboys\",\n  \"answer_2\": \"Troy Aikman\"\n}\n```",
+    "model": "google/gemini-2.5-flash",
+    "success": true,
+    "timestamp": "2025-12-31 18:54:54",
+    "intermediate_questions": [
+      "Which team won Super Bowl 30?",
+      "Who was the quarterback for the {answer_1} in Super Bowl 30?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl_string": "answer_1: str = qa_model(\"How tall is Brad Pitt?\")\nanswer_2: str = qa_model(\"How tall is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"Is {answer_1} taller than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1.8 m",
+      "answer_2": "1.74 m",
+      "answer_3": "yes"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"1.8 m\",\n  \"answer_2\": \"1.74 m\",\n  \"answer_3\": \"yes\"\n}\n```",
+    "model": "google/gemini-2.5-flash",
+    "success": true,
+    "timestamp": "2025-12-31 18:54:59",
+    "intermediate_questions": [
+      "How tall is Brad Pitt?",
+      "How tall is Robert Downey Jr.?",
+      "Is {answer_1} taller than {answer_2}?"
     ],
     "gold_intermediate_answers": []
   }

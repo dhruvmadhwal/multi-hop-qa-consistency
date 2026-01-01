@@ -718,5 +718,1061 @@
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
+  },
+  {
+    "id": "91f3cf34-49bf-4da4-97ce-a04f3fc57467",
+    "question": "what was mike epps's age at the time of next friday's release?",
+    "dsl": "answer_1: str = qa_model(\"When was the movie 'Next Friday' released?\")\nanswer_2: str = qa_model(\"Who played the role of Day-Day Jones in 'Next Friday'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the current year minus the year of 'Next Friday's' release?\", answer_1=answer_1)\nanswer_4: int = int(qa_model(\"How old is Mike Epps currently?\", answer_3)) - int(qa_model(\"How old was Mike Epps when he started his career?\", answer_3))\nanswer_5: int = answer_4 + int(qa_model(\"How old was Mike Epps when 'Next Friday' was released?\", answer_3))\nanswer_6: str = qa_model(\"What is the age of Mike Epps at the time of 'Next Friday's' release?\", answer_5)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "ef6a5c59-5008-40f1-aeef-849b81701755",
+    "question": "what percentage of the year was adele's album number one on the billboard 200 in 2016?",
+    "dsl": "answer_1: str = qa_model(\"Which Adele album topped the Billboard 200 in 2016?\")\nanswer_2: str = qa_model(\"For how long was '{answer_1}' number one on the Billboard 200 in 2016?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the total weeks in a year?\", {})\nanswer_4: str = qa_model(\"How many weeks were there between the release date of '{answer_1}' and December 31st, 2016?\", answer_1=answer_1)\nanswer_5: str = qa_model(\"What is the difference between {answer_2} and {answer_4}?\", answer_2=answer_3, answer_4=answer_4)\nanswer_6: str = qa_model(\"What is ({answer_5}/{answer_3}) * 100%?\", answer_5=answer_5, answer_3=answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "f37ed44a-20bb-4332-8d42-8d21494327d7",
+    "question": "what is the language that the man who lost himself was released in?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie about a man losing himself?\")\nanswer_2: str = qa_model(\"Who directed the movie '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In which language was '{answer_2}' primarily filmed?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3008a669-e457-462b-ae7c-4b91ad9a3ed8",
+    "question": "what album did toby keith release in 1997, which included the songs \"dream walkin'\" and \"tired\"?",
+    "dsl": "answer_1: str = qa_model(\"Who is Toby Keith?\")\nanswer_2: str = qa_model(\"What albums has {answer_1} released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the album '{answer_2}' released?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Does the album '{answer_3}' include the song 'Dream Walkin''?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Does the album '{answer_3}' include the song 'Tired'?\", answer_3=answer_3)\nif answer_4 == 'True':\n    if answer_5 == 'True':\n        return f\"answer_{answer_3}\"\nelse:\n    return None",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "eaebaede-1574-457b-8b1f-447ce62c3e12",
+    "question": "what is the height difference between allal al fassi dam and foum gleita dam in meters?",
+    "dsl": "answer_1: str = qa_model(\"Locate Allal Al Fassi Dam.\")\nanswer_2: float = qa_model(\"Get the height of {answer_1}.\", answer_1=answer_1)\n\nanswer_3: str = qa_model(\"Locate Foum Gleita Dam.\")\nanswer_4: float = qa_model(\"Get the height of {answer_3}.\", answer_3=answer_3)\n\nanswer_5: str = qa_model(\"Calculate the difference between {answer_2} and {answer_4}.\".format(answer_2, answer_4))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "d08e40e3-86ee-407c-89a2-1f7105aa285f",
+    "question": "on 2022-10-11, how many points did bulls put up in their game?",
+    "dsl": "answer_1: str = qa_model(\"On what date occurred on October 11, 2022?\")\nanswer_2: str = qa_model(\"Which team were the 'bulls' playing on this date?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What sport do the 'bulls' play?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the scoring system used in '{answer_3}' games?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"How many points does one goal count as in '{answer_4}'?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"How many goals did the 'bulls' score on {answer_1}?\", answer_1=answer_1, answer_4=answer_4, answer_5=answer_5)\nanswer_7: str = qa_model(\"What is the total number of points scored by the 'bulls' on {answer_1}, given each goal counts as {answer_5} points?\", answer_1=answer_1, answer_4=answer_4, answer_5=answer_5, answer_6=answer_6)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
+    "question": "who wrote the theme song for the movie ghostbusters (1984)?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie Ghostbusters released in 1984?\")\nanswer_2: str = qa_model(\"Who composed the theme song for '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "085c41f2-1a18-4dbf-9f6f-f415a0ec7689",
+    "question": "how many times has jennifer lawrence been named as one of the highest-paid actresses in the world by forbes?",
+    "dsl": "answer_1: str = qa_model(\"Who is Jennifer Lawrence?\")\nanswer_2: str = qa_model(\"Has Jennifer Lawrence ever been listed among the highest-paid actresses by Forbes?\")\nif answer_2 == \"Yes\":\n    answer_3: int = qa_model(\"How many times has Jennifer Lawrence appeared on the list of highest-paid actresses by Forbes?\")\nelse:\n    answer_3: int = -1",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "55ea20e8-c0da-48be-8e02-d4d6bec6c27d",
+    "question": "when forest whitaker won his/her first oscar best actor, which movie won the best picture?",
+    "dsl": "answer_1: str = qa_model(\"In what year did Forest Whitaker win his first Oscar Best Actor award?\")\nanswer_2: str = qa_model(\"What movie did Forest Whitaker win the Oscar Best Actor award for in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the winner of the Best Picture category at the Oscars in the same year as {answer_2}?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "207250e7-d0a6-4b17-9072-5496c7ff6380",
+    "question": "what was taylor swifts age when she released her debut album?",
+    "dsl": "answer_1: str = qa_model(\"What is Taylor Swift's debut album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At what age would someone typically release their debut album?\", {}) # Assuming this can be answered without specific knowledge about Taylor Swift\nanswer_4: int = qa_model(\"How old is Taylor Swift minus {answer_3} years at the time of '{answer_2}' release?\", answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"What is Taylor Swift's current age minus {answer_4} years?\", answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5007fea5-84da-4362-b24e-1217e7dca0b6",
+    "question": "what was the total number of shares traded for special opportunities fund during the first week of february?",
+    "dsl": "answer_1: str = qa_model(\"Identify the Special Opportunities Fund.\")\nanswer_2: str = qa_model(\"Find the trading period for the Special Opportunities Fund within February.\", extra_context=\"Specifically, we want the first week of February.\")\nanswer_3: str = qa_model(\"Calculate the total number of shares traded by the Special Opportunities Fund during {answer_2}\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3472d7a6-0360-402f-96cd-64a3006e1572",
+    "question": "what percentage of the year was \"black beatles\" the number one song on the billboard 100 in 2016?",
+    "dsl": "answer_1: str = qa_model(\"On which date did 'Black Beatles' become the number one song on the Billboard 100 in 2016?\")\nanswer_2: str = qa_model(\"On which date did 'Black Beatles' stop being the number one song on the Billboard 100 in 2016?\")\nanswer_3: str = qa_model(\"How many days were between {answer_1} and {answer_2} in 2016?\")\nanswer_4: float = qa_model(\"What is the total number of days in a non-leap year?\", type=\"float\")\nanswer_5: float = qa_model(\"Calculate ({answer_3}/{answer_4}) to get the percentage.\", type=\"float\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "a99f8520-87cf-4e64-aa92-c60bcb36a12e",
+    "question": "what album did maroon five release in 2010, which included the songs \"moves like jagger\" and \"misery\"?",
+    "dsl": "answer_1: str = qa_model(\"Which year was Maroon 5 formed?\")\nanswer_2: str = qa_model(\"Since when has Adam Levine been the lead vocalist of Maroon 5?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"List some albums by Maroon 5 after {answer_2}\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Find the album in {answer_3} containing 'Moves Like Jagger'\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Find the song 'Misery' in {answer_4}\", answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "ac5eed9a-4646-4c92-830f-dc83da0252e0",
+    "question": "what was the date of liverpool's final game in eng-premier league?",
+    "dsl": "answer_1: str = qa_model(\"Which football club is Liverpool?\")\nanswer_2: str = qa_model(\"In which league does Liverpool play?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did Liverpool leave the English Premier League?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Was their departure due to relegation or retirement?\", answer_3=answer_3)\nif answer_4 == \"relegation\":\n    answer_5: str = qa_model(\"What was the last season Liverpool played in the English Premier League before relegation?\", answer_3=answer_3)\n    answer_6: str = qa_model(\"What month has the most games in a typical English Premier League season?\", answer_5=answer_5)\n    answer_7: str = qa_model(\"What year is it currently?\", answer_6=answer_6)\n    answer_8: str = qa_model(\"Subtract the number of months between the end of the last season they played and the current year.\", answer_5=answer_5, answer_6=answer_6, answer_7=answer_7)\n    answer_9: str = qa_model(\"What day of the week is the last game of the month with the most games typically held?\", answer_8=answer_8)\n    answer_10: str = qa_model(\"Add the day of the week from the previous step to the last day of the month with the most games in the last season they played.\", answer_8=answer_8, answer_9=answer_9)\nelif answer_4 == \"retirement\":\n    answer_5: str = qa_model(\"When did Liverpool retire from the English Premier League?\", answer_3=answer_3)\n    answer_6: str = qa_model(\"What year is it currently?\", answer_5=answer_5)\n    answer_7: str = qa_model(\"Subtract the number of years since Liverpool retired from the English Premier League.\", answer_5=answer_5, answer_6=answer_6)\n    answer_8: str = qa_model(\"Find the corresponding date for the calculated number of years ago.\", answer_7=answer_7)\nelse:\n    print(\"Error: Unknown reason for leaving the English Premier League.\")\nanswer_10: str = answer_8",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e6b1f088-a55e-41bd-93ce-0576af64f007",
+    "question": "what was the average opening weekend sales for the black panther movies?",
+    "dsl": "answer_1: str = qa_model(\"List all the Black Panther movies.\")\nanswers_2_to_n: list[str] = [qa_model(\"What year was '{movie}' released?\".format(movie=movie), answer_1=answer_1[i]) for i, movie in enumerate(answer_1.split(\", \"))]\nopening_weekend_sales_list: list[float] = []\nfor year in answers_2_to_n:\n    answer: float = qa_model(\"What were the opening weekend sales for the Black Panther movie released in '{year}'?\".format(year=year), unit=\"million dollars\")\n    opening_weekend_sales_list.append(answer)\naverage_opening_weekend_sales: float = sum(opening_weekend_sales_list)/len(opening_weekend_sales_list)\nanswer_final: str = str(average_opening_weekend_sales) + \" million dollars\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5c4c4d6c-4973-42f1-b68e-a05a02aa9b0f",
+    "question": "can you tell me the date that westw paid out its initial dividend?",
+    "dsl": "answer_1: str = qa_model(\"What company is WestW?\")\nanswer_2: str = qa_model(\"When was the initial public offering (IPO) of {answer_1}?\")\nanswer_3: str = qa_model(\"After how long do companies typically wait to pay their first dividends after an IPO?\")\nanswer_4: int = qa_model(\"How many days are there in {answer_3} months?\".format(answer_3))\nanswer_5: str = qa_model(\"On what date was {answer_2} plus {answer_4} days?\".format(answer_2=answer_2, answer_4=str(answer_4)))\nanswer_6: str = qa_model(\"Did WestW declare and payout its initial dividend on {answer_5}?\".format(answer_5=answer_5))\nif answer_6 == \"True\":\n    return answer_5\nelse:\n    # Assuming it's the next day if the initial dividend wasn't declared/paid on the calculated date\n    answer_7: str = qa_model(\"On what date was {answer_5} plus one day?\".format(answer_5=answer_5))\n    return answer_7",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "4143558e-4cdd-4718-8893-00dd31597c41",
+    "question": "is paneer drinkable?",
+    "dsl": "answer_1: str = qa_model(\"What is paneer?\")\nif answer_1 == \"cheese\":\n    answer_2: str = \"No, paneer cannot be consumed like a drink.\"\nelse:\n    answer_2: str = f\"I don't know if {answer_1} can be consumed like a drink.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5db90d97-9b5a-422b-a46a-ca401cfd2074",
+    "question": "can you tell me the name of the leading lady who starred in the film that won the best picture award at the 2007 oscars?",
+    "dsl": "answer_1: str = qa_model(\"What was the Best Picture winner at the 2007 Oscars?\")\nanswer_2: str = qa_model(\"Who was the leading lady in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "4aaae29d-1ea7-431c-948b-01ce9b7255ef",
+    "question": "how many gold medals has michael phelps won in the winter olympic games?",
+    "dsl": "answer_1: str = qa_model(\"Who is Michael Phelps?\")\nanswer_2: str = qa_model(\"Does Michael Phelps compete in Winter Olympic Games?\")\nif answer_2 == \"False\":\n    return \"\" # Michael Phelps doesn't participate in Winter Olympics, so he hasn't won any gold medals there.\nelse:\n    answer_3: str = qa_model(\"How many gold medals has Michael Phelps won in the Winter Olympic Games?\")\n    if answer_3 != None:\n        return answer_3\n    else:\n        return \"\" # There is no information available about Michael Phelps winning gold medals in the Winter Olympics.",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c3939582-d199-415a-ae6e-b6d9428fe2d4",
+    "question": "how many points did michael olowokandi get for free throws in the game on 2000-11-13?",
+    "dsl": "answer_1: str = qa_model(\"Who is Michael Olowokandi?\")\nanswer_2: str = qa_model(\"On what date was the game played for which we want to know Michael Olowokandi's free throw points?\", \"2000-11-13\")\nanswer_3: str = qa_model(\"For which team did Michael Olowokandi play on {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What were the statistics for Michael Olowokandi's free throws on {answer_2} for {answer_3}?\", answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"What was the value of 'points made' in {answer_4} for free throws?\", answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "54f26611-03ad-4284-95dc-015c050946b8",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 2018?",
+    "dsl": "answer_1: str = qa_model(\"What was the Best Picture Oscar winner in 2018?\")\nanswer_2: str = qa_model(\"Who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "37c0f80e-9239-4120-bb5f-54f4a7540579",
+    "question": "who won the nobel prize in physics in 2022 from usa",
+    "dsl": "answer_1: str = qa_model(\"In what year was the Nobel Prize in Physics awarded to an individual from the USA?\")\nanswer_2: str = qa_model(\"Who received the Nobel Prize in Physics in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "cfc875b9-4cac-456b-a7a8-df23c9dab754",
+    "question": "who was the first actress and what year to play the role of catwoman in a live-action movie?",
+    "dsl": "answer_1: str = qa_model(\"Who played Catwoman in the first live-action movie?\")\nanswer_2: str = qa_model(\"In which year did {answer_1} play Catwoman?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "92e81984-b349-493a-b735-6b6e90cccb75",
+    "question": "what country is the company that developed fuga: melodies of steel 2 based in?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the video game Fuga: Melodies of Steel 2?\")\nanswer_2: str = qa_model(\"Who developed '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In which country is the developer of '{answer_2}' based?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "1315f9d3-4e85-4d25-bba2-8a00111438b1",
+    "question": "in 2022-01, what was the total point haul for new orleans pelicans?",
+    "dsl": "answer_1: str = qa_model(\"In which year did the question occur?\", year=\"2022\")\nanswer_2: str = qa_model(\"Which NBA team is referred to as New Orleans Pelicans?\", team=\"New Orleans Pelicans\")\nanswer_3: str = qa_model(\"What is the term used to refer to points scored by a sports team?\", points=\"point haul\")\nanswer_4: str = qa_model(\"Find the total point haul for {team} during {year}\", team=answer_2, year=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "20bdd3d1-9613-4ec7-9d17-b2349bea3fa4",
+    "question": "can you tell me the original language of the pact?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the document known as The Pact?\")\nanswer_2: str = qa_model(\"In what language was '{answer_1}' originally written?', answer_1=answer_1\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "7cb140ae-971a-43ae-a4ab-f07d8ee5d04f",
+    "question": "by how many points did the san francisco 49ers win the 2020 super bowl?",
+    "dsl": "answer_1: str = qa_model(\"Did the San Francisco 49ers win the Super Bowl in 2020?\")\nif answer_1 == \"Yes\":\n    answer_2: str = qa_model(\"By how many points did the San Francisco 49ers win the Super Bowl in 2020?\")\nelse:\n    answer_2: str = \"The San Francisco 49ers did not win the Super Bowl in 2020.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c6fa5bdd-ff66-442e-96c1-41f624396b38",
+    "question": "which movie has a longer runtime, the lord of the rings: the return of the king or ben-hur?",
+    "dsl": "answer_1: str = qa_model(\"Find the movie titled 'The Lord of the Rings: The Return of the King'.\")\nanswer_2: str = qa_model(\"Get its runtime.\", answer_1=answer_1)\n\nanswer_3: str = qa_model(\"Find the movie titled 'Ben-Hur'.\")\nanswer_4: str = qa_model(\"Get its runtime.\", answer_3=answer_3)\n\nanswer_5: str = qa_model(\"Compare the lengths of runtimes between {answer_2} and {answer_4}. Which one is longer?\", answer_2=answer_2, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "bcc1b26d-c642-4df4-8262-a913f5a94371",
+    "question": "what is the market cap of tesla when they did their most recent stock split",
+    "dsl": "answer_1: str = qa_model(\"When did Tesla do its most recent stock split?\")\nanswer_2: str = qa_model(\"What was the market capitalization of Tesla before the latest stock split?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"After the latest stock split, how many shares were issued per one share previously owned?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"If there were originally X shares, after the split, how many total shares would there be?\", answer_3=\"X/{}\".format(answer_3))\nanswer_5: str = qa_model(\"With the new total shares calculated, what is the current market capitalization if we assume the same value per share as before the split?\", answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "480bd505-54b7-4150-aa41-8408fdd00a1e",
+    "question": "which basketball team came out on top in terms of total victories in 2022, miami heat or chicago bulls?",
+    "dsl": "answer_1: str = qa_model(\"Which basketball team is the Miami Heat?\")\nanswer_2: str = qa_model(\"Which basketball team is the Chicago Bulls?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the year 2022?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"How many wins did {answer_1} have in {answer_3}?\", answer_1=answer_2)\nanswer_5: str = qa_model(\"How many wins did {answer_1} have in {answer_3}?\", answer_1=answer_1)\nanswer_6: str = qa_model(\"Who had more wins between {answer_4} and {answer_5} in {answer_3}?\", answer_4=answer_4, answer_5=answer_5)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5c727dee-a307-4c15-a03e-b4bbb87ad7f5",
+    "question": "how many meters taller is wadi wishka dam than wadi kaam dam?",
+    "dsl": "answer_1: str = qa_model(\"What is the height of Wadi Kaam Dam?\")\nanswer_2: float = qa_model(\"What is the height of Wadi Al-Abyad (Wadi Wishka) Dam?\", unit='m')\nanswer_3: str = qa_model(\"Subtract the heights of {} and {}, the result will give you the difference between their heights.\".format(answer_1, answer_2), return_type=\"str\")\nanswer_4: float = eval(answer_3)\nanswer_5: str = \"The difference between the heights of Wadi Kaam Dam and Wadi Al-Abyad (Wadi Wishka) Dam is {}. m\".format(abs(answer_4))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "d5d3d46b-cde4-43a2-9d5a-49c3c2d46cab",
+    "question": "what movies did craig robinson appear in for 2013?",
+    "dsl": "answer_1: str = qa_model(\"Who is Craig Robinson?\")\nanswer_2: str = qa_model(\"What movies did {answer_1} act in during 2013?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e04341c6-c7f6-415f-bd2b-e2a6d3f9f395",
+    "question": "which team's home arena has more capacity, the new york knicks or the chicago bulls?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the home arena for the New York Knicks?\")\nanswer_2: str = qa_model(\"What is the name of the home arena for the Chicago Bulls?\",)\nanswer_3: str = qa_model(\"Find the current seating capacity for {answer_1}\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Find the current seating capacity for {answer_2}\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Compare the capacities of {answer_3} and {answer_4}. Which one has a larger capacity?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e6fe70a3-61b9-4b6f-b953-9ec181806b7d",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 1993?",
+    "dsl": "answer_1: str = qa_model(\"What is the film that won the Best Picture Oscar in 1993?\")\nanswer_2: str = qa_model(\"Who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "24695d99-530d-4096-a1ea-2d9295dc06d3",
+    "question": "when did roger taylor play drums for the band u2?",
+    "dsl": "answer_1: str = qa_model(\"Is Roger Taylor a member of U2?\")\nif answer_1 == \"No\":\n    return \"\"\nelse:\n    answer_2: str = qa_model(\"When did Roger Taylor join U2?\")\n    answer_3: str = qa_model(\"When was Roger Taylor with U2 before leaving or being replaced?\", answer_1=\"Roger Taylor\")\n    if answer_3:\n        return f\"{answer_3}\"\n    else:\n        return f\"{answer_2}\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5ecf9e6b-2630-421a-8297-68f5873510ef",
+    "question": "on which date did kth distribute dividends the first time",
+    "dsl": "answer_1: str = qa_model(\"Which company is referred to as 'kth'?\")\nanswer_2: str = qa_model(\"On what date did {answer_1} issue its initial dividend payment?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c5a83340-c95a-4b9d-9470-4f5238b10111",
+    "question": "what was the trading volume of glst on the first trading day of 2024?",
+    "dsl": "answer_1: str = qa_model(\"On which stock exchange is GLS T traded?\")\nanswer_2: str = qa_model(\"What is the date of the first trading day of 2024 on {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the trading volume of GLS T on {answer_2}?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "98890ab7-3e71-4e94-8b44-afd672c23662",
+    "question": "which date saw the final game of crystal palace in eng-premier league?",
+    "dsl": "answer_1: str = qa_model(\"Which English Premier League team is Crystal Palace?\")\nanswer_2: str = qa_model(\"Find the latest season for Crystal Palace in the English Premier League.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the last match of the '{answer_2}' season for Crystal Palace?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "bd59f4e9-e5eb-49f1-af0a-333bca58c48c",
+    "question": "how much did the more popular wholesale store make in 2020?",
+    "dsl": "answer_1: str = qa_model(\"Identify the more popular wholesale store.\")\nanswer_2: str = qa_model(\"What year is 2020?\", year=2020)\nanswer_3: str = qa_model(\"How much revenue did {answer_1} generate in {year}?\", answer_1=answer_1, year=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6bafd51e-ba95-4f7f-b06f-4a1661f788a8",
+    "question": "when tom hanks won their first academy award for best actor, which film was recognized as the best picture?",
+    "dsl": "answer_1: str = qa_model(\"For what film did Tom Hanks win his first Academy Award for Best Actor?\")\nanswer_2: str = qa_model(\"In what year did Tom Hanks win his first Academy Award for Best Actor?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the Best Picture at the Academy Awards in {answer_2}?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "725f8e6c-0731-48fc-a867-67f3be3899ef",
+    "question": "which film was more expensive to shoot, tangled or justice league?",
+    "dsl": "answer_1: str = qa_model(\"Find the release year of the animated film Tangled.\")\nanswer_2: str = qa_model(\"Find the release year of the film Justice League.\")\nanswer_3: str = qa_model(\"Were {answer_1} and {answer_2} both released in the same year?\", answer_1=answer_1, answer_2=answer_2)\nif answer_3 == \"False\":\n    answer_4: str = qa_model(\"Which of the two films, Tangled or Justice League, had a higher production budget?\",)\nelse:\n    answer_4: str = qa_model(\"Find the production budget of Tangled.\")\nanswer_5: str = qa_model(\"Find the production budget of Justice League.\")\nanswer_6: bool = qa_model(\"Is {answer_5} greater than {answer_4}?\", answer_4=answer_4, answer_5=answer_5)\nif answer_6:\n    answer_7: str = qa_model(\"The film with the highest production budget among Tangled and Justice League is Justice League.\")\nelse:\n    answer_7: str = qa_model(\"The film with the highest production budget among Tangled and Justice League is Tangled.\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "461bb1ce-c717-4522-8ec0-cb20671c5bb1",
+    "question": "for how long did rihanna take a break from making music?",
+    "dsl": "answer_1: str = qa_model(\"When did Rihanna last release an album before taking a break?\")\nanswer_2: datetime_object = parse_datetime(qa_model(\"When was Rihanna's latest album released before her break?\", answer_1=answer_1))\nanswer_3: datetime_object = parse_datetime(qa_model(\"When did Rihanna return to releasing new music after her break?\", answer=\"when did rihanna start releasing new music after her break\"))\nduration: float = calculate_duration(answer_2, answer_3)\nanswer_4: str = f\"The duration of Rihanna's break from making music was {duration} years.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "abe0b63e-9f44-496b-a668-a10bf85cbb85",
+    "question": "what is the language movie  came in originally?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie you're asking about?\")\nanswer_2: str = qa_model(\"In which language was '{answer_1}' originally produced?', answer_1=answer_1\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e042412e-c4f6-4a2e-b8c2-e550cbb3a144",
+    "question": "who was the first actress to play the role of a female assassin in a live-action movie?",
+    "dsl": "answer_1: str = qa_model(\"Name a famous female character known as an assassin.\")\nanswer_2: str = qa_model(\"Identify the first live-action movie featuring {answer_1}.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who played the role of the female assassin in '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "fd3e847c-5742-46fd-be45-3a07189f226a",
+    "question": "who finished in second the year max verstappen won his first championship?",
+    "dsl": "answer_1: str = qa_model(\"Who won the Formula One World Championship in 2020?\")\nanswer_2: str = qa_model(\"Who came in second place in the same season ({answer_1})?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "27e0cabb-842e-49f4-87a9-4438230e058a",
+    "question": "how many dog life spans are in a single human life span?",
+    "dsl": "answer_1: str = qa_model(\"On average, how long does a human live?\")\nanswer_2: str = qa_model(\"On average, how long does a dog live?\")\nanswer_3: float = qa_model(\"{answer_1}/{answer_2}\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "1a61961d-ff2b-4b7f-aceb-05a58428c95d",
+    "question": "has joel embiid ever played in all regular season games of any season?",
+    "dsl": "answer_1: str = qa_model(\"Who is Joel Embiid?\")\nanswer_2: str = qa_model(\"For what team does {answer_1} play basketball?\")\nanswer_3: str = qa_model(\"List all NBA seasons since {answer_2} joined.\".format(year=str(datetime.now().year - 20)), answer_1=answer_1)\nfor i in range(len(answer_3)):\n    if i == len(answer_3)-1:\n        answer_4: str = qa_model(\"Did {answer_1} play in every regular season game during season {}? Replace `{}` with the value from the list\".format(i+1), answer_1=answer_1, answer_list=answer_3[:i+1])\n    else:\n        answer_4: bool = False # Assuming this would return false unless proven otherwise by your data source\n        if not answer_4: break\nif answer_4:\n    answer_5: str = \"Yes\"\nelse:\n    answer_5: str = \"No\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "278fe73e-7fb1-4cac-a42b-969a5957dbd8",
+    "question": "which stock had higher pretax income in the 4th quarter of 2023? apple or microsoft",
+    "dsl": "answer_1: str = qa_model(\"Which company is Apple Inc.?\")\nanswer_2: str = qa_model(\"Which company is Microsoft Corporation?\")\nanswer_3: str = qa_model(\"Get financial reports for {answer_1} for the year 2023.\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Find the 4th quarter report for {answer_3}\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Calculate pretax income for {answer_4}\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Repeat steps 3 to 5 for Microsoft Corporation\", answer_1=answer_2)\nanswer_7: str = qa_model(\"Compare pretax income between {answer_5} and {answer_6}\")\nanswer_8: str = qa_model(\"Identify the company with higher pretax income\", answer_7)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "a2e7c886-58b7-49e8-977a-d5a343981d3f",
+    "question": "how many nations does mount takahe stretch across?",
+    "dsl": "answer_1: str = qa_model(\"What mountain is Takahe associated with?\")\nanswer_2: str = qa_model(\"What countries does {answer_1} span over?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3dbed55e-66a3-4dcd-907d-096f49387e41",
+    "question": "is microsoft office 2019 available in a greater number of languages than microsoft office 2013?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the software suite released by Microsoft in 2019?\")\nanswer_2: str = qa_model(\"What is the name of the software suite released by Microsoft in 2013?\")\nanswer_3: str = qa_model(\"In how many languages is {answer_1} available?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"In how many languages is {answer_2} available?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Is the number of languages in which {answer_1} is available greater than the number of languages in which {answer_2} is available?\", answer_1=answer_3, answer_2=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "096bba0f-0cc3-4c8f-b775-6dfb9b8b6786",
+    "question": "can you tell me the original language of jane austen's mafia!?",
+    "dsl": "answer_1: str = qa_model(\"Who wrote the novel 'Mafia' by Jane Austen?\")\nanswer_2: str = qa_model(\"In what language was '{answer_1}' originally written?', answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "a794bc1d-82e5-4711-b91c-0a4243d38590",
+    "question": "on which date did opp distribute dividends the first time",
+    "dsl": "answer_1: str = qa_model(\"Which company is OPP?\")\nanswer_2: str = qa_model(\"When was the initial public offering (IPO) of {answer_1}?\")\nanswer_3: str = qa_model(\"After how many years since IPO did {answer_1} declare its first dividend?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"On what date did {answer_1} declare its first dividend?\", year=int(answer_3), answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3a8c8685-73ee-467b-9e26-119ebd5bb17d",
+    "question": "who has been in more critically acclaimed tv shows, viola davis or meryl streep?",
+    "dsl": "answer_1: str = qa_model(\"List some TV shows acted by Viola Davis.\")\nanswers_2: list[str] = [x for x in qa_model(\"List some TV shows acted by Meryl Streep.\").split(\",\")]\nanswer_3: str = qa_model(\"Find the critical acclaim ratings for each show in {}.\", answers_2)\nanswer_4: float = sum([float(y.strip('()').replace(',', '')) for y in answer_3]) / len(answer_3)\nanswer_5: str = qa_model(\"Find the critical acclaim ratings for each show in {}.\", [x for x in qa_model(\"List some TV shows acted by Viola Davis.\").split(\",\")])\nanswer_6: float = sum([float(y.strip('()').replace(',', '')) for y in answer_5]) / len(answer_5)\nif answer_4 < answer_6:\n    final_answer: str = \"Viola Davis\"\nelse:\n    final_answer: str = \"Meryl Streep\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5ea388a2-e93b-4056-ab17-945e29f75aa6",
+    "question": "how many meters taller is vajont dam than grand ethiopian renaissance dam?",
+    "dsl": "answer_1: str = qa_model(\"What is the height of Vajont Dam?\")\nanswer_2: float = qa_model(\"What is the height of Grand Ethiopian Renaissance Dam in meters?\", unit='m')\nanswer_3: float = qa_model(\"Subtract {answer_2} from {answer_1}\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"The difference between {answer_1} and {answer_2} is {answer_3}, so how many meters taller is Vajont Dam than Grand Ethiopian Renaissance Dam?\", answer_1=answer_1, answer_2=answer_2, answer_3=str(abs(answer_3)))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3c9ced00-7204-4bae-b218-a03917b014e6",
+    "question": "what was the time gap of the release dates of matrix 1 and matrix 2 movies?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the first Matrix movie?\")\nanswer_2: str = qa_model(\"What is the name of the second Matrix movie?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was {answer_1} released?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"When was {answer_2} released?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"What is the difference between {answer_3} and {answer_4}?\", answer_3=\"release date of {answer_1}\", answer_4=\"release date of {answer_2}\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "dca3fb08-48e8-4be0-b2bc-1e7c60536360",
+    "question": "what was the distance traveled if it went at a speed of 87 miles per hour in 30 minutes?",
+    "dsl": "answer_1: float = qa_model(\"How many hours are there in 30 minutes?\")\nanswer_2: float = qa_model(\"At what speed, in miles per hour, is traveling?\", answer_1=answer_1)\nanswer_3: float = qa_model(\"What is the distance covered when moving at {answer_2} mph for one hour?\", answer_2=answer_2)\nanswer_4: float = answer_3 * 30 / 60 # Multiply by 30 to get total time in hours, then divide by 60 to convert back to minutes\nanswer_5: str = qa_model(\"What is the distance covered after {answer_4} minutes at {answer_2} mph?\", answer_2=answer_2, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5242efe2-5991-4022-8d41-250b2242f6a0",
+    "question": "which movie has a higher number of original songs, grease or la la land?",
+    "dsl": "answer_1: str = qa_model(\"List the movies with original songs.\")\nmovies: list[str] = eval(answer_1)\n\nanswer_2: str = qa_model(\"Count the original songs in 'Grease'\", movies=movies)\ngrease_count: int = int(answer_2)\n\nanswer_3: str = qa_model(\"Count the original songs in 'La La Land'\", movies=movies)\nla_la_land_count: int = int(answer_3)\n\nanswer_4: str = qa_model(\"Compare the count of original songs between 'Grease' and 'La La Land'\", grease_count=grease_count, la_la_land_count=la_la_land_count)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "b93bb968-3cc4-40c4-b11e-7fc5418cb9b5",
+    "question": "how many points did darius miles get for free throws in the game on 2000-11-02?",
+    "dsl": "answer_1: str = qa_model(\"Who is Darius Miles?\")\nanswer_2: str = qa_model(\"On what date did Darius Miles play a basketball game?\", \"2000-11-02\")\nanswer_3: str = qa_model(\"What were the statistics for free throws for Darius Miles in '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8b7c2e34-b210-4a0a-aaaa-eeeada61dae5",
+    "question": "when was elton john the keyboardist for the band pink floyd?",
+    "dsl": "answer_1: str = qa_model(\"Was Elton John ever a member of Pink Floyd?\")\nif answer_1 == \"Yes\":\n    pass\nelse:\n    answer_2: str = qa_model(\"When did Elton John join Pink Floyd?\")\n    answer_3: str = qa_model(\"When did Elton John leave Pink Floyd?\", answer_1=\"Elton John joined Pink Floyd\")\npass",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "fd057d6e-392e-4a36-bd6b-a87eef8ea009",
+    "question": "how many gold medals has michael phelps won in the olympic 100m breaststroke event?",
+    "dsl": "answer_1: str = qa_model(\"What events has Michael Phelps competed in during the Olympics?\")\nanswer_2: str = qa_model(\"Is the '100m Breaststroke' one of those events mentioned in {answer_1}?\", answer_1=answer_1)\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"What Olympic games did Michael Phelps win the 100m Breaststroke event in?\",)\n    answer_4: list[str] = []\n    for i in range(len(answer_3)):\n        if i != len(answer_3)-1:\n            answer_4.append(qa_model(\"How many gold medals did Michael Phelps win in the 100m Breaststroke at the {answer_3[:i+1]} Olympics?\", answer_3=answer_3))\n        else:\n            answer_4.append(qa_model(\"How many gold medals did Michael Phelps win in total in the 100m Breaststroke at the {answer_3} Olympics?\", answer_3=answer_3))\nelse:\n    answer_4: str = \"The 100m Breaststroke event is not among the ones Michael Phelps has participated in.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8a109816-86fe-470b-b578-40ce7750447d",
+    "question": "what were the total in sales for the worldwide box office for beats?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the brand Beats?\")\nanswer_2: str = qa_model(\"Is '{answer_1}' related to movies or music?\", answer_1=answer_1)\nif answer_2 == \"yes\":\n    answer_3: str = qa_model(\"Did Beats release any movies?\")\n    if answer_3 != \"yes\":\n        answer_4: str = qa_model(\"What type of product does Beats primarily produce?\")\n        answer_5: str = qa_model(\"Are sales of these products typically reported at the box office?\")\n        if answer_5 == \"no\":\n            answer_6: str = qa_model(\"Does Beats report their sales figures publicly?\")\n            if answer_6 == \"yes\":\n                answer_7: float = qa_model(\"What are the total global sales for Beats products?\", numeric=True)\n                return f\"answer_{len('answer_7')}: float = {answer_7}\"\n            else:\n                return f\"Answer not found due to lack of public sales figures.\"\nelse:\n    return \"Question ambiguous; Beats may be associated with both music and movies.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "f85c8bbf-e588-4050-9498-c82bb263adce",
+    "question": "what is the other language georgetown came out in originally?",
+    "dsl": "answer_1: str = qa_model(\"Where is Georgetown University located?\")\nanswer_2: str = qa_model(\"What is the original language spoken in {answer_1} before English became dominant?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "aaee6095-17ca-47d6-8ff5-1f275c3cb0ea",
+    "question": "how many free throws did timofey mozgov get score in game on 2014-10-21?",
+    "dsl": "answer_1: str = qa_model(\"Which NBA player is Timofey Mozgov?\")\nanswer_2: str = qa_model(\"On what date was the game played on October 21st, 2014 by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What team was {answer_1} playing for on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points were scored by {answer_3} during the free throw attempts on {answer_2}?\", answer_3=answer_3, answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "758a8ddc-41d5-4175-a41c-c31fb1e1fc97",
+    "question": "how did the nasdaq composite index perform the year of the covid crash?",
+    "dsl": "answer_1: str = qa_model(\"In what year did the COVID-19 pandemic start?\")\nanswer_2: str = qa_model(\"What is the name of the stock market index representing NASDAQ's larger companies?\", )\nanswer_3: str = qa_model(\"How did the {answer_2} index perform in {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "9ef005c2-cb7e-48db-8461-b0e1e75f72c2",
+    "question": "what are the five highest-grossing movies at the box office directed by nancy meyers?",
+    "dsl": "answer_1: str = qa_model(\"Who is Nancy Meyers?\")\nanswer_2: list[str] = qa_model(\"List all movies directed by {answer_1}\", answer_1=answer_1)\nanswer_3: list[int] = []\nfor movie in answer_2:\n    answer_4: str = qa_model(\"What is the box office gross of '{movie}'?\", movie=movie)\n    if answer_4.isdigit():\n        answer_3.append(int(answer_4))\nanswer_4: list[tuple[str, int]] = sorted(enumerate(answer_3), reverse=True)[:5]\nresult: str = \"\"\nfor index, value in answer_4:\n    result += f\"{value}-th: {answer_2[index]}\\n\"\nanswer_5: str = qa_model(\"What are the names of the top 5 highest-grossing movies at the box office directed by {answer_1}, ranked by their earnings?\", answer_1=answer_1)\n\nanswer_1 contains the director name, answer_2 contains a list of all her movies, answer_3 is a list of their respective box office grosses, answer_4 is a sorted list of tuples containing the rank, movie name, and box office gross, and finally answer_5 contains the final formatted string with the results.",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "b6116610-58fc-4b8d-9c63-987c98d0e1c1",
+    "question": "which of these actors if younger in age, willow johnson or stephen graham?",
+    "dsl": "answer_1: str = qa_model(\"Who is Willow Johnson?\")\nanswer_2: str = qa_model(\"Who is Stephen Graham?\")\nanswer_3: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"When was {answer_2} born?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Is the birthdate of {answer_3} earlier than {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "40feef80-732c-49dd-a521-db8a041a18c6",
+    "question": "how many grammys did baby blue receive until 62nd grammy (2019)?",
+    "dsl": "answer_1: str = qa_model(\"Who received the Grammy Award named Baby Blue?\")\nanswer_2: str = qa_model(\"Until what year were Grammys awarded to Baby Blue? (exclude the year)\", answer_1=answer_1)\nanswer_3: int = qa_model(\"From the beginning of awards till {answer_2}, how many times did Baby Blue win the Grammy?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What was the year of the 62nd Grammy Awards?\", answer_3=str(int(answer_3)+1)) # Add one to the count since we exclude the year\nanswer_5: int = qa_model(\"Did Baby Blue win any Grammies at the 62nd Grammy Awards?\", answer_4=answer_4, yes=\"Yes\") if answer_3 < int(answer_4[2:]) else None\nif answer_5 is not None:\n    answer_6: int = qa_model(\"How many Grammys has Baby Blue won in total after the 62nd Grammy Awards?\", answer_3=str(int(answer_3)+int(answer_5)), answer_4=answer_4)\nelse:\n    answer_6: int = qa_model(\"How many Grammys has Baby Blue won in total after the 62nd Grammy Awards?\", answer_3=str(int(answer_3)))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "765b506f-a77a-406e-88ad-05a08b549b02",
+    "question": "what is the symbol of the constellation that includes altair?",
+    "dsl": "answer_1: str = qa_model(\"Name a constellation containing Altair.\")\nanswer_2: str = qa_model(\"What is the symbol for '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "82f96187-432e-407d-a793-79cbc5aa713c",
+    "question": "how many jump shots did darius miles score with in the game on 2000-11-08?",
+    "dsl": "answer_1: str = qa_model(\"Who is Darius Miles?\")\nanswer_2: str = qa_model(\"On what date was the game played in November 2000?\", year=\"2000\", month=\"November\")\nanswer_3: str = qa_model(\"What type of shot did Darius Miles score during the game on {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points were scored by Darius Miles on jump shots during the game on {answer_2}?\", answer_2=answer_2, answer_3=answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "847ecdc7-6623-4186-b77e-7fc9a287ec22",
+    "question": "on what date did the remake of the wizard of gore first hit theaters?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie 'The Wizard of Gore' remake?\")\nanswer_2: str = qa_model(\"On what year was the remake of '{answer_1}' released?\")\nanswer_3: str = qa_model(\"What is the first day of release for movies in '{answer_2}'?\")\nanswer_4: str = qa_model(\"What month has '{answer_3}' days?\")\nanswer_5: str = qa_model(\"What is the day after '{answer_4}'th day of the month in '{answer_2}'?\")\nanswer_6: str = qa_model(\"What is the year for '{answer_5}'?\")\nanswer_7: str = qa_model(\"Combine all dates to get the full date: '{answer_2}-{answer_4}-{answer_5}', what is the resultant date?\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37",
+    "question": "can you tell me which country the artist who won the best new artist in 54th grammy (2011) was born?",
+    "dsl": "answer_1: str = qa_model(\"Who won the Best New Artist award at the 54th Grammy Awards in 2011?\")\nanswer_2: str = qa_model(\"In which country was {answer_1} born?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "556c5117-6344-4588-b95f-a92f641617ad",
+    "question": "what is the total screentime of emma watson in the 9 original harry potter movies?",
+    "dsl": "answer_1: str = qa_model(\"Who played Hermione Granger in the Harry Potter series?\")\nanswer_2: str = qa_model(\"List all the titles of the nine original Harry Potter films.\", return_type=\"list\")\nanswer_3: list[str] = answer_2\n\ntotal_screentime = 0\nfor movie in answer_3:\n    answer_4: str = qa_model(\"Who directed '{movie}'?\", movie=movie)\n    answer_5: str = qa_model(\"Find the runtime of '{movie}'.\", movie=movie)\n    answer_6: float = float(answer_5.replace(' hours', '').replace(' minutes', ''))\n    answer_7: str = qa_model(\"How much screen time did Emma Watson have in '{movie}'?\", movie=movie)\n    answer_8: float = float(answer_7.replace(' hours', '').replace(' minutes', ''))\n    total_screentime += answer_8 / answer_6\n\nanswer_9: float = total_screentime\nprint(f\"The total screentime of Emma Watson in the 9 original Harry Potter movies is approximately {answer_9}\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c333a50d-cb70-4680-b52f-c8a0666221ee",
+    "question": "can you tell me the year yellowhammer was designated as the state bird of florida?",
+    "dsl": "answer_1: str = qa_model(\"What is the state bird of Florida?\")\nanswer_2: str = \"Yellowhammer\" if answer_1 == \"American Yellowhammer\" else \"The American Yellowhammer\"\nanswer_3: str = qa_model(\"When was the {answer_2} designated as the state bird of Florida?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6fbabf39-5b5a-45f1-bdb9-f5d113ebd3ae",
+    "question": "in 2022, which team came out on top in terms of total wins, phoenix suns or san antonio spurs?",
+    "dsl": "answer_1: str = qa_model(\"Which year is it currently (as of 2022)?\")\nanswer_2: str = qa_model(\"Find the NBA team named 'Phoenix Suns'.\", {})\nanswer_3: str = qa_model(\"Find the NBA team named 'San Antonio Spurs'.\", {})\nanswer_4: str = qa_model(\"Get the win records for both teams ({answer_2}, {answer_3}) during {answer_1}.\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"Compare the win records between {answer_2} and {answer_3} to find the winner.\", answer_2=answer_2, answer_3=answer_3)\nanswer_6: str = qa_model(\"Return the name of the winning team from {answer_5}\", answer_5=answer_5)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "725b1236-3426-43f8-9fa0-c162e4eae35b",
+    "question": "how much did toyota invest in tesla stock in may 2010?",
+    "dsl": "answer_1: str = qa_model(\"Did Toyota invest in Tesla stock at any point?\")\nif answer_1 == \"Yes\":\n    answer_2: str = qa_model(\"When did Toyota start investing in Tesla stock?\")\n    answer_3: int = qa_model(\"What month did Toyota begin investing in Tesla stock according to {answer_2}?\", answer_2=answer_2)\n    if answer_3 == 5:\n        answer_4: float = qa_model(\"How much did Toyota invest in Tesla stock in May {answer_3}?\", answer_3=str(answer_3))\nelse:\n    answer_4 = None",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "da801ccb-1aa8-4499-a410-cc7596f0669f",
+    "question": "which movie had the larger budget, jurassic park or star wars: episode iv - a new hope?",
+    "dsl": "answer_1: str = qa_model(\"Which year was Star Wars: Episode IV - A New Hope released?\")\nanswer_2: str = qa_model(\"Which year was Jurassic Park released?\",)\nanswer_3: str = qa_model(\"Get the budget of Star Wars: Episode IV - A New Hope in {answer_1}\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Get the budget of Jurassic Park in {answer_2}\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Compare the budgets of '{answer_3}' and '{answer_4}', return the one with the higher value.\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "1c559535-021d-4424-a1e8-fce00e4beae5",
+    "question": "is alvin and the squirrels the original title of that cinema?",
+    "dsl": "answer_1: str = qa_model(\"What is the original title of Alvin and the Chipmunks?\")\nanswer_2: str = qa_model(\"Is '{answer_1}' the original title of the given cinema?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6592cf9e-13cb-4be4-9548-1f3be30764ec",
+    "question": "what album did outkast release in 2000, which included the songs \"ms. jackson\" and \"so fresh, so clean\"?",
+    "dsl": "answer_1: str = qa_model(\"Which year was the album by OutKast released that includes the song 'Ms. Jackson'?\")\nanswer_2: str = qa_model(\"Which year was the album by OutKast released that includes the song 'So Fresh, So Clean'?\", additional_constraints={\"year\": answer_1})\nanswer_3: str = qa_model(\"What is the name of the album by OutKast released in {answer_2}?\", answer_2=str(int(answer_1)) + \"-06\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "80edf63b-3e26-480b-8acd-14dd05e1e30a",
+    "question": "who is the oldest member of nickelback?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the rock band Nickelback?\")\nanswer_2: str = qa_model(\"List members of {answer_1}\", answer_1=answer_1)\nanswer_3: list = eval(answer_2) # Assuming the response is a comma-separated string\nanswer_4: str = sorted(answer_3)[-1] # Get the last element (oldest member)\nanswer_5: str = qa_model(\"Who is {answer_4} in Nickelback?\", answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "7d02db15-45be-4168-99da-a5e0a48fbd9e",
+    "question": "what is the top artist in the most popular music genre in 2015?",
+    "dsl": "answer_1: str = qa_model(\"What was the most popular music genre in 2015?\")\nanswer_2: str = qa_model(\"Who was the top artist in '{answer_1}' in 2015?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "59241775-8bcd-436b-9c99-04ced1031345",
+    "question": "how many seasons in his career did tony romo play and start in every game?",
+    "dsl": "answer_1: str = qa_model(\"Who is Tony Romo?\")\nanswer_2: str = qa_model(\"How long has Tony Romo been playing football professionally?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"For each season in {answer_2}, did Tony Romo start every game he played?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6883ee02-a25b-4c7e-9d95-a38b3c60ab4f",
+    "question": "for polar, what was the original language used?",
+    "dsl": "answer_1: str = qa_model(\"Who created the Polar programming language?\")\nanswer_2: str = qa_model(\"In which language was Polar originally developed?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8b99c68d-1422-4a25-aed6-da67e3010a39",
+    "question": "what color was mr. incredibles suit at the beginning of the first incredibles movie?",
+    "dsl": "answer_1: str = qa_model(\"Identify Mr. Incredible in the first Incredibles movie.\")\nanswer_2: str = qa_model(\"Describe Mr. Incredible's appearance at the start of the first Incredibles movie.\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What color is Mr. Incredible's suit in '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8b8e04d5-a26a-4d6d-9b2d-080473391fd7",
+    "question": "when was prince, brother of michael jackson, born?",
+    "dsl": "answer_1: str = qa_model(\"Who is Prince, brother of Michael Jackson?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "152ac37f-9b4b-4fe9-8df0-1a2bf51a22d2",
+    "question": "who was the lead actor in stranger things in 2024?",
+    "dsl": "answer_1: str = qa_model(\"What is the TV show named Stranger Things?\")\nanswer_2: str = qa_model(\"In what year was season 4 of '{answer_1}' released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the lead actor in season 4 of '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8a1e02c0-4f7e-415d-afc3-63771ca1a9bd",
+    "question": "why does tom hanks play so many parts in polar express?",
+    "dsl": "answer_1: str = qa_model(\"In what movie does Tom Hanks play multiple roles?\")\nanswer_2: str = qa_model(\"What is the name of the character Tom Hanks plays most frequently in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Why does Tom Hanks play this specific role multiple times in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "f8fc2c1a-4bcb-48be-857c-1b0dcf07034e",
+    "question": "what is the other language between heaven and hell came out in originally?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the work that describes the concept of a language spoken by angels and demons?\")\nanswer_2: str = qa_model(\"In which language was '{answer_1}' originally written?', answer_1=answer_1\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6bc7a0ef-f5be-4dc0-bbd1-1bf39c5c2584",
+    "question": "why is the movie review rating for \"inception\" 60%?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the movie 'Inception'?\")\nanswer_2: str = qa_model(\"What is the review rating of '{answer_1}'?\", answer_1=answer_1)\nanswer_3: float = eval(f\"float({answer_2})\")\nif answer_3 < 60:\n    raise ValueError(\"The provided rating is not 60%.\")\nelse:\n    pass\nanswer_4: str = f\"{answer_3}%\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "67a1ef25-0e22-4224-a90e-f9fc9374a479",
+    "question": "at the time gary oldman won their first best actor oscar, which movie was honored with the best picture award?",
+    "dsl": "answer_1: str = qa_model(\"When did Gary Oldman win his first Best Actor Oscar?\")\nanswer_2: datetime = parse_datetime(qa_model(\"The format of the date in the response to {answer_1}\", answer_1=answer_1))\nanswer_3: str = qa_model(\"What year is {answer_2.year}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which movie won the Best Picture Award in '{answer_3}'?\", answer_3=answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "470ed1c7-8a71-4c0c-9be8-bb1fe82ce59f",
+    "question": "what is the elevation of the capital of ohio?",
+    "dsl": "answer_1: str = qa_model(\"What is the capital of Ohio?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "2118bc07-be93-4f0c-a5b7-f6556b4c99bc",
+    "question": "at what year did roddy rich sing \"don't stop believing\"?",
+    "dsl": "answer_1: str = qa_model(\"Who sang the song 'Don't Stop Believin''?\")\nanswer_2: str = qa_model(\"In which year was the original version of 'Don't Stop Believin'' recorded by {answer_1}?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "05b6bfd4-e39f-456a-a299-30f677ea6441",
+    "question": "in 2022, which basketball team had more overall wins, new york knicks or dallas mavericks?",
+    "dsl": "answer_1: str = qa_model(\"Which NBA teams are New York Knicks and Dallas Mavericks?\")\nanswer_2: str = qa_model(\"Get the year 2022.\", year=\"2022\")\nanswer_3: str = qa_model(\"For each team in {answer_1}, get their total wins in {year}\", year=answer_2, answer_1=answer_1)\nanswer_4: str = qa_model(\"Compare the values obtained in {answer_3}. Which team has more overall wins?\", answer_3=answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "31349920-bbc4-423d-a166-0af294c61490",
+    "question": "who has won more nba titles as a player and coach, steve kerr or phil jackson?",
+    "dsl": "answer_1: str = qa_model(\"List the NBA teams coached by Steve Kerr.\")\nanswers_kerr: list[str] = eval(answer_1)\nanswer_2: str = qa_model(\"List the NBA championships won by each team in {answers_kerr}.\", answers_kerr=answers_kerr)\nanswer_3: str = qa_model(\"Add up the total number of championships won by Steve Kerr as a coach.\", answer_2=answer_2)\n\nanswer_1: str = qa_model(\"List the NBA teams coached by Phil Jackson.\")\nanswers_jackson: list[str] = eval(answer_1)\nanswer_2: str = qa_model(\"List the NBA championships won by each team in {answers_jackson}.\", answers_jackson=answers_jackson)\nanswer_4: str = qa_model(\"Add up the total number of championships won by Phil Jackson as a coach.\", answer_2=answer_2)\n\nanswer_5: str = qa_model(\"As a player, how many NBA championships did Steve Kerr win?\", answer_3=answer_3)\nanswer_6: str = qa_model(\"As a player, how many NBA championships did Phil Jackson win?\", answer_4=answer_4)\n\nanswer_7: str = qa_model(\"Compare the sum of championships won by both men as coaches with their individual totals as players.\", answer_5=answer_5, answer_6=answer_6)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e2a1bb5b-c274-4c7a-8fbf-734bbe86d3c6",
+    "question": "what's the trading volume does agrify corporation's stock have on the day it distributed dividends the last time?",
+    "dsl": "answer_1: str = qa_model(\"On which date did Agrify Corporation distribute its last dividend?\")\nanswer_2: str = qa_model(\"What is the symbol for Agrify Corporation's stock?\")\nanswer_3: str = qa_model(\"Find the trading volume for '{answer_2}' on '{answer_1}'.\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c4f62d39-f289-4ab5-9ca7-92e3606f76da",
+    "question": "what is the price of microsoft when they ipo?",
+    "dsl": "answer_1: str = qa_model(\"When did Microsoft IPO?\")\nanswer_2: str = qa_model(\"What is the stock price at the time of IPO for Microsoft?\", stock_exchange=\"NASDAQ\", ticker=\"MSFT\", date=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "5532c0f7-add9-40d9-a178-407a5e317bb3",
+    "question": "when did tom cruise win their first academy award?",
+    "dsl": "answer_1: str = qa_model(\"Has Tom Cruise ever won an Academy Award?\")\nif answer_1 == \"False\":\n    answer_2: str = qa_model(\"When did Tom Cruise make his acting debut?\")\nelse:\n    answer_2: str = qa_model(\"When was the earliest Academy Award won by Tom Cruise?\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c94b089a-3007-4843-b113-89bfc27160cd",
+    "question": "how many artist are in the \"we are the world\" song?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the song 'We Are The World'?\")\nanswer_2: str = qa_model(\"Who performed the song '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many artists were part of the performance '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "9db3fe70-c7e9-4f0d-bba7-647bb246df99",
+    "question": "at what age was michelle trachtenberg in her film debut?",
+    "dsl": "answer_1: str = qa_model(\"In which film did Michelle Trachtenberg make her acting debut?\")\nanswer_2: str = qa_model(\"At what age was Michelle Trachtenberg when she made her film debut in '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "da48e9e3-f71b-498d-af6b-d0d53dd6930a",
+    "question": "during 2015, which movie was awarded the oscar for its visual effects?",
+    "dsl": "answer_1: str = qa_model(\"Which movie won an Oscar for Visual Effects in 2015?\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "294bc587-4511-4770-a666-dcee5065df46",
+    "question": "during the time of 2023-01, how many of their games as home team did denver nuggets lose?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of the NBA team known as Denver Nuggets?\")\nanswer_2: str = qa_model(\"What year does the given date '2023-01' correspond to?\", year='2023')\nanswer_3: str = qa_model(\"Get the list of all games played by {answer_1} as home team during {answer_2}\", answer_1=answer_1, year=answer_2)\nanswer_4: str = qa_model(\"For each game in {answer_3}, determine if they lost.\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Count the number of instances where the response is True in {answer_4}\", answer_4=answer_4)\nanswer_6: str = qa_model(\"Return the result {answer_5}\", answer_5=str(len(answer_5)))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "528ad580-4462-45f6-a152-d783d80069eb",
+    "question": "for the fall of saigon, can you tell me who was the main director?",
+    "dsl": "answer_1: str = qa_model(\"What event is referred to as the Fall of Saigon?\")\nanswer_2: str = qa_model(\"In what war did the Fall of Saigon occur?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who commanded the North Vietnamese forces during the Vietnam War?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Who led the South Vietnamese forces during the Vietnam War?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Who directed the final offensive operation leading to the Fall of Saigon?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "ddcb4224-dc1e-4d5c-bc00-d6b91c56b189",
+    "question": "how many jump shots did antonio davis score with in the game on 2000-11-04?",
+    "dsl": "answer_1: str = qa_model(\"Who is Antonio Davis?\")\nanswer_2: str = qa_model(\"On what date did Antonio Davis play a basketball game in the year 2000?\", format=\"%Y-%m-%d\")\nanswer_3: str = qa_model(\"What type of shot did Antonio Davis primarily attempt during the game on {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points were scored by Antonio Davis on jump shots during the game on {answer_2}?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "21da19e6-56a8-439a-92ec-09d3af005ac6",
+    "question": "when did drake release his first album?",
+    "dsl": "answer_1: str = qa_model(\"What is the name of Drake's debut album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "1b4e6ba6-f847-432b-a109-83b191589bc4",
+    "question": "who was head coach of the colts in peyton manning's rookie year?",
+    "dsl": "answer_1: str = qa_model(\"When was Peyton Manning drafted by the Colts?\")\nanswer_2: str = qa_model(\"What team was Peyton Manning drafted to in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who was the head coach of the {answer_2} during Peyton Manning's rookie season?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "fb88f9d9-068b-4c7f-b9fb-8aa45910059c",
+    "question": "on which date did the new york yankees win the 2020 super bowl?",
+    "dsl": "Here's how you can approach this question:\n\n```python\nanswer_1: str = qa_model(\"Which sports event is referred to as the Super Bowl?\")\nanswer_2: str = qa_model(\"Who won the Super Bowl in 2020?\")\nanswer_3: str = qa_model(\"Which team is referred to as the New York Yankees in baseball?\")\nanswer_4: str = qa_model(\"In what year did the {answer_3} not participate in the Super Bowl?\".format(answer_3=answer_3))\n```",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "aaaab7df-4fa8-48fb-a665-92e69517402d",
+    "question": "what was average gross for the first three pixar movies in the us and canada?",
+    "dsl": "answer_1: str = qa_model(\"List the first three Pixar movies.\")\nanswers_2, answers_3, answers_4 = [qa_model(\"What is the year of release for '{movie}'?\", movie=movie) for movie in answers_1.split(\", \")]\n\nyears = sorted([int(y) for y in answers_2])\nmovies = answers_1.split(\", \")\n\ngrosses = []\nfor movie in movies[:3]:\n    answer_5: str = qa_model(\"What is the box office gross of '{movie}' in US and Canada?\".format(movie=movie))\n    grosses.append(float(answer_5))\n\navg_gross = sum(grosses)/len(grosses)\nanswer_6: float = avg_gross\n\nanswer_7: str = qa_model(\"The average gross for the first three Pixar movies is ${:.2f}. What is this value?\".format(answer_6), answer_6=str(answer_6))",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3f2e079f-7e7e-42f5-afdd-769827463a34",
+    "question": "what time did the noto earthquake in japan happened in january of 2022",
+    "dsl": "answer_1: str = qa_model(\"When was the Noto Earthquake in Japan?\")\nanswer_2: str = qa_model(\"Is the year '{answer_1}' part of January?\", answer_1=answer_1)\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"At what time did the Noto Earthquake occur in January of {answer_1}?\", answer_1=answer_1)\nelse:\n    answer_3: str = \"No such event occurred.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "4bc68379-b1eb-46b1-8504-1d5aa799871c",
+    "question": "what dance movie were jessica alba and nicki minaj in together?",
+    "dsl": "answer_1: str = qa_model(\"Who is Jessica Alba?\")\nanswer_2: str = qa_model(\"Who is Nicki Minaj?\")\nanswer_3: str = qa_model(\"Find a dance movie featuring both {answer_1} and {answer_2}\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "90b1defb-9141-464e-a2fc-0c697129a0bf",
+    "question": "when was stevie wonder the keyboardist for the band the rolling stones?",
+    "dsl": "answer_1: str = qa_model(\"Was Stevie Wonder ever a member of The Rolling Stones?\")\nif answer_1 == \"Yes\":\n    pass\nelse:\n    answer_2: str = qa_model(\"When did Stevie Wonder join The Rolling Stones?\")\n    raise ValueError(f\"No record found that Stevie Wonder was a keyboardist for The Rolling Stones.\") if answer_2 is None else None",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e1685144-072d-498c-a0bf-d2ca9ad939fa",
+    "question": "what is the first song on drake's second album?",
+    "dsl": "answer_1: str = qa_model(\"What is the second album by Drake?\")\nanswer_2: str = qa_model(\"What is the name of the first track on '{answer_1}'?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8617a58c-73c6-4751-9a6e-4b6333b75afe",
+    "question": "how many actors did it take to star in both heavy metal: louder than life and metallica: cunning stunts?",
+    "dsl": "answer_1: str = qa_model(\"What are the two movies named 'Heavy Metal: Louder Than Life' and 'Metallica: Cunning Stunts'?\")\nanswer_2: list[str] = qa_model(\"Who starred in '{answer_1[0]}'?\", answer_1=answer_1[0])\nanswer_3: list[str] = qa_model(\"Who starred in '{answer_1[1]}'?\", answer_1=answer_1[1])\nanswer_4: set[str] = set(answer_2) & set(answer_3)\nanswer_5: int = len(list(answer_4))\n\nFinal answer: answer_5",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "9f6ac80b-541d-433a-a296-8cd76227a4f9",
+    "question": "why is amsterdam generally considered the smallest city of the netherlands?",
+    "dsl": "answer_1: str = qa_model(\"What is Amsterdam known as within the Netherlands?\")\nanswer_2: str = qa_model(\"Why is {answer_1} considered small compared to other cities in the Netherlands?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8b5b18ec-269d-4be9-8fcb-6eebacd3ddd2",
+    "question": "what school did the 2016 heisman trophy winner play for?",
+    "dsl": "answer_1: str = qa_model(\"Who won the Heisman Trophy in 2016?\")\nanswer_2: str = qa_model(\"For which college team did {answer_1} play football?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6ffd040c-b9d2-4e64-b8d6-4bd2bea20af4",
+    "question": "how many actors had roles in both life stinks and city slickers?",
+    "dsl": "answer_1: str = qa_model(\"List all actors in the movie Life Stinks.\")\nanswers_life_stinks: list[str] = eval(answer_1)\n\nanswer_2: str = qa_model(\"List all actors in the movie City Slickers.\")\nanswers_city_slickers: list[str] = eval(answer_2)\n\ncommon_actors: set[str] = set()\nfor actor in answers_life_stinks:\n    if actor in answers_city_slickers:\n        common_actors.add(actor)\n\nanswer_3: int = len(common_actors)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "41dea43b-d187-4844-b33a-a46e3879dd96",
+    "question": "how many locations were filmed in the bourne movie released in 2004?",
+    "dsl": "answer_1: str = qa_model(\"What is the Bourne movie released in 2004 called?\")\nanswer_2: str = qa_model(\"Where was '{answer_1}' primarily filmed?\")\nanswer_3: list[str] = qa_model(\"List all additional locations where '{answer_1}' was also filmed.\", answer_1=answer_1)\nanswer_4: int = len(answer_3) + 1\nanswer_5: str = f\"How many locations were there in total for the filming of '{answer_1}', including primary location and {answer_4 - 1} more?\"\nreturn answer_5",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "4965a083-a358-4ce5-8a0a-7d4b6a59b4f8",
+    "question": "when did elon musk step down from ceo of tesla?",
+    "dsl": "answer_1: str = qa_model(\"Who is the CEO of Tesla?\")\nanswer_2: str = qa_model(\"When did Elon Musk become the CEO of Tesla?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did Elon Musk step down from his role as CEO of Tesla?\", after=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "249f3e3f-b42c-45c4-bd59-cb82da716a18",
+    "question": "was the song winter wonderland released prior to 2018?",
+    "dsl": "answer_1: str = qa_model(\"When was the song 'Winter Wonderland' released?\")\nanswer_2: bool = qa_model(\"Is {answer_1} before 2018?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "6a3a0484-ffd2-4b57-8e1b-32b84962ee2f",
+    "question": "can you tell me if this is the original title, the fast and the fierce?",
+    "dsl": "answer_1: str = qa_model(\"Is 'The Fast and The Furious' an original title?\")\nanswer_2: str = qa_model(\"What is the original title of the movie if not '{answer_1}'?\", answer_1=\"The Fast and The Furious\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "8895f09f-1ccf-49fe-9ab0-dbeabc3a2d54",
+    "question": "what country is prince harry's wife from?",
+    "dsl": "answer_1: str = qa_model(\"Who is Prince Harry married to?\")\nanswer_2: str = qa_model(\"What nationality is {answer_1}?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "acdc0d6c-a361-4c4e-af11-86c86a6956b0",
+    "question": "how many jump shots did vlade divac score with in the game on 2000-11-06?",
+    "dsl": "answer_1: str = qa_model(\"On what date was the game played in the year 2000-11-06?\")\nanswer_2: str = qa_model(\"Who scored the jump shots in the game '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the player '{answer_2}'?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Search for games played by '{answer_3}' on date '{answer_1}', find the total number of jump shots he scored.\", answer_1=answer_1, answer_3=answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "1638f232-833c-4a56-b6c8-81985760e973",
+    "question": "which movie won the academy award for best picture in 2018, categorized under the fantasy genre?",
+    "dsl": "answer_1: str = qa_model(\"What was the Academy Award for Best Picture in 2018?\")\nanswer_2: str = qa_model(\"Under what genre is '{answer_1}' classified?\", answer_1=answer_1)\nif answer_2 == \"fantasy\":\n    answer_3: str = qa_model(\"Confirmation: The movie '{answer_1}' won the Academy Award for Best Picture in 2018 and it belongs to the fantasy genre.\")",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "53e50e7b-7ba0-4227-9467-ff14e401c8fb",
+    "question": "how long chad smith play drums for the band queen?",
+    "dsl": "answer_1: str = qa_model(\"Is Chad Smith a member of the band Queen?\")\nif answer_1 == \"No\":\n    return \"\"\nelse:\n    answer_2: str = qa_model(\"For how long has Chad Smith been playing drums with the band Queen?\")\n    if answer_2 != None:\n        return answer_2\n    else:\n        return \"\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "655d2141-1090-4aab-8180-39c2aea5a724",
+    "question": "how many successful bands was chris cornell in?",
+    "dsl": "answer_1: str = qa_model(\"Who is Chris Cornell?\")\nanswer_2: str = qa_model(\"What bands has {answer_1} been part of?\", answer_1=answer_1)\nanswer_3: list = [band for band in answer_2 if qa_model(f\"Is '{band}' considered a successful band?\")]\nanswer_4: int = len(answer_3)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d",
+    "question": "can you tell me the name of the artist who won the award for song of the year in 49th grammy (2006)?",
+    "dsl": "answer_1: str = qa_model(\"In what year was the 49th Grammy Awards held?\")\nanswer_2: str = qa_model(\"What category is 'Song of the Year' in the Grammy Awards?\", category=\"category\")\nanswer_3: str = qa_model(\"Who won the '{answer_2}' at the '{answer_1}' Grammy Awards?', category=answer_2, year=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "f61f65c6-3fc6-484c-b77c-087f4fa4a148",
+    "question": "how many free throw points did damian jones score in the game on 2022-10-03?",
+    "dsl": "answer_1: str = qa_model(\"On what date was the game played that we want to know Damian Jones' free throw points?\", \"2022-10-03\")\nanswer_2: str = qa_model(\"Who scored the free throws in this specific game?\", answer_1)\nanswer_3: str = qa_model(\"How many free throws did {answer_2} make during the game?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is one point in basketball called?\", \"\") # Assuming you already know the value of a free throw\nanswer_5: str = qa_model(\"How many {answer_4} were made by {answer_2} in the game?\", answer_4=answer_4, answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "cca073d8-5e32-4594-ab27-453612701000",
+    "question": "who sang the chorus in the song \"no church in the wild\"?",
+    "dsl": "answer_1: str = qa_model(\"Which song is 'No Church in the Wild'?\")\nanswer_2: str = qa_model(\"Who sings the verse in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who sings the chorus in '{answer_2}'?\", answer_2=answer_2)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "e1c2208c-e2f0-42b4-8d29-685c32cde2c8",
+    "question": "how many years older is khloé kardashian compared to her youngest sister?",
+    "dsl": "answer_1: str = qa_model(\"Who is Khloé Kardashian among the Kardashian sisters?\")\nanswer_2: str = qa_model(\"Who is the youngest Kardashian sister?\")\nanswer_3: str = qa_model(\"When was Khloé Kardashian born?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"When was {answer_2} born?\", answer_2=answer_2)\nanswer_5: int = qa_model(\"What is the difference between {answer_3} and {answer_4} (in years)?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "ff48957c-4a01-4d6d-a454-403af4ba4093",
+    "question": "when did miley cyrus win grammy best new artist award?",
+    "dsl": "answer_1: str = qa_model(\"Who won the Grammy Best New Artist Award in Miley Cyrus' case?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} occur?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "aa127476-2ba7-4109-9a32-a07c3822d529",
+    "question": "what year did ant-man and the wasp win the most academy awards in a single year?",
+    "dsl": "answer_1: str = qa_model(\"In which year was Ant-Man and The Wasp released?\")\nanswer_2: str = qa_model(\"Did Ant-Man and The Wasp win any Academy Awards in {answer_1}?\", answer_1=answer_1)\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"How many Academy Awards were won by Ant-Man and The Wasp in {answer_1}?\", answer_1=answer_1)\nelse:\n    answer_3: NoneType = None\nanswer_4: str = qa_model(\"For which years were there more Academy Award wins by Ant-Man and The Wasp than in {answer_1}?\", answer_1=answer_1 if answer_3 else \"\")\nanswer_5: list[str] = [x for x in answer_4.split(\",\")]\nanswer_6: str = max(answer_5)\nanswer_7: str = qa_model(\"In which year did Ant-Man and The Wasp win the most Academy Awards?\", answer_1=answer_6)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "c44cd2d7-fbcb-41a2-9e70-d9ea18bb2823",
+    "question": "how many receiving touchdowns does kawhi leonard have?",
+    "dsl": "answer_1: str = qa_model(\"Is Kawhi Leonard a football player?\")\nif answer_1 == \"Yes\":\n    return \"Error: Kawhi Leonard is not a football player.\"\nelse:\n    answer_2: str = qa_model(\"What sport does Kawhi Leonard play?\")\n    if answer_2 != \"Basketball\":\n        return \"Error: Incorrect sport specified for Kawhi Leonard.\"\n    else:\n        answer_3: str = qa_model(\"What position does Kawhi Leonard play in basketball?\")\n        if answer_3 != \"Forward\" and answer_3 != \"Guard\":\n            return \"Error: Incorrect position specified for Kawhi Leonard.\"\n        else:\n            answer_4: str = qa_model(\"When was Kawhi Leonard drafted to the NBA?\")\n            year: int = int(qa_model(\"What is the year '{answer_4}'?\", answer_4=answer_4))\n            answer_5: str = qa_model(\"List all teams Kawhi Leonard has played for since being drafted.\", year=year)\n            team_list: list[str] = eval(answer_5)\n            for team in team_list:\n                season_stats: dict = get_nba_season_stats(team, year+1, year+4)\n                if \"receiving_touchdowns\" in season_stats:\n                    return f\"{season_stats['receiving_touchdowns']}\"\n                else:\n                    year += 1\n                    continue\n            return \"Kawhi Leonard never had any receiving touchdowns during his career.\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "d7bcbd24-a0fb-4139-8028-66125de6634d",
+    "question": "which track runner ran a faster 100m, bolt or lewis?",
+    "dsl": "answer_1: str = qa_model(\"Who is Usain Bolt?\")\nanswer_2: str = qa_model(\"Who is Yohan Blake?\")\nanswer_3: str = qa_model(\"On what event do they both specialize primarily?\", event='100m')\nanswer_4: str = qa_model(\"What were their personal best times for the 100m?\", athlete=answer_1)\nanswer_5: list = [time.split(' ') for time in answer_4.split(',')]\nanswer_6: float = max([float(t[0]) for t in answer_5], key=float)\nanswer_7: str = qa_model(\"Whose personal best time for the 100m is '{speed}'?\", speed=str(answer_6))\nanswer_8: str = qa_model(\"Is there another sprinter named {fastest_runner} who also competes at high levels?\", fastest_runner=answer_7)\nif answer_8 == \"yes\":\n    answer_9: str = qa_model(\"What are the personal best times for the 100m of {fastest_runner}?\", fastest_runner=answer_7)\n    answer_10: list = [time.split(' ') for time in answer_9.split(',')]\n    answer_11: float = min([float(t[0]) for t in answer_10], key=float)\n    if float(answer_11) < float(answer_6):\n        answer_7 = qa_model(\"It seems there might be another fast sprinter challenging {fastest_runner}. Can you confirm whether it's {second_fastest_runner}?\", second_fastest_runner=answer_8)\nelse:\n    pass\nanswer_12: bool = False\nif answer_7 != None:\n    answer_12 = float(qa_model(\"What are the personal best times for the 100m of {second_fastest_runner}?\", second_fastest_runner=answer_8)) > float(answer_6)\nanswer_13: str = qa_model(\"Did {fastest_runner} run a faster 100m than {second_fastest_runner}?\", fastest_runner=answer_7, second_fastest_runner=answer_8)\nif answer_12:\n    answer_14: str = \"Yes\"\nelse:\n    answer_14: str = \"No\"\nanswer_15: str = qa_model(\"So, who ran a faster 100m between Usain Bolt ({fastest_runner}) and Yohan Blake ({second_fastest_runner})?\", fastest_runner=answer_7, second_fastest_runner=answer_8)\nanswer_16: str = f\"The answer is {answer_14}\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
+  },
+  {
+    "id": "3a777c4a-61d7-4c95-bdec-021849a76791",
+    "question": "what language is the music never stopped originally in?",
+    "dsl": "answer_1: str = qa_model(\"What song is 'The Music Never Stopped'?\")\nanswer_2: str = qa_model(\"In which genre was the original version of '{answer_1}' composed?\", answer_1=answer_1)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
+    "success": true
   }
 ]

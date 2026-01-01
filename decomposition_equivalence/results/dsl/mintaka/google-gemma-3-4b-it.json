@@ -2358,5 +2358,45 @@
     "model": "google/gemma-3-4b-it",
     "model_slug": "google-gemma-3-4b-it",
     "success": true
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl": "answer_1: str = qa_model(\"Who is Brad Pitt?\")\nanswer_2: str = qa_model(\"Who is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"How tall is {answer_2}?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"How tall is {answer_1}?\", answer_1=answer_1)\nanswer_5: str = qa_model(\"Is {answer_3} greater than {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
+    "model": "google/gemma-3-4b-it",
+    "model_slug": "google-gemma-3-4b-it",
+    "success": true
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl": "answer_1: str = qa_model(\"When was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} earlier than 1998?\", answer_1=answer_1)",
+    "model": "google/gemma-3-4b-it",
+    "model_slug": "google-gemma-3-4b-it",
+    "success": true
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl": "answer_1: str = qa_model(\"When was the movie Pulp Fiction released?\")\nanswer_2: str = qa_model(\"Was {answer_1} earlier than 1992?\", answer_1=answer_1)",
+    "model": "google/gemma-3-4b-it",
+    "model_slug": "google-gemma-3-4b-it",
+    "success": true
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl": "answer_1: str = qa_model(\"When was *Kill Bill: Vol. 1* released?\")\nanswer_2: str = qa_model(\"Was {answer_1} released after 2004?\", answer_1=answer_1)",
+    "model": "google/gemma-3-4b-it",
+    "model_slug": "google-gemma-3-4b-it",
+    "success": true
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl": "answer_1: str = qa_model(\"When was the movie 'True Romance' released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1995?\", answer_1=answer_1)",
+    "model": "google/gemma-3-4b-it",
+    "model_slug": "google-gemma-3-4b-it",
+    "success": true
   }
 ]

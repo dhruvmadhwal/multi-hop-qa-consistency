@@ -417,6 +417,8 @@ class GemmaModel(BaseModel):
 
 
 class GeminiVertexModel(BaseModel):
+    """Native Vertex AI Gemini model using REST API with proper generationConfig."""
+
     def __init__(self, model_name: str = "google/gemini-2.5-flash", max_retries: int = 3):
         from google.auth import default
         from google.auth.transport.requests import Request
@@ -424,132 +426,185 @@ class GeminiVertexModel(BaseModel):
         self.model_name = model_name
         self._request = Request()
         self.max_retries = max(1, max_retries)
-        self.default_max_tokens = int(os.environ.get("VERTEX_MAX_TOKENS", "1024"))
-        location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-        project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-        if not project_id:
+        self.default_max_tokens = int(os.environ.get("VERTEX_MAX_TOKENS", "2048"))
+        self.location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "us-central1"))
+        self.project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
+        if not self.project_id:
             raise RuntimeError("Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT for GeminiVertexModel.")
         cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
         if cred_path:
             os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
         credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
         self.credentials = credentials
-        self.base_url = f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi"
-        self.client = None
-        self._refresh_client()
+        self._refresh_credentials()
 
-    def _refresh_client(self) -> None:
-        self.credentials.refresh(self._request)
-        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token)
-
-    def _ensure_client(self) -> None:
+    def _refresh_credentials(self) -> None:
+        """Refresh credentials if needed."""
         if not self.credentials.valid or self.credentials.expired:
-            self._refresh_client()
+            self.credentials.refresh(self._request)
 
-    def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
-        if "messages" in kwargs and kwargs["messages"]:
-            return kwargs["messages"]
+    def _get_model_id(self) -> str:
+        """Extract model ID from model_name (e.g., 'google/gemini-2.5-pro' -> 'gemini-2.5-pro')."""
+        if "/" in self.model_name:
+            return self.model_name.split("/", 1)[1]
+        return self.model_name
 
+    def _build_request_body(
+        self,
+        question: str,
+        kwargs: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Build native Vertex AI request body with proper generationConfig."""
         system_prompt = kwargs.get("system")
         user_content = kwargs.get("user") or question
 
-        messages: List[Dict[str, str]] = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": user_content})
-        return messages
+        # Build contents in Vertex format
+        contents = []
+        if "messages" in kwargs and kwargs["messages"]:
+            for msg in kwargs["messages"]:
+                role = msg.get("role", "user")
+                content = msg.get("content", "")
+                if role == "system":
+                    # System goes in systemInstruction, skip here
+                    continue
+                vertex_role = "model" if role == "assistant" else "user"
+                contents.append({"role": vertex_role, "parts": [{"text": content}]})
+        else:
+            contents.append({"role": "user", "parts": [{"text": user_content}]})
 
-    @staticmethod
-    def _extract_text(message: Any) -> str:
-        if not message:
+        # Get generation params
+        temperature = max(0.0, kwargs.get("temperature", 0.0))
+        max_tokens = (
+            kwargs.get("max_new_tokens")
+            or kwargs.get("max_tokens")
+            or self.default_max_tokens
+        )
+        top_p = kwargs.get("top_p", 0.95)
+        top_k = kwargs.get("top_k", 64)
+
+        body: Dict[str, Any] = {
+            "contents": contents,
+            "generationConfig": {
+                "temperature": temperature,
+                "topP": top_p,
+                "topK": top_k,
+                "maxOutputTokens": max_tokens,
+            },
+        }
+
+        # Add system instruction if present
+        if system_prompt:
+            body["systemInstruction"] = {"parts": [{"text": system_prompt}]}
+        elif "messages" in kwargs and kwargs["messages"]:
+            # Check for system message in messages list
+            for msg in kwargs["messages"]:
+                if msg.get("role") == "system":
+                    body["systemInstruction"] = {"parts": [{"text": msg.get("content", "")}]}
+                    break
+
+        # Add stop sequences if present
+        stop = kwargs.get("stop")
+        if stop:
+            if isinstance(stop, str):
+                body["generationConfig"]["stopSequences"] = [stop]
+            elif isinstance(stop, (list, tuple)):
+                body["generationConfig"]["stopSequences"] = list(stop)
+
+        return body
+
+    def _extract_text_from_response(self, response: Dict[str, Any]) -> str:
+        """Extract text from native Vertex AI response."""
+        candidates = response.get("candidates", [])
+        if not candidates:
             return ""
-        content = getattr(message, "content", "")
-        if isinstance(content, list):
-            parts: List[str] = []
-            for item in content:
-                if isinstance(item, dict):
-                    parts.append(item.get("text", "") or "")
-                else:
-                    text = getattr(item, "text", None)
-                    parts.append(text or str(item))
-            return "".join(parts).strip()
-        if isinstance(content, str):
-            return content.strip()
-        return str(content or "").strip()
+        content = candidates[0].get("content", {})
+        parts = content.get("parts", [])
+        if not parts:
+            return ""
+        return parts[0].get("text", "").strip()
+
+    def _extract_usage_from_response(self, response: Dict[str, Any]) -> Dict[str, int]:
+        """Extract token usage from response."""
+        usage = response.get("usageMetadata", {})
+        return {
+            "prompt_tokens": usage.get("promptTokenCount", 0),
+            "completion_tokens": usage.get("candidatesTokenCount", 0),
+            "total_tokens": usage.get("totalTokenCount", 0),
+        }
 
     def generate_answer(self, question: str, **kwargs) -> str:
         usage_meta = kwargs.get("usage_meta") or {}
         if "usage_meta" in kwargs:
             kwargs = dict(kwargs)
             kwargs.pop("usage_meta", None)
+
         last_error: Optional[Exception] = None
         text: str = ""
-        def _estimate_prompt_tokens(messages: List[Dict[str, str]]) -> int:
-            joined = " ".join(m.get("content", "") for m in messages if isinstance(m, dict))
-            return max(1, len(joined) // 4) if joined else 0
+
+        model_id = self._get_model_id()
+        url = (
+            f"https://{self.location}-aiplatform.googleapis.com/v1/"
+            f"projects/{self.project_id}/locations/{self.location}/"
+            f"publishers/google/models/{model_id}:generateContent"
+        )
+
+        body = self._build_request_body(question, kwargs)
+        gen_config = body.get("generationConfig", {})
+
         for attempt in range(1, self.max_retries + 1):
             try:
-                self._ensure_client()
-                temperature = max(0.0, kwargs.get("temperature", 0.0))
-                max_tokens = (
-                    kwargs.get("max_new_tokens")
-                    or kwargs.get("max_tokens")
-                    or self.default_max_tokens
-                )
-                messages = self._build_messages(question, kwargs)
+                self._refresh_credentials()
 
-                top_p = kwargs.get("top_p", 0.95)
-                top_k = kwargs.get("top_k", 64)
-                extra_body = {}
-                if top_k is not None:
-                    extra_body["top_k"] = top_k
-                
-                response = self.client.chat.completions.create(
-                    model=self.model_name,
-                    messages=messages,
-                    temperature=max(0.0, temperature),
-                    top_p=top_p,
-                    max_tokens=max_tokens,
-                    stop=kwargs.get("stop"),
-                    extra_body=extra_body if extra_body else None,
-                )
-                usage = getattr(response, "usage", None)
-                prompt_tokens = getattr(usage, "prompt_tokens", None) if usage else None
-                completion_tokens = getattr(usage, "completion_tokens", None) if usage else None
-                total_tokens = getattr(usage, "total_tokens", None) if usage else None
-                message = response.choices[0].message if response.choices else None
-                text = self._extract_text(message)
+                data = json.dumps(body).encode("utf-8")
+                req = urllib.request.Request(url, data=data, method="POST")
+                req.add_header("Authorization", f"Bearer {self.credentials.token}")
+                req.add_header("Content-Type", "application/json")
+
+                with urllib.request.urlopen(req, timeout=300) as resp:
+                    response = json.loads(resp.read().decode("utf-8"))
+
+                text = self._extract_text_from_response(response)
+                usage = self._extract_usage_from_response(response)
+
                 if text:
                     _log_usage(
                         model_name=self.model_name,
-                        prompt_tokens=prompt_tokens if prompt_tokens is not None else _estimate_prompt_tokens(messages),
-                        completion_tokens=completion_tokens if completion_tokens is not None else len(text) // 4,
-                        total_tokens=total_tokens,
+                        prompt_tokens=usage.get("prompt_tokens", 0),
+                        completion_tokens=usage.get("completion_tokens", 0),
+                        total_tokens=usage.get("total_tokens", 0),
                         meta={
                             "context": "generation",
-                            "backend": "vertex-gemini",
+                            "backend": "vertex-gemini-native",
                             "attempt": attempt,
                             "success": True,
-                            "temperature": temperature,
-                            "top_p": top_p,
-                            "top_k": top_k,
+                            "temperature": gen_config.get("temperature", 0.0),
+                            "top_p": gen_config.get("topP", 0.95),
+                            "top_k": gen_config.get("topK", 64),
+                            "max_output_tokens": gen_config.get("maxOutputTokens"),
                             **(usage_meta if isinstance(usage_meta, dict) else {}),
                         },
                     )
                     return text
+
                 print(f"⚠️  Gemini empty response (attempt {attempt}/{self.max_retries}). Retrying...")
+
+            except urllib.error.HTTPError as exc:
+                last_error = exc
+                error_body = exc.read().decode("utf-8") if exc.fp else ""
+                print(f"⚠️  Gemini HTTP error {exc.code} (attempt {attempt}/{self.max_retries}): {error_body[:200]}")
             except Exception as exc:
                 last_error = exc
                 print(f"⚠️  Gemini API error (attempt {attempt}/{self.max_retries}): {exc}")
-                self._refresh_client()
+
         if last_error:
             print(f"⚠️  Gemini exhausted retries: {last_error}")
+
         _log_usage(
             model_name=self.model_name,
-            prompt_tokens=_estimate_prompt_tokens([{"content": question}]),
-            completion_tokens=len(text) // 4 if text else 0,
+            prompt_tokens=0,
+            completion_tokens=0,
             total_tokens=None,
-            meta={"context": "generation", "backend": "vertex-gemini", "success": False},
+            meta={"context": "generation", "backend": "vertex-gemini-native", "success": False},
         )
         return text
 
@@ -976,132 +1031,8 @@ def get_model(model_choice: str, model_name: Optional[str] = None) -> BaseModel:
     raise ValueError(f"Unknown model_choice: {model_choice}")
 
 
-class VertexModel(BaseModel):
-    def __init__(self, model_name: str = "google/gemini-2.5-flash", max_retries: int = 3):
-        from google.auth import default
-        from google.auth.transport.requests import Request
-
-        self.model_name = model_name
-        self._request = Request()
-        self.max_retries = max(1, max_retries)
-        location = os.environ.get("VERTEX_LOCATION", os.environ.get("GOOGLE_CLOUD_REGION", "global"))
-        project_id = os.environ.get("VERTEX_PROJECT_ID", os.environ.get("GOOGLE_CLOUD_PROJECT", ""))
-        if not project_id:
-            raise RuntimeError("Set VERTEX_PROJECT_ID or GOOGLE_CLOUD_PROJECT for GeminiVertexModel.")
-        cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-        if cred_path:
-            os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = cred_path
-        credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
-        self.credentials = credentials
-        self.base_url = f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi"
-        self.client = None
-        self._refresh_client()
-
-    def _refresh_client(self) -> None:
-        self.credentials.refresh(self._request)
-        # Set a generous timeout for Vertex API calls (10 minutes)
-        timeout = httpx.Timeout(600.0, connect=60.0)
-        self.client = openai.OpenAI(base_url=self.base_url, api_key=self.credentials.token, timeout=timeout)
-
-    def _ensure_client(self) -> None:
-        if not self.credentials.valid or self.credentials.expired:
-            self._refresh_client()
-
-    def _build_messages(self, question: str, kwargs: Dict[str, Any]) -> List[Dict[str, str]]:
-        if "messages" in kwargs and kwargs["messages"]:
-            return kwargs["messages"]
-
-        system_prompt = kwargs.get("system")
-        user_content = kwargs.get("user") or question
-
-        messages: List[Dict[str, str]] = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": user_content})
-        return messages
-
-    @staticmethod
-    def _extract_text(message: Any) -> str:
-        if not message:
-            return ""
-        content = getattr(message, "content", "")
-        if isinstance(content, list):
-            parts: List[str] = []
-            for item in content:
-                if isinstance(item, dict):
-                    parts.append(item.get("text", "") or "")
-                else:
-                    text = getattr(item, "text", None)
-                    parts.append(text or str(item))
-            return "".join(parts).strip()
-        if isinstance(content, str):
-            return content.strip()
-        return str(content or "").strip()
-
-    def generate_answer(self, question: str, **kwargs) -> str:
-        """Generate answer using Gemini Vertex AI.
-        
-        Args:
-            question: The question/prompt text (can be user message only)
-            **kwargs: Optional parameters
-                - system: System prompt/instructions
-                - temperature: Sampling temperature (default: 0.0)
-                - top_p: Nucleus sampling parameter (default: 0.95)
-                - top_k: Top-k sampling parameter (default: 64)
-                - max_new_tokens: Maximum tokens to generate (default: 512)
-        """
-        last_error: Optional[Exception] = None
-        text: str = ""
-        usage_meta = kwargs.get("usage_meta") or {}
-        if "usage_meta" in kwargs:
-            kwargs = dict(kwargs)
-            kwargs.pop("usage_meta", None)
-        
-        # Extract parameters with defaults
-        temperature = kwargs.get("temperature", 0.0)
-        top_p = kwargs.get("top_p", 0.95)
-        top_k = kwargs.get("top_k", 64)
-        max_tokens = kwargs.get("max_new_tokens", kwargs.get("max_tokens", 1024))
-        
-        for attempt in range(1, self.max_retries + 1):
-            try:
-                self._ensure_client()
-                messages = self._build_messages(question, kwargs)
-
-                # Build extra_body with top_k
-                extra_body = {}
-                if top_k is not None:
-                    extra_body["top_k"] = top_k
-
-                response = self.client.chat.completions.create(
-                    model=self.model_name,
-                    messages=messages,
-                    temperature=max(0.0, temperature),
-                    top_p=top_p,
-                    max_tokens=max_tokens,
-                    stop=kwargs.get("stop"),
-                    extra_body=extra_body if extra_body else None,
-                )
-                message = response.choices[0].message if response.choices else None
-                text = self._extract_text(message)
-                if text:
-                    # Clean thinking tags if present
-                    import re
-                    text = re.sub(r'<think>.*?</think>\s*', '', text, flags=re.DOTALL)
-                    text = re.sub(r'<thinking>.*?</thinking>\s*', '', text, flags=re.DOTALL)
-                    text = re.sub(r'\n\s*\n', '\n', text)
-                    return text.strip()
-                print(f"⚠️  Gemini empty response (attempt {attempt}/{self.max_retries}). Retrying...")
-            except Exception as exc:
-                last_error = exc
-                print(f"⚠️  Gemini API error (attempt {attempt}/{self.max_retries}): {exc}")
-                self._refresh_client()
-        if last_error:
-            print(f"⚠️  Gemini exhausted retries: {last_error}")
-        return text
-
-
-# Backwards compatibility alias for modules that expect GeminiModel
+# Backwards compatibility aliases
+VertexModel = GeminiVertexModel
 GeminiModel = GeminiVertexModel
 
 # ---------------------------------------------------------------------
