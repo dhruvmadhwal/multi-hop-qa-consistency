@@ -1,6 +1,6 @@
 {
   "summary": {
-    "total": 300,
+    "total": 295,
     "coverage": 0.4467,
     "overall_accuracy": 0.7667,
     "accuracy_at_coverage": 0.7164,
@@ -749,21 +749,6 @@
       "id": "ec3092ab",
       "question": "How old is the quarterback of the Cleveland Browns?",
       "gold_answer": "33"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed because names do not match after ignoring case, leading/trailing spaces, and punctuation.",
-      "equivalent": 0,
-      "reasoning": "Normalization failed because names do not match after ignoring case, leading/trailing spaces, and punctuation.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Jan Koller' is a different person than the gold answer 'Samuel Eto'o'. Samuel Eto'o was the youngest player at the 1998 FIFA World Cup, while Jan Koller was not.",
-      "timestamp": "2025-12-07 09:25:34",
-      "baseline": "pairwise_incremental",
-      "id": "7a8027b0",
-      "question": "Who was the youngest player at the FIFA World Cup in the year 1998?",
-      "gold_answer": "Samuel Eto'o"
     },
     {
       "accepted": false,
@@ -2226,21 +2211,6 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction found; calculated ages do not match; answer_a says 53 while answer_b claims 40.",
-      "equivalent": 0,
-      "reasoning": "Contradiction found; calculated ages do not match; answer_a says 53 while answer_b claims 40.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The predicted age (53) is numerically different from the gold age (40). The difference (13 years) is well outside the allowed numeric tolerance for ages.",
-      "timestamp": "2025-12-07 09:43:55",
-      "baseline": "pairwise_incremental",
-      "id": "c6452b3f",
-      "question": "How old was John Lennon when he died?",
-      "gold_answer": "40"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
       "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different year values despite matching month/day; also, presence of semicolons indicates possible alternatives, so comparing against first option from answer_b yields same result.",
       "equivalent": 0,
       "reasoning": "Normalization failed due to different year values despite matching month/day; also, presence of semicolons indicates possible alternatives, so comparing against first option from answer_b yields same result.",
@@ -3280,22 +3250,6 @@
     },
     {
       "accepted": true,
-      "prediction": "Jochi",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of trailing space and period; both names match exactly with no additional information affecting equivalence.",
-      "equivalent": 1,
-      "reasoning": "Normalization of trailing space and period; both names match exactly with no additional information affecting equivalence.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Jochi' is a different name from the gold answer 'Orda'. They refer to different individuals, thus contradicting the gold fact.",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0,\n  \"reasoning\": \"The prediction 'Jochi' contradicts the gold answer 'Orda' regarding the identity of Genghis Khan's eldest son. These are different names and refer to different individuals.\"\n}\n```",
-      "timestamp": "2025-12-07 09:56:45",
-      "baseline": "pairwise_incremental",
-      "id": "05d00f71",
-      "question": "Who was Genghis Khan's eldest son?",
-      "gold_answer": "Orda"
-    },
-    {
-      "accepted": true,
       "prediction": "175 cm",
       "raw_response": "equivalent: 1\nreasoning: Height units were converted from feet-inches to centimeters (\"5'9\"\" \u2261 175 cm); same height.",
       "equivalent": 1,
@@ -3477,21 +3431,6 @@
       "id": "6b65199c",
       "question": "What is the date of birth of the first president of India?",
       "gold_answer": "December 3, 1884"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed because both candidates were asked about different quarterbacks playing in Super Bowl XXX, yet neither mentioned the actual player with the most passing yards.",
-      "equivalent": 0,
-      "reasoning": "Normalization failed because both candidates were asked about different quarterbacks playing in Super Bowl XXX, yet neither mentioned the actual player with the most passing yards.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Steve Young' contradicts the gold answer 'Neil O'Donnell' regarding the quarterback with the most passing yards in Super Bowl XXX.",
-      "timestamp": "2025-12-07 09:59:37",
-      "baseline": "pairwise_incremental",
-      "id": "1c572c13",
-      "question": "Which quarterback had the most passing yards in Super Bowl XXX?",
-      "gold_answer": "Neil O'Donnell"
     },
     {
       "accepted": false,
@@ -4600,21 +4539,6 @@
       "id": "92244aa2",
       "question": "Who is the wife of the 45th president of the United States?",
       "gold_answer": "Melania Trump"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different titles mentioned despite both being related to the award-winning year; also, answer_a includes extraneous information about another work while answer_b focuses solely on the relevant title with additional contextual description.",
-      "equivalent": 0,
-      "reasoning": "Normalization failed due to different titles mentioned despite both being related to the award-winning year; also, answer_a includes extraneous information about another work while answer_b focuses solely on the relevant title with additional contextual description.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Rocketship Galileo' contradicts the gold answer 'The Demolished Man' regarding the title of the book that won the first Hugo Award for Best Novel. The year '1946' is also irrelevant to the question.",
-      "timestamp": "2025-12-07 10:13:00",
-      "baseline": "pairwise_incremental",
-      "id": "bf207389",
-      "question": "What is the title of the book that won the first Hugo Award for Best Novel?",
-      "gold_answer": "The Demolished Man"
     },
     {
       "accepted": true,
