@@ -2544,10 +2544,10 @@
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Leif Erikson",
-      "answer_2": "c. 1000 AD",
+      "answer_2": "c.\u20091000 AD",
       "answer_3": "about 25"
     },
-    "raw_response": "```json\n{\n  \"answer_1\": \"Leif Erikson\",\n  \"answer_2\": \"c. 1000 AD\",\n  \"answer_3\": \"about 25\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"Leif Erikson\",\n  \"answer_2\": \"c.\u20091000 AD\",\n  \"answer_3\": \"about 25\"\n}\n```",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-27 22:32:33",
@@ -2565,10 +2565,10 @@
     "final_answer": "Louis Antoine de Bourbon",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Marie Thérèse Charlotte",
+      "answer_1": "Marie Th\u00e9r\u00e8se Charlotte",
       "answer_2": "Louis Antoine de Bourbon"
     },
-    "raw_response": "```json\n{\n  \"answer_1\": \"Marie Thérèse Charlotte\",\n  \"answer_2\": \"Louis Antoine de Bourbon\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"Marie Th\u00e9r\u00e8se Charlotte\",\n  \"answer_2\": \"Louis Antoine de Bourbon\"\n}\n```",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-27 22:32:41",
@@ -2985,10 +2985,10 @@
     "final_answer": "42",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Xavi Hernández",
+      "answer_1": "Xavi Hern\u00e1ndez",
       "answer_2": "42"
     },
-    "raw_response": "```json\n{\n  \"answer_1\": \"Xavi Hernández\",\n  \"answer_2\": \"42\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"Xavi Hern\u00e1ndez\",\n  \"answer_2\": \"42\"\n}\n```",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-27 22:34:26",
@@ -3005,10 +3005,10 @@
     "final_answer": "80",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Louise Glück",
+      "answer_1": "Louise Gl\u00fcck",
       "answer_2": "80"
     },
-    "raw_response": "```json\n{\n  \"answer_1\": \"Louise Glück\",\n  \"answer_2\": \"80\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"Louise Gl\u00fcck\",\n  \"answer_2\": \"80\"\n}\n```",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-27 22:34:31",
@@ -3867,10 +3867,10 @@
     "final_answer": "19",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Selena Quintanilla-Pérez",
+      "answer_1": "Selena Quintanilla-P\u00e9rez",
       "answer_2": "19"
     },
-    "raw_response": "```json\n{\n  \"answer_1\": \"Selena Quintanilla-Pérez\",\n  \"answer_2\": \"19\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"Selena Quintanilla-P\u00e9rez\",\n  \"answer_2\": \"19\"\n}\n```",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-27 22:37:40",
@@ -5930,6 +5930,108 @@
     "intermediate_questions": [
       "Which team won Super Bowl 30?",
       "Who was the quarterback for the {answer_1} in Super Bowl 30?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl_string": "answer_1: str = qa_model(\"How tall is Brad Pitt?\")\nanswer_2: str = qa_model(\"How tall is Robert Downey Jr.?\")\nanswer_3: str = qa_model(\"Is {answer_1} taller than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "Yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "188 cm",
+      "answer_2": "175 cm",
+      "answer_3": "Yes"
+    },
+    "raw_response": "{\"answer_1\": \"188 cm\", \"answer_2\": \"175 cm\", \"answer_3\": \"Yes\"}",
+    "model": "Qwen/Qwen3-32B",
+    "success": true,
+    "timestamp": "2026-01-01 22:45:00",
+    "intermediate_questions": [
+      "How tall is Brad Pitt?",
+      "How tall is Robert Downey Jr.?",
+      "Is {answer_1} taller than {answer_2}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was The Matrix released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before 1998?\", answer_1=answer_1)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1999",
+      "answer_2": "No"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"1999\",\n  \"answer_2\": \"No\"\n}\n```",
+    "model": "Qwen/Qwen3-32B",
+    "success": true,
+    "timestamp": "2026-01-01 22:45:06",
+    "intermediate_questions": [
+      "What year was The Matrix released?",
+      "Was {answer_1} before 1998?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Pulp Fiction released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1992?\", answer_1=answer_1)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1994-09-10",
+      "answer_2": "No"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"1994-09-10\",\n  \"answer_2\": \"No\"\n}\n```",
+    "model": "Qwen/Qwen3-32B",
+    "success": true,
+    "timestamp": "2026-01-01 22:45:10",
+    "intermediate_questions": [
+      "When was Pulp Fiction released?",
+      "Did {answer_1} come out before 1992?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Kill Bill: Vol. 1 released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out after 2004?\", answer_1=answer_1)",
+    "final_answer": "No",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2004-02-12",
+      "answer_2": "No"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"2004-02-12\",\n  \"answer_2\": \"No\"\n}\n```",
+    "model": "Qwen/Qwen3-32B",
+    "success": true,
+    "timestamp": "2026-01-01 22:45:14",
+    "intermediate_questions": [
+      "When was Kill Bill: Vol. 1 released?",
+      "Did {answer_1} come out after 2004?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl_string": "answer_1: str = qa_model(\"When was True Romance released?\")\nanswer_2: str = qa_model(\"Did {answer_1} come out before 1995?\", answer_1=answer_1)",
+    "final_answer": "yes",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1993-02-25",
+      "answer_2": "yes"
+    },
+    "raw_response": "```json\n{\n  \"answer_1\": \"1993-02-25\",\n  \"answer_2\": \"yes\"\n}\n```",
+    "model": "Qwen/Qwen3-32B",
+    "success": true,
+    "timestamp": "2026-01-01 22:45:19",
+    "intermediate_questions": [
+      "When was True Romance released?",
+      "Did {answer_1} come out before 1995?"
     ],
     "gold_intermediate_answers": []
   }

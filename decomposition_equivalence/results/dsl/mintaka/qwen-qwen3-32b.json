@@ -2358,5 +2358,45 @@
     "model": "Qwen/Qwen3-32B",
     "model_slug": "qwen-qwen3-32b",
     "success": true
+  },
+  {
+    "id": "6fcc9216",
+    "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+    "dsl": "answer_1: str = qa_model(\"How tall is Brad Pitt?\")  \nanswer_2: str = qa_model(\"How tall is Robert Downey Jr.?\")  \nanswer_3: str = qa_model(\"Is {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "model": "Qwen/Qwen3-32B",
+    "model_slug": "qwen-qwen3-32b",
+    "success": true
+  },
+  {
+    "id": "d8eaa37c",
+    "question": "Did The Matrix come out before 1998?",
+    "dsl": "answer_1: str = qa_model(\"Was the release year of The Matrix earlier than 1998?\")",
+    "model": "Qwen/Qwen3-32B",
+    "model_slug": "qwen-qwen3-32b",
+    "success": true
+  },
+  {
+    "id": "fef562a9",
+    "question": "Did Pulp Fiction come out before 1992?",
+    "dsl": "answer_1: str = qa_model(\"When was the movie 'Pulp Fiction' released?\")  \nanswer_2: str = qa_model(\"Did 'Pulp Fiction' come out before 1992?\", answer_1=answer_1)",
+    "model": "Qwen/Qwen3-32B",
+    "model_slug": "qwen-qwen3-32b",
+    "success": true
+  },
+  {
+    "id": "3723563b",
+    "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+    "dsl": "answer_1: str = qa_model(\"When was the release date of the movie 'Kill Bill: Vol. 1'?\")  \nanswer_2: str = qa_model(\"Is the year {answer_1.split()[-1]} greater than 2004?\", answer_1=answer_1)",
+    "model": "Qwen/Qwen3-32B",
+    "model_slug": "qwen-qwen3-32b",
+    "success": true
+  },
+  {
+    "id": "100e5d98",
+    "question": "Did True Romance come out before 1995?",
+    "dsl": "answer_1: str = qa_model(\"What year was the movie 'True Romance' released?\")  \nanswer_2: str = qa_model(\"Did 'True Romance' come out before 1995?\", answer_1=answer_1)",
+    "model": "Qwen/Qwen3-32B",
+    "model_slug": "qwen-qwen3-32b",
+    "success": true
   }
 ]
