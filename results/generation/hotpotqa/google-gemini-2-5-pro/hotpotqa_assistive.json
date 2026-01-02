@@ -5528,5 +5528,45 @@
       "Who was the maternal uncle of Popiel I who was a notable author of Latin prose?",
       "When did {answer_1} die?"
     ]
+  },
+  {
+    "id": "5a82171f5542990a1d231f4a",
+    "model": "google/gemini-2.5-pro",
+    "question": " What nationality was James Henry Miller's wife?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was James Henry Miller's wife?\")\nanswer_2: str = qa_model(\"What nationality was {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "American",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Peggy Seeger",
+      "answer_2": "American"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"Peggy Seeger\",\n  \"answer_2\": \"American\"\n}\n```",
+    "success": true,
+    "timestamp": "2026-01-02 21:10:08",
+    "intermediate_questions": [
+      "Who was James Henry Miller's wife?",
+      "What nationality was {answer_1}?"
+    ]
+  },
+  {
+    "id": "5adf44985542993a75d2646d",
+    "model": "google/gemini-2.5-pro",
+    "question": "Which genus of moth in the world's seventh-largest country contains only one species?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the world's seventh-largest country?\")\nanswer_2: str = qa_model(\"Which genus of moth in {answer_1} contains only one species?\", answer_1=answer_1)",
+    "final_answer": "Oxyplax",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "India",
+      "answer_2": "Oxyplax"
+    },
+    "gold_intermediate_answers": [],
+    "raw_response": "```json\n{\n  \"answer_1\": \"India\",\n  \"answer_2\": \"Oxyplax\"\n}\n```",
+    "success": true,
+    "timestamp": "2026-01-02 21:11:15",
+    "intermediate_questions": [
+      "What is the world's seventh-largest country?",
+      "Which genus of moth in {answer_1} contains only one species?"
+    ]
   }
 ]
