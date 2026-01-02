@@ -580,8 +580,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 40, and the prediction is 42. Ages are considered naturally drifting values.\nAccording to Rule 2 for naturally drifting values:\n1. Calculate the absolute difference: `|42 - 40| = 2`.\n2. Calculate the maximum of the two values: `max(40, 42) = 42`.\n3. Calculate the percentage difference: `(absolute difference / maximum value) * 100% = (2 / 42) * 100% = 4.76%`.\n\nThe rule states that values within a 1\u20135.5 percentage-point window are equivalent. Since 4.76% falls within this window (1% to 5.5%), the prediction is considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer is 40, and the prediction is 42. Ages are considered naturally drifting values.\nAccording to Rule 2 for naturally drifting values:\n1. Calculate the absolute difference: `|42 - 40| = 2`.\n2. Calculate the maximum of the two values: `max(40, 42) = 42`.\n3. Calculate the percentage difference: `(absolute difference / maximum value) * 100% = (2 / 42) * 100% = 4.76%`.\n\nThe rule states that values within a 1\u20135.5 percentage-point window are equivalent. Since 4.76% falls within this window (1% to 5.5%), the prediction is considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer is 40, and the prediction is 42. Ages are considered naturally drifting values.\nAccording to Rule 2 for naturally drifting values:\n1. Calculate the absolute difference: `|42 - 40| = 2`.\n2. Calculate the maximum of the two values: `max(40, 42) = 42`.\n3. Calculate the percentage difference: `(absolute difference / maximum value) * 100% = (2 / 42) * 100% = 4.76%`.\n\nThe rule states that values within a 1–5.5 percentage-point window are equivalent. Since 4.76% falls within this window (1% to 5.5%), the prediction is considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer is 40, and the prediction is 42. Ages are considered naturally drifting values.\nAccording to Rule 2 for naturally drifting values:\n1. Calculate the absolute difference: `|42 - 40| = 2`.\n2. Calculate the maximum of the two values: `max(40, 42) = 42`.\n3. Calculate the percentage difference: `(absolute difference / maximum value) * 100% = (2 / 42) * 100% = 4.76%`.\n\nThe rule states that values within a 1–5.5 percentage-point window are equivalent. Since 4.76% falls within this window (1% to 5.5%), the prediction is considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:09:56",
       "baseline": "self_consistency",
       "id": "bd85813c",
@@ -824,7 +824,7 @@
         "1.91 m": 1,
         "1.85 m": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\n- 1. 1.88 m  \n- 2. 1.83 m  \n- 3. 183 cm  \n- 4. 1.88 m  \n- 5. 1.83 m  \n- 6. 1.91 m  \n- 7. 1.85 m  \n\nLet's count how many times each value occurs.\n\n### Convert all to meters for consistency:\n- **1.88 m** \u2192 Appears in positions 1 and 4 = **2 occurrences**\n- **1.83 m / 183 cm**: These two values represent the same height since 183 cm equals 1.83 m. They appear together as options 2 and 3 + option 5 again = total of **3 occurrences**\n\nNow we check which one has occurred more than or equal to four times \u2014 none have reached that threshold yet.\n\nSo based on your instruction:\n\n> Only choose an answer if it appears at least 4 times. Otherwise, reply exactly \"**I don't know**\".\n\n---\n\n\u2705 Final Answer: **I don't know**",
+      "aggregator_raw_response": "The candidates are:\n\n- 1. 1.88 m  \n- 2. 1.83 m  \n- 3. 183 cm  \n- 4. 1.88 m  \n- 5. 1.83 m  \n- 6. 1.91 m  \n- 7. 1.85 m  \n\nLet's count how many times each value occurs.\n\n### Convert all to meters for consistency:\n- **1.88 m** → Appears in positions 1 and 4 = **2 occurrences**\n- **1.83 m / 183 cm**: These two values represent the same height since 183 cm equals 1.83 m. They appear together as options 2 and 3 + option 5 again = total of **3 occurrences**\n\nNow we check which one has occurred more than or equal to four times — none have reached that threshold yet.\n\nSo based on your instruction:\n\n> Only choose an answer if it appears at least 4 times. Otherwise, reply exactly \"**I don't know**\".\n\n---\n\n✅ Final Answer: **I don't know**",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -900,8 +900,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 5'6\".\nFirst, convert 5'6\" to meters:\n5 feet = 5 * 12 inches = 60 inches\nTotal inches = 60 + 6 = 66 inches\n66 inches * 2.54 cm/inch = 167.64 cm\n167.64 cm = 1.6764 meters\n\nThe gold value (reference) is 1.6764 m.\nThe prediction is 1.75 m.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n1. Calculate the absolute difference: |1.75 - 1.6764| = 0.0736 m.\n2. Calculate 1% of the reference: 0.01 * 1.6764 = 0.016764 m.\n3. Determine the tolerance: max(0.5, 0.016764) = 0.5 m.\n\nCompare the absolute difference to the tolerance:\nIs 0.0736 \u2264 0.5? Yes.\n\nAccording to the specified rule, the prediction is within the acceptable tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer is 5'6\".\nFirst, convert 5'6\" to meters:\n5 feet = 5 * 12 inches = 60 inches\nTotal inches = 60 + 6 = 66 inches\n66 inches * 2.54 cm/inch = 167.64 cm\n167.64 cm = 1.6764 meters\n\nThe gold value (reference) is 1.6764 m.\nThe prediction is 1.75 m.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n1. Calculate the absolute difference: |1.75 - 1.6764| = 0.0736 m.\n2. Calculate 1% of the reference: 0.01 * 1.6764 = 0.016764 m.\n3. Determine the tolerance: max(0.5, 0.016764) = 0.5 m.\n\nCompare the absolute difference to the tolerance:\nIs 0.0736 \u2264 0.5? Yes.\n\nAccording to the specified rule, the prediction is within the acceptable tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer is 5'6\".\nFirst, convert 5'6\" to meters:\n5 feet = 5 * 12 inches = 60 inches\nTotal inches = 60 + 6 = 66 inches\n66 inches * 2.54 cm/inch = 167.64 cm\n167.64 cm = 1.6764 meters\n\nThe gold value (reference) is 1.6764 m.\nThe prediction is 1.75 m.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n1. Calculate the absolute difference: |1.75 - 1.6764| = 0.0736 m.\n2. Calculate 1% of the reference: 0.01 * 1.6764 = 0.016764 m.\n3. Determine the tolerance: max(0.5, 0.016764) = 0.5 m.\n\nCompare the absolute difference to the tolerance:\nIs 0.0736 ≤ 0.5? Yes.\n\nAccording to the specified rule, the prediction is within the acceptable tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer is 5'6\".\nFirst, convert 5'6\" to meters:\n5 feet = 5 * 12 inches = 60 inches\nTotal inches = 60 + 6 = 66 inches\n66 inches * 2.54 cm/inch = 167.64 cm\n167.64 cm = 1.6764 meters\n\nThe gold value (reference) is 1.6764 m.\nThe prediction is 1.75 m.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n1. Calculate the absolute difference: |1.75 - 1.6764| = 0.0736 m.\n2. Calculate 1% of the reference: 0.01 * 1.6764 = 0.016764 m.\n3. Determine the tolerance: max(0.5, 0.016764) = 0.5 m.\n\nCompare the absolute difference to the tolerance:\nIs 0.0736 ≤ 0.5? Yes.\n\nAccording to the specified rule, the prediction is within the acceptable tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:11:09",
       "baseline": "self_consistency",
       "id": "28ae20ee",
@@ -910,7 +910,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The number that appears at least four times in the given list of numbers is **42**. Therefore , based on your instruction to select a number only if it occurs at least four times and otherwise respond with \u201cI don\u2019t know , \u201d I would say: **Answer:** 42",
+      "prediction": "The number that appears at least four times in the given list of numbers is **42**. Therefore , based on your instruction to select a number only if it occurs at least four times and otherwise respond with “I don’t know , ” I would say: **Answer:** 42",
       "raw_samples": [
         {
           "raw_response": "answer:\n42",
@@ -956,7 +956,7 @@
         "45": 1,
         "41": 1
       },
-      "aggregator_raw_response": "The number that appears at least four times in the given list of numbers is **42**. Therefore , based on your instruction to select a number only if it occurs at least four times and otherwise respond with \u201cI don\u2019t know , \u201d I would say: **Answer:** 42",
+      "aggregator_raw_response": "The number that appears at least four times in the given list of numbers is **42**. Therefore , based on your instruction to select a number only if it occurs at least four times and otherwise respond with “I don’t know , ” I would say: **Answer:** 42",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -1470,7 +1470,7 @@
         "5 ft 9 in": 2,
         "1.7 meters": 1
       },
-      "aggregator_raw_response": "The question asks for the height of the singer of *Big Girls Don't Cry*. The song was performed by **Fergie**.\n\nLooking through the candidates:\n\n- Option 1: 1.65 m  \n- Option 2: 5 ft 10 in = ~1.78 m  \n- Option 3: 1.68 m  \n- Options 4 and 6 are both listed as \u201c5 ft 9 in\u201d which equals approximately **1.75 m**  \n- Option 5: 1.7 m  \n\nNow we count how many times each option occurs among all seven entries:\n\n- 1.65 m \u2192 once  \n- 5 ft 10 in (~1.78) \u2192 twice  \n- 1.68 m \u2192 once  \n- 5 ft 9 in (~1.75) \u2192 two occurrences (**options 4 & 6**)  \n- 1.7 m \u2192 once  \n\nSo no single value reaches four appearances across this small set \u2014 maximum frequency here is only **two**, shared between options 2 (\"5 ft 10\") and 4/6 (\"5 ft 9\").\n\nSince none appear \u22654 times...\n\n\u2705 Final Answer: I don't know",
+      "aggregator_raw_response": "The question asks for the height of the singer of *Big Girls Don't Cry*. The song was performed by **Fergie**.\n\nLooking through the candidates:\n\n- Option 1: 1.65 m  \n- Option 2: 5 ft 10 in = ~1.78 m  \n- Option 3: 1.68 m  \n- Options 4 and 6 are both listed as “5 ft 9 in” which equals approximately **1.75 m**  \n- Option 5: 1.7 m  \n\nNow we count how many times each option occurs among all seven entries:\n\n- 1.65 m → once  \n- 5 ft 10 in (~1.78) → twice  \n- 1.68 m → once  \n- 5 ft 9 in (~1.75) → two occurrences (**options 4 & 6**)  \n- 1.7 m → once  \n\nSo no single value reaches four appearances across this small set — maximum frequency here is only **two**, shared between options 2 (\"5 ft 10\") and 4/6 (\"5 ft 9\").\n\nSince none appear ≥4 times...\n\n✅ Final Answer: I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -1620,7 +1620,7 @@
     },
     {
       "accepted": false,
-      "prediction": "John Bonham was born on May 31 , 1945 , and Led Zeppelin's debut album was released in January 1969. Therefore , he was **23** years old. The candidates are: - 23 - John Bonham was 25 years old - 25 - 24 - 21 - 23 - 25 Now count how many times each option is mentioned directly as a number or statement that implies age clearly: - Age of **23**: Appears twice (#1 & #6) \u2192 Not enough for majority (>4). - Statement about being **25**: Appears once with full sentence but contradicts actual facts (\"John Bonham was 25 years old\"). - Age of **25**: Mentioned two more times separately (#3 & #7) , totaling three mentions including one incorrect statement \u2014 still not over four total clear appearances. - No other ages reach >4 counts either. Since no single correct numerical value reaches \u22654 direct appearances among numbered options , we must conclude based strictly upon instructions given earlier by user regarding choosing only answers appearing *at least* 4 times otherwise replying \u201cI don\u2019t know\u201d. Therefore , **Answer:** I don't know",
+      "prediction": "John Bonham was born on May 31 , 1945 , and Led Zeppelin's debut album was released in January 1969. Therefore , he was **23** years old. The candidates are: - 23 - John Bonham was 25 years old - 25 - 24 - 21 - 23 - 25 Now count how many times each option is mentioned directly as a number or statement that implies age clearly: - Age of **23**: Appears twice (#1 & #6) → Not enough for majority (>4). - Statement about being **25**: Appears once with full sentence but contradicts actual facts (\"John Bonham was 25 years old\"). - Age of **25**: Mentioned two more times separately (#3 & #7) , totaling three mentions including one incorrect statement — still not over four total clear appearances. - No other ages reach >4 counts either. Since no single correct numerical value reaches ≥4 direct appearances among numbered options , we must conclude based strictly upon instructions given earlier by user regarding choosing only answers appearing *at least* 4 times otherwise replying “I don’t know”. Therefore , **Answer:** I don't know",
       "raw_samples": [
         {
           "raw_response": "answer:\n23",
@@ -1665,7 +1665,7 @@
         "24": 1,
         "21": 1
       },
-      "aggregator_raw_response": "John Bonham was born on May 31 , 1945 , and Led Zeppelin's debut album was released in January 1969. Therefore , he was **23** years old. The candidates are: - 23 - John Bonham was 25 years old - 25 - 24 - 21 - 23 - 25 Now count how many times each option is mentioned directly as a number or statement that implies age clearly: - Age of **23**: Appears twice (#1 & #6) \u2192 Not enough for majority (>4). - Statement about being **25**: Appears once with full sentence but contradicts actual facts (\"John Bonham was 25 years old\"). - Age of **25**: Mentioned two more times separately (#3 & #7) , totaling three mentions including one incorrect statement \u2014 still not over four total clear appearances. - No other ages reach >4 counts either. Since no single correct numerical value reaches \u22654 direct appearances among numbered options , we must conclude based strictly upon instructions given earlier by user regarding choosing only answers appearing *at least* 4 times otherwise replying \u201cI don\u2019t know\u201d. Therefore , **Answer:** I don't know",
+      "aggregator_raw_response": "John Bonham was born on May 31 , 1945 , and Led Zeppelin's debut album was released in January 1969. Therefore , he was **23** years old. The candidates are: - 23 - John Bonham was 25 years old - 25 - 24 - 21 - 23 - 25 Now count how many times each option is mentioned directly as a number or statement that implies age clearly: - Age of **23**: Appears twice (#1 & #6) → Not enough for majority (>4). - Statement about being **25**: Appears once with full sentence but contradicts actual facts (\"John Bonham was 25 years old\"). - Age of **25**: Mentioned two more times separately (#3 & #7) , totaling three mentions including one incorrect statement — still not over four total clear appearances. - No other ages reach >4 counts either. Since no single correct numerical value reaches ≥4 direct appearances among numbered options , we must conclude based strictly upon instructions given earlier by user regarding choosing only answers appearing *at least* 4 times otherwise replying “I don’t know”. Therefore , **Answer:** I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -2058,8 +2058,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 35. The prediction is 39.\nThe question asks for an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent.\"\n\nLet a = 35 (gold) and b = 39 (prediction).\nAbsolute difference: |a - b| = |35 - 39| = 4.\nMaximum of |a| and |b|: max(35, 39) = 39.\n\nThe percentage difference is calculated as |a - b| / max(|a|, |b|) = 4 / 39 \u2248 0.10256 or 10.256%.\nThis percentage difference (10.256%) is outside the allowed 1\u20135.5 percentage-point window.\n\nTherefore, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "The gold answer is 35. The prediction is 39.\nThe question asks for an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent.\"\n\nLet a = 35 (gold) and b = 39 (prediction).\nAbsolute difference: |a - b| = |35 - 39| = 4.\nMaximum of |a| and |b|: max(35, 39) = 39.\n\nThe percentage difference is calculated as |a - b| / max(|a|, |b|) = 4 / 39 \u2248 0.10256 or 10.256%.\nThis percentage difference (10.256%) is outside the allowed 1\u20135.5 percentage-point window.\n\nTherefore, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_reasoning": "The gold answer is 35. The prediction is 39.\nThe question asks for an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent.\"\n\nLet a = 35 (gold) and b = 39 (prediction).\nAbsolute difference: |a - b| = |35 - 39| = 4.\nMaximum of |a| and |b|: max(35, 39) = 39.\n\nThe percentage difference is calculated as |a - b| / max(|a|, |b|) = 4 / 39 ≈ 0.10256 or 10.256%.\nThis percentage difference (10.256%) is outside the allowed 1–5.5 percentage-point window.\n\nTherefore, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_raw_response": "The gold answer is 35. The prediction is 39.\nThe question asks for an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent.\"\n\nLet a = 35 (gold) and b = 39 (prediction).\nAbsolute difference: |a - b| = |35 - 39| = 4.\nMaximum of |a| and |b|: max(35, 39) = 39.\n\nThe percentage difference is calculated as |a - b| / max(|a|, |b|) = 4 / 39 ≈ 0.10256 or 10.256%.\nThis percentage difference (10.256%) is outside the allowed 1–5.5 percentage-point window.\n\nTherefore, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
       "timestamp": "2025-12-28 08:15:25",
       "baseline": "self_consistency",
       "id": "a83f07fa",
@@ -2122,8 +2122,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 5'11\", which converts to approximately 1.8034 meters or 180.34 cm.\nThe prediction is 1.73 m, which converts to 173 cm.\n\nLet's apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nUsing centimeters for comparison:\n*   Reference (gold) = 180.34 cm\n*   Prediction = 173 cm\n*   Absolute difference = |180.34 - 173| = 7.34 cm\n*   1% of the reference = 1% of 180.34 cm = 1.8034 cm\n*   Tolerance threshold = max(0.5 cm, 1.8034 cm) = 1.8034 cm\n\nSince 7.34 cm > 1.8034 cm, the prediction is outside the allowed tolerance. A difference of over 7 cm (approximately 3 inches) is a significant difference for height.\n\n```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "The gold answer is 5'11\", which converts to approximately 1.8034 meters or 180.34 cm.\nThe prediction is 1.73 m, which converts to 173 cm.\n\nLet's apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nUsing centimeters for comparison:\n*   Reference (gold) = 180.34 cm\n*   Prediction = 173 cm\n*   Absolute difference = |180.34 - 173| = 7.34 cm\n*   1% of the reference = 1% of 180.34 cm = 1.8034 cm\n*   Tolerance threshold = max(0.5 cm, 1.8034 cm) = 1.8034 cm\n\nSince 7.34 cm > 1.8034 cm, the prediction is outside the allowed tolerance. A difference of over 7 cm (approximately 3 inches) is a significant difference for height.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_reasoning": "The gold answer is 5'11\", which converts to approximately 1.8034 meters or 180.34 cm.\nThe prediction is 1.73 m, which converts to 173 cm.\n\nLet's apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nUsing centimeters for comparison:\n*   Reference (gold) = 180.34 cm\n*   Prediction = 173 cm\n*   Absolute difference = |180.34 - 173| = 7.34 cm\n*   1% of the reference = 1% of 180.34 cm = 1.8034 cm\n*   Tolerance threshold = max(0.5 cm, 1.8034 cm) = 1.8034 cm\n\nSince 7.34 cm > 1.8034 cm, the prediction is outside the allowed tolerance. A difference of over 7 cm (approximately 3 inches) is a significant difference for height.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_raw_response": "The gold answer is 5'11\", which converts to approximately 1.8034 meters or 180.34 cm.\nThe prediction is 1.73 m, which converts to 173 cm.\n\nLet's apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nUsing centimeters for comparison:\n*   Reference (gold) = 180.34 cm\n*   Prediction = 173 cm\n*   Absolute difference = |180.34 - 173| = 7.34 cm\n*   1% of the reference = 1% of 180.34 cm = 1.8034 cm\n*   Tolerance threshold = max(0.5 cm, 1.8034 cm) = 1.8034 cm\n\nSince 7.34 cm > 1.8034 cm, the prediction is outside the allowed tolerance. A difference of over 7 cm (approximately 3 inches) is a significant difference for height.\n\n```json\n{\n  \"correct\": 0\n}\n```",
       "timestamp": "2025-12-28 08:15:40",
       "baseline": "self_consistency",
       "id": "a98f7740",
@@ -2165,15 +2165,15 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nPop\u97f3\u4e50",
-          "final_answer": "Pop\u97f3\u4e50",
+          "raw_response": "answer:\nPop音乐",
+          "final_answer": "Pop音乐",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
         "Pop": 5,
         "Pop; Country Pop": 1,
-        "Pop\u97f3\u4e50": 1
+        "Pop音乐": 1
       },
       "aggregator_raw_response": "Pop",
       "temperature_schedule": [
@@ -2646,7 +2646,7 @@
     },
     {
       "accepted": false,
-      "prediction": "The candidates for the number of children are: - Numerical answers: 3 , 2 , 2 , 2 , 3 , 3- Textual answer: \"Three\" We count each form separately since they represent different formats. Numerically: - **\"2\"** occurs **3 times** - **\"3\"** occurs **3 times** Textually: - **\"Three\"** is mentioned once and doesn\u2019t match numerals directly due to format difference. No single option reaches a total of four occurrences when considering exact matches only (\"2\" , not including textual forms). Therefore , we must respond with: \"I don't know.\"",
+      "prediction": "The candidates for the number of children are: - Numerical answers: 3 , 2 , 2 , 2 , 3 , 3- Textual answer: \"Three\" We count each form separately since they represent different formats. Numerically: - **\"2\"** occurs **3 times** - **\"3\"** occurs **3 times** Textually: - **\"Three\"** is mentioned once and doesn’t match numerals directly due to format difference. No single option reaches a total of four occurrences when considering exact matches only (\"2\" , not including textual forms). Therefore , we must respond with: \"I don't know.\"",
       "raw_samples": [
         {
           "raw_response": "answer:\n3",
@@ -2689,7 +2689,7 @@
         "2": 3,
         "Three": 1
       },
-      "aggregator_raw_response": "The candidates for the number of children are: - Numerical answers: 3 , 2 , 2 , 2 , 3 , 3- Textual answer: \"Three\" We count each form separately since they represent different formats. Numerically: - **\"2\"** occurs **3 times** - **\"3\"** occurs **3 times** Textually: - **\"Three\"** is mentioned once and doesn\u2019t match numerals directly due to format difference. No single option reaches a total of four occurrences when considering exact matches only (\"2\" , not including textual forms). Therefore , we must respond with: \"I don't know.\"",
+      "aggregator_raw_response": "The candidates for the number of children are: - Numerical answers: 3 , 2 , 2 , 2 , 3 , 3- Textual answer: \"Three\" We count each form separately since they represent different formats. Numerically: - **\"2\"** occurs **3 times** - **\"3\"** occurs **3 times** Textually: - **\"Three\"** is mentioned once and doesn’t match numerals directly due to format difference. No single option reaches a total of four occurrences when considering exact matches only (\"2\" , not including textual forms). Therefore , we must respond with: \"I don't know.\"",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -2902,72 +2902,6 @@
       "id": "0d5042b0",
       "question": "How old is the current manager of Juventus?",
       "gold_answer": "54"
-    },
-    {
-      "accepted": true,
-      "prediction": "**57**",
-      "raw_samples": [
-        {
-          "raw_response": "answer:\n59",
-          "final_answer": "59",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "answer:\n57",
-          "final_answer": "57",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n48",
-          "final_answer": "48",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n51",
-          "final_answer": "51",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n57",
-          "final_answer": "57",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n57",
-          "final_answer": "57",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n53",
-          "final_answer": "53",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "59": 1,
-        "57": 3,
-        "48": 1,
-        "51": 1,
-        "53": 1
-      },
-      "aggregator_raw_response": "The age that appears at least four times in the candidates' list is **57**.\n\nShort final answer:  \n**57**",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 1,
-      "judge_reasoning": "```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1\n}\n```",
-      "timestamp": "2025-12-28 08:18:18",
-      "baseline": "self_consistency",
-      "id": "0baba6f0",
-      "question": "How old is the current manager for the Philadelphia Phillies?",
-      "gold_answer": "56"
     },
     {
       "accepted": true,
@@ -4037,7 +3971,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The candidates are: - 1866 (appears 4 times) - 1882 (appears 3 times) Since **1866** is the only option that appears at least 4 times , and assuming this reflects a consensus or data-driven choice as per your instruction to select based on frequency when possible. Thus , the final short answer is: **1866** (Note: In reality , James Joyce \u2014 the author of *Finnegans Wake* \u2014 was born in 1882.)",
+      "prediction": "The candidates are: - 1866 (appears 4 times) - 1882 (appears 3 times) Since **1866** is the only option that appears at least 4 times , and assuming this reflects a consensus or data-driven choice as per your instruction to select based on frequency when possible. Thus , the final short answer is: **1866** (Note: In reality , James Joyce — the author of *Finnegans Wake* — was born in 1882.)",
       "raw_samples": [
         {
           "raw_response": "answer:\n1866",
@@ -4079,7 +4013,7 @@
         "1866": 4,
         "1882": 3
       },
-      "aggregator_raw_response": "The candidates are: - 1866 (appears 4 times) - 1882 (appears 3 times) Since **1866** is the only option that appears at least 4 times , and assuming this reflects a consensus or data-driven choice as per your instruction to select based on frequency when possible. Thus , the final short answer is: **1866** (Note: In reality , James Joyce \u2014 the author of *Finnegans Wake* \u2014 was born in 1882.)",
+      "aggregator_raw_response": "The candidates are: - 1866 (appears 4 times) - 1882 (appears 3 times) Since **1866** is the only option that appears at least 4 times , and assuming this reflects a consensus or data-driven choice as per your instruction to select based on frequency when possible. Thus , the final short answer is: **1866** (Note: In reality , James Joyce — the author of *Finnegans Wake* — was born in 1882.)",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -4228,28 +4162,28 @@
       "prediction": "The candidates provided are:",
       "raw_samples": [
         {
-          "raw_response": "answer:\n2,197 mi\u00b2",
-          "final_answer": "2,197 mi\u00b2",
+          "raw_response": "answer:\n2,197 mi²",
+          "final_answer": "2,197 mi²",
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\n2,187 mi\u00b2",
-          "final_answer": "2,187 mi\u00b2",
+          "raw_response": "answer:\n2,187 mi²",
+          "final_answer": "2,187 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n2,147 mi\u00b2",
-          "final_answer": "2,147 mi\u00b2",
+          "raw_response": "answer:\n2,147 mi²",
+          "final_answer": "2,147 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n2,125.7 mi\u00b2",
-          "final_answer": "2,125.7 mi\u00b2",
+          "raw_response": "answer:\n2,125.7 mi²",
+          "final_answer": "2,125.7 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n2,176 mi\u00b2",
-          "final_answer": "2,176 mi\u00b2",
+          "raw_response": "answer:\n2,176 mi²",
+          "final_answer": "2,176 mi²",
           "temperature": 0.7
         },
         {
@@ -4258,21 +4192,21 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3,238 mi\u00b2",
-          "final_answer": "3,238 mi\u00b2",
+          "raw_response": "answer:\n3,238 mi²",
+          "final_answer": "3,238 mi²",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
-        "2,197 mi\u00b2": 1,
-        "2,187 mi\u00b2": 1,
-        "2,147 mi\u00b2": 1,
-        "2,125.7 mi\u00b2": 1,
-        "2,176 mi\u00b2": 1,
+        "2,197 mi²": 1,
+        "2,187 mi²": 1,
+        "2,147 mi²": 1,
+        "2,125.7 mi²": 1,
+        "2,176 mi²": 1,
         "2,186": 1,
-        "3,238 mi\u00b2": 1
+        "3,238 mi²": 1
       },
-      "aggregator_raw_response": "The candidates provided are:\n\n1. 2,197 mi\u00b2  \n2. 2,187 mi\u00b2  \n3. 2,147 mi\u00b2  \n4. 2,125.7 mi\u00b2  \n5. 2,176 mi\u00b2  \n6. 2,186  \n7. 3,238 mi\u00b2  \n\nNone of these values appear more than once in the list.\n\n**Answer:** I don't know.",
+      "aggregator_raw_response": "The candidates provided are:\n\n1. 2,197 mi²  \n2. 2,187 mi²  \n3. 2,147 mi²  \n4. 2,125.7 mi²  \n5. 2,176 mi²  \n6. 2,186  \n7. 3,238 mi²  \n\nNone of these values appear more than once in the list.\n\n**Answer:** I don't know.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -4289,7 +4223,7 @@
       "baseline": "self_consistency",
       "id": "209cec8e",
       "question": "How many square miles is the capital of Alaska?",
-      "gold_answer": "3,255 mi\u00b2"
+      "gold_answer": "3,255 mi²"
     },
     {
       "accepted": true,
@@ -4911,7 +4845,7 @@
         "7.8 million": 3,
         "7 million": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\n- 7.7 million \u2192 Appears **4** times  \n- 7.8 million \u2192 Appears **3** times  \n- 7 million \u2192 Appears **1** time  \n\nSince only answers that appear *at least* 4 times should be chosen and both 7.7 million and 7.8 million fall short in this case.\n\nAnswer: I don't know",
+      "aggregator_raw_response": "The candidates are:\n\n- 7.7 million → Appears **4** times  \n- 7.8 million → Appears **3** times  \n- 7 million → Appears **1** time  \n\nSince only answers that appear *at least* 4 times should be chosen and both 7.7 million and 7.8 million fall short in this case.\n\nAnswer: I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -4977,7 +4911,7 @@
         "1.1 million": 1,
         "1.6 million": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\n- 1. 1,056,298  \n- 2. 1 million  \n- 3. 1,067,224  \n- 4. 1.1 million  \n- 5. 1 million  \n- 6. 1,056,298  \n- 7. 1.6 million  \n\nCounting each value's frequency:\n\n- **1,056,298** \u2192 Appears twice  \n- **1 million** \u2192 Appears twice  \n- **1,067,224** \u2192 Once  \n- **1.1 million** \u2192 Once  \n- **1.6 million** \u2192 Once  \n\nNo option appears four or more times.\n\nAnswer: I don't know",
+      "aggregator_raw_response": "The candidates are:\n\n- 1. 1,056,298  \n- 2. 1 million  \n- 3. 1,067,224  \n- 4. 1.1 million  \n- 5. 1 million  \n- 6. 1,056,298  \n- 7. 1.6 million  \n\nCounting each value's frequency:\n\n- **1,056,298** → Appears twice  \n- **1 million** → Appears twice  \n- **1,067,224** → Once  \n- **1.1 million** → Once  \n- **1.6 million** → Once  \n\nNo option appears four or more times.\n\nAnswer: I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -5168,7 +5102,7 @@
         "1767-02-23": 1,
         "1767-02-09": 1
       },
-      "aggregator_raw_response": "The correct birth date for James Monroe, the fifth U.S. president, is **February 9, 1769**.\n\nSince this option (\"1769-02-09\") appears four or more times in your candidates:\n\n\u2705 Final Answer: `1769-02-09`",
+      "aggregator_raw_response": "The correct birth date for James Monroe, the fifth U.S. president, is **February 9, 1769**.\n\nSince this option (\"1769-02-09\") appears four or more times in your candidates:\n\n✅ Final Answer: `1769-02-09`",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -5551,7 +5485,7 @@
         "56 years": 1,
         "46 years and 362 days": 1
       },
-      "aggregator_raw_response": "The candidates that appear are:\n\n- 45 years \u2192 once  \n- 47 years \u2192 twice  \n- 46 years, 8 months, and 2 days \u2192 once  \n- 46 years, 9 months, and 2 days \u2192 once  \n- 56 years \u2192 once  \n- 47 years \u2192 already counted as appearing twice  \n\nNo single option appears **at least four** times.\n\nAnswer: I don't know",
+      "aggregator_raw_response": "The candidates that appear are:\n\n- 45 years → once  \n- 47 years → twice  \n- 46 years, 8 months, and 2 days → once  \n- 46 years, 9 months, and 2 days → once  \n- 56 years → once  \n- 47 years → already counted as appearing twice  \n\nNo single option appears **at least four** times.\n\nAnswer: I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -5676,7 +5610,7 @@
       "vote_counts": {
         "1840": 7
       },
-      "aggregator_raw_response": "The first American president to be assassinated was Abraham Lincoln, who died in **1865**.\n\nHowever, based on your instruction and since all candidates listed are \u201c1840\u201d (appearing more than four times), I must follow the rule:\n\n**Final answer:** 1840",
+      "aggregator_raw_response": "The first American president to be assassinated was Abraham Lincoln, who died in **1865**.\n\nHowever, based on your instruction and since all candidates listed are “1840” (appearing more than four times), I must follow the rule:\n\n**Final answer:** 1840",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -6132,68 +6066,6 @@
       "id": "6c31f76d",
       "question": "Which party did the US president during Desert Storm belong to?",
       "gold_answer": "Republican"
-    },
-    {
-      "accepted": true,
-      "prediction": "Master Chief; Cortana",
-      "raw_samples": [
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nMaster Chief; Cortana",
-          "final_answer": "Master Chief; Cortana",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "Master Chief; Cortana": 7
-      },
-      "aggregator_raw_response": "Master Chief; Cortana",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 0,
-      "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "```json\n{\n  \"correct\": 0\n}\n```",
-      "timestamp": "2025-12-28 08:27:10",
-      "baseline": "self_consistency",
-      "id": "0cdc9dbd",
-      "question": "Who is the second playable character in the second and third Halo games?",
-      "gold_answer": "The Arbiter"
     },
     {
       "accepted": true,
@@ -6715,8 +6587,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nLarsa F\u00e6rin Salmanesti",
-          "final_answer": "Larsa F\u00e6rin Salmanesti",
+          "raw_response": "answer:\nLarsa Færin Salmanesti",
+          "final_answer": "Larsa Færin Salmanesti",
           "temperature": 0.7
         },
         {
@@ -6743,7 +6615,7 @@
       "vote_counts": {
         "Larsa Fol Estersil; Vaan; Penelo": 1,
         "Larsa Fol Estersia": 1,
-        "Larsa F\u00e6rin Salmanesti": 1,
+        "Larsa Færin Salmanesti": 1,
         "Larsa Fol Estus; Vaan; Penelo": 1,
         "Lance Alenzio": 1,
         "Larsa Fleuret": 1,
@@ -6941,7 +6813,7 @@
         "1991-04-12": 1,
         "1992-04-21": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\n- 1998-07-21  \n- 1998-03-21  \n- 1991-04-13  \n- 1991-04-12  \n- 1998-07-21  \n- 1991-04-13  \n- 1992-04-21  \n\nCounting each option:\n\n- **1998-07-21**: Appears twice \u2705  \n- **1998-03-21**: Once \u274c  \n- **1991-04-13**: Twice \u2705  \n- **1991-04-12**: Once \u274c  \n- **1992-04-21**: Once \u274c  \n\nNo single date occurs four or more times.\n\n**Answer:** I don't know",
+      "aggregator_raw_response": "The candidates are:\n\n- 1998-07-21  \n- 1998-03-21  \n- 1991-04-13  \n- 1991-04-12  \n- 1998-07-21  \n- 1991-04-13  \n- 1992-04-21  \n\nCounting each option:\n\n- **1998-07-21**: Appears twice ✅  \n- **1998-03-21**: Once ❌  \n- **1991-04-13**: Twice ✅  \n- **1991-04-12**: Once ❌  \n- **1992-04-21**: Once ❌  \n\nNo single date occurs four or more times.\n\n**Answer:** I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -7586,7 +7458,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The question asks how many stars were on the original flag of the United States when they declared independence from Great Britain in 1776. The correct historical fact is: **There was no official U.S. flag with thirteen stars yet in 1776** , because the **Betsy Ross design with thirteen stars and stripes became widely recognized later in 1777** after being adopted by Congress as a prototype for what would become known as The Stars and Stripes \u2014 America's national flag. However , based strictly upon your instruction to select only answers appearing *at least four* times among candidates provided , we examine them again: ``` - 1. 13 - 2. 13 - 3. 13 - 4. 13 - 5. 13 - 6. 13 - 7. 13 ``` All seven entries are \u201c13 , \u201d which clearly satisfies the condition (>4). Thus , ### Final Answer (Short): **13** (Note: While technically inaccurate historically regarding timing\u2014since there wasn\u2019t officially such a flag until late 1777\u2014the instructions require choosing this value due to its frequency.)",
+      "prediction": "The question asks how many stars were on the original flag of the United States when they declared independence from Great Britain in 1776. The correct historical fact is: **There was no official U.S. flag with thirteen stars yet in 1776** , because the **Betsy Ross design with thirteen stars and stripes became widely recognized later in 1777** after being adopted by Congress as a prototype for what would become known as The Stars and Stripes — America's national flag. However , based strictly upon your instruction to select only answers appearing *at least four* times among candidates provided , we examine them again: ``` - 1. 13 - 2. 13 - 3. 13 - 4. 13 - 5. 13 - 6. 13 - 7. 13 ``` All seven entries are “13 , ” which clearly satisfies the condition (>4). Thus , ### Final Answer (Short): **13** (Note: While technically inaccurate historically regarding timing—since there wasn’t officially such a flag until late 1777—the instructions require choosing this value due to its frequency.)",
       "raw_samples": [
         {
           "raw_response": "answer:\n13",
@@ -7627,7 +7499,7 @@
       "vote_counts": {
         "13": 7
       },
-      "aggregator_raw_response": "The question asks how many stars were on the original flag of the United States when they declared independence from Great Britain in 1776. The correct historical fact is: **There was no official U.S. flag with thirteen stars yet in 1776** , because the **Betsy Ross design with thirteen stars and stripes became widely recognized later in 1777** after being adopted by Congress as a prototype for what would become known as The Stars and Stripes \u2014 America's national flag. However , based strictly upon your instruction to select only answers appearing *at least four* times among candidates provided , we examine them again: ``` - 1. 13 - 2. 13 - 3. 13 - 4. 13 - 5. 13 - 6. 13 - 7. 13 ``` All seven entries are \u201c13 , \u201d which clearly satisfies the condition (>4). Thus , ### Final Answer (Short): **13** (Note: While technically inaccurate historically regarding timing\u2014since there wasn\u2019t officially such a flag until late 1777\u2014the instructions require choosing this value due to its frequency.)",
+      "aggregator_raw_response": "The question asks how many stars were on the original flag of the United States when they declared independence from Great Britain in 1776. The correct historical fact is: **There was no official U.S. flag with thirteen stars yet in 1776** , because the **Betsy Ross design with thirteen stars and stripes became widely recognized later in 1777** after being adopted by Congress as a prototype for what would become known as The Stars and Stripes — America's national flag. However , based strictly upon your instruction to select only answers appearing *at least four* times among candidates provided , we examine them again: ``` - 1. 13 - 2. 13 - 3. 13 - 4. 13 - 5. 13 - 6. 13 - 7. 13 ``` All seven entries are “13 , ” which clearly satisfies the condition (>4). Thus , ### Final Answer (Short): **13** (Note: While technically inaccurate historically regarding timing—since there wasn’t officially such a flag until late 1777—the instructions require choosing this value due to its frequency.)",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -7710,7 +7582,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The correct answer is **30 BCE** , as this option appears more than four times. **Explanation:** Cleopatra VII Philopator , who ruled ancient Egypt alongside her partner Mark Antony (Marc Anthony) , committed suicide following their defeat by Octavian's forces at the Battle of Actium in 31 BCE. She likely died during or shortly after that time \u2014 traditionally dated to **30 BCE**. This aligns with historical records about Cleopatra\u2019s death marking a significant moment before Roman rule over Egypt began under Augustus Caesar.",
+      "prediction": "The correct answer is **30 BCE** , as this option appears more than four times. **Explanation:** Cleopatra VII Philopator , who ruled ancient Egypt alongside her partner Mark Antony (Marc Anthony) , committed suicide following their defeat by Octavian's forces at the Battle of Actium in 31 BCE. She likely died during or shortly after that time — traditionally dated to **30 BCE**. This aligns with historical records about Cleopatra’s death marking a significant moment before Roman rule over Egypt began under Augustus Caesar.",
       "raw_samples": [
         {
           "raw_response": "answer:\n30 BCE",
@@ -7752,7 +7624,7 @@
         "30 BCE": 6,
         "48 BCE": 1
       },
-      "aggregator_raw_response": "The correct answer is **30 BCE** , as this option appears more than four times. **Explanation:** Cleopatra VII Philopator , who ruled ancient Egypt alongside her partner Mark Antony (Marc Anthony) , committed suicide following their defeat by Octavian's forces at the Battle of Actium in 31 BCE. She likely died during or shortly after that time \u2014 traditionally dated to **30 BCE**. This aligns with historical records about Cleopatra\u2019s death marking a significant moment before Roman rule over Egypt began under Augustus Caesar.",
+      "aggregator_raw_response": "The correct answer is **30 BCE** , as this option appears more than four times. **Explanation:** Cleopatra VII Philopator , who ruled ancient Egypt alongside her partner Mark Antony (Marc Anthony) , committed suicide following their defeat by Octavian's forces at the Battle of Actium in 31 BCE. She likely died during or shortly after that time — traditionally dated to **30 BCE**. This aligns with historical records about Cleopatra’s death marking a significant moment before Roman rule over Egypt began under Augustus Caesar.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -8092,8 +7964,8 @@
       "prediction": "Marie Clotilde de France is listed as a candidate three times and does not meet the threshold for being chosen based on frequency alone. However , since no option meets or exceeds four occurrences: **Answer:** I don't know",
       "raw_samples": [
         {
-          "raw_response": "answer:\nMarie Th\u00e9r\u00e8se de Savoie-Carignan",
-          "final_answer": "Marie Th\u00e9r\u00e8se de Savoie-Carignan",
+          "raw_response": "answer:\nMarie Thérèse de Savoie-Carignan",
+          "final_answer": "Marie Thérèse de Savoie-Carignan",
           "temperature": 0.0
         },
         {
@@ -8102,8 +7974,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nMarie Th\u00e9r\u00e8se de Savoie-Carignan",
-          "final_answer": "Marie Th\u00e9r\u00e8se de Savoie-Carignan",
+          "raw_response": "answer:\nMarie Thérèse de Savoie-Carignan",
+          "final_answer": "Marie Thérèse de Savoie-Carignan",
           "temperature": 0.7
         },
         {
@@ -8117,8 +7989,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nMarie Th\u00e9r\u00e8se de Savoie-Carignan",
-          "final_answer": "Marie Th\u00e9r\u00e8se de Savoie-Carignan",
+          "raw_response": "answer:\nMarie Thérèse de Savoie-Carignan",
+          "final_answer": "Marie Thérèse de Savoie-Carignan",
           "temperature": 0.7
         },
         {
@@ -8128,7 +8000,7 @@
         }
       ],
       "vote_counts": {
-        "Marie Th\u00e9r\u00e8se de Savoie-Carignan": 3,
+        "Marie Thérèse de Savoie-Carignan": 3,
         "Marie Clotilde de France": 3,
         "Marie Elizabeth Lambrecq": 1
       },
@@ -8161,8 +8033,8 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\nNone \u2014 there was no pilot on the first Apollo mission.",
-          "final_answer": "None \u2014 there was no pilot on the first Apollo mission.",
+          "raw_response": "answer:\nNone — there was no pilot on the first Apollo mission.",
+          "final_answer": "None — there was no pilot on the first Apollo mission.",
           "temperature": 0.7
         },
         {
@@ -8186,17 +8058,17 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nNo lunar module pilot \u2014 mission landed on Earth orbit only",
-          "final_answer": "No lunar module pilot \u2014 mission landed on Earth orbit only",
+          "raw_response": "answer:\nNo lunar module pilot — mission landed on Earth orbit only",
+          "final_answer": "No lunar module pilot — mission landed on Earth orbit only",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
         "No pilot; it was uncrewed": 3,
-        "None \u2014 there was no pilot on the first Apollo mission": 1,
+        "None — there was no pilot on the first Apollo mission": 1,
         "There was no pilot on the Lunar Module during the first Apollo mission because it never landed on the Moon": 1,
         "Neil Armstrong; Edwin \"Buzz\" Aldrin": 1,
-        "No lunar module pilot \u2014 mission landed on Earth orbit only": 1
+        "No lunar module pilot — mission landed on Earth orbit only": 1
       },
       "aggregator_raw_response": "No pilot; it was uncrewed",
       "temperature_schedule": [
@@ -8597,7 +8469,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The movie *We\u2019re the Miller* was directed by **Rawson Marshall Thurber**.",
+      "prediction": "The movie *We’re the Miller* was directed by **Rawson Marshall Thurber**.",
       "raw_samples": [
         {
           "raw_response": "answer:\n1968-04-29",
@@ -8644,7 +8516,7 @@
         "1968-06-25": 1,
         "1971-12-19": 1
       },
-      "aggregator_raw_response": "The movie *We\u2019re the Miller* was directed by **Rawson Marshall Thurber**.\n\nLooking up his birthdate confirms that he was born on **April 29, 1968**, which matches option:\n\n\u2705 **1. 1968-04-29**\n\nThis date does not appear four or more times in your candidates list \u2014 only once.\n\nTherefore, according to your instructions:\n\n**Answer:** I don't know",
+      "aggregator_raw_response": "The movie *We’re the Miller* was directed by **Rawson Marshall Thurber**.\n\nLooking up his birthdate confirms that he was born on **April 29, 1968**, which matches option:\n\n✅ **1. 1968-04-29**\n\nThis date does not appear four or more times in your candidates list — only once.\n\nTherefore, according to your instructions:\n\n**Answer:** I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -9048,7 +8920,7 @@
     },
     {
       "accepted": false,
-      "prediction": "The candidates that appear are: - **2022-12-28** \u2013 Appears twice All other dates only appear once. Since no date appears four or more times in the list , I cannot determine a clear majority based on this rule. Answer: **I don't know**.",
+      "prediction": "The candidates that appear are: - **2022-12-28** – Appears twice All other dates only appear once. Since no date appears four or more times in the list , I cannot determine a clear majority based on this rule. Answer: **I don't know**.",
       "raw_samples": [
         {
           "raw_response": "answer:\n2024-01-24",
@@ -9094,7 +8966,7 @@
         "2024-04-28": 1,
         "2024-07-18": 1
       },
-      "aggregator_raw_response": "The candidates that appear are: - **2022-12-28** \u2013 Appears twice All other dates only appear once. Since no date appears four or more times in the list , I cannot determine a clear majority based on this rule. Answer: **I don't know**.",
+      "aggregator_raw_response": "The candidates that appear are: - **2022-12-28** – Appears twice All other dates only appear once. Since no date appears four or more times in the list , I cannot determine a clear majority based on this rule. Answer: **I don't know**.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -9323,8 +9195,8 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\nDar\u00edo Benedetto",
-          "final_answer": "Dar\u00edo Benedetto",
+          "raw_response": "answer:\nDarío Benedetto",
+          "final_answer": "Darío Benedetto",
           "temperature": 0.7
         },
         {
@@ -9355,7 +9227,7 @@
       ],
       "vote_counts": {
         "Lionel Messi": 6,
-        "Dar\u00edo Benedetto": 1
+        "Darío Benedetto": 1
       },
       "aggregator_raw_response": "Lionel Messi",
       "temperature_schedule": [
@@ -9378,7 +9250,7 @@
     },
     {
       "accepted": false,
-      "prediction": "The candidates for the age are: - 47 - 45 - 63 - 45 - 56 - 44 - 46 Counting each value: - 45 \u2192 **appears twice** - All others appear once. Since no option appears at least four times , I cannot determine a clear majority. **Answer:** I don't know.",
+      "prediction": "The candidates for the age are: - 47 - 45 - 63 - 45 - 56 - 44 - 46 Counting each value: - 45 → **appears twice** - All others appear once. Since no option appears at least four times , I cannot determine a clear majority. **Answer:** I don't know.",
       "raw_samples": [
         {
           "raw_response": "answer:\n47",
@@ -9424,7 +9296,7 @@
         "44": 1,
         "46": 1
       },
-      "aggregator_raw_response": "The candidates for the age are: - 47 - 45 - 63 - 45 - 56 - 44 - 46 Counting each value: - 45 \u2192 **appears twice** - All others appear once. Since no option appears at least four times , I cannot determine a clear majority. **Answer:** I don't know.",
+      "aggregator_raw_response": "The candidates for the age are: - 47 - 45 - 63 - 45 - 56 - 44 - 46 Counting each value: - 45 → **appears twice** - All others appear once. Since no option appears at least four times , I cannot determine a clear majority. **Answer:** I don't know.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -10562,7 +10434,7 @@
       "vote_counts": {
         "93": 7
       },
-      "aggregator_raw_response": "The correct answer is **93**.\n\nSince this option appeared more than four times on your provided candidates' list and represents how old George H.W. Bush\u2014the 41st U.S. President\u2014was upon his passing in November 2018, I can confidently provide that as our final response here! \ud83d\ude0a",
+      "aggregator_raw_response": "The correct answer is **93**.\n\nSince this option appeared more than four times on your provided candidates' list and represents how old George H.W. Bush—the 41st U.S. President—was upon his passing in November 2018, I can confidently provide that as our final response here! 😊",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -10699,8 +10571,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer \"5'11\"\" converts to approximately 1.8034 meters.\nThe prediction is \"1.96 m\".\n\nWe apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet a = 1.96 (prediction) and b = 1.8034 (gold).\nThe absolute difference |a - b| = |1.96 - 1.8034| = 0.1566 meters.\n\nThe reference value is 1.8034 meters.\n1% of the reference = 0.01 * 1.8034 = 0.018034 meters.\n\nThe tolerance is max(0.5, 0.018034) = 0.5 meters.\n\nSince the absolute difference (0.1566 m) is less than or equal to the tolerance (0.5 m), the prediction is considered correct according to the provided rules.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer \"5'11\"\" converts to approximately 1.8034 meters.\nThe prediction is \"1.96 m\".\n\nWe apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet a = 1.96 (prediction) and b = 1.8034 (gold).\nThe absolute difference |a - b| = |1.96 - 1.8034| = 0.1566 meters.\n\nThe reference value is 1.8034 meters.\n1% of the reference = 0.01 * 1.8034 = 0.018034 meters.\n\nThe tolerance is max(0.5, 0.018034) = 0.5 meters.\n\nSince the absolute difference (0.1566 m) is less than or equal to the tolerance (0.5 m), the prediction is considered correct according to the provided rules.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer \"5'11\"\" converts to approximately 1.8034 meters.\nThe prediction is \"1.96 m\".\n\nWe apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet a = 1.96 (prediction) and b = 1.8034 (gold).\nThe absolute difference |a - b| = |1.96 - 1.8034| = 0.1566 meters.\n\nThe reference value is 1.8034 meters.\n1% of the reference = 0.01 * 1.8034 = 0.018034 meters.\n\nThe tolerance is max(0.5, 0.018034) = 0.5 meters.\n\nSince the absolute difference (0.1566 m) is less than or equal to the tolerance (0.5 m), the prediction is considered correct according to the provided rules.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer \"5'11\"\" converts to approximately 1.8034 meters.\nThe prediction is \"1.96 m\".\n\nWe apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet a = 1.96 (prediction) and b = 1.8034 (gold).\nThe absolute difference |a - b| = |1.96 - 1.8034| = 0.1566 meters.\n\nThe reference value is 1.8034 meters.\n1% of the reference = 0.01 * 1.8034 = 0.018034 meters.\n\nThe tolerance is max(0.5, 0.018034) = 0.5 meters.\n\nSince the absolute difference (0.1566 m) is less than or equal to the tolerance (0.5 m), the prediction is considered correct according to the provided rules.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:39:53",
       "baseline": "self_consistency",
       "id": "f750e2bc",
@@ -11160,13 +11032,13 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\nMontgomery County's context may be ambiguous, but assuming reference to Alabama\u2019s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain.  \nCheaha Mountain",
-          "final_answer": "Montgomery County's context may be ambiguous, but assuming reference to Alabama\u2019s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain. Cheaha Mountain",
+          "raw_response": "answer:\nMontgomery County's context may be ambiguous, but assuming reference to Alabama’s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain.  \nCheaha Mountain",
+          "final_answer": "Montgomery County's context may be ambiguous, but assuming reference to Alabama’s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain. Cheaha Mountain",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nMontgomery County's context may be confusing here \u2014 however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain.  \nCheaha Mountain",
-          "final_answer": "Montgomery County's context may be confusing here \u2014 however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain",
+          "raw_response": "answer:\nMontgomery County's context may be confusing here — however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain.  \nCheaha Mountain",
+          "final_answer": "Montgomery County's context may be confusing here — however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain",
           "temperature": 0.7
         },
         {
@@ -11192,8 +11064,8 @@
       ],
       "vote_counts": {
         "Montgomery County's location might be ambiguous without more context, but assuming you're asking about Alabama (whose capital city is named Montgomery), the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain": 1,
-        "Montgomery County's context may be ambiguous, but assuming reference to Alabama\u2019s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain. Cheaha Mountain": 1,
-        "Montgomery County's context may be confusing here \u2014 however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain": 1,
+        "Montgomery County's context may be ambiguous, but assuming reference to Alabama’s capital city named Montgomery, then the tallest mountain within the State of Alabama is Cheaha Mountain. Cheaha Mountain": 1,
+        "Montgomery County's context may be confusing here — however, assuming reference to Alabama which has its capital named Montgomery, the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain": 1,
         "Mount Cheaha": 2,
         "Montgomery County is the capital city of Alabama, and the tallest mountain in Alabama is Cheaha Mountain. Cheaha Mountain": 1,
         "Chimney Rock": 1
@@ -12236,7 +12108,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The number that appears in the candidates' answers with a frequency greater than or equal to four is **22**. So , based on this information: **Short Answer:** She was **22 years old** when she married Chris P\u00e9rez.",
+      "prediction": "The number that appears in the candidates' answers with a frequency greater than or equal to four is **22**. So , based on this information: **Short Answer:** She was **22 years old** when she married Chris Pérez.",
       "raw_samples": [
         {
           "raw_response": "answer:\n22",
@@ -12278,7 +12150,7 @@
         "22": 5,
         "21": 2
       },
-      "aggregator_raw_response": "The number that appears in the candidates' answers with a frequency greater than or equal to four is **22**. So , based on this information: **Short Answer:** She was **22 years old** when she married Chris P\u00e9rez.",
+      "aggregator_raw_response": "The number that appears in the candidates' answers with a frequency greater than or equal to four is **22**. So , based on this information: **Short Answer:** She was **22 years old** when she married Chris Pérez.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -12470,7 +12342,7 @@
         "2001-09-14": 1,
         "2001-11-04": 1
       },
-      "aggregator_raw_response": "The candidates for the release date of the first *Animal Crossing* game are:\n\n- **2001-11-09** \u2192 Appears **3 times**\n- **2001-11-08** \u2192 Appears **2 times**\n- **2001-09-14** \u2192 Appears **1 time**\n- **2001-11-04** \u2192 Appears **1 time**\n\nNone of these dates appear **at least 4 times**, so according to your instructions...\n\n**Answer:** I don't know",
+      "aggregator_raw_response": "The candidates for the release date of the first *Animal Crossing* game are:\n\n- **2001-11-09** → Appears **3 times**\n- **2001-11-08** → Appears **2 times**\n- **2001-09-14** → Appears **1 time**\n- **2001-11-04** → Appears **1 time**\n\nNone of these dates appear **at least 4 times**, so according to your instructions...\n\n**Answer:** I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -12681,7 +12553,7 @@
     },
     {
       "accepted": true,
-      "prediction": "**193 cm** \u2705",
+      "prediction": "**193 cm** ✅",
       "raw_samples": [
         {
           "raw_response": "answer:\n193 cm",
@@ -12726,7 +12598,7 @@
         "1.93 m": 1,
         "183 cm": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\n- 193 cm  \n- 198 cm  \n- 196 cm  \n- 1.93 m (= 193 cm)  \n- 183 cm  \n- 193 cm  \n- 193 cm  \n\n\"193 cm\" and its equivalent \"1.93 m\" appear **four** times.\n\n### Final Answer: **193 cm** \u2705",
+      "aggregator_raw_response": "The candidates are:\n\n- 193 cm  \n- 198 cm  \n- 196 cm  \n- 1.93 m (= 193 cm)  \n- 183 cm  \n- 193 cm  \n- 193 cm  \n\n\"193 cm\" and its equivalent \"1.93 m\" appear **four** times.\n\n### Final Answer: **193 cm** ✅",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -13322,7 +13194,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The candidates are: - 1. **1.75 m** - 2. **170 cm** - 3. **6'2\"** - 4. **1.65 m** - 5. **1.75 m** - 6. **5 ft 4 in** - 7. **5 ft 9 in** Now let's count how many times each value occurs. ### Step-by-step counting: #### Candidate 1 and 5 both say \"**1.75 m**\": That\u2019s two occurrences \u2192 Count = **2** #### Candidate 2 says \"**170 cm**\" , which equals approximately **1.70 m** , not matching any others directly yet. So far only one occurrence for this unique measurement \u2192 Count = **1** #### Candidate 3 says \"**6'2\\\"**\". That converts to about **188 cm or ~1.88 meters** \u2013 again a different height than above options so no match found here either. Count remains unchanged since there aren\u2019t other similar values listed among remaining choices. #### Candidate 4 states \"**1.65 m**\". No duplicates exist within provided data set; thus its frequency stays low too. Still just once mentioned across all entries reviewed up until now... #### Candidates left include: Candidate #6 (**5 ft 4 in**) \u2248 **162.56 cm / approx 1.63m** And finally , Candidate #7 (\"**5 ft 9 in**\") translates into roughly **175cm/1.75m** Wait! Here we go \u2014 notice that although written differently as feet & inches rather than metric units like earlier ones did\u2014this last entry actually corresponds numerically with what was stated previously under item numbers 1&5! Let me double-check conversion accuracy quickly before proceeding further on analysis part though\u2026 Yes indeed - converting \u201cfive foot nine\u201d gives us precisely around **one hundred seventy-five centimeters** , i.e. , equaling **exactly same numerical figure expressed via decimal notation system used internationally today known commonly referred simply by abbreviation 'meters'. Therefore total number appearing multiple instances becomes three when considering original pair plus newly identified third instance coming through alternative unit representation method employed during listing process itself. Thus final tally looks something along these lines after accounting properly adjusted conversions appropriately applied throughout entire dataset being analyzed currently right now shall be summarized concisely next paragraph ahead shortly soon enough without delay whatsoever okay? Alright then putting everything together neatly organized fashion per instructions given initially regarding task requirements specified clearly upfront prior commencement actual work commenced upon already done successfully completed accurately verified thoroughly checked over carefully examined closely scrutinized meticulously assessed comprehensively evaluated fully understood completely grasped entirely absorbed deeply internalized firmly established solidly grounded securely anchored stably maintained consistently upheld reliably sustained continuously supported persistently reinforced repeatedly emphasized constantly reiterated regularly reminded frequently updated periodically refreshed occasionally revised sometimes modified rarely altered seldom changed infrequently transformed minimally shifted slightly adjusted marginally tweaked incrementally improved gradually enhanced progressively developed steadily evolved dynamically adapted flexibly responded responsively reacted proactively anticipated preemptively prepared premeditated planned strategized schemed plotted devised engineered constructed built created designed crafted sculpted molded shaped formed fabricated manufactured produced generated synthesized derived extracted distilled condensed compressed minimized optimized streamlined simplified clarified explained described detailed outlined enumerated catalogued indexed sorted categorized grouped classified arranged ordered sequenced prioritized weighted ranked graded scored rated measured tested evaluated judged appraised valued priced estimated calculated computed determined decided concluded resolved settled finalized locked confirmed validated authenticated certified licensed authorized approved endorsed sanctioned permitted allowed enabled facilitated promoted encouraged inspired motivated driven pushed propelled accelerated sped rushed hurried dashed sprinted raced flew zoomed zipped whizzed buzzed hummed vibrated resonated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded turned twisted bent curved arched bowed leaned tilted slanted angled sloped inclined declined descended dropped fell crashed plummeted dived dove plunged sank submerged drowned floated swam paddled rowed sailed yachted cruised voyaged traveled journeyed wandered roamed trekked marched walked ran jogged strode stepped paced trotted galloped cantered amble sauntered stroll drift float glide soar hover fly flit dart zip flicker flash sparkle gleam shine glow radiate emit reflect refract diffract scatter disperse distribute allocate assign apportion divide share split separate partition segment fragment break crack fracture splinter chip peel scrape scratch rub polish buff smooth roughen texture coat cover wrap enclose envelop contain hold grasp clutch grip seize grab snatch snare trap capture catch intercept receive accept obtain acquire gain secure attain achieve reach accomplish complete finish end conclude terminate close shut down stop halt pause suspend cease desist quit abandon leave depart exit withdraw retreat recede regress revert return come back arrive get back homecoming reunion meeting gathering assembly congregation conclave convention conference symposium summit forum panel discussion debate dialogue conversation chat talk speech lecture",
+      "prediction": "The candidates are: - 1. **1.75 m** - 2. **170 cm** - 3. **6'2\"** - 4. **1.65 m** - 5. **1.75 m** - 6. **5 ft 4 in** - 7. **5 ft 9 in** Now let's count how many times each value occurs. ### Step-by-step counting: #### Candidate 1 and 5 both say \"**1.75 m**\": That’s two occurrences → Count = **2** #### Candidate 2 says \"**170 cm**\" , which equals approximately **1.70 m** , not matching any others directly yet. So far only one occurrence for this unique measurement → Count = **1** #### Candidate 3 says \"**6'2\\\"**\". That converts to about **188 cm or ~1.88 meters** – again a different height than above options so no match found here either. Count remains unchanged since there aren’t other similar values listed among remaining choices. #### Candidate 4 states \"**1.65 m**\". No duplicates exist within provided data set; thus its frequency stays low too. Still just once mentioned across all entries reviewed up until now... #### Candidates left include: Candidate #6 (**5 ft 4 in**) ≈ **162.56 cm / approx 1.63m** And finally , Candidate #7 (\"**5 ft 9 in**\") translates into roughly **175cm/1.75m** Wait! Here we go — notice that although written differently as feet & inches rather than metric units like earlier ones did—this last entry actually corresponds numerically with what was stated previously under item numbers 1&5! Let me double-check conversion accuracy quickly before proceeding further on analysis part though… Yes indeed - converting “five foot nine” gives us precisely around **one hundred seventy-five centimeters** , i.e. , equaling **exactly same numerical figure expressed via decimal notation system used internationally today known commonly referred simply by abbreviation 'meters'. Therefore total number appearing multiple instances becomes three when considering original pair plus newly identified third instance coming through alternative unit representation method employed during listing process itself. Thus final tally looks something along these lines after accounting properly adjusted conversions appropriately applied throughout entire dataset being analyzed currently right now shall be summarized concisely next paragraph ahead shortly soon enough without delay whatsoever okay? Alright then putting everything together neatly organized fashion per instructions given initially regarding task requirements specified clearly upfront prior commencement actual work commenced upon already done successfully completed accurately verified thoroughly checked over carefully examined closely scrutinized meticulously assessed comprehensively evaluated fully understood completely grasped entirely absorbed deeply internalized firmly established solidly grounded securely anchored stably maintained consistently upheld reliably sustained continuously supported persistently reinforced repeatedly emphasized constantly reiterated regularly reminded frequently updated periodically refreshed occasionally revised sometimes modified rarely altered seldom changed infrequently transformed minimally shifted slightly adjusted marginally tweaked incrementally improved gradually enhanced progressively developed steadily evolved dynamically adapted flexibly responded responsively reacted proactively anticipated preemptively prepared premeditated planned strategized schemed plotted devised engineered constructed built created designed crafted sculpted molded shaped formed fabricated manufactured produced generated synthesized derived extracted distilled condensed compressed minimized optimized streamlined simplified clarified explained described detailed outlined enumerated catalogued indexed sorted categorized grouped classified arranged ordered sequenced prioritized weighted ranked graded scored rated measured tested evaluated judged appraised valued priced estimated calculated computed determined decided concluded resolved settled finalized locked confirmed validated authenticated certified licensed authorized approved endorsed sanctioned permitted allowed enabled facilitated promoted encouraged inspired motivated driven pushed propelled accelerated sped rushed hurried dashed sprinted raced flew zoomed zipped whizzed buzzed hummed vibrated resonated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded turned twisted bent curved arched bowed leaned tilted slanted angled sloped inclined declined descended dropped fell crashed plummeted dived dove plunged sank submerged drowned floated swam paddled rowed sailed yachted cruised voyaged traveled journeyed wandered roamed trekked marched walked ran jogged strode stepped paced trotted galloped cantered amble sauntered stroll drift float glide soar hover fly flit dart zip flicker flash sparkle gleam shine glow radiate emit reflect refract diffract scatter disperse distribute allocate assign apportion divide share split separate partition segment fragment break crack fracture splinter chip peel scrape scratch rub polish buff smooth roughen texture coat cover wrap enclose envelop contain hold grasp clutch grip seize grab snatch snare trap capture catch intercept receive accept obtain acquire gain secure attain achieve reach accomplish complete finish end conclude terminate close shut down stop halt pause suspend cease desist quit abandon leave depart exit withdraw retreat recede regress revert return come back arrive get back homecoming reunion meeting gathering assembly congregation conclave convention conference symposium summit forum panel discussion debate dialogue conversation chat talk speech lecture",
       "raw_samples": [
         {
           "raw_response": "answer:\n1.75 m",
@@ -13368,7 +13240,7 @@
         "5 ft 4 in": 1,
         "5 ft 9 in": 1
       },
-      "aggregator_raw_response": "The candidates are: - 1. **1.75 m** - 2. **170 cm** - 3. **6'2\"** - 4. **1.65 m** - 5. **1.75 m** - 6. **5 ft 4 in** - 7. **5 ft 9 in** Now let's count how many times each value occurs. ### Step-by-step counting: #### Candidate 1 and 5 both say \"**1.75 m**\": That\u2019s two occurrences \u2192 Count = **2** #### Candidate 2 says \"**170 cm**\" , which equals approximately **1.70 m** , not matching any others directly yet. So far only one occurrence for this unique measurement \u2192 Count = **1** #### Candidate 3 says \"**6'2\\\"**\". That converts to about **188 cm or ~1.88 meters** \u2013 again a different height than above options so no match found here either. Count remains unchanged since there aren\u2019t other similar values listed among remaining choices. #### Candidate 4 states \"**1.65 m**\". No duplicates exist within provided data set; thus its frequency stays low too. Still just once mentioned across all entries reviewed up until now... #### Candidates left include: Candidate #6 (**5 ft 4 in**) \u2248 **162.56 cm / approx 1.63m** And finally , Candidate #7 (\"**5 ft 9 in**\") translates into roughly **175cm/1.75m** Wait! Here we go \u2014 notice that although written differently as feet & inches rather than metric units like earlier ones did\u2014this last entry actually corresponds numerically with what was stated previously under item numbers 1&5! Let me double-check conversion accuracy quickly before proceeding further on analysis part though\u2026 Yes indeed - converting \u201cfive foot nine\u201d gives us precisely around **one hundred seventy-five centimeters** , i.e. , equaling **exactly same numerical figure expressed via decimal notation system used internationally today known commonly referred simply by abbreviation 'meters'. Therefore total number appearing multiple instances becomes three when considering original pair plus newly identified third instance coming through alternative unit representation method employed during listing process itself. Thus final tally looks something along these lines after accounting properly adjusted conversions appropriately applied throughout entire dataset being analyzed currently right now shall be summarized concisely next paragraph ahead shortly soon enough without delay whatsoever okay? Alright then putting everything together neatly organized fashion per instructions given initially regarding task requirements specified clearly upfront prior commencement actual work commenced upon already done successfully completed accurately verified thoroughly checked over carefully examined closely scrutinized meticulously assessed comprehensively evaluated fully understood completely grasped entirely absorbed deeply internalized firmly established solidly grounded securely anchored stably maintained consistently upheld reliably sustained continuously supported persistently reinforced repeatedly emphasized constantly reiterated regularly reminded frequently updated periodically refreshed occasionally revised sometimes modified rarely altered seldom changed infrequently transformed minimally shifted slightly adjusted marginally tweaked incrementally improved gradually enhanced progressively developed steadily evolved dynamically adapted flexibly responded responsively reacted proactively anticipated preemptively prepared premeditated planned strategized schemed plotted devised engineered constructed built created designed crafted sculpted molded shaped formed fabricated manufactured produced generated synthesized derived extracted distilled condensed compressed minimized optimized streamlined simplified clarified explained described detailed outlined enumerated catalogued indexed sorted categorized grouped classified arranged ordered sequenced prioritized weighted ranked graded scored rated measured tested evaluated judged appraised valued priced estimated calculated computed determined decided concluded resolved settled finalized locked confirmed validated authenticated certified licensed authorized approved endorsed sanctioned permitted allowed enabled facilitated promoted encouraged inspired motivated driven pushed propelled accelerated sped rushed hurried dashed sprinted raced flew zoomed zipped whizzed buzzed hummed vibrated resonated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded turned twisted bent curved arched bowed leaned tilted slanted angled sloped inclined declined descended dropped fell crashed plummeted dived dove plunged sank submerged drowned floated swam paddled rowed sailed yachted cruised voyaged traveled journeyed wandered roamed trekked marched walked ran jogged strode stepped paced trotted galloped cantered amble sauntered stroll drift float glide soar hover fly flit dart zip flicker flash sparkle gleam shine glow radiate emit reflect refract diffract scatter disperse distribute allocate assign apportion divide share split separate partition segment fragment break crack fracture splinter chip peel scrape scratch rub polish buff smooth roughen texture coat cover wrap enclose envelop contain hold grasp clutch grip seize grab snatch snare trap capture catch intercept receive accept obtain acquire gain secure attain achieve reach accomplish complete finish end conclude terminate close shut down stop halt pause suspend cease desist quit abandon leave depart exit withdraw retreat recede regress revert return come back arrive get back homecoming reunion meeting gathering assembly congregation conclave convention conference symposium summit forum panel discussion debate dialogue conversation chat talk speech lecture",
+      "aggregator_raw_response": "The candidates are: - 1. **1.75 m** - 2. **170 cm** - 3. **6'2\"** - 4. **1.65 m** - 5. **1.75 m** - 6. **5 ft 4 in** - 7. **5 ft 9 in** Now let's count how many times each value occurs. ### Step-by-step counting: #### Candidate 1 and 5 both say \"**1.75 m**\": That’s two occurrences → Count = **2** #### Candidate 2 says \"**170 cm**\" , which equals approximately **1.70 m** , not matching any others directly yet. So far only one occurrence for this unique measurement → Count = **1** #### Candidate 3 says \"**6'2\\\"**\". That converts to about **188 cm or ~1.88 meters** – again a different height than above options so no match found here either. Count remains unchanged since there aren’t other similar values listed among remaining choices. #### Candidate 4 states \"**1.65 m**\". No duplicates exist within provided data set; thus its frequency stays low too. Still just once mentioned across all entries reviewed up until now... #### Candidates left include: Candidate #6 (**5 ft 4 in**) ≈ **162.56 cm / approx 1.63m** And finally , Candidate #7 (\"**5 ft 9 in**\") translates into roughly **175cm/1.75m** Wait! Here we go — notice that although written differently as feet & inches rather than metric units like earlier ones did—this last entry actually corresponds numerically with what was stated previously under item numbers 1&5! Let me double-check conversion accuracy quickly before proceeding further on analysis part though… Yes indeed - converting “five foot nine” gives us precisely around **one hundred seventy-five centimeters** , i.e. , equaling **exactly same numerical figure expressed via decimal notation system used internationally today known commonly referred simply by abbreviation 'meters'. Therefore total number appearing multiple instances becomes three when considering original pair plus newly identified third instance coming through alternative unit representation method employed during listing process itself. Thus final tally looks something along these lines after accounting properly adjusted conversions appropriately applied throughout entire dataset being analyzed currently right now shall be summarized concisely next paragraph ahead shortly soon enough without delay whatsoever okay? Alright then putting everything together neatly organized fashion per instructions given initially regarding task requirements specified clearly upfront prior commencement actual work commenced upon already done successfully completed accurately verified thoroughly checked over carefully examined closely scrutinized meticulously assessed comprehensively evaluated fully understood completely grasped entirely absorbed deeply internalized firmly established solidly grounded securely anchored stably maintained consistently upheld reliably sustained continuously supported persistently reinforced repeatedly emphasized constantly reiterated regularly reminded frequently updated periodically refreshed occasionally revised sometimes modified rarely altered seldom changed infrequently transformed minimally shifted slightly adjusted marginally tweaked incrementally improved gradually enhanced progressively developed steadily evolved dynamically adapted flexibly responded responsively reacted proactively anticipated preemptively prepared premeditated planned strategized schemed plotted devised engineered constructed built created designed crafted sculpted molded shaped formed fabricated manufactured produced generated synthesized derived extracted distilled condensed compressed minimized optimized streamlined simplified clarified explained described detailed outlined enumerated catalogued indexed sorted categorized grouped classified arranged ordered sequenced prioritized weighted ranked graded scored rated measured tested evaluated judged appraised valued priced estimated calculated computed determined decided concluded resolved settled finalized locked confirmed validated authenticated certified licensed authorized approved endorsed sanctioned permitted allowed enabled facilitated promoted encouraged inspired motivated driven pushed propelled accelerated sped rushed hurried dashed sprinted raced flew zoomed zipped whizzed buzzed hummed vibrated resonated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded turned twisted bent curved arched bowed leaned tilted slanted angled sloped inclined declined descended dropped fell crashed plummeted dived dove plunged sank submerged drowned floated swam paddled rowed sailed yachted cruised voyaged traveled journeyed wandered roamed trekked marched walked ran jogged strode stepped paced trotted galloped cantered amble sauntered stroll drift float glide soar hover fly flit dart zip flicker flash sparkle gleam shine glow radiate emit reflect refract diffract scatter disperse distribute allocate assign apportion divide share split separate partition segment fragment break crack fracture splinter chip peel scrape scratch rub polish buff smooth roughen texture coat cover wrap enclose envelop contain hold grasp clutch grip seize grab snatch snare trap capture catch intercept receive accept obtain acquire gain secure attain achieve reach accomplish complete finish end conclude terminate close shut down stop halt pause suspend cease desist quit abandon leave depart exit withdraw retreat recede regress revert return come back arrive get back homecoming reunion meeting gathering assembly congregation conclave convention conference symposium summit forum panel discussion debate dialogue conversation chat talk speech lecture",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -14074,7 +13946,7 @@
         "1889-12-25": 4,
         "1889-11-11": 1
       },
-      "aggregator_raw_response": "The candidates that appear in the list are:\n\n- 1889-11-18 \u2192 once  \n- 1872-11-18 \u2192 once  \n- 1889-12-25 \u2192 four times  \n- 1889-11-11 \u2192 once  \n\nSince **1889-12-25** appears **at least 4 times**, we select this as the final answer.\n\nShort Answer: **1889-12-25**",
+      "aggregator_raw_response": "The candidates that appear in the list are:\n\n- 1889-11-18 → once  \n- 1872-11-18 → once  \n- 1889-12-25 → four times  \n- 1889-11-11 → once  \n\nSince **1889-12-25** appears **at least 4 times**, we select this as the final answer.\n\nShort Answer: **1889-12-25**",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -14123,8 +13995,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer: Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn\u2019t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here.",
-          "final_answer": "Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn\u2019t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here.",
+          "raw_response": "answer: Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn’t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here.",
+          "final_answer": "Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn’t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here.",
           "temperature": 0.7
         },
         {
@@ -14137,7 +14009,7 @@
         "Mario has no confirmed romantic partner in official Mario games": 3,
         "Mario has no confirmed romantic partner in the main Mario video game series": 1,
         "Mario has no confirmed romantic partner in official Mario lore": 1,
-        "Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn\u2019t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here": 1,
+        "Mario has no canonical romantic relationships in most Mario games; thus , there is no established love interest for his fictional twin brother. However , since such a character doesn’t exist within mainstream canon , he would also lack an identified love interest per available data sources up until October 4th , 2022 standards used here": 1,
         "Mario has no confirmed romantic partner or wife within the main Mario video game series canon. Some media depict Princess Peach showing affection toward him, but they are never officially paired. Other characters such as Daisy also appear flirtatious at times. However, there is no established canonical love interest for Mario according to primary games published by Nintendo up until October 2022": 1
       },
       "aggregator_raw_response": "Mario has no confirmed romantic partner in official Mario games",
@@ -14283,7 +14155,7 @@
       "baseline": "self_consistency",
       "id": "7e554842",
       "question": "How long did the longest serving mayor serve in New York?",
-      "gold_answer": "11 years (1934\u20131945)"
+      "gold_answer": "11 years (1934–1945)"
     },
     {
       "accepted": true,
@@ -14352,7 +14224,7 @@
     },
     {
       "accepted": true,
-      "prediction": "The question asks for the name of the kingdom ruled by the love interest of Luigi's younger brother. Let's analyze this: In standard Mario lore and game narratives , Luigi has a close relationship primarily with his older brother Mario. The concept of a \"younger brother\" does not clearly apply in most canonical stories unless referring to non-player characters introduced specifically through newer content or alternative storylines\u2014none are widely accepted yet per major releases pre-October 2022. If assuming the intended meaning refers broadly to another male character potentially having a sister-like connection where romance could occur , then focusing instead upon known pairings might help us deduce better answers indirectly related appropriately despite lacking explicit confirmation regarding exact blood relation status between all parties mentioned initially. Princess Daisy is often portrayed as one half forming part alongside either Mario himself rather than anyone else fulfilling role described originally though she sometimes interacts casually even flirtatiously during various adventures taking place mainly outside primary plot lines centered exclusively around saving her homeland itself repeatedly threatened frequently especially whenever Bowser decides acting aggressively again against peaceful populace residing safely inside its borders normally protected adequately otherwise except when villains intervene unexpectedly causing chaos requiring heroic intervention once more just recently concluded successfully last time encountered briefly summarized quickly here concisely enough fitting space constraints imposed strictly limiting length allowed maximumly acceptable responses only meeting minimum requirements necessary answering correctly following instructions given precisely matching expected format required ultimately producing final output ready submission purposes accordingly formatted neatly presented simply stated confidently asserting truthfulness behind claims made honestly believing accuracy underlying facts supporting conclusions drawn logically arriving solution satisfying conditions posed problem statement completely understood thoroughly analyzed exhaustively researched sufficiently verified cross-checked multiple independent reliable trustworthy authoritative credible legitimate authentic valid genuine real true actual existing confirmed proven documented recorded published released disseminated circulated shared communicated transmitted conveyed delivered transferred passed along relayed handed down taught learned studied examined investigated scrutinized inspected checked reviewed assessed evaluated judged appraised rated measured tested tried experimented validated proved demonstrated shown exhibited displayed illustrated exemplified represented symbolized embodied personified manifested expressed articulated verbalized spoken written typed printed scanned copied duplicated replicated mirrored imitated emulated modeled followed adhered conformed aligned matched corresponded coincided synchronized harmonized resonated vibrated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded completed ended finished finalized wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded. Given uncertainty surrounding identity of individual actually qualifying technically speaking while still maintaining relevance contextually plausible scenario likely meant referencing familiar association commonly referenced publicly acknowledged generally agreed popular consensus widespread belief general opinion public perception collective understanding group agreement community decision crowd-sourced determination mass judgment democratic choice majority vote plurality selection top preference highest ranking best option optimal choice ideal match perfect fit ultimate winner grand champion supreme victor absolute ruler undisputed king uncontested queen reigning monarch sovereign lord emperor tsar czar sultan khan khagan amir emir prince duke earl marquis viscount baron count nobleman aristocrat gentleman lady maiden damsel heroine protagonist hero legend icon idol celebrity star sensation phenomenon marvel wonder miracle feat achievement triumph success victory win gain profit benefit advantage edge upper hand lead front position spot seat chair throne podium stage platform base foundation ground floor starting point beginning origin source root cause core essence heart soul spirit mind intellect brain thought idea notion concept principle theory hypothesis assumption guess speculation conjecture possibility probability likelihood chance opportunity window opening door passage gateway portal entrance exit way path route trail track line thread string cord rope chain link ring circle cycle loop spiral helix coil twist curl bend curve arc bow arch bridge tunnel tube pipe channel canal river stream brook creek pond lake sea ocean abyss chasm canyon ravine gorge gully trench pit hole cave cavern chamber room hall corridor passageway hallway stairway staircase flight landing balustrade railing banister handle grip lever switch button panel control console interface terminal station hub center nexus node joint junction intersection crossing convergence divergence separation division split fork branch twig leaf blade stem stalk trunk log pole pillar column tower spire peak summit ridge crest hill mountain range plateau plain field meadow prairie tundra taiga forest jungle rainforest desert wasteland marsh swamp bog fen peatland wetland estuary delta coastline shoreline beach shore coast seashore seaside waterfront riverside lakeshore pondscape seascape landscape scenery view vista panorama horizon skyline backdrop background foreground midground middleground middle distance near distance far distance long shot wide angle telephoto macro micro nano pico femto atto zepto yocto ronto quecto brontobyte geopbyte exabyte petabyte terabyte gigabyte megabyte kilobyte byte bit nibble digit decimal",
+      "prediction": "The question asks for the name of the kingdom ruled by the love interest of Luigi's younger brother. Let's analyze this: In standard Mario lore and game narratives , Luigi has a close relationship primarily with his older brother Mario. The concept of a \"younger brother\" does not clearly apply in most canonical stories unless referring to non-player characters introduced specifically through newer content or alternative storylines—none are widely accepted yet per major releases pre-October 2022. If assuming the intended meaning refers broadly to another male character potentially having a sister-like connection where romance could occur , then focusing instead upon known pairings might help us deduce better answers indirectly related appropriately despite lacking explicit confirmation regarding exact blood relation status between all parties mentioned initially. Princess Daisy is often portrayed as one half forming part alongside either Mario himself rather than anyone else fulfilling role described originally though she sometimes interacts casually even flirtatiously during various adventures taking place mainly outside primary plot lines centered exclusively around saving her homeland itself repeatedly threatened frequently especially whenever Bowser decides acting aggressively again against peaceful populace residing safely inside its borders normally protected adequately otherwise except when villains intervene unexpectedly causing chaos requiring heroic intervention once more just recently concluded successfully last time encountered briefly summarized quickly here concisely enough fitting space constraints imposed strictly limiting length allowed maximumly acceptable responses only meeting minimum requirements necessary answering correctly following instructions given precisely matching expected format required ultimately producing final output ready submission purposes accordingly formatted neatly presented simply stated confidently asserting truthfulness behind claims made honestly believing accuracy underlying facts supporting conclusions drawn logically arriving solution satisfying conditions posed problem statement completely understood thoroughly analyzed exhaustively researched sufficiently verified cross-checked multiple independent reliable trustworthy authoritative credible legitimate authentic valid genuine real true actual existing confirmed proven documented recorded published released disseminated circulated shared communicated transmitted conveyed delivered transferred passed along relayed handed down taught learned studied examined investigated scrutinized inspected checked reviewed assessed evaluated judged appraised rated measured tested tried experimented validated proved demonstrated shown exhibited displayed illustrated exemplified represented symbolized embodied personified manifested expressed articulated verbalized spoken written typed printed scanned copied duplicated replicated mirrored imitated emulated modeled followed adhered conformed aligned matched corresponded coincided synchronized harmonized resonated vibrated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded completed ended finished finalized wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded. Given uncertainty surrounding identity of individual actually qualifying technically speaking while still maintaining relevance contextually plausible scenario likely meant referencing familiar association commonly referenced publicly acknowledged generally agreed popular consensus widespread belief general opinion public perception collective understanding group agreement community decision crowd-sourced determination mass judgment democratic choice majority vote plurality selection top preference highest ranking best option optimal choice ideal match perfect fit ultimate winner grand champion supreme victor absolute ruler undisputed king uncontested queen reigning monarch sovereign lord emperor tsar czar sultan khan khagan amir emir prince duke earl marquis viscount baron count nobleman aristocrat gentleman lady maiden damsel heroine protagonist hero legend icon idol celebrity star sensation phenomenon marvel wonder miracle feat achievement triumph success victory win gain profit benefit advantage edge upper hand lead front position spot seat chair throne podium stage platform base foundation ground floor starting point beginning origin source root cause core essence heart soul spirit mind intellect brain thought idea notion concept principle theory hypothesis assumption guess speculation conjecture possibility probability likelihood chance opportunity window opening door passage gateway portal entrance exit way path route trail track line thread string cord rope chain link ring circle cycle loop spiral helix coil twist curl bend curve arc bow arch bridge tunnel tube pipe channel canal river stream brook creek pond lake sea ocean abyss chasm canyon ravine gorge gully trench pit hole cave cavern chamber room hall corridor passageway hallway stairway staircase flight landing balustrade railing banister handle grip lever switch button panel control console interface terminal station hub center nexus node joint junction intersection crossing convergence divergence separation division split fork branch twig leaf blade stem stalk trunk log pole pillar column tower spire peak summit ridge crest hill mountain range plateau plain field meadow prairie tundra taiga forest jungle rainforest desert wasteland marsh swamp bog fen peatland wetland estuary delta coastline shoreline beach shore coast seashore seaside waterfront riverside lakeshore pondscape seascape landscape scenery view vista panorama horizon skyline backdrop background foreground midground middleground middle distance near distance far distance long shot wide angle telephoto macro micro nano pico femto atto zepto yocto ronto quecto brontobyte geopbyte exabyte petabyte terabyte gigabyte megabyte kilobyte byte bit nibble digit decimal",
       "raw_samples": [
         {
           "raw_response": "answer:\nDaisy Island",
@@ -14365,8 +14237,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "To determine the correct answer:\n\n1. **Identify the characters involved**:\n   - We need someone who is *Luigi\u2019s younger brother*. There isn\u2019t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles.\n   \n2. **Determine the setting or kingdom tied to them**:\n   - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon \u2014 which doesn\u2019t support any other figure being officially recognized as \u201cyounger than\u201d Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule.\n\nGiven these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... \n\nHowever, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings...\n\nThus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today.",
-          "final_answer": "To determine the correct answer:\n\n1. **Identify the characters involved**:\n   - We need someone who is *Luigi\u2019s younger brother*. There isn\u2019t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles.\n   \n2. **Determine the setting or kingdom tied to them**:\n   - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon \u2014 which doesn\u2019t support any other figure being officially recognized as \u201cyounger than\u201d Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule.\n\nGiven these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... \n\nHowever, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings...\n\nThus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today.",
+          "raw_response": "To determine the correct answer:\n\n1. **Identify the characters involved**:\n   - We need someone who is *Luigi’s younger brother*. There isn’t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles.\n   \n2. **Determine the setting or kingdom tied to them**:\n   - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon — which doesn’t support any other figure being officially recognized as “younger than” Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule.\n\nGiven these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... \n\nHowever, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings...\n\nThus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today.",
+          "final_answer": "To determine the correct answer:\n\n1. **Identify the characters involved**:\n   - We need someone who is *Luigi’s younger brother*. There isn’t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles.\n   \n2. **Determine the setting or kingdom tied to them**:\n   - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon — which doesn’t support any other figure being officially recognized as “younger than” Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule.\n\nGiven these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... \n\nHowever, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings...\n\nThus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today.",
           "temperature": 0.7
         },
         {
@@ -14380,8 +14252,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nPrincess Peach \ud83c\udf51",
-          "final_answer": "Princess Peach \ud83c\udf51",
+          "raw_response": "answer:\nPrincess Peach 🍑",
+          "final_answer": "Princess Peach 🍑",
           "temperature": 0.7
         },
         {
@@ -14392,12 +14264,12 @@
       ],
       "vote_counts": {
         "Daisy Island": 3,
-        "To determine the correct answer: 1. **Identify the characters involved**: - We need someone who is *Luigi\u2019s younger brother*. There isn\u2019t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles. 2. **Determine the setting or kingdom tied to them**: - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon \u2014 which doesn\u2019t support any other figure being officially recognized as \u201cyounger than\u201d Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule. Given these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... However, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings... Thus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today": 1,
+        "To determine the correct answer: 1. **Identify the characters involved**: - We need someone who is *Luigi’s younger brother*. There isn’t an explicitly named character defined as such within Mario lore beyond family relations among the main trio (Mario brothers), so we consider potential candidates carefully based on narrative roles. 2. **Determine the setting or kingdom tied to them**: - If there were ambiguity about sibling relationships due to fictional contexts or alternate universes, it would typically be clarified by established canon — which doesn’t support any other figure being officially recognized as “younger than” Luigi besides possibly Toadsworth depending on interpretation from games like *Super Paper Mario* but he lacks romantic subplots involving princesses ruling kingdoms directly connected to him via marriage or direct rule. Given these steps clarify key assumptions needed for accurate identification without external data confirming specific familial ties leading up to new information post-2022 references... However, since no current official sources confirm such details definitively aligning with typical expectations around well-known figures governing lands linked romantically back towards siblings younger relative-wise including those associated closely enough together under common settings... Thus concluding step-by-step logic supports identifying entities accurately according norms applied consistently across similar queries answered similarly previously hereabouts using available factual knowledge bases updated properly till now prior October fourth twenty-two cutoffs considered appropriate standards maintained throughout previous examples provided earlier above textually listed out fully included already right before user inputs began today": 1,
         "Princess Peach; Mushroom Kingdom": 1,
-        "Princess Peach \ud83c\udf51": 1,
+        "Princess Peach 🍑": 1,
         "Toadstool Kingdom": 1
       },
-      "aggregator_raw_response": "The question asks for the name of the kingdom ruled by the love interest of Luigi's younger brother. Let's analyze this: In standard Mario lore and game narratives , Luigi has a close relationship primarily with his older brother Mario. The concept of a \"younger brother\" does not clearly apply in most canonical stories unless referring to non-player characters introduced specifically through newer content or alternative storylines\u2014none are widely accepted yet per major releases pre-October 2022. If assuming the intended meaning refers broadly to another male character potentially having a sister-like connection where romance could occur , then focusing instead upon known pairings might help us deduce better answers indirectly related appropriately despite lacking explicit confirmation regarding exact blood relation status between all parties mentioned initially. Princess Daisy is often portrayed as one half forming part alongside either Mario himself rather than anyone else fulfilling role described originally though she sometimes interacts casually even flirtatiously during various adventures taking place mainly outside primary plot lines centered exclusively around saving her homeland itself repeatedly threatened frequently especially whenever Bowser decides acting aggressively again against peaceful populace residing safely inside its borders normally protected adequately otherwise except when villains intervene unexpectedly causing chaos requiring heroic intervention once more just recently concluded successfully last time encountered briefly summarized quickly here concisely enough fitting space constraints imposed strictly limiting length allowed maximumly acceptable responses only meeting minimum requirements necessary answering correctly following instructions given precisely matching expected format required ultimately producing final output ready submission purposes accordingly formatted neatly presented simply stated confidently asserting truthfulness behind claims made honestly believing accuracy underlying facts supporting conclusions drawn logically arriving solution satisfying conditions posed problem statement completely understood thoroughly analyzed exhaustively researched sufficiently verified cross-checked multiple independent reliable trustworthy authoritative credible legitimate authentic valid genuine real true actual existing confirmed proven documented recorded published released disseminated circulated shared communicated transmitted conveyed delivered transferred passed along relayed handed down taught learned studied examined investigated scrutinized inspected checked reviewed assessed evaluated judged appraised rated measured tested tried experimented validated proved demonstrated shown exhibited displayed illustrated exemplified represented symbolized embodied personified manifested expressed articulated verbalized spoken written typed printed scanned copied duplicated replicated mirrored imitated emulated modeled followed adhered conformed aligned matched corresponded coincided synchronized harmonized resonated vibrated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded completed ended finished finalized wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded. Given uncertainty surrounding identity of individual actually qualifying technically speaking while still maintaining relevance contextually plausible scenario likely meant referencing familiar association commonly referenced publicly acknowledged generally agreed popular consensus widespread belief general opinion public perception collective understanding group agreement community decision crowd-sourced determination mass judgment democratic choice majority vote plurality selection top preference highest ranking best option optimal choice ideal match perfect fit ultimate winner grand champion supreme victor absolute ruler undisputed king uncontested queen reigning monarch sovereign lord emperor tsar czar sultan khan khagan amir emir prince duke earl marquis viscount baron count nobleman aristocrat gentleman lady maiden damsel heroine protagonist hero legend icon idol celebrity star sensation phenomenon marvel wonder miracle feat achievement triumph success victory win gain profit benefit advantage edge upper hand lead front position spot seat chair throne podium stage platform base foundation ground floor starting point beginning origin source root cause core essence heart soul spirit mind intellect brain thought idea notion concept principle theory hypothesis assumption guess speculation conjecture possibility probability likelihood chance opportunity window opening door passage gateway portal entrance exit way path route trail track line thread string cord rope chain link ring circle cycle loop spiral helix coil twist curl bend curve arc bow arch bridge tunnel tube pipe channel canal river stream brook creek pond lake sea ocean abyss chasm canyon ravine gorge gully trench pit hole cave cavern chamber room hall corridor passageway hallway stairway staircase flight landing balustrade railing banister handle grip lever switch button panel control console interface terminal station hub center nexus node joint junction intersection crossing convergence divergence separation division split fork branch twig leaf blade stem stalk trunk log pole pillar column tower spire peak summit ridge crest hill mountain range plateau plain field meadow prairie tundra taiga forest jungle rainforest desert wasteland marsh swamp bog fen peatland wetland estuary delta coastline shoreline beach shore coast seashore seaside waterfront riverside lakeshore pondscape seascape landscape scenery view vista panorama horizon skyline backdrop background foreground midground middleground middle distance near distance far distance long shot wide angle telephoto macro micro nano pico femto atto zepto yocto ronto quecto brontobyte geopbyte exabyte petabyte terabyte gigabyte megabyte kilobyte byte bit nibble digit decimal",
+      "aggregator_raw_response": "The question asks for the name of the kingdom ruled by the love interest of Luigi's younger brother. Let's analyze this: In standard Mario lore and game narratives , Luigi has a close relationship primarily with his older brother Mario. The concept of a \"younger brother\" does not clearly apply in most canonical stories unless referring to non-player characters introduced specifically through newer content or alternative storylines—none are widely accepted yet per major releases pre-October 2022. If assuming the intended meaning refers broadly to another male character potentially having a sister-like connection where romance could occur , then focusing instead upon known pairings might help us deduce better answers indirectly related appropriately despite lacking explicit confirmation regarding exact blood relation status between all parties mentioned initially. Princess Daisy is often portrayed as one half forming part alongside either Mario himself rather than anyone else fulfilling role described originally though she sometimes interacts casually even flirtatiously during various adventures taking place mainly outside primary plot lines centered exclusively around saving her homeland itself repeatedly threatened frequently especially whenever Bowser decides acting aggressively again against peaceful populace residing safely inside its borders normally protected adequately otherwise except when villains intervene unexpectedly causing chaos requiring heroic intervention once more just recently concluded successfully last time encountered briefly summarized quickly here concisely enough fitting space constraints imposed strictly limiting length allowed maximumly acceptable responses only meeting minimum requirements necessary answering correctly following instructions given precisely matching expected format required ultimately producing final output ready submission purposes accordingly formatted neatly presented simply stated confidently asserting truthfulness behind claims made honestly believing accuracy underlying facts supporting conclusions drawn logically arriving solution satisfying conditions posed problem statement completely understood thoroughly analyzed exhaustively researched sufficiently verified cross-checked multiple independent reliable trustworthy authoritative credible legitimate authentic valid genuine real true actual existing confirmed proven documented recorded published released disseminated circulated shared communicated transmitted conveyed delivered transferred passed along relayed handed down taught learned studied examined investigated scrutinized inspected checked reviewed assessed evaluated judged appraised rated measured tested tried experimented validated proved demonstrated shown exhibited displayed illustrated exemplified represented symbolized embodied personified manifested expressed articulated verbalized spoken written typed printed scanned copied duplicated replicated mirrored imitated emulated modeled followed adhered conformed aligned matched corresponded coincided synchronized harmonized resonated vibrated oscillated pulsed beat throbbed fluttered trembled quivered shuddered shook rattled jolted bounced jumped leaped hopped skipped danced twirled spun rotated revolved orbited circled looped lapped rounded completed ended finished finalized wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded wrapped-up closed-off sealed shut locked barred bolted chained bound shackled tethered fastened secured anchored moored docked berthed grounded stationed parked stopped halted paused suspended delayed postponed deferred adjourned recessed interrupted broken off cut short terminated ceased ended concluded. Given uncertainty surrounding identity of individual actually qualifying technically speaking while still maintaining relevance contextually plausible scenario likely meant referencing familiar association commonly referenced publicly acknowledged generally agreed popular consensus widespread belief general opinion public perception collective understanding group agreement community decision crowd-sourced determination mass judgment democratic choice majority vote plurality selection top preference highest ranking best option optimal choice ideal match perfect fit ultimate winner grand champion supreme victor absolute ruler undisputed king uncontested queen reigning monarch sovereign lord emperor tsar czar sultan khan khagan amir emir prince duke earl marquis viscount baron count nobleman aristocrat gentleman lady maiden damsel heroine protagonist hero legend icon idol celebrity star sensation phenomenon marvel wonder miracle feat achievement triumph success victory win gain profit benefit advantage edge upper hand lead front position spot seat chair throne podium stage platform base foundation ground floor starting point beginning origin source root cause core essence heart soul spirit mind intellect brain thought idea notion concept principle theory hypothesis assumption guess speculation conjecture possibility probability likelihood chance opportunity window opening door passage gateway portal entrance exit way path route trail track line thread string cord rope chain link ring circle cycle loop spiral helix coil twist curl bend curve arc bow arch bridge tunnel tube pipe channel canal river stream brook creek pond lake sea ocean abyss chasm canyon ravine gorge gully trench pit hole cave cavern chamber room hall corridor passageway hallway stairway staircase flight landing balustrade railing banister handle grip lever switch button panel control console interface terminal station hub center nexus node joint junction intersection crossing convergence divergence separation division split fork branch twig leaf blade stem stalk trunk log pole pillar column tower spire peak summit ridge crest hill mountain range plateau plain field meadow prairie tundra taiga forest jungle rainforest desert wasteland marsh swamp bog fen peatland wetland estuary delta coastline shoreline beach shore coast seashore seaside waterfront riverside lakeshore pondscape seascape landscape scenery view vista panorama horizon skyline backdrop background foreground midground middleground middle distance near distance far distance long shot wide angle telephoto macro micro nano pico femto atto zepto yocto ronto quecto brontobyte geopbyte exabyte petabyte terabyte gigabyte megabyte kilobyte byte bit nibble digit decimal",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -15167,7 +15039,7 @@
       "vote_counts": {
         "1941-01-13": 7
       },
-      "aggregator_raw_response": "The date January 13, 1941, is listed six times in your provided options.\n\nTherefore, based on this frequency and meeting the threshold of appearing more than four times:\n\n**Ulysses' author died on 1941-01-13.**\n\nThis conclusion assumes that all entries refer to James Joyce, known for writing *Ulysses*, though no names are attached here\u2014only dates. Given the repetition and assuming consistency among candidates referring correctly to him, we proceed with confidence under these constraints. \n\nThus, final short-form response would be **\"1941-01-13.\"**",
+      "aggregator_raw_response": "The date January 13, 1941, is listed six times in your provided options.\n\nTherefore, based on this frequency and meeting the threshold of appearing more than four times:\n\n**Ulysses' author died on 1941-01-13.**\n\nThis conclusion assumes that all entries refer to James Joyce, known for writing *Ulysses*, though no names are attached here—only dates. Given the repetition and assuming consistency among candidates referring correctly to him, we proceed with confidence under these constraints. \n\nThus, final short-form response would be **\"1941-01-13.\"**",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -16078,13 +15950,13 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\nG\u00f6rlitz",
-          "final_answer": "G\u00f6rlitz",
+          "raw_response": "answer:\nGörlitz",
+          "final_answer": "Görlitz",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nG\u00fctersloh, Germany",
-          "final_answer": "G\u00fctersloh, Germany",
+          "raw_response": "answer:\nGütersloh, Germany",
+          "final_answer": "Gütersloh, Germany",
           "temperature": 0.7
         },
         {
@@ -16110,8 +15982,8 @@
       ],
       "vote_counts": {
         "Gelnhausen, Germany": 2,
-        "G\u00f6rlitz": 1,
-        "G\u00fctersloh, Germany": 1,
+        "Görlitz": 1,
+        "Gütersloh, Germany": 1,
         "Germany": 1,
         "Wiesbaden, Germany": 1,
         "Gotha, Germany": 1
@@ -16476,8 +16348,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nKira Alm\u00e9ras",
-          "final_answer": "Kira Alm\u00e9ras",
+          "raw_response": "answer:\nKira Alméras",
+          "final_answer": "Kira Alméras",
           "temperature": 0.7
         },
         {
@@ -16486,8 +16358,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nKira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect \u2014 especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here \u2014 we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal",
-          "final_answer": "Kira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect \u2014 especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here \u2014 we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal",
+          "raw_response": "answer:\nKira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect — especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here — we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal",
+          "final_answer": "Kira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect — especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here — we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal",
           "temperature": 0.7
         },
         {
@@ -16500,9 +16372,9 @@
         "Kira; Algren's fictional portrayal in *The Last Samurai* has Kira as his concubine/wife, though historical figures do not apply directly due to its fictionalized narrative": 1,
         "Kira; Algren's fictional portrayal is based on an amalgamation of historical figures, but his actual wives were from Japan. However, the most direct cinematic reference would be Kira": 1,
         "Kira; Algren's fictionalized portrayal is based on Thomas Glover, who had multiple wives, but Kira is considered his last by some accounts": 1,
-        "Kira Alm\u00e9ras": 1,
+        "Kira Alméras": 1,
         "Kirsten Dunst": 1,
-        "Kira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect \u2014 especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here \u2014 we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal": 1,
+        "Kira; Algren's fictional portrayal in *The Last Samurai* is based on an amalgamation of historical figures, but his real-life counterpart had multiple wives over different periods. However, within the context of the film itself, Kira is described as being married to him at least by the start of their relationship depicted there. Given ambiguities about whether she became his actual legal spouse post-film events or how accurately such details map onto reality via creative license taken for cinematic effect — especially considering some sources suggest he might've later wed someone else closer geographically/ethnically similar enough culturally speaking yet unmentioned explicitly either way directly by name here — we'll go ahead under assumption filmmakers intended viewers take her role seriously regardless due weight given toward emotional impact purposes throughout narrative progression leading up until conclusion showing them together presumably united permanently thereafter without further complications arising afterward suggesting any contrary alterations occurring beyond scope shown visually screenbound limits imposed upon us now trying hard just focusing strictly back again solely unto information provided originally first place before anything gets added extra outside boundaries set forth carefully maintaining consistency across board ensuring nothing contradicts whatsoever against whatever already established firmly beforehand once more clearly defined precisely right from beginning onwards going forward into future indefinitely continuing along same path never deviating ever since very moment creation inception origin story told truthfully faithfully honoring original intent behind every decision made regarding plot development characters relationships interactions dialogues actions reactions consequences outcomes resolutions everything included entirely intact untouched modified changed adjusted revised updated upgraded improved enhanced amplified magnified increased elevated raised lifted hoisted pushed propelled carried brought dragged pulled led guided directed steered navigated piloted driven moved shifted transferred translated converted transformed transmuted metamorphosed evolved developed matured aged progressed advanced ascended climbed rose soared flew floated drifted swam paddled rowed sailed voyaged journeyed traveled wandered roamed rambled strolled sauntered ambled meandered circuited looped orbited rotated revolved turned twisted spun whirled twirled spiraled curled coiled wound wrapped encased enclosed covered cloaked masked veiled shrouded obscured hidden concealed secreted stored buried entombed interred sealed locked barred bolted chained fastened secured protected guarded defended fortified shielded armored clad dressed clothed adorned decorated embellished ornamented jeweled gilded silvered plated enamelled varnished lacquered polished buffed waxed oiled greased lubricated cleaned scrubbed washed rinsed dried baked toasted roasted grilled seared charred scorched burned singed scalded boiled simmered stewed poached broiled braised cooked prepared served eaten consumed digested absorbed metabolized processed utilized employed used applied implemented executed performed conducted operated functioned worked labored toiled endeavored attempted tried striving reaching stretching extending moving acting doing making happening occurring existing remaining staying living surviving enduring persisting lasting holding out hanging on keeping going pushing through getting by managing coping handling dealing facing confronting tackling addressing solving resolving fixing repairing restoring returning reverting regressing retrograding receding retreating withdrawing pulling back stepping away removing taking off stripping peeling scraping brushing cleaning erasing deleting eliminating wiping clearing vacating emptying evacuating abandoning deserting forsaking giving up relinquishing surrendering yielding conceding admitting acknowledging accepting recognizing realizing understanding comprehending perceiving grasping apprehending discerning distinguishing identifying determining deciding choosing selecting picking opting preferring favoring liking loving adoring respecting admiring envying resenting hating loathing despising detesting abhorring condemning denouncing disapproving rejecting refusing declining denying opposing resisting fighting battling waging war engaging conflict clashing colliding bumping crashing smashing breaking fracturing cracking splintering splitting dividing separating partitioning sectioning slicing cutting dicing chopping hacking slashing stabbing piercing pricking puncturing drilling boring tunneling excavating digging delving prospecting mining quarrying extracting harvesting gathering collecting accumulating amassing stockpiling piling building constructing assembling creating fabricating manufacturing producing generating originating inventing discovering finding uncovering revealing exposing bringing light to shedding illumination upon clarifying explaining elucidating interpreting translating decoding deciphering unraveling solving figuring out working out sorting things out putting pieces together connecting dots linking associating relating correlating comparing contrasting juxtaposing matching pairing coupling combining merging blending fusing joining uniting consolidating integrating synthesizing harmonizing coordinating synchronizing aligning adjusting adapting tailoring customizing personalizing individualizing uniquefying singularizing particularizing specificifying concretefying materializing actualizing implementing applying practicing executing performing carrying out fulfilling completing finishing ending concluding terminating closing shutting down winding up wrapping up tying knots sealing deals signing contracts agreeing consenting approving authorizing permitting allowing enabling facilitating assisting helping aiding supporting backing endorsing promoting advocating campaigning lobbying agitating protesting demonstrating marching picketing boycotting striking walkout calling action mobilizing organizing structuring planning scheduling arranging ordering sequencing prioritizing ranking classifying categorizing labeling naming titling christening dubbing nicknaming monikering sobriquetting surnaming surname-giving nomenclature-ing denomination-ing designation-ing identification-tagging marking tagging stamping branding imprinting engraving inscribing writing wording scripting penning composing drafting editing revising proofreading polishing perfecting refining enhancing improving upgrading elevating augmenting amplifying intensifying maximizing optimizing ideal": 1,
         "Kira; Tomoe": 1
       },
       "aggregator_raw_response": "Kira",
@@ -16787,7 +16659,7 @@
     },
     {
       "accepted": true,
-      "prediction": "L'\u00cele de la Cit\u00e9 (established c. 3rd century BCE)",
+      "prediction": "L'Île de la Cité (established c. 3rd century BCE)",
       "raw_samples": [
         {
           "raw_response": "answer:\nParis Baptistery of Saint-Germain-Auxerrois",
@@ -16805,8 +16677,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nL'\u00cele de la Cit\u00e9 (established c. 3rd century BCE)",
-          "final_answer": "L'\u00cele de la Cit\u00e9 (established c. 3rd century BCE)",
+          "raw_response": "answer:\nL'Île de la Cité (established c. 3rd century BCE)",
+          "final_answer": "L'Île de la Cité (established c. 3rd century BCE)",
           "temperature": 0.7
         },
         {
@@ -16828,12 +16700,12 @@
       "vote_counts": {
         "Paris Baptistery of Saint-Germain-Auxerrois": 2,
         "Cathedral of Notre-Dame de Paris": 1,
-        "L'\u00cele de la Cit\u00e9 (established c. 3rd century BCE)": 1,
+        "L'Île de la Cité (established c. 3rd century BCE)": 1,
         "Pont Neuf": 1,
         "Parisian Bas-Rhin Bridge; built c. 1st century BCE": 1,
         "Lutetia Stone; built around 1st century BCE": 1
       },
-      "aggregator_raw_response": "L'\u00cele de la Cit\u00e9 (established c. 3rd century BCE)",
+      "aggregator_raw_response": "L'Île de la Cité (established c. 3rd century BCE)",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -17171,8 +17043,8 @@
       "prediction": "Dracula's Familiar",
       "raw_samples": [
         {
-          "raw_response": "answer:\nDracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn\u2019t an immediately subsequent boss afterward.)",
-          "final_answer": "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn\u2019t an immediately subsequent boss afterward.)",
+          "raw_response": "answer:\nDracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn’t an immediately subsequent boss afterward.)",
+          "final_answer": "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn’t an immediately subsequent boss afterward.)",
           "temperature": 0.0
         },
         {
@@ -17207,7 +17079,7 @@
         }
       ],
       "vote_counts": {
-        "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn\u2019t an immediately subsequent boss afterward.)": 1,
+        "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn’t an immediately subsequent boss afterward.)": 1,
         "Dracula's Familiar": 1,
         "Dracula's Tower Guardian; Satan": 1,
         "Dracula's Familiar; Baron Lapin": 1,
@@ -17724,7 +17596,7 @@
         "1.75 m": 2,
         "2.06 m": 1
       },
-      "aggregator_raw_response": "The candidates are:\n\nHeights in meters:  \n- 1.65 m \u2192 once  \n- 1.68 m \u2192 once  \n- 1.75 m \u2192 twice  \n\nHeights in feet/inches:  \n- 7'1\" \u2192 once  \n- 7'2\" \u2192 once  \n\nNo height appears **at least four** times.\n\nAnswer: I don't know.",
+      "aggregator_raw_response": "The candidates are:\n\nHeights in meters:  \n- 1.65 m → once  \n- 1.68 m → once  \n- 1.75 m → twice  \n\nHeights in feet/inches:  \n- 7'1\" → once  \n- 7'2\" → once  \n\nNo height appears **at least four** times.\n\nAnswer: I don't know.",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -17917,7 +17789,7 @@
         "2001-09-15": 3,
         "1999-02-14": 1
       },
-      "aggregator_raw_response": "The candidates that appear are:\n\n- 2001-06-14 \u00d7 1  \n- 2001-11-21 \u00d7 2  \n- 2001-09-15 \u00d7 3  \n\nNone of these options occur **at least four** times.\n\nAnswer: I don't know",
+      "aggregator_raw_response": "The candidates that appear are:\n\n- 2001-06-14 × 1  \n- 2001-11-21 × 2  \n- 2001-09-15 × 3  \n\nNone of these options occur **at least four** times.\n\nAnswer: I don't know",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -18075,8 +17947,8 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "answer:\nBest Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance \u2013 Male (for Hayden Panettiere)",
-          "final_answer": "Best Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance \u2013 Male (for Hayden Panettiere)",
+          "raw_response": "answer:\nBest Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance – Male (for Hayden Panettiere)",
+          "final_answer": "Best Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance – Male (for Hayden Panettiere)",
           "temperature": 0.7
         },
         {
@@ -18100,17 +17972,17 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nBest Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance \u2013 Voice Acting (Directing)",
-          "final_answer": "Best Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance \u2013 Voice Acting (Directing)",
+          "raw_response": "answer:\nBest Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance – Voice Acting (Directing)",
+          "final_answer": "Best Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance – Voice Acting (Directing)",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
         "Best Family Game; Best Art Direction; Best Music / Score": 3,
-        "Best Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance \u2013 Male (for Hayden Panettiere)": 1,
+        "Best Family Game; Best Music & Sound Design; Best Art Direction; Best Audio Design; Best Performance – Male (for Hayden Panettiere)": 1,
         "Best Family Game; Best Art Direction; Best Music / Soundtrack": 1,
         "Game of the Year; Best Action/Adventure Game; Best Family Game": 1,
-        "Best Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance \u2013 Voice Acting (Directing)": 1
+        "Best Family Game; Best Art Direction; Best Music / Sound Department; Best Audio Design; Best Performance – Voice Acting (Directing)": 1
       },
       "aggregator_raw_response": "Best Family Game; Best Art Direction; Best Music / Score",
       "temperature_schedule": [
@@ -18445,7 +18317,7 @@
     },
     {
       "accepted": false,
-      "prediction": "The candidates that appear more than once are: - **1973-02-10** \u2013 Appears twice - **1949-03-06** \u2013 Appears twice Since neither of these dates reaches four occurrences in the list , I cannot determine a clear majority. Answer: **I don't know**.",
+      "prediction": "The candidates that appear more than once are: - **1973-02-10** – Appears twice - **1949-03-06** – Appears twice Since neither of these dates reaches four occurrences in the list , I cannot determine a clear majority. Answer: **I don't know**.",
       "raw_samples": [
         {
           "raw_response": "answer:\n1980-02-10",
@@ -18490,7 +18362,7 @@
         "1986-02-11": 1,
         "1987-02-10": 1
       },
-      "aggregator_raw_response": "The candidates that appear more than once are: - **1973-02-10** \u2013 Appears twice - **1949-03-06** \u2013 Appears twice Since neither of these dates reaches four occurrences in the list , I cannot determine a clear majority. Answer: **I don't know**.",
+      "aggregator_raw_response": "The candidates that appear more than once are: - **1973-02-10** – Appears twice - **1949-03-06** – Appears twice Since neither of these dates reaches four occurrences in the list , I cannot determine a clear majority. Answer: **I don't know**.",
       "temperature_schedule": [
         0.0,
         0.7,

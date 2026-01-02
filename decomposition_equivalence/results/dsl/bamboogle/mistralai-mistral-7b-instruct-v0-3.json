@@ -64,14 +64,6 @@
     "success": true
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl": "answer_1: str = qa_model(\"Is camel meat gluten-free?\")\nif answer_1 == \"True\":\n    answer_2: str = qa_model(\"Can people with celiac disease consume gluten-free foods?\")\nelse:\n    answer_2: str = qa_model(\"Does camel meat contain gluten?\")\nanswer_3: str = qa_model(\"If someone cannot tolerate gluten due to celiac disease, can they eat {answer_2}?\", answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl": "answer_1: str = qa_model(\"Who wrote the book 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the last book written by {answer_1}?\", answer_1=answer_1)",
@@ -155,14 +147,6 @@
     "id": "bamboogle_0020_24d97e82",
     "question": "What is the primary male hormone derived from?",
     "dsl": "answer_1: str = qa_model(\"What is the primary male sex hormone?\")\nanswer_2: str = qa_model(\"From what is testosterone primarily derived?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl": "answer_1: str = qa_model(\"Who is the Filipino statesman who established the government-in-exile during World War II?\")\nanswer_2: str = qa_model(\"What was the position held by {answer_1} before establishing the government-in-exile?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In which city did {answer_2} serve as mayor?\", answer_2=answer_2)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true

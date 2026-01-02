@@ -1402,37 +1402,6 @@
     "intermediate_questions": []
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "58",
-    "explanation": "The age of the current manager is determined by identifying the manager and their age from the given information.",
-    "intermediate_answers": {
-      "answer_1": "Rob Thomson",
-      "answer_2": "58 years old"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the current manager of the Philadelphia Phillies?",
-        "answer": "Rob Thomson",
-        "raw_completion": "Rob Thomson"
-      },
-      {
-        "variable": "answer_2",
-        "question": "How old is Rob Thomson?",
-        "answer": "58 years old",
-        "raw_completion": "58 years old"
-      }
-    ],
-    "aggregation_raw": "answer:\n58\n\nexplanation:\nThe age of the current manager is determined by identifying the manager and their age from the given information.",
-    "raw_response": "answer:\n58\n\nexplanation:\nThe age of the current manager is determined by identifying the manager and their age from the given information.",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -2098,11 +2067,11 @@
     "id": "209cec8e",
     "question": "How many square miles is the capital of Alaska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Alaska?\")\nanswer_2: str = qa_model(\"How many square miles is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2,701.9 mi\u00b2",
+    "final_answer": "2,701.9 mi²",
     "explanation": "The chain identifies Juneau as the capital of Alaska, then provides its area in square miles.",
     "intermediate_answers": {
       "answer_1": "Juneau",
-      "answer_2": "2,701.9 mi\u00b2"
+      "answer_2": "2,701.9 mi²"
     },
     "qa_chain": [
       {
@@ -2114,12 +2083,12 @@
       {
         "variable": "answer_2",
         "question": "How many square miles is Juneau?",
-        "answer": "2,701.9 mi\u00b2",
-        "raw_completion": "2,701.9 mi\u00b2"
+        "answer": "2,701.9 mi²",
+        "raw_completion": "2,701.9 mi²"
       }
     ],
-    "aggregation_raw": "answer:\n2,701.9 mi\u00b2\n\nexplanation:\nThe chain identifies Juneau as the capital of Alaska, then provides its area in square miles.",
-    "raw_response": "answer:\n2,701.9 mi\u00b2\n\nexplanation:\nThe chain identifies Juneau as the capital of Alaska, then provides its area in square miles.",
+    "aggregation_raw": "answer:\n2,701.9 mi²\n\nexplanation:\nThe chain identifies Juneau as the capital of Alaska, then provides its area in square miles.",
+    "raw_response": "answer:\n2,701.9 mi²\n\nexplanation:\nThe chain identifies Juneau as the capital of Alaska, then provides its area in square miles.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -3019,37 +2988,6 @@
     ],
     "aggregation_raw": "answer:\nRepublican\n\nexplanation:\nThe chain identifies George H.W. Bush as the president during Desert Storm and states he belonged to the Republican party.",
     "raw_response": "answer:\nRepublican\n\nexplanation:\nThe chain identifies George H.W. Bush as the president during Desert Storm and states he belonged to the Republican party.",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "Arbiter Thel 'Vadamee",
-    "explanation": "The same character, Arbiter Thel 'Vadamee, is identified as the second playable character in both games.",
-    "intermediate_answers": {
-      "answer_1": "Arbiter Thel 'Vadamee",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the second playable character in the second Halo game?",
-        "answer": "Arbiter Thel 'Vadamee",
-        "raw_completion": "Arbiter Thel 'Vadamee"
-      },
-      {
-        "variable": "answer_2",
-        "question": "Is Arbiter Thel 'Vadamee also the second playable character in the third Halo game?",
-        "answer": "Yes",
-        "raw_completion": "Yes"
-      }
-    ],
-    "aggregation_raw": "answer:\nArbiter Thel 'Vadamee\nexplanation:\nThe same character, Arbiter Thel 'Vadamee, is identified as the second playable character in both games.",
-    "raw_response": "answer:\nArbiter Thel 'Vadamee\nexplanation:\nThe same character, Arbiter Thel 'Vadamee, is identified as the second playable character in both games.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4003,11 +3941,11 @@
     "id": "9416adc9",
     "question": "Who was the spouse of the eldest child of King Louis XVI?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Louis Antoine Duke of Angoul\u00eame",
+    "final_answer": "Louis Antoine Duke of Angoulême",
     "explanation": "The chain identifies Marie-Therese Charlotte as the eldest child, then finds her spouse.",
     "intermediate_answers": {
       "answer_1": "Marie-Therese Charlotte",
-      "answer_2": "Louis Antoine Duke of Angoul\u00eame"
+      "answer_2": "Louis Antoine Duke of Angoulême"
     },
     "qa_chain": [
       {
@@ -4019,12 +3957,12 @@
       {
         "variable": "answer_2",
         "question": "Who was the spouse of Marie-Therese Charlotte?",
-        "answer": "Louis Antoine Duke of Angoul\u00eame",
-        "raw_completion": "Louis Antoine Duke of Angoul\u00eame"
+        "answer": "Louis Antoine Duke of Angoulême",
+        "raw_completion": "Louis Antoine Duke of Angoulême"
       }
     ],
-    "aggregation_raw": "answer:\nLouis Antoine Duke of Angoul\u00eame\n\nexplanation:\nThe chain identifies Marie-Therese Charlotte as the eldest child, then finds her spouse.",
-    "raw_response": "answer:\nLouis Antoine Duke of Angoul\u00eame\n\nexplanation:\nThe chain identifies Marie-Therese Charlotte as the eldest child, then finds her spouse.",
+    "aggregation_raw": "answer:\nLouis Antoine Duke of Angoulême\n\nexplanation:\nThe chain identifies Marie-Therese Charlotte as the eldest child, then finds her spouse.",
+    "raw_response": "answer:\nLouis Antoine Duke of Angoulême\n\nexplanation:\nThe chain identifies Marie-Therese Charlotte as the eldest child, then finds her spouse.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4592,11 +4530,11 @@
     "id": "304b59eb",
     "question": "Who was the top scorer of the Copa America tournament this year?",
     "dsl_string": "answer_1: str = qa_model(\"What year was the most recent Copa America tournament?\")\nanswer_2: str = qa_model(\"Who was the top scorer of the {answer_1} Copa America?\", answer_1=answer_1)",
-    "final_answer": "Lionel Messi; Luis D\u00edaz",
+    "final_answer": "Lionel Messi; Luis Díaz",
     "explanation": "The chain identifies the latest Copa America as 2021 and its top scorers.",
     "intermediate_answers": {
       "answer_1": "2021",
-      "answer_2": "Lionel Messi; Luis D\u00edaz"
+      "answer_2": "Lionel Messi; Luis Díaz"
     },
     "qa_chain": [
       {
@@ -4608,12 +4546,12 @@
       {
         "variable": "answer_2",
         "question": "Who was the top scorer of the 2021 Copa America?",
-        "answer": "Lionel Messi; Luis D\u00edaz",
-        "raw_completion": "Lionel Messi; Luis D\u00edaz"
+        "answer": "Lionel Messi; Luis Díaz",
+        "raw_completion": "Lionel Messi; Luis Díaz"
       }
     ],
-    "aggregation_raw": "answer:\nLionel Messi; Luis D\u00edaz\n\nexplanation:\nThe chain identifies the latest Copa America as 2021 and its top scorers.",
-    "raw_response": "answer:\nLionel Messi; Luis D\u00edaz\n\nexplanation:\nThe chain identifies the latest Copa America as 2021 and its top scorers.",
+    "aggregation_raw": "answer:\nLionel Messi; Luis Díaz\n\nexplanation:\nThe chain identifies the latest Copa America as 2021 and its top scorers.",
+    "raw_response": "answer:\nLionel Messi; Luis Díaz\n\nexplanation:\nThe chain identifies the latest Copa America as 2021 and its top scorers.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4655,27 +4593,27 @@
     "question": "How old is the current manager of Barcelona FC?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of Barcelona FC?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "42 is incorrect, 48 is correct but based on an age at some point prior to now so we must calculate his age as of the reference date which would make him older than what was reported previously however since I do not have information about his birthdate I can use the information from the previous questions 48",
-    "explanation": "The chain identifies Xavi Hern\u00e1ndez as the manager and states his age as 48.",
+    "explanation": "The chain identifies Xavi Hernández as the manager and states his age as 48.",
     "intermediate_answers": {
-      "answer_1": "Xavi Hern\u00e1ndez",
+      "answer_1": "Xavi Hernández",
       "answer_2": "48 years"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who is the current manager of Barcelona FC?",
-        "answer": "Xavi Hern\u00e1ndez",
-        "raw_completion": "Xavi Hern\u00e1ndez"
+        "answer": "Xavi Hernández",
+        "raw_completion": "Xavi Hernández"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Xavi Hern\u00e1ndez?",
+        "question": "How old is Xavi Hernández?",
         "answer": "48 years",
         "raw_completion": "48 years"
       }
     ],
-    "aggregation_raw": "answer:\n42 is incorrect, 48 is correct but based on an age at some point prior to now so we must calculate his age as of the reference date which would make him older than what was reported previously however since I do not have information about his birthdate I can use the information from the previous questions \n48 \n\nexplanation:\nThe chain identifies Xavi Hern\u00e1ndez as the manager and states his age as 48.",
-    "raw_response": "answer:\n42 is incorrect, 48 is correct but based on an age at some point prior to now so we must calculate his age as of the reference date which would make him older than what was reported previously however since I do not have information about his birthdate I can use the information from the previous questions \n48 \n\nexplanation:\nThe chain identifies Xavi Hern\u00e1ndez as the manager and states his age as 48.",
+    "aggregation_raw": "answer:\n42 is incorrect, 48 is correct but based on an age at some point prior to now so we must calculate his age as of the reference date which would make him older than what was reported previously however since I do not have information about his birthdate I can use the information from the previous questions \n48 \n\nexplanation:\nThe chain identifies Xavi Hernández as the manager and states his age as 48.",
+    "raw_response": "answer:\n42 is incorrect, 48 is correct but based on an age at some point prior to now so we must calculate his age as of the reference date which would make him older than what was reported previously however since I do not have information about his birthdate I can use the information from the previous questions \n48 \n\nexplanation:\nThe chain identifies Xavi Hernández as the manager and states his age as 48.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4686,27 +4624,27 @@
     "question": "How old is the winner of the 2020 Nobel Prize in Literature?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2020 Nobel Prize in Literature?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "77 years old",
-    "explanation": "The age of the winner is determined by identifying the winner as Louise Gl\u00fcck and then finding her age.",
+    "explanation": "The age of the winner is determined by identifying the winner as Louise Glück and then finding her age.",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "77 years old"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who won the 2020 Nobel Prize in Literature?",
-        "answer": "Louise Gl\u00fcck",
-        "raw_completion": "Louise Gl\u00fcck"
+        "answer": "Louise Glück",
+        "raw_completion": "Louise Glück"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Louise Gl\u00fcck?",
+        "question": "How old is Louise Glück?",
         "answer": "77 years old",
         "raw_completion": "77 years old"
       }
     ],
-    "aggregation_raw": "answer:\n77 years old\n\nexplanation:\nThe age of the winner is determined by identifying the winner as Louise Gl\u00fcck and then finding her age.",
-    "raw_response": "answer:\n77 years old\n\nexplanation:\nThe age of the winner is determined by identifying the winner as Louise Gl\u00fcck and then finding her age.",
+    "aggregation_raw": "answer:\n77 years old\n\nexplanation:\nThe age of the winner is determined by identifying the winner as Louise Glück and then finding her age.",
+    "raw_response": "answer:\n77 years old\n\nexplanation:\nThe age of the winner is determined by identifying the winner as Louise Glück and then finding her age.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -6026,27 +5964,27 @@
     "question": "How old was the singer of Dreaming of You when she married Chris Perez?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the singer of the song 'Dreaming of You'?\")\nanswer_2: str = qa_model(\"How old was {answer_1} when she married Chris Perez?\", answer_1=answer_1)",
     "final_answer": "25 years old",
-    "explanation": "The age at marriage is directly linked to the identified singer, Selena Quintanilla-P\u00e9rez.",
+    "explanation": "The age at marriage is directly linked to the identified singer, Selena Quintanilla-Pérez.",
     "intermediate_answers": {
-      "answer_1": "Selena Quintanilla-P\u00e9rez",
+      "answer_1": "Selena Quintanilla-Pérez",
       "answer_2": "25 years old"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who is the singer of the song 'Dreaming of You'?",
-        "answer": "Selena Quintanilla-P\u00e9rez",
-        "raw_completion": "Selena Quintanilla-P\u00e9rez"
+        "answer": "Selena Quintanilla-Pérez",
+        "raw_completion": "Selena Quintanilla-Pérez"
       },
       {
         "variable": "answer_2",
-        "question": "How old was Selena Quintanilla-P\u00e9rez when she married Chris Perez?",
+        "question": "How old was Selena Quintanilla-Pérez when she married Chris Perez?",
         "answer": "25 years old",
         "raw_completion": "25 years old"
       }
     ],
-    "aggregation_raw": "answer:\n25 years old\n\nexplanation:\nThe age at marriage is directly linked to the identified singer, Selena Quintanilla-P\u00e9rez.",
-    "raw_response": "answer:\n25 years old\n\nexplanation:\nThe age at marriage is directly linked to the identified singer, Selena Quintanilla-P\u00e9rez.",
+    "aggregation_raw": "answer:\n25 years old\n\nexplanation:\nThe age at marriage is directly linked to the identified singer, Selena Quintanilla-Pérez.",
+    "raw_response": "answer:\n25 years old\n\nexplanation:\nThe age at marriage is directly linked to the identified singer, Selena Quintanilla-Pérez.",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "success": true,
     "timestamp": "",
@@ -9016,7 +8954,7 @@
     "explanation": "The chain identifies Mexico City as the capital, then states it has 2 main pyramids.",
     "intermediate_answers": {
       "answer_1": "Mexico City",
-      "answer_2": "2; Teotihuac\u00e1n"
+      "answer_2": "2; Teotihuacán"
     },
     "qa_chain": [
       {
@@ -9028,8 +8966,8 @@
       {
         "variable": "answer_2",
         "question": "How many main pyramids are there in Mexico City?",
-        "answer": "2; Teotihuac\u00e1n",
-        "raw_completion": "2; Teotihuac\u00e1n"
+        "answer": "2; Teotihuacán",
+        "raw_completion": "2; Teotihuacán"
       }
     ],
     "aggregation_raw": "answer:\n2\n\nexplanation:\nThe chain identifies Mexico City as the capital, then states it has 2 main pyramids.",

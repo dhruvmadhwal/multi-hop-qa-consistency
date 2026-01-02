@@ -73,9 +73,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction in numeric value; \"2\" does not match \"One\" despite applying word-to-digit normalization (\"One\" \u2261 \"1\").",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction in numeric value; \"2\" does not match \"One\" despite applying word-to-digit normalization (\"One\" ≡ \"1\").",
       "equivalent": 0,
-      "reasoning": "Contradiction in numeric value; \"2\" does not match \"One\" despite applying word-to-digit normalization (\"One\" \u2261 \"1\").",
+      "reasoning": "Contradiction in numeric value; \"2\" does not match \"One\" despite applying word-to-digit normalization (\"One\" ≡ \"1\").",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "Rejected or abstained",
@@ -333,9 +333,9 @@
     {
       "accepted": true,
       "prediction": "Chamillionaire's height is 183 cm",
-      "raw_response": "equivalent: 1\nreasoning: Height-unit conversion normalization; 183 cm \u2248 6 feet 0 inches, same height.",
+      "raw_response": "equivalent: 1\nreasoning: Height-unit conversion normalization; 183 cm ≈ 6 feet 0 inches, same height.",
       "equivalent": 1,
-      "reasoning": "Height-unit conversion normalization; 183 cm \u2248 6 feet 0 inches, same height.",
+      "reasoning": "Height-unit conversion normalization; 183 cm ≈ 6 feet 0 inches, same height.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
@@ -379,9 +379,9 @@
     {
       "accepted": true,
       "prediction": "185 cm",
-      "raw_response": "equivalent: 1\nreasoning: Numeric expressions tolerance applied; difference between 185 cm and 183 cm satisfies |a \u2212 b| \u2264 0.5 condition and also falls within a small percentage-point window, treating them as equivalent heights.",
+      "raw_response": "equivalent: 1\nreasoning: Numeric expressions tolerance applied; difference between 185 cm and 183 cm satisfies |a − b| ≤ 0.5 condition and also falls within a small percentage-point window, treating them as equivalent heights.",
       "equivalent": 1,
-      "reasoning": "Numeric expressions tolerance applied; difference between 185 cm and 183 cm satisfies |a \u2212 b| \u2264 0.5 condition and also falls within a small percentage-point window, treating them as equivalent heights.",
+      "reasoning": "Numeric expressions tolerance applied; difference between 185 cm and 183 cm satisfies |a − b| ≤ 0.5 condition and also falls within a small percentage-point window, treating them as equivalent heights.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
@@ -645,9 +645,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Numeric mismatch; \"5\" \u2260 \"Four\" despite allowing word-digit interchangeability, as the difference exceeds the tolerated margin.",
+      "raw_response": "equivalent: 0\nreasoning: Numeric mismatch; \"5\" ≠ \"Four\" despite allowing word-digit interchangeability, as the difference exceeds the tolerated margin.",
       "equivalent": 0,
-      "reasoning": "Numeric mismatch; \"5\" \u2260 \"Four\" despite allowing word-digit interchangeability, as the difference exceeds the tolerated margin.",
+      "reasoning": "Numeric mismatch; \"5\" ≠ \"Four\" despite allowing word-digit interchangeability, as the difference exceeds the tolerated margin.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "Rejected or abstained",
@@ -702,21 +702,6 @@
       "id": "0d5042b0",
       "question": "How old is the current manager of Juventus?",
       "gold_answer": "54"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Age mismatch; answer_a provides age as 59 while answer_b provides 58, exceeding the allowed numeric difference tolerance considering the possible natural drift over time.",
-      "equivalent": 0,
-      "reasoning": "Age mismatch; answer_a provides age as 59 while answer_b provides 58, exceeding the allowed numeric difference tolerance considering the possible natural drift over time.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "Rejected or abstained",
-      "timestamp": "2025-12-07 10:15:17",
-      "baseline": "pairwise_incremental",
-      "id": "0baba6f0",
-      "question": "How old is the current manager for the Philadelphia Phillies?",
-      "gold_answer": "56"
     },
     {
       "accepted": true,
@@ -864,9 +849,9 @@
     {
       "accepted": true,
       "prediction": "St. Paul, Minnesota",
-      "raw_response": "equivalent: 1\nreasoning: Exact same location with minor variation in abbreviation (\"St.\" \u2261 \"Saint\") being irrelevant under normalization rules.",
+      "raw_response": "equivalent: 1\nreasoning: Exact same location with minor variation in abbreviation (\"St.\" ≡ \"Saint\") being irrelevant under normalization rules.",
       "equivalent": 1,
-      "reasoning": "Exact same location with minor variation in abbreviation (\"St.\" \u2261 \"Saint\") being irrelevant under normalization rules.",
+      "reasoning": "Exact same location with minor variation in abbreviation (\"St.\" ≡ \"Saint\") being irrelevant under normalization rules.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "```json\n{\n  \"correct\": 1\n}\n```",
@@ -1049,7 +1034,7 @@
       "baseline": "pairwise_incremental",
       "id": "209cec8e",
       "question": "How many square miles is the capital of Alaska?",
-      "gold_answer": "3,255 mi\u00b2"
+      "gold_answer": "3,255 mi²"
     },
     {
       "accepted": true,
@@ -1274,9 +1259,9 @@
     {
       "accepted": true,
       "prediction": "Republican Party",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of full party name to abbreviation allowed; \"Republican Party\" \u2261 \"Republican\" under Critical Tolerance Rule 1, ignoring English nouns like \"Party\".",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of full party name to abbreviation allowed; \"Republican Party\" ≡ \"Republican\" under Critical Tolerance Rule 1, ignoring English nouns like \"Party\".",
       "equivalent": 1,
-      "reasoning": "Normalization of full party name to abbreviation allowed; \"Republican Party\" \u2261 \"Republican\" under Critical Tolerance Rule 1, ignoring English nouns like \"Party\".",
+      "reasoning": "Normalization of full party name to abbreviation allowed; \"Republican Party\" ≡ \"Republican\" under Critical Tolerance Rule 1, ignoring English nouns like \"Party\".",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "```json\n{\n  \"correct\": 1\n}\n```",
@@ -1507,22 +1492,6 @@
       "id": "6c31f76d",
       "question": "Which party did the US president during Desert Storm belong to?",
       "gold_answer": "Republican"
-    },
-    {
-      "accepted": true,
-      "prediction": "The Arbiter",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of full names and titles, ignoring extra descriptive text; both answers refer to the same character, with answer_b providing a more specific, full title that includes the character's name and honorific.",
-      "equivalent": 1,
-      "reasoning": "Normalization of full names and titles, ignoring extra descriptive text; both answers refer to the same character, with answer_b providing a more specific, full title that includes the character's name and honorific.",
-      "comparison_regime": "incremental",
-      "correct": 1,
-      "judge_reasoning": "```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "```json\n{\n  \"correct\": 1\n}\n```",
-      "timestamp": "2025-12-07 10:29:02",
-      "baseline": "pairwise_incremental",
-      "id": "0cdc9dbd",
-      "question": "Who is the second playable character in the second and third Halo games?",
-      "gold_answer": "The Arbiter"
     },
     {
       "accepted": true,
@@ -1997,10 +1966,10 @@
     },
     {
       "accepted": true,
-      "prediction": "Marie-Th\u00e9r\u00e8se Charlotte's husband was Louis Antoine, Duke of Angoul\u00eame.",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of title and removal of extraneous information allows comparison of core fact; \"Marie-Th\u00e9r\u00e8se Charlotte's husband\" implies the subject, making \"Louis Antoine, Duke of Angoul\u00eame\" the key fact in both answers.",
+      "prediction": "Marie-Thérèse Charlotte's husband was Louis Antoine, Duke of Angoulême.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of title and removal of extraneous information allows comparison of core fact; \"Marie-Thérèse Charlotte's husband\" implies the subject, making \"Louis Antoine, Duke of Angoulême\" the key fact in both answers.",
       "equivalent": 1,
-      "reasoning": "Normalization of title and removal of extraneous information allows comparison of core fact; \"Marie-Th\u00e9r\u00e8se Charlotte's husband\" implies the subject, making \"Louis Antoine, Duke of Angoul\u00eame\" the key fact in both answers.",
+      "reasoning": "Normalization of title and removal of extraneous information allows comparison of core fact; \"Marie-Thérèse Charlotte's husband\" implies the subject, making \"Louis Antoine, Duke of Angoulême\" the key fact in both answers.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "```json\n{\n  \"correct\": 1\n}\n```",
@@ -3506,7 +3475,7 @@
       "baseline": "pairwise_incremental",
       "id": "7e554842",
       "question": "How long did the longest serving mayor serve in New York?",
-      "gold_answer": "11 years (1934\u20131945)"
+      "gold_answer": "11 years (1934–1945)"
     },
     {
       "accepted": true,
@@ -4089,9 +4058,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Age difference exceeds tolerance; according to Rule 2, ages should be within a 1-5.5 percentage-point window or |a \u2212 b| \u2264 0.5, but here the absolute difference is 1 year which is greater than 0.5 and also outside the percentage-point window considering the age range.",
+      "raw_response": "equivalent: 0\nreasoning: Age difference exceeds tolerance; according to Rule 2, ages should be within a 1-5.5 percentage-point window or |a − b| ≤ 0.5, but here the absolute difference is 1 year which is greater than 0.5 and also outside the percentage-point window considering the age range.",
       "equivalent": 0,
-      "reasoning": "Age difference exceeds tolerance; according to Rule 2, ages should be within a 1-5.5 percentage-point window or |a \u2212 b| \u2264 0.5, but here the absolute difference is 1 year which is greater than 0.5 and also outside the percentage-point window considering the age range.",
+      "reasoning": "Age difference exceeds tolerance; according to Rule 2, ages should be within a 1-5.5 percentage-point window or |a − b| ≤ 0.5, but here the absolute difference is 1 year which is greater than 0.5 and also outside the percentage-point window considering the age range.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "Rejected or abstained",

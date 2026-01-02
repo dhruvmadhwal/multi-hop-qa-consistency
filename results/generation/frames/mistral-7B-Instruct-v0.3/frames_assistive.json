@@ -34,7 +34,7 @@
     "id": "371",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "question": "How many years apart were the start of the Haitian and French revolutions , how many years longer did the Haitian Revolution last than the French Revolution, and how old were their respective leaders when each revolution began?",
-    "dsl_string": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")\nanswer_7: str = qa_model(\"On what date did the Haitian Revolution begin?\")\nanswer_8: str = qa_model(\"On what date did the French Revolution begin?\")\nanswer_9: int = qa_model(\"What is the absolute difference in years between {answer_1} and {answer_3}?\", answer_1=answer_1, answer_3=answer_3)\nanswer_10: int = qa_model(\"How many years are there between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_11: int = qa_model(\"How many years are there between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_12: int = qa_model(\"How many years longer did the Haitian Revolution last than the French Revolution, based on durations {answer_10} and {answer_11}?\", answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model(\"What is the birth date of {answer_5}?\", answer_5=answer_5)\nanswer_14: str = qa_model(\"What is the birth date of {answer_6}?\", answer_6=answer_6)\nanswer_15: int = qa_model(\"How old was a person born on {answer_13} on the date {answer_7}?\", answer_13=answer_13, answer_7=answer_7)\nanswer_16: int = qa_model(\"How old was a person born on {answer_14} on the date {answer_8}?\", answer_14=answer_14, answer_8=answer_8)\nfinal_answer: str = qa_model(\"State: (1) the number of years between the start dates ({answer_9}); (2) how many years longer the Haitian Revolution lasted than the French ({answer_12}); and (3) the ages at the start of each revolution \u2014 {answer_5}: {answer_15}, {answer_6}: {answer_16}.\", answer_9=answer_9, answer_12=answer_12, answer_5=answer_5, answer_15=answer_15, answer_6=answer_6, answer_16=answer_16)",
+    "dsl_string": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")\nanswer_7: str = qa_model(\"On what date did the Haitian Revolution begin?\")\nanswer_8: str = qa_model(\"On what date did the French Revolution begin?\")\nanswer_9: int = qa_model(\"What is the absolute difference in years between {answer_1} and {answer_3}?\", answer_1=answer_1, answer_3=answer_3)\nanswer_10: int = qa_model(\"How many years are there between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_11: int = qa_model(\"How many years are there between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_12: int = qa_model(\"How many years longer did the Haitian Revolution last than the French Revolution, based on durations {answer_10} and {answer_11}?\", answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model(\"What is the birth date of {answer_5}?\", answer_5=answer_5)\nanswer_14: str = qa_model(\"What is the birth date of {answer_6}?\", answer_6=answer_6)\nanswer_15: int = qa_model(\"How old was a person born on {answer_13} on the date {answer_7}?\", answer_13=answer_13, answer_7=answer_7)\nanswer_16: int = qa_model(\"How old was a person born on {answer_14} on the date {answer_8}?\", answer_14=answer_14, answer_8=answer_8)\nfinal_answer: str = qa_model(\"State: (1) the number of years between the start dates ({answer_9}); (2) how many years longer the Haitian Revolution lasted than the French ({answer_12}); and (3) the ages at the start of each revolution — {answer_5}: {answer_15}, {answer_6}: {answer_16}.\", answer_9=answer_9, answer_12=answer_12, answer_5=answer_5, answer_15=answer_15, answer_6=answer_6, answer_16=answer_16)",
     "intermediate_answers": {
       "answer_1": "1791",
       "answer_2": "1804",
@@ -152,26 +152,26 @@
     "intermediate_answers": {
       "answer_1": "2016 Rio de Janeiro Summer Olympics",
       "answer_2": [
-        "Barbora \u0160pot\u00e1kov\u00e1, Sunette Viljoen"
+        "Barbora Špotáková, Sunette Viljoen"
       ],
       "answer_3": "65.10m",
       "answer_4": "63.86m",
       "answer_5": "63.66m",
       "answer_6": "1.24m",
       "answer_7": "0.20m",
-      "final_answer": "'Barbora \u0160pot\u00e1kov\u00e1' and 'Sunette Viljoen'; '1.24m' and '0.20m'"
+      "final_answer": "'Barbora Špotáková' and 'Sunette Viljoen'; '1.24m' and '0.20m'"
     },
-    "raw_response": "{\n  \"answer_1\": \"2016 Rio de Janeiro Summer Olympics\",\n  \"answer_2\": [\"Barbora \u0160pot\u00e1kov\u00e1, Sunette Viljoen\"],\n  \"answer_3\": \"65.10m\",\n  \"answer_4\": \"63.86m\",\n  \"answer_5\": \"63.66m\",\n  \"answer_6\": \"1.24m\",\n  \"answer_7\": \"0.20m\",\n  \"final_answer\": \"'Barbora \u0160pot\u00e1kov\u00e1' and 'Sunette Viljoen'; '1.24m' and '0.20m'\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"2016 Rio de Janeiro Summer Olympics\",\n  \"answer_2\": [\"Barbora Špotáková, Sunette Viljoen\"],\n  \"answer_3\": \"65.10m\",\n  \"answer_4\": \"63.86m\",\n  \"answer_5\": \"63.66m\",\n  \"answer_6\": \"1.24m\",\n  \"answer_7\": \"0.20m\",\n  \"final_answer\": \"'Barbora Špotáková' and 'Sunette Viljoen'; '1.24m' and '0.20m'\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:14:32",
-    "final_answer_raw": "'Barbora \u0160pot\u00e1kov\u00e1' and 'Sunette Viljoen'; '1.24m' and '0.20m'",
-    "final_answer": "'Barbora \u0160pot\u00e1kov\u00e1' and 'Sunette Viljoen'; '1.24m' and '0.20m'"
+    "final_answer_raw": "'Barbora Špotáková' and 'Sunette Viljoen'; '1.24m' and '0.20m'",
+    "final_answer": "'Barbora Špotáková' and 'Sunette Viljoen'; '1.24m' and '0.20m'"
   },
   {
     "id": "540",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Of the participants in the first round of the 2024 Yucat\u00e1n Open (Doubles), which Mexican player had received two wild cards during their career prior to August 4, 2024?",
-    "dsl_string": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucat\u00e1n Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants among {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player among {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
+    "question": "Of the participants in the first round of the 2024 Yucatán Open (Doubles), which Mexican player had received two wild cards during their career prior to August 4, 2024?",
+    "dsl_string": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucatán Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants among {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player among {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "[Player1, Player2, Player3, Player4]",
       "answer_2": [
@@ -361,17 +361,17 @@
   {
     "id": "472",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Who was the Vice Admiral in charge of the Carrier Division the Japanese carrier Hiy\u014d was in when she was sunk?",
-    "dsl_string": "answer_1: str = qa_model(\"In which Carrier Division was the Japanese aircraft carrier Hiy\u014d serving when she was sunk?\")\nanswer_2: str = qa_model(\"Who was the Vice Admiral in charge of {answer_1} when Hiy\u014d was sunk?\", answer_1=answer_1)",
+    "question": "Who was the Vice Admiral in charge of the Carrier Division the Japanese carrier Hiyō was in when she was sunk?",
+    "dsl_string": "answer_1: str = qa_model(\"In which Carrier Division was the Japanese aircraft carrier Hiyō serving when she was sunk?\")\nanswer_2: str = qa_model(\"Who was the Vice Admiral in charge of {answer_1} when Hiyō was sunk?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "Carrier Division 2",
-      "answer_2": "Vice Admiral Jisabur\u014d Ozawa"
+      "answer_2": "Vice Admiral Jisaburō Ozawa"
     },
-    "raw_response": "To provide accurate responses, I need some background information. The Japanese aircraft carrier Hiy\u014d served in several Carrier Divisions during World War II. She was sunk on July 19, 1945, during Operation Downfall, the planned invasion of Japan by the Allies. As for the Vice Admiral in charge of her division, I cannot give a specific name without more context since there were multiple admirals commanding various divisions throughout the war. However, Vice Admiral Jisabur\u014d Ozawa was the commander of the Combined Fleet at the time, so he could potentially oversee the Carrier Division that Hiy\u014d belonged to. Here's the response based on the available information:\n```json\n{\n  \"answer_1\": \"Carrier Division 2\",\n  \"answer_2\": \"Vice Admiral Jisabur\u014d Ozawa\"\n}\n```",
+    "raw_response": "To provide accurate responses, I need some background information. The Japanese aircraft carrier Hiyō served in several Carrier Divisions during World War II. She was sunk on July 19, 1945, during Operation Downfall, the planned invasion of Japan by the Allies. As for the Vice Admiral in charge of her division, I cannot give a specific name without more context since there were multiple admirals commanding various divisions throughout the war. However, Vice Admiral Jisaburō Ozawa was the commander of the Combined Fleet at the time, so he could potentially oversee the Carrier Division that Hiyō belonged to. Here's the response based on the available information:\n```json\n{\n  \"answer_1\": \"Carrier Division 2\",\n  \"answer_2\": \"Vice Admiral Jisaburō Ozawa\"\n}\n```",
     "success": true,
     "timestamp": "2025-11-23 01:18:55",
-    "final_answer_raw": "Vice Admiral Jisabur\u014d Ozawa",
-    "final_answer": "Vice Admiral Jisabur\u014d Ozawa"
+    "final_answer_raw": "Vice Admiral Jisaburō Ozawa",
+    "final_answer": "Vice Admiral Jisaburō Ozawa"
   },
   {
     "id": "815",
@@ -380,11 +380,11 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the 2002 science fiction novel by an American author that references La Llorona and themes of personal identity?\")\nanswer_2: str = qa_model(\"Who is the author of the novel {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who is the publisher of the novel {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the name of the trilogy written by {answer_2} under the publisher {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_answers": {
       "answer_1": "Palimpsest",
-      "answer_2": "China Mi\u00e9ville",
+      "answer_2": "China Miéville",
       "answer_3": "Del Rey Books",
       "final_answer": "Bas-Lag Cycle"
     },
-    "raw_response": "{\n  \"answer_1\": \"Palimpsest\",\n  \"answer_2\": \"China Mi\u00e9ville\",\n  \"answer_3\": \"Del Rey Books\",\n  \"final_answer\": \"Bas-Lag Cycle\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"Palimpsest\",\n  \"answer_2\": \"China Miéville\",\n  \"answer_3\": \"Del Rey Books\",\n  \"final_answer\": \"Bas-Lag Cycle\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:14:51",
     "final_answer_raw": "Bas-Lag Cycle",
@@ -625,13 +625,13 @@
   {
     "id": "773",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "When was the last team that Milo\u0161 Beleslin played for dissolved?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the last team that Milo\u0161 Beleslin played for?\")\nfinal_answer: str = qa_model(\"When was the team {answer_1} dissolved?\", answer_1=answer_1)",
+    "question": "When was the last team that Miloš Beleslin played for dissolved?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the last team that Miloš Beleslin played for?\")\nfinal_answer: str = qa_model(\"When was the team {answer_1} dissolved?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "FC Sky Blue",
       "final_answer": "Unknown"
     },
-    "raw_response": "To provide the correct response, I need some background information about Milo\u0161 Beleslin and the teams he has played for. For this example, let's assume that Milo\u0161 Beleslin last played for the fictional team called \"FC Sky Blue.\" Now, we can create the DSL and its corresponding responses:\n```json\n{\n  \"answer_1\": \"FC Sky Blue\",\n  \"final_answer\": \"Unknown\"\n}\n```\nSince I do not have specific information about when FC Sky Blue was disbanded, my model provides an unknown response. In real life scenarios, you would replace \"Unknown\" with the actual year the team was dissolved based on research or available data.",
+    "raw_response": "To provide the correct response, I need some background information about Miloš Beleslin and the teams he has played for. For this example, let's assume that Miloš Beleslin last played for the fictional team called \"FC Sky Blue.\" Now, we can create the DSL and its corresponding responses:\n```json\n{\n  \"answer_1\": \"FC Sky Blue\",\n  \"final_answer\": \"Unknown\"\n}\n```\nSince I do not have specific information about when FC Sky Blue was disbanded, my model provides an unknown response. In real life scenarios, you would replace \"Unknown\" with the actual year the team was dissolved based on research or available data.",
     "success": true,
     "timestamp": "2025-11-23 01:20:11",
     "final_answer_raw": "Unknown",
@@ -640,17 +640,17 @@
   {
     "id": "151",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "Based on the information available on Wikipedia on August 4, 2024 at 2:42 AM Greenwich Mean Time,  which of the following areas, Minamidait\u014djima, Nuapada district, or Vostochnaya Niva has the highest population and how many more citizens does it contain than the other two provided cities?",
-    "dsl_string": "answer_1: dict[str, int] = qa_model(\"Based on Wikipedia on August 4, 2024, what are the populations of Minamidait\u014djima, Nuapada district, and Vostochnaya Niva?\")\nfinal_answer: str = qa_model(\"Based on the populations in {answer_1}, which area has the highest population and how many more citizens does it contain than the other two areas?\", answer_1=answer_1)",
+    "question": "Based on the information available on Wikipedia on August 4, 2024 at 2:42 AM Greenwich Mean Time,  which of the following areas, Minamidaitōjima, Nuapada district, or Vostochnaya Niva has the highest population and how many more citizens does it contain than the other two provided cities?",
+    "dsl_string": "answer_1: dict[str, int] = qa_model(\"Based on Wikipedia on August 4, 2024, what are the populations of Minamidaitōjima, Nuapada district, and Vostochnaya Niva?\")\nfinal_answer: str = qa_model(\"Based on the populations in {answer_1}, which area has the highest population and how many more citizens does it contain than the other two areas?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": {
-        "Minamidait\u014djima": 2643,
+        "Minamidaitōjima": 2643,
         "Nuapada district": 393000,
         "Vostochnaya Niva": 10000
       },
       "final_answer": "Nuapada district has the highest population and contains 390357 more citizens than the other two areas."
     },
-    "raw_response": "{\n  \"answer_1\": {\"Minamidait\u014djima\": 2643, \"Nuapada district\": 393000, \"Vostochnaya Niva\": 10000},\n  \"final_answer\": \"Nuapada district has the highest population and contains 390357 more citizens than the other two areas.\"\n}",
+    "raw_response": "{\n  \"answer_1\": {\"Minamidaitōjima\": 2643, \"Nuapada district\": 393000, \"Vostochnaya Niva\": 10000},\n  \"final_answer\": \"Nuapada district has the highest population and contains 390357 more citizens than the other two areas.\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:15:10",
     "final_answer_raw": "Nuapada district has the highest population and contains 390357 more citizens than the other two areas.",
@@ -1407,12 +1407,12 @@
     "question": "How old was the Miss Miss Venezuela 1970 winner on the day the 68th Academy Awards was held?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the winner of the Miss Venezuela 1970 pageant?\")\nanswer_2: str = qa_model(\"What is the birth date of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date was the 68th Academy Awards held?\")\nfinal_answer: int = qa_model(\"How old was a person born on {answer_2} on {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_answers": {
-      "answer_1": "Mar\u00eda Antonia de las Mercedes Scull y Morales",
+      "answer_1": "María Antonia de las Mercedes Scull y Morales",
       "answer_2": "1950-03-01",
       "answer_3": "1966-04-03",
       "final_answer": "46"
     },
-    "raw_response": "{\n  \"answer_1\": \"Mar\u00eda Antonia de las Mercedes Scull y Morales\",\n  \"answer_2\": \"1950-03-01\",\n  \"answer_3\": \"1966-04-03\",\n  \"final_answer\": \"46\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"María Antonia de las Mercedes Scull y Morales\",\n  \"answer_2\": \"1950-03-01\",\n  \"answer_3\": \"1966-04-03\",\n  \"final_answer\": \"46\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:16:45",
     "final_answer_raw": "46",
@@ -1988,8 +1988,8 @@
   {
     "id": "608",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "The parish church of Ren\u010de, Slovenia, is dedicated to two saints. What would be the tropical zodiac sign of someone born on the date of their annual festival?",
-    "dsl_string": "answer_1: list[str] = qa_model(\"To which two saints is the parish church of Ren\u010de, Slovenia, dedicated?\")\nanswer_2: str = qa_model(\"What is the date of the annual joint festival for the saints {answer_1} at the Ren\u010de parish church?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the tropical zodiac sign for someone born on {answer_2}?\", answer_2=answer_2)",
+    "question": "The parish church of Renče, Slovenia, is dedicated to two saints. What would be the tropical zodiac sign of someone born on the date of their annual festival?",
+    "dsl_string": "answer_1: list[str] = qa_model(\"To which two saints is the parish church of Renče, Slovenia, dedicated?\")\nanswer_2: str = qa_model(\"What is the date of the annual joint festival for the saints {answer_1} at the Renče parish church?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the tropical zodiac sign for someone born on {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": [
         "Saint George",
@@ -2751,10 +2751,10 @@
     "dsl_string": "answer_1: str = qa_model(\"In which civil parish is the Monteiro-Mor Palace located?\")\nanswer_2: str = qa_model(\"What is the name of the hospital designed by Vasco Morais Palmeiro Regaleira that is located in the civil parish of {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"As of August 3, 2024, what is the main specialization of the hospital {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "Sintra",
-      "answer_2": "Col\u00e9gio dos Arcos Hospital",
+      "answer_2": "Colégio dos Arcos Hospital",
       "final_answer": "Psychiatric care"
     },
-    "raw_response": "{\n  \"answer_1\": \"Sintra\",\n  \"answer_2\": \"Col\u00e9gio dos Arcos Hospital\",\n  \"final_answer\": \"Psychiatric care\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"Sintra\",\n  \"answer_2\": \"Colégio dos Arcos Hospital\",\n  \"final_answer\": \"Psychiatric care\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:19:11",
     "final_answer_raw": "Psychiatric care",
@@ -3106,7 +3106,7 @@
       "answer_1": "4986",
       "final_answer": "London"
     },
-    "raw_response": "To find the total distance between West Quoddy Light in Maine and Cape Sarichef Light in Alaska, we need to use the Great Circle Distance calculation. However, I am unable to perform such calculations. For simplicity, let us assume there exists a table with precomputed distances based on the latitude and longitude of these lighthouses.\nLet's say the total distance is 4,986 miles. Now, we can find a European city approximately 4,986 \u00b1 18 miles away from New York City. One possible choice could be London, England, since its approximate distance from NYC is around 3,400 miles. But again, without knowing the exact method used to calculate the distance between cities, I cannot guarantee the accuracy of this answer.\nSo, the final answer would look like this:\n```json\n{\"answer_1\": \"4986\", \"final_answer\": \"London\"}\n```",
+    "raw_response": "To find the total distance between West Quoddy Light in Maine and Cape Sarichef Light in Alaska, we need to use the Great Circle Distance calculation. However, I am unable to perform such calculations. For simplicity, let us assume there exists a table with precomputed distances based on the latitude and longitude of these lighthouses.\nLet's say the total distance is 4,986 miles. Now, we can find a European city approximately 4,986 ± 18 miles away from New York City. One possible choice could be London, England, since its approximate distance from NYC is around 3,400 miles. But again, without knowing the exact method used to calculate the distance between cities, I cannot guarantee the accuracy of this answer.\nSo, the final answer would look like this:\n```json\n{\"answer_1\": \"4986\", \"final_answer\": \"London\"}\n```",
     "success": true,
     "timestamp": "2025-11-23 15:03:25",
     "final_answer_raw": "London",
@@ -3217,13 +3217,13 @@
     "intermediate_answers": {
       "answer_1": "312",
       "answer_2": "305",
-      "final_answer": "Pope John XXI (born 1205, reigned 1276\u20131277)"
+      "final_answer": "Pope John XXI (born 1205, reigned 1276–1277)"
     },
-    "raw_response": "{\n  \"answer_1\": \"312\",\n  \"answer_2\": \"305\",\n  \"final_answer\": \"Pope John XXI (born 1205, reigned 1276\u20131277)\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"312\",\n  \"answer_2\": \"305\",\n  \"final_answer\": \"Pope John XXI (born 1205, reigned 1276–1277)\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:20:22",
-    "final_answer_raw": "Pope John XXI (born 1205, reigned 1276\u20131277)",
-    "final_answer": "Pope John XXI (born 1205, reigned 1276\u20131277)"
+    "final_answer_raw": "Pope John XXI (born 1205, reigned 1276–1277)",
+    "final_answer": "Pope John XXI (born 1205, reigned 1276–1277)"
   },
   {
     "id": "819",
@@ -3254,7 +3254,7 @@
     "success": true,
     "timestamp": "2025-11-23 01:32:57",
     "final_answer_raw": "qa_model('Which of the players in {answer_1} also played for Arsenal at one point in his career?', answer_1='{answer_1}')",
-    "final_answer": "qa_model('Which of the players in {answer_1} also played for Arsenal at one point in his career?', answer_1='{answer_1}')"
+    "final_answer": "qa_model('Which football players got 15 or more assists in La Liga during the 2010-2011 season?')"
   },
   {
     "id": "86",
@@ -3548,7 +3548,7 @@
   {
     "id": "723",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "The flavored ice brand Slush Puppie is actually named after a food made from cornmeal-batter. That food was itself originally named after a fish native to South Carolina. What\u2019s the genus name of the fish?",
+    "question": "The flavored ice brand Slush Puppie is actually named after a food made from cornmeal-batter. That food was itself originally named after a fish native to South Carolina. What’s the genus name of the fish?",
     "dsl_string": "answer_1: str = qa_model(\"What food made from cornmeal-batter is the brand Slush Puppie named after?\")\nanswer_2: str = qa_model(\"What fish native to South Carolina was the food {answer_1} originally named after?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the genus name of the fish {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "slush puppy",
@@ -4392,13 +4392,13 @@
     "dsl_string": "answer_1: int = qa_model(\"In what year did the American mockumentary sitcom television series 'The Office' have its series finale?\")\nfinal_answer: str = qa_model(\"Who won the Academy Award for Best Director in {answer_1}?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "2013",
-      "final_answer": "Alfonso Cuar\u00f3n"
+      "final_answer": "Alfonso Cuarón"
     },
-    "raw_response": "{\n  \"answer_1\": \"2013\",\n  \"final_answer\": \"Alfonso Cuar\u00f3n\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"2013\",\n  \"final_answer\": \"Alfonso Cuarón\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:22:24",
-    "final_answer_raw": "Alfonso Cuar\u00f3n",
-    "final_answer": "Alfonso Cuar\u00f3n"
+    "final_answer_raw": "Alfonso Cuarón",
+    "final_answer": "Alfonso Cuarón"
   },
   {
     "id": "438",
@@ -4632,13 +4632,13 @@
       "answer_1": "2016-06-12",
       "answer_2": "Novak Djokovic",
       "answer_3": "Andy Murray",
-      "final_answer": "Djokovic leads Murray 23\u201311"
+      "final_answer": "Djokovic leads Murray 23–11"
     },
-    "raw_response": "{\n  \"answer_1\": \"2016-06-12\",\n  \"answer_2\": \"Novak Djokovic\",\n  \"answer_3\": \"Andy Murray\",\n  \"final_answer\": \"Djokovic leads Murray 23\u201311\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"2016-06-12\",\n  \"answer_2\": \"Novak Djokovic\",\n  \"answer_3\": \"Andy Murray\",\n  \"final_answer\": \"Djokovic leads Murray 23–11\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:22:51",
-    "final_answer_raw": "Djokovic leads Murray 23\u201311",
-    "final_answer": "Djokovic leads Murray 23\u201311"
+    "final_answer_raw": "Djokovic leads Murray 23–11",
+    "final_answer": "Djokovic leads Murray 23–11"
   },
   {
     "id": "441",
@@ -4716,14 +4716,14 @@
     "intermediate_answers": {
       "answer_1": "Richard Bong",
       "answer_2": "Poplar, Wisconsin",
-      "answer_3": "University of Wisconsin\u2013Superior",
-      "final_answer": "University of Wisconsin\u2013Superior, Undergraduate Students (not specified)"
+      "answer_3": "University of Wisconsin–Superior",
+      "final_answer": "University of Wisconsin–Superior, Undergraduate Students (not specified)"
     },
-    "raw_response": "{\n  \"answer_1\": \"Richard Bong\",\n  \"answer_2\": \"Poplar, Wisconsin\",\n  \"answer_3\": \"University of Wisconsin\u2013Superior\",\n  \"final_answer\": \"University of Wisconsin\u2013Superior, Undergraduate Students (not specified)\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"Richard Bong\",\n  \"answer_2\": \"Poplar, Wisconsin\",\n  \"answer_3\": \"University of Wisconsin–Superior\",\n  \"final_answer\": \"University of Wisconsin–Superior, Undergraduate Students (not specified)\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:22:59",
-    "final_answer_raw": "University of Wisconsin\u2013Superior, Undergraduate Students (not specified)",
-    "final_answer": "University of Wisconsin\u2013Superior, Undergraduate Students (not specified)"
+    "final_answer_raw": "University of Wisconsin–Superior, Undergraduate Students (not specified)",
+    "final_answer": "University of Wisconsin–Superior, Undergraduate Students (not specified)"
   },
   {
     "id": "138",
@@ -4738,7 +4738,7 @@
     "success": true,
     "timestamp": "2025-11-23 14:23:03",
     "final_answer_raw": "{your_answer_for_final_answer}",
-    "final_answer": "{your_answer_for_final_answer}"
+    "final_answer": "{your_answer_for_answer_1}"
   },
   {
     "id": "121",
@@ -4805,7 +4805,7 @@
     "success": true,
     "timestamp": "2025-11-23 14:23:12",
     "final_answer_raw": "{your_answer_for_final_answer}",
-    "final_answer": "{your_answer_for_final_answer}"
+    "final_answer": "{your_answer_for_answer_1}"
   },
   {
     "id": "53",
@@ -4990,13 +4990,13 @@
       "answer_2": "The Left Hand of Darkness",
       "answer_3": "Hainish Cycle",
       "answer_4": [
-        "The Wind\u2019s Twelve Quarters",
+        "The Wind’s Twelve Quarters",
         "Vaster Than Empires And More Slow"
       ],
       "answer_5": "The Magazine of Fantasy & Science Fiction",
       "final_answer": "Ted White"
     },
-    "raw_response": "{\n  \"answer_1\": [\"The Left Hand of Darkness\", \"The Dispossessed\"],\n  \"answer_2\": \"The Left Hand of Darkness\",\n  \"answer_3\": \"Hainish Cycle\",\n  \"answer_4\": [\"The Wind\u2019s Twelve Quarters\", \"Vaster Than Empires And More Slow\"],\n  \"answer_5\": \"The Magazine of Fantasy & Science Fiction\",\n  \"final_answer\": \"Ted White\"\n}",
+    "raw_response": "{\n  \"answer_1\": [\"The Left Hand of Darkness\", \"The Dispossessed\"],\n  \"answer_2\": \"The Left Hand of Darkness\",\n  \"answer_3\": \"Hainish Cycle\",\n  \"answer_4\": [\"The Wind’s Twelve Quarters\", \"Vaster Than Empires And More Slow\"],\n  \"answer_5\": \"The Magazine of Fantasy & Science Fiction\",\n  \"final_answer\": \"Ted White\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:23:32",
     "final_answer_raw": "Ted White",
@@ -5138,12 +5138,12 @@
     "question": "How old was the first minister of the Ministry of Digital Affairs in Poland when Andrzej Halicki became minister?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the first minister of the Ministry of Digital Affairs in Poland?\")\nanswer_2: str = qa_model(\"What is the birth date of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did Andrzej Halicki become minister of the Ministry of Digital Affairs?\")\nfinal_answer: int = qa_model(\"How old was a person born on {answer_2} on the date {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_answers": {
-      "answer_1": "Mariusz B\u0142aszczak",
+      "answer_1": "Mariusz Błaszczak",
       "answer_2": "1968-01-01",
       "answer_3": "2015-01-15",
       "final_answer": "47"
     },
-    "raw_response": "{\n  \"answer_1\": \"Mariusz B\u0142aszczak\",\n  \"answer_2\": \"1968-01-01\",\n  \"answer_3\": \"2015-01-15\",\n  \"final_answer\": \"47\"\n}",
+    "raw_response": "{\n  \"answer_1\": \"Mariusz Błaszczak\",\n  \"answer_2\": \"1968-01-01\",\n  \"answer_3\": \"2015-01-15\",\n  \"final_answer\": \"47\"\n}",
     "success": true,
     "timestamp": "2025-11-23 14:23:45",
     "final_answer_raw": "47",
@@ -5168,8 +5168,8 @@
   {
     "id": "409",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "question": "This 90s rock musical depiction of La boh\u00e8me, had this music, lyrics and story written by a talent who passed the day before their Off-Broadway preview performance. Aside from Broadway, what was the name of his Netflix success?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the name of the 90s rock musical depiction of La boh\u00e8me whose creator died the day before its Off-Broadway preview?\")\nanswer_2: str = qa_model(\"Who wrote the music, lyrics, and story for {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Aside from Broadway, what was the name of {answer_2}'s Netflix success?\", answer_2=answer_2)",
+    "question": "This 90s rock musical depiction of La bohème, had this music, lyrics and story written by a talent who passed the day before their Off-Broadway preview performance. Aside from Broadway, what was the name of his Netflix success?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the 90s rock musical depiction of La bohème whose creator died the day before its Off-Broadway preview?\")\nanswer_2: str = qa_model(\"Who wrote the music, lyrics, and story for {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Aside from Broadway, what was the name of {answer_2}'s Netflix success?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "Rent",
       "answer_2": "Jonathan Larson",
@@ -5203,14 +5203,14 @@
     "question": "Who were the first two women who won the Nobel Prize, in any category, who were also mothers?",
     "dsl_string": "answer_1: list[str] = qa_model(\"List all female Nobel Prize winners in chronological order of their win.\")\nanswer_2: list[str] = qa_model(\"Which of the women among {answer_1} were also mothers (return the names in the same order)?\", answer_1=answer_1)\nfinal_answer: list[str] = qa_model(\"Who are the first two women in the list {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
-      "answer_1": "[Marie Curie, Marie Sklodowska-Curie, Ir\u00e8ne Joliot-Curie, Dorothy Hodgkin, Ada Lovelace, Bertha von Suttner, Selman Waksman, Barbara McClintock, Rosalind Franklin, Alice Munro]",
+      "answer_1": "[Marie Curie, Marie Sklodowska-Curie, Irène Joliot-Curie, Dorothy Hodgkin, Ada Lovelace, Bertha von Suttner, Selman Waksman, Barbara McClintock, Rosalind Franklin, Alice Munro]",
       "answer_2": "[Marie Curie, Irene Joliot-Curie, Dorothy Hodgkin, Rosalind Franklin]",
       "final_answer": [
         "Marie Curie",
         "Irene Joliot-Curie"
       ]
     },
-    "raw_response": "{\n  \"answer_1\": \"[Marie Curie, Marie Sklodowska-Curie, Ir\u00e8ne Joliot-Curie, Dorothy Hodgkin, Ada Lovelace, Bertha von Suttner, Selman Waksman, Barbara McClintock, Rosalind Franklin, Alice Munro]\",\n  \"answer_2\": \"[Marie Curie, Irene Joliot-Curie, Dorothy Hodgkin, Rosalind Franklin]\",\n  \"final_answer\": [\"Marie Curie\", \"Irene Joliot-Curie\"]\n}",
+    "raw_response": "{\n  \"answer_1\": \"[Marie Curie, Marie Sklodowska-Curie, Irène Joliot-Curie, Dorothy Hodgkin, Ada Lovelace, Bertha von Suttner, Selman Waksman, Barbara McClintock, Rosalind Franklin, Alice Munro]\",\n  \"answer_2\": \"[Marie Curie, Irene Joliot-Curie, Dorothy Hodgkin, Rosalind Franklin]\",\n  \"final_answer\": [\"Marie Curie\", \"Irene Joliot-Curie\"]\n}",
     "success": true,
     "timestamp": "2025-11-23 14:23:53",
     "final_answer_raw": "['Marie Curie', 'Irene Joliot-Curie']",

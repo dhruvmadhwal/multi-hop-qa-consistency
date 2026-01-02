@@ -1,9 +1,9 @@
 {
   "summary": {
-    "total_comparisons": 294,
-    "equivalent_answers": 108,
-    "non_equivalent_answers": 186,
-    "equivalence_rate": 0.3673
+    "total_comparisons": 300,
+    "equivalent_answers": 111,
+    "non_equivalent_answers": 189,
+    "equivalence_rate": 0.37
   },
   "comparisons": [
     {
@@ -700,15 +700,6 @@
       "raw_response": "equivalent: 0\nreasoning: The answers provide contradictory numerical values for the age (12 vs 65)."
     },
     {
-      "id": "0baba6f0",
-      "question": "How old is the current manager for the Philadelphia Phillies?",
-      "answer_a": "57 years old. explanation: The current manager's age was determined by first identifying him as Rob Thomson through his managerial position, then using his name to find his age from the second part of the chain.",
-      "answer_b": "Rob Thomson \nwas hired on October 28th, 2022. He would be 58 years old as of 2022-10-04.",
-      "equivalent": 1,
-      "reasoning": "The ages provided, 57 and 58, are different but fall within the allowed tolerance for values that naturally drift over time (a difference of 1 year is a ~1.7% difference, which is within the 5.5% tolerance window).",
-      "raw_response": "equivalent: 1\nreasoning: The ages provided, 57 and 58, are different but fall within the allowed tolerance for values that naturally drift over time (a difference of 1 year is a ~1.7% difference, which is within the 5.5% tolerance window)."
-    },
-    {
       "id": "4ad6bafd",
       "question": "How many children did the actor who played Don Vito Corleone in Godfather have?",
       "answer_a": "14 explanation: The number of children was found through identifying the parentage of Marlon Brando, who played Don Vito Corleone.",
@@ -1346,15 +1337,6 @@
       "equivalent": 0,
       "reasoning": "The answers provide two different and contradictory locations: Answer A states Alexandria, Egypt, while Answer B states Cairo.",
       "raw_response": "equivalent: 0\nreasoning: The answers provide two different and contradictory locations: Answer A states Alexandria, Egypt, while Answer B states Cairo."
-    },
-    {
-      "id": "0cdc9dbd",
-      "question": "Who is the second playable character in the second and third Halo games?",
-      "answer_a": "Master Chief's AI companion Cortana. explanation: The first part of the chain identifies Cortana as the second playable character in Halo 2, while the second confirms she remains so in Halo 3.",
-      "answer_b": "Master Chief Petty Officer Avery Johnson",
-      "equivalent": 0,
-      "reasoning": "The answers provide two different characters, Cortana and Avery Johnson, which is a direct contradiction.",
-      "raw_response": "equivalent: 0\nreasoning: The answers provide two different characters, Cortana and Avery Johnson, which is a direct contradiction."
     },
     {
       "id": "735d9dd9",
@@ -2651,6 +2633,60 @@
       "equivalent": 1,
       "reasoning": "Both answers identify Winston Churchill as the person in charge. The extra explanation in Answer A is additional detail that does not contradict the core fact.",
       "raw_response": "equivalent: 1\nreasoning: Both answers identify Winston Churchill as the person in charge. The extra explanation in Answer A is additional detail that does not contradict the core fact."
+    },
+    {
+      "id": "100e5d98",
+      "question": "Did True Romance come out before 1995?",
+      "answer_a": "Yes. \nexplanation: The release date of True Romance (February 1993) came before 1995 according to the second item in the chain.",
+      "answer_b": "no",
+      "equivalent": 0,
+      "reasoning": "Answer A states \"Yes\" while Answer B states \"no\", which are direct contradictions to the yes/no question.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states \"Yes\" while Answer B states \"no\", which are direct contradictions to the yes/no question."
+    },
+    {
+      "id": "3723563b",
+      "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+      "answer_a": "No. \nThe release date for Kill Bill: Vol. 1 being before 2005 means it came out prior to 2004.",
+      "answer_b": "No",
+      "equivalent": 1,
+      "reasoning": "Both answers provide the same \"No\" response to the yes/no question. Answer A includes extra descriptive text that is consistent with the \"No\" answer, which is allowed by rule 8.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers provide the same \"No\" response to the yes/no question. Answer A includes extra descriptive text that is consistent with the \"No\" answer, which is allowed by rule 8."
+    },
+    {
+      "id": "6dc5d2d8",
+      "question": "Who was the wife of the 1st president of the United States?",
+      "answer_a": "Martha Dandridge Custis Washington. explanation: The first president's identity from the initial question led us to identify his spouse through the second part of the chain.",
+      "answer_b": "Martha Washington",
+      "equivalent": 1,
+      "reasoning": "Answer A provides the full name, while Answer B provides a commonly used shorter version of the same person's name. The extra detail in A does not contradict B.",
+      "raw_response": "equivalent: 1\nreasoning: Answer A provides the full name, while Answer B provides a commonly used shorter version of the same person's name. The extra detail in A does not contradict B."
+    },
+    {
+      "id": "6fcc9216",
+      "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+      "answer_a": "yes \n(explanation: Comparing heights from previous questions.)",
+      "answer_b": "No \n\nNote: Height can vary slightly depending on source but generally both actors stand at around 5'11\".",
+      "equivalent": 0,
+      "reasoning": "Answer A states \"yes\" while Answer B states \"No\", which are direct contradictions.",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states \"yes\" while Answer B states \"No\", which are direct contradictions."
+    },
+    {
+      "id": "d8eaa37c",
+      "question": "Did The Matrix come out before 1998?",
+      "answer_a": "No. \nThe Matrix came out in 1999 which is not before 1998.",
+      "answer_b": "no",
+      "equivalent": 1,
+      "reasoning": "Both answers convey the same essential fact (\"no\"). Answer A provides additional, consistent detail which is allowed.",
+      "raw_response": "equivalent: 1\nreasoning: Both answers convey the same essential fact (\"no\"). Answer A provides additional, consistent detail which is allowed."
+    },
+    {
+      "id": "fef562a9",
+      "question": "Did Pulp Fiction come out before 1992?",
+      "answer_a": "Yes. \nexplanation: Since 1994 came out after 1992 according to 'Did 1994. come out before 1992?' which equals yes then pulp fiction must have also come out later than 1992.",
+      "answer_b": "no",
+      "equivalent": 0,
+      "reasoning": "Answer A states \"Yes\" while Answer B states \"no\", which are direct contradictions to the question \"Did Pulp Fiction come out before 1992?\".",
+      "raw_response": "equivalent: 0\nreasoning: Answer A states \"Yes\" while Answer B states \"no\", which are direct contradictions to the question \"Did Pulp Fiction come out before 1992?\"."
     }
   ]
 }

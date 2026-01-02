@@ -188,13 +188,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "The 1895/96 Football League season was the eighth in Football League history with Everton, their Goodison Park home, is a football stadium located in Walton, Liverpool, in which country?",
     "dsl_string": "answer_1: str = qa_model(\"In which city is Goodison Park located?\")\nanswer_2: str = qa_model(\"In which country is {answer_1} located?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Liverpool', 'answer_2': 'England'}",
+    "final_answer": "England",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Liverpool",
-        "answer_2": "England"
-      }
+      "answer_1": "Liverpool",
+      "answer_2": "England"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Liverpool\",\n    \"answer_2\": \"England\"\n  }\n}\n```",
@@ -334,13 +332,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "What state does Sang-Wook Cheong work as a materials scientist?",
     "dsl_string": "answer_1: str = qa_model(\"Where does Sang-Wook Cheong work as a materials scientist?\")\nanswer_2: str = qa_model(\"In what state is {answer_1} located?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Rutgers University', 'answer_2': 'New Jersey'}",
+    "final_answer": "New Jersey",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Rutgers University",
-        "answer_2": "New Jersey"
-      }
+      "answer_1": "Rutgers University",
+      "answer_2": "New Jersey"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Rutgers University\",\n    \"answer_2\": \"New Jersey\"\n  }\n}\n```",
@@ -815,46 +811,6 @@
       "How many books did Anne Frank complete in her lifetime?",
       "How many books did John Kennedy Toole complete in his lifetime?",
       "Who completed more books: Anne Frank who completed {answer_1} books, or John Kennedy Toole who completed {answer_2} books?"
-    ]
-  },
-  {
-    "id": "5a7ba64c5542995eb53be97b",
-    "model": "google/gemini-2.5-pro",
-    "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
-    "dsl_string": "answer_1: str = qa_model(\"In which auto racing series does Jack Baldwin drive a Porsche Cayman S?\")\nanswer_2: str = qa_model(\"Which organization launched the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Sports Car Club of America",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Pirelli World Challenge",
-      "answer_2": "Sports Car Club of America"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Pirelli World Challenge\",\n  \"answer_2\": \"Sports Car Club of America\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-11-16 23:07:04",
-    "intermediate_questions": [
-      "In which auto racing series does Jack Baldwin drive a Porsche Cayman S?",
-      "Which organization launched the {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ae70f035542991bbc9761b1",
-    "model": "google/gemini-2.5-pro",
-    "question": "Who's the Hungarian-born US film director renowned for adapting Stephen King novellas to the screen, including The Mist and The Green Mile?",
-    "dsl_string": "answer_1: str = qa_model(\"Who directed the film 'The Mist'?\")\nanswer_2: str = qa_model(\"Which Hungarian-born US film director is renowned for adapting Stephen King novellas, including directing {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Frank Darabont",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Frank Darabont",
-      "answer_2": "Frank Darabont"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Frank Darabont\",\n  \"answer_2\": \"Frank Darabont\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-11-16 23:07:19",
-    "intermediate_questions": [
-      "Who directed the film 'The Mist'?",
-      "Which Hungarian-born US film director is renowned for adapting Stephen King novellas, including directing {answer_1}?"
     ]
   },
   {
@@ -1616,14 +1572,12 @@
     "model": "google/gemini-2.5-pro",
     "question": "Who was born later, Jamill Kelly or Daniel Cormier?",
     "dsl_string": "answer_1: str = qa_model(\"When was Jamill Kelly born?\")\nanswer_2: str = qa_model(\"When was Daniel Cormier born?\")\nanswer_3: str = qa_model(\"Who was born later, Jamill Kelly (born {answer_1}) or Daniel Cormier (born {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "{'answer_1': '1977-08-30', 'answer_2': '1979-03-20', 'answer_3': 'Daniel Cormier'}",
+    "final_answer": "Daniel Cormier",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "1977-08-30",
-        "answer_2": "1979-03-20",
-        "answer_3": "Daniel Cormier"
-      }
+      "answer_1": "1977-08-30",
+      "answer_2": "1979-03-20",
+      "answer_3": "Daniel Cormier"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"1977-08-30\",\n    \"answer_2\": \"1979-03-20\",\n    \"answer_3\": \"Daniel Cormier\"\n  }\n}\n```",
@@ -1680,13 +1634,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "Since when Romeo and Juliet was the first production of the play for  a live theater to digital platforms company, founded in 2013 by Stewart F. Lane and Bonnie Comley?",
     "dsl_string": "answer_1: str = qa_model(\"What is the name of the live theater to digital platforms company founded in 2013 by Stewart F. Lane and Bonnie Comley?\")\nanswer_2: str = qa_model(\"When was 'Romeo and Juliet' the first production for {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'BroadwayHD', 'answer_2': '2014-02'}",
+    "final_answer": "2014-02",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "BroadwayHD",
-        "answer_2": "2014-02"
-      }
+      "answer_1": "BroadwayHD",
+      "answer_2": "2014-02"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"BroadwayHD\",\n    \"answer_2\": \"2014-02\"\n  }\n}\n```",
@@ -1695,26 +1647,6 @@
     "intermediate_questions": [
       "What is the name of the live theater to digital platforms company founded in 2013 by Stewart F. Lane and Bonnie Comley?",
       "When was 'Romeo and Juliet' the first production for {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a7a9bff55429927d897bee5",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which of the two people who wrote the screenplay for \"Dead & Buried\" a 1981 science fiction horror film, also worked as a director, visual effects supervisor, and occasional actor?",
-    "dsl_string": "answer_1: str = qa_model(\"Who wrote the screenplay for the film 'Dead & Buried' (1981)?\")\nanswer_2: str = qa_model(\"Which of the screenwriters of 'Dead & Buried' (1981) also worked as a director, visual effects supervisor, and occasional actor?\", answer_1=answer_1)",
-    "final_answer": "Dan O'Bannon",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Ronald Shusett; Dan O'Bannon",
-      "answer_2": "Dan O'Bannon"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Ronald Shusett; Dan O'Bannon\",\n  \"answer_2\": \"Dan O'Bannon\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:23:36",
-    "intermediate_questions": [
-      "Who wrote the screenplay for the film 'Dead & Buried' (1981)?",
-      "Which of the screenwriters of 'Dead & Buried' (1981) also worked as a director, visual effects supervisor, and occasional actor?"
     ]
   },
   {
@@ -1818,46 +1750,6 @@
     ]
   },
   {
-    "id": "5ab92f4e554299131ca422a8",
-    "model": "google/gemini-2.5-pro",
-    "question": "Bebe Rexha and Eminem are both what?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Bebe Rexha's profession?\")\nanswer_2: str = qa_model(\"What do a {answer_1} and Eminem have in common professionally?\", answer_1=answer_1)",
-    "final_answer": "They collaborated on the song \"The Monster\"",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Singer; songwriter",
-      "answer_2": "They collaborated on the song \"The Monster\""
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Singer; songwriter\",\n  \"answer_2\": \"They collaborated on the song \\\"The Monster\\\"\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:31:30",
-    "intermediate_questions": [
-      "What is Bebe Rexha's profession?",
-      "What do a {answer_1} and Eminem have in common professionally?"
-    ]
-  },
-  {
-    "id": "5a7779185542997042120a7c",
-    "model": "google/gemini-2.5-pro",
-    "question": "Producer and DJ Ali B was in residence at which legendary London club which closed in 2016?",
-    "dsl_string": "answer_1: str = qa_model(\"Which legendary London club did DJ Ali B have a residency at?\")\nanswer_2: str = qa_model(\"Did {answer_1} close in 2016?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Fabric",
-      "answer_2": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Fabric\",\n  \"answer_2\": \"Yes\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:32:39",
-    "intermediate_questions": [
-      "Which legendary London club did DJ Ali B have a residency at?",
-      "Did {answer_1} close in 2016?"
-    ]
-  },
-  {
     "id": "5a8c89f55542996e8ac88ad8",
     "model": "google/gemini-2.5-pro",
     "question": "What is the name of the seventh studio album that was made by the creator of \"Amazing\" and \"Only You\"?",
@@ -1915,26 +1807,6 @@
     "intermediate_questions": [
       "Which film features the song 'Please, Please, Please, Let Me Get What I Want' at the end?",
       "Who was the director of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "5ae836bc5542997ec2727772",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which \"Saturday Night Live\" writer wrote an eighth season episode for \"The Simpsons\"?",
-    "dsl_string": "answer_1: str = qa_model(\"Which writer for 'The Simpsons' also wrote for 'Saturday Night Live'?\")\nanswer_2: str = qa_model(\"Which eighth season episode of 'The Simpsons' did {answer_1} write?\", answer_1=answer_1)",
-    "final_answer": "You Only Move Twice",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "John Swartzwelder",
-      "answer_2": "You Only Move Twice"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"John Swartzwelder\",\n  \"answer_2\": \"You Only Move Twice\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:38:07",
-    "intermediate_questions": [
-      "Which writer for 'The Simpsons' also wrote for 'Saturday Night Live'?",
-      "Which eighth season episode of 'The Simpsons' did {answer_1} write?"
     ]
   },
   {
@@ -2062,26 +1934,6 @@
     ]
   },
   {
-    "id": "5a8f3f645542992414482a06",
-    "model": "google/gemini-2.5-pro",
-    "question": "What journalist was both the daughter of a Las Vegas mob figure, as well as suspected victim of real estate heir Robert Durst?",
-    "dsl_string": "answer_1: str = qa_model(\"Who was the journalist suspected to be a victim of Robert Durst?\")\nanswer_2: str = qa_model(\"Was {answer_1} the daughter of a Las Vegas mob figure?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Susan Berman",
-      "answer_2": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Susan Berman\",\n  \"answer_2\": \"Yes\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:44:59",
-    "intermediate_questions": [
-      "Who was the journalist suspected to be a victim of Robert Durst?",
-      "Was {answer_1} the daughter of a Las Vegas mob figure?"
-    ]
-  },
-  {
     "id": "5a8bbc135542995e66a474ea",
     "model": "google/gemini-2.5-pro",
     "question": "\"No Foe Shall Gather Our Harvest\" is a poem first published in a monthly women's magazine published by who?",
@@ -2099,26 +1951,6 @@
     "intermediate_questions": [
       "What monthly women's magazine first published the poem 'No Foe Shall Gather Our Harvest'?",
       "Who published {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a7604035542994ccc918689",
-    "model": "google/gemini-2.5-pro",
-    "question": "Based on a screenplay by Maurice Harry Rapf, what Disney film follows 7 year old johnny on his visit to his grandmothers plantation?",
-    "dsl_string": "answer_1: str = qa_model(\"What Disney film has a screenplay by Maurice Harry Rapf?\")\nanswer_2: str = qa_model(\"What young character does '{answer_1}' follow and where do they visit?\", answer_1=answer_1)",
-    "final_answer": "Johnny; his grandmother's plantation",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Song of the South",
-      "answer_2": "Johnny; his grandmother's plantation"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Song of the South\",\n  \"answer_2\": \"Johnny; his grandmother's plantation\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:46:44",
-    "intermediate_questions": [
-      "What Disney film has a screenplay by Maurice Harry Rapf?",
-      "What young character does '{answer_1}' follow and where do they visit?"
     ]
   },
   {
@@ -2201,28 +2033,6 @@
       "Who is the American actress, singer, and songwriter whose film roles include a road-comedy-adventure film?",
       "What is a road-comedy-adventure film starring {answer_1}?",
       "Who released the film '{answer_2}'?"
-    ]
-  },
-  {
-    "id": "5ae770d75542997b22f6a766",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which animator from Canada served as an assistant director on an American animated television series that ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?",
-    "dsl_string": "answer_1: str = qa_model(\"What American animated television series ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?\")\nanswer_2: str = qa_model(\"Who was an assistant director for '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which of the assistant directors for '{answer_1}' is an animator from Canada?\", answer_1=answer_1)",
-    "final_answer": "Tricia Garcia",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Mission Hill",
-      "answer_2": "Lauren MacMullan; Scott D. Greenberg; James Purdum; Tricia Garcia",
-      "answer_3": "Tricia Garcia"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Mission Hill\",\n  \"answer_2\": \"Lauren MacMullan; Scott D. Greenberg; James Purdum; Tricia Garcia\",\n  \"answer_3\": \"Tricia Garcia\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 19:52:01",
-    "intermediate_questions": [
-      "What American animated television series ran on The WB from September 24, 1999, to July 16, 2000, and on Adult Swim from July 14 to August 11, 2002?",
-      "Who was an assistant director for '{answer_1}'?",
-      "Which of the assistant directors for '{answer_1}' is an animator from Canada?"
     ]
   },
   {
@@ -2406,26 +2216,6 @@
     ]
   },
   {
-    "id": "5add11315542992c1e3a2532",
-    "model": "google/gemini-2.5-pro",
-    "question": "Barry Orton, is an American actor, musician, and former professional wrestler who has a son Bob Orton who plays in what sport?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the name of Barry Orton's son?\")\nanswer_2: str = qa_model(\"What sport does {answer_1} play?\", answer_1=answer_1)",
-    "final_answer": "Professional wrestling",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Randy Orton",
-      "answer_2": "Professional wrestling"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Randy Orton\",\n  \"answer_2\": \"Professional wrestling\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:00:45",
-    "intermediate_questions": [
-      "What is the name of Barry Orton's son?",
-      "What sport does {answer_1} play?"
-    ]
-  },
-  {
     "id": "5abf1a6d5542990832d3a122",
     "model": "google/gemini-2.5-pro",
     "question": "What should you do to show respect when walking the trail Oahu trial that leads to a 150 foot waterfall, on the night of Kane, Ku, Lono, or Kanaloa at sunset and just before the sunrises?",
@@ -2463,26 +2253,6 @@
     "intermediate_questions": [
       "Which band wrote the song 'I'm Not Jesus'?",
       "What year was {answer_1} formed?"
-    ]
-  },
-  {
-    "id": "5a726ff55542997f827839cd",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which rule-class city located along US 60 and interstate 64 is located north of Cave Run Lake?",
-    "dsl_string": "answer_1: str = qa_model(\"Which city is located along US 60 and Interstate 64 and is north of Cave Run Lake?\")\nanswer_2: str = qa_model(\"Is {answer_1} a rule-class city?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Morehead",
-      "answer_2": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Morehead\",\n  \"answer_2\": \"Yes\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:03:37",
-    "intermediate_questions": [
-      "Which city is located along US 60 and Interstate 64 and is north of Cave Run Lake?",
-      "Is {answer_1} a rule-class city?"
     ]
   },
   {
@@ -2614,13 +2384,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "Burn the Witch was a song from the Radiohead album that was released on which date?",
     "dsl_string": "answer_1: str = qa_model(\"Which Radiohead album features the song 'Burn the Witch'?\")\nanswer_2: str = qa_model(\"When was {answer_1} released?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'A Moon Shaped Pool', 'answer_2': '2016-05-08'}",
+    "final_answer": "2016-05-08",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "A Moon Shaped Pool",
-        "answer_2": "2016-05-08"
-      }
+      "answer_1": "A Moon Shaped Pool",
+      "answer_2": "2016-05-08"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"A Moon Shaped Pool\",\n    \"answer_2\": \"2016-05-08\"\n  }\n}\n```",
@@ -2732,28 +2500,6 @@
     ]
   },
   {
-    "id": "5a77db0d5542997042120b5a",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which Indian television series was broadcast first, Kkusum or Baal Veer?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the Indian television series Kkusum first broadcast?\")\nanswer_2: str = qa_model(\"When was the Indian television series Baal Veer first broadcast?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "2001-05-14",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2001-05-14",
-      "answer_2": "2012-10-08",
-      "answer_3": "2001-05-14"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"2001-05-14\",\n  \"answer_2\": \"2012-10-08\",\n  \"answer_3\": \"2001-05-14\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:15:25",
-    "intermediate_questions": [
-      "When was the Indian television series Kkusum first broadcast?",
-      "When was the Indian television series Baal Veer first broadcast?",
-      "Which of these dates came first: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
     "id": "5a7a61d355429941d65f25fd",
     "model": "google/gemini-2.5-pro",
     "question": "Who directed the movie that Jack Covin played Dr. Ardmore in?",
@@ -2767,7 +2513,7 @@
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"answer_1\": \"One Flew Over the Cuckoo's Nest\",\n  \"answer_2\": \"Milo\u0161 Forman\"\n}\n```",
     "success": true,
-    "timestamp": "2025-12-31 20:16:06",
+    "timestamp": "2025-12-31 20:37:53",
     "intermediate_questions": [
       "What movie did Jack Covin play Dr. Ardmore in?",
       "Who directed '{answer_1}'?"
@@ -2778,16 +2524,16 @@
     "model": "google/gemini-2.5-pro",
     "question": "In what year was the fairy tale of which the plot of \"Tears Were Falling\" can be viewed as a modern interpretation first published?",
     "dsl_string": "answer_1: str = qa_model(\"What fairy tale is 'Tears Were Falling' a modern interpretation of?\")\nanswer_2: str = qa_model(\"In what year was '{answer_1}' first published?\", answer_1=answer_1)",
-    "final_answer": "1855",
+    "final_answer": "1844",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "The Frog Princess",
-      "answer_2": "1855"
+      "answer_1": "The Snow Queen",
+      "answer_2": "1844"
     },
     "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"The Frog Princess\",\n  \"answer_2\": \"1855\"\n}\n```",
+    "raw_response": "```json\n{\n  \"answer_1\": \"The Snow Queen\",\n  \"answer_2\": \"1844\"\n}\n```",
     "success": true,
-    "timestamp": "2025-12-31 20:16:50",
+    "timestamp": "2025-12-31 20:38:28",
     "intermediate_questions": [
       "What fairy tale is 'Tears Were Falling' a modern interpretation of?",
       "In what year was '{answer_1}' first published?"
@@ -2807,7 +2553,7 @@
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"answer_1\": \"Kurt Weill\",\n  \"answer_2\": \"1950\"\n}\n```",
     "success": true,
-    "timestamp": "2025-12-31 20:17:43",
+    "timestamp": "2025-12-31 20:39:07",
     "intermediate_questions": [
       "Who wrote the music for 'Love Life'?",
       "In what year did {answer_1} die?"
@@ -2914,88 +2660,6 @@
     ]
   },
   {
-    "id": "5a77db0d5542997042120b5a",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which Indian television series was broadcast first, Kkusum or Baal Veer?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the Indian television series Kkusum first broadcast?\")\nanswer_2: str = qa_model(\"When was the Indian television series Baal Veer first broadcast?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "2001-05-14",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2001-05-14",
-      "answer_2": "2012-10-08",
-      "answer_3": "2001-05-14"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"2001-05-14\",\n  \"answer_2\": \"2012-10-08\",\n  \"answer_3\": \"2001-05-14\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:37:14",
-    "intermediate_questions": [
-      "When was the Indian television series Kkusum first broadcast?",
-      "When was the Indian television series Baal Veer first broadcast?",
-      "Which of these dates came first: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "5a7a61d355429941d65f25fd",
-    "model": "google/gemini-2.5-pro",
-    "question": "Who directed the movie that Jack Covin played Dr. Ardmore in?",
-    "dsl_string": "answer_1: str = qa_model(\"What movie did Jack Covin play Dr. Ardmore in?\")\nanswer_2: str = qa_model(\"Who directed '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Milo\u0161 Forman",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "One Flew Over the Cuckoo's Nest",
-      "answer_2": "Milo\u0161 Forman"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"One Flew Over the Cuckoo's Nest\",\n  \"answer_2\": \"Milo\u0161 Forman\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:37:53",
-    "intermediate_questions": [
-      "What movie did Jack Covin play Dr. Ardmore in?",
-      "Who directed '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "5ae5301f5542990ba0bbb1f4",
-    "model": "google/gemini-2.5-pro",
-    "question": "In what year was the fairy tale of which the plot of \"Tears Were Falling\" can be viewed as a modern interpretation first published?",
-    "dsl_string": "answer_1: str = qa_model(\"What fairy tale is 'Tears Were Falling' a modern interpretation of?\")\nanswer_2: str = qa_model(\"In what year was '{answer_1}' first published?\", answer_1=answer_1)",
-    "final_answer": "1844",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Snow Queen",
-      "answer_2": "1844"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"The Snow Queen\",\n  \"answer_2\": \"1844\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:38:28",
-    "intermediate_questions": [
-      "What fairy tale is 'Tears Were Falling' a modern interpretation of?",
-      "In what year was '{answer_1}' first published?"
-    ]
-  },
-  {
-    "id": "5ae7d707554299540e5a5660",
-    "model": "google/gemini-2.5-pro",
-    "question": "In what year did the writer of the music for \"Love Life\" die?",
-    "dsl_string": "answer_1: str = qa_model(\"Who wrote the music for 'Love Life'?\")\nanswer_2: str = qa_model(\"In what year did {answer_1} die?\", answer_1=answer_1)",
-    "final_answer": "1950",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Kurt Weill",
-      "answer_2": "1950"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Kurt Weill\",\n  \"answer_2\": \"1950\"\n}\n```",
-    "success": true,
-    "timestamp": "2025-12-31 20:39:07",
-    "intermediate_questions": [
-      "Who wrote the music for 'Love Life'?",
-      "In what year did {answer_1} die?"
-    ]
-  },
-  {
     "id": "5a89372855429951533612e6",
     "model": "google/gemini-2.5-pro",
     "question": "What is the length of the track where the 2013 Liqui Moly Bathurst 12 Hour was staged?",
@@ -3053,26 +2717,6 @@
     "intermediate_questions": [
       "What form of music do Die Rh\u00c3\u00b6ner S\u00c3\u00a4uw\u00c3\u00a4ntzt play?",
       "Where did the music form {answer_1} originate?"
-    ]
-  },
-  {
-    "id": "5ab381b155429969a97a816b",
-    "model": "google/gemini-2.5-pro",
-    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
-    "dsl_string": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
-    "final_answer": "Blue Ridge Parkway",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "U.S. Route 60",
-      "answer_2": "Blue Ridge Parkway"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"U.S. Route 60\",\n  \"answer_2\": \"Blue Ridge Parkway\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 04:34:26",
-    "intermediate_questions": [
-      "What U.S. Highway is also known as Midland Trail?",
-      "What road does {answer_1} give access to?"
     ]
   },
   {
@@ -3202,13 +2846,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "Chang Ucchin was born in korea during a time that ended with the conclusion of what? ",
     "dsl_string": "answer_1: str = qa_model(\"What historical period was Chang Ucchin born in?\")\nanswer_2: str = qa_model(\"What event concluded the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Japanese colonial period', 'answer_2': 'Surrender of Japan'}",
+    "final_answer": "Surrender of Japan",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Japanese colonial period",
-        "answer_2": "Surrender of Japan"
-      }
+      "answer_1": "Japanese colonial period",
+      "answer_2": "Surrender of Japan"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Japanese colonial period\",\n    \"answer_2\": \"Surrender of Japan\"\n  }\n}\n```",
@@ -3404,26 +3046,6 @@
     ]
   },
   {
-    "id": "5a7a0a965542996c55b2dce7",
-    "model": "google/gemini-2.5-pro",
-    "question": "The Southern Railway runs from Vienna to Graz and the border with Slovenia at Spielfeld via the first mountain railway built in Europe to use what kind of track?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the first mountain railway built in Europe?\")\nanswer_2: str = qa_model(\"What kind of track was the {answer_1} the first to use?\", answer_1=answer_1)",
-    "final_answer": "Rack and pinion",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Vitznau-Rigi Railway",
-      "answer_2": "Rack and pinion"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Vitznau-Rigi Railway\",\n  \"answer_2\": \"Rack and pinion\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 04:52:03",
-    "intermediate_questions": [
-      "What is the first mountain railway built in Europe?",
-      "What kind of track was the {answer_1} the first to use?"
-    ]
-  },
-  {
     "id": "5a74bdbf5542996c70cfadc7",
     "model": "google/gemini-2.5-pro",
     "question": "Lee Jun-fan played what character in \"The Green Hornet\" television series?",
@@ -3461,26 +3083,6 @@
     "intermediate_questions": [
       "What stadium hosted the first show of the A Head Full of Dreams Tour?",
       "Who owns {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a904e725542995651fb5118",
-    "model": "google/gemini-2.5-pro",
-    "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
-    "dsl_string": "answer_1: str = qa_model(\"What song was number one on the Billboard Hot 100 when 'Just the Two of Us' was number two?\")\nanswer_2: str = qa_model(\"How many weeks did {answer_1} spend at number one on the Billboard Hot 100?\", answer_1=answer_1)",
-    "final_answer": "2",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Morning Train (Nine to Five)",
-      "answer_2": "2"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Morning Train (Nine to Five)\",\n  \"answer_2\": \"2\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 04:55:05",
-    "intermediate_questions": [
-      "What song was number one on the Billboard Hot 100 when 'Just the Two of Us' was number two?",
-      "How many weeks did {answer_1} spend at number one on the Billboard Hot 100?"
     ]
   },
   {
@@ -3568,46 +3170,6 @@
     ]
   },
   {
-    "id": "5ac52b495542994611c8b3de",
-    "model": "google/gemini-2.5-pro",
-    "question": "what is the connection between Peter O'Meara and Norman Dike?",
-    "dsl_string": "answer_1: str = qa_model(\"In which TV series is Norman Dike a character?\")\nanswer_2: str = qa_model(\"Who played the role of Norman Dike in {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Peter O'Meara",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Band of Brothers",
-      "answer_2": "Peter O'Meara"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Band of Brothers\",\n  \"answer_2\": \"Peter O'Meara\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 05:00:18",
-    "intermediate_questions": [
-      "In which TV series is Norman Dike a character?",
-      "Who played the role of Norman Dike in {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a72b1c25542992359bc3172",
-    "model": "google/gemini-2.5-pro",
-    "question": "What author has contributed to such works as \"New Statesmen\", \"The Nation\", and \"The Atlantic\", among others, while also being being associated with Dysteleology?",
-    "dsl_string": "answer_1: str = qa_model(\"Which author is associated with Dysteleology?\")\nanswer_2: str = qa_model(\"Which works, such as 'New Statesmen', 'The Nation', and 'The Atlantic', has {answer_1} contributed to?\", answer_1=answer_1)",
-    "final_answer": "New Statesman; The Nation; The Atlantic",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "H. L. Mencken",
-      "answer_2": "New Statesman; The Nation; The Atlantic"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"H. L. Mencken\",\n  \"answer_2\": \"New Statesman; The Nation; The Atlantic\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 05:01:27",
-    "intermediate_questions": [
-      "Which author is associated with Dysteleology?",
-      "Which works, such as 'New Statesmen', 'The Nation', and 'The Atlantic', has {answer_1} contributed to?"
-    ]
-  },
-  {
     "id": "5a72a00d5542991f9a20c53c",
     "model": "google/gemini-2.5-pro",
     "question": "Who developed the prototype pacemaker used by the 34th President of the USA?",
@@ -3645,26 +3207,6 @@
     "intermediate_questions": [
       "What was the lead single from the album 'No Fences' that reached #1 on Billboard?",
       "Who performed the song {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ab39701554299233954ff5e",
-    "model": "google/gemini-2.5-pro",
-    "question": "Hate to Feel is the tenth track on what Alice in Chains' album that peaked as number six on the Billboard 200?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Alice in Chains album peaked at number six on the Billboard 200?\")\nanswer_2: str = qa_model(\"What album is the song 'Hate to Feel' the tenth track on, given that it is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Dirt",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Dirt",
-      "answer_2": "Dirt"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Dirt\",\n  \"answer_2\": \"Dirt\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 05:04:47",
-    "intermediate_questions": [
-      "Which Alice in Chains album peaked at number six on the Billboard 200?",
-      "What album is the song 'Hate to Feel' the tenth track on, given that it is {answer_1}?"
     ]
   },
   {
@@ -4061,26 +3603,6 @@
     "intermediate_questions": [
       "For which award was Chris Noonan nominated for his work in 'Babe'?",
       "Which organization presents the {answer_1}?"
-    ]
-  },
-  {
-    "id": "5a832d225542990548d0b1bc",
-    "model": "google/gemini-2.5-pro",
-    "question": "Where is the base of one of the three main British intelligence agencies?",
-    "dsl_string": "answer_1: str = qa_model(\"What is one of the three main British intelligence agencies?\")\nanswer_2: str = qa_model(\"Where is the base of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Vauxhall Cross, London",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "MI6",
-      "answer_2": "Vauxhall Cross, London"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"MI6\",\n  \"answer_2\": \"Vauxhall Cross, London\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 05:31:13",
-    "intermediate_questions": [
-      "What is one of the three main British intelligence agencies?",
-      "Where is the base of {answer_1}?"
     ]
   },
   {
@@ -4730,50 +4252,6 @@
     ]
   },
   {
-    "id": "5add67b05542995b365fab2a",
-    "model": "google/gemini-2.5-pro",
-    "question": "What nationality was a  historical drama film directed by?",
-    "dsl_string": "answer_1: str = qa_model(\"What is an example of a historical drama film?\")\nanswer_2: str = qa_model(\"Who directed the film {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the nationality of {answer_2}?\", answer_2=answer_2)",
-    "final_answer": "American",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Schindler's List",
-      "answer_2": "Steven Spielberg",
-      "answer_3": "American"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Schindler's List\",\n  \"answer_2\": \"Steven Spielberg\",\n  \"answer_3\": \"American\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 06:10:19",
-    "intermediate_questions": [
-      "What is an example of a historical drama film?",
-      "Who directed the film {answer_1}?",
-      "What is the nationality of {answer_2}?"
-    ]
-  },
-  {
-    "id": "5ac25c9055429951e9e68580",
-    "model": "google/gemini-2.5-pro",
-    "question": "Who has more scope of profession, Richard Ford or Robert E. Howard?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the profession of Richard Ford?\")\nanswer_2: str = qa_model(\"What is the profession of Robert E. Howard?\")\nanswer_3: str = qa_model(\"Between a {answer_1} and a {answer_2}, which has a wider scope of profession?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Writer",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Novelist",
-      "answer_2": "Writer",
-      "answer_3": "Writer"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Novelist\",\n  \"answer_2\": \"Writer\",\n  \"answer_3\": \"Writer\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 06:11:25",
-    "intermediate_questions": [
-      "What is the profession of Richard Ford?",
-      "What is the profession of Robert E. Howard?",
-      "Between a {answer_1} and a {answer_2}, which has a wider scope of profession?"
-    ]
-  },
-  {
     "id": "5a8235d25542995ce29dccda",
     "model": "google/gemini-2.5-pro",
     "question": "What South Korean sitcom starred a South Korean singer and actress who began her music career at the age of 15?",
@@ -5060,26 +4538,6 @@
     ]
   },
   {
-    "id": "5ac141dd5542991316484a9b",
-    "model": "google/gemini-2.5-pro",
-    "question": "The End of the Innocence was a single by which former member of the Eagles?",
-    "dsl_string": "answer_1: str = qa_model(\"Who released the single 'The End of the Innocence'?\")\nanswer_2: str = qa_model(\"Which band was {answer_1} a member of?\", answer_1=answer_1)",
-    "final_answer": "Eagles",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Don Henley",
-      "answer_2": "Eagles"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Don Henley\",\n  \"answer_2\": \"Eagles\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 06:30:53",
-    "intermediate_questions": [
-      "Who released the single 'The End of the Innocence'?",
-      "Which band was {answer_1} a member of?"
-    ]
-  },
-  {
     "id": "5ae546be5542990ba0bbb251",
     "model": "google/gemini-2.5-pro",
     "question": "Which Lightweight division mixed martial artist founded the American Combat Association?",
@@ -5186,13 +4644,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "British band The Wanted's third album includes a song with a title about which Barbadian superstar?",
     "dsl_string": "answer_1: str = qa_model(\"What is the third album by the band The Wanted?\")\nanswer_2: str = qa_model(\"Which Barbadian superstar is a song on the album '{answer_1}' named after?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Word of Mouth', 'answer_2': 'Rihanna'}",
+    "final_answer": "Rihanna",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Word of Mouth",
-        "answer_2": "Rihanna"
-      }
+      "answer_1": "Word of Mouth",
+      "answer_2": "Rihanna"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Word of Mouth\",\n    \"answer_2\": \"Rihanna\"\n  }\n}\n```",
@@ -5365,28 +4821,6 @@
     "intermediate_questions": [
       "In which state is Memphis International Airport located?",
       "Which of these airports, Memphis International Airport or Southwest Georgia Regional Airport, is in {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ab9149d5542991b5579f0e6",
-    "model": "google/gemini-2.5-pro",
-    "question": "Which airport is closer to Cleaveland, Ohio, Luis Mu\u00f1oz Mar\u00edn International Airport or Rickenbacker International Airport?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the distance between Cleaveland, Ohio and Luis Mu\u00f1oz Mar\u00edn International Airport?\")\nanswer_2: str = qa_model(\"What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?\")\nanswer_3: str = qa_model(\"Which is a shorter distance, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "135 mi",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1905 mi",
-      "answer_2": "135 mi",
-      "answer_3": "135 mi"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"1905 mi\",\n  \"answer_2\": \"135 mi\",\n  \"answer_3\": \"135 mi\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 06:45:46",
-    "intermediate_questions": [
-      "What is the distance between Cleaveland, Ohio and Luis Mu\u00c3\u00b1oz Mar\u00c3\u00adn International Airport?",
-      "What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?",
-      "Which is a shorter distance, {answer_1} or {answer_2}?"
     ]
   },
   {
@@ -5874,26 +5308,6 @@
     ]
   },
   {
-    "id": "5a7c7a8f55429907fabeef9c",
-    "model": "google/gemini-2.5-pro",
-    "question": "Rick Seibold has worked with what artist known for her role in \"Big Time Rush\"?",
-    "dsl_string": "answer_1: str = qa_model(\"Which artist is known for her role in 'Big Time Rush'?\")\nanswer_2: str = qa_model(\"Has Rick Seibold worked with {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Katelyn Tarver",
-      "answer_2": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Katelyn Tarver\",\n  \"answer_2\": \"Yes\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 07:10:33",
-    "intermediate_questions": [
-      "Which artist is known for her role in 'Big Time Rush'?",
-      "Has Rick Seibold worked with {answer_1}?"
-    ]
-  },
-  {
     "id": "5a73589d55429901807dafd1",
     "model": "google/gemini-2.5-pro",
     "question": "Where is the band that wrote \"The Drug in Me Is You\" based in?",
@@ -5931,26 +5345,6 @@
     "intermediate_questions": [
       "In which film did Adam Beach play Slipknot?",
       "Who wrote and directed the film {answer_1}?"
-    ]
-  },
-  {
-    "id": "5ade14735542990dbb2f7f49",
-    "model": "google/gemini-2.5-pro",
-    "question": "Alamgir joined Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge on which popular show?",
-    "dsl_string": "answer_1: str = qa_model(\"On which popular show were Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan judges?\")\nanswer_2: str = qa_model(\"On which show did Alamgir join Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge?\", answer_1=answer_1)",
-    "final_answer": "Pepsi Battle of the Bands",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Pepsi Battle of the Bands",
-      "answer_2": "Pepsi Battle of the Bands"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Pepsi Battle of the Bands\",\n  \"answer_2\": \"Pepsi Battle of the Bands\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 07:13:22",
-    "intermediate_questions": [
-      "On which popular show were Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan judges?",
-      "On which show did Alamgir join Meesha Shafi, Strings, Ali Azmat and Shahzad Hasan as a judge?"
     ]
   },
   {
@@ -6018,13 +5412,11 @@
     "model": "google/gemini-2.5-pro",
     "question": "Emma Rose Kenney's roll in a Blue Sky Studios produced film earned how much money?",
     "dsl_string": "answer_1: str = qa_model(\"What Blue Sky Studios produced film did Emma Rose Kenney have a role in?\")\nanswer_2: str = qa_model(\"How much money did the film {answer_1} earn?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Epic', 'answer_2': '$268.4 million'}",
+    "final_answer": "$268.4 million",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Epic",
-        "answer_2": "$268.4 million"
-      }
+      "answer_1": "Epic",
+      "answer_2": "$268.4 million"
     },
     "gold_intermediate_answers": [],
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Epic\",\n    \"answer_2\": \"$268.4 million\"\n  }\n}\n```",
@@ -6073,26 +5465,6 @@
     "intermediate_questions": [
       "Where did the fight between Javier Mora and Alexander Povetkin take place?",
       "In which country is {answer_1} located?"
-    ]
-  },
-  {
-    "id": "5a8b10c655429949d91db49c",
-    "model": "google/gemini-2.5-pro",
-    "question": "Who is the Russian figure skater who danced with a Russian pair skater and in 1988 and 1994.",
-    "dsl_string": "answer_1: str = qa_model(\"Which Russian figure skating pair competed in both 1988 and 1994?\")\nanswer_2: str = qa_model(\"Who was the partner of the Russian pair skater in {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Sergei Grinkov",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Ekaterina Gordeeva; Sergei Grinkov",
-      "answer_2": "Sergei Grinkov"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "```json\n{\n  \"answer_1\": \"Ekaterina Gordeeva; Sergei Grinkov\",\n  \"answer_2\": \"Sergei Grinkov\"\n}\n```",
-    "success": true,
-    "timestamp": "2026-01-01 07:22:11",
-    "intermediate_questions": [
-      "Which Russian figure skating pair competed in both 1988 and 1994?",
-      "Who was the partner of the Russian pair skater in {answer_1}?"
     ]
   },
   {

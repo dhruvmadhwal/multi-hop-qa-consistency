@@ -816,7 +816,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer 6'2\" converts to approximately 1.88 meters. The prediction 1.78 meters has a difference of 0.10 meters, which is about 5.3% of the gold value (0.10 / 1.88 \u2248 0.053). This falls within the allowed 1-5.5 percentage-point window for naturally drifting values like height.",
+      "judge_reasoning": "The gold answer 6'2\" converts to approximately 1.88 meters. The prediction 1.78 meters has a difference of 0.10 meters, which is about 5.3% of the gold value (0.10 / 1.88 ≈ 0.053). This falls within the allowed 1-5.5 percentage-point window for naturally drifting values like height.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 22:27:24",
       "baseline": "self_consistency",
@@ -1583,7 +1583,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer '5'11\"' converts to approximately 1.8034 meters. The prediction is '1.83 m'. The absolute difference is |1.83 - 1.8034| = 0.0266 meters. According to the numeric expression rule, 'Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)'. Here, 1% of the reference (1.8034 m) is 0.018034 m. The maximum of 0.5 and 0.018034 is 0.5. Since 0.0266 is less than or equal to 0.5, the prediction is within the allowed tolerance.",
+      "judge_reasoning": "The gold answer '5'11\"' converts to approximately 1.8034 meters. The prediction is '1.83 m'. The absolute difference is |1.83 - 1.8034| = 0.0266 meters. According to the numeric expression rule, 'Accept |a − b| ≤ max(0.5, 1% of the reference)'. Here, 1% of the reference (1.8034 m) is 0.018034 m. The maximum of 0.5 and 0.018034 is 0.5. Since 0.0266 is less than or equal to 0.5, the prediction is within the allowed tolerance.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:30:38",
       "baseline": "self_consistency",
@@ -1713,7 +1713,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 65 and the prediction is 67. For naturally drifting values like ages, the rule states to compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent. The absolute difference is 2. The maximum of the values is 67. The percentage difference is (2 / 67) * 100% = 2.985%. This falls within the 1-5.5 percentage-point window, so it is considered equivalent.",
+      "judge_reasoning": "The gold answer is 65 and the prediction is 67. For naturally drifting values like ages, the rule states to compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent. The absolute difference is 2. The maximum of the values is 67. The percentage difference is (2 / 67) * 100% = 2.985%. This falls within the 1-5.5 percentage-point window, so it is considered equivalent.",
       "timestamp": "2025-12-07 23:30:55",
       "baseline": "self_consistency",
       "id": "83052f3d",
@@ -2039,7 +2039,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 35 and the prediction is 36. For naturally drifting values like age, the rule states to compute the percentage difference and treat values within a 1\u20135.5 percentage-point window as equivalent. The percentage difference is (|35 - 36| / max(35, 36)) * 100% = (1 / 36) * 100% = 2.78%. Since 2.78% falls within the 1-5.5% window, the prediction is considered equivalent.",
+      "judge_reasoning": "The gold answer is 35 and the prediction is 36. For naturally drifting values like age, the rule states to compute the percentage difference and treat values within a 1–5.5 percentage-point window as equivalent. The percentage difference is (|35 - 36| / max(35, 36)) * 100% = (1 / 36) * 100% = 2.78%. Since 2.78% falls within the 1-5.5% window, the prediction is considered equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:31:38",
       "baseline": "self_consistency",
@@ -2102,8 +2102,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "To evaluate the numerical equivalence, I need to convert both values to a common unit and apply the tolerance rule.\n\n1.  **Convert gold to inches:**\n    5 feet = 5 * 12 inches = 60 inches\n    5'11\" = 60 + 11 = 71 inches\n\n2.  **Convert prediction to inches:**\n    1 meter = 39.3701 inches\n    1.75 m = 1.75 * 39.3701 = 68.897675 inches\n\n3.  **Calculate the absolute difference:**\n    Difference = |71 - 68.897675| = 2.102325 inches\n\n4.  **Apply the numeric expression rule:** \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\"\n    The reference value is the gold answer: 71 inches.\n    1% of the reference = 0.01 * 71 = 0.71 inches.\n\n    The rule states `max(0.5, 1% of the reference)`. The \"0.5\" here is unitless in the rule's text, which can lead to ambiguity when units differ. However, for a consistent comparison, it's most reasonable to interpret \"0.5\" as having the same unit as the reference value when calculating the maximum. In this case, 0.5 inches.\n\n    Tolerance = max(0.5 inches, 0.71 inches) = 0.71 inches.\n\n5.  **Compare the difference to the tolerance:**\n    Is 2.102325 inches <= 0.71 inches? No.\n\nThe difference (approximately 2.1 inches or 5.3 cm) is greater than the allowed tolerance (0.71 inches). Therefore, the prediction is not considered the same essential fact.\n\n```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "To evaluate the numerical equivalence, I need to convert both values to a common unit and apply the tolerance rule.\n\n1.  **Convert gold to inches:**\n    5 feet = 5 * 12 inches = 60 inches\n    5'11\" = 60 + 11 = 71 inches\n\n2.  **Convert prediction to inches:**\n    1 meter = 39.3701 inches\n    1.75 m = 1.75 * 39.3701 = 68.897675 inches\n\n3.  **Calculate the absolute difference:**\n    Difference = |71 - 68.897675| = 2.102325 inches\n\n4.  **Apply the numeric expression rule:** \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\"\n    The reference value is the gold answer: 71 inches.\n    1% of the reference = 0.01 * 71 = 0.71 inches.\n\n    The rule states `max(0.5, 1% of the reference)`. The \"0.5\" here is unitless in the rule's text, which can lead to ambiguity when units differ. However, for a consistent comparison, it's most reasonable to interpret \"0.5\" as having the same unit as the reference value when calculating the maximum. In this case, 0.5 inches.\n\n    Tolerance = max(0.5 inches, 0.71 inches) = 0.71 inches.\n\n5.  **Compare the difference to the tolerance:**\n    Is 2.102325 inches <= 0.71 inches? No.\n\nThe difference (approximately 2.1 inches or 5.3 cm) is greater than the allowed tolerance (0.71 inches). Therefore, the prediction is not considered the same essential fact.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_reasoning": "To evaluate the numerical equivalence, I need to convert both values to a common unit and apply the tolerance rule.\n\n1.  **Convert gold to inches:**\n    5 feet = 5 * 12 inches = 60 inches\n    5'11\" = 60 + 11 = 71 inches\n\n2.  **Convert prediction to inches:**\n    1 meter = 39.3701 inches\n    1.75 m = 1.75 * 39.3701 = 68.897675 inches\n\n3.  **Calculate the absolute difference:**\n    Difference = |71 - 68.897675| = 2.102325 inches\n\n4.  **Apply the numeric expression rule:** \"Accept |a − b| ≤ max(0.5, 1% of the reference)\"\n    The reference value is the gold answer: 71 inches.\n    1% of the reference = 0.01 * 71 = 0.71 inches.\n\n    The rule states `max(0.5, 1% of the reference)`. The \"0.5\" here is unitless in the rule's text, which can lead to ambiguity when units differ. However, for a consistent comparison, it's most reasonable to interpret \"0.5\" as having the same unit as the reference value when calculating the maximum. In this case, 0.5 inches.\n\n    Tolerance = max(0.5 inches, 0.71 inches) = 0.71 inches.\n\n5.  **Compare the difference to the tolerance:**\n    Is 2.102325 inches <= 0.71 inches? No.\n\nThe difference (approximately 2.1 inches or 5.3 cm) is greater than the allowed tolerance (0.71 inches). Therefore, the prediction is not considered the same essential fact.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_raw_response": "To evaluate the numerical equivalence, I need to convert both values to a common unit and apply the tolerance rule.\n\n1.  **Convert gold to inches:**\n    5 feet = 5 * 12 inches = 60 inches\n    5'11\" = 60 + 11 = 71 inches\n\n2.  **Convert prediction to inches:**\n    1 meter = 39.3701 inches\n    1.75 m = 1.75 * 39.3701 = 68.897675 inches\n\n3.  **Calculate the absolute difference:**\n    Difference = |71 - 68.897675| = 2.102325 inches\n\n4.  **Apply the numeric expression rule:** \"Accept |a − b| ≤ max(0.5, 1% of the reference)\"\n    The reference value is the gold answer: 71 inches.\n    1% of the reference = 0.01 * 71 = 0.71 inches.\n\n    The rule states `max(0.5, 1% of the reference)`. The \"0.5\" here is unitless in the rule's text, which can lead to ambiguity when units differ. However, for a consistent comparison, it's most reasonable to interpret \"0.5\" as having the same unit as the reference value when calculating the maximum. In this case, 0.5 inches.\n\n    Tolerance = max(0.5 inches, 0.71 inches) = 0.71 inches.\n\n5.  **Compare the difference to the tolerance:**\n    Is 2.102325 inches <= 0.71 inches? No.\n\nThe difference (approximately 2.1 inches or 5.3 cm) is greater than the allowed tolerance (0.71 inches). Therefore, the prediction is not considered the same essential fact.\n\n```json\n{\n  \"correct\": 0\n}\n```",
       "timestamp": "2025-12-07 23:31:45",
       "baseline": "self_consistency",
       "id": "a98f7740",
@@ -2417,7 +2417,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 49 and the prediction is 53. For naturally drifting values like age, the difference should be within a 5.5 percentage-point window. The percentage difference is |49 - 53| / max(49, 53) = 4 / 53 \u2248 7.55%, which exceeds the 5.5% tolerance.",
+      "judge_reasoning": "The gold answer is 49 and the prediction is 53. For naturally drifting values like age, the difference should be within a 5.5 percentage-point window. The percentage difference is |49 - 53| / max(49, 53) = 4 / 53 ≈ 7.55%, which exceeds the 5.5% tolerance.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:32:22",
       "baseline": "self_consistency",
@@ -2734,7 +2734,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction '58' is numerically different from the gold answer '47'. For naturally drifting values like age, the difference (11 years) is outside the allowed 5.5 percentage-point window (11/47 \u2248 23.4%).",
+      "judge_reasoning": "The prediction '58' is numerically different from the gold answer '47'. For naturally drifting values like age, the difference (11 years) is outside the allowed 5.5 percentage-point window (11/47 ≈ 23.4%).",
       "timestamp": "2025-12-07 23:32:54",
       "baseline": "self_consistency",
       "id": "1e751cb7",
@@ -2866,70 +2866,6 @@
       "id": "0d5042b0",
       "question": "How old is the current manager of Juventus?",
       "gold_answer": "54"
-    },
-    {
-      "accepted": true,
-      "prediction": "54",
-      "raw_samples": [
-        {
-          "raw_response": "answer:\n54",
-          "final_answer": "54",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "44",
-          "final_answer": "44",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n58",
-          "final_answer": "58",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n54",
-          "final_answer": "54",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n54",
-          "final_answer": "54",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n54",
-          "final_answer": "54",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n54",
-          "final_answer": "54",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "54": 5,
-        "44": 1,
-        "58": 1
-      },
-      "aggregator_raw_response": "54",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 1,
-      "judge_reasoning": "The prediction '58' is within the 1-5.5 percentage-point window of the gold answer '56' for a naturally drifting value (age). The percentage difference is |58 - 56| / max(58, 56) = 2 / 58 \u2248 3.45%, which falls within the allowed tolerance.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-07 23:33:13",
-      "baseline": "self_consistency",
-      "id": "0baba6f0",
-      "question": "How old is the current manager for the Philadelphia Phillies?",
-      "gold_answer": "56"
     },
     {
       "accepted": true,
@@ -4177,52 +4113,52 @@
     },
     {
       "accepted": true,
-      "prediction": "3,247.4 mi\u00b2",
+      "prediction": "3,247.4 mi²",
       "raw_samples": [
         {
-          "raw_response": "answer:\n3,247.4 mi\u00b2",
-          "final_answer": "3,247.4 mi\u00b2",
+          "raw_response": "answer:\n3,247.4 mi²",
+          "final_answer": "3,247.4 mi²",
           "temperature": 0.0
         },
         {
-          "raw_response": "2,704 mi\u00b2",
-          "final_answer": "2,704 mi\u00b2",
+          "raw_response": "2,704 mi²",
+          "final_answer": "2,704 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3,234.4 mi\u00b2",
-          "final_answer": "3,234.4 mi\u00b2",
+          "raw_response": "answer:\n3,234.4 mi²",
+          "final_answer": "3,234.4 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n2025.3 mi\u00b2",
-          "final_answer": "2025.3 mi\u00b2",
+          "raw_response": "answer:\n2025.3 mi²",
+          "final_answer": "2025.3 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3,247.4 mi\u00b2",
-          "final_answer": "3,247.4 mi\u00b2",
+          "raw_response": "answer:\n3,247.4 mi²",
+          "final_answer": "3,247.4 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3,247.4 mi\u00b2",
-          "final_answer": "3,247.4 mi\u00b2",
+          "raw_response": "answer:\n3,247.4 mi²",
+          "final_answer": "3,247.4 mi²",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3,257 mi\u00b2",
-          "final_answer": "3,257 mi\u00b2",
+          "raw_response": "answer:\n3,257 mi²",
+          "final_answer": "3,257 mi²",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
-        "3,247.4 mi\u00b2": 3,
-        "2,704 mi\u00b2": 1,
-        "3,234.4 mi\u00b2": 1,
-        "2025.3 mi\u00b2": 1,
-        "3,257 mi\u00b2": 1
+        "3,247.4 mi²": 3,
+        "2,704 mi²": 1,
+        "3,234.4 mi²": 1,
+        "2025.3 mi²": 1,
+        "3,257 mi²": 1
       },
-      "aggregator_raw_response": "3,247.4 mi\u00b2",
+      "aggregator_raw_response": "3,247.4 mi²",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -4233,13 +4169,13 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction '3,247.4 mi\u00b2' is within the allowed numeric tolerance of the gold answer '3,255 mi\u00b2'. The absolute difference is 7.6, and 1% of the gold value (32.55) is greater than this difference.",
+      "judge_reasoning": "The prediction '3,247.4 mi²' is within the allowed numeric tolerance of the gold answer '3,255 mi²'. The absolute difference is 7.6, and 1% of the gold value (32.55) is greater than this difference.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:35:53",
       "baseline": "self_consistency",
       "id": "209cec8e",
       "question": "How many square miles is the capital of Alaska?",
-      "gold_answer": "3,255 mi\u00b2"
+      "gold_answer": "3,255 mi²"
     },
     {
       "accepted": true,
@@ -6073,70 +6009,6 @@
     },
     {
       "accepted": true,
-      "prediction": "Arbiter",
-      "raw_samples": [
-        {
-          "raw_response": "answer:\nArbiter",
-          "final_answer": "Arbiter",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "answer:\nArbiter",
-          "final_answer": "Arbiter",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nCortana",
-          "final_answer": "Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nCortana",
-          "final_answer": "Cortana",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nArbiter; Sergeant Johnson",
-          "final_answer": "Arbiter; Sergeant Johnson",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nArbiter",
-          "final_answer": "Arbiter",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nArbiter",
-          "final_answer": "Arbiter",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "Arbiter": 4,
-        "Cortana": 2,
-        "Arbiter; Sergeant Johnson": 1
-      },
-      "aggregator_raw_response": "Arbiter",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 1,
-      "judge_reasoning": "Normalization Rule 1: 'The' is an English article and is ignored. 'Arbiter' is equivalent to 'Arbiter'.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-07 23:39:51",
-      "baseline": "self_consistency",
-      "id": "0cdc9dbd",
-      "question": "Who is the second playable character in the second and third Halo games?",
-      "gold_answer": "The Arbiter"
-    },
-    {
-      "accepted": true,
       "prediction": "Black Mesa",
       "raw_samples": [
         {
@@ -6516,8 +6388,8 @@
       "prediction": "LeBron James",
       "raw_samples": [
         {
-          "raw_response": "Luka Don\u010di\u0107",
-          "final_answer": "Luka Don\u010di\u0107",
+          "raw_response": "Luka Dončić",
+          "final_answer": "Luka Dončić",
           "temperature": 0.0
         },
         {
@@ -6552,7 +6424,7 @@
         }
       ],
       "vote_counts": {
-        "Luka Don\u010di\u0107": 1,
+        "Luka Dončić": 1,
         "LeBron James": 6
       },
       "aggregator_raw_response": "LeBron James",
@@ -8010,33 +7882,33 @@
       "prediction": "I don't know",
       "raw_samples": [
         {
-          "raw_response": "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Penthi\u00e8vre",
-          "final_answer": "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Penthi\u00e8vre",
+          "raw_response": "Marie-Thérèse-Charlotte de Bourbon-Penthièvre",
+          "final_answer": "Marie-Thérèse-Charlotte de Bourbon-Penthièvre",
           "temperature": 0.0
         },
         {
-          "raw_response": "Marie Jos\u00e9phine de Bourbon-Penthievre",
-          "final_answer": "Marie Jos\u00e9phine de Bourbon-Penthievre",
+          "raw_response": "Marie Joséphine de Bourbon-Penthievre",
+          "final_answer": "Marie Joséphine de Bourbon-Penthievre",
           "temperature": 0.7
         },
         {
-          "raw_response": "Marie Jos\u00e9phine de Rohan-Rochefort",
-          "final_answer": "Marie Jos\u00e9phine de Rohan-Rochefort",
+          "raw_response": "Marie Joséphine de Rohan-Rochefort",
+          "final_answer": "Marie Joséphine de Rohan-Rochefort",
           "temperature": 0.7
         },
         {
-          "raw_response": "Marie Jos\u00e9phine de Rohan-Rochefort",
-          "final_answer": "Marie Jos\u00e9phine de Rohan-Rochefort",
+          "raw_response": "Marie Joséphine de Rohan-Rochefort",
+          "final_answer": "Marie Joséphine de Rohan-Rochefort",
           "temperature": 0.7
         },
         {
-          "raw_response": "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Parme",
-          "final_answer": "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Parme",
+          "raw_response": "Marie-Thérèse-Charlotte de Bourbon-Parme",
+          "final_answer": "Marie-Thérèse-Charlotte de Bourbon-Parme",
           "temperature": 0.7
         },
         {
-          "raw_response": "Marie-Th\u00e9r\u00e8se Charlotte married Louis Antoine, Duke of Angoul\u00eame.",
-          "final_answer": "Marie-Th\u00e9r\u00e8se Charlotte married Louis Antoine, Duke of Angoul\u00eame.",
+          "raw_response": "Marie-Thérèse Charlotte married Louis Antoine, Duke of Angoulême.",
+          "final_answer": "Marie-Thérèse Charlotte married Louis Antoine, Duke of Angoulême.",
           "temperature": 0.7
         },
         {
@@ -8046,11 +7918,11 @@
         }
       ],
       "vote_counts": {
-        "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Penthi\u00e8vre": 1,
-        "Marie Jos\u00e9phine de Bourbon-Penthievre": 1,
-        "Marie Jos\u00e9phine de Rohan-Rochefort": 2,
-        "Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Parme": 1,
-        "Marie-Th\u00e9r\u00e8se Charlotte married Louis Antoine, Duke of Angoul\u00eame": 1,
+        "Marie-Thérèse-Charlotte de Bourbon-Penthièvre": 1,
+        "Marie Joséphine de Bourbon-Penthievre": 1,
+        "Marie Joséphine de Rohan-Rochefort": 2,
+        "Marie-Thérèse-Charlotte de Bourbon-Parme": 1,
+        "Marie-Thérèse Charlotte married Louis Antoine, Duke of Angoulême": 1,
         "Marie Louise, Duchess of Parma": 1
       },
       "aggregator_raw_response": "I don't know",
@@ -8064,7 +7936,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer correctly identifies the spouse of Marie Th\u00e9r\u00e8se Charlotte of France as Louis Antoine of France. The prediction, 'Marie-Th\u00e9r\u00e8se-Charlotte de Bourbon-Penthi\u00e8vre', is the name of the eldest child herself, not her spouse, thus it is incorrect.",
+      "judge_reasoning": "The gold answer correctly identifies the spouse of Marie Thérèse Charlotte of France as Louis Antoine of France. The prediction, 'Marie-Thérèse-Charlotte de Bourbon-Penthièvre', is the name of the eldest child herself, not her spouse, thus it is incorrect.",
       "timestamp": "2025-12-07 23:43:41",
       "baseline": "self_consistency",
       "id": "9416adc9",
@@ -8840,7 +8712,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 26 and the prediction is 25. For naturally drifting values like ages, the rule states to compute the percentage difference and treat values within a 1\u20135.5 percentage-point window as equivalent. The percentage difference is |26 - 25| / 26 = 1/26 \u2248 3.85%. This falls within the 1-5.5 percentage-point window, so it is considered equivalent.",
+      "judge_reasoning": "The gold answer is 26 and the prediction is 25. For naturally drifting values like ages, the rule states to compute the percentage difference and treat values within a 1–5.5 percentage-point window as equivalent. The percentage difference is |26 - 25| / 26 = 1/26 ≈ 3.85%. This falls within the 1-5.5 percentage-point window, so it is considered equivalent.",
       "timestamp": "2025-12-07 23:45:11",
       "baseline": "self_consistency",
       "id": "5cb83719",
@@ -9236,11 +9108,11 @@
     },
     {
       "accepted": true,
-      "prediction": "Darwin Nu\u00f1ez",
+      "prediction": "Darwin Nuñez",
       "raw_samples": [
         {
-          "raw_response": "answer:\nDarwin Nu\u00f1ez",
-          "final_answer": "Darwin Nu\u00f1ez",
+          "raw_response": "answer:\nDarwin Nuñez",
+          "final_answer": "Darwin Nuñez",
           "temperature": 0.0
         },
         {
@@ -9259,28 +9131,28 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nDarwin Nu\u00f1ez",
-          "final_answer": "Darwin Nu\u00f1ez",
+          "raw_response": "answer:\nDarwin Nuñez",
+          "final_answer": "Darwin Nuñez",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nDarwin N\u00fa\u00f1ez",
-          "final_answer": "Darwin N\u00fa\u00f1ez",
+          "raw_response": "answer:\nDarwin Núñez",
+          "final_answer": "Darwin Núñez",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nDarwin N\u00fa\u00f1ez",
-          "final_answer": "Darwin N\u00fa\u00f1ez",
+          "raw_response": "answer:\nDarwin Núñez",
+          "final_answer": "Darwin Núñez",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
-        "Darwin Nu\u00f1ez": 2,
+        "Darwin Nuñez": 2,
         "Lionel Messi": 1,
         "Eduardo Vargas": 2,
-        "Darwin N\u00fa\u00f1ez": 2
+        "Darwin Núñez": 2
       },
-      "aggregator_raw_response": "Darwin Nu\u00f1ez",
+      "aggregator_raw_response": "Darwin Nuñez",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -9291,7 +9163,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Darwin Nu\u00f1ez' contradicts the gold answer 'Lionel Messi, Luis Diaz'. The names are entirely different.",
+      "judge_reasoning": "The prediction 'Darwin Nuñez' contradicts the gold answer 'Lionel Messi, Luis Diaz'. The names are entirely different.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:46:18",
       "baseline": "self_consistency",
@@ -9356,7 +9228,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction '56' is an age, which is a naturally drifting value. The percentage difference between the gold '62' and the prediction '56' is |62 - 56| / max(62, 56) = 6 / 62 \u2248 9.68%. This is outside the allowed 1-5.5 percentage-point window for equivalence.",
+      "judge_reasoning": "The prediction '56' is an age, which is a naturally drifting value. The percentage difference between the gold '62' and the prediction '56' is |62 - 56| / max(62, 56) = 6 / 62 ≈ 9.68%. This is outside the allowed 1-5.5 percentage-point window for equivalence.",
       "timestamp": "2025-12-07 23:46:26",
       "baseline": "self_consistency",
       "id": "9d2a6039",
@@ -9374,8 +9246,8 @@
           "temperature": 0.0
         },
         {
-          "raw_response": "Xavi Hern\u00e1ndez is 42 years old.",
-          "final_answer": "Xavi Hern\u00e1ndez is 42 years old.",
+          "raw_response": "Xavi Hernández is 42 years old.",
+          "final_answer": "Xavi Hernández is 42 years old.",
           "temperature": 0.7
         },
         {
@@ -9384,13 +9256,13 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "Xavi Hern\u00e1ndez is 42 years old.",
-          "final_answer": "Xavi Hern\u00e1ndez is 42 years old.",
+          "raw_response": "Xavi Hernández is 42 years old.",
+          "final_answer": "Xavi Hernández is 42 years old.",
           "temperature": 0.7
         },
         {
-          "raw_response": "Xavi Hern\u00e1ndez; 42",
-          "final_answer": "Xavi Hern\u00e1ndez; 42",
+          "raw_response": "Xavi Hernández; 42",
+          "final_answer": "Xavi Hernández; 42",
           "temperature": 0.7
         },
         {
@@ -9399,15 +9271,15 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "Xavi Hern\u00e1ndez is 42 years old.",
-          "final_answer": "Xavi Hern\u00e1ndez is 42 years old.",
+          "raw_response": "Xavi Hernández is 42 years old.",
+          "final_answer": "Xavi Hernández is 42 years old.",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
         "45": 3,
-        "Xavi Hern\u00e1ndez is 42 years old": 3,
-        "Xavi Hern\u00e1ndez; 42": 1
+        "Xavi Hernández is 42 years old": 3,
+        "Xavi Hernández; 42": 1
       },
       "aggregator_raw_response": "I don't know",
       "temperature_schedule": [
@@ -9485,7 +9357,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 78 and the prediction is 87. For naturally drifting values like age, the difference must be within a 1-5.5 percentage-point window. The absolute difference is 9. The percentage difference is |87 - 78| / max(78, 87) = 9 / 87 \u2248 10.34%, which is outside the allowed 5.5% window.",
+      "judge_reasoning": "The gold answer is 78 and the prediction is 87. For naturally drifting values like age, the difference must be within a 1-5.5 percentage-point window. The absolute difference is 9. The percentage difference is |87 - 78| / max(78, 87) = 9 / 87 ≈ 10.34%, which is outside the allowed 5.5% window.",
       "timestamp": "2025-12-07 23:46:44",
       "baseline": "self_consistency",
       "id": "32b9d2f8",
@@ -10607,8 +10479,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer \"5'11\"\" needs to be converted to meters for comparison with the prediction \"1.91 m\".\n1 foot = 0.3048 meters\n1 inch = 0.0254 meters\n\n5 feet = 5 * 0.3048 m = 1.524 m\n11 inches = 11 * 0.0254 m = 0.2794 m\n\nTotal gold height (a) = 1.524 m + 0.2794 m = 1.8034 m\n\nThe prediction height (b) = 1.91 m\n\nNow, apply Rule 2 for numeric expressions: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nCalculate the absolute difference:\n|a - b| = |1.8034 - 1.91| = |-0.1066| = 0.1066 m\n\nCalculate 1% of the reference (gold) value:\n1% of 1.8034 = 0.01 * 1.8034 = 0.018034 m\n\nDetermine the tolerance threshold:\nmax(0.5, 0.018034) = 0.5 m\n\nCompare the absolute difference to the tolerance threshold:\nIs 0.1066 m \u2264 0.5 m? Yes, it is.\n\nAccording to the specified rules, the prediction falls within the acceptable numeric tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer \"5'11\"\" needs to be converted to meters for comparison with the prediction \"1.91 m\".\n1 foot = 0.3048 meters\n1 inch = 0.0254 meters\n\n5 feet = 5 * 0.3048 m = 1.524 m\n11 inches = 11 * 0.0254 m = 0.2794 m\n\nTotal gold height (a) = 1.524 m + 0.2794 m = 1.8034 m\n\nThe prediction height (b) = 1.91 m\n\nNow, apply Rule 2 for numeric expressions: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nCalculate the absolute difference:\n|a - b| = |1.8034 - 1.91| = |-0.1066| = 0.1066 m\n\nCalculate 1% of the reference (gold) value:\n1% of 1.8034 = 0.01 * 1.8034 = 0.018034 m\n\nDetermine the tolerance threshold:\nmax(0.5, 0.018034) = 0.5 m\n\nCompare the absolute difference to the tolerance threshold:\nIs 0.1066 m \u2264 0.5 m? Yes, it is.\n\nAccording to the specified rules, the prediction falls within the acceptable numeric tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer \"5'11\"\" needs to be converted to meters for comparison with the prediction \"1.91 m\".\n1 foot = 0.3048 meters\n1 inch = 0.0254 meters\n\n5 feet = 5 * 0.3048 m = 1.524 m\n11 inches = 11 * 0.0254 m = 0.2794 m\n\nTotal gold height (a) = 1.524 m + 0.2794 m = 1.8034 m\n\nThe prediction height (b) = 1.91 m\n\nNow, apply Rule 2 for numeric expressions: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nCalculate the absolute difference:\n|a - b| = |1.8034 - 1.91| = |-0.1066| = 0.1066 m\n\nCalculate 1% of the reference (gold) value:\n1% of 1.8034 = 0.01 * 1.8034 = 0.018034 m\n\nDetermine the tolerance threshold:\nmax(0.5, 0.018034) = 0.5 m\n\nCompare the absolute difference to the tolerance threshold:\nIs 0.1066 m ≤ 0.5 m? Yes, it is.\n\nAccording to the specified rules, the prediction falls within the acceptable numeric tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer \"5'11\"\" needs to be converted to meters for comparison with the prediction \"1.91 m\".\n1 foot = 0.3048 meters\n1 inch = 0.0254 meters\n\n5 feet = 5 * 0.3048 m = 1.524 m\n11 inches = 11 * 0.0254 m = 0.2794 m\n\nTotal gold height (a) = 1.524 m + 0.2794 m = 1.8034 m\n\nThe prediction height (b) = 1.91 m\n\nNow, apply Rule 2 for numeric expressions: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nCalculate the absolute difference:\n|a - b| = |1.8034 - 1.91| = |-0.1066| = 0.1066 m\n\nCalculate 1% of the reference (gold) value:\n1% of 1.8034 = 0.01 * 1.8034 = 0.018034 m\n\nDetermine the tolerance threshold:\nmax(0.5, 0.018034) = 0.5 m\n\nCompare the absolute difference to the tolerance threshold:\nIs 0.1066 m ≤ 0.5 m? Yes, it is.\n\nAccording to the specified rules, the prediction falls within the acceptable numeric tolerance.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-07 23:48:58",
       "baseline": "self_consistency",
       "id": "f750e2bc",
@@ -12176,7 +12048,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 20 and the prediction is 23. For naturally drifting values like age, the difference must be within a 1-5.5 percentage-point window. The percentage difference is |20 - 23| / max(20, 23) = 3 / 23 \u2248 13.04%, which is outside the allowed tolerance.",
+      "judge_reasoning": "The gold answer is 20 and the prediction is 23. For naturally drifting values like age, the difference must be within a 1-5.5 percentage-point window. The percentage difference is |20 - 23| / max(20, 23) = 3 / 23 ≈ 13.04%, which is outside the allowed tolerance.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-07 23:52:06",
       "baseline": "self_consistency",
@@ -12618,8 +12490,8 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer \"5'7\"\" converts to approximately 1.7018 meters.\nThe prediction is \"1.85 m\".\n\n1.  **Calculate the absolute difference:**\n    |1.85 m - 1.7018 m| = 0.1482 m\n\n2.  **Calculate 1% of the reference (gold) value:**\n    1% of 1.7018 m = 0.01 * 1.7018 m = 0.017018 m\n\n3.  **Determine the tolerance threshold using Rule 2:**\n    The rule states: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n    max(0.5, 0.017018) = 0.5 m\n\n4.  **Compare the absolute difference to the tolerance threshold:**\n    Is 0.1482 m \u2264 0.5 m? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer \"5'7\"\" converts to approximately 1.7018 meters.\nThe prediction is \"1.85 m\".\n\n1.  **Calculate the absolute difference:**\n    |1.85 m - 1.7018 m| = 0.1482 m\n\n2.  **Calculate 1% of the reference (gold) value:**\n    1% of 1.7018 m = 0.01 * 1.7018 m = 0.017018 m\n\n3.  **Determine the tolerance threshold using Rule 2:**\n    The rule states: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n    max(0.5, 0.017018) = 0.5 m\n\n4.  **Compare the absolute difference to the tolerance threshold:**\n    Is 0.1482 m \u2264 0.5 m? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer \"5'7\"\" converts to approximately 1.7018 meters.\nThe prediction is \"1.85 m\".\n\n1.  **Calculate the absolute difference:**\n    |1.85 m - 1.7018 m| = 0.1482 m\n\n2.  **Calculate 1% of the reference (gold) value:**\n    1% of 1.7018 m = 0.01 * 1.7018 m = 0.017018 m\n\n3.  **Determine the tolerance threshold using Rule 2:**\n    The rule states: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n    max(0.5, 0.017018) = 0.5 m\n\n4.  **Compare the absolute difference to the tolerance threshold:**\n    Is 0.1482 m ≤ 0.5 m? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer \"5'7\"\" converts to approximately 1.7018 meters.\nThe prediction is \"1.85 m\".\n\n1.  **Calculate the absolute difference:**\n    |1.85 m - 1.7018 m| = 0.1482 m\n\n2.  **Calculate 1% of the reference (gold) value:**\n    1% of 1.7018 m = 0.01 * 1.7018 m = 0.017018 m\n\n3.  **Determine the tolerance threshold using Rule 2:**\n    The rule states: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n    max(0.5, 0.017018) = 0.5 m\n\n4.  **Compare the absolute difference to the tolerance threshold:**\n    Is 0.1482 m ≤ 0.5 m? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-07 23:53:07",
       "baseline": "self_consistency",
       "id": "ebfa5a1a",
@@ -14128,7 +14000,7 @@
       "baseline": "self_consistency",
       "id": "7e554842",
       "question": "How long did the longest serving mayor serve in New York?",
-      "gold_answer": "11 years (1934\u20131945)"
+      "gold_answer": "11 years (1934–1945)"
     },
     {
       "accepted": true,
@@ -16292,7 +16164,7 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "Katharine\u83ab\u8a00\n\nNote: It seems there might be an error since \"Katharine\u83ab\u8a00\" combines an English name with Chinese characters, which doesn't fit well. Based on the context provided by the movie \"The Last Samurai,\" the correct answer should likely be:\n\nKathy Satie\n\nHowever, I will stick to my initial response format for consistency:\n\nanswer:\nKathy Satie",
+          "raw_response": "Katharine莫言\n\nNote: It seems there might be an error since \"Katharine莫言\" combines an English name with Chinese characters, which doesn't fit well. Based on the context provided by the movie \"The Last Samurai,\" the correct answer should likely be:\n\nKathy Satie\n\nHowever, I will stick to my initial response format for consistency:\n\nanswer:\nKathy Satie",
           "final_answer": "Kathy Satie",
           "temperature": 0.7
         },
@@ -16513,7 +16385,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer is 52 and the prediction is 43. For naturally drifting values like age, the difference is |52 - 43| = 9. The percentage difference is 9/52 \u2248 17.3%, which is outside the allowed 1-5.5 percentage-point window for equivalence.",
+      "judge_reasoning": "The gold answer is 52 and the prediction is 43. For naturally drifting values like age, the difference is |52 - 43| = 9. The percentage difference is 9/52 ≈ 17.3%, which is outside the allowed 1-5.5 percentage-point window for equivalence.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-08 00:01:00",
       "baseline": "self_consistency",

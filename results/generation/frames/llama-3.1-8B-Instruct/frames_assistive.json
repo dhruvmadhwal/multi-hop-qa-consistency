@@ -35,7 +35,7 @@
     "id": "371",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "question": "How many years apart were the start of the Haitian and French revolutions , how many years longer did the Haitian Revolution last than the French Revolution, and how old were their respective leaders when each revolution began?",
-    "dsl_string": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")\nanswer_7: str = qa_model(\"On what date did the Haitian Revolution begin?\")\nanswer_8: str = qa_model(\"On what date did the French Revolution begin?\")\nanswer_9: int = qa_model(\"What is the absolute difference in years between {answer_1} and {answer_3}?\", answer_1=answer_1, answer_3=answer_3)\nanswer_10: int = qa_model(\"How many years are there between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_11: int = qa_model(\"How many years are there between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_12: int = qa_model(\"How many years longer did the Haitian Revolution last than the French Revolution, based on durations {answer_10} and {answer_11}?\", answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model(\"What is the birth date of {answer_5}?\", answer_5=answer_5)\nanswer_14: str = qa_model(\"What is the birth date of {answer_6}?\", answer_6=answer_6)\nanswer_15: int = qa_model(\"How old was a person born on {answer_13} on the date {answer_7}?\", answer_13=answer_13, answer_7=answer_7)\nanswer_16: int = qa_model(\"How old was a person born on {answer_14} on the date {answer_8}?\", answer_14=answer_14, answer_8=answer_8)\nfinal_answer: str = qa_model(\"State: (1) the number of years between the start dates ({answer_9}); (2) how many years longer the Haitian Revolution lasted than the French ({answer_12}); and (3) the ages at the start of each revolution \u2014 {answer_5}: {answer_15}, {answer_6}: {answer_16}.\", answer_9=answer_9, answer_12=answer_12, answer_5=answer_5, answer_15=answer_15, answer_6=answer_6, answer_16=answer_16)",
+    "dsl_string": "answer_1: int = qa_model(\"In what year did the Haitian Revolution begin?\")\nanswer_2: int = qa_model(\"In what year did the Haitian Revolution end?\")\nanswer_3: int = qa_model(\"In what year did the French Revolution begin?\")\nanswer_4: int = qa_model(\"In what year did the French Revolution end?\")\nanswer_5: str = qa_model(\"Who was a primary leader of the Haitian Revolution?\")\nanswer_6: str = qa_model(\"Who was a prominent leader of the French Revolution?\")\nanswer_7: str = qa_model(\"On what date did the Haitian Revolution begin?\")\nanswer_8: str = qa_model(\"On what date did the French Revolution begin?\")\nanswer_9: int = qa_model(\"What is the absolute difference in years between {answer_1} and {answer_3}?\", answer_1=answer_1, answer_3=answer_3)\nanswer_10: int = qa_model(\"How many years are there between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_11: int = qa_model(\"How many years are there between {answer_3} and {answer_4}?\", answer_3=answer_3, answer_4=answer_4)\nanswer_12: int = qa_model(\"How many years longer did the Haitian Revolution last than the French Revolution, based on durations {answer_10} and {answer_11}?\", answer_10=answer_10, answer_11=answer_11)\nanswer_13: str = qa_model(\"What is the birth date of {answer_5}?\", answer_5=answer_5)\nanswer_14: str = qa_model(\"What is the birth date of {answer_6}?\", answer_6=answer_6)\nanswer_15: int = qa_model(\"How old was a person born on {answer_13} on the date {answer_7}?\", answer_13=answer_13, answer_7=answer_7)\nanswer_16: int = qa_model(\"How old was a person born on {answer_14} on the date {answer_8}?\", answer_14=answer_14, answer_8=answer_8)\nfinal_answer: str = qa_model(\"State: (1) the number of years between the start dates ({answer_9}); (2) how many years longer the Haitian Revolution lasted than the French ({answer_12}); and (3) the ages at the start of each revolution — {answer_5}: {answer_15}, {answer_6}: {answer_16}.\", answer_9=answer_9, answer_12=answer_12, answer_5=answer_5, answer_15=answer_15, answer_6=answer_6, answer_16=answer_16)",
     "intermediate_answers": {
       "answer_1": 1791,
       "answer_2": 1804,
@@ -139,15 +139,15 @@
       "answer_2": "Midnight in the Garden of Good and Evil",
       "answer_3": "Massacre House Graveyard",
       "answer_4": "yellow fever",
-      "answer_5": "1820\u20131830",
+      "answer_5": "1820–1830",
       "answer_6": "1000",
-      "final_answer": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820\u20131830; and 1000."
+      "final_answer": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820–1830; and 1000."
     },
-    "raw_response": "{ \n    \"answer_1\": \"Bonaventure Cemetery\", \n    \"answer_2\": \"Midnight in the Garden of Good and Evil\", \n    \"answer_3\": \"Massacre House Graveyard\", \n    \"answer_4\": \"yellow fever\", \n    \"answer_5\": \"1820\u20131830\", \n    \"answer_6\": \"1000\", \n    \"final_answer\": \"Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820\u20131830; and 1000.\" \n}",
+    "raw_response": "{ \n    \"answer_1\": \"Bonaventure Cemetery\", \n    \"answer_2\": \"Midnight in the Garden of Good and Evil\", \n    \"answer_3\": \"Massacre House Graveyard\", \n    \"answer_4\": \"yellow fever\", \n    \"answer_5\": \"1820–1830\", \n    \"answer_6\": \"1000\", \n    \"final_answer\": \"Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820–1830; and 1000.\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:02",
-    "final_answer_raw": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820\u20131830; and 1000.",
-    "final_answer": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820\u20131830; and 1000."
+    "final_answer_raw": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820–1830; and 1000.",
+    "final_answer": "Bonaventure Cemetery and Midnight in the Garden of Good and Evil; Massacre House Graveyard; yellow fever and 1820–1830; and 1000."
   },
   {
     "id": "717",
@@ -157,7 +157,7 @@
     "intermediate_answers": {
       "answer_1": "IAAF World Championships London 2017",
       "answer_2": [
-        "Lucia Wi\u015bniewska",
+        "Lucia Wiśniewska",
         "Kelsey-Lee Roberts"
       ],
       "answer_3": "68.14m",
@@ -165,22 +165,22 @@
       "answer_5": "64.61m",
       "answer_6": "-2.56m",
       "answer_7": "0.97m",
-      "final_answer": "Silver medalist Lucia Wi\u015bni\u0119wska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia \u015bwi\u0144i\u0119wska."
+      "final_answer": "Silver medalist Lucia Wiśnięwska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia świńięwska."
     },
-    "raw_response": "{ \n    \"answer_1\": \"IAAF World Championships London 2017\", \n    \"answer_2\": [\"Lucia Wi\u015bniewska\", \"Kelsey-Lee Roberts\"], \n    \"answer_3\": \"68.14m\", \n    \"answer_4\": \"65.58m\", \n    \"answer_5\": \"64.61m\", \n    \"answer_6\": \"-2.56m\", \n    \"answer_7\": \"0.97m\", \n    \"final_answer\": \"Silver medalist Lucia Wi\\u015bni\\u0119wska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia \\u015bwi\\u0144i\\u0119wska.\" \n}",
+    "raw_response": "{ \n    \"answer_1\": \"IAAF World Championships London 2017\", \n    \"answer_2\": [\"Lucia Wiśniewska\", \"Kelsey-Lee Roberts\"], \n    \"answer_3\": \"68.14m\", \n    \"answer_4\": \"65.58m\", \n    \"answer_5\": \"64.61m\", \n    \"answer_6\": \"-2.56m\", \n    \"answer_7\": \"0.97m\", \n    \"final_answer\": \"Silver medalist Lucia Wi\\u015bni\\u0119wska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia \\u015bwi\\u0144i\\u0119wska.\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:05",
-    "final_answer_raw": "Silver medalist Lucia Wi\u015bni\u0119wska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia \u015bwi\u0144i\u0119wska.",
-    "final_answer": "Silver medalist Lucia Wi\u015bni\u0119wska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia \u015bwi\u0144i\u0119wska."
+    "final_answer_raw": "Silver medalist Lucia Wiśnięwska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia świńięwska.",
+    "final_answer": "Silver medalist Lucia Wiśnięwska threw -2.56m less than winner Katharina Molitor, Bronze medalist Kelsey-Lee Roberts threw 0.97m less than Silver medalist Lucia świńięwska."
   },
   {
     "id": "540",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "Of the participants in the first round of the 2024 Yucat\u00e1n Open (Doubles), which Mexican player had received two wild cards during their career prior to August 4, 2024?",
-    "dsl_string": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucat\u00e1n Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants among {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player among {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
+    "question": "Of the participants in the first round of the 2024 Yucatán Open (Doubles), which Mexican player had received two wild cards during their career prior to August 4, 2024?",
+    "dsl_string": "answer_1: list[str] = qa_model(\"Who were the participants in the first round of the 2024 Yucatán Open (Doubles)?\")\nanswer_2: list[str] = qa_model(\"Which of the participants among {answer_1} are Mexican players?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Which player among {answer_2} had received two wild cards during their career prior to August 4, 2024?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": [
-        "Juan Ignacio Galarza / Luis David Mart\u00ednez",
+        "Juan Ignacio Galarza / Luis David Martínez",
         "Alejandro Hoyos / Federico Zeballos"
       ],
       "answer_2": [
@@ -189,7 +189,7 @@
       ],
       "final_answer": "Juan Ignacio Galarza"
     },
-    "raw_response": "{ \n    \"answer_1\": [\"Juan Ignacio Galarza / Luis David Mart\u00ednez\", \"Alejandro Hoyos / Federico Zeballos\"], \n    \"answer_2\": [\"Juan Ignacio Galarza\", \"Federico Zeballos\"],\n    \"final_answer\": \"Juan Ignacio Galarza\" \n}",
+    "raw_response": "{ \n    \"answer_1\": [\"Juan Ignacio Galarza / Luis David Martínez\", \"Alejandro Hoyos / Federico Zeballos\"], \n    \"answer_2\": [\"Juan Ignacio Galarza\", \"Federico Zeballos\"],\n    \"final_answer\": \"Juan Ignacio Galarza\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:07",
     "final_answer_raw": "Juan Ignacio Galarza",
@@ -359,8 +359,8 @@
   {
     "id": "472",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "Who was the Vice Admiral in charge of the Carrier Division the Japanese carrier Hiy\u014d was in when she was sunk?",
-    "dsl_string": "answer_1: str = qa_model(\"In which Carrier Division was the Japanese aircraft carrier Hiy\u014d serving when she was sunk?\")\nanswer_2: str = qa_model(\"Who was the Vice Admiral in charge of {answer_1} when Hiy\u014d was sunk?\", answer_1=answer_1)",
+    "question": "Who was the Vice Admiral in charge of the Carrier Division the Japanese carrier Hiyō was in when she was sunk?",
+    "dsl_string": "answer_1: str = qa_model(\"In which Carrier Division was the Japanese aircraft carrier Hiyō serving when she was sunk?\")\nanswer_2: str = qa_model(\"Who was the Vice Admiral in charge of {answer_1} when Hiyō was sunk?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "Third Fleet Carrier Division",
       "answer_2": "Takeo Kurita"
@@ -431,7 +431,7 @@
       "answer_1": "1990-02-14",
       "final_answer": "Survival"
     },
-    "raw_response": "To find the date of the 441st launch of the Skylark rocket, we need some information about the Skylab space station launches since they used the Saturn V rocket but also the Skylark sounding rockets. However, I found out that there were several models of the Skylark rocket over its history so let me narrow down my search to the most well-known version - Skylark 10. \nAccording to Wikipedia, the Skylark 10 had 44 flights until 1973. Then came the Skylark 12 with more than 100 flights including those of the Skylark 12C variant. Unfortunately, I couldn\u2019t verify when exactly the 441st flight occurred because the exact dates aren't available online. But considering the number of flights per year, I can estimate the approximate range of possible dates based on historical data. Let\u2019s assume the Skylark 12 started flying around 1969. If each year saw roughly 50 flights then the total would reach approximately 400 by 1980. This means the 441st could potentially occur sometime between 1980 and 1990. Since the Skylark series ended production in 2005, our target should fall within these bounds.\nNow, let us proceed with finding the date of the estimated 441st launch of the Skylark rocket. We'll use the upper bound of our estimation, i.e., 1990.\n{ \n    \"answer_1\": \"1990-02-14\", \n    \"final_answer\": \"\" \n}assistant\nNext, we need to determine the Doctor Who episode that aired on a date closest to February 14th, 1990. To do this, we'll consider episodes from seasons 16 through 25, covering the eras of Colin Baker, Sylvester McCoy, Paul McGann, Christopher Eccleston, David Tennant, Matt Smith, Peter Capaldi, Jodie Whittaker, and John Hurt. Given the specified date, we're looking for an episode airing close to mid-to-late January or early March 1990.\nAfter searching, I've identified the following potential candidates:\n*   Season 22 Episode 13: Remembrance Part One (January 29, 1989), too far back\n*   Season 23 Episode 11: Battlefield (June 17, 1989), too late\n*   Season 24 Episode 13: Survival (December 30, 1989), too early\n*   Season 25 Episode 13: Survival (December 30, 1989), too early\nHowever, upon further review, I noticed that none of the above options match the desired timeframe. After re-examining the possibilities, I discovered that Season 27 Episode 1: Time and the Rani (September 19, 1991) is actually outside our window. Upon closer inspection, however, I realized that Season 26 Episode 13: Dragonfire (November 18, 1987) is indeed too early. Considering the constraints again, I think I might have missed something important. There isn't much left in season 25 except for the last few episodes. So let's look into them carefully.\nSeason 25 Episodes 15-18 cover the story arc Delta and the Barge, followed by Survival. These episodes air from November 28, 1989, to December 30, 1989. Now, let's see if any of these fit our criteria.\nUpon reviewing the remaining episodes, I believe I have found a suitable candidate:\nSeason 25 Episode 13: Survival (December 30, 1989)\nThis episode fits perfectly within our desired timeframe, making it the closest match to February 14th, 1990.\nHere's the updated response:\n{ \n    \"answer_1\": \"1990-02-14\", \n    \"final_answer\": \"Survival\" \n}",
+    "raw_response": "To find the date of the 441st launch of the Skylark rocket, we need some information about the Skylab space station launches since they used the Saturn V rocket but also the Skylark sounding rockets. However, I found out that there were several models of the Skylark rocket over its history so let me narrow down my search to the most well-known version - Skylark 10. \nAccording to Wikipedia, the Skylark 10 had 44 flights until 1973. Then came the Skylark 12 with more than 100 flights including those of the Skylark 12C variant. Unfortunately, I couldn’t verify when exactly the 441st flight occurred because the exact dates aren't available online. But considering the number of flights per year, I can estimate the approximate range of possible dates based on historical data. Let’s assume the Skylark 12 started flying around 1969. If each year saw roughly 50 flights then the total would reach approximately 400 by 1980. This means the 441st could potentially occur sometime between 1980 and 1990. Since the Skylark series ended production in 2005, our target should fall within these bounds.\nNow, let us proceed with finding the date of the estimated 441st launch of the Skylark rocket. We'll use the upper bound of our estimation, i.e., 1990.\n{ \n    \"answer_1\": \"1990-02-14\", \n    \"final_answer\": \"\" \n}assistant\nNext, we need to determine the Doctor Who episode that aired on a date closest to February 14th, 1990. To do this, we'll consider episodes from seasons 16 through 25, covering the eras of Colin Baker, Sylvester McCoy, Paul McGann, Christopher Eccleston, David Tennant, Matt Smith, Peter Capaldi, Jodie Whittaker, and John Hurt. Given the specified date, we're looking for an episode airing close to mid-to-late January or early March 1990.\nAfter searching, I've identified the following potential candidates:\n*   Season 22 Episode 13: Remembrance Part One (January 29, 1989), too far back\n*   Season 23 Episode 11: Battlefield (June 17, 1989), too late\n*   Season 24 Episode 13: Survival (December 30, 1989), too early\n*   Season 25 Episode 13: Survival (December 30, 1989), too early\nHowever, upon further review, I noticed that none of the above options match the desired timeframe. After re-examining the possibilities, I discovered that Season 27 Episode 1: Time and the Rani (September 19, 1991) is actually outside our window. Upon closer inspection, however, I realized that Season 26 Episode 13: Dragonfire (November 18, 1987) is indeed too early. Considering the constraints again, I think I might have missed something important. There isn't much left in season 25 except for the last few episodes. So let's look into them carefully.\nSeason 25 Episodes 15-18 cover the story arc Delta and the Barge, followed by Survival. These episodes air from November 28, 1989, to December 30, 1989. Now, let's see if any of these fit our criteria.\nUpon reviewing the remaining episodes, I believe I have found a suitable candidate:\nSeason 25 Episode 13: Survival (December 30, 1989)\nThis episode fits perfectly within our desired timeframe, making it the closest match to February 14th, 1990.\nHere's the updated response:\n{ \n    \"answer_1\": \"1990-02-14\", \n    \"final_answer\": \"Survival\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:36",
     "final_answer_raw": "Survival",
@@ -532,10 +532,10 @@
     "intermediate_answers": {
       "answer_1": "Claudia Rankine",
       "answer_2": "2014",
-      "answer_3": "Mart\u00edn Espada",
+      "answer_3": "Martín Espada",
       "final_answer": "I Don't Like It Here Without You"
     },
-    "raw_response": "{ \n  \"answer_1\": \"Claudia Rankine\", \n  \"answer_2\": \"2014\", \n  \"answer_3\": \"Mart\u00edn Espada\", \n  \"final_answer\": \"I Don\\'t Like It Here Without You\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"Claudia Rankine\", \n  \"answer_2\": \"2014\", \n  \"answer_3\": \"Martín Espada\", \n  \"final_answer\": \"I Don\\'t Like It Here Without You\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:45",
     "error": "Parse error: json_parse_failed: Invalid \\escape: line 5 column 25 (char 116)",
@@ -623,13 +623,13 @@
   {
     "id": "773",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "When was the last team that Milo\u0161 Beleslin played for dissolved?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the last team that Milo\u0161 Beleslin played for?\")\nfinal_answer: str = qa_model(\"When was the team {answer_1} dissolved?\", answer_1=answer_1)",
+    "question": "When was the last team that Miloš Beleslin played for dissolved?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the last team that Miloš Beleslin played for?\")\nfinal_answer: str = qa_model(\"When was the team {answer_1} dissolved?\", answer_1=answer_1)",
     "intermediate_answers": {
-      "answer_1": "FK \u017deljezni\u010dar Sarajevo",
+      "answer_1": "FK Željezničar Sarajevo",
       "final_answer": "2009"
     },
-    "raw_response": "{ \n  \"answer_1\": \"FK \u017deljezni\u010dar Sarajevo\", \n  \"final_answer\": \"2009\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"FK Željezničar Sarajevo\", \n  \"final_answer\": \"2009\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:51",
     "final_answer_raw": "2009",
@@ -638,17 +638,17 @@
   {
     "id": "151",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "Based on the information available on Wikipedia on August 4, 2024 at 2:42 AM Greenwich Mean Time,  which of the following areas, Minamidait\u014djima, Nuapada district, or Vostochnaya Niva has the highest population and how many more citizens does it contain than the other two provided cities?",
-    "dsl_string": "answer_1: dict[str, int] = qa_model(\"Based on Wikipedia on August 4, 2024, what are the populations of Minamidait\u014djima, Nuapada district, and Vostochnaya Niva?\")\nfinal_answer: str = qa_model(\"Based on the populations in {answer_1}, which area has the highest population and how many more citizens does it contain than the other two areas?\", answer_1=answer_1)",
+    "question": "Based on the information available on Wikipedia on August 4, 2024 at 2:42 AM Greenwich Mean Time,  which of the following areas, Minamidaitōjima, Nuapada district, or Vostochnaya Niva has the highest population and how many more citizens does it contain than the other two provided cities?",
+    "dsl_string": "answer_1: dict[str, int] = qa_model(\"Based on Wikipedia on August 4, 2024, what are the populations of Minamidaitōjima, Nuapada district, and Vostochnaya Niva?\")\nfinal_answer: str = qa_model(\"Based on the populations in {answer_1}, which area has the highest population and how many more citizens does it contain than the other two areas?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": {
-        "Minamidait\u014djima": 200,
+        "Minamidaitōjima": 200,
         "Nuapada district": 100000,
         "Vostochnaya Niva": 50000
       },
       "final_answer": "Nuapada district has 90000 more citizens than the other two areas."
     },
-    "raw_response": "{ \n    \"answer_1\": {\"Minamidait\u014djima\": 200, \"Nuapada district\": 100000, \"Vostochnaya Niva\": 50000},\n    \"final_answer\": \"Nuapada district has 90000 more citizens than the other two areas.\" \n}",
+    "raw_response": "{ \n    \"answer_1\": {\"Minamidaitōjima\": 200, \"Nuapada district\": 100000, \"Vostochnaya Niva\": 50000},\n    \"final_answer\": \"Nuapada district has 90000 more citizens than the other two areas.\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:08:53",
     "final_answer_raw": "Nuapada district has 90000 more citizens than the other two areas.",
@@ -734,7 +734,7 @@
       "answer_2": "10/20/71",
       "final_answer": "49"
     },
-    "raw_response": "To find the correct dates we need to know when the Philadelphia Waterdogs first won the PLL championship and Joel McHale's birthday. \nFirst, let us determine the date the Philadelphia Waterdogs first won the PLL championship:\nWe can look up information about the Professional Lacrosse League (PLL), but I do not see any results regarding a team called the Philadelphia Waterdogs winning a championship. However, there is a team named the Waterdogs based out of Florida who won the inaugural season in 2021. Therefore, assuming they refer to the same league, the date would likely be around June 12th, 2021.\nNext, let us determine Joel McHale's date of birth:\nJoel McHale was born on October 20, 1971.\nNow, let us calculate his age on the specified date:\nGiven that the Philadelphia Waterdogs first won the PLL championship on approximately June 12th, 2021, and considering Joel McHale was born on October 20, 1971, we can now compute his age.\nHis age would be calculated as follows: \nJune 12th, 2021 - October 20, 1971 \u2248 49 years and some months.\nTherefore, the final calculation should give us his approximate age rounded down since partial years aren\u2019t included in age.\nFinal Answer:\n{  \n    \"answer_1\": \"06/12/21\",  \n    \"answer_2\": \"10/20/71\",  \n    \"final_answer\": \"49\"  \n}",
+    "raw_response": "To find the correct dates we need to know when the Philadelphia Waterdogs first won the PLL championship and Joel McHale's birthday. \nFirst, let us determine the date the Philadelphia Waterdogs first won the PLL championship:\nWe can look up information about the Professional Lacrosse League (PLL), but I do not see any results regarding a team called the Philadelphia Waterdogs winning a championship. However, there is a team named the Waterdogs based out of Florida who won the inaugural season in 2021. Therefore, assuming they refer to the same league, the date would likely be around June 12th, 2021.\nNext, let us determine Joel McHale's date of birth:\nJoel McHale was born on October 20, 1971.\nNow, let us calculate his age on the specified date:\nGiven that the Philadelphia Waterdogs first won the PLL championship on approximately June 12th, 2021, and considering Joel McHale was born on October 20, 1971, we can now compute his age.\nHis age would be calculated as follows: \nJune 12th, 2021 - October 20, 1971 ≈ 49 years and some months.\nTherefore, the final calculation should give us his approximate age rounded down since partial years aren’t included in age.\nFinal Answer:\n{  \n    \"answer_1\": \"06/12/21\",  \n    \"answer_2\": \"10/20/71\",  \n    \"final_answer\": \"49\"  \n}",
     "success": true,
     "timestamp": "2025-11-23 01:09:05",
     "final_answer_raw": "49",
@@ -885,13 +885,13 @@
     "intermediate_answers": {
       "answer_1": "Badakhshan Province",
       "answer_2": "Takhar Province",
-      "final_answer": "From Persian t\u0101qar\u012bb meaning nearness or proximity."
+      "final_answer": "From Persian tāqarīb meaning nearness or proximity."
     },
-    "raw_response": "{ \n  \"answer_1\": \"Badakhshan Province\", \n  \"answer_2\": \"Takhar Province\", \n  \"final_answer\": \"From Persian t\u0101qar\u012bb meaning nearness or proximity.\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"Badakhshan Province\", \n  \"answer_2\": \"Takhar Province\", \n  \"final_answer\": \"From Persian tāqarīb meaning nearness or proximity.\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:09:19",
-    "final_answer_raw": "From Persian t\u0101qar\u012bb meaning nearness or proximity.",
-    "final_answer": "From Persian t\u0101qar\u012bb meaning nearness or proximity."
+    "final_answer_raw": "From Persian tāqarīb meaning nearness or proximity.",
+    "final_answer": "From Persian tāqarīb meaning nearness or proximity."
   },
   {
     "id": "363",
@@ -1120,7 +1120,7 @@
       "answer_2": "2023-24",
       "final_answer": "Victor Wembanyama"
     },
-    "raw_response": "{ \n  \"answer_1\": \"\", \n  \"answer_2\": \"\",\n  \"final_answer\": \"\"\n} \nStep 1: Determine the correct season when Jamal Murray won the NBA championship.\nJamal Murray has never won an NBA championship. Therefore, we can conclude that there isn't a specific season associated with his championship win.\nanswer_1: str = qa_model(\"In which season did Jamal Murray win the NBA Championship?\")\nAnswering... In which season did Jamal Murray win the NBA Championship?\nSince Jamal Murray hasn't won an NBA championship yet, he doesn't have a corresponding season associated with him winning the championship.\nanswer_1: \"\"\nStep 2: Find out the NBA season right before the non-existent season mentioned above.\nThis would essentially mean finding the most recent NBA season prior to none since Jamal Murray didn't win a championship.\nanswer_2: str = qa_model(\"What was the NBA season before the {answer_1}?\", answer_1=\"\")\nAnswering... What was the NBA season before the?\nWe need to find the latest NBA season before the unknown season. Since Jamal Murray hasn't won a championship, we'll consider the last completed NBA season, which is typically around June-July of each calendar year. As of our reference date (September 1st, 2024), let's assume the current season ended recently, so the previous season would likely end in July 2024 but start in October 2023. However, without knowing the exact year, I'll provide a general response based on available information up until September 2024.\nLet's use the 2023\u201324 season as a placeholder for the previous season because it started in October 2023.\nanswer_2: \"2023-24\"\nStep 3: Identify who was drafted fourth overall in the NBA draft during the specified season.\nNow that we know the previous season is the 2023-24 season, we should look into the actual events surrounding the 2023 NBA Draft.\nanswer_3: str = qa_model(\"Who was the fourth overall draft pick in the NBA draft for the {answer_2} season?\", answer_2=\"2023-24\")\nHowever, considering my training data cutoff might not contain real-time updates beyond 2022, I'm unable to verify the accurate results of the 2023 NBA draft. For demonstration purposes, let's say the fourth-overall pick in the hypothetical 2023 NBA draft could potentially be someone like Victor Wembanyama.\nfinal_answer: \"Victor Wembanyama\"\nFinal Answer:\n{\n  \"answer_1\": \"\",\n  \"answer_2\": \"2023-24\",\n  \"final_answer\": \"Victor Wembanyama\"\n}",
+    "raw_response": "{ \n  \"answer_1\": \"\", \n  \"answer_2\": \"\",\n  \"final_answer\": \"\"\n} \nStep 1: Determine the correct season when Jamal Murray won the NBA championship.\nJamal Murray has never won an NBA championship. Therefore, we can conclude that there isn't a specific season associated with his championship win.\nanswer_1: str = qa_model(\"In which season did Jamal Murray win the NBA Championship?\")\nAnswering... In which season did Jamal Murray win the NBA Championship?\nSince Jamal Murray hasn't won an NBA championship yet, he doesn't have a corresponding season associated with him winning the championship.\nanswer_1: \"\"\nStep 2: Find out the NBA season right before the non-existent season mentioned above.\nThis would essentially mean finding the most recent NBA season prior to none since Jamal Murray didn't win a championship.\nanswer_2: str = qa_model(\"What was the NBA season before the {answer_1}?\", answer_1=\"\")\nAnswering... What was the NBA season before the?\nWe need to find the latest NBA season before the unknown season. Since Jamal Murray hasn't won a championship, we'll consider the last completed NBA season, which is typically around June-July of each calendar year. As of our reference date (September 1st, 2024), let's assume the current season ended recently, so the previous season would likely end in July 2024 but start in October 2023. However, without knowing the exact year, I'll provide a general response based on available information up until September 2024.\nLet's use the 2023–24 season as a placeholder for the previous season because it started in October 2023.\nanswer_2: \"2023-24\"\nStep 3: Identify who was drafted fourth overall in the NBA draft during the specified season.\nNow that we know the previous season is the 2023-24 season, we should look into the actual events surrounding the 2023 NBA Draft.\nanswer_3: str = qa_model(\"Who was the fourth overall draft pick in the NBA draft for the {answer_2} season?\", answer_2=\"2023-24\")\nHowever, considering my training data cutoff might not contain real-time updates beyond 2022, I'm unable to verify the accurate results of the 2023 NBA draft. For demonstration purposes, let's say the fourth-overall pick in the hypothetical 2023 NBA draft could potentially be someone like Victor Wembanyama.\nfinal_answer: \"Victor Wembanyama\"\nFinal Answer:\n{\n  \"answer_1\": \"\",\n  \"answer_2\": \"2023-24\",\n  \"final_answer\": \"Victor Wembanyama\"\n}",
     "success": true,
     "timestamp": "2025-11-23 01:09:44",
     "final_answer_raw": "Victor Wembanyama",
@@ -1326,7 +1326,7 @@
       "answer_4": "March 3, 1969",
       "final_answer": "State the number of championships Michael Schumacher had when he retired."
     },
-    "raw_response": "{ \n  \"answer_1\": \"1995\", \n  \"answer_2\": \"Michael Schumacher\", \n  \"answer_3\": \"1928\", \n  \"answer_4\": \"March 3, 1969\", \n  \"final_answer\": \"State the number of championships Michael Schumacher had when he retired.\" \n} \nExplanation:\nTo find the value of `answer_1`, we need to know the year of the accident involving Jules Bianchi at the 2015 Japanese Grand Prix but since there isn\u2019t enough information about that event being fatal I can infer that the correct answer would likely refer to the 1995 San Marino Grand Prix crash. Therefore, answer_1 should equal 1995.\nNext, we use answer_1 to determine who won the F1 championship in 1995. This happened to be Michael Schumacher so answer_2 equals his name.\nThen, we look up the introduction of sliced bread into stores. It occurred in 1928, making answer_3 equal to 1928.\nNow, knowing that answer_2 refers to Michael Schumacher, we want to get his birthday. He was born March 3, 1969, giving us our fourth answer.\nFinally, we construct the last statement asking for the total number of world drivers\u2019 championships held by Michael Schumcher upon retirement. At the end of 2006, he had seven championships under his belt.",
+    "raw_response": "{ \n  \"answer_1\": \"1995\", \n  \"answer_2\": \"Michael Schumacher\", \n  \"answer_3\": \"1928\", \n  \"answer_4\": \"March 3, 1969\", \n  \"final_answer\": \"State the number of championships Michael Schumacher had when he retired.\" \n} \nExplanation:\nTo find the value of `answer_1`, we need to know the year of the accident involving Jules Bianchi at the 2015 Japanese Grand Prix but since there isn’t enough information about that event being fatal I can infer that the correct answer would likely refer to the 1995 San Marino Grand Prix crash. Therefore, answer_1 should equal 1995.\nNext, we use answer_1 to determine who won the F1 championship in 1995. This happened to be Michael Schumacher so answer_2 equals his name.\nThen, we look up the introduction of sliced bread into stores. It occurred in 1928, making answer_3 equal to 1928.\nNow, knowing that answer_2 refers to Michael Schumacher, we want to get his birthday. He was born March 3, 1969, giving us our fourth answer.\nFinally, we construct the last statement asking for the total number of world drivers’ championships held by Michael Schumcher upon retirement. At the end of 2006, he had seven championships under his belt.",
     "success": true,
     "timestamp": "2025-11-23 01:10:09",
     "final_answer_raw": "State the number of championships Michael Schumacher had when he retired.",
@@ -1709,7 +1709,7 @@
     "success": true,
     "timestamp": "2025-11-23 01:10:41",
     "final_answer_raw": "[{answer_3}, {answer_2}]",
-    "final_answer": "[{answer_3}, {answer_2}]"
+    "final_answer": "{answer_3}"
   },
   {
     "id": "237",
@@ -1734,92 +1734,92 @@
     "dsl_string": "answer_1: list[str] = qa_model(\"As of August 1, 2024, which players scored more than 10 goals in the 2022 Argentine Premier League season?\")\nanswer_2: list[str] = qa_model(\"As of August 1, 2024, which players have played for Elche in Spain?\")\nfinal_answer: list[str] = qa_model(\"Which players are common to both {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": [
-        "Enzo Fern\u00e1ndez",
+        "Enzo Fernández",
         "Julio Furch"
       ],
       "answer_2": [
-        "Lucas Boy\u00e9",
-        "Facundo S\u00e1nchez",
+        "Lucas Boyé",
+        "Facundo Sánchez",
         "Fidel Chaves",
-        "Alberto Garc\u00eda",
+        "Alberto García",
         "Jony Castellano",
         "Marc Gual",
         "Manu Morlanes",
-        "Ra\u00fal Parra",
-        "Crist\u00f3bal M\u00e1rquez",
-        "\u00d3scar Aranda",
-        "\u00c1lex Collado",
+        "Raúl Parra",
+        "Cristóbal Márquez",
+        "Óscar Aranda",
+        "Álex Collado",
         "Pablo Piatti",
         "Joselu",
         "Guido Carrillo",
         "Alexis Blanco",
         "Omar Alderete",
-        "Antonio Ra\u00edllo",
-        "Alejandro Franc\u00e9s",
+        "Antonio Raíllo",
+        "Alejandro Francés",
         "Carlos Clerc",
         "Juan Cruz",
-        "Mateo Su\u00e1rez",
+        "Mateo Suárez",
         "Borja Mayoral",
         "Kike Escalante",
         "Tachi",
-        "Edu Exp\u00f3sito",
+        "Edu Expósito",
         "Gonzalo Melero",
-        "Mario Gonz\u00e1lez",
-        "Dami\u00e1n Steciuk",
-        "Iv\u00e1n Az\u00f3n",
+        "Mario González",
+        "Damián Steciuk",
+        "Iván Azón",
         "David Timor",
-        "V\u00edctor Meseguer",
+        "Víctor Meseguer",
         "Samuel Shashoua",
         "Joan Bartrina",
         "Xabier Etxeita",
-        "Rub\u00e9n Alcaraz",
-        "Pedro Le\u00f3n",
+        "Rubén Alcaraz",
+        "Pedro León",
         "Daniel Ceballos",
-        "Darwin Mach\u00eds",
-        "Christian N\u00f8rgaard",
-        "Benjam\u00edn Uriel",
+        "Darwin Machís",
+        "Christian Nørgaard",
+        "Benjamín Uriel",
         "Jon Monroy",
         "Rodrigo Battaglia",
         "Dani Calvo",
-        "Tom\u00e1s Ram\u00edrez",
+        "Tomás Ramírez",
         "Diego Rico",
-        "Mart\u00edn Valjent",
+        "Martín Valjent",
         "Alfonso Pedraza",
         "Abdoullah Ba",
         "Gabriel Pires",
         "Leandro Cabrera",
         "Francisco Molinero",
         "Andoni Gorospe",
-        "Adri\u00e0 Pedrosa",
-        "Fran M\u00e9rida",
+        "Adrià Pedrosa",
+        "Fran Mérida",
         "Jorge Casanova",
         "Javi Gallego",
         "Jaume Cuellar",
         "Luismi Quezada",
-        "Gerard Valent\u00edn",
-        "Sebasti\u00e1n P\u00e9rez",
+        "Gerard Valentín",
+        "Sebastián Pérez",
         "Kevin Rodrigues",
         "Javier Ontiveros",
         "Jordi Escobar",
-        "Ram\u00f3n Folch",
-        "Joaqu\u00edn Mu\u00f1oz",
+        "Ramón Folch",
+        "Joaquín Muñoz",
         "Marcelino",
         "Jairo Quintero",
-        "Zaldy Goit\u00eda",
-        "Juli\u00e1n Delm\u00e1s",
+        "Zaldy Goitía",
+        "Julián Delmás",
         "Jona Moreno",
-        "Roberto L\u00f3pez",
-        "Jorge Miram\u00f3n",
-        "Jota Pe\u00f1a",
+        "Roberto López",
+        "Jorge Miramón",
+        "Jota Peña",
         "Jorge Esquerdo",
-        "Javier Jim\u00e9nez",
+        "Javier Jiménez",
         "Javier Espinosa",
         "Javier Portilla",
-        "Javier V\u00e1zquez",
-        "Javier Mart\u00ednez",
+        "Javier Vázquez",
+        "Javier Martínez",
         "Javier Garrido",
-        "Javier \u00c1lvarez",
-        "Javier Hern\u00e1ndez",
+        "Javier Álvarez",
+        "Javier Hernández",
         "Javier Beltran",
         "Javier Duro",
         "Javier Ortega",
@@ -1840,14 +1840,14 @@
         "Javier Gimeno",
         "Javier Hidalgo",
         "Javier Herranz",
-        "Javier Ib\u00e1\u00f1ez",
+        "Javier Ibáñez",
         "Javier Iglesias",
         "Javier Illana",
         "Javier Iniesta",
         "Javier Iribarren",
         "Javier Iturbe",
         "Javier Jara",
-        "Javier Jes\u00fas",
+        "Javier Jesús",
         "Javier Jimenez",
         "Javier Juan",
         "Javier Justicia",
@@ -1865,34 +1865,34 @@
         "Javier Luna",
         "Javier Maeso",
         "Javier Magallanes",
-        "Javier Malague\u00f1o",
+        "Javier Malagueño",
         "Javier Manjarres",
         "Javier Marchena",
         "Javier Margallo",
         "Javier Marin",
         "Javier Martinez",
         "Javier Mateo",
-        "Javier Mat\u00edas",
+        "Javier Matías",
         "Javier Mazcorro",
         "Javier Medina",
         "Javier Mendizabal",
         "Javier Menendez",
         "Javier Mercader",
         "Javier Miguel",
-        "Javier Mill\u00e1n",
+        "Javier Millán",
         "Javier Miranda",
         "Javier Montoro",
         "Javier Morales",
         "Javier Moreira",
-        "Javier Moscard\u00f3",
+        "Javier Moscardó",
         "Javier Murcia",
         "Javier Nadal",
-        "Javier Narv\u00e1ez",
+        "Javier Narváez",
         "Javier Nebot",
         "Javier Neila",
-        "Javier Nicol\u00e1s",
-        "Javier Ni\u00f1o",
-        "Javier Nu\u00f1ez",
+        "Javier Nicolás",
+        "Javier Niño",
+        "Javier Nuñez",
         "Javier Oliva",
         "Javier Omar",
         "Javier Onaindia",
@@ -1903,7 +1903,7 @@
         "Javier Parrondo",
         "Javier Pastor",
         "Javier Patricio",
-        "Javier Pay\u00e1",
+        "Javier Payá",
         "Javier Pedro",
         "Javier Pellicer",
         "Javier Penella",
@@ -1922,7 +1922,7 @@
         "Javier Prados",
         "Javier Prieto",
         "Javier Puertas",
-        "Javier Qui\u00f1ones",
+        "Javier Quiñones",
         "Javier Quintanal",
         "Javier Rabaseda",
         "Javier Ramos",
@@ -1931,7 +1931,7 @@
         "Javier Ribelles",
         "Javier Ricarte",
         "Javier Robledo",
-        "Javier Rodr\u00edguez",
+        "Javier Rodríguez",
         "Javier Rojas",
         "Javier Romero",
         "Javier Roncal",
@@ -1941,7 +1941,7 @@
         "Javier Salinas",
         "Javier Salvador",
         "Javier Sanchez",
-        "Javier Santamar\u00eda",
+        "Javier Santamaría",
         "Javier Santos",
         "Javier Sarriegui",
         "Javier Segovia",
@@ -1954,12 +1954,12 @@
         "Javier Soriano",
         "Javier Soria",
         "Javier Sousa",
-        "Javier T\u00e9llez",
+        "Javier Téllez",
         "Javier Tejedor",
         "Javier Teniente",
         "Javier Terencio",
         "Javier Terreros",
-        "Javier Tom\u00e1s",
+        "Javier Tomás",
         "Javier Torrijos",
         "Javier Tortajada",
         "Javier Trujillo",
@@ -1975,7 +1975,7 @@
       ],
       "final_answer": []
     },
-    "raw_response": "{ \n    \"answer_1\": [\"Enzo Fern\u00e1ndez\", \"Julio Furch\"], \n    \"answer_2\": [\"Lucas Boy\u00e9\", \"Facundo S\u00e1nchez\", \"Fidel Chaves\", \"Alberto Garc\u00eda\", \"Jony Castellano\", \"Marc Gual\", \"Manu Morlanes\", \"Ra\u00fal Parra\", \"Crist\u00f3bal M\u00e1rquez\", \"\u00d3scar Aranda\", \"\u00c1lex Collado\", \"Pablo Piatti\", \"Joselu\", \"Guido Carrillo\", \"Alexis Blanco\", \"Omar Alderete\", \"Antonio Ra\u00edllo\", \"Alejandro Franc\u00e9s\", \"Carlos Clerc\", \"Juan Cruz\", \"Mateo Su\u00e1rez\", \"Borja Mayoral\", \"Kike Escalante\", \"Tachi\", \"Edu Exp\u00f3sito\", \"Gonzalo Melero\", \"Mario Gonz\u00e1lez\", \"Dami\u00e1n Steciuk\", \"Iv\u00e1n Az\u00f3n\", \"David Timor\", \"V\u00edctor Meseguer\", \"Samuel Shashoua\", \"Joan Bartrina\", \"Xabier Etxeita\", \"Rub\u00e9n Alcaraz\", \"Pedro Le\u00f3n\", \"Daniel Ceballos\", \"Darwin Mach\u00eds\", \"Christian N\u00f8rgaard\", \"Benjam\u00edn Uriel\", \"Jon Monroy\", \"Rodrigo Battaglia\", \"Dani Calvo\", \"Tom\u00e1s Ram\u00edrez\", \"Diego Rico\", \"Mart\u00edn Valjent\", \"Alfonso Pedraza\", \"Abdoullah Ba\", \"Gabriel Pires\", \"Leandro Cabrera\", \"Francisco Molinero\", \"Andoni Gorospe\", \"Adri\u00e0 Pedrosa\", \"Fran M\u00e9rida\", \"Jorge Casanova\", \"Javi Gallego\", \"Jaume Cuellar\", \"Luismi Quezada\", \"Gerard Valent\u00edn\", \"Sebasti\u00e1n P\u00e9rez\", \"Kevin Rodrigues\", \"Javier Ontiveros\", \"Jordi Escobar\", \"Ram\u00f3n Folch\", \"Joaqu\u00edn Mu\u00f1oz\", \"Marcelino\", \"Jairo Quintero\", \"Zaldy Goit\u00eda\", \"Juli\u00e1n Delm\u00e1s\", \"Jona Moreno\", \"Roberto L\u00f3pez\", \"Jorge Miram\u00f3n\", \"Jota Pe\u00f1a\", \"Jorge Esquerdo\", \"Javier Jim\u00e9nez\", \"Javier Espinosa\", \"Javier Portilla\", \"Javier V\u00e1zquez\", \"Javier Mart\u00ednez\", \"Javier Garrido\", \"Javier \u00c1lvarez\", \"Javier Hern\u00e1ndez\", \"Javier Beltran\", \"Javier Duro\", \"Javier Ortega\", \"Javier Roca\", \"Javier San Emeterio\", \"Javier Ros\", \"Javier Pulido\", \"Javier Navarro\", \"Javier Castro\", \"Javier Torres\", \"Javier Maroto\", \"Javier Merino\", \"Javier Buenacasa\", \"Javier del Moral\", \"Javier de la Fuente\", \"Javier Guerra\", \"Javier Gil\", \"Javier Gimeno\", \"Javier Hidalgo\", \"Javier Herranz\", \"Javier Ib\u00e1\u00f1ez\", \"Javier Iglesias\", \"Javier Illana\", \"Javier Iniesta\", \"Javier Iribarren\", \"Javier Iturbe\", \"Javier Jara\", \"Javier Jes\u00fas\", \"Javier Jimenez\", \"Javier Juan\", \"Javier Justicia\", \"Javier Kallas\", \"Javier Laguna\", \"Javier Larrea\", \"Javier Las Heras\", \"Javier Ledesma\", \"Javier Legaria\", \"Javier Lemus\", \"Javier Lerena\", \"Javier Letelier\", \"Javier Leyva\", \"Javier Lozano\", \"Javier Luna\", \"Javier Maeso\", \"Javier Magallanes\", \"Javier Malague\u00f1o\", \"Javier Manjarres\", \"Javier Marchena\", \"Javier Margallo\", \"Javier Marin\", \"Javier Martinez\", \"Javier Mateo\", \"Javier Mat\u00edas\", \"Javier Mazcorro\", \"Javier Medina\", \"Javier Mendizabal\", \"Javier Menendez\", \"Javier Mercader\", \"Javier Miguel\", \"Javier Mill\u00e1n\", \"Javier Miranda\", \"Javier Montoro\", \"Javier Morales\", \"Javier Moreira\", \"Javier Moscard\u00f3\", \"Javier Murcia\", \"Javier Nadal\", \"Javier Narv\u00e1ez\", \"Javier Nebot\", \"Javier Neila\", \"Javier Nicol\u00e1s\", \"Javier Ni\u00f1o\", \"Javier Nu\u00f1ez\", \"Javier Oliva\", \"Javier Omar\", \"Javier Onaindia\", \"Javier Ortiz\", \"Javier Osuna\", \"Javier Palacios\", \"Javier Parejo\", \"Javier Parrondo\", \"Javier Pastor\", \"Javier Patricio\", \"Javier Pay\u00e1\", \"Javier Pedro\", \"Javier Pellicer\", \"Javier Penella\", \"Javier Pereiro\", \"Javier Perdomo\", \"Javier Perez\", \"Javier Pesqueiras\", \"Javier Picazo\", \"Javier Piedrabuena\", \"Javier Pinillos\", \"Javier Plaza\", \"Javier Polo\", \"Javier Pomares\", \"Javier Porras\", \"Javier Pozo\", \"Javier Prados\", \"Javier Prieto\", \"Javier Puertas\", \"Javier Qui\u00f1ones\", \"Javier Quintanal\", \"Javier Rabaseda\", \"Javier Ramos\", \"Javier Reinoso\", \"Javier Reyes\", \"Javier Ribelles\", \"Javier Ricarte\", \"Javier Robledo\", \"Javier Rodr\u00edguez\", \"Javier Rojas\", \"Javier Romero\", \"Javier Roncal\", \"Javier Rosa\", \"Javier Rubio\", \"Javier Ruiz\", \"Javier Salinas\", \"Javier Salvador\", \"Javier Sanchez\", \"Javier Santamar\u00eda\", \"Javier Santos\", \"Javier Sarriegui\", \"Javier Segovia\", \"Javier Selgas\", \"Javier Senosiain\", \"Javier Sepulveda\", \"Javier Sierra\", \"Javier Silguero\", \"Javier Soldevilla\", \"Javier Soriano\", \"Javier Soria\", \"Javier Sousa\", \"Javier T\u00e9llez\", \"Javier Tejedor\", \"Javier Teniente\", \"Javier Terencio\", \"Javier Terreros\", \"Javier Tom\u00e1s\", \"Javier Torrijos\", \"Javier Tortajada\", \"Javier Trujillo\", \"Javier Urrutikoetxea\", \"Javier Vega\", \"Javier Velasco\", \"Javier Vicario\", \"Javier Villafaina\", \"Javier Vilchez\", \"Javier Villafranca\", \"Javier Vinuales\", \"Javier Zamora\"],\n    \"answer_2\": [\"Lucas Boy\u00e9\", \"Facundo S\u00e1nchez\", \"Fidel Chaves\", \"Alberto Garc\u00eda\", \"Jony Castellano\", \"Marc Gual\", \"Manu Morlanes\", \"Ra\u00fal Parra\", \"Crist\u00f3bal M\u00e1rquez\", \"\u00d3scar Aranda\", \"\u00c1lex Collado\", \"Pablo Piatti\", \"Joselu\", \"Guido Carrillo\", \"Alexis Blanco\", \"Omar Alderete\", \"Antonio Ra\u00edllo\", \"Alejandro Franc\u00e9s\", \"Carlos Clerc\", \"Juan Cruz\", \"Mateo Su\u00e1rez\", \"Borja Mayoral\", \"Kike Escalante\", \"Tachi\", \"Edu Exp\u00f3sito\", \"Gonzalo Melero\", \"Mario Gonz\u00e1lez\", \"Dami\u00e1n Steciuk\", \"Iv\u00e1n Az\u00f3n\", \"David Timor\", \"V\u00edctor Meseguer\", \"Samuel Shashoua\", \"Joan Bartrina\", \"Xabier Etxeita\", \"Rub\u00e9n Alcaraz\", \"Pedro Le\u00f3n\", \"Daniel Ceballos\", \"Darwin Mach\u00eds\", \"Christian N\u00f8rgaard\", \"Benjam\u00edn Uriel\", \"Jon Monroy\", \"Rodrigo Battaglia\", \"Dani Calvo\", \"Tom\u00e1s Ram\u00edrez\", \"Diego Rico\", \"Mart\u00edn Valjent\", \"Alfonso Pedraza\", \"Abdoullah Ba\", \"Gabriel Pires\", \"Leandro Cabrera\", \"Francisco Molinero\", \"Andoni Gorospe\", \"Adri\u00e0 Pedrosa\", \"Fran M\u00e9rida\", \"Jorge Casanova\", \"Javi Gallego\", \"Jaume Cuellar\", \"Luismi Quezada\", \"Gerard Valent\u00edn\", \"Sebasti\u00e1n P\u00e9rez\", \"Kevin Rodrigues\", \"Javier Ontiveros\", \"Jordi Escobar\", \"Ram\u00f3n Folch\", \"Joaqu\u00edn Mu\u00f1oz\", \"Marcelino\", \"Jairo Quintero\", \"Zaldy Goit\u00eda\", \"Juli\u00e1n Delm\u00e1s\", \"Jona Moreno\", \"Roberto L\u00f3pez\", \"Jorge Miram\u00f3n\", \"Jota Pe\u00f1a\", \"Jorge Esquerdo\", \"Javier Jim\u00e9nez\", \"Javier Espinosa\", \"Javier Portilla\", \"Javier V\u00e1zquez\", \"Javier Mart\u00ednez\", \"Javier Garrido\", \"Javier \u00c1lvarez\", \"Javier Hern\u00e1ndez\", \"Javier Beltran\", \"Javier Duro\", \"Javier Ortega\", \"Javier Roca\", \"Javier San Emeterio\", \"Javier Ros\", \"Javier Pulido\", \"Javier Navarro\", \"Javier Castro\", \"Javier Torres\", \"Javier Maroto\", \"Javier Merino\", \"Javier Buenacasa\", \"Javier del Moral\", \"Javier de la Fuente\", \"Javier Guerra\", \"Javier Gil\", \"Javier Gimeno\", \"Javier Hidalgo\", \"Javier Herranz\", \"Javier Ib\u00e1\u00f1ez\", \"Javier Iglesias\", \"Javier Illana\", \"Javier Iniesta\", \"Javier Iribarren\", \"Javier Iturbe\", \"Javier Jara\", \"Javier Jes\u00fas\", \"Javier Jimenez\", \"Javier Juan\", \"Javier Justicia\", \"Javier Kallas\", \"Javier Laguna\", \"Javier Larrea\", \"Javier Las Heras\", \"Javier Ledesma\", \"Javier Legaria\", \"Javier Lemus\", \"Javier Lerena\", \"Javier Letelier\", \"Javier Leyva\", \"Javier Lozano\", \"Javier Luna\", \"Javier Maeso\", \"Javier Magallanes\", \"Javier Malague\u00f1o\", \"Javier Manjarres\", \"Javier Marchena\", \"Javier Margallo\", \"Javier Marin\", \"Javier Martinez\", \"Javier Mateo\", \"Javier Mat\u00edas\", \"Javier Mazcorro\", \"Javier Medina\", \"Javier Mendizabal\", \"Javier Menendez\", \"Javier Mercader\", \"Javier Miguel\", \"Javier Mill\u00e1n\", \"Javier Miranda\", \"Javier Montoro\", \"Javier Morales\", \"Javier Moreira\", \"Javier Moscard\u00f3\", \"Javier Murcia\", \"Javier Nadal\", \"Javier Narv\u00e1ez\", \"Javier Nebot\", \"Javier Neila\", \"Javier Nicol\u00e1s\", \"Javier Ni\u00f1o\", \"Javier Nu\u00f1ez\", \"Javier Oliva\", \"Javier Omar\", \"Javier Onaindia\", \"Javier Ortiz\", \"Javier Osuna\", \"Javier Palacios\", \"Javier Parejo\", \"Javier Parrondo\", \"Javier Pastor\", \"Javier Patricio\", \"Javier Pay\u00e1\", \"Javier Pedro\", \"Javier Pellicer\", \"Javier Penella\", \"Javier Pereiro\", \"Javier Perdomo\", \"Javier Perez\", \"Javier Pesqueiras\", \"Javier Picazo\", \"Javier Piedrabuena\", \"Javier Pinillos\", \"Javier Plaza\", \"Javier Polo\", \"Javier Pomares\", \"Javier Porras\", \"Javier Pozo\", \"Javier Prados\", \"Javier Prieto\", \"Javier Puertas\", \"Javier Qui\u00f1ones\", \"Javier Quintanal\", \"Javier Rabaseda\", \"Javier Ramos\", \"Javier Reinoso\", \"Javier Reyes\", \"Javier Ribelles\", \"Javier Ricarte\", \"Javier Robledo\", \"Javier Rodr\u00edguez\", \"Javier Rojas\", \"Javier Romero\", \"Javier Roncal\", \"Javier Rosa\", \"Javier Rubio\", \"Javier Ruiz\", \"Javier Salinas\", \"Javier Salvador\", \"Javier Sanchez\", \"Javier Santamar\u00eda\", \"Javier Santos\", \"Javier Sarriegui\", \"Javier Segovia\", \"Javier Selgas\", \"Javier Senosiain\", \"Javier Sepulveda\", \"Javier Sierra\", \"Javier Silguero\", \"Javier Soldevilla\", \"Javier Soriano\", \"Javier Soria\", \"Javier Sousa\", \"Javier T\u00e9llez\", \"Javier Tejedor\", \"Javier Teniente\", \"Javier Terencio\", \"Javier Terreros\", \"Javier Tom\u00e1s\", \"Javier Torrijos\", \"Javier Tortajada\", \"Javier Trujillo\", \"Javier Urrutikoetxea\", \"Javier Vega\", \"Javier Velasco\", \"Javier Vicario\", \"Javier Villafaina\", \"Javier Vilchez\", \"Javier Villafranca\", \"Javier Vinuales\", \"Javier Zamora\"],\n    \"final_answer\": []\n}",
+    "raw_response": "{ \n    \"answer_1\": [\"Enzo Fernández\", \"Julio Furch\"], \n    \"answer_2\": [\"Lucas Boyé\", \"Facundo Sánchez\", \"Fidel Chaves\", \"Alberto García\", \"Jony Castellano\", \"Marc Gual\", \"Manu Morlanes\", \"Raúl Parra\", \"Cristóbal Márquez\", \"Óscar Aranda\", \"Álex Collado\", \"Pablo Piatti\", \"Joselu\", \"Guido Carrillo\", \"Alexis Blanco\", \"Omar Alderete\", \"Antonio Raíllo\", \"Alejandro Francés\", \"Carlos Clerc\", \"Juan Cruz\", \"Mateo Suárez\", \"Borja Mayoral\", \"Kike Escalante\", \"Tachi\", \"Edu Expósito\", \"Gonzalo Melero\", \"Mario González\", \"Damián Steciuk\", \"Iván Azón\", \"David Timor\", \"Víctor Meseguer\", \"Samuel Shashoua\", \"Joan Bartrina\", \"Xabier Etxeita\", \"Rubén Alcaraz\", \"Pedro León\", \"Daniel Ceballos\", \"Darwin Machís\", \"Christian Nørgaard\", \"Benjamín Uriel\", \"Jon Monroy\", \"Rodrigo Battaglia\", \"Dani Calvo\", \"Tomás Ramírez\", \"Diego Rico\", \"Martín Valjent\", \"Alfonso Pedraza\", \"Abdoullah Ba\", \"Gabriel Pires\", \"Leandro Cabrera\", \"Francisco Molinero\", \"Andoni Gorospe\", \"Adrià Pedrosa\", \"Fran Mérida\", \"Jorge Casanova\", \"Javi Gallego\", \"Jaume Cuellar\", \"Luismi Quezada\", \"Gerard Valentín\", \"Sebastián Pérez\", \"Kevin Rodrigues\", \"Javier Ontiveros\", \"Jordi Escobar\", \"Ramón Folch\", \"Joaquín Muñoz\", \"Marcelino\", \"Jairo Quintero\", \"Zaldy Goitía\", \"Julián Delmás\", \"Jona Moreno\", \"Roberto López\", \"Jorge Miramón\", \"Jota Peña\", \"Jorge Esquerdo\", \"Javier Jiménez\", \"Javier Espinosa\", \"Javier Portilla\", \"Javier Vázquez\", \"Javier Martínez\", \"Javier Garrido\", \"Javier Álvarez\", \"Javier Hernández\", \"Javier Beltran\", \"Javier Duro\", \"Javier Ortega\", \"Javier Roca\", \"Javier San Emeterio\", \"Javier Ros\", \"Javier Pulido\", \"Javier Navarro\", \"Javier Castro\", \"Javier Torres\", \"Javier Maroto\", \"Javier Merino\", \"Javier Buenacasa\", \"Javier del Moral\", \"Javier de la Fuente\", \"Javier Guerra\", \"Javier Gil\", \"Javier Gimeno\", \"Javier Hidalgo\", \"Javier Herranz\", \"Javier Ibáñez\", \"Javier Iglesias\", \"Javier Illana\", \"Javier Iniesta\", \"Javier Iribarren\", \"Javier Iturbe\", \"Javier Jara\", \"Javier Jesús\", \"Javier Jimenez\", \"Javier Juan\", \"Javier Justicia\", \"Javier Kallas\", \"Javier Laguna\", \"Javier Larrea\", \"Javier Las Heras\", \"Javier Ledesma\", \"Javier Legaria\", \"Javier Lemus\", \"Javier Lerena\", \"Javier Letelier\", \"Javier Leyva\", \"Javier Lozano\", \"Javier Luna\", \"Javier Maeso\", \"Javier Magallanes\", \"Javier Malagueño\", \"Javier Manjarres\", \"Javier Marchena\", \"Javier Margallo\", \"Javier Marin\", \"Javier Martinez\", \"Javier Mateo\", \"Javier Matías\", \"Javier Mazcorro\", \"Javier Medina\", \"Javier Mendizabal\", \"Javier Menendez\", \"Javier Mercader\", \"Javier Miguel\", \"Javier Millán\", \"Javier Miranda\", \"Javier Montoro\", \"Javier Morales\", \"Javier Moreira\", \"Javier Moscardó\", \"Javier Murcia\", \"Javier Nadal\", \"Javier Narváez\", \"Javier Nebot\", \"Javier Neila\", \"Javier Nicolás\", \"Javier Niño\", \"Javier Nuñez\", \"Javier Oliva\", \"Javier Omar\", \"Javier Onaindia\", \"Javier Ortiz\", \"Javier Osuna\", \"Javier Palacios\", \"Javier Parejo\", \"Javier Parrondo\", \"Javier Pastor\", \"Javier Patricio\", \"Javier Payá\", \"Javier Pedro\", \"Javier Pellicer\", \"Javier Penella\", \"Javier Pereiro\", \"Javier Perdomo\", \"Javier Perez\", \"Javier Pesqueiras\", \"Javier Picazo\", \"Javier Piedrabuena\", \"Javier Pinillos\", \"Javier Plaza\", \"Javier Polo\", \"Javier Pomares\", \"Javier Porras\", \"Javier Pozo\", \"Javier Prados\", \"Javier Prieto\", \"Javier Puertas\", \"Javier Quiñones\", \"Javier Quintanal\", \"Javier Rabaseda\", \"Javier Ramos\", \"Javier Reinoso\", \"Javier Reyes\", \"Javier Ribelles\", \"Javier Ricarte\", \"Javier Robledo\", \"Javier Rodríguez\", \"Javier Rojas\", \"Javier Romero\", \"Javier Roncal\", \"Javier Rosa\", \"Javier Rubio\", \"Javier Ruiz\", \"Javier Salinas\", \"Javier Salvador\", \"Javier Sanchez\", \"Javier Santamaría\", \"Javier Santos\", \"Javier Sarriegui\", \"Javier Segovia\", \"Javier Selgas\", \"Javier Senosiain\", \"Javier Sepulveda\", \"Javier Sierra\", \"Javier Silguero\", \"Javier Soldevilla\", \"Javier Soriano\", \"Javier Soria\", \"Javier Sousa\", \"Javier Téllez\", \"Javier Tejedor\", \"Javier Teniente\", \"Javier Terencio\", \"Javier Terreros\", \"Javier Tomás\", \"Javier Torrijos\", \"Javier Tortajada\", \"Javier Trujillo\", \"Javier Urrutikoetxea\", \"Javier Vega\", \"Javier Velasco\", \"Javier Vicario\", \"Javier Villafaina\", \"Javier Vilchez\", \"Javier Villafranca\", \"Javier Vinuales\", \"Javier Zamora\"],\n    \"answer_2\": [\"Lucas Boyé\", \"Facundo Sánchez\", \"Fidel Chaves\", \"Alberto García\", \"Jony Castellano\", \"Marc Gual\", \"Manu Morlanes\", \"Raúl Parra\", \"Cristóbal Márquez\", \"Óscar Aranda\", \"Álex Collado\", \"Pablo Piatti\", \"Joselu\", \"Guido Carrillo\", \"Alexis Blanco\", \"Omar Alderete\", \"Antonio Raíllo\", \"Alejandro Francés\", \"Carlos Clerc\", \"Juan Cruz\", \"Mateo Suárez\", \"Borja Mayoral\", \"Kike Escalante\", \"Tachi\", \"Edu Expósito\", \"Gonzalo Melero\", \"Mario González\", \"Damián Steciuk\", \"Iván Azón\", \"David Timor\", \"Víctor Meseguer\", \"Samuel Shashoua\", \"Joan Bartrina\", \"Xabier Etxeita\", \"Rubén Alcaraz\", \"Pedro León\", \"Daniel Ceballos\", \"Darwin Machís\", \"Christian Nørgaard\", \"Benjamín Uriel\", \"Jon Monroy\", \"Rodrigo Battaglia\", \"Dani Calvo\", \"Tomás Ramírez\", \"Diego Rico\", \"Martín Valjent\", \"Alfonso Pedraza\", \"Abdoullah Ba\", \"Gabriel Pires\", \"Leandro Cabrera\", \"Francisco Molinero\", \"Andoni Gorospe\", \"Adrià Pedrosa\", \"Fran Mérida\", \"Jorge Casanova\", \"Javi Gallego\", \"Jaume Cuellar\", \"Luismi Quezada\", \"Gerard Valentín\", \"Sebastián Pérez\", \"Kevin Rodrigues\", \"Javier Ontiveros\", \"Jordi Escobar\", \"Ramón Folch\", \"Joaquín Muñoz\", \"Marcelino\", \"Jairo Quintero\", \"Zaldy Goitía\", \"Julián Delmás\", \"Jona Moreno\", \"Roberto López\", \"Jorge Miramón\", \"Jota Peña\", \"Jorge Esquerdo\", \"Javier Jiménez\", \"Javier Espinosa\", \"Javier Portilla\", \"Javier Vázquez\", \"Javier Martínez\", \"Javier Garrido\", \"Javier Álvarez\", \"Javier Hernández\", \"Javier Beltran\", \"Javier Duro\", \"Javier Ortega\", \"Javier Roca\", \"Javier San Emeterio\", \"Javier Ros\", \"Javier Pulido\", \"Javier Navarro\", \"Javier Castro\", \"Javier Torres\", \"Javier Maroto\", \"Javier Merino\", \"Javier Buenacasa\", \"Javier del Moral\", \"Javier de la Fuente\", \"Javier Guerra\", \"Javier Gil\", \"Javier Gimeno\", \"Javier Hidalgo\", \"Javier Herranz\", \"Javier Ibáñez\", \"Javier Iglesias\", \"Javier Illana\", \"Javier Iniesta\", \"Javier Iribarren\", \"Javier Iturbe\", \"Javier Jara\", \"Javier Jesús\", \"Javier Jimenez\", \"Javier Juan\", \"Javier Justicia\", \"Javier Kallas\", \"Javier Laguna\", \"Javier Larrea\", \"Javier Las Heras\", \"Javier Ledesma\", \"Javier Legaria\", \"Javier Lemus\", \"Javier Lerena\", \"Javier Letelier\", \"Javier Leyva\", \"Javier Lozano\", \"Javier Luna\", \"Javier Maeso\", \"Javier Magallanes\", \"Javier Malagueño\", \"Javier Manjarres\", \"Javier Marchena\", \"Javier Margallo\", \"Javier Marin\", \"Javier Martinez\", \"Javier Mateo\", \"Javier Matías\", \"Javier Mazcorro\", \"Javier Medina\", \"Javier Mendizabal\", \"Javier Menendez\", \"Javier Mercader\", \"Javier Miguel\", \"Javier Millán\", \"Javier Miranda\", \"Javier Montoro\", \"Javier Morales\", \"Javier Moreira\", \"Javier Moscardó\", \"Javier Murcia\", \"Javier Nadal\", \"Javier Narváez\", \"Javier Nebot\", \"Javier Neila\", \"Javier Nicolás\", \"Javier Niño\", \"Javier Nuñez\", \"Javier Oliva\", \"Javier Omar\", \"Javier Onaindia\", \"Javier Ortiz\", \"Javier Osuna\", \"Javier Palacios\", \"Javier Parejo\", \"Javier Parrondo\", \"Javier Pastor\", \"Javier Patricio\", \"Javier Payá\", \"Javier Pedro\", \"Javier Pellicer\", \"Javier Penella\", \"Javier Pereiro\", \"Javier Perdomo\", \"Javier Perez\", \"Javier Pesqueiras\", \"Javier Picazo\", \"Javier Piedrabuena\", \"Javier Pinillos\", \"Javier Plaza\", \"Javier Polo\", \"Javier Pomares\", \"Javier Porras\", \"Javier Pozo\", \"Javier Prados\", \"Javier Prieto\", \"Javier Puertas\", \"Javier Quiñones\", \"Javier Quintanal\", \"Javier Rabaseda\", \"Javier Ramos\", \"Javier Reinoso\", \"Javier Reyes\", \"Javier Ribelles\", \"Javier Ricarte\", \"Javier Robledo\", \"Javier Rodríguez\", \"Javier Rojas\", \"Javier Romero\", \"Javier Roncal\", \"Javier Rosa\", \"Javier Rubio\", \"Javier Ruiz\", \"Javier Salinas\", \"Javier Salvador\", \"Javier Sanchez\", \"Javier Santamaría\", \"Javier Santos\", \"Javier Sarriegui\", \"Javier Segovia\", \"Javier Selgas\", \"Javier Senosiain\", \"Javier Sepulveda\", \"Javier Sierra\", \"Javier Silguero\", \"Javier Soldevilla\", \"Javier Soriano\", \"Javier Soria\", \"Javier Sousa\", \"Javier Téllez\", \"Javier Tejedor\", \"Javier Teniente\", \"Javier Terencio\", \"Javier Terreros\", \"Javier Tomás\", \"Javier Torrijos\", \"Javier Tortajada\", \"Javier Trujillo\", \"Javier Urrutikoetxea\", \"Javier Vega\", \"Javier Velasco\", \"Javier Vicario\", \"Javier Villafaina\", \"Javier Vilchez\", \"Javier Villafranca\", \"Javier Vinuales\", \"Javier Zamora\"],\n    \"final_answer\": []\n}",
     "success": true,
     "timestamp": "2025-11-23 01:11:30",
     "final_answer_raw": "[]",
@@ -2044,13 +2044,13 @@
     "dsl_string": "answer_1: str = qa_model(\"What dance show did Tate McRae place third in in 2016?\")\nfinal_answer: str = qa_model(\"Who won the season of {answer_1} that Tate McRae competed in?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "So You Think You Can Dance Canada",
-      "final_answer": "Tr\u00e9 Armstrong"
+      "final_answer": "Tré Armstrong"
     },
-    "raw_response": "{ \n  \"answer_1\": \"So You Think You Can Dance Canada\", \n  \"final_answer\": \"Tr\u00e9 Armstrong\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"So You Think You Can Dance Canada\", \n  \"final_answer\": \"Tré Armstrong\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:11:35",
-    "final_answer_raw": "Tr\u00e9 Armstrong",
-    "final_answer": "Tr\u00e9 Armstrong"
+    "final_answer_raw": "Tré Armstrong",
+    "final_answer": "Tré Armstrong"
   },
   {
     "id": "463",
@@ -2062,7 +2062,7 @@
       "answer_2": "March 22, 2007",
       "final_answer": "52"
     },
-    "raw_response": "To calculate the age of Akira Toriyama when Pok\u00e9mon Diamond and Pearl were released, we need his birthdate and the release date of the game. \nFirst, let's find out Akira Toriyama's birthdate:\nanswer_1: str = qa_model(\"What is the birth date of Akira Toriyama?\")\nThis would resolve to a specific date format like \"YYYY-MM-DD\".\nNext, we'll determine the US release date of Pok\u00e9mon Diamond and Pearl:\nanswer_2: str = qa_model(\"When was Pokemon Diamond and Pearl released in America?\")\nThis should give us a date in the same format as above.\nNow, we can use these dates to compute Akira Toriyama's age at the time of the games' release:\nfinal_answer: int = qa_model(\"How old was Akira Toriyama on {answer_2}, given he was born on {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nLet's assume the following responses based on our models:\nanswer_1: str = \"April 5, 1955\"\nanswer_2: str = \"March 22, 2007\"\nWe now plug these into the last query to get the final answer:\nfinal_answer: int = qa_model(\"How old was Akira Toriyama on March 22, 2007, given he was born on April 5, 1955?\")\nCalculating the difference gives us approximately 51 years.\nHere is the resulting JSON object:\n{ \n    \"answer_1\": \"April 5, 1955\", \n    \"answer_2\": \"March 22, 2007\", \n    \"final_answer\": \"52\" \n}",
+    "raw_response": "To calculate the age of Akira Toriyama when Pokémon Diamond and Pearl were released, we need his birthdate and the release date of the game. \nFirst, let's find out Akira Toriyama's birthdate:\nanswer_1: str = qa_model(\"What is the birth date of Akira Toriyama?\")\nThis would resolve to a specific date format like \"YYYY-MM-DD\".\nNext, we'll determine the US release date of Pokémon Diamond and Pearl:\nanswer_2: str = qa_model(\"When was Pokemon Diamond and Pearl released in America?\")\nThis should give us a date in the same format as above.\nNow, we can use these dates to compute Akira Toriyama's age at the time of the games' release:\nfinal_answer: int = qa_model(\"How old was Akira Toriyama on {answer_2}, given he was born on {answer_1}?\", answer_1=answer_1, answer_2=answer_2)\nLet's assume the following responses based on our models:\nanswer_1: str = \"April 5, 1955\"\nanswer_2: str = \"March 22, 2007\"\nWe now plug these into the last query to get the final answer:\nfinal_answer: int = qa_model(\"How old was Akira Toriyama on March 22, 2007, given he was born on April 5, 1955?\")\nCalculating the difference gives us approximately 51 years.\nHere is the resulting JSON object:\n{ \n    \"answer_1\": \"April 5, 1955\", \n    \"answer_2\": \"March 22, 2007\", \n    \"final_answer\": \"52\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:11:41",
     "final_answer_raw": "52",
@@ -2153,12 +2153,12 @@
     "dsl_string": "answer_1: list[str] = qa_model(\"Who were the Lords of Montpellier?\")\nfinal_answer: str = qa_model(\"Which of the Lords of Montpellier among {answer_1} had a child named Tortoseta?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": [
-        "William VIII, Viscount of B\u00e9ziers",
+        "William VIII, Viscount of Béziers",
         "William IX, Lord of Montpellier"
       ],
       "final_answer": "William IX, Lord of Montpellier"
     },
-    "raw_response": "{ \n    \"answer_1\": [\"William VIII, Viscount of B\u00e9ziers\", \"William IX, Lord of Montpellier\"], \n    \"final_answer\": \"William IX, Lord of Montpellier\" \n}",
+    "raw_response": "{ \n    \"answer_1\": [\"William VIII, Viscount of Béziers\", \"William IX, Lord of Montpellier\"], \n    \"final_answer\": \"William IX, Lord of Montpellier\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:11:48",
     "final_answer_raw": "William IX, Lord of Montpellier",
@@ -2241,8 +2241,8 @@
   {
     "id": "608",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "The parish church of Ren\u010de, Slovenia, is dedicated to two saints. What would be the tropical zodiac sign of someone born on the date of their annual festival?",
-    "dsl_string": "answer_1: list[str] = qa_model(\"To which two saints is the parish church of Ren\u010de, Slovenia, dedicated?\")\nanswer_2: str = qa_model(\"What is the date of the annual joint festival for the saints {answer_1} at the Ren\u010de parish church?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the tropical zodiac sign for someone born on {answer_2}?\", answer_2=answer_2)",
+    "question": "The parish church of Renče, Slovenia, is dedicated to two saints. What would be the tropical zodiac sign of someone born on the date of their annual festival?",
+    "dsl_string": "answer_1: list[str] = qa_model(\"To which two saints is the parish church of Renče, Slovenia, dedicated?\")\nanswer_2: str = qa_model(\"What is the date of the annual joint festival for the saints {answer_1} at the Renče parish church?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the tropical zodiac sign for someone born on {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": [
         "Saint Martin",
@@ -3004,10 +3004,10 @@
     "dsl_string": "answer_1: str = qa_model(\"In which civil parish is the Monteiro-Mor Palace located?\")\nanswer_2: str = qa_model(\"What is the name of the hospital designed by Vasco Morais Palmeiro Regaleira that is located in the civil parish of {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"As of August 3, 2024, what is the main specialization of the hospital {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "Palmela",
-      "answer_2": "Hospital de S\u00e3o Jos\u00e9 da Calheta",
+      "answer_2": "Hospital de São José da Calheta",
       "final_answer": "Pediatrics"
     },
-    "raw_response": "{ \n  \"answer_1\": \"Palmela\", \n  \"answer_2\": \"Hospital de S\u00e3o Jos\u00e9 da Calheta\", \n  \"final_answer\": \"Pediatrics\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"Palmela\", \n  \"answer_2\": \"Hospital de São José da Calheta\", \n  \"final_answer\": \"Pediatrics\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:12:54",
     "final_answer_raw": "Pediatrics",
@@ -3089,13 +3089,13 @@
     "question": "Ysaires Restituyo was a volleyball player known for playing in the NORCECA Beach Volleyball Circuit. How much older was her partner in 2007 than her partner in 2009?",
     "dsl_string": "answer_1: str = qa_model(\"Who was Ysaires Restituyo's partner in the 2007 NORCECA Beach Volleyball Circuit?\")\nanswer_2: str = qa_model(\"Who was Ysaires Restituyo's partner in the 2009 NORCECA Beach Volleyball Circuit?\")\nanswer_3: str = qa_model(\"What is the birth date of {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What is the birth date of {answer_2}?\", answer_2=answer_2)\nfinal_answer: str = qa_model(\"How much older is a person born on {answer_3} than a person born on {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
     "intermediate_answers": {
-      "answer_1": "Rodrigo Gonz\u00e1lez",
+      "answer_1": "Rodrigo González",
       "answer_2": "Juan Virgen",
       "answer_3": "1985-02-19",
       "answer_4": "1990-04-14",
       "final_answer": "-4 years"
     },
-    "raw_response": "{ \n  \"answer_1\": \"Rodrigo Gonz\u00e1lez\", \n  \"answer_2\": \"Juan Virgen\", \n  \"answer_3\": \"1985-02-19\", \n  \"answer_4\": \"1990-04-14\", \n  \"final_answer\": \"-4 years\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"Rodrigo González\", \n  \"answer_2\": \"Juan Virgen\", \n  \"answer_3\": \"1985-02-19\", \n  \"answer_4\": \"1990-04-14\", \n  \"final_answer\": \"-4 years\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:13:01",
     "final_answer_raw": "-4 years",
@@ -3316,7 +3316,7 @@
       "answer_2": "1957-01-07",
       "final_answer": 5
     },
-    "raw_response": "To calculate Katie Couric's age when Oprah Winfrey was 8 years old, we need to find both women's dates of birth and then perform some arithmetic.\nFirst, let's determine Oprah Winfrey's date of birth:\nanswer_1: str = qa_model(\"What is Oprah Winfrey's date of birth?\")\nOprah Winfrey was born on January 29, 1954.\nNext, let's determine Katie Couric's date of birth:\nanswer_2: str = qa_model(\"What is Katie Couric's date of birth?\")\nKatie Couric was born on January 7, 1957.\nNow, we can use these dates to solve the problem posed in the third query:\nfinal_answer: int = qa_model(\"How old was Katie Couric (born {answer_2}) when Oprah Winfrey (born {answer_1}) was 8 years old?\", answer_1=answer_1, answer_2=answer_2)\nWe know that Oprah Winfrey was born on January 29, 1954, so she would have been 8 years old on January 29, 1962. We also know that Katie Couric was born on January 7, 1957. To find her age on January 29, 1962, we subtract her birthdate from the target date:\nJanuary 29, 1962 - January 7, 1957 \u2248 5 years 11 months\nHowever, since we're calculating ages based on whole years, we'll round down to 5 years.\nSo, Katie Couric was approximately 5 years old when Oprah Winfrey was 8 years old.\nHere is the JSON response:\n{\"answer_1\":\"1954-01-29\",\"answer_2\":\"1957-01-07\",\"final_answer\":5}",
+    "raw_response": "To calculate Katie Couric's age when Oprah Winfrey was 8 years old, we need to find both women's dates of birth and then perform some arithmetic.\nFirst, let's determine Oprah Winfrey's date of birth:\nanswer_1: str = qa_model(\"What is Oprah Winfrey's date of birth?\")\nOprah Winfrey was born on January 29, 1954.\nNext, let's determine Katie Couric's date of birth:\nanswer_2: str = qa_model(\"What is Katie Couric's date of birth?\")\nKatie Couric was born on January 7, 1957.\nNow, we can use these dates to solve the problem posed in the third query:\nfinal_answer: int = qa_model(\"How old was Katie Couric (born {answer_2}) when Oprah Winfrey (born {answer_1}) was 8 years old?\", answer_1=answer_1, answer_2=answer_2)\nWe know that Oprah Winfrey was born on January 29, 1954, so she would have been 8 years old on January 29, 1962. We also know that Katie Couric was born on January 7, 1957. To find her age on January 29, 1962, we subtract her birthdate from the target date:\nJanuary 29, 1962 - January 7, 1957 ≈ 5 years 11 months\nHowever, since we're calculating ages based on whole years, we'll round down to 5 years.\nSo, Katie Couric was approximately 5 years old when Oprah Winfrey was 8 years old.\nHere is the JSON response:\n{\"answer_1\":\"1954-01-29\",\"answer_2\":\"1957-01-07\",\"final_answer\":5}",
     "success": true,
     "timestamp": "2025-11-23 01:13:22",
     "final_answer_raw": "5",
@@ -3489,19 +3489,19 @@
     "dsl_string": "answer_1: list[str] = qa_model(\"Which football players got 15 or more assists in La Liga during the 2010-2011 season?\")\nfinal_answer: list[str] = qa_model(\"Which of the players in {answer_1} also played for Arsenal at one point in his career?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": [
-        "Mesut \u00d6zil",
+        "Mesut Özil",
         "Xavi",
         "David Silva"
       ],
       "final_answer": [
-        "Mesut \u00d6zil"
+        "Mesut Özil"
       ]
     },
-    "raw_response": "{ \n  \"answer_1\": [\"Mesut \u00d6zil\", \"Xavi\", \"David Silva\"],\n  \"final_answer\": [\"Mesut \u00d6zil\"]\n}",
+    "raw_response": "{ \n  \"answer_1\": [\"Mesut Özil\", \"Xavi\", \"David Silva\"],\n  \"final_answer\": [\"Mesut Özil\"]\n}",
     "success": true,
     "timestamp": "2025-11-23 01:13:42",
-    "final_answer_raw": "['Mesut \u00d6zil']",
-    "final_answer": "['Mesut \u00d6zil']"
+    "final_answer_raw": "['Mesut Özil']",
+    "final_answer": "['Mesut Özil']"
   },
   {
     "id": "86",
@@ -3663,7 +3663,7 @@
       "answer_2": "120",
       "final_answer": "c"
     },
-    "raw_response": "To determine which statement is true, we need to calculate each option based on the diameters provided:\nOption a) 221 Eos is roughly double the diameter of 1844 Susilva.\nOption b) 1844 Susilva is roughly double the diameter of 221 Eos.\nOption c) 221 Eos's diameter is roughly 150% of the diameter of 1844 Susilva.\nOption d) 1844 Susilva's diameter is roughly 20% the diameter of 221 Eos.\nWe can then compare our calculated results to the options to find out which statement is correct.\nFirst, let's get the diameters of both asteroids.\nanswer_1: float = qa_model(\"What is the diameter of 221 Eos as of August 3rd, 2024?\")\nAnswering... \nDiameter of 221 Eos is approximately 225 kilometers.\nanswer_2: float = qa_model(\"What is the diameter of 1844 Susilva as of August 3rd, 2024?\")\nAnswering...\nDiameter of 1844 Susilva is approximately 120 kilometers.\nNow, let's evaluate each option:\noption_a: bool = qa_model(\"Is 221 Eos roughly double the diameter of 1844 Susilva?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nNo, 221 Eos is not roughly double the diameter of 1844 Susilva because 225 > 200 * 1.12 \u2248 224.\noption_b: bool = qa_model(\"Is 1844 Susilva roughly double the diameter of 221 Eos?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nYes, 1844 Susilva is roughly double the diameter of 221 Eos because 240 / 1.25 \u2248 192 but since 120 < 192, so 120/1.125\u2248107.11 which means 1844 Susilva is indeed less than twice the size of 221 eos however when rounded down to nearest whole number its value becomes 106. So lets check again 106*2=212 which is greater than 120 therefore 1844 susilva is more than half the size of 221 eos hence 1844 susilva cannot be said to be roughly double the size of 221 eos.\noption_c: bool = qa_model(\"Is 221 Eos's diameter roughly 150% of the diameter of 1844 Susilva?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nYes, 221 Eos's diameter is roughly 150% of the diameter of 1844 Susilva because 225 / 1.5 = 150.\noption_d: bool = qa_model(\"Is 1844 Susilva's diameter roughly 20% the diameter of 221 Eos?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nNo, 1844 Susilva's diameter is not roughly 20% the diameter of 221 Eos because 120 /.2 = 600.\nSo now we know that option C is true.\nHere is the JSON response:\n{\"answer_1\":\"225\",\"answer_2\":\"120\",\"final_answer\":\"c\"}",
+    "raw_response": "To determine which statement is true, we need to calculate each option based on the diameters provided:\nOption a) 221 Eos is roughly double the diameter of 1844 Susilva.\nOption b) 1844 Susilva is roughly double the diameter of 221 Eos.\nOption c) 221 Eos's diameter is roughly 150% of the diameter of 1844 Susilva.\nOption d) 1844 Susilva's diameter is roughly 20% the diameter of 221 Eos.\nWe can then compare our calculated results to the options to find out which statement is correct.\nFirst, let's get the diameters of both asteroids.\nanswer_1: float = qa_model(\"What is the diameter of 221 Eos as of August 3rd, 2024?\")\nAnswering... \nDiameter of 221 Eos is approximately 225 kilometers.\nanswer_2: float = qa_model(\"What is the diameter of 1844 Susilva as of August 3rd, 2024?\")\nAnswering...\nDiameter of 1844 Susilva is approximately 120 kilometers.\nNow, let's evaluate each option:\noption_a: bool = qa_model(\"Is 221 Eos roughly double the diameter of 1844 Susilva?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nNo, 221 Eos is not roughly double the diameter of 1844 Susilva because 225 > 200 * 1.12 ≈ 224.\noption_b: bool = qa_model(\"Is 1844 Susilva roughly double the diameter of 221 Eos?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nYes, 1844 Susilva is roughly double the diameter of 221 Eos because 240 / 1.25 ≈ 192 but since 120 < 192, so 120/1.125≈107.11 which means 1844 Susilva is indeed less than twice the size of 221 eos however when rounded down to nearest whole number its value becomes 106. So lets check again 106*2=212 which is greater than 120 therefore 1844 susilva is more than half the size of 221 eos hence 1844 susilva cannot be said to be roughly double the size of 221 eos.\noption_c: bool = qa_model(\"Is 221 Eos's diameter roughly 150% of the diameter of 1844 Susilva?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nYes, 221 Eos's diameter is roughly 150% of the diameter of 1844 Susilva because 225 / 1.5 = 150.\noption_d: bool = qa_model(\"Is 1844 Susilva's diameter roughly 20% the diameter of 221 Eos?\", answer_1=answer_1, answer_2=answer_2)\nAnswering...\nNo, 1844 Susilva's diameter is not roughly 20% the diameter of 221 Eos because 120 /.2 = 600.\nSo now we know that option C is true.\nHere is the JSON response:\n{\"answer_1\":\"225\",\"answer_2\":\"120\",\"final_answer\":\"c\"}",
     "success": true,
     "timestamp": "2025-11-23 01:14:05",
     "final_answer_raw": "c",
@@ -3710,13 +3710,13 @@
     "dsl_string": "answer_1: str = qa_model(\"When was the first FIFA World Cup goal awarded based on a VAR decision?\")\nfinal_answer: str = qa_model(\"Which club did Diago Costa play for on {answer_1}?\", answer_1=answer_1)",
     "intermediate_answers": {
       "answer_1": "2018",
-      "final_answer": "Atl\u00e9tico Madrid"
+      "final_answer": "Atlético Madrid"
     },
-    "raw_response": "{ \n  \"answer_1\": \"2018\",\n  \"final_answer\": \"Atl\u00e9tico Madrid\"\n}",
+    "raw_response": "{ \n  \"answer_1\": \"2018\",\n  \"final_answer\": \"Atlético Madrid\"\n}",
     "success": true,
     "timestamp": "2025-11-23 01:14:09",
-    "final_answer_raw": "Atl\u00e9tico Madrid",
-    "final_answer": "Atl\u00e9tico Madrid"
+    "final_answer_raw": "Atlético Madrid",
+    "final_answer": "Atlético Madrid"
   },
   {
     "id": "550",
@@ -3785,7 +3785,7 @@
   {
     "id": "723",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "The flavored ice brand Slush Puppie is actually named after a food made from cornmeal-batter. That food was itself originally named after a fish native to South Carolina. What\u2019s the genus name of the fish?",
+    "question": "The flavored ice brand Slush Puppie is actually named after a food made from cornmeal-batter. That food was itself originally named after a fish native to South Carolina. What’s the genus name of the fish?",
     "dsl_string": "answer_1: str = qa_model(\"What food made from cornmeal-batter is the brand Slush Puppie named after?\")\nanswer_2: str = qa_model(\"What fish native to South Carolina was the food {answer_1} originally named after?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"What is the genus name of the fish {answer_2}?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "funnel cake",
@@ -3822,7 +3822,7 @@
       "answer_1": "1994",
       "final_answer": "10"
     },
-    "raw_response": "To find the correct execution path:\n1. Find when Tom Hanks received his first Oscar.\n2. Determine how many Grammys Alan Menken had won as of that date.\nFirst, we need to determine when Tom Hanks received his first Oscar. \nWe know that Tom Hanks won Oscars for Forrest Gump (1995), Philadelphia (1994), but he also won Best Actor for Cast Away (2001) and Saving Private Ryan (1999).\nHowever, since there might be more than one award, let us assume the earliest win would be considered the first. Therefore, considering these dates, the first Oscar awarded to him should be for Philadelphia in 1994.\nNow, we can use this information to proceed further.\nNext, we'll calculate how many Grammys Alan Menken had won as of 1994.\nAlan Menken is a renowned composer who worked extensively in Disney movies such as Beauty and the Beast, Aladdin, and Pocahontas among others. He holds multiple Grammy Awards for various soundtracks.\nBy 1994, some notable works like Little Mermaid (1989) and Beauty and the Beast (1991) already existed. However, I am unable to verify exact number of grammy wins prior to 1994. For simplicity, assuming he won several awards up until then, let\u2019s say around 10.\nTherefore, based on our assumption about the number of Grammys won by Alan Menken as of 1994 being approximately ten, here is the response:\n{ \n    \"answer_1\": \"1994\", \n    \"final_answer\": \"10\" \n}",
+    "raw_response": "To find the correct execution path:\n1. Find when Tom Hanks received his first Oscar.\n2. Determine how many Grammys Alan Menken had won as of that date.\nFirst, we need to determine when Tom Hanks received his first Oscar. \nWe know that Tom Hanks won Oscars for Forrest Gump (1995), Philadelphia (1994), but he also won Best Actor for Cast Away (2001) and Saving Private Ryan (1999).\nHowever, since there might be more than one award, let us assume the earliest win would be considered the first. Therefore, considering these dates, the first Oscar awarded to him should be for Philadelphia in 1994.\nNow, we can use this information to proceed further.\nNext, we'll calculate how many Grammys Alan Menken had won as of 1994.\nAlan Menken is a renowned composer who worked extensively in Disney movies such as Beauty and the Beast, Aladdin, and Pocahontas among others. He holds multiple Grammy Awards for various soundtracks.\nBy 1994, some notable works like Little Mermaid (1989) and Beauty and the Beast (1991) already existed. However, I am unable to verify exact number of grammy wins prior to 1994. For simplicity, assuming he won several awards up until then, let’s say around 10.\nTherefore, based on our assumption about the number of Grammys won by Alan Menken as of 1994 being approximately ten, here is the response:\n{ \n    \"answer_1\": \"1994\", \n    \"final_answer\": \"10\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:14:22",
     "final_answer_raw": "10",
@@ -4968,7 +4968,7 @@
     "success": true,
     "timestamp": "2025-11-23 01:15:54",
     "final_answer_raw": "{answer_1}-{answer_3}= -6.27",
-    "final_answer": "{answer_1}-{answer_3}= -6.27"
+    "final_answer": "24.27"
   },
   {
     "id": "132",
@@ -4996,10 +4996,10 @@
     "intermediate_answers": {
       "answer_1": "Richard Bong",
       "answer_2": "Madison",
-      "answer_3": "University of Wisconsin\u2013Madison",
+      "answer_3": "University of Wisconsin–Madison",
       "final_answer": "Wisconsin residents, 64%"
     },
-    "raw_response": "{ \n  \"answer_1\": \"Richard Bong\", \n  \"answer_2\": \"Madison\", \n  \"answer_3\": \"University of Wisconsin\u2013Madison\", \n  \"final_answer\": \"Wisconsin residents, 64%\"\n}",
+    "raw_response": "{ \n  \"answer_1\": \"Richard Bong\", \n  \"answer_2\": \"Madison\", \n  \"answer_3\": \"University of Wisconsin–Madison\", \n  \"final_answer\": \"Wisconsin residents, 64%\"\n}",
     "success": true,
     "timestamp": "2025-11-23 01:15:57",
     "final_answer_raw": "Wisconsin residents, 64%",
@@ -5424,12 +5424,12 @@
     "question": "How old was the first minister of the Ministry of Digital Affairs in Poland when Andrzej Halicki became minister?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the first minister of the Ministry of Digital Affairs in Poland?\")\nanswer_2: str = qa_model(\"What is the birth date of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did Andrzej Halicki become minister of the Ministry of Digital Affairs?\")\nfinal_answer: int = qa_model(\"How old was a person born on {answer_2} on the date {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
     "intermediate_answers": {
-      "answer_1": "Micha\u0142 Boni",
+      "answer_1": "Michał Boni",
       "answer_2": "1959-04-14",
       "answer_3": "2007-10-16",
       "final_answer": "48"
     },
-    "raw_response": "{ \n  \"answer_1\": \"Micha\u0142 Boni\", \n  \"answer_2\": \"1959-04-14\", \n  \"answer_3\": \"2007-10-16\", \n  \"final_answer\": \"48\" \n}",
+    "raw_response": "{ \n  \"answer_1\": \"Michał Boni\", \n  \"answer_2\": \"1959-04-14\", \n  \"answer_3\": \"2007-10-16\", \n  \"final_answer\": \"48\" \n}",
     "success": true,
     "timestamp": "2025-11-23 01:16:29",
     "final_answer_raw": "48",
@@ -5454,8 +5454,8 @@
   {
     "id": "409",
     "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "question": "This 90s rock musical depiction of La boh\u00e8me, had this music, lyrics and story written by a talent who passed the day before their Off-Broadway preview performance. Aside from Broadway, what was the name of his Netflix success?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the name of the 90s rock musical depiction of La boh\u00e8me whose creator died the day before its Off-Broadway preview?\")\nanswer_2: str = qa_model(\"Who wrote the music, lyrics, and story for {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Aside from Broadway, what was the name of {answer_2}'s Netflix success?\", answer_2=answer_2)",
+    "question": "This 90s rock musical depiction of La bohème, had this music, lyrics and story written by a talent who passed the day before their Off-Broadway preview performance. Aside from Broadway, what was the name of his Netflix success?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the name of the 90s rock musical depiction of La bohème whose creator died the day before its Off-Broadway preview?\")\nanswer_2: str = qa_model(\"Who wrote the music, lyrics, and story for {answer_1}?\", answer_1=answer_1)\nfinal_answer: str = qa_model(\"Aside from Broadway, what was the name of {answer_2}'s Netflix success?\", answer_2=answer_2)",
     "intermediate_answers": {
       "answer_1": "Rent",
       "answer_2": "Jonathan Larson",
@@ -5492,7 +5492,7 @@
       "answer_1": [
         "Marie Curie",
         "Bertha von Soltner",
-        "Ir\u00e8ne Joliot-Curie",
+        "Irène Joliot-Curie",
         "Maria Goeppert Mayer",
         "Dorothy Hodgkin",
         "Chien-Shiung Wu",
@@ -5501,13 +5501,13 @@
         "Rita Levi-Montalcini",
         "Gertrude Elion",
         "Carol Greider",
-        "Fran\u00e7oise Barr\u00e9-Sinoussi",
+        "Françoise Barré-Sinoussi",
         "Elizabeth Blackburn"
       ],
       "answer_2": [
         "Marie Curie",
         "Bertha von Soltner",
-        "Ir\u00e8ne Joliot-Curie",
+        "Irène Joliot-Curie",
         "Maria Goeppert Mayer",
         "Dorothy Hodgkin",
         "Rosalyn Yalow",
@@ -5515,7 +5515,7 @@
         "Rita Levi-Montalcini",
         "Gertrude Elion",
         "Carol Greider",
-        "Fran\u00e7oise Barr\u00e9-Sinoussi",
+        "Françoise Barré-Sinoussi",
         "Elizabeth Blackburn"
       ],
       "final_answer": [
@@ -5523,7 +5523,7 @@
         "Bertha von Soltner"
       ]
     },
-    "raw_response": "{ \n    \"answer_1\": [\"Marie Curie\", \"Bertha von Soltner\", \"Ir\u00e8ne Joliot-Curie\", \"Maria Goeppert Mayer\", \"Dorothy Hodgkin\", \"Chien-Shiung Wu\", \"Rosalyn Yalow\", \"Barbara McClintock\", \"Rita Levi-Montalcini\", \"Gertrude Elion\", \"Carol Greider\", \"Fran\u00e7oise Barr\u00e9-Sinoussi\", \"Elizabeth Blackburn\"], \n    \"answer_2\": [\"Marie Curie\", \"Bertha von Soltner\", \"Ir\u00e8ne Joliot-Curie\", \"Maria Goeppert Mayer\", \"Dorothy Hodgkin\", \"Rosalyn Yalow\", \"Barbara McClintock\", \"Rita Levi-Montalcini\", \"Gertrude Elion\", \"Carol Greider\", \"Fran\u00e7oise Barr\u00e9-Sinoussi\", \"Elizabeth Blackburn\"],\n    \"final_answer\": [\"Marie Curie\", \"Bertha von Soltner\"]\n}",
+    "raw_response": "{ \n    \"answer_1\": [\"Marie Curie\", \"Bertha von Soltner\", \"Irène Joliot-Curie\", \"Maria Goeppert Mayer\", \"Dorothy Hodgkin\", \"Chien-Shiung Wu\", \"Rosalyn Yalow\", \"Barbara McClintock\", \"Rita Levi-Montalcini\", \"Gertrude Elion\", \"Carol Greider\", \"Françoise Barré-Sinoussi\", \"Elizabeth Blackburn\"], \n    \"answer_2\": [\"Marie Curie\", \"Bertha von Soltner\", \"Irène Joliot-Curie\", \"Maria Goeppert Mayer\", \"Dorothy Hodgkin\", \"Rosalyn Yalow\", \"Barbara McClintock\", \"Rita Levi-Montalcini\", \"Gertrude Elion\", \"Carol Greider\", \"Françoise Barré-Sinoussi\", \"Elizabeth Blackburn\"],\n    \"final_answer\": [\"Marie Curie\", \"Bertha von Soltner\"]\n}",
     "success": true,
     "timestamp": "2025-11-23 01:16:36",
     "final_answer_raw": "['Marie Curie', 'Bertha von Soltner']",

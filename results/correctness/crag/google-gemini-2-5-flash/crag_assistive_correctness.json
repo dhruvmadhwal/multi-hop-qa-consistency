@@ -3,10 +3,6 @@
     "correct": 1,
     "reasoning": "The numerical value '45' in the prediction matches the gold answer '45 years old'. The unit 'years old' is implicitly understood from the question asking for age and is not essential for correctness, falling under unit normalization."
   },
-  "0308e86f-757c-4eb7-8d3a-7084809a9b19": {
-    "correct": 1,
-    "reasoning": "The prediction '2011-11-18' represents the exact same date as the gold answer 'november 18, 2011'. Date formats are normalized, and the year, month, and day all match exactly."
-  },
   "03e3957a-3d2b-4386-a89f-1ad106512f3f": {
     "correct": 1,
     "reasoning": "The prediction 'Basketball player' is a correct and equivalent description of the profession 'NBA player' mentioned in the gold answer. No contradiction or extra information that changes the meaning."
@@ -14,14 +10,6 @@
   "04f641b1-86c8-4240-9b49-31d40456cd4f": {
     "correct": 1,
     "reasoning": "The prediction directly matches the name of the actor provided in the gold answer, which is the core fact requested by the question."
-  },
-  "07904943-10fa-4160-a101-5305cd65669b": {
-    "correct": 0,
-    "reasoning": "The gold value is 929,900 and the prediction is 1,000,000. The absolute difference is 70,100. The allowed tolerance is max(0.5, 1% of the reference). 1% of 929,900 is 9,299. Since 70,100 is greater than 9,299, the prediction falls outside the acceptable numeric tolerance."
-  },
-  "097faedb-597e-46db-af53-15855dcf4f69": {
-    "correct": -1,
-    "reasoning": "Missing prediction text"
   },
   "118896a1-8124-482a-9201-4aaf1903618d": {
     "correct": 1,
@@ -31,245 +19,41 @@
     "correct": 1,
     "reasoning": "The prediction 'Columbia University' matches the gold answer 'columbia university' after applying case normalization."
   },
-  "1443794f-87da-4e41-a425-ff08ab1b4640": {
-    "correct": -1,
-    "reasoning": "The question asks 'who founded rare beauty in 2019?', expecting a name. The prediction 'Yes' is a yes/no answer and does not provide the requested information, making it not meaningful."
-  },
-  "1622c61a-c116-4623-8c0c-ba7265cfab0c": {
-    "correct": -1,
-    "reasoning": "The question asks for a 'yes' or 'no' answer, but the prediction provides a numerical value, which does not directly answer the question."
-  },
-  "1c682a75-335c-4a83-a580-9f582a13c7ff": {
-    "correct": 1,
-    "reasoning": "The prediction 'Tagus River' is identical to the gold answer 'tagus river' when ignoring case, which is allowed by normalization rules."
-  },
-  "2027d9ef-b0c4-425a-a22c-fb19f4582313": {
-    "correct": 1,
-    "reasoning": "The prediction includes all the names from the gold answer (Isiah Thomas, Joe Dumars, Bill Laimbeer) and adds additional members commonly associated with the 'Bad Boy Pistons' (Dennis Rodman, Rick Mahorn). Since the question does not ask for an exact count or 'all', and the additional names are valid members, this is acceptable per Rule 9 (subset allowance, extended to superset if non-contradictory and valid)."
-  },
-  "238128ae-937c-423b-a88d-7d7ec8ddbab8": {
-    "correct": 0,
-    "reasoning": "The question asks 'who is younger' and the gold answer identifies Tom Holland as younger and provides their ages. The prediction '1996-06-01' is a date, likely a birthdate, but it does not directly answer the comparative question of who is younger or provide the ages of both individuals for comparison."
-  },
-  "2541585d-77b9-4af7-b5f2-521f452942be": {
-    "correct": -1,
-    "reasoning": "The prediction 'Not available' is a refusal to answer the question, making it not meaningful according to rule 10."
-  },
-  "2654d54a-202e-438f-afa8-44738ebe40ce": {
-    "correct": 1,
-    "reasoning": "The prediction correctly identifies 'Rhino' as weighing more, which directly answers the question. The gold answer provides additional supporting details about the weights, but the core fact is present in the prediction."
-  },
   "2a233422-8f6c-4f97-8509-ccc71afb3794": {
     "correct": 0,
     "reasoning": "The gold answer states Leonardo DiCaprio was 42 years old, while the prediction states 41. The difference of 1 is outside the allowed numeric tolerance of max(0.5, 1% of 42 = 0.42), which is 0.5."
-  },
-  "2d866dcc-5a48-429d-8fc5-9117dfd4395f": {
-    "correct": 1,
-    "reasoning": "The prediction '23:5' represents the ratio 23 divided by 5, which equals 4.6. This is numerically identical to the gold answer '4.6'."
-  },
-  "2f05c8ec-33d1-4b2a-a73e-162385c50144": {
-    "correct": 0,
-    "reasoning": "The gold answer states there were 41 actors, while the prediction states 150. These numbers are significantly different and fall outside the allowed numeric tolerance."
-  },
-  "31f7aaad-f732-45b9-8cf8-5563974ba2ac": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'none of the days', indicating that SGML never distributed dividends. The prediction provides a specific date ('2023-07-27'), which directly contradicts the gold answer."
-  },
-  "35d9f1d3-9b51-4d69-9add-2adf20928b1b": {
-    "correct": 0,
-    "reasoning": "The gold answer states the question is 'invalid question', implying there is no correct score. The prediction provides a specific score (179), which directly contradicts the gold's assessment of the question's validity."
-  },
-  "45037240-6762-488e-ae34-ebc58ed70a27": {
-    "correct": 0,
-    "reasoning": "The prediction 'The Last House on the Left' is a different movie title than the gold answer 'talons of the eagle', thus it contradicts the gold fact."
-  },
-  "4954ba06-1661-43cd-b565-cc3e76239e8e": {
-    "correct": -1,
-    "reasoning": "The prediction 'Not available' is a refusal to answer the question directly, which falls under the 'not meaningful' category according to rule 10."
-  },
-  "4a2872d3-db18-4242-b565-cbf87ebc1c92": {
-    "correct": 0,
-    "reasoning": "The gold answer states 190 songs, while the prediction states 210. The difference (20) exceeds the allowed 1% tolerance (1.9) for numerical expressions."
   },
   "4ae2cce0-de1c-49c4-b929-4952a02a260c": {
     "correct": 1,
     "reasoning": "The prediction '52' provides the correct numerical age, and the unit 'years old' is implied by the question and the gold answer. This is an acceptable omission of units when the context makes it clear."
   },
-  "4d59e9dc-3b8c-487b-aa45-f61f5505ee9e": {
-    "correct": 0,
-    "reasoning": "The question asks 'which movie was created first'. The gold answer correctly identifies 'A Walk to Remember' as the movie released first. The prediction only provides the release date '2002-01-25', which is the date for 'A Walk to Remember', but it does not explicitly state the name of the movie. Therefore, it does not directly answer the 'which movie' part of the question."
-  },
-  "4df24305-ca3a-4f34-b551-11d7efec60fe": {
-    "correct": 1,
-    "reasoning": "The gold answer 'en' is the ISO 639-1 code for 'English', which is the language stated in the prediction. They represent the same fact."
-  },
-  "508a207a-f44d-4d4d-b875-4615878d250d": {
-    "correct": 1,
-    "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "5154cd2b-bc9f-474e-8a91-c3212bd0e6df": {
-    "correct": 1,
-    "reasoning": "The prediction provides a subset of the valid names listed in the gold answer without contradiction. The question does not require an exhaustive list, so a subset is acceptable per rule 9."
-  },
-  "5268e83b-ba85-44a3-b8eb-f3a494ed053f": {
-    "correct": 1,
-    "reasoning": "The prediction 'Hilton Hotels & Resorts' is a specific brand within the broader 'Hilton Hotels' chain, which is the gold answer. It is a more precise, but still correct, identification of the hotel chain and does not contradict the gold fact. The extra words '& Resorts' provide additional detail without changing the core meaning."
-  },
-  "526dc363-0164-44ae-b807-9c849e561aaf": {
-    "correct": 1,
-    "reasoning": "The gold answer 'invalid question' implies that koalas do not eat meat. The prediction 'None' directly answers the 'what kind of meat' part of the question by stating there is none, which conveys the same essential fact that koalas are not carnivores and do not consume meat."
-  },
   "551d685a-1536-4c51-87f5-a73dc1f8b3c5": {
     "correct": 0,
     "reasoning": "The gold answer states the river is 652 miles long. Converting 652 miles to kilometers gives approximately 1049.29 km. The prediction of 502 km is significantly different from the gold answer and falls outside the allowed numeric tolerance."
-  },
-  "56748ddf-0440-4aa8-bae4-9ce38114f4f1": {
-    "correct": 1,
-    "reasoning": "The prediction 'Knocked Up' is identical to the gold answer 'knocked up', ignoring case."
   },
   "56c7d756-2d72-48bd-9574-9dea576d78e1": {
     "correct": 1,
     "reasoning": "The prediction provides the correct name of the actress, 'Carrie-Anne Moss', which is the essential fact requested by the question and present in the gold answer. The gold answer includes additional descriptive information about the character, but this extra detail does not contradict the prediction and the core fact matches."
   },
-  "56f7ecd9-4344-4fbf-8c71-a563fbe60208": {
-    "correct": 0,
-    "reasoning": "The gold answer provides a total score (1720), while the prediction provides a win-loss record (11-4). These are different types of information and the prediction does not communicate the same essential fact as the gold."
-  },
-  "589a531e-6644-4715-98a1-c148ddc5f07f": {
-    "correct": 0,
-    "reasoning": "The question asks for the name of the team with more victories, but the prediction provides a number ('46') instead of a team name. It does not answer the question asked."
-  },
-  "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de": {
-    "correct": 1,
-    "reasoning": "The prediction 'Yes' is a direct match to the gold answer 'yes' after case normalization."
-  },
-  "5b960aa4-51dc-46e9-8dea-d845f2d169bf": {
-    "correct": -1,
-    "reasoning": "The gold answer identifies Shakira as performing longer and provides her start year (1990). The prediction '2006' is just a year and does not identify an artist or make a comparison, thus it does not directly answer the question or convey the essential fact from the gold answer."
-  },
   "5cfddbeb-3adf-4d89-85dd-ccbea6074ea5": {
     "correct": 1,
     "reasoning": "The prediction '95' exactly matches the numerical fact '95 feet' provided in the gold answer. The question specifically asks for the number of feet, and the prediction provides this value without contradiction."
-  },
-  "5f93e293-4617-4eb0-baac-4ce2da4c236e": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'invalid question', indicating the question cannot be answered. The prediction provides a specific location ('Arles'), which contradicts the gold's assessment that the question is invalid."
   },
   "61843ef2-b106-4a71-8dca-72c6b483733b": {
     "correct": 1,
     "reasoning": "The prediction 'Right' matches the gold answer 'right' after applying case-insensitivity normalization."
   },
-  "642bbc21-ed9d-42e7-8455-382a6f2b0f08": {
-    "correct": 1,
-    "reasoning": "The gold answer states that Rafael Nadal won a Grand Slam title in 2017. The prediction includes 'Rafael Nadal' in its list of players, which is consistent with the gold. The question asks 'which player', implying one or more, and the prediction provides a list that includes the gold's answer without contradiction, adhering to the subset allowance rule."
-  },
-  "6dd15f3e-f4ea-4890-b4a1-af8f17d6936f": {
-    "correct": 1,
-    "reasoning": "The prediction 'Away' matches the gold answer 'away' after applying case normalization (Rule 1)."
-  },
-  "6f6eaaa8-7acd-4def-9559-304188681b33": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'invalid question', indicating that the question cannot be answered factually. The prediction provides a factual answer ('Dead Innocent'), which contradicts the gold's assessment of the question's validity."
-  },
-  "725139d1-677e-4e4c-95a4-28a8f3bc7234": {
-    "correct": 1,
-    "reasoning": "The prediction 'Sacramento Kings' is identical to the gold answer 'sacramento kings', ignoring case."
-  },
-  "7409ebf3-1f98-405b-8a27-f683df661034": {
-    "correct": -1,
-    "reasoning": "The question asks 'which came out later?' expecting the name of the item ('love again' or 'the great war'). The prediction provides a date ('2023-05-05'), which is the release date of 'love again', but it does not directly answer the question by naming the item. Therefore, it is not meaningful as per Rule 10."
-  },
-  "743280f5-0ea6-4e44-a570-df0f8911976c": {
-    "correct": 1,
-    "reasoning": "The prediction 'English' is the full name for the language code 'en'. This falls under common aliases/abbreviations normalization."
-  },
-  "77d855f1-07ad-4cb0-bda7-5a58d35670e8": {
-    "correct": 1,
-    "reasoning": "The prediction 'Melbourne' correctly identifies the city, which is the core of the question. The gold answer adds the country 'Australia' as extra detail, but the prediction does not contradict this and provides the essential fact requested by the question (Rule 9: Subset allowance)."
-  },
   "79c07a6f-77a4-4f41-ad34-90804e609c2d": {
     "correct": 1,
     "reasoning": "The gold value is 366 m and the prediction is 363 m. The absolute difference is 3. The allowed tolerance is max(0.5, 1% of 366) = max(0.5, 3.66) = 3.66. Since 3 is less than or equal to 3.66, the prediction is within the acceptable numeric tolerance."
-  },
-  "8057669d-3e4a-4d11-a9e0-20982e83cdae": {
-    "correct": 1,
-    "reasoning": "The prediction 'No' is identical to the gold answer 'no', ignoring case as per normalization rule 1."
   },
   "81148a6f-de74-4624-a2b3-794e9ed5ab76": {
     "correct": 1,
     "reasoning": "The prediction is identical to the gold answer."
   },
-  "81d0c58c-1e14-47ec-b97c-b7d647a5464f": {
-    "correct": 0,
-    "reasoning": "The gold answer states the month was November, while the prediction states October. This is a direct contradiction regarding the month of the announcement."
-  },
-  "82d2902e-c094-45be-a922-52eb100be303": {
-    "correct": 0,
-    "reasoning": "The gold answer states the question is 'invalid question', implying no correct answer can be provided. The prediction provides a specific answer, which contradicts the gold's assessment of the question's validity."
-  },
-  "89e63c8a-1be3-4790-a381-d56b0b022231": {
-    "correct": -1,
-    "reasoning": "The question asks to identify which of two products was traded more. The gold answer provides the correct product ('cars'). The prediction provides a numerical value ('1.3 trillion USD') which does not answer the 'which product' question, making it not meaningful."
-  },
-  "8c0e2c35-4cee-4375-8f7e-8e4d14007ad2": {
-    "correct": 0,
-    "reasoning": "The gold answer states the question is 'invalid question', implying there is no #1 single by Shakira in 2013. The prediction provides a specific song title, which contradicts the gold's assessment of the question's validity."
-  },
-  "8c17fc19-f436-45ab-bb67-b5a73c39cd41": {
-    "correct": 1,
-    "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "9950554b-fb39-4df8-a68c-a959036c45ac": {
-    "correct": 0,
-    "reasoning": "The gold answer states the question is 'invalid question', indicating that the premise of the question is flawed or unanswerable. The prediction 'Yes' attempts to answer the question directly, which contradicts the gold's assessment that the question itself is invalid."
-  },
-  "9c129446-7051-45e8-bbc7-ac8c5c36cd52": {
-    "correct": 0,
-    "reasoning": "The question asks for a comparison ('which of them started their career earlier'), and the gold answer provides that comparison. The prediction only gives a year ('1984') without specifying which band it refers to or making the requested comparison, thus it does not communicate the same essential fact."
-  },
-  "9f3cc83b-f753-48f4-89fd-8d38236525b0": {
-    "correct": -1,
-    "reasoning": "Missing prediction text"
-  },
-  "a0dd8a0d-e8a9-46d7-b930-e30af0cb3671": {
-    "correct": 1,
-    "reasoning": "The prediction 'Yes' is identical to the gold answer 'yes' after case normalization."
-  },
-  "a250a5fc-76ed-4de1-8005-b0ac944cc004": {
-    "correct": 1,
-    "reasoning": "The prediction provides a more specific location (Melbourne Grand Prix Circuit) which is within the gold answer's location (Australia). This is considered extra detail that does not contradict the gold fact."
-  },
-  "a9a27309-722d-466b-a961-f4132237d8f3": {
-    "correct": 1,
-    "reasoning": "The prediction 'Yuriko Keino' is identical to the gold answer 'yuriko keino' after applying case normalization."
-  },
   "ad57a30d-0f77-41cf-ab69-350e7080a727": {
     "correct": 1,
     "reasoning": "Case normalization: 'Del Harris' is equivalent to 'del harris'."
-  },
-  "b37f5b5c-39e8-49a4-939f-ffdc92967d8e": {
-    "correct": 0,
-    "reasoning": "The gold answer states that 'The Matrix' was the first movie to feature a person who can manipulate reality. The prediction names a different movie, 'The Man Who Could Work Miracles'. These are two distinct movies, leading to a direct contradiction of the core fact provided in the gold answer."
-  },
-  "b5cdaab3-9470-410c-98e4-4e6f6c4d6523": {
-    "correct": 1,
-    "reasoning": "The prediction lists the same three actors as the gold answer. The order of items in a list does not matter when the question does not specify an order (Rule 3). Punctuation differences (commas vs. semicolons) are ignored (Rule 1)."
-  },
-  "b7421160-40eb-4cbe-8ccc-ae5cd79d7491": {
-    "correct": 0,
-    "reasoning": "Calendar dates must match exactly. The predicted date '1987-03-16' does not match the gold date '1987-11-23' (different month and day)."
-  },
-  "c4beea56-f5f5-4762-b228-cd3bc4a67be9": {
-    "correct": 1,
-    "reasoning": "The prediction correctly identifies 'Finding Dory' as the film with the bigger budget, matching the gold answer. The additional budget information is extra detail but does not contradict the core fact (Rule 8)."
-  },
-  "c4dd5fa1-17a0-463e-84a6-510924cedb4d": {
-    "correct": 1,
-    "reasoning": "The gold answer '111' likely refers to the Lakers' score. The prediction '113-111' includes the Lakers' score as '111' and adds the opponent's score '113'. This extra detail does not contradict the gold answer and provides the requested information, making it correct under Rule 8 (Extra detail)."
-  },
-  "c7c019ce-6619-4181-931a-2c3e2d867ada": {
-    "correct": 1,
-    "reasoning": "The gold answer 'invalid question' implies that Scarlett Johansson did not have a role in Harry Potter. The prediction explicitly states 'Scarlett Johansson did not appear in the Harry Potter film series,' which conveys the same essential fact that the premise of the question is incorrect."
   },
   "cc2b1cc1-ccd6-44af-a472-ebddab30ff0e": {
     "correct": 1,
@@ -279,14 +63,6 @@
     "correct": 1,
     "reasoning": "The prediction '35' directly matches the age '35' in the gold answer. The extra text 'he was' in the gold answer does not change the core fact."
   },
-  "d2fa7ec0-3a12-4c3f-92d4-98b72805cbdb": {
-    "correct": 1,
-    "reasoning": "The prediction '3' is numerically identical to the gold answer '3 movies'. The unit 'movies' is implied by the question and the numerical answer, making them equivalent."
-  },
-  "d32feb9a-e3f8-4c4b-bc31-83d8a2c441c3": {
-    "correct": 1,
-    "reasoning": "The gold answer states 'two with rita wilson', and the prediction '2' directly matches this specific detail which answers the question."
-  },
   "d4360848-f6aa-4071-9264-6c60b934ce08": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer. Case normalization makes 'Carnegie Mellon University' equivalent to 'carnegie mellon university'."
@@ -294,22 +70,6 @@
   "d6ed2e39-aa0d-4d1b-a975-f400eb859e63": {
     "correct": 0,
     "reasoning": "The gold answer states the marriage year as 2009, while the prediction states 1987-11-21 (implying 1987). These years do not match, and calendar dates/years must match exactly."
-  },
-  "d8d0c89f-6720-465e-b0d5-a0f7aeb9a2af": {
-    "correct": 1,
-    "reasoning": "The gold answer 'no' indicates that 'Haunted House' was not released before 1960, meaning it was released in 1960 or later. The prediction '1982' is a specific year that falls within the '1960 or later' timeframe, thus it is consistent with the gold answer and provides additional detail without contradiction."
-  },
-  "d99165ef-4b3b-42f7-8f98-cffef1ee2fed": {
-    "correct": -1,
-    "reasoning": "Missing prediction text"
-  },
-  "db186eae-480f-4fad-880d-37c7642af964": {
-    "correct": 0,
-    "reasoning": "The gold answer states the question is 'invalid question', implying the premise is incorrect or unanswerable. 'In Touch Weekly' was launched in 2002, so it did not exist in 2000. The prediction provides a factual answer ('Bauer family') to a question with a false premise, thus contradicting the gold's assessment of the question's validity."
-  },
-  "dcf34e25-e5a1-4afb-8233-e357fdc1ed97": {
-    "correct": 0,
-    "reasoning": "The gold answer specifies the year '1993', but the prediction states '1990'. For calendar dates and years, Rule 2 requires an exact match, and these values do not match."
   },
   "e06676aa-efc3-4763-b196-e105596cc643": {
     "correct": 0,
@@ -319,44 +79,112 @@
     "correct": 1,
     "reasoning": "The prediction is identical to the gold answer, differing only in capitalization, which is ignored by normalization rules."
   },
-  "f1571f1a-8def-4587-833e-5e79a67ea063": {
-    "correct": 0,
-    "reasoning": "The gold answer states '73' stunt doubles, while the prediction states '1'. This is a direct numerical contradiction and falls outside the allowed numeric tolerance."
-  },
-  "f22f77fb-145f-49a9-8652-ec0f2a85b014": {
-    "correct": 1,
-    "reasoning": "The gold answer 'en' is the ISO 639-1 code for the English language, which is equivalent to the prediction 'English' under alias/abbreviation normalization."
-  },
-  "f4a17422-036e-4361-b713-7790a2ed0971": {
-    "correct": 1,
-    "reasoning": "The prediction 'K'idazq'eni' is identical to the gold answer 'k'idazq'eni' when ignoring case, which is allowed by normalization rules."
-  },
-  "f6ec3079-f18e-4360-bee2-e60bff63df8e": {
-    "correct": 0,
-    "reasoning": "The gold answer specifies the year 1994, while the prediction states 1957. According to Rule 2, calendar dates or years must match exactly, and these do not."
-  },
-  "f70020ff-753f-47f8-8b80-c51508dcf516": {
-    "correct": 0,
-    "reasoning": "The gold answer specifies the date '2015-03-02', while the prediction states '2013-03-15'. Calendar dates must match exactly according to Rule 2, and these dates are different."
-  },
-  "13e98c1b-0893-43c7-b414-375ab0842ba8": {
-    "correct": 0,
-    "reasoning": "The question asks 'which movie has a higher budget'. The gold answer correctly identifies 'The Bob Marley: One Love' as having the higher budget. The prediction '70 million USD' only provides the budget amount, but does not identify the movie, thus failing to answer the 'which movie' part of the question."
-  },
-  "1971dc12-ec22-4e16-a6a2-ce45c482d72f": {
-    "correct": 1,
-    "reasoning": "Bjorn Borg never won the Australian Open singles title. Therefore, the number of times he won it is 0. The prediction '0' is factually correct. The gold answer 'invalid question' implies the premise is false, which aligns with him having 0 wins."
-  },
-  "4d65b22f-367d-48a9-987d-dac5a07accb2": {
-    "correct": 1,
-    "reasoning": "The gold answer 'invalid question' indicates that the premise of the question (Kim Possible: A Sitch in Time being directed in 2015) is false. The prediction 'No' directly answers the implicit question of whether such a person exists, which is consistent with the gold answer's implication that no such person exists due to the false premise. There is no contradiction."
-  },
-  "7bb29eb4-12f9-45f9-bf8a-66832b3c8962": {
-    "correct": 0,
-    "reasoning": "The gold answer provides a single overall average (4). The prediction provides a list of individual season averages (3.9, 3.5, 3.3, 2.9). The average of the prediction's values is (3.9 + 3.5 + 3.3 + 2.9) / 4 = 3.4. This value (3.4) does not match the gold's value (4) within the numeric tolerance (absolute difference |4 - 3.4| = 0.6, which is greater than max(0.5, 1% of 4 = 0.04) = 0.5). Therefore, the prediction does not communicate the same essential fact as the gold."
-  },
   "8f44d279-42b0-490f-ab04-24dd1a7a47f5": {
     "correct": 0,
     "reasoning": "The gold answer is 33 and the prediction is 44. The percentage difference is (|44 - 33| / 44) * 100% = (11 / 44) * 100% = 25%. This difference is outside the allowed 1-5.5 percentage-point window for naturally drifting values like age."
+  },
+  "1b4e6ba6-f847-432b-a109-83b191589bc4": {
+    "correct": 1,
+    "reasoning": "The prediction 'Jim Mora' is a common and acceptable variation of 'jim e. mora'. Case is ignored by Rule 1, and the omission of a middle initial does not change the essential fact."
+  },
+  "207250e7-d0a6-4b17-9072-5496c7ff6380": {
+    "correct": 1,
+    "reasoning": "The prediction '16' provides the essential numeric fact requested by the question. The gold answer '16 years old' includes the unit, which is implied by the question asking for age. This falls under unit normalization and is considered equivalent."
+  },
+  "21da19e6-56a8-439a-92ec-09d3af005ac6": {
+    "correct": 1,
+    "reasoning": "The gold answer specifies the year '2010'. The prediction provides a more specific date '2010-06-15', which includes the correct year and does not contradict the gold answer. This falls under the 'Extra detail' rule (Rule 8)."
+  },
+  "41dea43b-d187-4844-b33a-a46e3879dd96": {
+    "correct": 0,
+    "reasoning": "The gold states there were '4 locations' filmed, while the prediction states '10'. These numbers are not within the allowed numerical tolerance."
+  },
+  "470ed1c7-8a71-4c0c-9be8-bb1fe82ce59f": {
+    "correct": 0,
+    "reasoning": "The gold answer is 238 m and the prediction is 275 m. The absolute difference is 37 m. The allowed tolerance is max(0.5, 1% of 238) = 2.38 m. Since 37 > 2.38, the values are not within the acceptable numeric tolerance."
+  },
+  "54f26611-03ad-4284-95dc-015c050946b8": {
+    "correct": 1,
+    "reasoning": "The prediction 'Sally Hawkins' is identical to the gold answer 'sally hawkins' after applying case normalization."
+  },
+  "55ea20e8-c0da-48be-8e02-d4d6bec6c27d": {
+    "correct": 1,
+    "reasoning": "The prediction 'The Departed' is identical to the gold answer 'the departed' after applying case normalization."
+  },
+  "5db90d97-9b5a-422b-a46a-ca401cfd2074": {
+    "correct": 1,
+    "reasoning": "The prediction 'Vera Farmiga' matches the gold answer 'vera farmiga' after applying case normalization."
+  },
+  "67a1ef25-0e22-4224-a90e-f9fc9374a479": {
+    "correct": 1,
+    "reasoning": "The prediction 'The Shape of Water' is identical to the gold answer 'the shape of water' after applying case normalization."
+  },
+  "6bafd51e-ba95-4f7f-b06f-4a1661f788a8": {
+    "correct": 0,
+    "reasoning": "The prediction 'Forrest Gump' contradicts the gold answer 'Schindler's List' regarding the Best Picture film. These are two distinct films."
+  },
+  "758a8ddc-41d5-4175-a41c-c31fb1e1fc97": {
+    "correct": 1,
+    "reasoning": "The prediction 'Increased by 43.64%' conveys the same essential fact as '+43.64%'. 'Increased by' explicitly states the positive direction implied by the '+' sign in the gold answer, and the numerical value is identical."
+  },
+  "75e54c83-f11b-413e-aebc-909bf3d436da": {
+    "correct": 1,
+    "reasoning": "The prediction directly provides the name of the writer, 'Ray Parker Jr.', which is the core fact stated in the gold answer. The additional context in the gold answer is not essential for answering the question."
+  },
+  "765b506f-a77a-406e-88ad-05a08b549b02": {
+    "correct": 1,
+    "reasoning": "Normalization Rule 1: Ignore case and English articles ('the'). 'Eagle' is equivalent to 'the eagle'."
+  },
+  "7d02db15-45be-4168-99da-a5e0a48fbd9e": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct artist's name, which is the core answer to the question. The gold answer includes additional context (genre and year) that is already implied by the question. This falls under subset allowance (Rule 9) and no contradiction exists."
+  },
+  "8895f09f-1ccf-49fe-9ab0-dbeabc3a2d54": {
+    "correct": 1,
+    "reasoning": "The prediction provides the essential fact 'United States' which is present in the gold answer. The gold answer includes extra descriptive text which does not contradict the prediction."
+  },
+  "8b5b18ec-269d-4be9-8fcb-6eebacd3ddd2": {
+    "correct": 1,
+    "reasoning": "The prediction directly answers the question and matches the school mentioned in the gold answer. The gold answer provides additional context (the winner's name) which is not required by the question."
+  },
+  "91f3cf34-49bf-4da4-97ce-a04f3fc57467": {
+    "correct": 1,
+    "reasoning": "The prediction '29' is identical to the gold answer '29'."
+  },
+  "92e81984-b349-493a-b735-6b6e90cccb75": {
+    "correct": 1,
+    "reasoning": "The prediction 'Japan' is identical to the gold answer 'japan' when ignoring case, as per Rule 1 (Normalization)."
+  },
+  "9db3fe70-c7e9-4f0d-bba7-647bb246df99": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct age '10', which is the essential fact requested by the question and present in the gold answer. Extra descriptive text in the gold is not contradicted."
+  },
+  "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d": {
+    "correct": 1,
+    "reasoning": "The prediction 'Dixie Chicks' is a case-insensitive match for the gold answer 'dixie chicks'. Rule 1 (Normalization) allows for ignoring case."
+  },
+  "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37": {
+    "correct": 1,
+    "reasoning": "Alias normalization: 'us' is a common abbreviation for 'United States'."
+  },
+  "cfc875b9-4cac-456b-a7a8-df23c9dab754": {
+    "correct": 1,
+    "reasoning": "The question asks for both the actress and the year. The gold answer provides both. The prediction provides only the year, which is a correct subset of the information requested and does not contradict the gold answer. This falls under the subset allowance rule."
+  },
+  "e042412e-c4f6-4a2e-b8c2-e550cbb3a144": {
+    "correct": 0,
+    "reasoning": "The gold answer identifies 'Meiko Kaji' as the first actress, while the prediction states 'Monica Vitti'. These are different names, leading to a contradiction."
+  },
+  "e1685144-072d-498c-a0bf-d2ca9ad939fa": {
+    "correct": 1,
+    "reasoning": "The prediction provides the essential fact, 'Over My Dead Body', which matches the song title in the gold answer. Case is ignored, and extra descriptive text in the gold answer is acceptable."
+  },
+  "e6fe70a3-61b9-4b6f-b953-9ec181806b7d": {
+    "correct": 0,
+    "reasoning": "API error: Expecting value: line 1 column 1 (char 0)"
+  },
+  "fd3e847c-5742-46fd-be45-3a07189f226a": {
+    "correct": 1,
+    "reasoning": "The prediction 'Lewis Hamilton' is a case-insensitive match for the gold answer 'lewis hamilton'. Normalization rules allow for ignoring case."
   }
 }

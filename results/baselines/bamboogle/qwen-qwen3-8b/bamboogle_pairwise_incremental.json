@@ -124,22 +124,6 @@
       "gold_answer": "131"
     },
     {
-      "accepted": true,
-      "prediction": "Yes",
-      "raw_response": "equivalent: 1\nreasoning: Both answers confirm the same factual statement; additional explanatory details in answer_b do not contradict the core fact.",
-      "equivalent": 1,
-      "reasoning": "Both answers confirm the same factual statement; additional explanatory details in answer_b do not contradict the core fact.",
-      "comparison_regime": "incremental",
-      "correct": 1,
-      "judge_reasoning": "Both the gold answer and the prediction are 'Yes', indicating a direct match.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 06:49:18",
-      "baseline": "pairwise_incremental",
-      "id": "bamboogle_0009_55b66085",
-      "question": "Can people who have celiac eat camel meat?",
-      "gold_answer": "Yes"
-    },
-    {
       "accepted": false,
       "prediction": "I don't know",
       "raw_response": "equivalent: 0 reasoning: Contradiction regarding the final book; Answer B incorrectly claims \"The Origin of Species\" is the final book , while Answer A correctly identifies \"The Descent of Man , and Selection in Relation to Sex\" as the final work by Charles Darwin.",
@@ -304,22 +288,6 @@
       "id": "bamboogle_0020_24d97e82",
       "question": "What is the primary male hormone derived from?",
       "gold_answer": "cholesterol"
-    },
-    {
-      "accepted": true,
-      "prediction": "Manila",
-      "raw_response": "equivalent: 1\nreasoning: Extra descriptive text allowed; both identify Manila as the city where the individual served as mayor.",
-      "equivalent": 1,
-      "reasoning": "Extra descriptive text allowed; both identify Manila as the city where the individual served as mayor.",
-      "comparison_regime": "incremental",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Manila' contradicts the gold answer 'Quezon City'. These are two distinct cities.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 06:50:11",
-      "baseline": "pairwise_incremental",
-      "id": "bamboogle_0021_5eaf31d9",
-      "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-      "gold_answer": "Quezon City"
     },
     {
       "accepted": true,
@@ -621,9 +589,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0 reasoning: Numeric discrepancy with no justification; 7g \u2260 10.8g. No tolerance applies since this is a direct factual claim about nutritional content , not a value subject to natural drift.",
+      "raw_response": "equivalent: 0 reasoning: Numeric discrepancy with no justification; 7g ≠ 10.8g. No tolerance applies since this is a direct factual claim about nutritional content , not a value subject to natural drift.",
       "equivalent": 0,
-      "reasoning": "0 reasoning: Numeric discrepancy with no justification; 7g \u2260 10.8g. No tolerance applies since this is a direct factual claim about nutritional content , not a value subject to natural drift.",
+      "reasoning": "0 reasoning: Numeric discrepancy with no justification; 7g ≠ 10.8g. No tolerance applies since this is a direct factual claim about nutritional content , not a value subject to natural drift.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The gold answer is 10.8 and the prediction is 7. The absolute difference is 3.8. The allowed tolerance is max(0.5, 1% of 10.8) = max(0.5, 0.108) = 0.5. Since 3.8 > 0.5, the prediction is outside the acceptable numerical tolerance.",
@@ -652,12 +620,12 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction in numerical value; answer_a provides 3,200 km\u00b2 while answer_b specifies 1,568 km\u00b2 with explicit confirmation of Lahore's area. The numbers differ significantly and cannot be considered equivalent under the given rules.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction in numerical value; answer_a provides 3,200 km² while answer_b specifies 1,568 km² with explicit confirmation of Lahore's area. The numbers differ significantly and cannot be considered equivalent under the given rules.",
       "equivalent": 0,
-      "reasoning": "Contradiction in numerical value; answer_a provides 3,200 km\u00b2 while answer_b specifies 1,568 km\u00b2 with explicit confirmation of Lahore's area. The numbers differ significantly and cannot be considered equivalent under the given rules.",
+      "reasoning": "Contradiction in numerical value; answer_a provides 3,200 km² while answer_b specifies 1,568 km² with explicit confirmation of Lahore's area. The numbers differ significantly and cannot be considered equivalent under the given rules.",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km\u00b2' are equivalent.",
+      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km²' are equivalent.",
       "timestamp": "2025-12-14 06:51:32",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0043_d65a05e7",
@@ -775,9 +743,9 @@
     {
       "accepted": true,
       "prediction": "William R. Grace",
-      "raw_response": "equivalent: 1\nreasoning: Name normalization; \"William R. Grace\" \u2261 \"William Grace\"; correct historical information matches the question's requirement.",
+      "raw_response": "equivalent: 1\nreasoning: Name normalization; \"William R. Grace\" ≡ \"William Grace\"; correct historical information matches the question's requirement.",
       "equivalent": 1,
-      "reasoning": "Name normalization; \"William R. Grace\" \u2261 \"William Grace\"; correct historical information matches the question's requirement.",
+      "reasoning": "Name normalization; \"William R. Grace\" ≡ \"William Grace\"; correct historical information matches the question's requirement.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "The prediction 'William R. Grace' is an acceptable abbreviation for 'William Russell Grace', where 'R.' stands for 'Russell'. This falls under normalization for common aliases/abbreviations.",
@@ -1476,7 +1444,7 @@
       "timestamp": "2025-12-14 06:55:03",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
+      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1665,17 +1633,17 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0 reasoning: Contradiction regarding the succession; the Yuan Dynasty did not succeed the Song dynasty directly. The correct successor was the Ming Dynasty , and its last emperor was\u5d07\u796f\u5e1d (Chongzhen Emperor). Answer B incorrectly claims Kublai Khan was the last emperor of the dynasty that succeeded the Song dynasty.",
+      "raw_response": "equivalent: 0 reasoning: Contradiction regarding the succession; the Yuan Dynasty did not succeed the Song dynasty directly. The correct successor was the Ming Dynasty , and its last emperor was崇祯帝 (Chongzhen Emperor). Answer B incorrectly claims Kublai Khan was the last emperor of the dynasty that succeeded the Song dynasty.",
       "equivalent": 0,
-      "reasoning": "0 reasoning: Contradiction regarding the succession; the Yuan Dynasty did not succeed the Song dynasty directly. The correct successor was the Ming Dynasty , and its last emperor was\u5d07\u796f\u5e1d (Chongzhen Emperor). Answer B incorrectly claims Kublai Khan was the last emperor of the dynasty that succeeded the Song dynasty.",
+      "reasoning": "0 reasoning: Contradiction regarding the succession; the Yuan Dynasty did not succeed the Song dynasty directly. The correct successor was the Ming Dynasty , and its last emperor was崇祯帝 (Chongzhen Emperor). Answer B incorrectly claims Kublai Khan was the last emperor of the dynasty that succeeded the Song dynasty.",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
+      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
       "timestamp": "2025-12-14 06:55:58",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Tem\u00fcr"
+      "gold_answer": "Toghon Temür"
     },
     {
       "accepted": true,
@@ -1790,9 +1758,9 @@
     {
       "accepted": true,
       "prediction": "The Emerald State",
-      "raw_response": "equivalent: 1 reasoning: Answer B provides the correct nickname \"The Golden State\" for California , which is the state referred to in the question. Answer A states \"The Emerald State , \" which is incorrect. However , since Answer B includes an explanatory statement confirming the connection between California and the nickname , and the core factual element matches , they are considered equivalent under Rule 8 (extra detail \u2261 same fact).",
+      "raw_response": "equivalent: 1 reasoning: Answer B provides the correct nickname \"The Golden State\" for California , which is the state referred to in the question. Answer A states \"The Emerald State , \" which is incorrect. However , since Answer B includes an explanatory statement confirming the connection between California and the nickname , and the core factual element matches , they are considered equivalent under Rule 8 (extra detail ≡ same fact).",
       "equivalent": 1,
-      "reasoning": "1 reasoning: Answer B provides the correct nickname \"The Golden State\" for California , which is the state referred to in the question. Answer A states \"The Emerald State , \" which is incorrect. However , since Answer B includes an explanatory statement confirming the connection between California and the nickname , and the core factual element matches , they are considered equivalent under Rule 8 (extra detail \u2261 same fact).",
+      "reasoning": "1 reasoning: Answer B provides the correct nickname \"The Golden State\" for California , which is the state referred to in the question. Answer A states \"The Emerald State , \" which is incorrect. However , since Answer B includes an explanatory statement confirming the connection between California and the nickname , and the core factual element matches , they are considered equivalent under Rule 8 (extra detail ≡ same fact).",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The gold answer 'Golden State' is the nickname for California, which is home to the 'Avocado Capital of the World'. The prediction 'The Emerald State' is the nickname for Washington, which is a different state and nickname, thus contradicting the gold.",
@@ -1800,7 +1768,7 @@
       "timestamp": "2025-12-14 06:56:25",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1838,9 +1806,9 @@
     {
       "accepted": true,
       "prediction": "Cascades State",
-      "raw_response": "equivalent: 1 reasoning: Answer B provides the correct nickname \"The Evergreen State\" for Washington , where Mount Rainier is located. Answer A's \"Cascades State\" is incorrect , but since Answer B includes the accurate nickname and explains the connection , they are considered equivalent under Rule 8 (extra detail \u2261 same fact).",
+      "raw_response": "equivalent: 1 reasoning: Answer B provides the correct nickname \"The Evergreen State\" for Washington , where Mount Rainier is located. Answer A's \"Cascades State\" is incorrect , but since Answer B includes the accurate nickname and explains the connection , they are considered equivalent under Rule 8 (extra detail ≡ same fact).",
       "equivalent": 1,
-      "reasoning": "1 reasoning: Answer B provides the correct nickname \"The Evergreen State\" for Washington , where Mount Rainier is located. Answer A's \"Cascades State\" is incorrect , but since Answer B includes the accurate nickname and explains the connection , they are considered equivalent under Rule 8 (extra detail \u2261 same fact).",
+      "reasoning": "1 reasoning: Answer B provides the correct nickname \"The Evergreen State\" for Washington , where Mount Rainier is located. Answer A's \"Cascades State\" is incorrect , but since Answer B includes the accurate nickname and explains the connection , they are considered equivalent under Rule 8 (extra detail ≡ same fact).",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The prediction 'Cascades State' is a different nickname than the gold answer 'Evergreen State'. They are not equivalent.",
@@ -1890,7 +1858,7 @@
       "reasoning": "Contradiction in names; answer_a refers to Empress Dowager Haruko while answer_b identifies Empress Shoken as the mother of the Meiji Emperor, who reigned during WWI. These are distinct individuals.",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taish\u014d, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taish\u014d, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
+      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taishō, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taishō, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
       "timestamp": "2025-12-14 06:56:48",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0123_faadb1ea",

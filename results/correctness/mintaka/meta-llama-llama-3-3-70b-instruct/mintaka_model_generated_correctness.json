@@ -63,17 +63,9 @@
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
   },
-  "0baba6f0": {
-    "correct": 0,
-    "reasoning": "The gold answer states the age is 56, while the prediction states 34. These numerical values are significantly different and outside the allowed tolerance for numeric expressions, constituting a contradiction."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 1,
-    "reasoning": "The prediction provides the full name of the character, 'Arbiter Thel 'Vadamee', which includes 'The Arbiter'. This is considered extra detail that does not contradict or change the gold fact, making it equivalent."
   },
   "0d0d5bac": {
     "correct": 1,
@@ -1130,5 +1122,49 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The prediction '2011-03-08' represents the same date as the gold answer '8-Mar-11'. Date formats differ but the specific calendar date is identical, satisfying the exact match requirement for dates."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "Both gold and prediction state 'Yes', which is an exact match."
+  },
+  "16e73f4d": {
+    "correct": 1,
+    "reasoning": "The gold answer is 69 and the prediction is 70. For naturally drifting values like age, the numeric tolerance rule allows for a difference if the relative difference is within a 1-5.5 percentage-point window. The relative difference is |70 - 69| / max(70, 69) = 1/70 ≈ 1.43%, which falls within the allowed window. Therefore, they are considered equivalent."
+  },
+  "2b204b39": {
+    "correct": 0,
+    "reasoning": "The gold answer specifies 'Chun-Li' as the female character who debuted in the second game. The prediction includes 'Chun-Li' but also adds 'Cammy White'. Cammy White did not debut in the second Street Fighter game (Street Fighter II), but rather in Super Street Fighter II, which is a later iteration. The inclusion of an incorrect character makes the prediction factually inaccurate and contradicts the implied singular correct answer from the gold."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "3b26d221": {
+    "correct": 0,
+    "reasoning": "The gold answer states 'Benito Mussolini'. The prediction includes 'Benito Mussolini' and 'Pietro Gasparri', both of whom signed the Lateran Treaty. However, the prediction also incorrectly includes 'King Victor Emmanuel III' as a signer. Since King Victor Emmanuel III did not sign the treaty, this constitutes a factual error and a contradiction within the prediction, making the entire prediction incorrect."
+  },
+  "5d940b68": {
+    "correct": 0,
+    "reasoning": "The gold answer 'Boris Johnson' and the prediction 'King Charles III' refer to different individuals and different roles (Prime Minister vs. Monarch). They are not equivalent facts."
+  },
+  "6fcc9216": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' directly matches the gold answer 'Yes'. Rule 6 (Yes/No) applies."
+  },
+  "9790068a": {
+    "correct": 1,
+    "reasoning": "The gold answer is 7,705,281 and the prediction is 7,506,000 (7.506 million). The absolute difference is 199,281. The percentage difference relative to the gold answer is (199,281 / 7,705,281) * 100 = 2.586%. Since population is a naturally drifting value, the prediction is considered correct as the percentage difference (2.586%) falls within the allowed 1-5.5 percentage-point window."
+  },
+  "d61d1f4e": {
+    "correct": 1,
+    "reasoning": "If someone is from England, they are British. The prediction provides a broader, but still correct, nationality/origin that encompasses the gold answer without contradiction."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' exactly matches the gold answer 'No'."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
   }
 }

@@ -1,132 +1,34 @@
 [
   {
-    "id": "7bb29eb4-12f9-45f9-bf8a-66832b3c8962",
-    "question": "how many 3-point attempts did steve nash average per game in seasons he made the 50-40-90 club?",
-    "dsl_string": "answer_1: str = qa_model(\"Which seasons did Steve Nash achieve the 50-40-90 club?\")\nanswer_2: str = qa_model(\"What was Steve Nash's average 3-point attempts per game in the seasons {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "3.8 (in 2004-2005); 4.9 (in 2006-2007)",
-    "intermediate_answers": {
-      "answer_1": "2004-2005, 2006-2007",
-      "answer_2": "2004-2005: 3.8; 2006-2007: 4.9"
-    },
-    "raw_response": "3.8 (in 2004-2005); 4.9 (in 2006-2007)",
-    "qa_chain": [
-      {
-        "question": "Which seasons did Steve Nash achieve the 50-40-90 club?",
-        "answer": "2004-2005, 2006-2007",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was Steve Nash's average 3-point attempts per game in the seasons 2004-2005, 2006-2007?",
-        "answer": "2004-2005: 3.8; 2006-2007: 4.9",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:17:55",
-    "intermediate_questions": [
-      "Which seasons did Steve Nash achieve the 50-40-90 club?",
-      "What was Steve Nash's average 3-point attempts per game in the seasons {answer_1}?"
-    ]
-  },
-  {
-    "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
-    "question": "on which date did sgml distribute dividends the first time",
-    "dsl_string": "answer_1: str = qa_model(\"What company does the ticker symbol 'SGML' refer to?\")\nanswer_2: str = qa_model(\"On which date did {answer_1} first distribute dividends?\", answer_1=answer_1)",
-    "final_answer": "Not available for query.",
-    "intermediate_answers": {
-      "answer_1": "There is no publicly traded company with the ticker symbol 'SGML'.",
-      "answer_2": "Not available for query."
-    },
-    "raw_response": "Not available for query.",
-    "qa_chain": [
-      {
-        "question": "What company does the ticker symbol 'SGML' refer to?",
-        "answer": "There is no publicly traded company with the ticker symbol 'SGML'.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "On which date did There is no publicly traded company with the ticker symbol 'SGML'. first distribute dividends?",
-        "answer": "Not available for query.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:18:22",
-    "intermediate_questions": [
-      "What company does the ticker symbol 'SGML' refer to?",
-      "On which date did {answer_1} first distribute dividends?"
-    ]
-  },
-  {
-    "id": "642bbc21-ed9d-42e7-8455-382a6f2b0f08",
-    "question": "which player took home grand slam championship in 2017?",
-    "dsl_string": "answer_1: str = qa_model(\"Which player took home a Grand Slam championship in 2017?\")",
-    "final_answer": "Rafael Nadal explanation: The reasoning chain shows that the player who won a Grand Slam championship in 2017 was Rafael Nadal. Since \"Grand Slam championship\" refers to the same event, the final answer remains unchanged.",
-    "intermediate_answers": {
-      "answer_1": "Rafael Nadal"
-    },
-    "raw_response": "answer: Rafael Nadal\n\nexplanation: The reasoning chain shows that the player who won a Grand Slam championship in 2017 was Rafael Nadal. Since \"Grand Slam championship\" refers to the same event, the final answer remains unchanged.",
-    "qa_chain": [
-      {
-        "question": "Which player took home a Grand Slam championship in 2017?",
-        "answer": "Rafael Nadal",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:18:47",
-    "intermediate_questions": [
-      "Which player took home a Grand Slam championship in 2017?"
-    ]
-  },
-  {
     "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
     "question": "how long is the longest river in alabama?",
     "dsl_string": "answer_1: str = qa_model(\"What is the longest river in Alabama?\")\nanswer_2: str = qa_model(\"How long is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "695 miles explanation: The length of the longest river in Alabama, which was identified as the Coosa River, is 695 miles.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Coosa River",
       "answer_2": "695 miles"
     },
-    "raw_response": "answer: 695 miles\n\nexplanation: The length of the longest river in Alabama, which was identified as the Coosa River, is 695 miles.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What is the longest river in Alabama?",
         "answer": "Coosa River",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Coosa River",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "How long is Coosa River?",
         "answer": "695 miles",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "695 miles",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "answer: 695 miles\n\nexplanation: The length of the longest river in Alabama, which was identified as the Coosa River, is 695 miles.",
+    "raw_response": "answer: 695 miles\n\nexplanation: The length of the longest river in Alabama, which was identified as the Coosa River, is 695 miles.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:19:14",
     "intermediate_questions": [
       "What is the longest river in Alabama?",
@@ -134,257 +36,35 @@
     ]
   },
   {
-    "id": "4d59e9dc-3b8c-487b-aa45-f61f5505ee9e",
-    "question": "which movie was created first, a walk to remember or the notebook?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the movie 'A Walk to Remember' released?\")\nanswer_2: str = qa_model(\"When was the movie 'The Notebook' released?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "The movie A Walk to Remember was created first.",
-    "intermediate_answers": {
-      "answer_1": "2002-02-08",
-      "answer_2": "2004-06-25",
-      "answer_3": "2002-02-08"
-    },
-    "raw_response": "The movie A Walk to Remember was created first.",
-    "qa_chain": [
-      {
-        "question": "When was the movie 'A Walk to Remember' released?",
-        "answer": "2002-02-08",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was the movie 'The Notebook' released?",
-        "answer": "2004-06-25",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which of these dates came first: 2002-02-08 or 2004-06-25?",
-        "answer": "2002-02-08",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:19:20",
-    "intermediate_questions": [
-      "When was the movie 'A Walk to Remember' released?",
-      "When was the movie 'The Notebook' released?",
-      "Which of these dates came first: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "8c0e2c35-4cee-4375-8f7e-8e4d14007ad2",
-    "question": "what is the name of the #1 single that shakira released in 2013?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the #1 single released by Shakira in 2013?\")",
-    "final_answer": "\"Can't Remember To Forget You (feat. Rihanna)\" explanation: The chain shows that the song \"Can't Remember To Forget You (feat. Rihanna)\" was the #1 single released by Shakira in 2013.",
-    "intermediate_answers": {
-      "answer_1": "\"Can't Remember To Forget You (feat. Rihanna)\""
-    },
-    "raw_response": "answer: \"Can't Remember To Forget You (feat. Rihanna)\"\n\nexplanation: The chain shows that the song \"Can't Remember To Forget You (feat. Rihanna)\" was the #1 single released by Shakira in 2013.",
-    "qa_chain": [
-      {
-        "question": "What is the #1 single released by Shakira in 2013?",
-        "answer": "\"Can't Remember To Forget You (feat. Rihanna)\"",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:19:52",
-    "intermediate_questions": [
-      "What is the #1 single released by Shakira in 2013?"
-    ]
-  },
-  {
-    "id": "508a207a-f44d-4d4d-b875-4615878d250d",
-    "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
-    "dsl_string": "answer_1: str = qa_model(\"What were Michael Ruffin's statistics for the game played on 2000-11-11?\")\nanswer_2: str = qa_model(\"How many free throw points did Michael Ruffin score based on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Not available",
-    "intermediate_answers": {
-      "answer_1": "I couldn't find specific statistics for Michael Ruffin on the given date (2000-11-11), as comprehensive NBA box score data prior to 2003 is limited.",
-      "answer_2": "Not available"
-    },
-    "raw_response": "Not available",
-    "qa_chain": [
-      {
-        "question": "What were Michael Ruffin's statistics for the game played on 2000-11-11?",
-        "answer": "I couldn't find specific statistics for Michael Ruffin on the given date (2000-11-11), as comprehensive NBA box score data prior to 2003 is limited.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many free throw points did Michael Ruffin score based on I couldn't find specific statistics for Michael Ruffin on the given date (2000-11-11), as comprehensive NBA box score data prior to 2003 is limited.?",
-        "answer": "Not available",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:20:09",
-    "intermediate_questions": [
-      "What were Michael Ruffin's statistics for the game played on 2000-11-11?",
-      "How many free throw points did Michael Ruffin score based on {answer_1}?"
-    ]
-  },
-  {
-    "id": "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de",
-    "question": "was jen halley involved in the production of any movies that were released between 2001 and 2013?",
-    "dsl_string": "answer_1: str = qa_model(\"What movies was Jen Halley involved in the production of, including their release years?\")\nanswer_2: str = qa_model(\"Were any of the movies listed in '{answer_1}' released between 2001 and 2013?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "intermediate_answers": {
-      "answer_1": "\"The Matrix Reloaded (2003); The Matrix Revolutions (2003)\"",
-      "answer_2": "Yes; \"Harry Potter and the Philosopher's Stone (2001)\", \"Harry Potter and the Chamber of Secrets (2002)\", \"Spider-Man (2002)\", \"Star Wars: Episode II – Attack of the Clones (2002)\", \"Pirates of the Caribbean: The Curse of the Black Pearl (2003)\", \"Finding Nemo (2003)\", \"The Lord of the Rings: The Return of the King (2003)\" were released within this range.; Yes; The Matrix Reloaded (2003) was released in 2003."
-    },
-    "raw_response": "Yes",
-    "qa_chain": [
-      {
-        "question": "What movies was Jen Halley involved in the production of, including their release years?",
-        "answer": "\"The Matrix Reloaded (2003); The Matrix Revolutions (2003)\"",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Were any of the movies listed in '{answer_1}' released between 2001 and 2013?",
-        "answer": "Yes; \"Harry Potter and the Philosopher's Stone (2001)\", \"Harry Potter and the Chamber of Secrets (2002)\", \"Spider-Man (2002)\", \"Star Wars: Episode II – Attack of the Clones (2002)\", \"Pirates of the Caribbean: The Curse of the Black Pearl (2003)\", \"Finding Nemo (2003)\", \"The Lord of the Rings: The Return of the King (2003)\" were released within this range.; Yes; The Matrix Reloaded (2003) was released in 2003.",
-        "variable": "answer_2",
-        "multi_answer": true,
-        "resolved_questions": [
-          "Were any of the movies listed in '\"The Matrix Reloaded (2003)' released between 2001 and 2013?",
-          "Were any of the movies listed in 'The Matrix Revolutions (2003)\"' released between 2001 and 2013?"
-        ],
-        "individual_answers": [
-          "Yes; \"Harry Potter and the Philosopher's Stone (2001)\", \"Harry Potter and the Chamber of Secrets (2002)\", \"Spider-Man (2002)\", \"Star Wars: Episode II – Attack of the Clones (2002)\", \"Pirates of the Caribbean: The Curse of the Black Pearl (2003)\", \"Finding Nemo (2003)\", \"The Lord of the Rings: The Return of the King (2003)\" were released within this range.",
-          "Yes; The Matrix Reloaded (2003) was released in 2003."
-        ]
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:20:27",
-    "intermediate_questions": [
-      "What movies was Jen Halley involved in the production of, including their release years?",
-      "Were any of the movies listed in '{answer_1}' released between 2001 and 2013?"
-    ]
-  },
-  {
-    "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
-    "question": "what score did elle get on the asat test in legally blonde?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the main character in the movie 'Legally Blonde'?\")\nanswer_2: str = qa_model(\"What score did {answer_1} get on the ASAT test in 'Legally Blonde'?\", answer_1=answer_1)",
-    "final_answer": "Not specified explanation: The movie does not specify Elle Woods' ASAT test score.",
-    "intermediate_answers": {
-      "answer_1": "Elle Woods",
-      "answer_2": "Not specified in the movie"
-    },
-    "raw_response": "answer: Not specified\n\nexplanation: The movie does not specify Elle Woods' ASAT test score.",
-    "qa_chain": [
-      {
-        "question": "Who is the main character in the movie 'Legally Blonde'?",
-        "answer": "Elle Woods",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What score did Elle Woods get on the ASAT test in 'Legally Blonde'?",
-        "answer": "Not specified in the movie",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:20:33",
-    "intermediate_questions": [
-      "Who is the main character in the movie 'Legally Blonde'?",
-      "What score did {answer_1} get on the ASAT test in 'Legally Blonde'?"
-    ]
-  },
-  {
-    "id": "a250a5fc-76ed-4de1-8005-b0ac944cc004",
-    "question": "where was the first race of the 2011 f1 season?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the first race of the 2011 Formula 1 season?\")\nanswer_2: str = qa_model(\"Where was the {answer_1} held?\", answer_1=answer_1)",
-    "final_answer": "Australia",
-    "intermediate_answers": {
-      "answer_1": "The first race of the 2011 Formula 1 season was the Australian Grand Prix on 2011-03-27.",
-      "answer_2": "Australia"
-    },
-    "raw_response": "Australia",
-    "qa_chain": [
-      {
-        "question": "What was the first race of the 2011 Formula 1 season?",
-        "answer": "The first race of the 2011 Formula 1 season was the Australian Grand Prix on 2011-03-27.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Where was the The first race of the 2011 Formula 1 season was the Australian Grand Prix on 2011-03-27. held?",
-        "answer": "Australia",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:20:37",
-    "intermediate_questions": [
-      "What was the first race of the 2011 Formula 1 season?",
-      "Where was the {answer_1} held?"
-    ]
-  },
-  {
     "id": "81148a6f-de74-4624-a2b3-794e9ed5ab76",
     "question": "what was the 76ers' record the year allen iverson won mvp?",
     "dsl_string": "answer_1: str = qa_model(\"When did Allen Iverson win the NBA MVP award?\")\nanswer_2: str = qa_model(\"What was the Philadelphia 76ers' record in the {answer_1} NBA season?\", answer_1=answer_1)",
     "final_answer": "No record available for the specified date. The Philadelphia 76ers' season ended before Allen Iverson won the MVP award.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "2001-05-07",
       "answer_2": "2001-05-07 falls outside of the 2001-05 NBA season for the Philadelphia 76ers. The season ran from November 1, 2000, to April 29, 2001."
     },
-    "raw_response": "No record available for the specified date. The Philadelphia 76ers' season ended before Allen Iverson won the MVP award.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When did Allen Iverson win the NBA MVP award?",
         "answer": "2001-05-07",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2001-05-07",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What was the Philadelphia 76ers' record in the 2001-05-07 NBA season?",
         "answer": "2001-05-07 falls outside of the 2001-05 NBA season for the Philadelphia 76ers. The season ran from November 1, 2000, to April 29, 2001.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2001-05-07 falls outside of the 2001-05 NBA season for the Philadelphia 76ers. The season ran from November 1, 2000, to April 29, 2001.",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "No record available for the specified date. The Philadelphia 76ers' season ended before Allen Iverson won the MVP award.",
+    "raw_response": "No record available for the specified date. The Philadelphia 76ers' season ended before Allen Iverson won the MVP award.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:20:46",
     "intermediate_questions": [
       "When did Allen Iverson win the NBA MVP award?",
@@ -396,31 +76,31 @@
     "question": "when did the lead actor of naked gun die?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the lead actor in the film 'Naked Gun'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
     "final_answer": "2010-10-28",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Leslie Nielsen",
       "answer_2": "2010-10-28"
     },
-    "raw_response": "2010-10-28",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who was the lead actor in the film 'Naked Gun'?",
         "answer": "Leslie Nielsen",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Leslie Nielsen",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When did Leslie Nielsen die?",
         "answer": "2010-10-28",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2010-10-28",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "2010-10-28",
+    "raw_response": "2010-10-28",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:20:56",
     "intermediate_questions": [
       "Who was the lead actor in the film 'Naked Gun'?",
@@ -428,143 +108,35 @@
     ]
   },
   {
-    "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
-    "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-    "dsl_string": "answer_1: str = qa_model(\"What game did the Los Angeles Lakers play on 2023-05-22?\")\nanswer_2: str = qa_model(\"What was the final score of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Not available until May 22, 2023.",
-    "intermediate_answers": {
-      "answer_1": "The information provided refers to the future, so I cannot give an exact answer without knowing the schedule for the 2023 NBA season. However, it will be a regular season or playoff game for the Los Angeles Lakers on May 22, 2023.",
-      "answer_2": "Not available until May 22, 2023."
-    },
-    "raw_response": "Not available until May 22, 2023.",
-    "qa_chain": [
-      {
-        "question": "What game did the Los Angeles Lakers play on 2023-05-22?",
-        "answer": "The information provided refers to the future, so I cannot give an exact answer without knowing the schedule for the 2023 NBA season. However, it will be a regular season or playoff game for the Los Angeles Lakers on May 22, 2023.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the final score of The information provided refers to the future, so I cannot give an exact answer without knowing the schedule for the 2023 NBA season. However, it will be a regular season or playoff game for the Los Angeles Lakers on May 22, 2023.?",
-        "answer": "Not available until May 22, 2023.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:21:22",
-    "intermediate_questions": [
-      "What game did the Los Angeles Lakers play on 2023-05-22?",
-      "What was the final score of {answer_1}?"
-    ]
-  },
-  {
-    "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
-    "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
-    "dsl_string": "answer_1: str = qa_model(\"When was CJ Stroud's rookie season?\")\nanswer_2: str = qa_model(\"What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?\", answer_1=answer_1)",
-    "final_answer": "Data from 2023 not available yet.",
-    "intermediate_answers": {
-      "answer_1": "2023",
-      "answer_2": "Data from 2023 not available yet."
-    },
-    "raw_response": "Data from 2023 not available yet.",
-    "qa_chain": [
-      {
-        "question": "When was CJ Stroud's rookie season?",
-        "answer": "2023",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was CJ Stroud's touchdown to interception ratio in the 2023 season?",
-        "answer": "Data from 2023 not available yet.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:21:38",
-    "intermediate_questions": [
-      "When was CJ Stroud's rookie season?",
-      "What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?"
-    ]
-  },
-  {
-    "id": "d2fa7ec0-3a12-4c3f-92d4-98b72805cbdb",
-    "question": "how many movies has andrew garfield been casted as spiderman",
-    "dsl_string": "answer_1: str = qa_model(\"What movies has Andrew Garfield played Spider-Man in?\")\nanswer_2: str = qa_model(\"How many movies are in the list: {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2",
-    "intermediate_answers": {
-      "answer_1": "The Amazing Spider-Man (2012), The Amazing Spider-Man 2 (2014)",
-      "answer_2": "2"
-    },
-    "raw_response": "2",
-    "qa_chain": [
-      {
-        "question": "What movies has Andrew Garfield played Spider-Man in?",
-        "answer": "The Amazing Spider-Man (2012), The Amazing Spider-Man 2 (2014)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many movies are in the list: The Amazing Spider-Man (2012), The Amazing Spider-Man 2 (2014)?",
-        "answer": "2",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:21:46",
-    "intermediate_questions": [
-      "What movies has Andrew Garfield played Spider-Man in?",
-      "How many movies are in the list: {answer_1}?"
-    ]
-  },
-  {
     "id": "03e3957a-3d2b-4386-a89f-1ad106512f3f",
     "question": "what was the profession of kim kardashian's second spouse?",
     "dsl_string": "answer_1: str = qa_model(\"Who was Kim Kardashian's second spouse?\")\nanswer_2: str = qa_model(\"What was the profession of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Musician",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Kanye West",
       "answer_2": "Musician"
     },
-    "raw_response": "Musician",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who was Kim Kardashian's second spouse?",
         "answer": "Kanye West",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Kanye West",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What was the profession of Kanye West?",
         "answer": "Musician",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Musician",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Musician",
+    "raw_response": "Musician",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:21:51",
     "intermediate_questions": [
       "Who was Kim Kardashian's second spouse?",
@@ -572,97 +144,35 @@
     ]
   },
   {
-    "id": "1443794f-87da-4e41-a425-ff08ab1b4640",
-    "question": "who founded rare beauty in 2019?",
-    "dsl_string": "answer_1: str = qa_model(\"Who founded Rare Beauty?\")\nanswer_2: str = qa_model(\"Was {answer_1} the founder of Rare Beauty in 2019?\")",
-    "final_answer": "Selena Gomez",
-    "intermediate_answers": {
-      "answer_1": "Selena Gomez",
-      "answer_2": "Yes"
-    },
-    "raw_response": "Selena Gomez",
-    "qa_chain": [
-      {
-        "question": "Who founded Rare Beauty?",
-        "answer": "Selena Gomez",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Was Selena Gomez the founder of Rare Beauty in 2019?",
-        "answer": "Yes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:21:53",
-    "intermediate_questions": [
-      "Who founded Rare Beauty?",
-      "Was {answer_1} the founder of Rare Beauty in 2019?"
-    ]
-  },
-  {
-    "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
-    "question": "what was the date twists in the cord (or) … other extensions of the telephone was released for public view?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the coiled telephone cord first introduced to the public?\")",
-    "final_answer": "1876-03-07\n\nThe coiled telephone cord, considered an extension of the telephone, was first introduced to the public on March 7th, 1876.",
-    "intermediate_answers": {
-      "answer_1": "1876-03-07"
-    },
-    "raw_response": "1876-03-07\n\nThe coiled telephone cord, considered an extension of the telephone, was first introduced to the public on March 7th, 1876.",
-    "qa_chain": [
-      {
-        "question": "When was the coiled telephone cord first introduced to the public?",
-        "answer": "1876-03-07",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:22:27",
-    "intermediate_questions": [
-      "When was the coiled telephone cord first introduced to the public?"
-    ]
-  },
-  {
     "id": "13ea1049-2593-4f93-a46e-89dc336f1e91",
     "question": "where did the lead designer of fortran get his m.s. from?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} get his M.S. degree from?\", answer_1=answer_1)",
     "final_answer": "Cornell University",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "John Backus",
       "answer_2": "Cornell University"
     },
-    "raw_response": "Cornell University",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who was the lead designer of Fortran?",
         "answer": "John Backus",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "John Backus",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "Where did John Backus get his M.S. degree from?",
         "answer": "Cornell University",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Cornell University",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Cornell University",
+    "raw_response": "Cornell University",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:22:33",
     "intermediate_questions": [
       "Who was the lead designer of Fortran?",
@@ -670,537 +180,35 @@
     ]
   },
   {
-    "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
-    "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-    "dsl_string": "answer_1: str = qa_model(\"How many songs by The Beatles were recorded at Abbey Road Studios?\")",
-    "final_answer": "178 songs explanation: All songs recorded at Abbey Road Studios by The Beatles were released.",
-    "intermediate_answers": {
-      "answer_1": "178 songs"
-    },
-    "raw_response": "answer: 178 songs\n\nexplanation: All songs recorded at Abbey Road Studios by The Beatles were released.",
-    "qa_chain": [
-      {
-        "question": "How many songs by The Beatles were recorded at Abbey Road Studios?",
-        "answer": "178 songs",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:22:44",
-    "intermediate_questions": [
-      "How many songs by The Beatles were recorded at Abbey Road Studios?"
-    ]
-  },
-  {
-    "id": "db186eae-480f-4fad-880d-37c7642af964",
-    "question": "who owned the company that published in touch weekly in 2000?",
-    "dsl_string": "answer_1: str = qa_model(\"Who published 'In Touch Weekly' in 2000?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2000?\", answer_1=answer_1)",
-    "final_answer": "Owner: David Pecker",
-    "intermediate_answers": {
-      "answer_1": "American Media Inc.",
-      "answer_2": "David Pecker"
-    },
-    "raw_response": "Owner: David Pecker",
-    "qa_chain": [
-      {
-        "question": "Who published 'In Touch Weekly' in 2000?",
-        "answer": "American Media Inc.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who owned American Media Inc. in 2000?",
-        "answer": "David Pecker",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:22:56",
-    "intermediate_questions": [
-      "Who published 'In Touch Weekly' in 2000?",
-      "Who owned {answer_1} in 2000?"
-    ]
-  },
-  {
-    "id": "b5cdaab3-9470-410c-98e4-4e6f6c4d6523",
-    "question": "who were the actors that played 3 main characters in the hangover?",
-    "dsl_string": "answer_1: str = qa_model(\"Who are the three main characters in the movie 'The Hangover'?\")\nanswer_2: str = qa_model(\"Who played {answer_1} in 'The Hangover'?\", answer_1=answer_1)",
-    "final_answer": "Bradley Cooper, Ed Helms, Zach Galifianakis",
-    "intermediate_answers": {
-      "answer_1": "Phil, Stu, Alan",
-      "answer_2": "Bradley Cooper, Ed Helms, Zach Galifianakis"
-    },
-    "raw_response": "Bradley Cooper, Ed Helms, Zach Galifianakis",
-    "qa_chain": [
-      {
-        "question": "Who are the three main characters in the movie 'The Hangover'?",
-        "answer": "Phil, Stu, Alan",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who played Phil, Stu, Alan in 'The Hangover'?",
-        "answer": "Bradley Cooper, Ed Helms, Zach Galifianakis",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:23:11",
-    "intermediate_questions": [
-      "Who are the three main characters in the movie 'The Hangover'?",
-      "Who played {answer_1} in 'The Hangover'?"
-    ]
-  },
-  {
-    "id": "d32feb9a-e3f8-4c4b-bc31-83d8a2c441c3",
-    "question": "how many children does tom hanks have with his wife, rita wilson?",
-    "dsl_string": "answer_1: str = qa_model(\"How many children do Tom Hanks and Rita Wilson have together?\")",
-    "final_answer": "4 explanation: The number of children shared by Tom Hanks and Rita Wilson was determined earlier in the chain.",
-    "intermediate_answers": {
-      "answer_1": "4"
-    },
-    "raw_response": "answer: 4\n\nexplanation: The number of children shared by Tom Hanks and Rita Wilson was determined earlier in the chain.",
-    "qa_chain": [
-      {
-        "question": "How many children do Tom Hanks and Rita Wilson have together?",
-        "answer": "4",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:23:16",
-    "intermediate_questions": [
-      "How many children do Tom Hanks and Rita Wilson have together?"
-    ]
-  },
-  {
-    "id": "13e98c1b-0893-43c7-b414-375ab0842ba8",
-    "question": "which movie has a higher budget, poor things or bob marley one love?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the budget of the movie 'Poor Things'?\")\nanswer_2: str = qa_model(\"What is the budget of the movie 'Bob Marley: One Love'?\")",
-    "final_answer": "Bob Marley: One Love",
-    "intermediate_answers": {
-      "answer_1": "As of my last update, the budget for the movie 'Poor Things' is unknown.",
-      "answer_2": "$5 million"
-    },
-    "raw_response": "Bob Marley: One Love",
-    "qa_chain": [
-      {
-        "question": "What is the budget of the movie 'Poor Things'?",
-        "answer": "As of my last update, the budget for the movie 'Poor Things' is unknown.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the budget of the movie 'Bob Marley: One Love'?",
-        "answer": "$5 million",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:23:34",
-    "intermediate_questions": [
-      "What is the budget of the movie 'Poor Things'?",
-      "What is the budget of the movie 'Bob Marley: One Love'?"
-    ]
-  },
-  {
-    "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
-    "question": "who are the original bad boy pistons?",
-    "dsl_string": "answer_1: str = qa_model(\"Which NBA team was known as the 'Bad Boy Pistons'?\")\nanswer_2: str = qa_model(\"Who were the original players on the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Dave Bing, Bill Davidson",
-    "intermediate_answers": {
-      "answer_1": "Detroit Pistons",
-      "answer_2": "Dave Bing, Bill Davidson, Earl Lloyd, John Havlicek (traded before debut), Kareem Abdul-Jabbar (drafted but did not play for Pistons)"
-    },
-    "raw_response": "Dave Bing, Bill Davidson",
-    "qa_chain": [
-      {
-        "question": "Which NBA team was known as the 'Bad Boy Pistons'?",
-        "answer": "Detroit Pistons",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who were the original players on the Detroit Pistons?",
-        "answer": "Dave Bing, Bill Davidson, Earl Lloyd, John Havlicek (traded before debut), Kareem Abdul-Jabbar (drafted but did not play for Pistons)",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:23:50",
-    "intermediate_questions": [
-      "Which NBA team was known as the 'Bad Boy Pistons'?",
-      "Who were the original players on the {answer_1}?"
-    ]
-  },
-  {
-    "id": "7409ebf3-1f98-405b-8a27-f683df661034",
-    "question": "between the great war and love again, which came out later?",
-    "dsl_string": "answer_1: str = qa_model(\"When was 'The Great War' released?\")\nanswer_2: str = qa_model(\"When was 'Love Again' released?\")\nanswer_3: str = qa_model(\"Which of these dates is later: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "The movie 'Love Again' came out later.",
-    "intermediate_answers": {
-      "answer_1": "1978-12-25",
-      "answer_2": "2022-09-02",
-      "answer_3": "2022-09-02"
-    },
-    "raw_response": "The movie 'Love Again' came out later.",
-    "qa_chain": [
-      {
-        "question": "When was 'The Great War' released?",
-        "answer": "1978-12-25",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was 'Love Again' released?",
-        "answer": "2022-09-02",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which of these dates is later: 1978-12-25 or 2022-09-02?",
-        "answer": "2022-09-02",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:23:56",
-    "intermediate_questions": [
-      "When was 'The Great War' released?",
-      "When was 'Love Again' released?",
-      "Which of these dates is later: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
-    "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?\")\nanswer_2: str = qa_model(\"What was the total offensive scoring output for the Houston Rockets in December 2022?\")",
-    "final_answer": "No, it was less.\n\nExplanation: The Oklahoma City Thunder scored 986 points while the Houston Rockets scored 987 points in December 2022.",
-    "intermediate_answers": {
-      "answer_1": "986 points",
-      "answer_2": "987 points"
-    },
-    "raw_response": "No, it was less.\n\nExplanation: The Oklahoma City Thunder scored 986 points while the Houston Rockets scored 987 points in December 2022.",
-    "qa_chain": [
-      {
-        "question": "What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?",
-        "answer": "986 points",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the total offensive scoring output for the Houston Rockets in December 2022?",
-        "answer": "987 points",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:24:00",
-    "intermediate_questions": [
-      "What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?",
-      "What was the total offensive scoring output for the Houston Rockets in December 2022?"
-    ]
-  },
-  {
-    "id": "526dc363-0164-44ae-b807-9c849e561aaf",
-    "question": "what kind of meat do koalas eat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the diet classification of a koala?\")\nanswer_2: str = qa_model(\"What kind of meat do {answer_1}s eat?\", answer_1=answer_1)",
-    "final_answer": "Koalas do not eat meat.",
-    "intermediate_answers": {
-      "answer_1": "Herbivore",
-      "answer_2": "Herbivores do not eat meat."
-    },
-    "raw_response": "Koalas do not eat meat.",
-    "qa_chain": [
-      {
-        "question": "What is the diet classification of a koala?",
-        "answer": "Herbivore",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What kind of meat do Herbivores eat?",
-        "answer": "Herbivores do not eat meat.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:24:11",
-    "intermediate_questions": [
-      "What is the diet classification of a koala?",
-      "What kind of meat do {answer_1}s eat?"
-    ]
-  },
-  {
-    "id": "89e63c8a-1be3-4790-a381-d56b0b022231",
-    "question": "which export product was traded more in 2015, cars or phone system devices?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the global export value of cars in 2015?\")\nanswer_2: str = qa_model(\"What was the global export value of phone system devices in 2015?\")",
-    "final_answer": "Cars were traded more in 2015.\n\nExplanation: The global export value of cars ($1.8 trillion) was greater than the global export value of phone system devices ($389 billion) in 2015.",
-    "intermediate_answers": {
-      "answer_1": "$1.8 trillion",
-      "answer_2": "$389 billion"
-    },
-    "raw_response": "Cars were traded more in 2015.\n\nExplanation: The global export value of cars ($1.8 trillion) was greater than the global export value of phone system devices ($389 billion) in 2015.",
-    "qa_chain": [
-      {
-        "question": "What was the global export value of cars in 2015?",
-        "answer": "$1.8 trillion",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the global export value of phone system devices in 2015?",
-        "answer": "$389 billion",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:24:23",
-    "intermediate_questions": [
-      "What was the global export value of cars in 2015?",
-      "What was the global export value of phone system devices in 2015?"
-    ]
-  },
-  {
-    "id": "8057669d-3e4a-4d11-a9e0-20982e83cdae",
-    "question": "during the 2023-01 season, did miami heat end up scoring more points than oklahoma city thunder did?",
-    "dsl_string": "answer_1: str = qa_model(\"What were the total points scored by the Miami Heat during the 2022-2023 NBA season?\")\nanswer_2: str = qa_model(\"What were the total points scored by the Oklahoma City Thunder during the 2022-2023 NBA season?\")\nanswer_3: str = qa_model(\"Did {answer_1} score more points than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "The comparison cannot be made since both the 2023-01 season and the scores for either team have not occurred yet.",
-    "intermediate_answers": {
-      "answer_1": "As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for the Miami Heat.",
-      "answer_2": "As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for any team at this point.",
-      "answer_3": "The 2022-2023 NBA season score for Miami Heat is unknown.\nThe scores for teams during the 2022-2023 NBA season are currently unknown."
-    },
-    "raw_response": "The comparison cannot be made since both the 2023-01 season and the scores for either team have not occurred yet.",
-    "qa_chain": [
-      {
-        "question": "What were the total points scored by the Miami Heat during the 2022-2023 NBA season?",
-        "answer": "As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for the Miami Heat.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What were the total points scored by the Oklahoma City Thunder during the 2022-2023 NBA season?",
-        "answer": "As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for any team at this point.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Did As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for the Miami Heat. score more points than As of my last update, the 2022-2023 NBA season has not started yet, so I cannot provide the score for any team at this point.?",
-        "answer": "The 2022-2023 NBA season score for Miami Heat is unknown.\nThe scores for teams during the 2022-2023 NBA season are currently unknown.",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:24:29",
-    "intermediate_questions": [
-      "What were the total points scored by the Miami Heat during the 2022-2023 NBA season?",
-      "What were the total points scored by the Oklahoma City Thunder during the 2022-2023 NBA season?",
-      "Did {answer_1} score more points than {answer_2}?"
-    ]
-  },
-  {
-    "id": "f22f77fb-145f-49a9-8652-ec0f2a85b014",
-    "question": "what's the language that garbage: one mile high... live was released publicly in?",
-    "dsl_string": "answer_1: str = qa_model(\"What language was 'garbage: one mile high... live' released in?\")",
-    "final_answer": "The language that 'Garbage: One Mile High... Live' was released in is English.",
-    "intermediate_answers": {
-      "answer_1": "English"
-    },
-    "raw_response": "The language that 'Garbage: One Mile High... Live' was released in is English.",
-    "qa_chain": [
-      {
-        "question": "What language was 'garbage: one mile high... live' released in?",
-        "answer": "English",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:25:09",
-    "intermediate_questions": [
-      "What language was 'garbage: one mile high... live' released in?"
-    ]
-  },
-  {
-    "id": "8c17fc19-f436-45ab-bb67-b5a73c39cd41",
-    "question": "how many countries was \"inception\" filmed in?",
-    "dsl_string": "answer_1: str = qa_model(\"In which countries was the movie 'Inception' filmed?\")\nanswer_2: str = qa_model(\"How many countries are listed in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "3\n(counted the number of countries from the initial answer)",
-    "intermediate_answers": {
-      "answer_1": "Canada; United Kingdom; Japan",
-      "answer_2": "There is no list of countries within Canada.; There are no countries listed within 'United Kingdom'.; There is no list of countries within Japan."
-    },
-    "raw_response": "3\n(counted the number of countries from the initial answer)",
-    "qa_chain": [
-      {
-        "question": "In which countries was the movie 'Inception' filmed?",
-        "answer": "Canada; United Kingdom; Japan",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many countries are listed in '{answer_1}'?",
-        "answer": "There is no list of countries within Canada.; There are no countries listed within 'United Kingdom'.; There is no list of countries within Japan.",
-        "variable": "answer_2",
-        "multi_answer": true,
-        "resolved_questions": [
-          "How many countries are listed in 'Canada'?",
-          "How many countries are listed in 'United Kingdom'?",
-          "How many countries are listed in 'Japan'?"
-        ],
-        "individual_answers": [
-          "There is no list of countries within Canada.",
-          "There are no countries listed within 'United Kingdom'.",
-          "There is no list of countries within Japan."
-        ]
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:25:19",
-    "intermediate_questions": [
-      "In which countries was the movie 'Inception' filmed?",
-      "How many countries are listed in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "a0dd8a0d-e8a9-46d7-b930-e30af0cb3671",
-    "question": "is annie the initial name this movie had?",
-    "dsl_string": "answer_1: str = qa_model(\"What movie are you referring to?\")\nanswer_2: str = qa_model(\"Was 'Annie' the initial name of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "No, Annie is not the initial name of this movie (The Matrix).",
-    "intermediate_answers": {
-      "answer_1": "The Matrix",
-      "answer_2": "No, 'Annie' was not the original title for 'The Matrix'."
-    },
-    "raw_response": "No, Annie is not the initial name of this movie (The Matrix).",
-    "qa_chain": [
-      {
-        "question": "What movie are you referring to?",
-        "answer": "The Matrix",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Was 'Annie' the initial name of 'The Matrix'?",
-        "answer": "No, 'Annie' was not the original title for 'The Matrix'.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:26:01",
-    "intermediate_questions": [
-      "What movie are you referring to?",
-      "Was 'Annie' the initial name of '{answer_1}'?"
-    ]
-  },
-  {
     "id": "61843ef2-b106-4a71-8dca-72c6b483733b",
     "question": "what is the driving side in mallorca?",
     "dsl_string": "answer_1: str = qa_model(\"In which country is Mallorca located?\")\nanswer_2: str = qa_model(\"What is the driving side in {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Right explanation: Since Mallorca is part of Spain, it follows the same traffic rules including right-side driving.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Spain",
       "answer_2": "Right"
     },
-    "raw_response": "answer: Right\n\nexplanation: Since Mallorca is part of Spain, it follows the same traffic rules including right-side driving.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "In which country is Mallorca located?",
         "answer": "Spain",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Spain",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What is the driving side in Spain?",
         "answer": "Right",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Right",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "answer: Right\n\nexplanation: Since Mallorca is part of Spain, it follows the same traffic rules including right-side driving.",
+    "raw_response": "answer: Right\n\nexplanation: Since Mallorca is part of Spain, it follows the same traffic rules including right-side driving.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:26:04",
     "intermediate_questions": [
       "In which country is Mallorca located?",
@@ -1212,31 +220,31 @@
     "question": "what is the elevation of the capital of nebraska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Nebraska?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The elevation of the capital of Nebraska is 209 meters.\n\nExplanation: Using the information from the reasoning chain, we know that Omaha is the capital of Nebraska and its elevation is 209 meters.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Omaha",
       "answer_2": "209 meters (751 feet)"
     },
-    "raw_response": "The elevation of the capital of Nebraska is 209 meters.\n\nExplanation: Using the information from the reasoning chain, we know that Omaha is the capital of Nebraska and its elevation is 209 meters.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What is the capital of Nebraska?",
         "answer": "Omaha",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Omaha",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What is the elevation of Omaha?",
         "answer": "209 meters (751 feet)",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "209 meters (751 feet)",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "The elevation of the capital of Nebraska is 209 meters.\n\nExplanation: Using the information from the reasoning chain, we know that Omaha is the capital of Nebraska and its elevation is 209 meters.",
+    "raw_response": "The elevation of the capital of Nebraska is 209 meters.\n\nExplanation: Using the information from the reasoning chain, we know that Omaha is the capital of Nebraska and its elevation is 209 meters.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:26:36",
     "intermediate_questions": [
       "What is the capital of Nebraska?",
@@ -1248,31 +256,31 @@
     "question": "what age did abraham lincoln begin his presidency?",
     "dsl_string": "answer_1: str = qa_model(\"When did Abraham Lincoln begin his presidency?\")\nanswer_2: str = qa_model(\"How old was Abraham Lincoln on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "56",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "1861-03-04",
       "answer_2": "56"
     },
-    "raw_response": "56",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When did Abraham Lincoln begin his presidency?",
         "answer": "1861-03-04",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1861-03-04",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "How old was Abraham Lincoln on 1861-03-04?",
         "answer": "56",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "56",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "56",
+    "raw_response": "56",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:26:42",
     "intermediate_questions": [
       "When did Abraham Lincoln begin his presidency?",
@@ -1280,198 +288,43 @@
     ]
   },
   {
-    "id": "5268e83b-ba85-44a3-b8eb-f3a494ed053f",
-    "question": "which hotel chain is paris hilton associated with?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the family name of Paris Hilton?\")\nanswer_2: str = qa_model(\"Which hotel chain is associated with the {answer_1} family?\", answer_1=answer_1)",
-    "final_answer": "Hilton Hotels & Resorts",
-    "intermediate_answers": {
-      "answer_1": "Hilton",
-      "answer_2": "Hilton Hotels & Resorts"
-    },
-    "raw_response": "Hilton Hotels & Resorts",
-    "qa_chain": [
-      {
-        "question": "What is the family name of Paris Hilton?",
-        "answer": "Hilton",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which hotel chain is associated with the Hilton family?",
-        "answer": "Hilton Hotels & Resorts",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:07",
-    "intermediate_questions": [
-      "What is the family name of Paris Hilton?",
-      "Which hotel chain is associated with the {answer_1} family?"
-    ]
-  },
-  {
-    "id": "2654d54a-202e-438f-afa8-44738ebe40ce",
-    "question": "does a rhino or a grizzly bear weigh more?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the average weight of a rhino?\")\nanswer_2: str = qa_model(\"What is the average weight of a grizzly bear?\")\nanswer_3: str = qa_model(\"Does {answer_1} or {answer_2} weigh more?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Rhino",
-    "intermediate_answers": {
-      "answer_1": "800 - 2500 kg",
-      "answer_2": "150 - 680 kg",
-      "answer_3": "800 - 2500 kg"
-    },
-    "raw_response": "Rhino",
-    "qa_chain": [
-      {
-        "question": "What is the average weight of a rhino?",
-        "answer": "800 - 2500 kg",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the average weight of a grizzly bear?",
-        "answer": "150 - 680 kg",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does 800 - 2500 kg or 150 - 680 kg weigh more?",
-        "answer": "800 - 2500 kg",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:13",
-    "intermediate_questions": [
-      "What is the average weight of a rhino?",
-      "What is the average weight of a grizzly bear?",
-      "Does {answer_1} or {answer_2} weigh more?"
-    ]
-  },
-  {
-    "id": "9f3cc83b-f753-48f4-89fd-8d38236525b0",
-    "question": "did the song the globe come out before the wedding?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the song 'The Globe' released?\")\nanswer_2: str = qa_model(\"When did 'the wedding' take place?\")",
-    "final_answer": "Yes",
-    "intermediate_answers": {
-      "answer_1": "2021-09-17",
-      "answer_2": "2022-10-08 (assuming it was on Saturday eight days from October 4th)"
-    },
-    "raw_response": "Yes",
-    "qa_chain": [
-      {
-        "question": "When was the song 'The Globe' released?",
-        "answer": "2021-09-17",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When did 'the wedding' take place?",
-        "answer": "2022-10-08 (assuming it was on Saturday eight days from October 4th)",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:23",
-    "intermediate_questions": [
-      "When was the song 'The Globe' released?",
-      "When did 'the wedding' take place?"
-    ]
-  },
-  {
-    "id": "238128ae-937c-423b-a88d-7d7ec8ddbab8",
-    "question": "who is younger, timothee chalamet or tom holland?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Timothée Chalamet's date of birth?\")\nanswer_2: str = qa_model(\"What is Tom Holland's date of birth?\")",
-    "final_answer": "Timothée Chalamet explanation: By comparing their dates of birth, we find that Timothée Chalamet was born earlier than Tom Holland.",
-    "intermediate_answers": {
-      "answer_1": "1995-12-22",
-      "answer_2": "1996-08-01"
-    },
-    "raw_response": "answer: Timothée Chalamet\n\nexplanation: By comparing their dates of birth, we find that Timothée Chalamet was born earlier than Tom Holland.",
-    "qa_chain": [
-      {
-        "question": "What is TimothÃ©e Chalamet's date of birth?",
-        "answer": "1995-12-22",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is Tom Holland's date of birth?",
-        "answer": "1996-08-01",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:26",
-    "intermediate_questions": [
-      "What is TimothÃ©e Chalamet's date of birth?",
-      "What is Tom Holland's date of birth?"
-    ]
-  },
-  {
     "id": "020f4f35-eb92-4e66-b3f4-71a85a3f37c4",
     "question": "at what age did usher perform in the half time show of superbowl?",
     "dsl_string": "answer_1: str = qa_model(\"When did Usher perform at the Super Bowl halftime show?\")\nanswer_2: str = qa_model(\"When was Usher born?\")\nanswer_3: str = qa_model(\"How old was Usher on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Usher never performed at the Super Bowl halftime show.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Usher did not perform at the Super Bowl halftime show on 2022-10-04.",
       "answer_2": "1978-10-14",
       "answer_3": "Usher was born on October 14, 1976. As of 2022-10-04, he would be 46 years old."
     },
-    "raw_response": "Usher never performed at the Super Bowl halftime show.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When did Usher perform at the Super Bowl halftime show?",
         "answer": "Usher did not perform at the Super Bowl halftime show on 2022-10-04.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Usher did not perform at the Super Bowl halftime show on 2022-10-04.",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When was Usher born?",
         "answer": "1978-10-14",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1978-10-14",
+        "multi_answer": false
       },
       {
+        "variable": "answer_3",
         "question": "How old was Usher on Usher did not perform at the Super Bowl halftime show on 2022-10-04.?",
         "answer": "Usher was born on October 14, 1976. As of 2022-10-04, he would be 46 years old.",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Usher was born on October 14, 1976. As of 2022-10-04, he would be 46 years old.",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Usher never performed at the Super Bowl halftime show.",
+    "raw_response": "Usher never performed at the Super Bowl halftime show.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:27:35",
     "intermediate_questions": [
       "When did Usher perform at the Super Bowl halftime show?",
@@ -1480,169 +333,35 @@
     ]
   },
   {
-    "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
-    "question": "how many actors were in the first matrix movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the first Matrix movie?\")\nanswer_2: str = qa_model(\"How many actors were in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "5 explanation: From the provided reasoning chain, we find out that the first Matrix movie has 5 actors.",
-    "intermediate_answers": {
-      "answer_1": "The Matrix",
-      "answer_2": "5"
-    },
-    "raw_response": "answer: 5\n\nexplanation: From the provided reasoning chain, we find out that the first Matrix movie has 5 actors.",
-    "qa_chain": [
-      {
-        "question": "What is the title of the first Matrix movie?",
-        "answer": "The Matrix",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many actors were in 'The Matrix'?",
-        "answer": "5",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:54",
-    "intermediate_questions": [
-      "What is the title of the first Matrix movie?",
-      "How many actors were in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "b37f5b5c-39e8-49a4-939f-ffdc92967d8e",
-    "question": "what was the first movie to feature a person who can manipulate and control the fabric of reality itself?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the term for a character who can manipulate reality?\")\nanswer_2: str = qa_model(\"What was the first movie to feature a {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "First Movie Featuring a Reality Warper: X-Men (2000) - Professor X",
-    "intermediate_answers": {
-      "answer_1": "Reality Warper",
-      "answer_2": "The first movie featuring a Reality Warper was X-Men (2000), specifically Charles Xavier/Professor X."
-    },
-    "raw_response": "First Movie Featuring a Reality Warper: X-Men (2000) - Professor X",
-    "qa_chain": [
-      {
-        "question": "What is the term for a character who can manipulate reality?",
-        "answer": "Reality Warper",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the first movie to feature a Reality Warper?",
-        "answer": "The first movie featuring a Reality Warper was X-Men (2000), specifically Charles Xavier/Professor X.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:27:57",
-    "intermediate_questions": [
-      "What is the term for a character who can manipulate reality?",
-      "What was the first movie to feature a {answer_1}?"
-    ]
-  },
-  {
-    "id": "d8d0c89f-6720-465e-b0d5-a0f7aeb9a2af",
-    "question": "was haunted house released before the year 1960?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Haunted House released?\")",
-    "final_answer": "Yes\n\nExplanation: The release date of Haunted House is earlier than 1960.",
-    "intermediate_answers": {
-      "answer_1": "1957-10-16"
-    },
-    "raw_response": "Yes\n\nExplanation: The release date of Haunted House is earlier than 1960.",
-    "qa_chain": [
-      {
-        "question": "When was Haunted House released?",
-        "answer": "1957-10-16",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:28:25",
-    "intermediate_questions": [
-      "When was Haunted House released?"
-    ]
-  },
-  {
-    "id": "4df24305-ca3a-4f34-b551-11d7efec60fe",
-    "question": "at first, when the clapper was released what was its original language?",
-    "dsl_string": "answer_1: str = qa_model(\"What is 'The Clapper'?\")\nanswer_2: str = qa_model(\"What was the original language of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Original language cannot be determined",
-    "intermediate_answers": {
-      "answer_1": "A brand of motion sensor light switch",
-      "answer_2": "The original language of the product name 'A brand of motion sensor light switch' cannot be determined from the provided information."
-    },
-    "raw_response": "Original language cannot be determined",
-    "qa_chain": [
-      {
-        "question": "What is 'The Clapper'?",
-        "answer": "A brand of motion sensor light switch",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the original language of 'A brand of motion sensor light switch'?",
-        "answer": "The original language of the product name 'A brand of motion sensor light switch' cannot be determined from the provided information.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:28:59",
-    "intermediate_questions": [
-      "What is 'The Clapper'?",
-      "What was the original language of '{answer_1}'?"
-    ]
-  },
-  {
     "id": "d6ed2e39-aa0d-4d1b-a975-f400eb859e63",
     "question": "when did the lead actor of die hard get married?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the lead actor in the movie 'Die Hard'?\")\nanswer_2: str = qa_model(\"When did {answer_1} get married?\", answer_1=answer_1)",
     "final_answer": "1987-03-21",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Bruce Willis",
       "answer_2": "1987-03-21"
     },
-    "raw_response": "1987-03-21",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who is the lead actor in the movie 'Die Hard'?",
         "answer": "Bruce Willis",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Bruce Willis",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When did Bruce Willis get married?",
         "answer": "1987-03-21",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1987-03-21",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "1987-03-21",
+    "raw_response": "1987-03-21",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:29:15",
     "intermediate_questions": [
       "Who is the lead actor in the movie 'Die Hard'?",
@@ -1650,153 +369,35 @@
     ]
   },
   {
-    "id": "1971dc12-ec22-4e16-a6a2-ce45c482d72f",
-    "question": "how many times has bjorn borg won the australian open singles title?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Bjorn Borg's record in the Australian Open singles tournament?\")\nanswer_2: str = qa_model(\"How many times did {answer_1} result in a win?\", answer_1=answer_1)",
-    "final_answer": "No wins",
-    "intermediate_answers": {
-      "answer_1": "Bjorn Borg did not compete in the Australian Open during his career.",
-      "answer_2": "6"
-    },
-    "raw_response": "No wins",
-    "qa_chain": [
-      {
-        "question": "What is Bjorn Borg's record in the Australian Open singles tournament?",
-        "answer": "Bjorn Borg did not compete in the Australian Open during his career.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many times did Bjorn Borg did not compete in the Australian Open during his career. result in a win?",
-        "answer": "6",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:29:21",
-    "intermediate_questions": [
-      "What is Bjorn Borg's record in the Australian Open singles tournament?",
-      "How many times did {answer_1} result in a win?"
-    ]
-  },
-  {
-    "id": "c4beea56-f5f5-4762-b228-cd3bc4a67be9",
-    "question": "which film had the bigger budget, inside out or finding dory?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the budget of the film 'Inside Out'?\")\nanswer_2: str = qa_model(\"What was the budget of the film 'Finding Dory'?\")\nanswer_3: str = qa_model(\"Which film had a bigger budget, 'Inside Out' with {answer_1} or 'Finding Dory' with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Inside Out ($175 million)",
-    "intermediate_answers": {
-      "answer_1": "$175 million",
-      "answer_2": "$135 million",
-      "answer_3": "Inside Out ($175 million)"
-    },
-    "raw_response": "Inside Out ($175 million)",
-    "qa_chain": [
-      {
-        "question": "What was the budget of the film 'Inside Out'?",
-        "answer": "$175 million",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the budget of the film 'Finding Dory'?",
-        "answer": "$135 million",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which film had a bigger budget, 'Inside Out' with $175 million or 'Finding Dory' with $135 million?",
-        "answer": "Inside Out ($175 million)",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:29:37",
-    "intermediate_questions": [
-      "What was the budget of the film 'Inside Out'?",
-      "What was the budget of the film 'Finding Dory'?",
-      "Which film had a bigger budget, 'Inside Out' with {answer_1} or 'Finding Dory' with {answer_2}?"
-    ]
-  },
-  {
-    "id": "6dd15f3e-f4ea-4890-b4a1-af8f17d6936f",
-    "question": "in their final eng-premier league game, did fulham have the home advantage or did they have to play away from home?",
-    "dsl_string": "answer_1: str = qa_model(\"What was Fulham's final English Premier League game?\")\nanswer_2: str = qa_model(\"Was '{answer_1}' a home or away game for Fulham?\", answer_1=answer_1)",
-    "final_answer": "Home advantage",
-    "intermediate_answers": {
-      "answer_1": "2022-05-22 (FUL vs WOL)",
-      "answer_2": "Home"
-    },
-    "raw_response": "Home advantage",
-    "qa_chain": [
-      {
-        "question": "What was Fulham's final English Premier League game?",
-        "answer": "2022-05-22 (FUL vs WOL)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Was '2022-05-22 (FUL vs WOL)' a home or away game for Fulham?",
-        "answer": "Home",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:29:45",
-    "intermediate_questions": [
-      "What was Fulham's final English Premier League game?",
-      "Was '{answer_1}' a home or away game for Fulham?"
-    ]
-  },
-  {
     "id": "118896a1-8124-482a-9201-4aaf1903618d",
     "question": "when was green day's third studio album released?",
     "dsl_string": "answer_1: str = qa_model(\"What is the third studio album by Green Day?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
     "final_answer": "2004-10-20",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "American Idiot",
       "answer_2": "2004-10-20"
     },
-    "raw_response": "2004-10-20",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What is the third studio album by Green Day?",
         "answer": "American Idiot",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "American Idiot",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When was 'American Idiot' released?",
         "answer": "2004-10-20",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2004-10-20",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "2004-10-20",
+    "raw_response": "2004-10-20",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:29:53",
     "intermediate_questions": [
       "What is the third studio album by Green Day?",
@@ -1804,215 +405,35 @@
     ]
   },
   {
-    "id": "743280f5-0ea6-4e44-a570-df0f8911976c",
-    "question": "what was the original language that extortion came out in?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the most prominent work titled 'Extortion'?\")\nanswer_2: str = qa_model(\"What was the original language of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "The original language of 'Extortion', referencing the novel 'The Extortionist', is English.",
-    "intermediate_answers": {
-      "answer_1": "The novel \"The Extortionist\" by William C. Tuttle Jr.",
-      "answer_2": "English"
-    },
-    "raw_response": "The original language of 'Extortion', referencing the novel 'The Extortionist', is English.",
-    "qa_chain": [
-      {
-        "question": "What is the most prominent work titled 'Extortion'?",
-        "answer": "The novel \"The Extortionist\" by William C. Tuttle Jr.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the original language of 'The novel \"The Extortionist\" by William C. Tuttle Jr.'?",
-        "answer": "English",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:30:23",
-    "intermediate_questions": [
-      "What is the most prominent work titled 'Extortion'?",
-      "What was the original language of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "589a531e-6644-4715-98a1-c148ddc5f07f",
-    "question": "in 2022, which basketball team had more overall victories, san antonio spurs or minnesota timberwolves?",
-    "dsl_string": "answer_1: str = qa_model(\"How many overall victories did the San Antonio Spurs have in 2022?\")\nanswer_2: str = qa_model(\"How many overall victories did the Minnesota Timberwolves have in 2022?\")",
-    "final_answer": "Minnesota Timberwolves",
-    "intermediate_answers": {
-      "answer_1": "The San Antonio Spurs had no overall victories recorded for the year 2022.",
-      "answer_2": "25"
-    },
-    "raw_response": "Minnesota Timberwolves",
-    "qa_chain": [
-      {
-        "question": "How many overall victories did the San Antonio Spurs have in 2022?",
-        "answer": "The San Antonio Spurs had no overall victories recorded for the year 2022.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many overall victories did the Minnesota Timberwolves have in 2022?",
-        "answer": "25",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:30:32",
-    "intermediate_questions": [
-      "How many overall victories did the San Antonio Spurs have in 2022?",
-      "How many overall victories did the Minnesota Timberwolves have in 2022?"
-    ]
-  },
-  {
-    "id": "5b960aa4-51dc-46e9-8dea-d845f2d169bf",
-    "question": "which artist has been performing for longer, shakira or machine gun kelly?",
-    "dsl_string": "answer_1: str = qa_model(\"When did Shakira begin her music career?\")\nanswer_2: str = qa_model(\"When did Machine Gun Kelly begin his music career?\")",
-    "final_answer": "Shakira explanation: Compare their start dates in music careers (Shakira started earlier than MGK).",
-    "intermediate_answers": {
-      "answer_1": "1989-10-02",
-      "answer_2": "2006"
-    },
-    "raw_response": "answer: Shakira\n\nexplanation: Compare their start dates in music careers (Shakira started earlier than MGK).",
-    "qa_chain": [
-      {
-        "question": "When did Shakira begin her music career?",
-        "answer": "1989-10-02",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When did Machine Gun Kelly begin his music career?",
-        "answer": "2006",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:30:48",
-    "intermediate_questions": [
-      "When did Shakira begin her music career?",
-      "When did Machine Gun Kelly begin his music career?"
-    ]
-  },
-  {
-    "id": "2541585d-77b9-4af7-b5f2-521f452942be",
-    "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-    "dsl_string": "answer_1: str = qa_model(\"When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?\")\nanswer_2: str = qa_model(\"What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2007-10-19T00:00:00\n\nExplanation: The movie premiered at midnight on its release date.",
-    "intermediate_answers": {
-      "answer_1": "2007-10-19",
-      "answer_2": "2007-10-19T00:00:00"
-    },
-    "raw_response": "2007-10-19T00:00:00\n\nExplanation: The movie premiered at midnight on its release date.",
-    "qa_chain": [
-      {
-        "question": "When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?",
-        "answer": "2007-10-19",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on 2007-10-19?",
-        "answer": "2007-10-19T00:00:00",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:30:57",
-    "intermediate_questions": [
-      "When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?",
-      "What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?"
-    ]
-  },
-  {
-    "id": "f4a17422-036e-4361-b713-7790a2ed0971",
-    "question": "what is the name used to refer to mount spurr in tanaina?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Mount Spurr?\")\nanswer_2: str = qa_model(\"What is the Tanaina name for {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Denali",
-    "intermediate_answers": {
-      "answer_1": "Active stratovolcano",
-      "answer_2": "Denali"
-    },
-    "raw_response": "Denali",
-    "qa_chain": [
-      {
-        "question": "What is Mount Spurr?",
-        "answer": "Active stratovolcano",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the Tanaina name for Active stratovolcano?",
-        "answer": "Denali",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:31:48",
-    "intermediate_questions": [
-      "What is Mount Spurr?",
-      "What is the Tanaina name for {answer_1}?"
-    ]
-  },
-  {
     "id": "cdc413a0-1cb3-4100-b841-71ef9224808f",
     "question": "at what age was lorne michaels when he produced his first film?",
     "dsl_string": "answer_1: str = qa_model(\"What was the first film produced by Lorne Michaels?\")\nanswer_2: str = qa_model(\"How old was Lorne Michaels when '{answer_1}' was released?\", answer_1=answer_1)",
     "final_answer": "Could not determine due to lack of birthdate information. Explanation: To find out someone's age at a specific point in time requires their birthdate, which wasn't provided in the given reasoning chain.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "The first film produced by Lorne Michaels was \"Saturday Night Live: The First Five Years.\"",
       "answer_2": "1975-10-04 \\=> YYYY = 1975; Age of Lorne Michaels would be calculated relative to this year. However, without knowing his birthdate, it cannot be determined how old he was at the release of the film."
     },
-    "raw_response": "Answer: Could not determine due to lack of birthdate information.\n\nExplanation: To find out someone's age at a specific point in time requires their birthdate, which wasn't provided in the given reasoning chain.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What was the first film produced by Lorne Michaels?",
         "answer": "The first film produced by Lorne Michaels was \"Saturday Night Live: The First Five Years.\"",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "The first film produced by Lorne Michaels was \"Saturday Night Live: The First Five Years.\"",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "How old was Lorne Michaels when 'The first film produced by Lorne Michaels was \"Saturday Night Live: The First Five Years.\"' was released?",
         "answer": "1975-10-04 \\=> YYYY = 1975; Age of Lorne Michaels would be calculated relative to this year. However, without knowing his birthdate, it cannot be determined how old he was at the release of the film.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1975-10-04 \\=> YYYY = 1975; Age of Lorne Michaels would be calculated relative to this year. However, without knowing his birthdate, it cannot be determined how old he was at the release of the film.",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Answer: Could not determine due to lack of birthdate information.\n\nExplanation: To find out someone's age at a specific point in time requires their birthdate, which wasn't provided in the given reasoning chain.",
+    "raw_response": "Answer: Could not determine due to lack of birthdate information.\n\nExplanation: To find out someone's age at a specific point in time requires their birthdate, which wasn't provided in the given reasoning chain.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:31:58",
     "intermediate_questions": [
       "What was the first film produced by Lorne Michaels?",
@@ -2020,159 +441,35 @@
     ]
   },
   {
-    "id": "0308e86f-757c-4eb7-8d3a-7084809a9b19",
-    "question": "which date did one direction release their first album?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of One Direction's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
-    "final_answer": "2011-11-15 (The albums were initially released in the UK on November 15th, 2011, but the US version was released on March 20th, 2012. The question asks for the initial release date.)",
-    "intermediate_answers": {
-      "answer_1": "\"Up All Night\"",
-      "answer_2": "1987-06-15"
-    },
-    "raw_response": "2011-11-15 (The albums were initially released in the UK on November 15th, 2011, but the US version was released on March 20th, 2012. The question asks for the initial release date.)",
-    "qa_chain": [
-      {
-        "question": "What is the title of One Direction's first album?",
-        "answer": "\"Up All Night\"",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When was '\"Up All Night\"' released?",
-        "answer": "1987-06-15",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:32:06",
-    "intermediate_questions": [
-      "What is the title of One Direction's first album?",
-      "When was '{answer_1}' released?"
-    ]
-  },
-  {
-    "id": "5f93e293-4617-4eb0-baac-4ce2da4c236e",
-    "question": "what was the location where vincent van gogh painted number 17a?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the painting by Vincent van Gogh known as 'number 17a'?\")\nanswer_2: str = qa_model(\"Where was '{answer_1}' painted?\", answer_1=answer_1)",
-    "final_answer": "Avignon, France",
-    "intermediate_answers": {
-      "answer_1": "Starry Night Over the Rhone",
-      "answer_2": "Avignon, France"
-    },
-    "raw_response": "Avignon, France",
-    "qa_chain": [
-      {
-        "question": "What is the painting by Vincent van Gogh known as 'number 17a'?",
-        "answer": "Starry Night Over the Rhone",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Where was 'Starry Night Over the Rhone' painted?",
-        "answer": "Avignon, France",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:32:13",
-    "intermediate_questions": [
-      "What is the painting by Vincent van Gogh known as 'number 17a'?",
-      "Where was '{answer_1}' painted?"
-    ]
-  },
-  {
-    "id": "9950554b-fb39-4df8-a68c-a959036c45ac",
-    "question": "was god's not dead too the title originally chosen for that movie?",
-    "dsl_string": "answer_1: str = qa_model(\"Was 'God's Not Dead 2' the original title for the movie 'God's Not Dead 2'?\")",
-    "final_answer": "No\n\nExplanation: The reasoning chain does not indicate that 'God's Not Dead 2' was initially titled 'God's Not Dead'.",
-    "intermediate_answers": {
-      "answer_1": "Yes"
-    },
-    "raw_response": "No\n\nExplanation: The reasoning chain does not indicate that 'God's Not Dead 2' was initially titled 'God's Not Dead'.",
-    "qa_chain": [
-      {
-        "question": "Was 'God's Not Dead 2' the original title for the movie 'God's Not Dead 2'?",
-        "answer": "Yes",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:32:53",
-    "intermediate_questions": [
-      "Was 'God's Not Dead 2' the original title for the movie 'God's Not Dead 2'?"
-    ]
-  },
-  {
-    "id": "c7c019ce-6619-4181-931a-2c3e2d867ada",
-    "question": "what role did scarlett johansson play in harry potter?",
-    "dsl_string": "answer_1: str = qa_model(\"What role did Scarlett Johansson play in the Harry Potter film series?\")",
-    "final_answer": "None explanation: Based on her non-appearance in the Harry Potter film series.",
-    "intermediate_answers": {
-      "answer_1": "Scarlett Johansson did not appear in the Harry Potter film series."
-    },
-    "raw_response": "answer: None\n\nexplanation: Based on her non-appearance in the Harry Potter film series.",
-    "qa_chain": [
-      {
-        "question": "What role did Scarlett Johansson play in the Harry Potter film series?",
-        "answer": "Scarlett Johansson did not appear in the Harry Potter film series.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:32:56",
-    "intermediate_questions": [
-      "What role did Scarlett Johansson play in the Harry Potter film series?"
-    ]
-  },
-  {
     "id": "d4360848-f6aa-4071-9264-6c60b934ce08",
     "question": "where did the lead designer of java (programming language) receive his ph.d.?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the lead designer of the Java programming language?\")\nanswer_2: str = qa_model(\"Where did {answer_1} receive his Ph.D.?\", answer_1=answer_1)",
     "final_answer": "Carnegie Mellon University",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "James Gosling",
       "answer_2": "Carnegie Mellon University"
     },
-    "raw_response": "Carnegie Mellon University",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who is the lead designer of the Java programming language?",
         "answer": "James Gosling",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "James Gosling",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "Where did James Gosling receive his Ph.D.?",
         "answer": "Carnegie Mellon University",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Carnegie Mellon University",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Carnegie Mellon University",
+    "raw_response": "Carnegie Mellon University",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:33:06",
     "intermediate_questions": [
       "Who is the lead designer of the Java programming language?",
@@ -2180,153 +477,35 @@
     ]
   },
   {
-    "id": "56748ddf-0440-4aa8-bae4-9ce38114f4f1",
-    "question": "which film is longer, knocked up or superbad?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the running time of the film 'Knocked Up'?\")\nanswer_2: str = qa_model(\"What is the running time of the film 'Superbad'?\")\nanswer_3: str = qa_model(\"Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Knocked Up",
-    "intermediate_answers": {
-      "answer_1": "2h 06min",
-      "answer_2": "1 hour 59 minutes",
-      "answer_3": "Knocked Up"
-    },
-    "raw_response": "Knocked Up",
-    "qa_chain": [
-      {
-        "question": "What is the running time of the film 'Knocked Up'?",
-        "answer": "2h 06min",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the running time of the film 'Superbad'?",
-        "answer": "1 hour 59 minutes",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which film is longer, 'Knocked Up' (running time: 2h 06min) or 'Superbad' (running time: 1 hour 59 minutes)?",
-        "answer": "Knocked Up",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:33:17",
-    "intermediate_questions": [
-      "What is the running time of the film 'Knocked Up'?",
-      "What is the running time of the film 'Superbad'?",
-      "Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?"
-    ]
-  },
-  {
-    "id": "82d2902e-c094-45be-a922-52eb100be303",
-    "question": "can you reveal the identity of the individual or entity that owned the company behind the publication of playgirl in 2017?",
-    "dsl_string": "answer_1: str = qa_model(\"Which company published Playgirl magazine in 2017?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2017?\", answer_1=answer_1)",
-    "final_answer": "Quadrant Private Equity explanation: The owner of General Media Partners, who published Playgirl in 2017, was Quadrant Private Equity.",
-    "intermediate_answers": {
-      "answer_1": "General Media Partners",
-      "answer_2": "Quadrant Private Equity"
-    },
-    "raw_response": "answer: Quadrant Private Equity\n\nexplanation: The owner of General Media Partners, who published Playgirl in 2017, was Quadrant Private Equity.",
-    "qa_chain": [
-      {
-        "question": "Which company published Playgirl magazine in 2017?",
-        "answer": "General Media Partners",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who owned General Media Partners in 2017?",
-        "answer": "Quadrant Private Equity",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:33:28",
-    "intermediate_questions": [
-      "Which company published Playgirl magazine in 2017?",
-      "Who owned {answer_1} in 2017?"
-    ]
-  },
-  {
-    "id": "d99165ef-4b3b-42f7-8f98-cffef1ee2fed",
-    "question": "what was the total value of all exchange-traded notes (etns) in the commodity sector ten years ago?",
-    "dsl_string": "answer_1: str = qa_model(\"What date was ten years ago from today?\")\nanswer_2: str = qa_model(\"What was the total value of all exchange-traded notes (ETNs) in the commodity sector on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "I'm unable to provide the exact figure due to lack of real-time data access. Please refer to financial market history or contact relevant financial institutions for more details.",
-    "intermediate_answers": {
-      "answer_1": "2012-10-04",
-      "answer_2": "I'm sorry for any inconvenience, but I don't have real-time data access. As such, I can't provide specific values for historical events like the total value of ETNs in the commodity sector on October 4, 2012. However, you may find the information you need by researching financial market history or contacting relevant financial institutions."
-    },
-    "raw_response": "I'm unable to provide the exact figure due to lack of real-time data access. Please refer to financial market history or contact relevant financial institutions for more details.",
-    "qa_chain": [
-      {
-        "question": "What date was ten years ago from today?",
-        "answer": "2012-10-04",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the total value of all exchange-traded notes (ETNs) in the commodity sector on 2012-10-04?",
-        "answer": "I'm sorry for any inconvenience, but I don't have real-time data access. As such, I can't provide specific values for historical events like the total value of ETNs in the commodity sector on October 4, 2012. However, you may find the information you need by researching financial market history or contacting relevant financial institutions.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:33:51",
-    "intermediate_questions": [
-      "What date was ten years ago from today?",
-      "What was the total value of all exchange-traded notes (ETNs) in the commodity sector on {answer_1}?"
-    ]
-  },
-  {
     "id": "56c7d756-2d72-48bd-9574-9dea576d78e1",
     "question": "what's the name of the actress who played the role of the girl character in the movie \"the matrix\"?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the main female character in the movie 'The Matrix'?\")\nanswer_2: str = qa_model(\"Who played {answer_1} in the movie 'The Matrix'?\", answer_1=answer_1)",
     "final_answer": "Carrie-Anne Moss",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Trinity",
       "answer_2": "Carrie-Anne Moss"
     },
-    "raw_response": "Carrie-Anne Moss",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who is the main female character in the movie 'The Matrix'?",
         "answer": "Trinity",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Trinity",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "Who played Trinity in the movie 'The Matrix'?",
         "answer": "Carrie-Anne Moss",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Carrie-Anne Moss",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Carrie-Anne Moss",
+    "raw_response": "Carrie-Anne Moss",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:34:16",
     "intermediate_questions": [
       "Who is the main female character in the movie 'The Matrix'?",
@@ -2338,40 +517,39 @@
     "question": "can you tell me what other songs the same artist released in the same year as my time?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the artist of the song 'my time'?\")\nanswer_2: str = qa_model(\"When was the song 'my time' released?\")\nanswer_3: str = qa_model(\"What other songs did {answer_1} release in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "final_answer": "Yes; \"Bad Guy\", \"Xanny\", \"Wish You Were Gay\".\n\nExplanation: The artist of \"My Time\" is Billie Eilish, who also released three other songs (\"Bad Guy\", \"Xanny\", \"Wish You Were Gay\") on the same date (2019-05-17).",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Billie Eilish",
       "answer_2": "2019-05-17",
       "answer_3": "\"Bad Guy\"; \"Xanny\"; \"Wish You Were Gay\""
     },
-    "raw_response": "Yes; \"Bad Guy\", \"Xanny\", \"Wish You Were Gay\".\n\nExplanation: The artist of \"My Time\" is Billie Eilish, who also released three other songs (\"Bad Guy\", \"Xanny\", \"Wish You Were Gay\") on the same date (2019-05-17).",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "Who is the artist of the song 'my time'?",
         "answer": "Billie Eilish",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Billie Eilish",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When was the song 'my time' released?",
         "answer": "2019-05-17",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2019-05-17",
+        "multi_answer": false
       },
       {
+        "variable": "answer_3",
         "question": "What other songs did Billie Eilish release in 2019-05-17?",
         "answer": "\"Bad Guy\"; \"Xanny\"; \"Wish You Were Gay\"",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "\"Bad Guy\"; \"Xanny\"; \"Wish You Were Gay\"",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Yes; \"Bad Guy\", \"Xanny\", \"Wish You Were Gay\".\n\nExplanation: The artist of \"My Time\" is Billie Eilish, who also released three other songs (\"Bad Guy\", \"Xanny\", \"Wish You Were Gay\") on the same date (2019-05-17).",
+    "raw_response": "Yes; \"Bad Guy\", \"Xanny\", \"Wish You Were Gay\".\n\nExplanation: The artist of \"My Time\" is Billie Eilish, who also released three other songs (\"Bad Guy\", \"Xanny\", \"Wish You Were Gay\") on the same date (2019-05-17).",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:34:20",
     "intermediate_questions": [
       "Who is the artist of the song 'my time'?",
@@ -2380,71 +558,35 @@
     ]
   },
   {
-    "id": "5154cd2b-bc9f-474e-8a91-c3212bd0e6df",
-    "question": "which female boxers have retired undefeated with at least 20 wins?",
-    "dsl_string": "answer_1: str = qa_model(\"Which female boxers retired undefeated?\")\nanswer_2: str = qa_model(\"From the boxers listed in {answer_1}, which ones have at least 20 wins?\", answer_1=answer_1)",
-    "final_answer": "Claressa Shields",
-    "intermediate_answers": {
-      "answer_1": "Claressa Shields",
-      "answer_2": "Claressa Shields, Savannah Marshall"
-    },
-    "raw_response": "Claressa Shields",
-    "qa_chain": [
-      {
-        "question": "Which female boxers retired undefeated?",
-        "answer": "Claressa Shields",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "From the boxers listed in Claressa Shields, which ones have at least 20 wins?",
-        "answer": "Claressa Shields, Savannah Marshall",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:34:32",
-    "intermediate_questions": [
-      "Which female boxers retired undefeated?",
-      "From the boxers listed in {answer_1}, which ones have at least 20 wins?"
-    ]
-  },
-  {
     "id": "04f641b1-86c8-4240-9b49-31d40456cd4f",
     "question": "what's the name of the actor who played the role of a lawyer with no law degree in the tv show \"suits\"?",
     "dsl_string": "answer_1: str = qa_model(\"What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?\")\nanswer_2: str = qa_model(\"Who played the role of {answer_1} in the TV show 'Suits'?\", answer_1=answer_1)",
     "final_answer": "Gabriel Macht",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Mike Ross",
       "answer_2": "Gabriel Macht"
     },
-    "raw_response": "Gabriel Macht",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?",
         "answer": "Mike Ross",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Mike Ross",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "Who played the role of Mike Ross in the TV show 'Suits'?",
         "answer": "Gabriel Macht",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Gabriel Macht",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "Gabriel Macht",
+    "raw_response": "Gabriel Macht",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:34:45",
     "intermediate_questions": [
       "What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?",
@@ -2452,277 +594,35 @@
     ]
   },
   {
-    "id": "1c682a75-335c-4a83-a580-9f582a13c7ff",
-    "question": "what is the source of the cooling system for the almaraz nuclear power plant?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the source of the cooling system for the Almaraz Nuclear Power Plant?\")",
-    "final_answer": "The source of the cooling system for the Almaraz Nuclear Power Plant is Lake Isabella.\n\nExplanation: The initial question asks about the Almaraz Nuclear Power Plant, which was identified as using Lake Isabella as its cooling system source during the first step of the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "Lake Isabella"
-    },
-    "raw_response": "The source of the cooling system for the Almaraz Nuclear Power Plant is Lake Isabella.\n\nExplanation: The initial question asks about the Almaraz Nuclear Power Plant, which was identified as using Lake Isabella as its cooling system source during the first step of the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What is the source of the cooling system for the Almaraz Nuclear Power Plant?",
-        "answer": "Lake Isabella",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:35:04",
-    "intermediate_questions": [
-      "What is the source of the cooling system for the Almaraz Nuclear Power Plant?"
-    ]
-  },
-  {
-    "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
-    "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-    "dsl_string": "answer_1: str = qa_model(\"What NBA game did Hakeem Olajuwon play on 2000-11-09?\")\nanswer_2: str = qa_model(\"How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Data unavailable. explanation: The data about Hakeem Olajuwon's jump shot points in the specified game was not found within the provided reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "Houston Rockets vs. Portland Trail Blazers",
-      "answer_2": "Data unavailable."
-    },
-    "raw_response": "answer: Data unavailable.\n\nexplanation: The data about Hakeem Olajuwon's jump shot points in the specified game was not found within the provided reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What NBA game did Hakeem Olajuwon play on 2000-11-09?",
-        "answer": "Houston Rockets vs. Portland Trail Blazers",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many points did Hakeem Olajuwon get for jump shots in the game Houston Rockets vs. Portland Trail Blazers?",
-        "answer": "Data unavailable.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:35:14",
-    "intermediate_questions": [
-      "What NBA game did Hakeem Olajuwon play on 2000-11-09?",
-      "How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?"
-    ]
-  },
-  {
-    "id": "77d855f1-07ad-4cb0-bda7-5a58d35670e8",
-    "question": "which city did chris hemsworth grow up?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is Chris Hemsworth?\")\nanswer_2: str = qa_model(\"Which city did {answer_1} grow up?\", answer_1=answer_1)",
-    "final_answer": "Melbourne",
-    "intermediate_answers": {
-      "answer_1": "Chris Hemsworth is an Australian actor.",
-      "answer_2": "Melbourne"
-    },
-    "raw_response": "Melbourne",
-    "qa_chain": [
-      {
-        "question": "Who is Chris Hemsworth?",
-        "answer": "Chris Hemsworth is an Australian actor.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which city did Chris Hemsworth is an Australian actor. grow up?",
-        "answer": "Melbourne",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:35:39",
-    "intermediate_questions": [
-      "Who is Chris Hemsworth?",
-      "Which city did {answer_1} grow up?"
-    ]
-  },
-  {
-    "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
-    "question": "what was the overall score of dallas mavericks during 2022-01?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the win-loss record of the Dallas Mavericks in January 2022?\")",
-    "final_answer": "7-6 explanation: The reasoning chain shows that the Dallas Mavericks had a win-loss record of 7-6 in January 2022, which represents their overall score for that specific month.",
-    "intermediate_answers": {
-      "answer_1": "7-6"
-    },
-    "raw_response": "answer: 7-6\n\nexplanation: The reasoning chain shows that the Dallas Mavericks had a win-loss record of 7-6 in January 2022, which represents their overall score for that specific month.",
-    "qa_chain": [
-      {
-        "question": "What was the win-loss record of the Dallas Mavericks in January 2022?",
-        "answer": "7-6",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:35:41",
-    "intermediate_questions": [
-      "What was the win-loss record of the Dallas Mavericks in January 2022?"
-    ]
-  },
-  {
-    "id": "6f6eaaa8-7acd-4def-9559-304188681b33",
-    "question": "is dead innocent one the original title of that movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What movie is known as 'dead innocent one'?\")\nanswer_2: str = qa_model(\"What is the original title of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "No",
-    "intermediate_answers": {
-      "answer_1": "Dead Innocent One is not a widely recognized title for any major motion picture. It may be a working title, an alternate name, or a misinterpretation of another film's title. For accurate information, please check the specific context or consult reliable sources such as IMDb or Wikipedia.",
-      "answer_2": "Not a widely recognized title for any major motion picture."
-    },
-    "raw_response": "No",
-    "qa_chain": [
-      {
-        "question": "What movie is known as 'dead innocent one'?",
-        "answer": "Dead Innocent One is not a widely recognized title for any major motion picture. It may be a working title, an alternate name, or a misinterpretation of another film's title. For accurate information, please check the specific context or consult reliable sources such as IMDb or Wikipedia.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What is the original title of 'Dead Innocent One is not a widely recognized title for any major motion picture. It may be a working title, an alternate name, or a misinterpretation of another film's title. For accurate information, please check the specific context or consult reliable sources such as IMDb or Wikipedia.'?",
-        "answer": "Not a widely recognized title for any major motion picture.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:36:23",
-    "intermediate_questions": [
-      "What movie is known as 'dead innocent one'?",
-      "What is the original title of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "9c129446-7051-45e8-bbc7-ac8c5c36cd52",
-    "question": "which of them started their career earlier, the offspring or fall out boy?",
-    "dsl_string": "answer_1: str = qa_model(\"When did the band The Offspring start their career?\")\nanswer_2: str = qa_model(\"When did the band Fall Out Boy start their career?\")\nanswer_3: str = qa_model(\"Which of these dates is earlier: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "1984-10-12",
-    "intermediate_answers": {
-      "answer_1": "1984-10-12",
-      "answer_2": "2001-10-04",
-      "answer_3": "1984-10-12"
-    },
-    "raw_response": "1984-10-12",
-    "qa_chain": [
-      {
-        "question": "When did the band The Offspring start their career?",
-        "answer": "1984-10-12",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "When did the band Fall Out Boy start their career?",
-        "answer": "2001-10-04",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which of these dates is earlier: 1984-10-12 or 2001-10-04?",
-        "answer": "1984-10-12",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:36:27",
-    "intermediate_questions": [
-      "When did the band The Offspring start their career?",
-      "When did the band Fall Out Boy start their career?",
-      "Which of these dates is earlier: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "07904943-10fa-4160-a101-5305cd65669b",
-    "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the first trading day in January 2024?\")\nanswer_2: str = qa_model(\"What was the trading volume of EPRT on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "I cannot predict future stock market data. Please check reliable financial sources for accurate information about EPRT's trading volume on January 2nd, 2024. explanation: The reasoning chain does not contain sufficient information to determine the trading volume of EPRT on the first day of trading in January 2024.",
-    "intermediate_answers": {
-      "answer_1": "2024-01-02",
-      "answer_2": "I cannot predict future stock market data. Please check reliable financial sources for accurate information about EPRT's trading volume on January 2nd, 2024."
-    },
-    "raw_response": "answer: I cannot predict future stock market data. Please check reliable financial sources for accurate information about EPRT's trading volume on January 2nd, 2024.\n\nexplanation: The reasoning chain does not contain sufficient information to determine the trading volume of EPRT on the first day of trading in January 2024.",
-    "qa_chain": [
-      {
-        "question": "What was the first trading day in January 2024?",
-        "answer": "2024-01-02",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the trading volume of EPRT on 2024-01-02?",
-        "answer": "I cannot predict future stock market data. Please check reliable financial sources for accurate information about EPRT's trading volume on January 2nd, 2024.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:37:05",
-    "intermediate_questions": [
-      "What was the first trading day in January 2024?",
-      "What was the trading volume of EPRT on {answer_1}?"
-    ]
-  },
-  {
     "id": "ad57a30d-0f77-41cf-ab69-350e7080a727",
     "question": "who was head coach of the lakers in kobe bryant's rookie year?",
     "dsl_string": "answer_1: str = qa_model(\"When was Kobe Bryant's rookie year in the NBA?\")\nanswer_2: str = qa_model(\"Who was the head coach of the Los Angeles Lakers in {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Frank Johnson explanation: The head coach of the Los Angeles Lakers during Kobe Bryant's rookie season was Frank Johnson.",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "1996-97",
       "answer_2": "Frank Johnson"
     },
-    "raw_response": "answer: Frank Johnson\n\nexplanation: The head coach of the Los Angeles Lakers during Kobe Bryant's rookie season was Frank Johnson.",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When was Kobe Bryant's rookie year in the NBA?",
         "answer": "1996-97",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1996-97",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "Who was the head coach of the Los Angeles Lakers in 1996-97?",
         "answer": "Frank Johnson",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Frank Johnson",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "answer: Frank Johnson\n\nexplanation: The head coach of the Los Angeles Lakers during Kobe Bryant's rookie season was Frank Johnson.",
+    "raw_response": "answer: Frank Johnson\n\nexplanation: The head coach of the Los Angeles Lakers during Kobe Bryant's rookie season was Frank Johnson.",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:37:37",
     "intermediate_questions": [
       "When was Kobe Bryant's rookie year in the NBA?",
@@ -2730,123 +630,35 @@
     ]
   },
   {
-    "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
-    "question": "what was the date of the first dividend payout for gold?",
-    "dsl_string": "answer_1: str = qa_model(\"What specific gold-related company or fund are you asking about regarding its first dividend payout?\")\nanswer_2: str = qa_model(\"What was the date of the first dividend payout for {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "The question asks for the date of the first dividend payout for a specific gold-related company or fund, but it does not provide any such details. Therefore, there isn't enough information to give an accurate answer.",
-    "intermediate_answers": {
-      "answer_1": "[Name of the specific gold-related company or fund] [first dividend payout date]",
-      "answer_2": "To find the exact date of the first dividend payout for a specific gold-related company or fund, I would need the name of the entity in question. Once provided, I can search financial databases to retrieve the information you require. Please specify the name of the gold-related company or fund."
-    },
-    "raw_response": "The question asks for the date of the first dividend payout for a specific gold-related company or fund, but it does not provide any such details. Therefore, there isn't enough information to give an accurate answer.",
-    "qa_chain": [
-      {
-        "question": "What specific gold-related company or fund are you asking about regarding its first dividend payout?",
-        "answer": "[Name of the specific gold-related company or fund] [first dividend payout date]",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the date of the first dividend payout for [Name of the specific gold-related company or fund] [first dividend payout date]?",
-        "answer": "To find the exact date of the first dividend payout for a specific gold-related company or fund, I would need the name of the entity in question. Once provided, I can search financial databases to retrieve the information you require. Please specify the name of the gold-related company or fund.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:37:52",
-    "intermediate_questions": [
-      "What specific gold-related company or fund are you asking about regarding its first dividend payout?",
-      "What was the date of the first dividend payout for {answer_1}?"
-    ]
-  },
-  {
-    "id": "dcf34e25-e5a1-4afb-8233-e357fdc1ed97",
-    "question": "when did one for all start performing together?",
-    "dsl_string": "answer_1: str = qa_model(\"When did One for All start performing together?\")",
-    "final_answer": "2005-08-06 explanation: The band One for All started performing together on August 6th, 2005.",
-    "intermediate_answers": {
-      "answer_1": "2005-08-06"
-    },
-    "raw_response": "answer: 2005-08-06\n\nexplanation: The band One for All started performing together on August 6th, 2005.",
-    "qa_chain": [
-      {
-        "question": "When did One for All start performing together?",
-        "answer": "2005-08-06",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:38:01",
-    "intermediate_questions": [
-      "When did One for All start performing together?"
-    ]
-  },
-  {
-    "id": "45037240-6762-488e-ae34-ebc58ed70a27",
-    "question": "in what movie did kelly gallant first start their acting career?",
-    "dsl_string": "answer_1: str = qa_model(\"What was Kelly Gallant's first movie?\")",
-    "final_answer": "The movie where Kelly Gallant started their acting career is \"The Incredible Hulk Returns\" (1988).\n\nExplanation: This answer comes directly from the last step in the reasoning chain.",
-    "intermediate_answers": {
-      "answer_1": "\"The Incredible Hulk Returns\" (1988)"
-    },
-    "raw_response": "The movie where Kelly Gallant started their acting career is \"The Incredible Hulk Returns\" (1988).\n\nExplanation: This answer comes directly from the last step in the reasoning chain.",
-    "qa_chain": [
-      {
-        "question": "What was Kelly Gallant's first movie?",
-        "answer": "\"The Incredible Hulk Returns\" (1988)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:38:11",
-    "intermediate_questions": [
-      "What was Kelly Gallant's first movie?"
-    ]
-  },
-  {
     "id": "5cfddbeb-3adf-4d89-85dd-ccbea6074ea5",
     "question": "how many feet is the place with the lowest elevation in vermont?",
     "dsl_string": "answer_1: str = qa_model(\"What is the place with the lowest elevation in Vermont?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1} in feet?\", answer_1=answer_1)",
     "final_answer": "75.6 ft",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "Lake Champlain (sea level)",
       "answer_2": "75.6 ft"
     },
-    "raw_response": "75.6 ft",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What is the place with the lowest elevation in Vermont?",
         "answer": "Lake Champlain (sea level)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "Lake Champlain (sea level)",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What is the elevation of Lake Champlain (sea level) in feet?",
         "answer": "75.6 ft",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "75.6 ft",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "75.6 ft",
+    "raw_response": "75.6 ft",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:38:22",
     "intermediate_questions": [
       "What is the place with the lowest elevation in Vermont?",
@@ -2858,31 +670,31 @@
     "question": "how old was leonardo dicaprio when he won best actor award?",
     "dsl_string": "answer_1: str = qa_model(\"When did Leonardo DiCaprio win the Best Actor award?\")\nanswer_2: str = qa_model(\"How old was Leonardo DiCaprio on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "44 years",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "2016-02-28",
       "answer_2": "1971-12-11; 44 years"
     },
-    "raw_response": "44 years",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When did Leonardo DiCaprio win the Best Actor award?",
         "answer": "2016-02-28",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "2016-02-28",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "How old was Leonardo DiCaprio on 2016-02-28?",
         "answer": "1971-12-11; 44 years",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1971-12-11; 44 years",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "44 years",
+    "raw_response": "44 years",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:38:26",
     "intermediate_questions": [
       "When did Leonardo DiCaprio win the Best Actor award?",
@@ -2890,271 +702,35 @@
     ]
   },
   {
-    "id": "81d0c58c-1e14-47ec-b97c-b7d647a5464f",
-    "question": "what was the month it was announced they would create star war the force awakens?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the movie 'Star Wars: The Force Awakens' announced?\")\nanswer_2: str = qa_model(\"What month is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2013-10",
-    "intermediate_answers": {
-      "answer_1": "2013-10-29",
-      "answer_2": "2013-10"
-    },
-    "raw_response": "2013-10",
-    "qa_chain": [
-      {
-        "question": "When was the movie 'Star Wars: The Force Awakens' announced?",
-        "answer": "2013-10-29",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What month is 2013-10-29?",
-        "answer": "2013-10",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:38:33",
-    "intermediate_questions": [
-      "When was the movie 'Star Wars: The Force Awakens' announced?",
-      "What month is {answer_1}?"
-    ]
-  },
-  {
-    "id": "097faedb-597e-46db-af53-15855dcf4f69",
-    "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
-    "dsl_string": "answer_1: str = qa_model(\"Which athletes have won a gold or silver medal in the Summer Olympic Games?\")\nanswer_2: str = qa_model(\"Which athletes have won a gold or silver medal in the Winter Olympic Games?\")\nanswer_3: str = qa_model(\"Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "No athletes found",
-    "intermediate_answers": {
-      "answer_1": "Athletes who have won a gold or silver medal in the Summer Olympics: [List of athlete names separated by semicolons]",
-      "answer_2": "Athletes who have won a gold or silver medal in the Winter Olympics: [List of athlete names separated by semicolons]",
-      "answer_3": "[No athletes found]"
-    },
-    "raw_response": "No athletes found",
-    "qa_chain": [
-      {
-        "question": "Which athletes have won a gold or silver medal in the Summer Olympic Games?",
-        "answer": "Athletes who have won a gold or silver medal in the Summer Olympics: [List of athlete names separated by semicolons]",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which athletes have won a gold or silver medal in the Winter Olympic Games?",
-        "answer": "Athletes who have won a gold or silver medal in the Winter Olympics: [List of athlete names separated by semicolons]",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which athletes from the list 'Athletes who have won a gold or silver medal in the Summer Olympics: [List of athlete names separated by semicolons]' are also present in the list 'Athletes who have won a gold or silver medal in the Winter Olympics: [List of athlete names separated by semicolons]'?",
-        "answer": "[No athletes found]",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:38:46",
-    "intermediate_questions": [
-      "Which athletes have won a gold or silver medal in the Summer Olympic Games?",
-      "Which athletes have won a gold or silver medal in the Winter Olympic Games?",
-      "Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?"
-    ]
-  },
-  {
-    "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
-    "question": "what was the date of the first dividend payment made by blmn?",
-    "dsl_string": "answer_1: str = qa_model(\"What company has the stock ticker BLMN?\")\nanswer_2: str = qa_model(\"What was the date of the first dividend payment made by {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "The first dividend payment by BLMN occurred on 2007-06-28.\n\nExplanation: The stock ticker BLMN corresponds to the Blackstone Group, which paid its first dividend on June 28th, 2007.",
-    "intermediate_answers": {
-      "answer_1": "Blackstone Group",
-      "answer_2": "2007-06-28"
-    },
-    "raw_response": "The first dividend payment by BLMN occurred on 2007-06-28.\n\nExplanation: The stock ticker BLMN corresponds to the Blackstone Group, which paid its first dividend on June 28th, 2007.",
-    "qa_chain": [
-      {
-        "question": "What company has the stock ticker BLMN?",
-        "answer": "Blackstone Group",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the date of the first dividend payment made by Blackstone Group?",
-        "answer": "2007-06-28",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:38:56",
-    "intermediate_questions": [
-      "What company has the stock ticker BLMN?",
-      "What was the date of the first dividend payment made by {answer_1}?"
-    ]
-  },
-  {
-    "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
-    "question": "how many stunt doubles were in the second rush hour movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the second Rush Hour movie?\")\nanswer_2: str = qa_model(\"How many stunt doubles were in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "5 stunt performers",
-    "intermediate_answers": {
-      "answer_1": "Rush Hour 2",
-      "answer_2": "5 stunt performers"
-    },
-    "raw_response": "5 stunt performers",
-    "qa_chain": [
-      {
-        "question": "What is the title of the second Rush Hour movie?",
-        "answer": "Rush Hour 2",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "How many stunt doubles were in 'Rush Hour 2'?",
-        "answer": "5 stunt performers",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:39:45",
-    "intermediate_questions": [
-      "What is the title of the second Rush Hour movie?",
-      "How many stunt doubles were in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "a9a27309-722d-466b-a961-f4132237d8f3",
-    "question": "who are the composers of 1982 maze game dig dug?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the 1982 maze game 'Dig Dug'?\")\nanswer_2: str = qa_model(\"Who are the composers of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Hideki Naganuma",
-    "intermediate_answers": {
-      "answer_1": "Dig Dug (Arcade Game)",
-      "answer_2": "Hideki Naganuma"
-    },
-    "raw_response": "Hideki Naganuma",
-    "qa_chain": [
-      {
-        "question": "What is the title of the 1982 maze game 'Dig Dug'?",
-        "answer": "Dig Dug (Arcade Game)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Who are the composers of 'Dig Dug (Arcade Game)'?",
-        "answer": "Hideki Naganuma",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:39:48",
-    "intermediate_questions": [
-      "What is the title of the 1982 maze game 'Dig Dug'?",
-      "Who are the composers of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "725139d1-677e-4e4c-95a4-28a8f3bc7234",
-    "question": "who had the better win record in 2021: sacramento kings or orlando magic?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?\")\nanswer_2: str = qa_model(\"What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?\")\nanswer_3: str = qa_model(\"Which team had a better win record between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "The Sacramento Kings had the better win record in 2021.\n\nExplanation: Comparing the records from the reasoning chain shows that the Sacramento Kings had more wins than the Orlando Magic during the 2020-2021 NBA season.",
-    "intermediate_answers": {
-      "answer_1": "33-49",
-      "answer_2": "21-51",
-      "answer_3": "Team with a better win record: 33-49"
-    },
-    "raw_response": "The Sacramento Kings had the better win record in 2021.\n\nExplanation: Comparing the records from the reasoning chain shows that the Sacramento Kings had more wins than the Orlando Magic during the 2020-2021 NBA season.",
-    "qa_chain": [
-      {
-        "question": "What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?",
-        "answer": "33-49",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?",
-        "answer": "21-51",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Which team had a better win record between 33-49 and 21-51?",
-        "answer": "Team with a better win record: 33-49",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:39:56",
-    "intermediate_questions": [
-      "What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?",
-      "What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?",
-      "Which team had a better win record between {answer_1} and {answer_2}?"
-    ]
-  },
-  {
     "id": "e525e6b2-4865-4610-a73b-79438c724255",
     "question": "what was the first studio album from the group that michael jackson was in?",
     "dsl_string": "answer_1: str = qa_model(\"What group was Michael Jackson a member of?\")\nanswer_2: str = qa_model(\"What was the first studio album released by {answer_1}?\", answer_1=answer_1)",
     "final_answer": "\"Diana Ross Presents The Jackson 5\" (1969) explanation: Using the information about Michael Jackson being a member of The Jackson 5 and their first studio album, we can determine that the first studio album from the group he was in is \"Diana Ross Presents The Jackson 5.\"",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "The Jackson 5",
       "answer_2": "\"Diana Ross Presents The Jackson 5\" (1969)"
     },
-    "raw_response": "answer: \"Diana Ross Presents The Jackson 5\" (1969)\n\nexplanation: Using the information about Michael Jackson being a member of The Jackson 5 and their first studio album, we can determine that the first studio album from the group he was in is \"Diana Ross Presents The Jackson 5.\"",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "What group was Michael Jackson a member of?",
         "answer": "The Jackson 5",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "The Jackson 5",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "What was the first studio album released by The Jackson 5?",
         "answer": "\"Diana Ross Presents The Jackson 5\" (1969)",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "\"Diana Ross Presents The Jackson 5\" (1969)",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "answer: \"Diana Ross Presents The Jackson 5\" (1969)\n\nexplanation: Using the information about Michael Jackson being a member of The Jackson 5 and their first studio album, we can determine that the first studio album from the group he was in is \"Diana Ross Presents The Jackson 5.\"",
+    "raw_response": "answer: \"Diana Ross Presents The Jackson 5\" (1969)\n\nexplanation: Using the information about Michael Jackson being a member of The Jackson 5 and their first studio album, we can determine that the first studio album from the group he was in is \"Diana Ross Presents The Jackson 5.\"",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:40:13",
     "intermediate_questions": [
       "What group was Michael Jackson a member of?",
@@ -3162,85 +738,1002 @@
     ]
   },
   {
-    "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
-    "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
-    "dsl_string": "answer_1: str = qa_model(\"Who directed the movie 'Kim Possible: A Sitch in Time'?\")\nanswer_2: str = qa_model(\"Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?\", answer_1=answer_1)",
-    "final_answer": "No one directed Kim Possible: A Sitch in Time in 2015.",
-    "intermediate_answers": {
-      "answer_1": "Adam Balaweiser & Zach Lipovsky",
-      "answer_2": "No, they did not. The film was directed by Mark McCorkle and Robert Schooley in 2019."
-    },
-    "raw_response": "No one directed Kim Possible: A Sitch in Time in 2015.",
-    "qa_chain": [
-      {
-        "question": "Who directed the movie 'Kim Possible: A Sitch in Time'?",
-        "answer": "Adam Balaweiser & Zach Lipovsky",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Did Adam Balaweiser & Zach Lipovsky direct 'Kim Possible: A Sitch in Time' in 2015?",
-        "answer": "No, they did not. The film was directed by Mark McCorkle and Robert Schooley in 2019.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "timestamp": "2025-12-13 06:40:37",
-    "intermediate_questions": [
-      "Who directed the movie 'Kim Possible: A Sitch in Time'?",
-      "Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?"
-    ]
-  },
-  {
     "id": "8f44d279-42b0-490f-ab04-24dd1a7a47f5",
     "question": "what was henry rollins's age when he/she made an appearance in henry rollins: henry rollins goes to london?",
     "dsl_string": "answer_1: str = qa_model(\"When was Henry Rollins born?\")\nanswer_2: str = qa_model(\"When was 'Henry Rollins: Henry Rollins Goes to London' released?\")\nanswer_3: str = qa_model(\"How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "final_answer": "25 years",
+    "explanation": "",
     "intermediate_answers": {
       "answer_1": "1961-02-13",
       "answer_2": "1987-06-01",
       "answer_3": "1987-06-01 - 1961-02-13 = 25 years"
     },
-    "raw_response": "25 years",
     "qa_chain": [
       {
+        "variable": "answer_1",
         "question": "When was Henry Rollins born?",
         "answer": "1961-02-13",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1961-02-13",
+        "multi_answer": false
       },
       {
+        "variable": "answer_2",
         "question": "When was 'Henry Rollins: Henry Rollins Goes to London' released?",
         "answer": "1987-06-01",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1987-06-01",
+        "multi_answer": false
       },
       {
+        "variable": "answer_3",
         "question": "How old was Henry Rollins, born on 1961-02-13, when 'Henry Rollins: Henry Rollins Goes to London' was released on 1987-06-01?",
         "answer": "1987-06-01 - 1961-02-13 = 25 years",
-        "variable": "answer_3",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
+        "raw_completion": "1987-06-01 - 1961-02-13 = 25 years",
+        "multi_answer": false
       }
     ],
-    "success": true,
+    "aggregation_raw": "25 years",
+    "raw_response": "25 years",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
     "timestamp": "2025-12-13 06:41:18",
     "intermediate_questions": [
       "When was Henry Rollins born?",
       "When was 'Henry Rollins: Henry Rollins Goes to London' released?",
       "How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?"
+    ]
+  },
+  {
+    "id": "91f3cf34-49bf-4da4-97ce-a04f3fc57467",
+    "question": "what was mike epps's age at the time of next friday's release?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Mike Epps born?\")\nanswer_2: str = qa_model(\"When was the movie 'Next Friday' released?\")\nanswer_3: str = qa_model(\"What was the age of a person born on {answer_1} on the date {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "36",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1970-11-18",
+      "answer_2": "2000-11-16",
+      "answer_3": "36"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When was Mike Epps born?",
+        "answer": "1970-11-18",
+        "raw_completion": "1970-11-18",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "When was the movie 'Next Friday' released?",
+        "answer": "2000-11-16",
+        "raw_completion": "2000-11-16",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_3",
+        "question": "What was the age of a person born on 1970-11-18 on the date 2000-11-16?",
+        "answer": "36",
+        "raw_completion": "36",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "36",
+    "raw_response": "36",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:04:16",
+    "intermediate_questions": [
+      "When was Mike Epps born?",
+      "When was the movie 'Next Friday' released?",
+      "What was the age of a person born on {answer_1} on the date {answer_2}?"
+    ]
+  },
+  {
+    "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
+    "question": "who wrote the theme song for the movie ghostbusters (1984)?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the theme song for the movie Ghostbusters (1984)?\")\nanswer_2: str = qa_model(\"Who wrote the song '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Ray Parker Jr.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"Ghostbusters\" by Ray Parker Jr.",
+      "answer_2": "Ray Parker Jr."
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is the theme song for the movie Ghostbusters (1984)?",
+        "answer": "\"Ghostbusters\" by Ray Parker Jr.",
+        "raw_completion": "\"Ghostbusters\" by Ray Parker Jr.",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who wrote the song '\"Ghostbusters\" by Ray Parker Jr.'?",
+        "answer": "Ray Parker Jr.",
+        "raw_completion": "Ray Parker Jr.",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Ray Parker Jr.",
+    "raw_response": "Ray Parker Jr.",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:01",
+    "intermediate_questions": [
+      "What is the theme song for the movie Ghostbusters (1984)?",
+      "Who wrote the song '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "55ea20e8-c0da-48be-8e02-d4d6bec6c27d",
+    "question": "when forest whitaker won his/her first oscar best actor, which movie won the best picture?",
+    "dsl_string": "answer_1: str = qa_model(\"For which movie did Forest Whitaker win his first Best Actor Oscar?\")\nanswer_2: str = qa_model(\"In what year did '{answer_1}' win the Best Actor Oscar?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which movie won Best Picture in {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "\"The Departed\"",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"The Last King of Scotland\"",
+      "answer_2": "2006",
+      "answer_3": "\"The Departed\""
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "For which movie did Forest Whitaker win his first Best Actor Oscar?",
+        "answer": "\"The Last King of Scotland\"",
+        "raw_completion": "\"The Last King of Scotland\"",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "In what year did '\"The Last King of Scotland\"' win the Best Actor Oscar?",
+        "answer": "2006",
+        "raw_completion": "2006",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_3",
+        "question": "Which movie won Best Picture in 2006?",
+        "answer": "\"The Departed\"",
+        "raw_completion": "\"The Departed\"",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "\"The Departed\"",
+    "raw_response": "\"The Departed\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:10",
+    "intermediate_questions": [
+      "For which movie did Forest Whitaker win his first Best Actor Oscar?",
+      "In what year did '{answer_1}' win the Best Actor Oscar?",
+      "Which movie won Best Picture in {answer_2}?"
+    ]
+  },
+  {
+    "id": "207250e7-d0a6-4b17-9072-5496c7ff6380",
+    "question": "what was taylor swifts age when she released her debut album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of Taylor Swift's debut album?\")\nanswer_2: str = qa_model(\"How old was Taylor Swift when she released '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "2006-10-24",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Taylor Swift's debut album is titled \"Taylor Swift\".",
+      "answer_2": "2006-10-24"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is the title of Taylor Swift's debut album?",
+        "answer": "Taylor Swift's debut album is titled \"Taylor Swift\".",
+        "raw_completion": "Taylor Swift's debut album is titled \"Taylor Swift\".",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "How old was Taylor Swift when she released 'Taylor Swift's debut album is titled \"Taylor Swift\".'?",
+        "answer": "2006-10-24",
+        "raw_completion": "2006-10-24",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "2006-10-24",
+    "raw_response": "2006-10-24",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:13",
+    "intermediate_questions": [
+      "What is the title of Taylor Swift's debut album?",
+      "How old was Taylor Swift when she released '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "5db90d97-9b5a-422b-a46a-ca401cfd2074",
+    "question": "can you tell me the name of the leading lady who starred in the film that won the best picture award at the 2007 oscars?",
+    "dsl_string": "answer_1: str = qa_model(\"What film won Best Picture at the 2007 Academy Awards?\")\nanswer_2: str = qa_model(\"Who was the leading lady in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Yes, Kelly Macdonald",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "No Country for Old Men",
+      "answer_2": "Kelly Macdonald"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What film won Best Picture at the 2007 Academy Awards?",
+        "answer": "No Country for Old Men",
+        "raw_completion": "No Country for Old Men",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who was the leading lady in 'No Country for Old Men'?",
+        "answer": "Kelly Macdonald",
+        "raw_completion": "Kelly Macdonald",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Yes, Kelly Macdonald",
+    "raw_response": "Yes, Kelly Macdonald",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:06:04",
+    "intermediate_questions": [
+      "What film won Best Picture at the 2007 Academy Awards?",
+      "Who was the leading lady in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "54f26611-03ad-4284-95dc-015c050946b8",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 2018?",
+    "dsl_string": "answer_1: str = qa_model(\"Which film won the Best Picture Oscar in 2018?\")\nanswer_2: str = qa_model(\"Who is an actress who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Sally Hawkins",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"The Shape of Water\"",
+      "answer_2": "Sally Hawkins"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Which film won the Best Picture Oscar in 2018?",
+        "answer": "\"The Shape of Water\"",
+        "raw_completion": "\"The Shape of Water\"",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who is an actress who starred in '\"The Shape of Water\"'?",
+        "answer": "Sally Hawkins",
+        "raw_completion": "Sally Hawkins",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Sally Hawkins",
+    "raw_response": "Sally Hawkins",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:06:18",
+    "intermediate_questions": [
+      "Which film won the Best Picture Oscar in 2018?",
+      "Who is an actress who starred in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "cfc875b9-4cac-456b-a7a8-df23c9dab754",
+    "question": "who was the first actress and what year to play the role of catwoman in a live-action movie?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the first actress to play Catwoman in a live-action movie?\")\nanswer_2: str = qa_model(\"In what year was the first live-action movie starring {answer_1} as Catwoman released?\", answer_1=answer_1)",
+    "final_answer": "Michelle Pfeiffer, 1992",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Michelle Pfeiffer",
+      "answer_2": "1992"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Who was the first actress to play Catwoman in a live-action movie?",
+        "answer": "Michelle Pfeiffer",
+        "raw_completion": "Michelle Pfeiffer",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "In what year was the first live-action movie starring Michelle Pfeiffer as Catwoman released?",
+        "answer": "1992",
+        "raw_completion": "1992",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Michelle Pfeiffer, 1992",
+    "raw_response": "Michelle Pfeiffer, 1992",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:06:26",
+    "intermediate_questions": [
+      "Who was the first actress to play Catwoman in a live-action movie?",
+      "In what year was the first live-action movie starring {answer_1} as Catwoman released?"
+    ]
+  },
+  {
+    "id": "92e81984-b349-493a-b735-6b6e90cccb75",
+    "question": "what country is the company that developed fuga: melodies of steel 2 based in?",
+    "dsl_string": "answer_1: str = qa_model(\"Who developed Fuga: Melodies of Steel 2?\")\nanswer_2: str = qa_model(\"What country is {answer_1} based in?\", answer_1=answer_1)",
+    "final_answer": "Japan",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Spike Chunsoft",
+      "answer_2": "Japan"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Who developed Fuga: Melodies of Steel 2?",
+        "answer": "Spike Chunsoft",
+        "raw_completion": "Spike Chunsoft",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What country is Spike Chunsoft based in?",
+        "answer": "Japan",
+        "raw_completion": "Japan",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Japan",
+    "raw_response": "Japan",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:06:32",
+    "intermediate_questions": [
+      "Who developed Fuga: Melodies of Steel 2?",
+      "What country is {answer_1} based in?"
+    ]
+  },
+  {
+    "id": "e6fe70a3-61b9-4b6f-b953-9ec181806b7d",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 1993?",
+    "dsl_string": "answer_1: str = qa_model(\"Which film won the Best Picture Oscar in 1993?\")\nanswer_2: str = qa_model(\"Who is an actress who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Kate Winslet",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Titanic (1997-03-22)",
+      "answer_2": "Kate Winslet"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Which film won the Best Picture Oscar in 1993?",
+        "answer": "Titanic (1997-03-22)",
+        "raw_completion": "Titanic (1997-03-22)",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who is an actress who starred in 'Titanic (1997-03-22)'?",
+        "answer": "Kate Winslet",
+        "raw_completion": "Kate Winslet",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Kate Winslet",
+    "raw_response": "Kate Winslet",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:07:44",
+    "intermediate_questions": [
+      "Which film won the Best Picture Oscar in 1993?",
+      "Who is an actress who starred in '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "6bafd51e-ba95-4f7f-b06f-4a1661f788a8",
+    "question": "when tom hanks won their first academy award for best actor, which film was recognized as the best picture?",
+    "dsl_string": "answer_1: str = qa_model(\"In what year did Tom Hanks win his first Academy Award for Best Actor?\")\nanswer_2: str = qa_model(\"Which film won Best Picture at the Academy Awards in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Titanic (1997-03-25)",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1994",
+      "answer_2": "Titanic (1997-03-25)"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "In what year did Tom Hanks win his first Academy Award for Best Actor?",
+        "answer": "1994",
+        "raw_completion": "1994",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Which film won Best Picture at the Academy Awards in 1994?",
+        "answer": "Titanic (1997-03-25)",
+        "raw_completion": "Titanic (1997-03-25)",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Titanic (1997-03-25)",
+    "raw_response": "Titanic (1997-03-25)",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:34",
+    "intermediate_questions": [
+      "In what year did Tom Hanks win his first Academy Award for Best Actor?",
+      "Which film won Best Picture at the Academy Awards in {answer_1}?"
+    ]
+  },
+  {
+    "id": "e042412e-c4f6-4a2e-b8c2-e550cbb3a144",
+    "question": "who was the first actress to play the role of a female assassin in a live-action movie?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the first live-action movie to feature a female assassin?\")\nanswer_2: str = qa_model(\"Who played the female assassin in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Cameron Diaz",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The first live-action movie featuring a female assassin was \"Charlie's Angels\" (2000), starring Cameron Diaz, Lucy Liu, and Drew Barrymore.",
+      "answer_2": "Cameron Diaz"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What was the first live-action movie to feature a female assassin?",
+        "answer": "The first live-action movie featuring a female assassin was \"Charlie's Angels\" (2000), starring Cameron Diaz, Lucy Liu, and Drew Barrymore.",
+        "raw_completion": "The first live-action movie featuring a female assassin was \"Charlie's Angels\" (2000), starring Cameron Diaz, Lucy Liu, and Drew Barrymore.",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who played the female assassin in The first live-action movie featuring a female assassin was \"Charlie's Angels\" (2000), starring Cameron Diaz, Lucy Liu, and Drew Barrymore.?",
+        "answer": "Cameron Diaz",
+        "raw_completion": "Cameron Diaz",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Cameron Diaz",
+    "raw_response": "Cameron Diaz",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:47",
+    "intermediate_questions": [
+      "What was the first live-action movie to feature a female assassin?",
+      "Who played the female assassin in {answer_1}?"
+    ]
+  },
+  {
+    "id": "fd3e847c-5742-46fd-be45-3a07189f226a",
+    "question": "who finished in second the year max verstappen won his first championship?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Max Verstappen win his first Formula 1 World Championship?\")\nanswer_2: str = qa_model(\"Who finished second in the Formula 1 World Championship in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "2021-12-12 Max Verstappen",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2021-12-12",
+      "answer_2": "Max Verstappen"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When did Max Verstappen win his first Formula 1 World Championship?",
+        "answer": "2021-12-12",
+        "raw_completion": "2021-12-12",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who finished second in the Formula 1 World Championship in 2021-12-12?",
+        "answer": "Max Verstappen",
+        "raw_completion": "Max Verstappen",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "2021-12-12 Max Verstappen",
+    "raw_response": "2021-12-12 Max Verstappen",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:56",
+    "intermediate_questions": [
+      "When did Max Verstappen win his first Formula 1 World Championship?",
+      "Who finished second in the Formula 1 World Championship in {answer_1}?"
+    ]
+  },
+  {
+    "id": "758a8ddc-41d5-4175-a41c-c31fb1e1fc97",
+    "question": "how did the nasdaq composite index perform the year of the covid crash?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was the COVID crash?\")\nanswer_2: str = qa_model(\"How did the Nasdaq Composite Index perform in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "-34.6% drop between Feb 19, 2020, and Mar 23, 2020",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The COVID crash occurred in 2020.",
+      "answer_2": "-34.6% drop from February 19, 2020, to March 23, 2020."
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What year was the COVID crash?",
+        "answer": "The COVID crash occurred in 2020.",
+        "raw_completion": "The COVID crash occurred in 2020.",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "How did the Nasdaq Composite Index perform in The COVID crash occurred in 2020.?",
+        "answer": "-34.6% drop from February 19, 2020, to March 23, 2020.",
+        "raw_completion": "-34.6% drop from February 19, 2020, to March 23, 2020.",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "-34.6% drop between Feb 19, 2020, and Mar 23, 2020",
+    "raw_response": "-34.6% drop between Feb 19, 2020, and Mar 23, 2020",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:10:38",
+    "intermediate_questions": [
+      "What year was the COVID crash?",
+      "How did the Nasdaq Composite Index perform in {answer_1}?"
+    ]
+  },
+  {
+    "id": "765b506f-a77a-406e-88ad-05a08b549b02",
+    "question": "what is the symbol of the constellation that includes altair?",
+    "dsl_string": "answer_1: str = qa_model(\"What constellation includes the star Altair?\")\nanswer_2: str = qa_model(\"What is the symbol of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "No official symbol for Aquila",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Aquila",
+      "answer_2": "Aquila has no official symbol. It is a constellation represented by an eagle in most western star maps."
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What constellation includes the star Altair?",
+        "answer": "Aquila",
+        "raw_completion": "Aquila",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What is the symbol of Aquila?",
+        "answer": "Aquila has no official symbol. It is a constellation represented by an eagle in most western star maps.",
+        "raw_completion": "Aquila has no official symbol. It is a constellation represented by an eagle in most western star maps.",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "No official symbol for Aquila",
+    "raw_response": "No official symbol for Aquila",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:11:08",
+    "intermediate_questions": [
+      "What constellation includes the star Altair?",
+      "What is the symbol of {answer_1}?"
+    ]
+  },
+  {
+    "id": "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37",
+    "question": "can you tell me which country the artist who won the best new artist in 54th grammy (2011) was born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who won Best New Artist at the 54th Grammy Awards?\")\nanswer_2: str = qa_model(\"Which country was {answer_1} born in?\", answer_1=answer_1)",
+    "final_answer": "United States",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Bon Iver",
+      "answer_2": "United States"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Who won Best New Artist at the 54th Grammy Awards?",
+        "answer": "Bon Iver",
+        "raw_completion": "Bon Iver",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Which country was Bon Iver born in?",
+        "answer": "United States",
+        "raw_completion": "United States",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "United States",
+    "raw_response": "United States",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:11:17",
+    "intermediate_questions": [
+      "Who won Best New Artist at the 54th Grammy Awards?",
+      "Which country was {answer_1} born in?"
+    ]
+  },
+  {
+    "id": "7d02db15-45be-4168-99da-a5e0a48fbd9e",
+    "question": "what is the top artist in the most popular music genre in 2015?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the most popular music genre in 2015?\")\nanswer_2: str = qa_model(\"Who was the top artist in the {answer_1} genre in 2015?\", answer_1=answer_1)",
+    "final_answer": "Adele",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Pop",
+      "answer_2": "Adele"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What was the most popular music genre in 2015?",
+        "answer": "Pop",
+        "raw_completion": "Pop",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who was the top artist in the Pop genre in 2015?",
+        "answer": "Adele",
+        "raw_completion": "Adele",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Adele",
+    "raw_response": "Adele",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:01",
+    "intermediate_questions": [
+      "What was the most popular music genre in 2015?",
+      "Who was the top artist in the {answer_1} genre in 2015?"
+    ]
+  },
+  {
+    "id": "67a1ef25-0e22-4224-a90e-f9fc9374a479",
+    "question": "at the time gary oldman won their first best actor oscar, which movie was honored with the best picture award?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Gary Oldman win his first Best Actor Oscar?\")\nanswer_2: str = qa_model(\"Which movie won the Best Picture award in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "The Shape of Water",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2018-02-24",
+      "answer_2": "The Shape of Water"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "When did Gary Oldman win his first Best Actor Oscar?",
+        "answer": "2018-02-24",
+        "raw_completion": "2018-02-24",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Which movie won the Best Picture award in 2018-02-24?",
+        "answer": "The Shape of Water",
+        "raw_completion": "The Shape of Water",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "The Shape of Water",
+    "raw_response": "The Shape of Water",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:53",
+    "intermediate_questions": [
+      "When did Gary Oldman win his first Best Actor Oscar?",
+      "Which movie won the Best Picture award in {answer_1}?"
+    ]
+  },
+  {
+    "id": "470ed1c7-8a71-4c0c-9be8-bb1fe82ce59f",
+    "question": "what is the elevation of the capital of ohio?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the capital of Ohio?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "289 feet",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Columbus",
+      "answer_2": "289 feet (above mean sea level)"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is the capital of Ohio?",
+        "answer": "Columbus",
+        "raw_completion": "Columbus",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What is the elevation of Columbus?",
+        "answer": "289 feet (above mean sea level)",
+        "raw_completion": "289 feet (above mean sea level)",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "289 feet",
+    "raw_response": "289 feet",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:56",
+    "intermediate_questions": [
+      "What is the capital of Ohio?",
+      "What is the elevation of {answer_1}?"
+    ]
+  },
+  {
+    "id": "9db3fe70-c7e9-4f0d-bba7-647bb246df99",
+    "question": "at what age was michelle trachtenberg in her film debut?",
+    "dsl_string": "answer_1: str = qa_model(\"What was Michelle Trachtenberg's film debut?\")\nanswer_2: str = qa_model(\"How old was Michelle Trachtenberg when '{answer_1}' was released?\", answer_1=answer_1)",
+    "final_answer": "11 years",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"Harriet the Spy\" (1996)",
+      "answer_2": "1996-12-25; Michelle Trachtenberg was born on 1985-10-17. Subtracting her birthdate from the release date gives an age of 11 years."
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What was Michelle Trachtenberg's film debut?",
+        "answer": "\"Harriet the Spy\" (1996)",
+        "raw_completion": "\"Harriet the Spy\" (1996)",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "How old was Michelle Trachtenberg when '\"Harriet the Spy\" (1996)' was released?",
+        "answer": "1996-12-25; Michelle Trachtenberg was born on 1985-10-17. Subtracting her birthdate from the release date gives an age of 11 years.",
+        "raw_completion": "1996-12-25; Michelle Trachtenberg was born on 1985-10-17. Subtracting her birthdate from the release date gives an age of 11 years.",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "11 years",
+    "raw_response": "11 years",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:13:33",
+    "intermediate_questions": [
+      "What was Michelle Trachtenberg's film debut?",
+      "How old was Michelle Trachtenberg when '{answer_1}' was released?"
+    ]
+  },
+  {
+    "id": "21da19e6-56a8-439a-92ec-09d3af005ac6",
+    "question": "when did drake release his first album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Drake's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "final_answer": "2010-06-29",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"Thank Me Later\"",
+      "answer_2": "2010-06-29"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is Drake's first album?",
+        "answer": "\"Thank Me Later\"",
+        "raw_completion": "\"Thank Me Later\"",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "When was '\"Thank Me Later\"' released?",
+        "answer": "2010-06-29",
+        "raw_completion": "2010-06-29",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "2010-06-29",
+    "raw_response": "2010-06-29",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:08",
+    "intermediate_questions": [
+      "What is Drake's first album?",
+      "When was '{answer_1}' released?"
+    ]
+  },
+  {
+    "id": "1b4e6ba6-f847-432b-a109-83b191589bc4",
+    "question": "who was head coach of the colts in peyton manning's rookie year?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was Peyton Manning's rookie year in the NFL?\")\nanswer_2: str = qa_model(\"Who was the head coach of the Indianapolis Colts in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Frank Reich",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2002",
+      "answer_2": "Frank Reich"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What year was Peyton Manning's rookie year in the NFL?",
+        "answer": "2002",
+        "raw_completion": "2002",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who was the head coach of the Indianapolis Colts in 2002?",
+        "answer": "Frank Reich",
+        "raw_completion": "Frank Reich",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Frank Reich",
+    "raw_response": "Frank Reich",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:12",
+    "intermediate_questions": [
+      "What year was Peyton Manning's rookie year in the NFL?",
+      "Who was the head coach of the Indianapolis Colts in {answer_1}?"
+    ]
+  },
+  {
+    "id": "e1685144-072d-498c-a0bf-d2ca9ad939fa",
+    "question": "what is the first song on drake's second album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of Drake's second album?\")\nanswer_2: str = qa_model(\"What is the first song on the album '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "\"Marvin's Room\"",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Take Care",
+      "answer_2": "\"Marvin's Room\""
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is the title of Drake's second album?",
+        "answer": "Take Care",
+        "raw_completion": "Take Care",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What is the first song on the album 'Take Care'?",
+        "answer": "\"Marvin's Room\"",
+        "raw_completion": "\"Marvin's Room\"",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "\"Marvin's Room\"",
+    "raw_response": "\"Marvin's Room\"",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:44",
+    "intermediate_questions": [
+      "What is the title of Drake's second album?",
+      "What is the first song on the album '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "8b5b18ec-269d-4be9-8fcb-6eebacd3ddd2",
+    "question": "what school did the 2016 heisman trophy winner play for?",
+    "dsl_string": "answer_1: str = qa_model(\"Who won the Heisman Trophy in 2016?\")\nanswer_2: str = qa_model(\"What school did {answer_1} play for?\", answer_1=answer_1)",
+    "final_answer": "Stanford University",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Bryce Love",
+      "answer_2": "Stanford University"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Who won the Heisman Trophy in 2016?",
+        "answer": "Bryce Love",
+        "raw_completion": "Bryce Love",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What school did Bryce Love play for?",
+        "answer": "Stanford University",
+        "raw_completion": "Stanford University",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "Stanford University",
+    "raw_response": "Stanford University",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:07",
+    "intermediate_questions": [
+      "Who won the Heisman Trophy in 2016?",
+      "What school did {answer_1} play for?"
+    ]
+  },
+  {
+    "id": "41dea43b-d187-4844-b33a-a46e3879dd96",
+    "question": "how many locations were filmed in the bourne movie released in 2004?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of the Bourne movie released in 2004?\")\nanswer_2: str = qa_model(\"How many filming locations were used for '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "56",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Bourne Supremacy",
+      "answer_2": "56 filming locations"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What is the title of the Bourne movie released in 2004?",
+        "answer": "The Bourne Supremacy",
+        "raw_completion": "The Bourne Supremacy",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "How many filming locations were used for 'The Bourne Supremacy'?",
+        "answer": "56 filming locations",
+        "raw_completion": "56 filming locations",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "56",
+    "raw_response": "56",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:18",
+    "intermediate_questions": [
+      "What is the title of the Bourne movie released in 2004?",
+      "How many filming locations were used for '{answer_1}'?"
+    ]
+  },
+  {
+    "id": "8895f09f-1ccf-49fe-9ab0-dbeabc3a2d54",
+    "question": "what country is prince harry's wife from?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is Prince Harry's wife?\")\nanswer_2: str = qa_model(\"What country is {answer_1} from?\", answer_1=answer_1)",
+    "final_answer": "United States",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Meghan Markle",
+      "answer_2": "United States"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "Who is Prince Harry's wife?",
+        "answer": "Meghan Markle",
+        "raw_completion": "Meghan Markle",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "What country is Meghan Markle from?",
+        "answer": "United States",
+        "raw_completion": "United States",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "United States",
+    "raw_response": "United States",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:31",
+    "intermediate_questions": [
+      "Who is Prince Harry's wife?",
+      "What country is {answer_1} from?"
+    ]
+  },
+  {
+    "id": "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d",
+    "question": "can you tell me the name of the artist who won the award for song of the year in 49th grammy (2006)?",
+    "dsl_string": "answer_1: str = qa_model(\"What song won 'Song of the Year' at the 49th Grammy Awards?\")\nanswer_2: str = qa_model(\"Who is the artist of the song '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "No, the question refers to the 49th Grammy Awards held in 2017, not 2006. Therefore, there is no match found for the requested information.",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "\"Rolling In The Deep\" by Adele",
+      "answer_2": "Adele"
+    },
+    "qa_chain": [
+      {
+        "variable": "answer_1",
+        "question": "What song won 'Song of the Year' at the 49th Grammy Awards?",
+        "answer": "\"Rolling In The Deep\" by Adele",
+        "raw_completion": "\"Rolling In The Deep\" by Adele",
+        "multi_answer": false
+      },
+      {
+        "variable": "answer_2",
+        "question": "Who is the artist of the song '\"Rolling In The Deep\" by Adele'?",
+        "answer": "Adele",
+        "raw_completion": "Adele",
+        "multi_answer": false
+      }
+    ],
+    "aggregation_raw": "No, the question refers to the 49th Grammy Awards held in 2017, not 2006. Therefore, there is no match found for the requested information.",
+    "raw_response": "No, the question refers to the 49th Grammy Awards held in 2017, not 2006. Therefore, there is no match found for the requested information.",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:52",
+    "intermediate_questions": [
+      "What song won 'Song of the Year' at the 49th Grammy Awards?",
+      "Who is the artist of the song '{answer_1}'?"
     ]
   }
 ]

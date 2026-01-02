@@ -255,12 +255,12 @@
     "id": "bamboogle_0008_c3368d53",
     "question": "How many people died in the second most powerful earthquake ever recorded?",
     "dsl_string": "answer_1: str = qa_model(\"What was the second most powerful earthquake ever recorded?\")\nanswer_2: str = qa_model(\"How many people died in the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2,000 \u2013 6,000 explanation: The second most powerful earthquake's death toll can be inferred by linking the information about the Valdivia earthquake's aftershock being the second most powerful earthquake and the previously mentioned death toll for the same series of earthquakes.",
+    "final_answer": "2,000 – 6,000 explanation: The second most powerful earthquake's death toll can be inferred by linking the information about the Valdivia earthquake's aftershock being the second most powerful earthquake and the previously mentioned death toll for the same series of earthquakes.",
     "intermediate_answers": {
       "answer_1": "Great Chilean Earthquake of 1960's aftershock occurred on May 22, 1960, but more specifically it was an M9.5 event which had multiple large aftershocks including a magnitude 9.6 quake occurring shortly before the mainshock. However, the largest aftershock following the initial shockwave would be considered the Great Chilean Earthquake of 1960's second major aftershsok being the Valdivia earthquake's immediate aftershock measuring at approximately 9.6 magnitude.",
       "answer_2": "The death toll from the Great Chilean Earthquake of 1960 and its associated aftershocks is estimated around 2,000 - 6,000 deaths."
     },
-    "raw_response": "answer: \n2,000 \u2013 6,000 \n\nexplanation: \nThe second most powerful earthquake's death toll can be inferred by linking the information about the Valdivia earthquake's aftershock being the second most powerful earthquake and the previously mentioned death toll for the same series of earthquakes.",
+    "raw_response": "answer: \n2,000 – 6,000 \n\nexplanation: \nThe second most powerful earthquake's death toll can be inferred by linking the information about the Valdivia earthquake's aftershock being the second most powerful earthquake and the previously mentioned death toll for the same series of earthquakes.",
     "qa_chain": [
       {
         "question": "What was the second most powerful earthquake ever recorded?",
@@ -285,42 +285,6 @@
     "intermediate_questions": [
       "What was the second most powerful earthquake ever recorded?",
       "How many people died in the {answer_1}?"
-    ]
-  },
-  {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes. explanation: People with celiac can follow a gluten-free diet, which includes eating foods without gluten such as camel meat since it does not contain gluten.",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet.",
-      "answer_2": "No."
-    },
-    "raw_response": "answer: Yes.\n\nexplanation: People with celiac can follow a gluten-free diet, which includes eating foods without gluten such as camel meat since it does not contain gluten.",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "timestamp": "2025-11-19 20:04:09",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
     ]
   },
   {
@@ -363,24 +327,24 @@
     "id": "bamboogle_0011_0671c011",
     "question": "When was the company that built the first steam locomotive to carry passengers on a public rail line founded?",
     "dsl_string": "answer_1: str = qa_model(\"What was the first steam locomotive to carry passengers on a public rail line?\")\nanswer_2: str = qa_model(\"Which company built the {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When was the company {answer_2} founded?\", answer_2=answer_2)",
-    "final_answer": "1868 explanation: The chain links the first passenger-carrying steam locomotive (\"Bl\u00fccher\"), its manufacturer (\"Blohm + Voss\"), and their founding year (\"1868\").",
+    "final_answer": "1868 explanation: The chain links the first passenger-carrying steam locomotive (\"Blücher\"), its manufacturer (\"Blohm + Voss\"), and their founding year (\"1868\").",
     "intermediate_answers": {
-      "answer_1": "The Bl\u00fccher.",
+      "answer_1": "The Blücher.",
       "answer_2": "Blohm + Voss.",
       "answer_3": "1868"
     },
-    "raw_response": "answer: \n1868\nexplanation: \nThe chain links the first passenger-carrying steam locomotive (\"Bl\u00fccher\"), its manufacturer (\"Blohm + Voss\"), and their founding year (\"1868\").",
+    "raw_response": "answer: \n1868\nexplanation: \nThe chain links the first passenger-carrying steam locomotive (\"Blücher\"), its manufacturer (\"Blohm + Voss\"), and their founding year (\"1868\").",
     "qa_chain": [
       {
         "question": "What was the first steam locomotive to carry passengers on a public rail line?",
-        "answer": "The Bl\u00fccher.",
+        "answer": "The Blücher.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which company built the The Bl\u00fccher.?",
+        "question": "Which company built the The Blücher.?",
         "answer": "Blohm + Voss.",
         "variable": "answer_2",
         "multi_answer": false,
@@ -409,12 +373,12 @@
     "id": "bamboogle_0012_3aefbc54",
     "question": "Which Theranos whistleblower is not related to a senior American government official?",
     "dsl_string": "answer_1: str = qa_model(\"Which Theranos whistleblower is related to a senior American government official?\")\nanswer_2: str = qa_model(\"Who was the other main whistleblower at Theranos besides {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Erika Cheung. explanation: Since Tyler Shultz is related to a senior American government official but we do not know which one, it must be Erika Cheung who isn\u2019t.",
+    "final_answer": "Erika Cheung. explanation: Since Tyler Shultz is related to a senior American government official but we do not know which one, it must be Erika Cheung who isn’t.",
     "intermediate_answers": {
       "answer_1": "Tyler Shultz.",
       "answer_2": "Erika Cheung."
     },
-    "raw_response": "answer: \nErika Cheung.\n\nexplanation: Since Tyler Shultz is related to a senior American government official but we do not know which one, it must be Erika Cheung who isn\u2019t.",
+    "raw_response": "answer: \nErika Cheung.\n\nexplanation: Since Tyler Shultz is related to a senior American government official but we do not know which one, it must be Erika Cheung who isn’t.",
     "qa_chain": [
       {
         "question": "Which Theranos whistleblower is related to a senior American government official?",
@@ -727,42 +691,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Lucena City explanation: This follows from knowing Manuel L Quezon's role in establishing the government-in-exile and his previous position as mayor of Lucena City.",
-    "intermediate_answers": {
-      "answer_1": "Manuel L Quezon",
-      "answer_2": "Lucena City."
-    },
-    "raw_response": "answer: Lucena City\nexplanation: This follows from knowing Manuel L Quezon's role in establishing the government-in-exile and his previous position as mayor of Lucena City.",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel L Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel L Quezon the mayor of?",
-        "answer": "Lucena City.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.1-8B-Instruct",
-    "timestamp": "2025-11-19 20:04:54",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1237,23 +1165,23 @@
     "id": "bamboogle_0035_f61df3cd",
     "question": "What is the maximum airspeed (in km/h) of the third fastest bird?",
     "dsl_string": "answer_1: str = qa_model(\"What is the third fastest bird?\")\nanswer_2: str = qa_model(\"What is the maximum airspeed of a {answer_1} in km/h?\", answer_1=answer_1)",
-    "final_answer": "220 km/h explanation: The third-fastest bird must be faster than the Lanner Falcon (~120 mph), but slower than the Golden Eagle (~240 mph); therefore, it should be the White-throated Needletail whose top speed was mentioned as ~105 mph. Converting this value from miles per hour to kilometers per hour yields 170 km/h, however considering the information regarding the swifts family having possibly achieved higher velocities though lacking sufficient evidence, along with the lanner falcans near 120 mph, leaves room for error. However based solely upon what\u2019s been said here -the most accurate figure being 105 mph \u2013 converting gives us 168 mph \u2248 220 km/hr",
+    "final_answer": "220 km/h explanation: The third-fastest bird must be faster than the Lanner Falcon (~120 mph), but slower than the Golden Eagle (~240 mph); therefore, it should be the White-throated Needletail whose top speed was mentioned as ~105 mph. Converting this value from miles per hour to kilometers per hour yields 170 km/h, however considering the information regarding the swifts family having possibly achieved higher velocities though lacking sufficient evidence, along with the lanner falcans near 120 mph, leaves room for error. However based solely upon what’s been said here -the most accurate figure being 105 mph – converting gives us 168 mph ≈ 220 km/hr",
     "intermediate_answers": {
-      "answer_1": "The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn\u2019t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails.",
+      "answer_1": "The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn’t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails.",
       "answer_2": "244 km/h"
     },
-    "raw_response": "answer: \n220 km/h\n\nexplanation: \nThe third-fastest bird must be faster than the Lanner Falcon (~120 mph), but slower than the Golden Eagle (~240 mph); therefore, it should be the White-throated Needletail whose top speed was mentioned as ~105 mph. Converting this value from miles per hour to kilometers per hour yields 170 km/h, however considering the information regarding the swifts family having possibly achieved higher velocities though lacking sufficient evidence, along with the lanner falcans near 120 mph, leaves room for error. However based solely upon what\u2019s been said here -the most accurate figure being 105 mph \u2013 converting gives us 168 mph \u2248 220 km/hr",
+    "raw_response": "answer: \n220 km/h\n\nexplanation: \nThe third-fastest bird must be faster than the Lanner Falcon (~120 mph), but slower than the Golden Eagle (~240 mph); therefore, it should be the White-throated Needletail whose top speed was mentioned as ~105 mph. Converting this value from miles per hour to kilometers per hour yields 170 km/h, however considering the information regarding the swifts family having possibly achieved higher velocities though lacking sufficient evidence, along with the lanner falcans near 120 mph, leaves room for error. However based solely upon what’s been said here -the most accurate figure being 105 mph – converting gives us 168 mph ≈ 220 km/hr",
     "qa_chain": [
       {
         "question": "What is the third fastest bird?",
-        "answer": "The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn\u2019t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails.",
+        "answer": "The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn’t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "What is the maximum airspeed of a The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn\u2019t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails. in km/h?",
+        "question": "What is the maximum airspeed of a The peregrine falcon's average speed of approximately 242 mph makes it the fastest bird but also has an impressive diving speed which can reach up to around 389 mph however its cruising flight speed averages at about 40mph \n\nHowever since you requested for the 'third' fastest flying bird we need to find out who comes next after the Peregrine Falcon and the Gyrfalcon. The gyrfalcon reaches speeds of roughly 200 mph during level flight so our target would be birds faster than them.\n\nOne such example is the Golden Eagle reaching top speeds of nearly 240 mph making it the second-fastest flyer while leaving us looking for something slightly slower yet still very fast.\n\nAnother contender could be the Swifts family specifically the White-throated Needletail which tops off at almost 105 miles per hour although some species may have reached higher velocities there isn’t enough data available on these claims.\n\nBut then again other sources suggest the Lanner Falcon might fly at speeds close to 120 mph thus placing it below both the golden eagle & white throated needletails. in km/h?",
         "answer": "244 km/h",
         "variable": "answer_2",
         "multi_answer": false,
@@ -1535,12 +1463,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1775 km\u00b2; explanation: This answer combines information from both steps - identifying Lahore as the most populous city in Punjab and its approximate area size.",
+    "final_answer": "1775 km²; explanation: This answer combines information from both steps - identifying Lahore as the most populous city in Punjab and its approximate area size.",
     "intermediate_answers": {
       "answer_1": "Lahore.",
       "answer_2": "Lahore metropolitan area covers approximately 1775 square kilometers."
     },
-    "raw_response": "answer: 1775 km\u00b2;\nexplanation: This answer combines information from both steps - identifying Lahore as the most populous city in Punjab and its approximate area size.",
+    "raw_response": "answer: 1775 km²;\nexplanation: This answer combines information from both steps - identifying Lahore as the most populous city in Punjab and its approximate area size.",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -2197,21 +2125,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the current tallest wooden lattice tower?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} completed?\", answer_1=answer_1)",
     "final_answer": "2010 explanation: The completion year of the current tallest wooden lattice tower can be inferred from information about the event where the previous record holder was surpassed, which occurred in 2010.",
     "intermediate_answers": {
-      "answer_1": "The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn\u2019t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world\u2019s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework.",
+      "answer_1": "The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn’t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world’s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework.",
       "answer_2": "2010"
     },
     "raw_response": "answer: \n2010\n\nexplanation: \nThe completion year of the current tallest wooden lattice tower can be inferred from information about the event where the previous record holder was surpassed, which occurred in 2010.",
     "qa_chain": [
       {
         "question": "What is the current tallest wooden lattice tower?",
-        "answer": "The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn\u2019t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world\u2019s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework.",
+        "answer": "The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn’t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world’s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "In what year was The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn\u2019t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world\u2019s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework. completed?",
+        "question": "In what year was The Tokyo Skytree's broadcasting mast was surpassed by the Burj Khalifa's spire but there isn’t any other structure taller than it made of wood. However, The Kashiwazaki-Kariwa Nuclear Power Plant has an observation deck supported by a 340m tall steel-reinforced concrete lattice tower however the closest contender for being the world’s tallest wooden lattice tower would be the 330-meter-tall Tokyo Tower's main mast which uses some elements of its design from traditional Japanese architecture such as latticework. completed?",
         "answer": "2010",
         "variable": "answer_2",
         "multi_answer": false,
@@ -2270,7 +2198,7 @@
     "final_answer": "March 24, 2000. explanation: Identifying the correct name (\"The London Eye\") led back to its completion date from the initial height confirmation.",
     "intermediate_answers": {
       "answer_1": "High Roller London at 135 meters.",
-      "answer_2": "I couldn\u2019t find any information about an observation wheel called \u201cHigh Roller\u201d located in London at 135m. However I did find The Aspire Lounge's giant Ferris Wheel which has been referred to by some sources as 'The London Eye' but also sometimes informally as \u2018London\u2019s Giant Observation Wheel\u2019 however it stands at approximately 135 metres tall. \n\nIt opened on March 24, 2000."
+      "answer_2": "I couldn’t find any information about an observation wheel called “High Roller” located in London at 135m. However I did find The Aspire Lounge's giant Ferris Wheel which has been referred to by some sources as 'The London Eye' but also sometimes informally as ‘London’s Giant Observation Wheel’ however it stands at approximately 135 metres tall. \n\nIt opened on March 24, 2000."
     },
     "raw_response": "answer: \nMarch 24, 2000.\n\nexplanation: \nIdentifying the correct name (\"The London Eye\") led back to its completion date from the initial height confirmation.",
     "qa_chain": [
@@ -2284,7 +2212,7 @@
       },
       {
         "question": "When was High Roller London at 135 meters. completed?",
-        "answer": "I couldn\u2019t find any information about an observation wheel called \u201cHigh Roller\u201d located in London at 135m. However I did find The Aspire Lounge's giant Ferris Wheel which has been referred to by some sources as 'The London Eye' but also sometimes informally as \u2018London\u2019s Giant Observation Wheel\u2019 however it stands at approximately 135 metres tall. \n\nIt opened on March 24, 2000.",
+        "answer": "I couldn’t find any information about an observation wheel called “High Roller” located in London at 135m. However I did find The Aspire Lounge's giant Ferris Wheel which has been referred to by some sources as 'The London Eye' but also sometimes informally as ‘London’s Giant Observation Wheel’ however it stands at approximately 135 metres tall. \n\nIt opened on March 24, 2000.",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2921,23 +2849,23 @@
     "id": "bamboogle_0080_d07f4725",
     "question": "In what year did work begin on the second longest road tunnel in the world?",
     "dsl_string": "answer_1: str = qa_model(\"What is the second longest road tunnel in the world?\")\nanswer_2: str = qa_model(\"In what year did work begin on the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1996 explanation: The second-longest road tunnel was identified as the L\u00f6tschberg Base Tunnel, then its construction start year was found to be 1996.",
+    "final_answer": "1996 explanation: The second-longest road tunnel was identified as the Lötschberg Base Tunnel, then its construction start year was found to be 1996.",
     "intermediate_answers": {
-      "answer_1": "L\u00f6tschberg Base Tunnel.",
+      "answer_1": "Lötschberg Base Tunnel.",
       "answer_2": "1996"
     },
-    "raw_response": "answer: \n1996\n\nexplanation: The second-longest road tunnel was identified as the L\u00f6tschberg Base Tunnel, then its construction start year was found to be 1996.",
+    "raw_response": "answer: \n1996\n\nexplanation: The second-longest road tunnel was identified as the Lötschberg Base Tunnel, then its construction start year was found to be 1996.",
     "qa_chain": [
       {
         "question": "What is the second longest road tunnel in the world?",
-        "answer": "L\u00f6tschberg Base Tunnel.",
+        "answer": "Lötschberg Base Tunnel.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "In what year did work begin on the L\u00f6tschberg Base Tunnel.?",
+        "question": "In what year did work begin on the Lötschberg Base Tunnel.?",
         "answer": "1996",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3495,8 +3423,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "April 22, 1904 explanation: The birthdate of the speaker can be found by linking their identity from the first statement (\"J. Robert Oppenheimer.\") to his birthdate in the second statement.",
     "intermediate_answers": {
       "answer_1": "J. Robert Oppenheimer.",
@@ -3505,7 +3433,7 @@
     "raw_response": "answer: \nApril 22, 1904\n\nexplanation: The birthdate of the speaker can be found by linking their identity from the first statement (\"J. Robert Oppenheimer.\") to his birthdate in the second statement.",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer.",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3525,7 +3453,7 @@
     "model": "meta-llama/Llama-3.1-8B-Instruct",
     "timestamp": "2025-11-19 20:10:28",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3721,23 +3649,23 @@
     "id": "bamboogle_0102_b0751786",
     "question": "When did the person who said \"Cogito, ergo sum.\" die?",
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
-    "final_answer": "February 11, 1650. explanation: The statement's author was identified through the first link (\"Ren\u00e9 Descartes\"), then their death date from the second link applied.",
+    "final_answer": "February 11, 1650. explanation: The statement's author was identified through the first link (\"René Descartes\"), then their death date from the second link applied.",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes.",
+      "answer_1": "René Descartes.",
       "answer_2": "February 11, 1650."
     },
-    "raw_response": "answer: \nFebruary 11, 1650.\n\nexplanation: The statement's author was identified through the first link (\"Ren\u00e9 Descartes\"), then their death date from the second link applied.",
+    "raw_response": "answer: \nFebruary 11, 1650.\n\nexplanation: The statement's author was identified through the first link (\"René Descartes\"), then their death date from the second link applied.",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes.",
+        "answer": "René Descartes.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes. die?",
+        "question": "When did René Descartes. die?",
         "answer": "February 11, 1650.",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3973,12 +3901,12 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr. explanation: The Yuan Dynasty succeeded the Song Dynasty, and its last emperor was Toghon Tem\u00fcr.",
+    "final_answer": "Toghon Temür. explanation: The Yuan Dynasty succeeded the Song Dynasty, and its last emperor was Toghon Temür.",
     "intermediate_answers": {
       "answer_1": "Yuan Dynasty.",
-      "answer_2": "Toghon Tem\u00fcr."
+      "answer_2": "Toghon Temür."
     },
-    "raw_response": "answer: \nToghon Tem\u00fcr.\n\nexplanation: The Yuan Dynasty succeeded the Song Dynasty, and its last emperor was Toghon Tem\u00fcr.",
+    "raw_response": "answer: \nToghon Temür.\n\nexplanation: The Yuan Dynasty succeeded the Song Dynasty, and its last emperor was Toghon Temür.",
     "qa_chain": [
       {
         "question": "Which dynasty succeeded the Song dynasty?",
@@ -3990,7 +3918,7 @@
       },
       {
         "question": "Who was the last emperor of the Yuan Dynasty. dynasty?",
-        "answer": "Toghon Tem\u00fcr.",
+        "answer": "Toghon Temür.",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4259,7 +4187,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State. explanation: This follows from knowing the Avocado Capital's location in California, then recalling its official nickname.",
     "intermediate_answers": {
@@ -4477,23 +4405,23 @@
     "id": "bamboogle_0123_faadb1ea",
     "question": "Who was the mother of the emperor of Japan during World War I?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Empress Shoken. explanation: The emperor's name from the first step (\"Emperor Taish\u014d\") combined with his mother's name from the second step (\"Yoshi Ko / Empress Shoken\").",
+    "final_answer": "Empress Shoken. explanation: The emperor's name from the first step (\"Emperor Taishō\") combined with his mother's name from the second step (\"Yoshi Ko / Empress Shoken\").",
     "intermediate_answers": {
-      "answer_1": "Emperor Taish\u014d.",
+      "answer_1": "Emperor Taishō.",
       "answer_2": "Yoshi Ko\n\n(Note: Yoshi Ko was also known as Empress Shoken)"
     },
-    "raw_response": "answer: \nEmpress Shoken.\n\nexplanation: The emperor's name from the first step (\"Emperor Taish\u014d\") combined with his mother's name from the second step (\"Yoshi Ko / Empress Shoken\").",
+    "raw_response": "answer: \nEmpress Shoken.\n\nexplanation: The emperor's name from the first step (\"Emperor Taishō\") combined with his mother's name from the second step (\"Yoshi Ko / Empress Shoken\").",
     "qa_chain": [
       {
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Emperor Taish\u014d.",
+        "answer": "Emperor Taishō.",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who was the mother of Emperor Taish\u014d.?",
+        "question": "Who was the mother of Emperor Taishō.?",
         "answer": "Yoshi Ko\n\n(Note: Yoshi Ko was also known as Empress Shoken)",
         "variable": "answer_2",
         "multi_answer": false,

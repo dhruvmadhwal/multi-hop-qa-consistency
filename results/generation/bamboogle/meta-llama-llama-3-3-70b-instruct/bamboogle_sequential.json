@@ -288,42 +288,6 @@
     ]
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes explanation: The chain establishes that people with celiac need a gluten-free diet and camel meat does not contain gluten.",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet",
-      "answer_2": "No"
-    },
-    "raw_response": "answer: Yes\nexplanation: The chain establishes that people with celiac need a gluten-free diet and camel meat does not contain gluten.",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-19 20:37:43",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ]
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -733,42 +697,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Tacloban explanation: The chain identifies Manuel Quezon as the statesman who established the government-in-exile and also as the former mayor of Tacloban.",
-    "intermediate_answers": {
-      "answer_1": "Manuel Quezon",
-      "answer_2": "Tacloban"
-    },
-    "raw_response": "answer:\nTacloban\n\nexplanation:\nThe chain identifies Manuel Quezon as the statesman who established the government-in-exile and also as the former mayor of Tacloban.",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel Quezon the mayor of?",
-        "answer": "Tacloban",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "timestamp": "2025-11-19 20:39:35",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1541,12 +1469,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1,772 km\u00b2 explanation: The size of Lahore, the most populous city in Punjab, was directly determined from the given information.",
+    "final_answer": "1,772 km² explanation: The size of Lahore, the most populous city in Punjab, was directly determined from the given information.",
     "intermediate_answers": {
       "answer_1": "Lahore",
-      "answer_2": "1,772 km\u00b2"
+      "answer_2": "1,772 km²"
     },
-    "raw_response": "answer:\n1,772 km\u00b2\n\nexplanation:\nThe size of Lahore, the most populous city in Punjab, was directly determined from the given information.",
+    "raw_response": "answer:\n1,772 km²\n\nexplanation:\nThe size of Lahore, the most populous city in Punjab, was directly determined from the given information.",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -1558,7 +1486,7 @@
       },
       {
         "question": "What is the area of Lahore?",
-        "answer": "1,772 km\u00b2",
+        "answer": "1,772 km²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2807,13 +2735,13 @@
     "id": "bamboogle_0078_90b26dca",
     "question": "Who wrote the novel on which the longest running show in Broadway history is based on?",
     "dsl_string": "answer_1: str = qa_model(\"What is the longest running show in Broadway history?\")\nanswer_2: str = qa_model(\"What novel is the show '{answer_1}' based on?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who wrote the novel '{answer_2}'?\", answer_2=answer_2)",
-    "final_answer": "Gaston Leroux explanation: The chain identifies the longest-running Broadway show as 'The Phantom of the Opera', traces it back to the novel 'Le Fant\u00f4me de l'Op\u00e9ra', and then attributes the novel to Gaston Leroux.",
+    "final_answer": "Gaston Leroux explanation: The chain identifies the longest-running Broadway show as 'The Phantom of the Opera', traces it back to the novel 'Le Fantôme de l'Opéra', and then attributes the novel to Gaston Leroux.",
     "intermediate_answers": {
       "answer_1": "The Phantom of the Opera",
-      "answer_2": "Le Fant\u00f4me de l'Op\u00e9ra",
+      "answer_2": "Le Fantôme de l'Opéra",
       "answer_3": "Gaston Leroux"
     },
-    "raw_response": "answer:\nGaston Leroux\n\nexplanation:\nThe chain identifies the longest-running Broadway show as 'The Phantom of the Opera', traces it back to the novel 'Le Fant\u00f4me de l'Op\u00e9ra', and then attributes the novel to Gaston Leroux.",
+    "raw_response": "answer:\nGaston Leroux\n\nexplanation:\nThe chain identifies the longest-running Broadway show as 'The Phantom of the Opera', traces it back to the novel 'Le Fantôme de l'Opéra', and then attributes the novel to Gaston Leroux.",
     "qa_chain": [
       {
         "question": "What is the longest running show in Broadway history?",
@@ -2825,14 +2753,14 @@
       },
       {
         "question": "What novel is the show 'The Phantom of the Opera' based on?",
-        "answer": "Le Fant\u00f4me de l'Op\u00e9ra",
+        "answer": "Le Fantôme de l'Opéra",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who wrote the novel 'Le Fant\u00f4me de l'Op\u00e9ra'?",
+        "question": "Who wrote the novel 'Le Fantôme de l'Opéra'?",
         "answer": "Gaston Leroux",
         "variable": "answer_3",
         "multi_answer": false,
@@ -3035,14 +2963,14 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the longest running video game franchise?\")\nanswer_2: str = qa_model(\"Who produced the '{answer_1}' franchise?\", answer_1=answer_1)",
     "final_answer": "Shigeru Miyamoto; Satoshi Tajiri; Square Enix; Shigeru Miyamoto; Toru Iwatani; Namco explanation: The producers listed match the franchises identified as the longest running.",
     "intermediate_answers": {
-      "answer_1": "Super Mario Bros.; Pok\u00e9mon; Final Fantasy; Donkey Kong; Pac-Man",
+      "answer_1": "Super Mario Bros.; Pokémon; Final Fantasy; Donkey Kong; Pac-Man",
       "answer_2": "Shigeru Miyamoto; Satoshi Tajiri; Square Enix; Shigeru Miyamoto; Toru Iwatani; Namco"
     },
     "raw_response": "answer:\nShigeru Miyamoto; Satoshi Tajiri; Square Enix; Shigeru Miyamoto; Toru Iwatani; Namco\n\nexplanation:\nThe producers listed match the franchises identified as the longest running.",
     "qa_chain": [
       {
         "question": "What is the longest running video game franchise?",
-        "answer": "Super Mario Bros.; Pok\u00e9mon; Final Fantasy; Donkey Kong; Pac-Man",
+        "answer": "Super Mario Bros.; Pokémon; Final Fantasy; Donkey Kong; Pac-Man",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
@@ -3055,7 +2983,7 @@
         "multi_answer": true,
         "resolved_questions": [
           "Who produced the 'Super Mario Bros.' franchise?",
-          "Who produced the 'Pok\u00e9mon' franchise?",
+          "Who produced the 'Pokémon' franchise?",
           "Who produced the 'Final Fantasy' franchise?",
           "Who produced the 'Donkey Kong' franchise?",
           "Who produced the 'Pac-Man' franchise?"
@@ -3475,8 +3403,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-04-22 explanation: The birthdate of the quote's speaker, identified as J. Robert Oppenheimer, provides the answer.",
     "intermediate_answers": {
       "answer_1": "J. Robert Oppenheimer",
@@ -3485,7 +3413,7 @@
     "raw_response": "answer:\n1904-04-22\n\nexplanation:\nThe birthdate of the quote's speaker, identified as J. Robert Oppenheimer, provides the answer.",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3505,7 +3433,7 @@
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "timestamp": "2025-11-19 20:50:40",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3699,23 +3627,23 @@
     "id": "bamboogle_0102_b0751786",
     "question": "When did the person who said \"Cogito, ergo sum.\" die?",
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
-    "final_answer": "1650-02-11 explanation: The chain identifies Ren\u00e9 Descartes as the speaker and provides his death date.",
+    "final_answer": "1650-02-11 explanation: The chain identifies René Descartes as the speaker and provides his death date.",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-02-11"
     },
-    "raw_response": "answer:\n1650-02-11\n\nexplanation:\nThe chain identifies Ren\u00e9 Descartes as the speaker and provides his death date.",
+    "raw_response": "answer:\n1650-02-11\n\nexplanation:\nThe chain identifies René Descartes as the speaker and provides his death date.",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-02-11",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3807,23 +3735,23 @@
     "id": "bamboogle_0105_f2071bcb",
     "question": "For which club did the winner of the 2007 Ballon d'Or play for in 2012?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2007 Ballon d'Or?\")\nanswer_2: str = qa_model(\"Which club did {answer_1} play for in 2012?\", answer_1=answer_1)",
-    "final_answer": "Real Madrid explanation: The chain identifies Kak\u00e1 as the 2007 Ballon d'Or winner and states he played for Real Madrid in 2012.",
+    "final_answer": "Real Madrid explanation: The chain identifies Kaká as the 2007 Ballon d'Or winner and states he played for Real Madrid in 2012.",
     "intermediate_answers": {
-      "answer_1": "Kak\u00e1",
+      "answer_1": "Kaká",
       "answer_2": "Real Madrid"
     },
-    "raw_response": "answer:\nReal Madrid\n\nexplanation:\nThe chain identifies Kak\u00e1 as the 2007 Ballon d'Or winner and states he played for Real Madrid in 2012.",
+    "raw_response": "answer:\nReal Madrid\n\nexplanation:\nThe chain identifies Kaká as the 2007 Ballon d'Or winner and states he played for Real Madrid in 2012.",
     "qa_chain": [
       {
         "question": "Who won the 2007 Ballon d'Or?",
-        "answer": "Kak\u00e1",
+        "answer": "Kaká",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which club did Kak\u00e1 play for in 2012?",
+        "question": "Which club did Kaká play for in 2012?",
         "answer": "Real Madrid",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3957,12 +3885,12 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr explanation: The chain identifies the Yuan dynasty as the successor to the Song dynasty, then states Toghon Tem\u00fcr as its last emperor.",
+    "final_answer": "Toghon Temür explanation: The chain identifies the Yuan dynasty as the successor to the Song dynasty, then states Toghon Temür as its last emperor.",
     "intermediate_answers": {
       "answer_1": "Yuan dynasty",
-      "answer_2": "Toghon Tem\u00fcr"
+      "answer_2": "Toghon Temür"
     },
-    "raw_response": "answer:\nToghon Tem\u00fcr\nexplanation:\nThe chain identifies the Yuan dynasty as the successor to the Song dynasty, then states Toghon Tem\u00fcr as its last emperor.",
+    "raw_response": "answer:\nToghon Temür\nexplanation:\nThe chain identifies the Yuan dynasty as the successor to the Song dynasty, then states Toghon Temür as its last emperor.",
     "qa_chain": [
       {
         "question": "Which dynasty succeeded the Song dynasty?",
@@ -3974,7 +3902,7 @@
       },
       {
         "question": "Who was the last emperor of the Yuan dynasty dynasty?",
-        "answer": "Toghon Tem\u00fcr",
+        "answer": "Toghon Temür",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -3993,23 +3921,23 @@
     "id": "bamboogle_0110_3800034a",
     "question": "What's the motto of the oldest California State university?",
     "dsl_string": "answer_1: str = qa_model(\"What is the oldest California State university?\")\nanswer_2: str = qa_model(\"What is the motto of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Powering Silicon Valley explanation: The chain identifies San Jos\u00e9 State University as the oldest California State university and then provides its motto.",
+    "final_answer": "Powering Silicon Valley explanation: The chain identifies San José State University as the oldest California State university and then provides its motto.",
     "intermediate_answers": {
-      "answer_1": "San Jos\u00e9 State University",
+      "answer_1": "San José State University",
       "answer_2": "Powering Silicon Valley"
     },
-    "raw_response": "answer:\nPowering Silicon Valley\n\nexplanation:\nThe chain identifies San Jos\u00e9 State University as the oldest California State university and then provides its motto.",
+    "raw_response": "answer:\nPowering Silicon Valley\n\nexplanation:\nThe chain identifies San José State University as the oldest California State university and then provides its motto.",
     "qa_chain": [
       {
         "question": "What is the oldest California State university?",
-        "answer": "San Jos\u00e9 State University",
+        "answer": "San José State University",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "What is the motto of San Jos\u00e9 State University?",
+        "question": "What is the motto of San José State University?",
         "answer": "Powering Silicon Valley",
         "variable": "answer_2",
         "multi_answer": false,
@@ -4243,7 +4171,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State explanation: The Avocado Capital is in California, which is nicknamed The Golden State.",
     "intermediate_answers": {
@@ -4461,24 +4389,24 @@
     "id": "bamboogle_0123_faadb1ea",
     "question": "Who was the mother of the emperor of Japan during World War I?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Empress Sh\u014dken explanation: The chain identifies Taish\u014d as the emperor during WWI and Empress Sh\u014dken as his mother.",
+    "final_answer": "Empress Shōken explanation: The chain identifies Taishō as the emperor during WWI and Empress Shōken as his mother.",
     "intermediate_answers": {
-      "answer_1": "Taish\u014d",
-      "answer_2": "Emperor Meiji's wife, Empress Sh\u014dken"
+      "answer_1": "Taishō",
+      "answer_2": "Emperor Meiji's wife, Empress Shōken"
     },
-    "raw_response": "answer:\nEmpress Sh\u014dken\n\nexplanation:\nThe chain identifies Taish\u014d as the emperor during WWI and Empress Sh\u014dken as his mother.",
+    "raw_response": "answer:\nEmpress Shōken\n\nexplanation:\nThe chain identifies Taishō as the emperor during WWI and Empress Shōken as his mother.",
     "qa_chain": [
       {
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Taish\u014d",
+        "answer": "Taishō",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who was the mother of Taish\u014d?",
-        "answer": "Emperor Meiji's wife, Empress Sh\u014dken",
+        "question": "Who was the mother of Taishō?",
+        "answer": "Emperor Meiji's wife, Empress Shōken",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],

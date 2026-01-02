@@ -118,6 +118,26 @@ def _sanitize_json_candidate(text: str) -> Optional[str]:
     return sanitized if sanitized else None
 
 
+def _unwrap_intermediate_answers(intermediate: Dict[str, object]) -> Dict[str, str]:
+    """Unwrap nested intermediate_answers structure if present.
+
+    Some models return {"intermediate_answers": {"answer_1": ..., "answer_2": ...}}
+    instead of {"answer_1": ..., "answer_2": ...}. This function normalizes both formats.
+    """
+    if not intermediate or not isinstance(intermediate, dict):
+        return intermediate or {}
+
+    # Check for nested intermediate_answers key
+    if "intermediate_answers" in intermediate:
+        nested = intermediate["intermediate_answers"]
+        if isinstance(nested, dict) and not nested.get("error"):
+            # Verify the nested dict has answer_N keys or values
+            if any(k.startswith("answer_") for k in nested.keys()) or nested:
+                return nested
+
+    return intermediate
+
+
 def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
     explanation, json_lines, section = "", [], None
     for raw_line in text.splitlines():
@@ -182,6 +202,9 @@ def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
                 "error_detail": str(parse_error) if parse_error else "unable_to_parse",
             }
 
+    # Unwrap nested intermediate_answers structure if present
+    intermediate = _unwrap_intermediate_answers(intermediate)
+
     final_answer = extract_final_answer(intermediate)
     return explanation.strip(), intermediate, final_answer.strip()
 
@@ -189,6 +212,8 @@ def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
 def extract_final_answer(intermediate: Dict[str, str]) -> str:
     if not intermediate or "error" in intermediate:
         return ""
+    # Unwrap nested structure as a fallback (in case called directly with wrapped dict)
+    intermediate = _unwrap_intermediate_answers(intermediate)
     keys = [key for key in intermediate if key.startswith("answer_") and key.split("_")[-1].isdigit()]
     if not keys:
         values = list(intermediate.values())

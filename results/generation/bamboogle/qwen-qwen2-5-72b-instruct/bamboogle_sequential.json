@@ -288,42 +288,6 @@
     ]
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes explanation: Camel meat is gluten-free, suitable for celiacs.",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet",
-      "answer_2": "No; camel meat does not contain gluten."
-    },
-    "raw_response": "answer:\nYes\n\nexplanation:\nCamel meat is gluten-free, suitable for celiacs.",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No; camel meat does not contain gluten.",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen2.5-72B-Instruct",
-    "timestamp": "2025-11-19 21:18:53",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ]
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -733,42 +697,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Manila explanation: The chain identifies Manuel L. Quezon as both the exiled leader and former mayor of Manila.",
-    "intermediate_answers": {
-      "answer_1": "Manuel L. Quezon",
-      "answer_2": "Manila"
-    },
-    "raw_response": "answer:\nManila\n\nexplanation:\nThe chain identifies Manuel L. Quezon as both the exiled leader and former mayor of Manila.",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel L. Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel L. Quezon the mayor of?",
-        "answer": "Manila",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen2.5-72B-Instruct",
-    "timestamp": "2025-11-19 21:20:39",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1547,12 +1475,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1778 km\u00b2 explanation: The area of Lahore, the most populous city in Punjab, is directly provided.",
+    "final_answer": "1778 km² explanation: The area of Lahore, the most populous city in Punjab, is directly provided.",
     "intermediate_answers": {
       "answer_1": "Lahore",
-      "answer_2": "1778 km\u00b2"
+      "answer_2": "1778 km²"
     },
-    "raw_response": "answer:\n1778 km\u00b2\n\nexplanation:\nThe area of Lahore, the most populous city in Punjab, is directly provided.",
+    "raw_response": "answer:\n1778 km²\n\nexplanation:\nThe area of Lahore, the most populous city in Punjab, is directly provided.",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -1564,7 +1492,7 @@
       },
       {
         "question": "What is the area of Lahore?",
-        "answer": "1778 km\u00b2",
+        "answer": "1778 km²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2874,7 +2802,7 @@
     "final_answer": "Gaston Leroux explanation: The chain identifies Gaston Leroux as the author of the novel that inspired the longest-running Broadway show, \"The Phantom of the Opera.\"",
     "intermediate_answers": {
       "answer_1": "The Phantom of the Opera",
-      "answer_2": "Gaston Leroux's \"Le Fant\u00f4me de l'Op\u00e9ra\"",
+      "answer_2": "Gaston Leroux's \"Le Fantôme de l'Opéra\"",
       "answer_3": "Gaston Leroux"
     },
     "raw_response": "answer:\nGaston Leroux\n\nexplanation:\nThe chain identifies Gaston Leroux as the author of the novel that inspired the longest-running Broadway show, \"The Phantom of the Opera.\"",
@@ -2889,14 +2817,14 @@
       },
       {
         "question": "What novel is the show 'The Phantom of the Opera' based on?",
-        "answer": "Gaston Leroux's \"Le Fant\u00f4me de l'Op\u00e9ra\"",
+        "answer": "Gaston Leroux's \"Le Fantôme de l'Opéra\"",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who wrote the novel 'Gaston Leroux's \"Le Fant\u00f4me de l'Op\u00e9ra\"'?",
+        "question": "Who wrote the novel 'Gaston Leroux's \"Le Fantôme de l'Opéra\"'?",
         "answer": "Gaston Leroux",
         "variable": "answer_3",
         "multi_answer": false,
@@ -2953,16 +2881,16 @@
     "id": "bamboogle_0080_d07f4725",
     "question": "In what year did work begin on the second longest road tunnel in the world?",
     "dsl_string": "answer_1: str = qa_model(\"What is the second longest road tunnel in the world?\")\nanswer_2: str = qa_model(\"In what year did work begin on the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1995 explanation: The chain identifies the L\u00e6rdal Tunnel as the second longest and provides two start years, but 1995 is more recent and likely correct for construction beginning.",
+    "final_answer": "1995 explanation: The chain identifies the Lærdal Tunnel as the second longest and provides two start years, but 1995 is more recent and likely correct for construction beginning.",
     "intermediate_answers": {
-      "answer_1": "L\u00e6rdal Tunnel; Norway",
+      "answer_1": "Lærdal Tunnel; Norway",
       "answer_2": "1995; 1986"
     },
-    "raw_response": "answer:\n1995\n\nexplanation:\nThe chain identifies the L\u00e6rdal Tunnel as the second longest and provides two start years, but 1995 is more recent and likely correct for construction beginning.",
+    "raw_response": "answer:\n1995\n\nexplanation:\nThe chain identifies the Lærdal Tunnel as the second longest and provides two start years, but 1995 is more recent and likely correct for construction beginning.",
     "qa_chain": [
       {
         "question": "What is the second longest road tunnel in the world?",
-        "answer": "L\u00e6rdal Tunnel; Norway",
+        "answer": "Lærdal Tunnel; Norway",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2974,7 +2902,7 @@
         "variable": "answer_2",
         "multi_answer": true,
         "resolved_questions": [
-          "In what year did work begin on the L\u00e6rdal Tunnel?",
+          "In what year did work begin on the Lærdal Tunnel?",
           "In what year did work begin on the Norway?"
         ],
         "individual_answers": [
@@ -3539,8 +3467,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-04-22 explanation: The birth date of J. Robert Oppenheimer, who uttered the quote, is directly used from the chain.",
     "intermediate_answers": {
       "answer_1": "J. Robert Oppenheimer",
@@ -3549,7 +3477,7 @@
     "raw_response": "answer:\n1904-04-22\n\nexplanation:\nThe birth date of J. Robert Oppenheimer, who uttered the quote, is directly used from the chain.",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3569,7 +3497,7 @@
     "model": "Qwen/Qwen2.5-72B-Instruct",
     "timestamp": "2025-11-19 21:30:46",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3765,23 +3693,23 @@
     "id": "bamboogle_0102_b0751786",
     "question": "When did the person who said \"Cogito, ergo sum.\" die?",
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
-    "final_answer": "1650-02-11 explanation: The chain identifies Ren\u00e9 Descartes as the speaker and provides his death date.",
+    "final_answer": "1650-02-11 explanation: The chain identifies René Descartes as the speaker and provides his death date.",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-02-11"
     },
-    "raw_response": "answer:\n1650-02-11\n\nexplanation:\nThe chain identifies Ren\u00e9 Descartes as the speaker and provides his death date.",
+    "raw_response": "answer:\n1650-02-11\n\nexplanation:\nThe chain identifies René Descartes as the speaker and provides his death date.",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-02-11",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3873,23 +3801,23 @@
     "id": "bamboogle_0105_f2071bcb",
     "question": "For which club did the winner of the 2007 Ballon d'Or play for in 2012?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2007 Ballon d'Or?\")\nanswer_2: str = qa_model(\"Which club did {answer_1} play for in 2012?\", answer_1=answer_1)",
-    "final_answer": "AC Milan; Real Madrid explanation: Kak\u00e1, who won the 2007 Ballon d'Or, played for both AC Milan and Real Madrid in 2012.",
+    "final_answer": "AC Milan; Real Madrid explanation: Kaká, who won the 2007 Ballon d'Or, played for both AC Milan and Real Madrid in 2012.",
     "intermediate_answers": {
-      "answer_1": "Kak\u00e1",
+      "answer_1": "Kaká",
       "answer_2": "AC Milan; Real Madrid"
     },
-    "raw_response": "answer:\nAC Milan; Real Madrid\n\nexplanation:\nKak\u00e1, who won the 2007 Ballon d'Or, played for both AC Milan and Real Madrid in 2012.",
+    "raw_response": "answer:\nAC Milan; Real Madrid\n\nexplanation:\nKaká, who won the 2007 Ballon d'Or, played for both AC Milan and Real Madrid in 2012.",
     "qa_chain": [
       {
         "question": "Who won the 2007 Ballon d'Or?",
-        "answer": "Kak\u00e1",
+        "answer": "Kaká",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which club did Kak\u00e1 play for in 2012?",
+        "question": "Which club did Kaká play for in 2012?",
         "answer": "AC Milan; Real Madrid",
         "variable": "answer_2",
         "multi_answer": false,
@@ -4023,12 +3951,12 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr explanation: The Yuan Dynasty succeeded the Song Dynasty, and Toghon Tem\u00fcr was its last emperor.",
+    "final_answer": "Toghon Temür explanation: The Yuan Dynasty succeeded the Song Dynasty, and Toghon Temür was its last emperor.",
     "intermediate_answers": {
       "answer_1": "Yuan Dynasty",
-      "answer_2": "Toghon Tem\u00fcr"
+      "answer_2": "Toghon Temür"
     },
-    "raw_response": "answer:\nToghon Tem\u00fcr\n\nexplanation:\nThe Yuan Dynasty succeeded the Song Dynasty, and Toghon Tem\u00fcr was its last emperor.",
+    "raw_response": "answer:\nToghon Temür\n\nexplanation:\nThe Yuan Dynasty succeeded the Song Dynasty, and Toghon Temür was its last emperor.",
     "qa_chain": [
       {
         "question": "Which dynasty succeeded the Song dynasty?",
@@ -4040,7 +3968,7 @@
       },
       {
         "question": "Who was the last emperor of the Yuan Dynasty dynasty?",
-        "answer": "Toghon Tem\u00fcr",
+        "answer": "Toghon Temür",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4309,7 +4237,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Golden State explanation: The Avocado Capital of the World is in California, whose nickname is the Golden State.",
     "intermediate_answers": {
@@ -4529,14 +4457,14 @@
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Yoshiko Matsudaira explanation: The chain identifies the emperor during WWI and his mother's name directly.",
     "intermediate_answers": {
-      "answer_1": "Yoshihito; Taish\u014d Emperor",
-      "answer_2": "Yoshiko Matsudaira; Yoshiko Kuj\u014d"
+      "answer_1": "Yoshihito; Taishō Emperor",
+      "answer_2": "Yoshiko Matsudaira; Yoshiko Kujō"
     },
     "raw_response": "answer:\nYoshiko Matsudaira\n\nexplanation:\nThe chain identifies the emperor during WWI and his mother's name directly.",
     "qa_chain": [
       {
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Yoshihito; Taish\u014d Emperor",
+        "answer": "Yoshihito; Taishō Emperor",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4544,16 +4472,16 @@
       },
       {
         "question": "Who was the mother of {answer_1}?",
-        "answer": "Yoshiko Matsudaira; Yoshiko Kuj\u014d",
+        "answer": "Yoshiko Matsudaira; Yoshiko Kujō",
         "variable": "answer_2",
         "multi_answer": true,
         "resolved_questions": [
           "Who was the mother of Yoshihito?",
-          "Who was the mother of Taish\u014d Emperor?"
+          "Who was the mother of Taishō Emperor?"
         ],
         "individual_answers": [
           "Yoshiko Matsudaira",
-          "Yoshiko Kuj\u014d"
+          "Yoshiko Kujō"
         ]
       }
     ],

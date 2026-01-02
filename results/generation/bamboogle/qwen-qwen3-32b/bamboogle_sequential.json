@@ -75,7 +75,7 @@
     "id": "bamboogle_0003_891e0e7b",
     "question": "In what year was the company that was founded as Sound of Music added to the S&P 500?",
     "dsl_string": "answer_1: str = qa_model(\"What is the current name of the company that was founded as Sound of Music?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} added to the S&P 500?\", answer_1=answer_1)",
-    "final_answer": "2009 explanation: The company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 \u2014 hence the year is 2009.",
+    "final_answer": "2009 explanation: The company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 — hence the year is 2009.",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Apple Inc.",
@@ -97,8 +97,8 @@
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\n2009  \n \nexplanation:\nThe company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 \u2014 hence the year is 2009.",
-    "raw_response": "answer:\n2009  \n \nexplanation:\nThe company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 \u2014 hence the year is 2009.",
+    "aggregation_raw": "answer:\n2009  \n \nexplanation:\nThe company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 — hence the year is 2009.",
+    "raw_response": "answer:\n2009  \n \nexplanation:\nThe company originally named Sound of Music became Apple Inc., which joined the S&P 500 in June 2009 — hence the year is 2009.",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:08:48",
@@ -285,42 +285,6 @@
     "intermediate_questions": [
       "What was the second most powerful earthquake ever recorded?",
       "How many people died in the {answer_1}?"
-    ]
-  },
-  {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes Explanation: The reasoning confirms that camel meat does not contain gluten , making it safe for those with celiac disease who must follow a gluten-free diet.",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet",
-      "answer_2": "No."
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet",
-        "raw_completion": "Gluten-free diet",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Does camel meat contain gluten?",
-        "answer": "No.",
-        "raw_completion": "No.",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer: Yes Explanation: The reasoning confirms that camel meat does not contain gluten , making it safe for those with celiac disease who must follow a gluten-free diet.",
-    "raw_response": "answer: Yes Explanation: The reasoning confirms that camel meat does not contain gluten , making it safe for those with celiac disease who must follow a gluten-free diet.",
-    "model": "Qwen/Qwen3-32B",
-    "success": true,
-    "timestamp": "2025-12-28 00:09:17",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
     ]
   },
   {
@@ -671,20 +635,20 @@
     "final_answer": "The Russian Empire never had a prime minister.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire\u2019s dissolution.",
+      "answer_1": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire’s dissolution.",
       "answer_2": "The Russian Empire never had a prime minister during its existence from 1721 to 1917."
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the first prime minister of the Russian Empire?",
-        "answer": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire\u2019s dissolution.",
-        "raw_completion": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire\u2019s dissolution.",
+        "answer": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire’s dissolution.",
+        "raw_completion": "The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire’s dissolution.",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "When did The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire\u2019s dissolution. come into office?",
+        "question": "When did The Russian Empire did not have a prime minister during its existence from 1721 to 1917. The position of Prime Minister emerged later in Russia's government structure following the empire’s dissolution. come into office?",
         "answer": "The Russian Empire never had a prime minister during its existence from 1721 to 1917.",
         "raw_completion": "The Russian Empire never had a prime minister during its existence from 1721 to 1917.",
         "multi_answer": false
@@ -734,42 +698,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Manila",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Manuel L. Quezon",
-      "answer_2": "Manuel L. Quezon was the mayor of Manila."
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel L. Quezon",
-        "raw_completion": "Manuel L. Quezon",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "What city was Manuel L. Quezon the mayor of?",
-        "answer": "Manuel L. Quezon was the mayor of Manila.",
-        "raw_completion": "Manuel L. Quezon was the mayor of Manila.",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "Manila",
-    "raw_response": "Manila",
-    "model": "Qwen/Qwen3-32B",
-    "success": true,
-    "timestamp": "2025-12-28 00:10:16",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1551,11 +1479,11 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1,658 km\u00b2",
+    "final_answer": "1,658 km²",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Lahore",
-      "answer_2": "1,658 km\u00b2"
+      "answer_2": "1,658 km²"
     },
     "qa_chain": [
       {
@@ -1568,13 +1496,13 @@
       {
         "variable": "answer_2",
         "question": "What is the area of Lahore?",
-        "answer": "1,658 km\u00b2",
-        "raw_completion": "1,658 km\u00b2",
+        "answer": "1,658 km²",
+        "raw_completion": "1,658 km²",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\n1,658 km\u00b2",
-    "raw_response": "answer:\n1,658 km\u00b2",
+    "aggregation_raw": "answer:\n1,658 km²",
+    "raw_response": "answer:\n1,658 km²",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:11:37",
@@ -1627,7 +1555,7 @@
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Hurricane Wilma; 2005; Category 5; peak winds 185 mph",
-      "answer_2": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it\u2019s impossible to give an exact number for the death toll associated solely with being classified under \u201cCategory 5.\u201d If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing."
+      "answer_2": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it’s impossible to give an exact number for the death toll associated solely with being classified under “Category 5.” If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing."
     },
     "qa_chain": [
       {
@@ -1640,8 +1568,8 @@
       {
         "variable": "answer_2",
         "question": "What was the death toll of {answer_1}?",
-        "answer": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it\u2019s impossible to give an exact number for the death toll associated solely with being classified under \u201cCategory 5.\u201d If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing.",
-        "raw_completion": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it\u2019s impossible to give an exact number for the death toll associated solely with being classified under \u201cCategory 5.\u201d If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing.",
+        "answer": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it’s impossible to give an exact number for the death toll associated solely with being classified under “Category 5.” If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing.",
+        "raw_completion": "79; Approximately 67 million.; The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it’s impossible to give an exact number for the death toll associated solely with being classified under “Category 5.” If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.; The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing.",
         "multi_answer": true,
         "resolved_questions": [
           "What was the death toll of Hurricane Wilma?",
@@ -1652,7 +1580,7 @@
         "individual_answers": [
           "79",
           "Approximately 67 million.",
-          "The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it\u2019s impossible to give an exact number for the death toll associated solely with being classified under \u201cCategory 5.\u201d If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.",
+          "The term \"Category 5\" typically refers to hurricanes on the Saffir-Simpson Hurricane Wind Scale , which measures wind speed but does not inherently specify a particular event's death toll. Without reference to a specific hurricane or disaster labeled as Category 5 , it’s impossible to give an exact number for the death toll associated solely with being classified under “Category 5.” If you're asking about a specific storm such as Hurricane Katrina or any other named Category 5 hurricane , please clarify so I can provide accurate information regarding its impact.",
           "The question lacks sufficient context for an accurate response. Please specify which event or storm you're referencing."
         ]
       }
@@ -1707,7 +1635,7 @@
     "id": "bamboogle_0047_2b5facaa",
     "question": "Who is the father of the father of George Washington?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the father of George Washington?\")\nanswer_2: str = qa_model(\"Who is the father of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "John Washington explanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington\u2019s father as John Washington, making him the paternal grandfather of George Washington.",
+    "final_answer": "John Washington explanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington’s father as John Washington, making him the paternal grandfather of George Washington.",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Augustine Washington",
@@ -1729,8 +1657,8 @@
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nJohn Washington  \n \nexplanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington\u2019s father as John Washington, making him the paternal grandfather of George Washington.",
-    "raw_response": "answer:\nJohn Washington  \n \nexplanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington\u2019s father as John Washington, making him the paternal grandfather of George Washington.",
+    "aggregation_raw": "answer:\nJohn Washington  \n \nexplanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington’s father as John Washington, making him the paternal grandfather of George Washington.",
+    "raw_response": "answer:\nJohn Washington  \n \nexplanation: The first step identifies George Washington's father as Augustine Washington, then the second step reveals Augustine Washington’s father as John Washington, making him the paternal grandfather of George Washington.",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:12:00",
@@ -1779,7 +1707,7 @@
     "id": "bamboogle_0049_fb51af7c",
     "question": "Who is the father of the father of Barack Obama?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the father of Barack Obama?\")\nanswer_2: str = qa_model(\"Who is the father of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Barack Hussein Obama Sr. explanation: The first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather \u2014 Barack Hussein Obama Sr.",
+    "final_answer": "Barack Hussein Obama Sr. explanation: The first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather — Barack Hussein Obama Sr.",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Barack Hussein Onley II",
@@ -1801,8 +1729,8 @@
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nBarack Hussein Obama Sr.  \n \nexplanation:\nThe first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather \u2014 Barack Hussein Obama Sr.",
-    "raw_response": "answer:\nBarack Hussein Obama Sr.  \n \nexplanation:\nThe first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather \u2014 Barack Hussein Obama Sr.",
+    "aggregation_raw": "answer:\nBarack Hussein Obama Sr.  \n \nexplanation:\nThe first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather — Barack Hussein Obama Sr.",
+    "raw_response": "answer:\nBarack Hussein Obama Sr.  \n \nexplanation:\nThe first step identifies Barack Obama's father as Barack Hussein Onley II; the second step then finds the father of Barack Hussein Onley II, which gives the grandfather — Barack Hussein Obama Sr.",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:12:06",
@@ -2075,7 +2003,7 @@
     "id": "bamboogle_0057_ce243def",
     "question": "Which company was responsible for the largest pharmaceutical settlement?",
     "dsl_string": "answer_1: str = qa_model(\"What is the largest pharmaceutical settlement in history?\")\nanswer_2: str = qa_model(\"Which company was responsible for the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "The information required to determine the specific company involved could not be identified from the available data. explanation: The second step in the reasoning chain indicates there isn\u2019t enough clarity about what \u201c$25 billion\u201d refers to, making it impossible to pinpoint the exact company without further details.",
+    "final_answer": "The information required to determine the specific company involved could not be identified from the available data. explanation: The second step in the reasoning chain indicates there isn’t enough clarity about what “$25 billion” refers to, making it impossible to pinpoint the exact company without further details.",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "$25 billion",
@@ -2097,8 +2025,8 @@
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nThe information required to determine the specific company involved could not be identified from the available data. \n\nexplanation:\nThe second step in the reasoning chain indicates there isn\u2019t enough clarity about what \u201c$25 billion\u201d refers to, making it impossible to pinpoint the exact company without further details.",
-    "raw_response": "answer:\nThe information required to determine the specific company involved could not be identified from the available data. \n\nexplanation:\nThe second step in the reasoning chain indicates there isn\u2019t enough clarity about what \u201c$25 billion\u201d refers to, making it impossible to pinpoint the exact company without further details.",
+    "aggregation_raw": "answer:\nThe information required to determine the specific company involved could not be identified from the available data. \n\nexplanation:\nThe second step in the reasoning chain indicates there isn’t enough clarity about what “$25 billion” refers to, making it impossible to pinpoint the exact company without further details.",
+    "raw_response": "answer:\nThe information required to determine the specific company involved could not be identified from the available data. \n\nexplanation:\nThe second step in the reasoning chain indicates there isn’t enough clarity about what “$25 billion” refers to, making it impossible to pinpoint the exact company without further details.",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:12:37",
@@ -2339,7 +2267,7 @@
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "The tallest lighthouse in the world is the Jeddah Light, located in Saudi Arabia. It stands at approximately 586 feet (179 meters) tall.",
-      "answer_2": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe\u2019s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! \ud83d\ude0a"
+      "answer_2": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe’s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! 😊"
     },
     "qa_chain": [
       {
@@ -2352,8 +2280,8 @@
       {
         "variable": "answer_2",
         "question": "In what year was the The tallest lighthouse in the world is the Jeddah Light, located in Saudi Arabia. It stands at approximately 586 feet (179 meters) tall. completed?",
-        "answer": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe\u2019s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! \ud83d\ude0a",
-        "raw_completion": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe\u2019s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! \ud83d\ude0a",
+        "answer": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe’s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! 😊",
+        "raw_completion": "The completion year of the Jeddah Lighthouse is unknown based on available information up until my knowledge cutoff point in October 2022. However , it's important to note that while often cited online as being among the tallest structures for maritime navigation purposes due its height exceeding many traditional towers dedicated solely towards aiding seafarers through darkness or poor visibility conditions along coastal regions worldwide including but not limited too such locations as Europe’s North Sea coastlines where numerous historic beacons have been erected over centuries ago during periods marked by significant advancements within naval architecture fields across different cultures throughout history from ancient civilizations right down modern times today! If you need more specific details regarding exact construction dates please consult official sources related directly back toward authoritative records maintained locally here inside Kingdom Of Saudi Arabia itself since they would hold most accurate documentation concerning projects undertaken there recently given how rapidly infrastructure developments continue happening globally these days especially considering recent investments made into transforming cities like Riyadh & NEOM into smart urban centers capable supporting millions residents comfortably living together harmoniously under shared values promoting sustainability alongside technological innovation initiatives aimed improving quality life standards significantly moving forward well beyond current decade timeframe expectations set forth initially upon project commencement phases earlier last century perhaps around mid-twentieth-century era roughly speaking though again without concrete evidence confirming precisely which calendar years were involved I cannot give definitive response about whether claims stating particular milestones achieved match reality accurately enough warranting inclusion publicly accessible databases used widely internet platforms nowadays... So sorry folks - sometimes truth remains elusive despite our collective desire knowing everything possible about every subject matter out there waiting patiently behind closed doors just begging us come closer investigate further ourselves someday soon maybe next week who knows?! 😊",
         "multi_answer": false
       }
     ],
@@ -2843,7 +2771,7 @@
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "The Phantom of the Opera",
-      "answer_2": "\"The Phantom of the Opera\" is based on the novel *Le Fant\u00f4me de l\u2019Op\u00e9ra* by Gaston Leroux.",
+      "answer_2": "\"The Phantom of the Opera\" is based on the novel *Le Fantôme de l’Opéra* by Gaston Leroux.",
       "answer_3": "Gaston Leroux"
     },
     "qa_chain": [
@@ -2857,13 +2785,13 @@
       {
         "variable": "answer_2",
         "question": "What novel is the show 'The Phantom of the Opera' based on?",
-        "answer": "\"The Phantom of the Opera\" is based on the novel *Le Fant\u00f4me de l\u2019Op\u00e9ra* by Gaston Leroux.",
-        "raw_completion": "\"The Phantom of the Opera\" is based on the novel *Le Fant\u00f4me de l\u2019Op\u00e9ra* by Gaston Leroux.",
+        "answer": "\"The Phantom of the Opera\" is based on the novel *Le Fantôme de l’Opéra* by Gaston Leroux.",
+        "raw_completion": "\"The Phantom of the Opera\" is based on the novel *Le Fantôme de l’Opéra* by Gaston Leroux.",
         "multi_answer": false
       },
       {
         "variable": "answer_3",
-        "question": "Who wrote the novel '\"The Phantom of the Opera\" is based on the novel *Le Fant\u00f4me de l\u2019Op\u00e9ra* by Gaston Leroux.'?",
+        "question": "Who wrote the novel '\"The Phantom of the Opera\" is based on the novel *Le Fantôme de l’Opéra* by Gaston Leroux.'?",
         "answer": "Gaston Leroux",
         "raw_completion": "Gaston Leroux",
         "multi_answer": false
@@ -3316,11 +3244,11 @@
     "id": "bamboogle_0091_3845ed5d",
     "question": "Who is the father of the father of the hydrogen bomb?",
     "dsl_string": "answer_1: str = qa_model(\"Who is considered the father of the hydrogen bomb?\")\nanswer_2: str = qa_model(\"Who is the father of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Istv\u00e1n Teller",
+    "final_answer": "István Teller",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Edward Teller",
-      "answer_2": "Istv\u00e1n Teller"
+      "answer_2": "István Teller"
     },
     "qa_chain": [
       {
@@ -3333,13 +3261,13 @@
       {
         "variable": "answer_2",
         "question": "Who is the father of Edward Teller?",
-        "answer": "Istv\u00e1n Teller",
-        "raw_completion": "Istv\u00e1n Teller",
+        "answer": "István Teller",
+        "raw_completion": "István Teller",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nIstv\u00e1n Teller",
-    "raw_response": "answer:\nIstv\u00e1n Teller",
+    "aggregation_raw": "answer:\nIstván Teller",
+    "raw_response": "answer:\nIstván Teller",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:15:01",
@@ -3494,8 +3422,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-04-22",
     "explanation": "",
     "intermediate_answers": {
@@ -3505,7 +3433,7 @@
     "qa_chain": [
       {
         "variable": "answer_1",
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer",
         "raw_completion": "J. Robert Oppenheimer",
         "multi_answer": false
@@ -3524,7 +3452,7 @@
     "success": true,
     "timestamp": "2025-12-28 00:15:46",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3715,20 +3643,20 @@
     "final_answer": "1650-02-11",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-02-11"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
-        "raw_completion": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
+        "raw_completion": "René Descartes",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-02-11",
         "raw_completion": "1650-02-11",
         "multi_answer": false
@@ -3823,20 +3751,20 @@
     "final_answer": "AC Milan",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Kak\u00e1",
+      "answer_1": "Kaká",
       "answer_2": "AC Milan"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who won the 2007 Ballon d'Or?",
-        "answer": "Kak\u00e1",
-        "raw_completion": "Kak\u00e1",
+        "answer": "Kaká",
+        "raw_completion": "Kaká",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "Which club did Kak\u00e1 play for in 2012?",
+        "question": "Which club did Kaká play for in 2012?",
         "answer": "AC Milan",
         "raw_completion": "AC Milan",
         "multi_answer": false
@@ -3964,11 +3892,11 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr",
+    "final_answer": "Toghon Temür",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Yuan Dynasty",
-      "answer_2": "Toghon Tem\u00fcr"
+      "answer_2": "Toghon Temür"
     },
     "qa_chain": [
       {
@@ -3981,13 +3909,13 @@
       {
         "variable": "answer_2",
         "question": "Who was the last emperor of the Yuan Dynasty dynasty?",
-        "answer": "Toghon Tem\u00fcr",
-        "raw_completion": "Toghon Tem\u00fcr",
+        "answer": "Toghon Temür",
+        "raw_completion": "Toghon Temür",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "Toghon Tem\u00fcr",
-    "raw_response": "Toghon Tem\u00fcr",
+    "aggregation_raw": "Toghon Temür",
+    "raw_response": "Toghon Temür",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:16:32",
@@ -4250,7 +4178,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State",
     "explanation": "",
@@ -4468,30 +4396,30 @@
     "id": "bamboogle_0123_faadb1ea",
     "question": "Who was the mother of the emperor of Japan during World War I?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Emperor Sh\u014dken; Empress Dowager Fuji.",
+    "final_answer": "Emperor Shōken; Empress Dowager Fuji.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Emperor Taish\u014d",
-      "answer_2": "Emperor Sh\u014dken; Empress Dowager Fuji."
+      "answer_1": "Emperor Taishō",
+      "answer_2": "Emperor Shōken; Empress Dowager Fuji."
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Emperor Taish\u014d",
-        "raw_completion": "Emperor Taish\u014d",
+        "answer": "Emperor Taishō",
+        "raw_completion": "Emperor Taishō",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "Who was the mother of Emperor Taish\u014d?",
-        "answer": "Emperor Sh\u014dken; Empress Dowager Fuji.",
-        "raw_completion": "Emperor Sh\u014dken; Empress Dowager Fuji.",
+        "question": "Who was the mother of Emperor Taishō?",
+        "answer": "Emperor Shōken; Empress Dowager Fuji.",
+        "raw_completion": "Emperor Shōken; Empress Dowager Fuji.",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nEmperor Sh\u014dken; Empress Dowager Fuji.",
-    "raw_response": "answer:\nEmperor Sh\u014dken; Empress Dowager Fuji.",
+    "aggregation_raw": "answer:\nEmperor Shōken; Empress Dowager Fuji.",
+    "raw_response": "answer:\nEmperor Shōken; Empress Dowager Fuji.",
     "model": "Qwen/Qwen3-32B",
     "success": true,
     "timestamp": "2025-12-28 00:17:16",

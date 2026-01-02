@@ -67,17 +67,9 @@
     "correct": 0,
     "reasoning": "The prediction 'Buenos Aires' directly contradicts the gold answer 'Prague'. These are distinct cities."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The gold answer is 56 and the prediction states 58. For naturally drifting values like age, a difference within a 1-5.5 percentage-point window is considered equivalent. The difference here is 2, which is approximately 3.45% of 58 (2/58), falling within the acceptable range. The additional information about Rob Thomson does not contradict the age."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 0,
-    "reasoning": "The prediction states 'Master Chief Petty Officer Avery Johnson' as a playable character, but Avery Johnson is an NPC and not a playable character in any Halo game. The gold answer 'The Arbiter' is correct as the second playable character in Halo 2 and a playable character in Halo 3 (co-op)."
   },
   "0d0d5bac": {
     "correct": 0,
@@ -1150,5 +1142,41 @@
   "fe87e76a": {
     "correct": 0,
     "reasoning": "The gold answer is '8-Mar-11' and the prediction is '2009-03-16'. The years (2011 vs 2009) and days (8 vs 16) do not match. Calendar dates must match exactly."
+  },
+  "0d5042b0": {
+    "correct": 0,
+    "reasoning": "The gold answer is 54 and the prediction is 61. For naturally drifting values like ages, the tolerance is calculated as 1 - |a - b|/max(|a|, |b|). Here, 1 - |54 - 61|/max(54, 61) = 1 - 7/61 = 1 - 0.11475 = 0.8852. This value is outside the acceptable 1-5.5 percentage-point window (which would require the value to be >= 0.945). Therefore, the values are not considered equivalent."
+  },
+  "100e5d98": {
+    "correct": 0,
+    "reasoning": "The prediction 'no' directly contradicts the gold answer 'Yes' regarding whether True Romance came out before 1995."
+  },
+  "16e73f4d": {
+    "correct": 0,
+    "reasoning": "The gold answer is 69 and the prediction is 62. For naturally drifting values like age, the difference is 7. The percentage difference is (7 / 69) * 100 = 10.14%, which falls outside the allowed 1-5.5 percentage-point window for equivalence."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "6dc5d2d8": {
+    "correct": 1,
+    "reasoning": "The prediction is identical to the gold answer."
+  },
+  "6fcc9216": {
+    "correct": 0,
+    "reasoning": "The gold answer is 'Yes' and the prediction is 'No', which is a direct contradiction."
+  },
+  "af8a1219": {
+    "correct": 0,
+    "reasoning": "The gold answer provides an age (52). The prediction provides a birthdate (June 17, 1980). Calculating the age from the provided birthdate (as of late 2023/early 2024) would result in 43 or 44 years old, which significantly differs from the gold answer of 52 and falls outside the allowed numeric tolerance."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'no' is identical to the gold answer 'No', ignoring case."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'no' is identical to the gold answer 'No', ignoring case, which is allowed by Rule 1 (Normalization) and Rule 6 (Yes/No)."
   }
 }

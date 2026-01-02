@@ -27,10 +27,6 @@
     "correct": 0,
     "reasoning": "The predicted number of deaths (6000) is significantly different from the gold answer (131), exceeding any acceptable numeric tolerance. This is a direct contradiction."
   },
-  "bamboogle_0009_55b66085": {
-    "correct": 0,
-    "reasoning": "The gold answer states 'Yes' (they can eat camel meat), while the prediction states 'false' (implying they cannot), which is a direct contradiction."
-  },
   "bamboogle_0010_1a9c312e": {
     "correct": 0,
     "reasoning": "The prediction 'The Descent of Man' is a different book from the gold answer 'The Formation of Vegetable Mould Through the Action of Worms'. The gold answer is indeed Charles Darwin's final book (published 1881), while 'The Descent of Man' was published earlier (1871), making the prediction incorrect."
@@ -74,10 +70,6 @@
   "bamboogle_0020_24d97e82": {
     "correct": 1,
     "reasoning": "The prediction 'Cholesterol' is identical to the gold answer 'cholesterol', differing only in capitalization, which is ignored by normalization rule 1."
-  },
-  "bamboogle_0021_5eaf31d9": {
-    "correct": 0,
-    "reasoning": "The prediction 'Lucena' is a different city from the gold answer 'Quezon City', leading to a factual contradiction."
   },
   "bamboogle_0022_6cd1bf3c": {
     "correct": 1,
@@ -482,5 +474,21 @@
   "bamboogle_0125_0be878d1": {
     "correct": 1,
     "reasoning": "The prediction 'One World \u00b7 One Dream' is essentially the same as the gold 'One World, One Dream'. The difference is only in the separator punctuation (middle dot vs. comma), which is ignored under normalization rules."
+  },
+  "bamboogle_0007_6e7bd693": {
+    "correct": 0,
+    "reasoning": "The gold answer specifies a full date (March 4, 1797), while the prediction only provides the year (1797). According to Rule 2, calendar dates must match exactly, so the prediction is incomplete."
+  },
+  "bamboogle_0054_3ecff82e": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct year, which is a subset of the gold answer's date. According to Rule 9 (Subset allowance), this is acceptable as there is no contradiction and the question does not explicitly demand the full date."
+  },
+  "bamboogle_0096_df47c5e5": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct year, which is a subset of the gold answer's full date. This is acceptable under the subset allowance rule as there is no contradiction."
+  },
+  "bamboogle_0102_b0751786": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct year (1650), which is a subset of the gold answer's full date (February 11, 1650). There is no contradiction, and the question 'When did... die?' can be answered with a year, making it acceptable under the subset allowance rule."
   }
 }

@@ -937,7 +937,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold and prediction are ages, which are naturally drifting values. The percentage difference is |71 - 70| / max(70, 71) = 1/71 \u2248 1.408%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
+      "judge_reasoning": "The gold and prediction are ages, which are naturally drifting values. The percentage difference is |71 - 70| / max(70, 71) = 1/71 ≈ 1.408%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -1880,7 +1880,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "Numeric expressions are equivalent ('2 million' \u2261 '2,000,000'). Units are consistent ('$' \u2261 'USD').",
+      "judge_reasoning": "Numeric expressions are equivalent ('2 million' ≡ '2,000,000'). Units are consistent ('$' ≡ 'USD').",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -2693,7 +2693,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 47 and the prediction is 48. For naturally drifting values like age, the difference is evaluated using a percentage-point window. The absolute percentage difference is |48 - 47| / max(47, 48) = 1 / 48 \u2248 2.08%. This falls within the allowed 1-5.5 percentage-point window for equivalence.",
+      "judge_reasoning": "The gold answer is 47 and the prediction is 48. For naturally drifting values like age, the difference is evaluated using a percentage-point window. The absolute percentage difference is |48 - 47| / max(47, 48) = 1 / 48 ≈ 2.08%. This falls within the allowed 1-5.5 percentage-point window for equivalence.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -2817,75 +2817,13 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 54 and the prediction is 55. For naturally drifting values like ages, the rule states to compute the percentage difference and treat values within a 1\u20135.5 percentage-point window as equivalent. The absolute percentage difference is |(55 - 54) / 54| * 100 = 1.85%, which falls within the 1-5.5% window.",
+      "judge_reasoning": "The gold answer is 54 and the prediction is 55. For naturally drifting values like ages, the rule states to compute the percentage difference and treat values within a 1–5.5 percentage-point window as equivalent. The absolute percentage difference is |(55 - 54) / 54| * 100 = 1.85%, which falls within the 1-5.5% window.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
       "id": "0d5042b0",
       "question": "How old is the current manager of Juventus?",
       "gold_answer": "54"
-    },
-    {
-      "accepted": true,
-      "prediction": "59",
-      "raw_samples": [
-        {
-          "raw_response": "59",
-          "final_answer": "59",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "answer:\n59",
-          "final_answer": "59",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "59",
-          "final_answer": "59",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\n59",
-          "final_answer": "59",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "59",
-          "final_answer": "59",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "59",
-          "final_answer": "59",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "59",
-          "final_answer": "59",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "59": 7
-      },
-      "aggregator_raw_response": "59",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 1,
-      "judge_reasoning": "The gold answer is 56 and the prediction is 59. For naturally drifting values like age, the numeric expression rule allows for a difference within a 1-5.5 percentage-point window. The percentage difference is (|59 - 56| / 56) * 100 = (3 / 56) * 100 = 5.357%, which falls within the allowed 1-5.5% window.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-29 06:55:50",
-      "baseline": "self_consistency",
-      "id": "0baba6f0",
-      "question": "How old is the current manager for the Philadelphia Phillies?",
-      "gold_answer": "56"
     },
     {
       "accepted": true,
@@ -4136,8 +4074,8 @@
       "prediction": "3255",
       "raw_samples": [
         {
-          "raw_response": "3255 mi\u00b2",
-          "final_answer": "3255 mi\u00b2",
+          "raw_response": "3255 mi²",
+          "final_answer": "3255 mi²",
           "temperature": 0.0
         },
         {
@@ -4156,8 +4094,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\n3255 mi\u00b2",
-          "final_answer": "3255 mi\u00b2",
+          "raw_response": "answer:\n3255 mi²",
+          "final_answer": "3255 mi²",
           "temperature": 0.7
         },
         {
@@ -4172,7 +4110,7 @@
         }
       ],
       "vote_counts": {
-        "3255 mi\u00b2": 2,
+        "3255 mi²": 2,
         "3255": 5
       },
       "aggregator_raw_response": "3255",
@@ -4186,13 +4124,13 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The numerical value '3255' in the prediction is identical to '3,255' in the gold answer, ignoring the thousands separator as per Rule 5. The unit 'mi\u00b2' is implied by the question 'How many square miles', so its omission in the prediction does not make it incorrect or contradictory.",
+      "judge_reasoning": "The numerical value '3255' in the prediction is identical to '3,255' in the gold answer, ignoring the thousands separator as per Rule 5. The unit 'mi²' is implied by the question 'How many square miles', so its omission in the prediction does not make it incorrect or contradictory.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
       "id": "209cec8e",
       "question": "How many square miles is the capital of Alaska?",
-      "gold_answer": "3,255 mi\u00b2"
+      "gold_answer": "3,255 mi²"
     },
     {
       "accepted": true,
@@ -4390,8 +4328,8 @@
       "prediction": "I don't know",
       "raw_samples": [
         {
-          "raw_response": "answer:\nNoble\u2013Seymour\u2013Crippen House",
-          "final_answer": "Noble\u2013Seymour\u2013Crippen House",
+          "raw_response": "answer:\nNoble–Seymour–Crippen House",
+          "final_answer": "Noble–Seymour–Crippen House",
           "temperature": 0.0
         },
         {
@@ -4400,8 +4338,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nNoble\u2013Seymour\u2013Crippen House",
-          "final_answer": "Noble\u2013Seymour\u2013Crippen House",
+          "raw_response": "answer:\nNoble–Seymour–Crippen House",
+          "final_answer": "Noble–Seymour–Crippen House",
           "temperature": 0.7
         },
         {
@@ -4410,8 +4348,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nNoble\u2013Seymour\u2013Crippen House",
-          "final_answer": "Noble\u2013Seymour\u2013Crippen House",
+          "raw_response": "answer:\nNoble–Seymour–Crippen House",
+          "final_answer": "Noble–Seymour–Crippen House",
           "temperature": 0.7
         },
         {
@@ -4426,7 +4364,7 @@
         }
       ],
       "vote_counts": {
-        "Noble\u2013Seymour\u2013Crippen House": 3,
+        "Noble–Seymour–Crippen House": 3,
         "Henry B. Clarke House": 3,
         "Clarke-Ford House": 1
       },
@@ -6012,72 +5950,6 @@
       "id": "6c31f76d",
       "question": "Which party did the US president during Desert Storm belong to?",
       "gold_answer": "Republican"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_samples": [
-        {
-          "raw_response": "answer:\nArbiter",
-          "final_answer": "Arbiter",
-          "temperature": 0.0
-        },
-        {
-          "raw_response": "answer:\nThe Arbiter (Thel 'Vadam)",
-          "final_answer": "The Arbiter (Thel 'Vadam)",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nThe Arbiter (Thel 'Vadam)",
-          "final_answer": "The Arbiter (Thel 'Vadam)",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nThel 'Vadam (the Arbiter)",
-          "final_answer": "Thel 'Vadam (the Arbiter)",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "Arbiter (Thel 'Vadam)",
-          "final_answer": "Arbiter (Thel 'Vadam)",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "answer:\nThe Arbiter",
-          "final_answer": "The Arbiter",
-          "temperature": 0.7
-        },
-        {
-          "raw_response": "The Arbiter (Thel 'Vadam)",
-          "final_answer": "The Arbiter (Thel 'Vadam)",
-          "temperature": 0.7
-        }
-      ],
-      "vote_counts": {
-        "Arbiter": 1,
-        "The Arbiter (Thel 'Vadam)": 3,
-        "Thel 'Vadam (the Arbiter)": 1,
-        "Arbiter (Thel 'Vadam)": 1,
-        "The Arbiter": 1
-      },
-      "aggregator_raw_response": "I don't know",
-      "temperature_schedule": [
-        0.0,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
-      "correct": 1,
-      "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-29 06:55:50",
-      "baseline": "self_consistency",
-      "id": "0cdc9dbd",
-      "question": "Who is the second playable character in the second and third Halo games?",
-      "gold_answer": "The Arbiter"
     },
     {
       "accepted": true,
@@ -7953,11 +7825,11 @@
     },
     {
       "accepted": true,
-      "prediction": "Louis Antoine, Duke of Angoul\u00eame",
+      "prediction": "Louis Antoine, Duke of Angoulême",
       "raw_samples": [
         {
-          "raw_response": "Louis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "Louis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.0
         },
         {
@@ -7966,36 +7838,36 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "Louis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "Louis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.7
         },
         {
-          "raw_response": "Louis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "Louis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nLouis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "answer:\nLouis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nLouis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "answer:\nLouis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nLouis Antoine, Duke of Angoul\u00eame",
-          "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+          "raw_response": "answer:\nLouis Antoine, Duke of Angoulême",
+          "final_answer": "Louis Antoine, Duke of Angoulême",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
-        "Louis Antoine, Duke of Angoul\u00eame": 6,
+        "Louis Antoine, Duke of Angoulême": 6,
         "none": 1
       },
-      "aggregator_raw_response": "Louis Antoine, Duke of Angoul\u00eame",
+      "aggregator_raw_response": "Louis Antoine, Duke of Angoulême",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -8006,7 +7878,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The gold answer states 'Louis Antoine of France' as the spouse, which is historically correct for Marie Th\u00e9r\u00e8se Charlotte, the eldest child of King Louis XVI. The prediction 'None' directly contradicts this fact.",
+      "judge_reasoning": "The gold answer states 'Louis Antoine of France' as the spouse, which is historically correct for Marie Thérèse Charlotte, the eldest child of King Louis XVI. The prediction 'None' directly contradicts this fact.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -9065,7 +8937,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction (45) is an age, which is a naturally drifting value. The percentage difference between the gold (44) and the prediction (45) is |45 - 44| / 44 = 1 / 44 \u2248 2.27%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
+      "judge_reasoning": "The prediction (45) is an age, which is a naturally drifting value. The percentage difference between the gold (44) and the prediction (45) is |45 - 44| / 44 = 1 / 44 ≈ 2.27%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -9141,18 +9013,18 @@
       "prediction": "I don't know",
       "raw_samples": [
         {
-          "raw_response": "Lionel Messi; Luis D\u00edaz",
-          "final_answer": "Lionel Messi; Luis D\u00edaz",
+          "raw_response": "Lionel Messi; Luis Díaz",
+          "final_answer": "Lionel Messi; Luis Díaz",
           "temperature": 0.0
         },
         {
-          "raw_response": "Yamila Rodr\u00edguez",
-          "final_answer": "Yamila Rodr\u00edguez",
+          "raw_response": "Yamila Rodríguez",
+          "final_answer": "Yamila Rodríguez",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nLionel Messi; Luis D\u00edaz",
-          "final_answer": "Lionel Messi; Luis D\u00edaz",
+          "raw_response": "answer:\nLionel Messi; Luis Díaz",
+          "final_answer": "Lionel Messi; Luis Díaz",
           "temperature": 0.7
         },
         {
@@ -9166,8 +9038,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nYamila Rodr\u00edguez",
-          "final_answer": "Yamila Rodr\u00edguez",
+          "raw_response": "answer:\nYamila Rodríguez",
+          "final_answer": "Yamila Rodríguez",
           "temperature": 0.7
         },
         {
@@ -9177,8 +9049,8 @@
         }
       ],
       "vote_counts": {
-        "Lionel Messi; Luis D\u00edaz": 2,
-        "Yamila Rodr\u00edguez": 2,
+        "Lionel Messi; Luis Díaz": 2,
+        "Yamila Rodríguez": 2,
         "": 1,
         "Debinha": 2
       },
@@ -9193,7 +9065,7 @@
         0.7
       ],
       "correct": 0,
-      "judge_reasoning": "The prediction 'Yamila Rodr\u00edguez' is a different name from the gold answer 'Lionel Messi, Luis Diaz'. The prediction contradicts the gold fact regarding the top scorer(s).",
+      "judge_reasoning": "The prediction 'Yamila Rodríguez' is a different name from the gold answer 'Lionel Messi, Luis Diaz'. The prediction contradicts the gold fact regarding the top scorer(s).",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -9255,7 +9127,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction '63' is an age, which is a naturally drifting value. The difference between the gold '62' and the prediction '63' is 1. The percentage difference is 1/63 \u2248 1.59%, which falls within the allowed 1-5.5 percentage-point window for naturally drifting values.",
+      "judge_reasoning": "The prediction '63' is an age, which is a naturally drifting value. The difference between the gold '62' and the prediction '63' is 1. The percentage difference is 1/63 ≈ 1.59%, which falls within the allowed 1-5.5 percentage-point window for naturally drifting values.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -9379,7 +9251,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction '79' is an age, which is a naturally drifting value. The difference between the gold '78' and the prediction '79' is 1. The percentage difference is |78 - 79| / max(78, 79) = 1 / 79 \u2248 1.27%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
+      "judge_reasoning": "The prediction '79' is an age, which is a naturally drifting value. The difference between the gold '78' and the prediction '79' is 1. The percentage difference is |78 - 79| / max(78, 79) = 1 / 79 ≈ 1.27%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -11059,7 +10931,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 1,416,000 and the prediction is 1,455,271. The absolute difference is 39,271. The percentage difference is (39,271 / 1,455,271) * 100 \u2248 2.70%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values like population, making them equivalent.",
+      "judge_reasoning": "The gold answer is 1,416,000 and the prediction is 1,455,271. The absolute difference is 39,271. The percentage difference is (39,271 / 1,455,271) * 100 ≈ 2.70%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values like population, making them equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -11370,7 +11242,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The values 48 and 49 are ages, which are naturally drifting values. The percentage difference is |49 - 48| / 48 = 1/48 \u2248 2.08%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
+      "judge_reasoning": "The values 48 and 49 are ages, which are naturally drifting values. The percentage difference is |49 - 48| / 48 = 1/48 ≈ 2.08%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making them equivalent.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -11504,48 +11376,48 @@
     },
     {
       "accepted": true,
-      "prediction": "Joseph Hillstr\u00f6m King",
+      "prediction": "Joseph Hillström King",
       "raw_samples": [
         {
-          "raw_response": "Joseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "Joseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.0
         },
         {
-          "raw_response": "Joseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "Joseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         },
         {
-          "raw_response": "Joseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "Joseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         },
         {
-          "raw_response": "Joseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "Joseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nJoseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "answer:\nJoseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nJoseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "answer:\nJoseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nJoseph Hillstr\u00f6m King",
-          "final_answer": "Joseph Hillstr\u00f6m King",
+          "raw_response": "answer:\nJoseph Hillström King",
+          "final_answer": "Joseph Hillström King",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
-        "Joseph Hillstr\u00f6m King": 7
+        "Joseph Hillström King": 7
       },
-      "aggregator_raw_response": "Joseph Hillstr\u00f6m King",
+      "aggregator_raw_response": "Joseph Hillström King",
       "temperature_schedule": [
         0.0,
         0.7,
@@ -11556,7 +11428,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction 'Joseph Hillstr\u00f6m King' is the full name of the person commonly known by the pen name 'Joe Hill'. This falls under alias normalization (Rule 1).",
+      "judge_reasoning": "The prediction 'Joseph Hillström King' is the full name of the person commonly known by the pen name 'Joe Hill'. This falls under alias normalization (Rule 1).",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -12803,7 +12675,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 52 and the prediction is 53. For naturally drifting values like age, a tolerance is applied. The absolute percentage difference is |53 - 52| / 52 = 1/52 \u2248 1.92%, which is within the allowed 5.5% window for equivalence.",
+      "judge_reasoning": "The gold answer is 52 and the prediction is 53. For naturally drifting values like age, a tolerance is applied. The absolute percentage difference is |53 - 52| / 52 = 1/52 ≈ 1.92%, which is within the allowed 5.5% window for equivalence.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -13677,7 +13549,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The question asks for an age, which is a naturally drifting value. According to the numeric expressions rule, for naturally drifting values, we compute the relative difference |prediction - gold| / gold. Here, |74 - 73| / 73 = 1 / 73 \u2248 0.0137 or 1.37%. The rule states that values within a 1\u20135.5 percentage-point window are equivalent. Since 1.37% falls within this window, the prediction is considered equivalent to the gold.",
+      "judge_reasoning": "The question asks for an age, which is a naturally drifting value. According to the numeric expressions rule, for naturally drifting values, we compute the relative difference |prediction - gold| / gold. Here, |74 - 73| / 73 = 1 / 73 ≈ 0.0137 or 1.37%. The rule states that values within a 1–5.5 percentage-point window are equivalent. Since 1.37% falls within this window, the prediction is considered equivalent to the gold.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -13993,7 +13865,7 @@
       "baseline": "self_consistency",
       "id": "7e554842",
       "question": "How long did the longest serving mayor serve in New York?",
-      "gold_answer": "11 years (1934\u20131945)"
+      "gold_answer": "11 years (1934–1945)"
     },
     {
       "accepted": true,
@@ -15889,8 +15761,8 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nUnknown (the New River\u2019s age is uncertain, with estimates up to about 360000000 years)",
-          "final_answer": "Unknown (the New River\u2019s age is uncertain, with estimates up to about 360000000 years)",
+          "raw_response": "answer:\nUnknown (the New River’s age is uncertain, with estimates up to about 360000000 years)",
+          "final_answer": "Unknown (the New River’s age is uncertain, with estimates up to about 360000000 years)",
           "temperature": 0.7
         },
         {
@@ -15908,7 +15780,7 @@
         "unknown": 2,
         "Its exact age is unknown; it is estimated to be about 300000000 years old": 1,
         "360 million years": 1,
-        "Unknown (the New River\u2019s age is uncertain, with estimates up to about 360000000 years)": 1,
+        "Unknown (the New River’s age is uncertain, with estimates up to about 360000000 years)": 1,
         "Its exact age is unknown": 1,
         "360000000 years": 1
       },
@@ -16153,15 +16025,15 @@
           "temperature": 0.7
         },
         {
-          "raw_response": "answer:\nIt\u014d Suga",
-          "final_answer": "It\u014d Suga",
+          "raw_response": "answer:\nItō Suga",
+          "final_answer": "Itō Suga",
           "temperature": 0.7
         }
       ],
       "vote_counts": {
         "Katie Holmes": 4,
         "Iwayama Ito": 2,
-        "It\u014d Suga": 1
+        "Itō Suga": 1
       },
       "aggregator_raw_response": "Katie Holmes",
       "temperature_schedule": [
@@ -16236,7 +16108,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The prediction '26' is within the allowed 1-5.5 percentage-point window for naturally drifting values (ages) compared to the gold '27'. The percentage difference is |27-26|/27 = 1/27 \u2248 3.7%, which falls within the tolerance.",
+      "judge_reasoning": "The prediction '26' is within the allowed 1-5.5 percentage-point window for naturally drifting values (ages) compared to the gold '27'. The percentage difference is |27-26|/27 = 1/27 ≈ 3.7%, which falls within the tolerance.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -16360,7 +16232,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The gold answer is 52 and the prediction is 53. For naturally drifting values like age, a difference within a 1-5.5 percentage-point window is considered equivalent. The percentage difference is |53 - 52| / max(52, 53) = 1/53 \u2248 1.89%, which falls within the allowed 5.5% window.",
+      "judge_reasoning": "The gold answer is 52 and the prediction is 53. For naturally drifting values like age, a difference within a 1-5.5 percentage-point window is considered equivalent. The percentage difference is |53 - 52| / max(52, 53) = 1/53 ≈ 1.89%, which falls within the allowed 5.5% window.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",
@@ -17604,7 +17476,7 @@
         0.7
       ],
       "correct": 1,
-      "judge_reasoning": "The values 69 and 70 are ages, which are naturally drifting values. The relative difference is |70 - 69| / max(69, 70) = 1/70 \u2248 1.43%. This falls within the allowed 1-5.5 percentage-point window for equivalence for naturally drifting values.",
+      "judge_reasoning": "The values 69 and 70 are ages, which are naturally drifting values. The relative difference is |70 - 69| / max(69, 70) = 1/70 ≈ 1.43%. This falls within the allowed 1-5.5 percentage-point window for equivalence for naturally drifting values.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-29 06:55:50",
       "baseline": "self_consistency",

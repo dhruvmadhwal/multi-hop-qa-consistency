@@ -27,65 +27,43 @@ DEFAULT_OUTPUT = Path("data/processed/crag/crag_dsl.json")
 DEFAULT_MODEL_NAME = os.environ.get("DSL_MODEL_NAME", "google/gemini-2.5-flash")
 model: GeminiModel | None = None
 
-DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
+DSL_SYSTEM_PROMPT = """You convert a multi-hop natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
 def qa_model(question: str, **kwargs) -> str: ...
 
-Rules
-
-Output only DSL lines, no explanations.
-
-Use numbered variables: answer_1, answer_2, … (sequential, no gaps).
-
-All left-hand sides must be typed exactly as str. No lists, dicts, ints, or floats.
-
-Keep questions minimal and well-formed 
-
-Do not invent data
+Rules:
+1. Output only DSL lines, no explanations or comments.
+2. Use numbered variables: answer_1, answer_2, … (sequential, no gaps).
+3. All left-hand sides must be typed exactly as str.
+4. Keep questions minimal and well-formed.
+5. Do not invent data.
+6. CRITICAL: The FINAL qa_model call must directly answer the original question when its placeholders are resolved.
+7. For comparisons (e.g., "Is X bigger than Y?"), gather both values first, then compare.
+8. These questions are designed for multi-hop reasoning, so you should put together a good decomposition that serves as a plan.
 
 Examples:
 
 # Q1. Where was the guitarist from R.E.M. born?
-answer_1: str = qa_model("Who is the guitarist for the band R.E.M.?")
+# Final step asks "Where was {answer_1} born?" which answers the original question.
+answer_1: str = qa_model("Who is the guitarist for R.E.M.?")
 answer_2: str = qa_model("Where was {answer_1} born?", answer_1=answer_1)
 
-# Q2. What is the population of the country where the 'Spanish Steps' are located?
-answer_1: str = qa_model("In which country are the 'Spanish Steps' located?")
+# Q2. What is the population of the country where the Spanish Steps are located?
+# Final step asks for population of the country, answering the original question.
+answer_1: str = qa_model("In which country are the Spanish Steps located?")
 answer_2: str = qa_model("What is the population of {answer_1}?", answer_1=answer_1)
 
-# Q3. What is the fourth main dungeon in the first Zelda game for the N64?
-answer_1: str = qa_model("What is the first Zelda game released for the Nintendo 64?")
-answer_2: str = qa_model("What is the fourth main dungeon in '{answer_1}'?", answer_1=answer_1)
+# Q3. Who directed the highest-grossing film of 2019?
+# Final step asks who directed the film, answering the original question.
+answer_1: str = qa_model("What was the highest-grossing film of 2019?")
+answer_2: str = qa_model("Who directed {answer_1}?", answer_1=answer_1)
 
-# Q4. Who is the protagonist in the eighth Final Fantasy game?
-answer_1: str = qa_model("What is the title of the eighth Final Fantasy game?")
-answer_2: str = qa_model("Who is the main protagonist of '{answer_1}'?", answer_1=answer_1)
-
-# Q5. How tall is the actor who played Deadpool?
-answer_1: str = qa_model("Who played Deadpool in the films?")
-answer_2: str = qa_model("How tall is {answer_1}?", answer_1=answer_1)
-
-# Q6. Who starred in the movie based on *Fear and Loathing in Las Vegas*?
-answer_1: str = qa_model("What is the film adaptation of the book 'Fear and Loathing in Las Vegas'?")
-answer_2: str = qa_model("Who starred in '{answer_1}'?", answer_1=answer_1)
-
-# Q7. When did the author who wrote *Dubliners* die?
-answer_1: str = qa_model("Who wrote the book 'Dubliners'?")
-answer_2: str = qa_model("When did {answer_1} die?", answer_1=answer_1)
-
-# Q8. How many kids does the lead actor of *Troy* have?
-answer_1: str = qa_model("Who was the lead actor in the film 'Troy' (2004)?")
-answer_2: str = qa_model("How many children does {answer_1} have?", answer_1=answer_1)
-
-# Q9. Who was the first wife of Queen Elizabeth II's eldest son?
-answer_1: str = qa_model("Who is the eldest son of Queen Elizabeth II?")
-answer_2: str = qa_model("Who was the first wife of {answer_1}?", answer_1=answer_1)
-
-# Q10. Who distributed the movie that's based on the Harry Potter book released in 2004?
+# Q4. Who distributed the movie based on the Harry Potter book released in 2004?
+# Three hops needed: book -> movie -> distributor. Final step answers the original.
 answer_1: str = qa_model("Which Harry Potter book was released in 2004?")
-answer_2: str = qa_model("What is the title of the film based on '{answer_1}'?", answer_1=answer_1)
-answer_3: str = qa_model("Who distributed the film '{answer_2}'?", answer_2=answer_2)"""
-
+answer_2: str = qa_model("What is the film adaptation of {answer_1}?", answer_1=answer_1)
+answer_3: str = qa_model("Who distributed {answer_2}?", answer_2=answer_2)
+"""
 
 def load_jsonl(path: Path) -> List[Dict[str, Any]]:
     data: List[Dict[str, Any]] = []
@@ -226,19 +204,30 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
     parser.add_argument("--sleep", type=float, default=0.0, help="Sleep seconds between requests.")
     parser.add_argument("--debug", action="store_true", help="Print model responses for debugging.")
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL_NAME, help="Model name (default: google/gemini-2.5-flash).")
-    parser.add_argument("--overwrite", action="store_true", help="Ignore existing output and regenerate all.")
+    parser.add_argument(
+        "--resume",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Resume from existing output (default: True). Use --no-resume to regenerate all.",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Alias for --no-resume (kept for backward compatibility).",
+    )
     return parser.parse_args(argv)
 
 
 def main(argv: List[str]) -> None:
     args = parse_args(argv)
+    resume = args.resume and not args.overwrite
     process_crag_questions(
         args.input,
         args.output,
         limit=args.limit,
         sleep=args.sleep,
         debug=args.debug,
-        resume=not args.overwrite,
+        resume=resume,
         model_name=args.model,
     )
 

@@ -288,42 +288,6 @@
     ]
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes explanation: Celiac disease requires a gluten-free diet, and camel meat does not contain gluten.",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet",
-      "answer_2": "No"
-    },
-    "raw_response": "answer:\nYes\n\nexplanation:\nCeliac disease requires a gluten-free diet, and camel meat does not contain gluten.",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "google/gemini-2.5-flash",
-    "timestamp": "2025-11-19 19:21:07",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ]
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -727,42 +691,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "None explanation: The chain identifies the statesman and then states he was not a mayor of any city.",
-    "intermediate_answers": {
-      "answer_1": "Manuel L. Quezon",
-      "answer_2": "None"
-    },
-    "raw_response": "answer:\nNone\n\nexplanation:\nThe chain identifies the statesman and then states he was not a mayor of any city.",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel L. Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel L. Quezon the mayor of?",
-        "answer": "None",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "google/gemini-2.5-flash",
-    "timestamp": "2025-11-19 19:22:46",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1535,12 +1463,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "310 km\u00b2 explanation: The most populous city in Punjab is identified, and its area is then provided.",
+    "final_answer": "310 km² explanation: The most populous city in Punjab is identified, and its area is then provided.",
     "intermediate_answers": {
       "answer_1": "Ludhiana",
-      "answer_2": "310 km\u00b2"
+      "answer_2": "310 km²"
     },
-    "raw_response": "answer:\n310 km\u00b2\n\nexplanation:\nThe most populous city in Punjab is identified, and its area is then provided.",
+    "raw_response": "answer:\n310 km²\n\nexplanation:\nThe most populous city in Punjab is identified, and its area is then provided.",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -1552,7 +1480,7 @@
       },
       {
         "question": "What is the area of Ludhiana?",
-        "answer": "310 km\u00b2",
+        "answer": "310 km²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2005,21 +1933,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the longest bridge in the world?\")\nanswer_2: str = qa_model(\"When was {answer_1} opened?\", answer_1=answer_1)",
     "final_answer": "2011-06-30 explanation: The longest bridge was identified, and its opening date was then provided.",
     "intermediate_answers": {
-      "answer_1": "Danyang\u2013Kunshan Grand Bridge",
+      "answer_1": "Danyang–Kunshan Grand Bridge",
       "answer_2": "2011-06-30"
     },
     "raw_response": "answer:\n2011-06-30\n\nexplanation:\nThe longest bridge was identified, and its opening date was then provided.",
     "qa_chain": [
       {
         "question": "What is the longest bridge in the world?",
-        "answer": "Danyang\u2013Kunshan Grand Bridge",
+        "answer": "Danyang–Kunshan Grand Bridge",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When was Danyang\u2013Kunshan Grand Bridge opened?",
+        "question": "When was Danyang–Kunshan Grand Bridge opened?",
         "answer": "2011-06-30",
         "variable": "answer_2",
         "multi_answer": false,
@@ -2804,7 +2732,7 @@
     "final_answer": "Gaston Leroux explanation: The longest running Broadway show is identified, then the novel it is based on, and finally the author of that novel.",
     "intermediate_answers": {
       "answer_1": "The Phantom of the Opera",
-      "answer_2": "Le Fant\u00f4me de l'Op\u00e9ra",
+      "answer_2": "Le Fantôme de l'Opéra",
       "answer_3": "Gaston Leroux"
     },
     "raw_response": "answer:\nGaston Leroux\n\nexplanation:\nThe longest running Broadway show is identified, then the novel it is based on, and finally the author of that novel.",
@@ -2819,14 +2747,14 @@
       },
       {
         "question": "What novel is the show 'The Phantom of the Opera' based on?",
-        "answer": "Le Fant\u00f4me de l'Op\u00e9ra",
+        "answer": "Le Fantôme de l'Opéra",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who wrote the novel 'Le Fant\u00f4me de l'Op\u00e9ra'?",
+        "question": "Who wrote the novel 'Le Fantôme de l'Opéra'?",
         "answer": "Gaston Leroux",
         "variable": "answer_3",
         "multi_answer": false,
@@ -3457,8 +3385,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-04-22 explanation: The chain identifies the speaker of the quote and then provides their birth date.",
     "intermediate_answers": {
       "answer_1": "J. Robert Oppenheimer",
@@ -3467,7 +3395,7 @@
     "raw_response": "answer:\n1904-04-22\n\nexplanation:\nThe chain identifies the speaker of the quote and then provides their birth date.",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3487,7 +3415,7 @@
     "model": "google/gemini-2.5-flash",
     "timestamp": "2025-11-19 19:34:24",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3677,21 +3605,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
     "final_answer": "1650-02-11 explanation: The first step identifies the person, and the second step provides their death date.",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-02-11"
     },
     "raw_response": "answer:\n1650-02-11\n\nexplanation:\nThe first step identifies the person, and the second step provides their death date.",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-02-11",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3791,21 +3719,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2007 Ballon d'Or?\")\nanswer_2: str = qa_model(\"Which club did {answer_1} play for in 2012?\", answer_1=answer_1)",
     "final_answer": "Real Madrid explanation: The 2007 Ballon d'Or winner was identified, and then their club in 2012 was found.",
     "intermediate_answers": {
-      "answer_1": "Kak\u00e1",
+      "answer_1": "Kaká",
       "answer_2": "Real Madrid"
     },
     "raw_response": "answer:\nReal Madrid\n\nexplanation:\nThe 2007 Ballon d'Or winner was identified, and then their club in 2012 was found.",
     "qa_chain": [
       {
         "question": "Who won the 2007 Ballon d'Or?",
-        "answer": "Kak\u00e1",
+        "answer": "Kaká",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which club did Kak\u00e1 play for in 2012?",
+        "question": "Which club did Kaká play for in 2012?",
         "answer": "Real Madrid",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3933,12 +3861,12 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr explanation: The last emperor of the dynasty that succeeded the Song dynasty is identified by combining the answer to which dynasty succeeded the Song and who its last emperor was.",
+    "final_answer": "Toghon Temür explanation: The last emperor of the dynasty that succeeded the Song dynasty is identified by combining the answer to which dynasty succeeded the Song and who its last emperor was.",
     "intermediate_answers": {
       "answer_1": "Yuan dynasty",
-      "answer_2": "Toghon Tem\u00fcr"
+      "answer_2": "Toghon Temür"
     },
-    "raw_response": "answer:\nToghon Tem\u00fcr\n\nexplanation:\nThe last emperor of the dynasty that succeeded the Song dynasty is identified by combining the answer to which dynasty succeeded the Song and who its last emperor was.",
+    "raw_response": "answer:\nToghon Temür\n\nexplanation:\nThe last emperor of the dynasty that succeeded the Song dynasty is identified by combining the answer to which dynasty succeeded the Song and who its last emperor was.",
     "qa_chain": [
       {
         "question": "Which dynasty succeeded the Song dynasty?",
@@ -3950,7 +3878,7 @@
       },
       {
         "question": "Who was the last emperor of the Yuan dynasty dynasty?",
-        "answer": "Toghon Tem\u00fcr",
+        "answer": "Toghon Temür",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -4219,7 +4147,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State explanation: The state was identified, and then its nickname was found.",
     "intermediate_answers": {
@@ -4439,21 +4367,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Lady Naruko Yanagiwara explanation: The emperor during World War I was identified, and then his mother was identified.",
     "intermediate_answers": {
-      "answer_1": "Emperor Taish\u014d",
+      "answer_1": "Emperor Taishō",
       "answer_2": "Lady Naruko Yanagiwara"
     },
     "raw_response": "answer:\nLady Naruko Yanagiwara\n\nexplanation:\nThe emperor during World War I was identified, and then his mother was identified.",
     "qa_chain": [
       {
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Emperor Taish\u014d",
+        "answer": "Emperor Taishō",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who was the mother of Emperor Taish\u014d?",
+        "question": "Who was the mother of Emperor Taishō?",
         "answer": "Lady Naruko Yanagiwara",
         "variable": "answer_2",
         "multi_answer": false,

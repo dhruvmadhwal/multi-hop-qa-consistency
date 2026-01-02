@@ -145,24 +145,8 @@
       "timestamp": "2025-12-14 20:11:23",
       "baseline": "pairwise_model_generated",
       "id": "5a7722d655429966f1a36c99",
-      "question": "Where did the form of music played by Die Rh\u00f6ner S\u00e4uw\u00e4ntzt originate?",
+      "question": "Where did the form of music played by Die Rhöner Säuwäntzt originate?",
       "gold_answer": "United States"
-    },
-    {
-      "accepted": true,
-      "prediction": "US-60",
-      "raw_response": "equivalent: 1\nreasoning: Exact match after ignoring case and considering standard highway notation equivalences.",
-      "equivalent": 1,
-      "reasoning": "Exact match after ignoring case and considering standard highway notation equivalences.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction 'US-60' is equivalent to the gold answer 'US 60' as the hyphen and space are considered minor punctuation/formatting differences that do not change the essential fact, per normalization rules.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:11:42",
-      "baseline": "pairwise_model_generated",
-      "id": "5ab381b155429969a97a816b",
-      "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
-      "gold_answer": "US 60"
     },
     {
       "accepted": false,
@@ -471,9 +455,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction on birth year; according to Critical Tolerance Rule 2, exact matching is required for calendar dates or years, and 1950 \u2260 1953.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction on birth year; according to Critical Tolerance Rule 2, exact matching is required for calendar dates or years, and 1950 ≠ 1953.",
       "equivalent": 0,
-      "reasoning": "Contradiction on birth year; according to Critical Tolerance Rule 2, exact matching is required for calendar dates or years, and 1950 \u2260 1953.",
+      "reasoning": "Contradiction on birth year; according to Critical Tolerance Rule 2, exact matching is required for calendar dates or years, and 1950 ≠ 1953.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer specifies the birth year as 1941, while the prediction states 1950. Calendar dates or years must match exactly according to the numeric expressions rule, and these do not match.",
@@ -482,21 +466,6 @@
       "id": "5addfe6c5542997dc790710e",
       "question": "In what year was the creator of the current arrangement of the \"Simpson's Theme\" born?",
       "gold_answer": "March 28, 1941"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction between a specific type of track (standard gauge) and a negation (No) indicating no such track exists or is used, violating the requirement for conveying the same essential fact about the track type.",
-      "equivalent": 0,
-      "reasoning": "Contradiction between a specific type of track (standard gauge) and a negation (No) indicating no such track exists or is used, violating the requirement for conveying the same essential fact about the track type.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction is identical to the gold answer.",
-      "timestamp": "2025-12-14 20:18:52",
-      "baseline": "pairwise_model_generated",
-      "id": "5a7a0a965542996c55b2dce7",
-      "question": "The Southern Railway runs from Vienna to Graz and the border with Slovenia at Spielfeld via the first mountain railway built in Europe to use what kind of track?",
-      "gold_answer": "standard gauge track"
     },
     {
       "accepted": false,
@@ -543,21 +512,6 @@
       "id": "5a8195f35542995ce29dcc0c",
       "question": "A Head Full of Dreams Tour is the seventh tour by Coldplay, and which had it's first show at a stadium that is known as Estadio Unico and is owned by who?",
       "gold_answer": "Province of Buenos Aires"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction on number of weeks spent at No. 1, with answer_a stating 2 weeks and answer_b stating 9 weeks, exceeding the allowed numeric difference tolerance.",
-      "equivalent": 0,
-      "reasoning": "Contradiction on number of weeks spent at No. 1, with answer_a stating 2 weeks and answer_b stating 9 weeks, exceeding the allowed numeric difference tolerance.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The gold answer is 'nine' (9) and the prediction is '2'. These numerical values are significantly different and do not fall within the allowed tolerance for numeric expressions (|9 - 2| = 7, which is not \u2264 max(0.5, 1% of 9)).",
-      "timestamp": "2025-12-14 20:20:05",
-      "baseline": "pairwise_model_generated",
-      "id": "5a904e725542995651fb5118",
-      "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
-      "gold_answer": "nine"
     },
     {
       "accepted": true,
@@ -655,37 +609,6 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction on existence of connection; answer_a implies some relation via a friendship circle, while answer_b denies any connection.",
-      "equivalent": 0,
-      "reasoning": "Contradiction on existence of connection; answer_a implies some relation via a friendship circle, while answer_b denies any connection.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The gold answer states the connection is 'Band of Brothers', while the prediction states 'Friendship circle of Peter Lawford'. These are entirely different and contradictory facts, with the prediction introducing an unrelated person and connection.",
-      "timestamp": "2025-12-14 20:22:48",
-      "baseline": "pairwise_model_generated",
-      "id": "5ac52b495542994611c8b3de",
-      "question": "what is the connection between Peter O'Meara and Norman Dike?",
-      "gold_answer": "Band of Brothers"
-    },
-    {
-      "accepted": true,
-      "prediction": "John Gray",
-      "raw_response": "equivalent: 1\nreasoning: Same entity; trailing punctuation ignored due to Normalization rule.",
-      "equivalent": 1,
-      "reasoning": "Same entity; trailing punctuation ignored due to Normalization rule.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'John Gray' is a different author than the gold answer 'Christopher Hitchens', leading to a direct contradiction.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:23:24",
-      "baseline": "pairwise_model_generated",
-      "id": "5a72b1c25542992359bc3172",
-      "question": "What author has contributed to such works as \"New Statesmen\", \"The Nation\", and \"The Atlantic\", among others, while also being being associated with Dysteleology?",
-      "gold_answer": "Christopher Hitchens"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
       "raw_response": "equivalent: 0\nreasoning: Contradiction on developer of the prototype pacemaker, answer_a provides a person's name while answer_b implies an existing model was used without specifying development.",
       "equivalent": 0,
       "reasoning": "Contradiction on developer of the prototype pacemaker, answer_a provides a person's name while answer_b implies an existing model was used without specifying development.",
@@ -727,21 +650,6 @@
       "id": "5a8dfbeb5542995085b3736e",
       "question": "Who performed the lead single on the album Friends in Low Places, No Fences, that reached #1 on Billboard?",
       "gold_answer": "Garth Brooks"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction on answer type; answer_a provides an album title, while answer_b is an affirmation without relevant information.",
-      "equivalent": 0,
-      "reasoning": "Contradiction on answer type; answer_a provides an album title, while answer_b is an affirmation without relevant information.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction 'Alice in Chains - Dirt' correctly identifies the album as 'Dirt'. The additional 'Alice in Chains' is extra detail but does not contradict the gold answer and is already present in the question, making the core fact equivalent.",
-      "timestamp": "2025-12-14 20:24:05",
-      "baseline": "pairwise_model_generated",
-      "id": "5ab39701554299233954ff5e",
-      "question": "Hate to Feel is the tenth track on what Alice in Chains' album that peaked as number six on the Billboard 200?",
-      "gold_answer": "Dirt"
     },
     {
       "accepted": false,
@@ -860,11 +768,11 @@
       "reasoning": "Contradiction on band name; Racer X and Red Hot Chili Peppers are distinct bands, thus not equivalent.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The prediction 'Racer X' contradicts the gold answer 'Fu Manchu' regarding the band that covered Blue \u00d6yster Cult's Godzilla.",
+      "judge_reasoning": "The prediction 'Racer X' contradicts the gold answer 'Fu Manchu' regarding the band that covered Blue Öyster Cult's Godzilla.",
       "timestamp": "2025-12-14 20:25:56",
       "baseline": "pairwise_model_generated",
       "id": "5a8766cb5542996e4f3087d6",
-      "question": "What southern California based band covered Blue \u00d6yster Cult's Godzilla?",
+      "question": "What southern California based band covered Blue Öyster Cult's Godzilla?",
       "gold_answer": "Fu Manchu"
     },
     {
@@ -1064,22 +972,6 @@
       "id": "5ab5141a5542991779162d70",
       "question": "Which organization presents the award in which Chris Noonan was nominated for his work in \"Babe?\"",
       "gold_answer": "Academy of Motion Picture Arts and Sciences"
-    },
-    {
-      "accepted": true,
-      "prediction": "Cheltenham",
-      "raw_response": "equivalent: 1\nreasoning: Alternative matching - Cheltenham matches one of the alternatives in answer_b, ignoring extra information about other locations.",
-      "equivalent": 1,
-      "reasoning": "Alternative matching - Cheltenham matches one of the alternatives in answer_b, ignoring extra information about other locations.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:28:40",
-      "baseline": "pairwise_model_generated",
-      "id": "5a832d225542990548d0b1bc",
-      "question": "Where is the base of one of the three main British intelligence agencies?",
-      "gold_answer": "Cheltenham"
     },
     {
       "accepted": false,
@@ -1530,7 +1422,7 @@
       "reasoning": "Contradiction due to absence of information in answer_b, while answer_a provides a specific name.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The prediction '\u00c9douard Baer' contradicts the gold answer 'Isabelle Mergault' regarding the person who chaired the ceremony. These are two distinct individuals.",
+      "judge_reasoning": "The prediction 'Édouard Baer' contradicts the gold answer 'Isabelle Mergault' regarding the person who chaired the ceremony. These are two distinct individuals.",
       "timestamp": "2025-12-14 20:37:44",
       "baseline": "pairwise_model_generated",
       "id": "5adccafb5542992c1e3a2401",
@@ -1666,7 +1558,7 @@
       "reasoning": "Contradiction on location; answer_b does not provide a location and instead contains an affirmative response, failing to address the question about the cartel's base location.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The prediction 'Ciudad Ju\u00e1rez' contradicts the gold answer 'Sinaloa' regarding the location of the cartel's base.",
+      "judge_reasoning": "The prediction 'Ciudad Juárez' contradicts the gold answer 'Sinaloa' regarding the location of the cartel's base.",
       "timestamp": "2025-12-14 20:39:54",
       "baseline": "pairwise_model_generated",
       "id": "5a7d231555429909bec76986",
@@ -1702,38 +1594,6 @@
       "id": "5adc1b1a55429944faac2422",
       "question": "Superheaven and Oceansize, are bands of which shared genre?",
       "gold_answer": "rock"
-    },
-    {
-      "accepted": true,
-      "prediction": "British; American; Indian",
-      "raw_response": "equivalent: 1\nreasoning: Alternative matching - answer_a contains alternatives separated by \";\", and one of these alternatives (\"American\") matches answer_b, making them equivalent according to Rule 11.",
-      "equivalent": 1,
-      "reasoning": "Alternative matching - answer_a contains alternatives separated by \";\", and one of these alternatives (\"American\") matches answer_b, making them equivalent according to Rule 11.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The gold answer states the nationality was 'Argentine', while the prediction lists 'British; American; Indian'. These are contradictory facts, as the prediction does not include the gold answer and provides different nationalities.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:40:54",
-      "baseline": "pairwise_model_generated",
-      "id": "5add67b05542995b365fab2a",
-      "question": "What nationality was a  historical drama film directed by?",
-      "gold_answer": "Argentine"
-    },
-    {
-      "accepted": true,
-      "prediction": "Robert E. Howard",
-      "raw_response": "equivalent: 1\nreasoning: Alternative matching with second option \"Robert E. Howard\" after ignoring non-relevant prefix \"Yes;\" and considering extraneous information about early death as not changing the core fact regarding profession scope comparison.",
-      "equivalent": 1,
-      "reasoning": "Alternative matching with second option \"Robert E. Howard\" after ignoring non-relevant prefix \"Yes;\" and considering extraneous information about early death as not changing the core fact regarding profession scope comparison.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The gold answer identifies Richard Ford as having more scope of profession, while the prediction identifies Robert E. Howard, which is a direct contradiction.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:41:05",
-      "baseline": "pairwise_model_generated",
-      "id": "5ac25c9055429951e9e68580",
-      "question": "Who has more scope of profession, Richard Ford or Robert E. Howard?",
-      "gold_answer": "Richard Ford"
     },
     {
       "accepted": false,
@@ -1994,9 +1854,9 @@
     {
       "accepted": true,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 1\nreasoning: Distance expressed differently but equivalent after conversion and applying numeric tolerance rules (17 miles \u2248 27-28 km, but given the range 30-35 km, it's still within a reasonable margin considering rounding and possible variations in measurement).",
+      "raw_response": "equivalent: 1\nreasoning: Distance expressed differently but equivalent after conversion and applying numeric tolerance rules (17 miles ≈ 27-28 km, but given the range 30-35 km, it's still within a reasonable margin considering rounding and possible variations in measurement).",
       "equivalent": 1,
-      "reasoning": "Distance expressed differently but equivalent after conversion and applying numeric tolerance rules (17 miles \u2248 27-28 km, but given the range 30-35 km, it's still within a reasonable margin considering rounding and possible variations in measurement).",
+      "reasoning": "Distance expressed differently but equivalent after conversion and applying numeric tolerance rules (17 miles ≈ 27-28 km, but given the range 30-35 km, it's still within a reasonable margin considering rounding and possible variations in measurement).",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer is '19 mi' and the prediction is '17 miles'. The difference is 2 miles. According to the numeric expression rule, the acceptable tolerance is max(0.5, 1% of 19) = max(0.5, 0.19) = 0.5. Since 2 is not less than or equal to 0.5, the values are not considered equivalent.",
@@ -2021,22 +1881,6 @@
       "id": "5a81fab9554299676cceb1b1",
       "question": "Which american president's father was a farmer and he was a former US representative from NY?",
       "gold_answer": "Millard Fillmore"
-    },
-    {
-      "accepted": true,
-      "prediction": "Don Henley",
-      "raw_response": "equivalent: 1\nreasoning: Same entity; trailing punctuation ignored due to Normalization rule.",
-      "equivalent": 1,
-      "reasoning": "Same entity; trailing punctuation ignored due to Normalization rule.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction 'Don Henley' is a common and widely recognized shortened form of 'Donald Hugh Henley'. This falls under the normalization rule for common aliases/abbreviations.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:46:27",
-      "baseline": "pairwise_model_generated",
-      "id": "5ac141dd5542991316484a9b",
-      "question": "The End of the Innocence was a single by which former member of the Eagles?",
-      "gold_answer": "Donald Hugh Henley"
     },
     {
       "accepted": false,
@@ -2318,22 +2162,6 @@
     },
     {
       "accepted": true,
-      "prediction": "Rickenbacker International Airport",
-      "raw_response": "equivalent: 1\nreasoning: Exact match after ignoring case and considering the content of both answers refers to the same entity.",
-      "equivalent": 1,
-      "reasoning": "Exact match after ignoring case and considering the content of both answers refers to the same entity.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 20:52:57",
-      "baseline": "pairwise_model_generated",
-      "id": "5ab9149d5542991b5579f0e6",
-      "question": "Which airport is closer to Cleaveland, Ohio, Luis Mu\u00f1oz Mar\u00edn International Airport or Rickenbacker International Airport?",
-      "gold_answer": "Rickenbacker International Airport"
-    },
-    {
-      "accepted": true,
       "prediction": "Serwaa Nyarko Senior High School",
       "raw_response": "equivalent: 1\nreasoning: Alternative 1 \"Serwaa Nyarko Senior High School\" matches answer_a exactly, ignoring case, spaces, and considering semicolon-separated alternatives.",
       "equivalent": 1,
@@ -2581,16 +2409,16 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction on location; answer_a mentions countries (Ireland; England) while answer_b specifies a town (Haworth), with no direct connection made between these locations regarding where Maria Bront\u00eb's father spent most of his adult life.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction on location; answer_a mentions countries (Ireland; England) while answer_b specifies a town (Haworth), with no direct connection made between these locations regarding where Maria Brontë's father spent most of his adult life.",
       "equivalent": 0,
-      "reasoning": "Contradiction on location; answer_a mentions countries (Ireland; England) while answer_b specifies a town (Haworth), with no direct connection made between these locations regarding where Maria Bront\u00eb's father spent most of his adult life.",
+      "reasoning": "Contradiction on location; answer_a mentions countries (Ireland; England) while answer_b specifies a town (Haworth), with no direct connection made between these locations regarding where Maria Brontë's father spent most of his adult life.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:56:58",
       "baseline": "pairwise_model_generated",
       "id": "5ac47249554299194317399c",
-      "question": "Where did the father of Maria Bront\u00eb spend most of his adult life?",
+      "question": "Where did the father of Maria Brontë spend most of his adult life?",
       "gold_answer": "England"
     },
     {
@@ -2748,22 +2576,6 @@
     },
     {
       "accepted": true,
-      "prediction": "Continental Tire SportsCar Challenge",
-      "raw_response": "equivalent: 1\nreasoning: Alternative matching - answer_a matches the second alternative in answer_b, ignoring order and extra information.",
-      "equivalent": 1,
-      "reasoning": "Alternative matching - answer_a matches the second alternative in answer_b, ignoring order and extra information.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The prediction 'Continental Tire SportsCar Challenge' names a different auto racing series than the gold answer 'Pirelli World Challenge', leading to a direct contradiction.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 21:00:35",
-      "baseline": "pairwise_model_generated",
-      "id": "5a7ba64c5542995eb53be97b",
-      "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
-      "gold_answer": "Pirelli World Challenge"
-    },
-    {
-      "accepted": true,
       "prediction": "1960",
       "raw_response": "equivalent: 1\nreasoning: Exact numeric match for the birth year, ignoring surrounding context about the actor's profession and film roles.",
       "equivalent": 1,
@@ -2777,22 +2589,6 @@
       "id": "5a8f20d655429924144829dc",
       "question": "What year was the English actor and film producer born in who also starred in an adaptation with Renee Zellweger?",
       "gold_answer": "1960"
-    },
-    {
-      "accepted": true,
-      "prediction": "Frank Darabont",
-      "raw_response": "equivalent: 1\nreasoning: Same entity; trailing punctuation ignored due to Normalization rule.",
-      "equivalent": 1,
-      "reasoning": "Same entity; trailing punctuation ignored due to Normalization rule.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction exactly matches the gold answer.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 21:00:58",
-      "baseline": "pairwise_model_generated",
-      "id": "5ae70f035542991bbc9761b1",
-      "question": "Who's the Hungarian-born US film director renowned for adapting Stephen King novellas to the screen, including The Mist and The Green Mile?",
-      "gold_answer": "Frank Darabont"
     },
     {
       "accepted": false,
@@ -2854,21 +2650,6 @@
       "id": "5a82411055429940e5e1a815",
       "question": "Lee Il-hyung's first feature film was released by which company ?",
       "gold_answer": "Showbox"
-    },
-    {
-      "accepted": false,
-      "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction between providing a specific artist's name and stating no association exists.",
-      "equivalent": 0,
-      "reasoning": "Contradiction between providing a specific artist's name and stating no association exists.",
-      "comparison_regime": "model_generated",
-      "correct": 0,
-      "judge_reasoning": "The gold answer identifies 'Katelyn Tarver' as the artist, while the prediction states 'Ciara Bravo'. These are two different individuals, leading to a contradiction.",
-      "timestamp": "2025-12-14 21:02:00",
-      "baseline": "pairwise_model_generated",
-      "id": "5a7c7a8f55429907fabeef9c",
-      "question": "Rick Seibold has worked with what artist known for her role in \"Big Time Rush\"?",
-      "gold_answer": "Katelyn Tarver"
     },
     {
       "accepted": true,
@@ -3068,22 +2849,6 @@
       "id": "5ab3020e55429976abd1bc1a",
       "question": "Javier Mora, is a Mexican boxer in the Heavyweight division, he was defeated by Alexander Vladimirovich \"Sasha\" Povetkin, by a 5-round TKO, in which country?",
       "gold_answer": "Germany"
-    },
-    {
-      "accepted": true,
-      "prediction": "Ekaterina Gordeeva",
-      "raw_response": "equivalent: 1\nreasoning: Alternative 1 in answer_b matches answer_a, ignoring extra information about her partner Sergei Grinkov, under subset allowance and critical tolerance rules.",
-      "equivalent": 1,
-      "reasoning": "Alternative 1 in answer_b matches answer_a, ignoring extra information about her partner Sergei Grinkov, under subset allowance and critical tolerance rules.",
-      "comparison_regime": "model_generated",
-      "correct": 1,
-      "judge_reasoning": "The prediction is identical to the gold answer.",
-      "judge_raw_response": "open_ended_correctness_reused",
-      "timestamp": "2025-12-14 21:04:18",
-      "baseline": "pairwise_model_generated",
-      "id": "5a8b10c655429949d91db49c",
-      "question": "Who is the Russian figure skater who danced with a Russian pair skater and in 1988 and 1994.",
-      "gold_answer": "Ekaterina Gordeeva"
     }
   ]
 }

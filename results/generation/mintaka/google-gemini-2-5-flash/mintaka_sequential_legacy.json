@@ -1131,31 +1131,6 @@
     "timestamp": "2025-10-23 04:42:45"
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "The current manager for the Philadelphia Phillies is 60 years old.",
-    "explanation": "The reasoning chain identified Rob Thomson as the current manager and stated his age as 60 years old.",
-    "intermediate_answers": {
-      "answer_1": "Rob Thomson",
-      "answer_2": "60 years old"
-    },
-    "qa_chain": [
-      {
-        "question": "Who is the current manager of the Philadelphia Phillies?",
-        "answer": "Rob Thomson",
-        "variable": "answer_1"
-      },
-      {
-        "question": "How old is Rob Thomson?",
-        "answer": "60 years old",
-        "variable": "answer_2"
-      }
-    ],
-    "model": "google/gemini-2.5-flash",
-    "timestamp": "2025-10-23 04:42:48"
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -2440,31 +2415,6 @@
     ],
     "model": "google/gemini-2.5-flash",
     "timestamp": "2025-10-23 04:45:50"
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "The Arbiter is the second playable character in the second Halo game (Halo 2). However, The Arbiter is not a playable character in the third Halo game.",
-    "explanation": "The reasoning chain identified The Arbiter as the second playable character in Halo 2 and explicitly stated that he is not a playable character in Halo 3. Therefore, there is no single character who is the second playable character in both games.",
-    "intermediate_answers": {
-      "answer_1": "The Arbiter",
-      "answer_2": "No, The Arbiter is not a playable character in Halo 3. He is a playable character in Halo 2."
-    },
-    "qa_chain": [
-      {
-        "question": "Who is the second playable character in the second Halo game?",
-        "answer": "The Arbiter",
-        "variable": "answer_1"
-      },
-      {
-        "question": "Is The Arbiter also the second playable character in the third Halo game?",
-        "answer": "No, The Arbiter is not a playable character in Halo 3. He is a playable character in Halo 2.",
-        "variable": "answer_2"
-      }
-    ],
-    "model": "google/gemini-2.5-flash",
-    "timestamp": "2025-10-23 04:45:54"
   },
   {
     "id": "c0d02e79",

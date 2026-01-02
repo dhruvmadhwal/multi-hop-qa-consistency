@@ -155,10 +155,6 @@
     "correct": 1,
     "reasoning": "The gold and prediction dates represent the same calendar date (April 5, 2002), just in different formats. This is a form of normalization."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The prediction '59' is an age, which is a naturally drifting value. The gold answer is '56'. The percentage difference is |59 - 56| / max(56, 59) = 3 / 59 \u2248 5.08%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, making the prediction equivalent."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
@@ -604,10 +600,6 @@
     "reasoning": "The prediction exactly matches the gold answer."
   },
   "07cc7c15": {
-    "correct": 1,
-    "reasoning": "The prediction is identical to the gold answer."
-  },
-  "0cdc9dbd": {
     "correct": 1,
     "reasoning": "The prediction is identical to the gold answer."
   },
@@ -1194,5 +1186,9 @@
   "eda78dda": {
     "correct": 1,
     "reasoning": "The question asks for an age, which is a naturally drifting value. According to numeric expression rule 2, for naturally drifting values, we compute the percentage difference as `|a - b| / max(|a|, |b|)`. Here, `|74 - 73| / max(74, 73) = 1 / 74 \u2248 0.0135` or 1.35%. The rule states that values within a 1\u20135.5 percentage-point window are equivalent. Since 1.35% falls within this window (1% to 5.5%), the prediction is considered correct."
+  },
+  "7d128d9d": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'9\"' converts to approximately 1.7526 meters. The prediction is '1.78 m'. The absolute difference is |1.7526 - 1.78| = 0.0274 m. According to the numeric expression rule, 'Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)'. Here, 1% of the reference (1.7526 m) is 0.017526 m. The tolerance is max(0.5 m, 0.017526 m) = 0.5 m. Since the difference (0.0274 m) is less than or equal to the tolerance (0.5 m), the prediction is considered correct."
   }
 }

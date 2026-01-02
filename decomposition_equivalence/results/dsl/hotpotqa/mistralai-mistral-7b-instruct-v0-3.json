@@ -72,14 +72,6 @@
     "success": true
   },
   {
-    "id": "5ab381b155429969a97a816b",
-    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
-    "dsl": "answer_1: str = qa_model(\"What highway is known as Midland Trail?\")\nanswer_2: str = qa_model(\"Does {answer_1} give access to Zilpo Road?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5ae0d91e55429924de1b7198",
     "question": "The 1988 American comedy film, The Great Outdoors, starred a four-time Academy Award nominee, who received a star on the Hollywood Walk of Fame in what year?",
     "dsl": "answer_1: str = qa_model(\"Who starred in the 1988 American comedy film, The Great Outdoors?\")\nanswer_2: str = qa_model(\"When did {answer_1} receive a star on the Hollywood Walk of Fame?\", answer_1=answer_1)",
@@ -248,14 +240,6 @@
     "success": true
   },
   {
-    "id": "5a7a0a965542996c55b2dce7",
-    "question": "The Southern Railway runs from Vienna to Graz and the border with Slovenia at Spielfeld via the first mountain railway built in Europe to use what kind of track?",
-    "dsl": "answer_1: str = qa_model(\"From which city does the Southern Railway run in Austria?\")\nanswer_2: str = qa_model(\"To which city does the Southern Railway run in Austria?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At which location does the Southern Railway reach the border with Slovenia?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which mountain railway was the first in Europe to use what kind of track?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What kind of track was used by the first mountain railway built in Europe?\", answer_4=answer_4)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5a74bdbf5542996c70cfadc7",
     "question": "Lee Jun-fan played what character in \"The Green Hornet\" television series?",
     "dsl": "answer_1: str = qa_model(\"Who played the role of The Green Hornet in the TV series?\")\nanswer_2: str = qa_model(\"What was the name of the character portrayed by '{answer_1}' in the same TV series?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is it correct to say that Lee Jun-fan played '{answer_2}' in 'The Green Hornet' TV series?', answer_2=answer_2)",
@@ -275,14 +259,6 @@
     "id": "5a8195f35542995ce29dcc0c",
     "question": "A Head Full of Dreams Tour is the seventh tour by Coldplay, and which had it's first show at a stadium that is known as Estadio Unico and is owned by who?",
     "dsl": "answer_1: str = qa_model(\"What is the name of the seventh tour by Coldplay?\")\nanswer_2: str = qa_model(\"In which city was the first show of '{answer_1}' held?\")\nanswer_3: str = qa_model(\"What is the name of the stadium in '{answer_2}' where the first show took place?\")\nanswer_4: str = qa_model(\"Who owns the '{answer_3}' stadium?\")",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a904e725542995651fb5118",
-    "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
-    "dsl": "answer_1: str = qa_model(\"What song spent number one on the 'Billboard' Hot 100 before 'Just the Two of Us' reached number two?\")\nanswer_2: str = qa_model(\"Who wrote and composed the song '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"For how many weeks did '{answer_2}' stay at number one on the 'Billboard' Hot 100?\", answer_2=answer_2)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -331,22 +307,6 @@
     "id": "5abcfc3b554299114383a1ad",
     "question": "Who funds the bowling team that includes the school bus driver for Springfield Elementary School?",
     "dsl": "answer_1: str = qa_model(\"Who is the school bus driver for Springfield Elementary School?\")\nanswer_2: str = qa_model(\"Is there a bowling team including {answer_1}?\")\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"Who funds the bowling team including {answer_1}?\")\nelse:\n    answer_3: str = \"\"",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5ac52b495542994611c8b3de",
-    "question": "what is the connection between Peter O'Meara and Norman Dike?",
-    "dsl": "answer_1: str = qa_model(\"Who is Peter O'Meara?\")\nanswer_2: str = qa_model(\"Who is Norman Dike?\",)\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} related by blood or marriage?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a72b1c25542992359bc3172",
-    "question": "What author has contributed to such works as \"New Statesmen\", \"The Nation\", and \"The Atlantic\", among others, while also being being associated with Dysteleology?",
-    "dsl": "answer_1: str = qa_model(\"Who is associated with Dysteleology?\")\nanswer_2: str = qa_model(\"Among which publications has {answer_1} contributed?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Which specific publications has {answer_1} contributed to? New Statesman, The Nation, The Atlantic\", answer_1=answer_1)\nanswer_4: bool = any([publication == \"New Statesman\" for publication in answer_3])\nif not answer_4:\n    answer_4 = any([publication == \"The Nation\" for publication in answer_3])\nif not answer_4:\n    answer_4 = any([publication == \"The Atlantic\" for publication in answer_3])\nassert answer_4, f\"{answer_1} has not been found contributing to 'New Statesman', 'The Nation', or 'The Atlantic'\"\nanswer_5: str = qa_model(\"Who is the author of the contributions found in {answer_3}?\", answer_3=answer_3)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -547,14 +507,6 @@
     "id": "5ab5141a5542991779162d70",
     "question": "Which organization presents the award in which Chris Noonan was nominated for his work in \"Babe?\"",
     "dsl": "answer_1: str = qa_model(\"For what film was Chris Noonan nominated for an award?\")\nanswer_2: str = qa_model(\"What award show nominates filmmakers like Chris Noonan?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which organization hosts '{answer_2}' awards ceremony?\", answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a832d225542990548d0b1bc",
-    "question": "Where is the base of one of the three main British intelligence agencies?",
-    "dsl": "answer_1: str = qa_model(\"Name one of the three main British intelligence agencies.\")\nanswer_2: str = qa_model(\"What agency among those named has its headquarters in London?\", answer_1=answer_1)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -896,14 +848,6 @@
     "success": true
   },
   {
-    "id": "5ac25c9055429951e9e68580",
-    "question": "Who has more scope of profession, Richard Ford or Robert E. Howard?",
-    "dsl": "answer_1: str = qa_model(\"Who is Richard Ford?\")\nanswer_2: str = qa_model(\"Who is Robert E. Howard?\")\nanswer_3: str = qa_model(\"In what professions are both {answer_1} and {answer_2} known for?\")\nanswer_4: str = qa_model(\"Compare the scopes of their professional careers in terms of popularity and impact.\")",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5a8ef28c5542995b44241f0f",
     "question": "The American Aircraft Penetrator was modified from a helicopter produced by what nation's military?",
     "dsl": "answer_1: str = qa_model(\"What is the name of the aircraft known as the American Aircraft Penetrator?\")\nanswer_2: str = qa_model(\"Is the American Aircraft Penetrator originally a helicopter?\")\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"From which nation's military was the original helicopter produced?\")\nelse:\n    # Handle cases when the given description doesn't match the actual type\n    answer_3: str = qa_model(\"The American Aircraft Penetrator has roots in a helicopter model developed by which nation's military?\")",
@@ -1056,14 +1000,6 @@
     "success": true
   },
   {
-    "id": "5ac141dd5542991316484a9b",
-    "question": "The End of the Innocence was a single by which former member of the Eagles?",
-    "dsl": "answer_1: str = qa_model(\"Which band is the song 'The End of the Innocence' associated with?\")\nanswer_2: str = qa_model(\"Who sang the lead vocals on 'The End of the Innocence' within the '{answer_1}' band?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5ae546be5542990ba0bbb251",
     "question": "Which Lightweight division mixed martial artist founded the American Combat Association?",
     "dsl": "answer_1: str = qa_model(\"Who is a Lightweight division MMA fighter?\")\nanswer_2: str = qa_model(\"Did {answer_1} found any organization?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If yes, what is the name of the organization founded by {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What type of association is the {answer_3}?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Is the {answer_4} related to combat sports?\", answer_4=answer_4)",
@@ -1203,14 +1139,6 @@
     "id": "5abaebab55429939ce03dd66",
     "question": "In between Memphis International Airport and Southwest Georgia Regional Airport which one is in Tennessee?",
     "dsl": "answer_1: str = qa_model(\"Where is Memphis International Airport located?\")\nanswer_2: str = qa_model(\"Where is Southwest Georgia Regional Airport located?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is {answer_2} in Tennessee if it isn't {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5ab9149d5542991b5579f0e6",
-    "question": "Which airport is closer to Cleaveland, Ohio, Luis Muñoz Marín International Airport or Rickenbacker International Airport?",
-    "dsl": "answer_1: str = qa_model(\"Find the location of Cleveland, Ohio.\")\nlatitude_cleveland: float = eval(qa_model(\"What is the latitude of {answer_1}?\", answer_1=answer_1))\nlongitude_cleveland: float = eval(qa_model(\"What is the longitude of {answer_1}?\", answer_1=answer_1))\n\nairport_lmm: str = qa_model(\"Find the location of Luis Muñoz Marín International Airport.\")\nlatitude_lmm: float = eval(qa_model(\"What is the latitude of {airport_lmm}?\", airport_lmm=airport_lmm))\nlongitude_lmm: float = eval(qa_model(\"What is the longitude of {airport_lmm}?\", airport_lmm=airport_lmm))\n\nairport_rickenbacker: str = qa_model(\"Find the location of Rickenbacker International Airport.\")\nlatitude_rickenbacker: float = eval(qa_model(\"What is the latitude of {airport_rickenbacker}?\", airport_rickenbacker=airport_rickenbacker))\nlongitude_rickenbacker: float = eval(qa_model(\"What is the longitude of {airport_rickenbacker}?\", airport_rickenbacker=airport_rickenbacker))\n\ndistance_to_lmm: float = calculate_distance([latitude_cleveland, longitude_cleveland], [latitude_lmm, longitude_lmm])\ndistance_to_rickenbacker: float = calculate_distance([latitude_cleveland, longitude_cleveland], [latitude_rickenbacker, longitude_rickenbacker])\n\nclosest_airport: str = \"\"\nif distance_to_lmm < distance_to_rickenbacker:\n    closest_airport = \"Luis Muñoz Marín International Airport\"\nelse:\n    closest_airport = \"Rickenbacker International Airport\"\n\nanswer_2: str = qa_model(\"Which airport is closer to Cleaveland, Ohio: {closest_airport} or Rickenbacker International Airport?\", closest_airport=closest_airport)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -1432,14 +1360,6 @@
     "success": true
   },
   {
-    "id": "5a7ba64c5542995eb53be97b",
-    "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
-    "dsl": "answer_1: str = qa_model(\"Which auto racing series was launched by the Sports Car Club of America?\")\nanswer_2: str = qa_model(\"Does Jack Baldwin drive a Porsche Cayman S in '{answer_1}'?\", answer_1=answer_1)\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"What is the name of this racing series?\",)\nelse:\n    answer_3: NoneType = None",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5a8f20d655429924144829dc",
     "question": "What year was the English actor and film producer born in who also starred in an adaptation with Renee Zellweger?",
     "dsl": "answer_1: str = qa_model(\"Who is the English actor and film producer who starred in an adaptation with Renee Zellweger?\")\nanswer_2: str = qa_model(\"In what year was {answer_1} born?\", answer_1=answer_1)",
@@ -1483,14 +1403,6 @@
     "id": "5a82411055429940e5e1a815",
     "question": "Lee Il-hyung's first feature film was released by which company ?",
     "dsl": "answer_1: str = qa_model(\"Who is Lee Il-hyung?\")\nanswer_2: str = qa_model(\"What is the name of the first feature film directed by {answer_1}?\")\nanswer_3: str = qa_model(\"Which company released '{answer_2}'?\", answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a7c7a8f55429907fabeef9c",
-    "question": "Rick Seibold has worked with what artist known for her role in \"Big Time Rush\"?",
-    "dsl": "answer_1: str = qa_model(\"Who plays the role of Kendall Knight in Big Time Rush?\")\nanswer_2: str = qa_model(\"With whom has Rick Seibold worked?\", answer_1=answer_1)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -1595,14 +1507,6 @@
     "id": "5ab3020e55429976abd1bc1a",
     "question": "Javier Mora, is a Mexican boxer in the Heavyweight division, he was defeated by Alexander Vladimirovich \"Sasha\" Povetkin, by a 5-round TKO, in which country?",
     "dsl": "answer_1: str = qa_model(\"Who defeated Javier Mora by a 5-round TKO in boxing?\")\nanswer_2: str = qa_model(\"In which country did the fight between {answer_1} and Javier Mora take place?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a8b10c655429949d91db49c",
-    "question": "Who is the Russian figure skater who danced with a Russian pair skater and in 1988 and 1994.",
-    "dsl": "answer_1: str = qa_model(\"Name a Russian figure skater.\")\nanswer_2: str = qa_model(\"Did {answer_1} compete in pairs skating?\", answer_1=answer_1)\nif answer_2 == \"Yes\":\n    answer_3: str = qa_model(\"Find another Russian pair skater who competed with {answer_1}.\", answer_1=answer_1)\n    answer_4: str = qa_model(\"In what years did they win medals together?\", answer_1=answer_3, answer_2=answer_1)\nelse:\n    answer_3: str = qa_model(\"Is there any information about {answer_1} partnering with another skater to form a pair during competitions?\", answer_1=answer_1)\n    if answer_3 == \"No\":\n        return None\n    else:\n        answer_4: str = qa_model(\"Who was their partner in those competitions?\", answer_1=answer_3)\n        answer_5: str = qa_model(\"In what years did they win medals together?\", answer_1=answer_4, answer_2=answer_3)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -1968,22 +1872,6 @@
     "success": true
   },
   {
-    "id": "5ab92f4e554299131ca422a8",
-    "question": "Bebe Rexha and Eminem are both what?",
-    "dsl": "answer_1: str = qa_model(\"Who is Bebe Rexha?\")\nanswer_2: str = qa_model(\"Who is Eminem?\")\nanswer_3: str = qa_model(\"What profession do {answer_1} and {answer_2} share?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a7779185542997042120a7c",
-    "question": "Producer and DJ Ali B was in residence at which legendary London club which closed in 2016?",
-    "dsl": "answer_1: str = qa_model(\"Who is Ali B?\")\nanswer_2: str = qa_model(\"What type of person is Ali B?\", answer_1=answer_1)\nif answer_2 == \"Producer and DJ\":\n    answer_3: str = qa_model(\"At what club was Ali B in residence?\", answer_1=answer_1)\nelse:\n    raise ValueError(\"Invalid type for Ali B\")\nanswer_4: str = qa_model(\"When did {answer_3} close?\", answer_3=answer_3)\nif answer_4 == \"2016\":\n    pass\nelse:\n    raise ValueError(\"Closing year mismatch\")",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5a8c89f55542996e8ac88ad8",
     "question": "What is the name of the seventh studio album that was made by the creator of \"Amazing\" and \"Only You\"?",
     "dsl": "answer_1: str = qa_model(\"Who created the songs 'Amazing' and 'Only You'?\")\nanswer_2: str = qa_model(\"What is the seventh studio album made by {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of '{answer_2}'?\", answer_2=answer_2)",
@@ -2003,14 +1891,6 @@
     "id": "5a8a17e55542992d82986eab",
     "question": "Who was the director of the film at who end a versions of the son \"Please, Please, Please, Let Me Get What I Want\" could be heard?",
     "dsl": "answer_1: str = qa_model(\"Which song is 'Please, Please, Please, Let Me Get What I Want'?\")\nanswer_2: str = qa_model(\"In what movies can the song '{answer_1}' be heard?\")\nanswer_3: list = qa_model(\"Director of '{item}'\".format(item=movie) for movie in answer_2 if isinstance(movie, str))\nanswer_4: str = next((movie for movie in answer_3), None) # Assuming there will always be one result\nif answer_4:\n    answer_5: str = qa_model(\"Who directed '{answer_4}'?\", answer_4=answer_4)\nelse:\n    answer_5: str = \"No matching results found.\"",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5ae836bc5542997ec2727772",
-    "question": "Which \"Saturday Night Live\" writer wrote an eighth season episode for \"The Simpsons\"?",
-    "dsl": "answer_1: str = qa_model(\"Who has worked as a writer for Saturday Night Live?\")\nanswer_2: str = qa_model(\"Did any of them write an episode for The Simpsons during its eighth season?\", answer_1=answer_1)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -2064,25 +1944,9 @@
     "success": true
   },
   {
-    "id": "5a8f3f645542992414482a06",
-    "question": "What journalist was both the daughter of a Las Vegas mob figure, as well as suspected victim of real estate heir Robert Durst?",
-    "dsl": "answer_1: str = qa_model(\"Who is the real estate heir linked to the disappearance of a journalist?\")\nanswer_2: str = qa_model(\"What is the name of the daughter of a Las Vegas mob figure who is also associated with {answer_1}?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5a8bbc135542995e66a474ea",
     "question": "\"No Foe Shall Gather Our Harvest\" is a poem first published in a monthly women's magazine published by who?",
     "dsl": "answer_1: str = qa_model(\"What is the title of the poem 'No Foe Shall Gather Our Harvest'?\")\nanswer_2: str = qa_model(\"In what month was the poem '{answer_1}' first published?\")\nanswer_3: str = qa_model(\"What is the name of the monthly women's magazine that published the poem in '{answer_2}'?\")",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a7604035542994ccc918689",
-    "question": "Based on a screenplay by Maurice Harry Rapf, what Disney film follows 7 year old johnny on his visit to his grandmothers plantation?",
-    "dsl": "answer_1: str = qa_model(\"Who wrote the screenplay for the Disney film about Johnny visiting his grandmother's plantation?\")\nanswer_2: str = qa_model(\"What is the name of the Disney film based on the screenplay by '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In which year was the film '{answer_2}' released?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What is the age of the main character Johnny in the film '{answer_2}'?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Where does the story of the film '{answer_2}' take place primarily?\", answer_2=answer_2)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -2200,14 +2064,6 @@
     "success": true
   },
   {
-    "id": "5add11315542992c1e3a2532",
-    "question": "Barry Orton, is an American actor, musician, and former professional wrestler who has a son Bob Orton who plays in what sport?",
-    "dsl": "answer_1: str = qa_model(\"Who is Barry Orton?\")\nanswer_2: str = qa_model(\"Does Barry Orton have a son named Bob Orton?\")\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"What sport does Bob Orton play?\")\nelse:\n    answer_3: str = \"No information found\"",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
     "id": "5abf1a6d5542990832d3a122",
     "question": "What should you do to show respect when walking the trail Oahu trial that leads to a 150 foot waterfall, on the night of Kane, Ku, Lono, or Kanaloa at sunset and just before the sunrises?",
     "dsl": "answer_1: str = qa_model(\"What is the name of the trail leading to a 150 foot waterfall on Oahu?\")\nanswer_2: str = qa_model(\"On what nights can one walk this trail according to Hawaiian deities?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At what specific times during these nights should one start their hike?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What actions demonstrate respect while traversing the trail during these times?\", answer_3=answer_3)",
@@ -2219,14 +2075,6 @@
     "id": "5ae784735542994a481bbd36",
     "question": "What year was the formation of the Finnish metal band that wrote the song \"I'm Not Jesus\"",
     "dsl": "answer_1: str = qa_model(\"Which Finnish metal band wrote the song 'I\\'m Not Jesus'?\")\nanswer_2: str = qa_model(\"When was {answer_1} formed?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a726ff55542997f827839cd",
-    "question": "Which rule-class city located along US 60 and interstate 64 is located north of Cave Run Lake?",
-    "dsl": "answer_1: str = qa_model(\"Locate Cave Run Lake.\")\nanswer_2: str = qa_model(\"Find cities along US 60.\", us_highway='US 60')\nanswer_3: str = qa_model(\"Filter cities found in step {answer_2}, which also lie along Interstate 64.\", interstate='Interstate 64')\nanswer_4: str = qa_model(\"From the results of step {answer_3}, find those cities that are geographically positioned to the north of Cave Run Lake.\", lake='Cave Run Lake')\nanswer_5: str = qa_model(\"Identify the rule-class city among the results of step {answer_4}.\", class_type='city')",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true
@@ -2323,14 +2171,6 @@
     "id": "5a80b418554299485f5986ce",
     "question": "Georges Favre, the French composer, was a student of which composer of \"The Sorcerer's Apprentice\"?",
     "dsl": "answer_1: str = qa_model(\"Who composed 'The Sorcerer's Apprentice'?\")\nanswer_2: str = qa_model(\"Who was a student of {answer_1}?\", answer_1=answer_1)",
-    "model": "mistralai/Mistral-7B-Instruct-v0.3",
-    "model_slug": "mistralai-mistral-7b-instruct-v0-3",
-    "success": true
-  },
-  {
-    "id": "5a77db0d5542997042120b5a",
-    "question": "Which Indian television series was broadcast first, Kkusum or Baal Veer?",
-    "dsl": "answer_1: str = qa_model(\"List some popular Indian television series.\")\nanswers: list[str] = qa_model(\"Filter the given list to include only 'Kkusum' and 'Baal Veer'.\", answers=[answer_1])\nif len(answers) == 2:\n    answer_2: str = answers[0]\n    answer_3: str = answers[1]\n    answer_4: str = qa_model(\"Determine the order of appearance by asking which one came first.\", answers=[answer_2, answer_3])\nelse:\n    raise ValueError(\"Unexpected number of results\")\nanswer_5: str = qa_model(\"Was it '{answer_4}' or 'Kkusum' that was broadcast first?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If it wasn't '{answer_5}', then what was the other option?\", answer_5=answer_5)\nif answer_5 != answer_6:\n    answer_4 = answer_6\nanswer_7: str = qa_model(\"So, between 'Kkusum' and 'Baal Veer', which one was broadcast first?\", answers=[answer_2, answer_3], expected_answer=answer_4)",
     "model": "mistralai/Mistral-7B-Instruct-v0.3",
     "model_slug": "mistralai-mistral-7b-instruct-v0-3",
     "success": true

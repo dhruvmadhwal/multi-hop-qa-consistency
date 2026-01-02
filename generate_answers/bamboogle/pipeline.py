@@ -118,6 +118,26 @@ def _sanitize_json_candidate(text: str) -> Optional[str]:
     return sanitized if sanitized else None
 
 
+def _unwrap_intermediate_answers(intermediate: Dict[str, object]) -> Dict[str, str]:
+    """Unwrap nested intermediate_answers structure if present.
+
+    Some models return {"intermediate_answers": {"answer_1": ..., "answer_2": ...}}
+    instead of {"answer_1": ..., "answer_2": ...}. This function normalizes both formats.
+    """
+    if not intermediate or not isinstance(intermediate, dict):
+        return intermediate or {}
+
+    # Check for nested intermediate_answers key
+    if "intermediate_answers" in intermediate:
+        nested = intermediate["intermediate_answers"]
+        if isinstance(nested, dict) and not nested.get("error"):
+            # Verify the nested dict has answer_N keys or values
+            if any(k.startswith("answer_") for k in nested.keys()) or nested:
+                return nested
+
+    return intermediate
+
+
 def parse_assistive_response(text: str) -> Tuple[str, Dict[str, str], str]:
     explanation, json_lines, section = "", [], None
     for raw_line in text.splitlines():

@@ -288,42 +288,6 @@
     ]
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes",
-    "intermediate_answers": {
-      "answer_1": "Gluten-free diet (avoid wheat; barley; rye; most traditional oats)",
-      "answer_2": "No (plain camel meat is naturally gluten\u2011free)."
-    },
-    "raw_response": "answer:\nYes",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Gluten-free diet (avoid wheat; barley; rye; most traditional oats)",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No (plain camel meat is naturally gluten\u2011free).",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "gpt-5.1",
-    "timestamp": "2025-12-26 08:06:56",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ]
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -727,42 +691,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Lucena",
-    "intermediate_answers": {
-      "answer_1": "Manuel Luis Quezon",
-      "answer_2": "Lucena"
-    },
-    "raw_response": "answer:\nLucena",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel Luis Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel Luis Quezon the mayor of?",
-        "answer": "Lucena",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "gpt-5.1",
-    "timestamp": "2025-12-26 08:09:53",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1463,24 +1391,24 @@
     "id": "bamboogle_0041_79c1014c",
     "question": "How much protein in four boiled egg yolks?",
     "dsl_string": "answer_1: str = qa_model(\"How much protein is in one boiled egg yolk?\")\nanswer_2: str = qa_model(\"What is four times {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "\u224810.8 g protein",
+    "final_answer": "≈10.8 g protein",
     "intermediate_answers": {
-      "answer_1": "\u22482.7 g protein",
-      "answer_2": "\u224810.8 g protein"
+      "answer_1": "≈2.7 g protein",
+      "answer_2": "≈10.8 g protein"
     },
-    "raw_response": "answer:\n\u224810.8 g protein",
+    "raw_response": "answer:\n≈10.8 g protein",
     "qa_chain": [
       {
         "question": "How much protein is in one boiled egg yolk?",
-        "answer": "\u22482.7 g protein",
+        "answer": "≈2.7 g protein",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "What is four times \u22482.7 g protein?",
-        "answer": "\u224810.8 g protein",
+        "question": "What is four times ≈2.7 g protein?",
+        "answer": "≈10.8 g protein",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -1535,12 +1463,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1,772 km\u00b2",
+    "final_answer": "1,772 km²",
     "intermediate_answers": {
       "answer_1": "Lahore",
-      "answer_2": "1,772 km\u00b2"
+      "answer_2": "1,772 km²"
     },
-    "raw_response": "answer:\n1,772 km\u00b2",
+    "raw_response": "answer:\n1,772 km²",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -1552,7 +1480,7 @@
       },
       {
         "question": "What is the area of Lahore?",
-        "answer": "1,772 km\u00b2",
+        "answer": "1,772 km²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -2005,21 +1933,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the longest bridge in the world?\")\nanswer_2: str = qa_model(\"When was {answer_1} opened?\", answer_1=answer_1)",
     "final_answer": "2011-06-30",
     "intermediate_answers": {
-      "answer_1": "Danyang\u2013Kunshan Grand Bridge",
+      "answer_1": "Danyang–Kunshan Grand Bridge",
       "answer_2": "2011-06-30"
     },
     "raw_response": "answer:\n2011-06-30",
     "qa_chain": [
       {
         "question": "What is the longest bridge in the world?",
-        "answer": "Danyang\u2013Kunshan Grand Bridge",
+        "answer": "Danyang–Kunshan Grand Bridge",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When was Danyang\u2013Kunshan Grand Bridge opened?",
+        "question": "When was Danyang–Kunshan Grand Bridge opened?",
         "answer": "2011-06-30",
         "variable": "answer_2",
         "multi_answer": false,
@@ -2041,21 +1969,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the largest pharmaceutical settlement in history?\")\nanswer_2: str = qa_model(\"Which company was responsible for the {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Purdue Pharma L.P.",
     "intermediate_answers": {
-      "answer_1": "Purdue Pharma\u2019s 2020 opioid settlement with the U.S. Department of Justice (about $8.3\u202fbillion)",
+      "answer_1": "Purdue Pharma’s 2020 opioid settlement with the U.S. Department of Justice (about $8.3 billion)",
       "answer_2": "Purdue Pharma L.P."
     },
     "raw_response": "answer:\nPurdue Pharma L.P.",
     "qa_chain": [
       {
         "question": "What is the largest pharmaceutical settlement in history?",
-        "answer": "Purdue Pharma\u2019s 2020 opioid settlement with the U.S. Department of Justice (about $8.3\u202fbillion)",
+        "answer": "Purdue Pharma’s 2020 opioid settlement with the U.S. Department of Justice (about $8.3 billion)",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which company was responsible for the Purdue Pharma\u2019s 2020 opioid settlement with the U.S. Department of Justice (about $8.3\u202fbillion)?",
+        "question": "Which company was responsible for the Purdue Pharma’s 2020 opioid settlement with the U.S. Department of Justice (about $8.3 billion)?",
         "answer": "Purdue Pharma L.P.",
         "variable": "answer_2",
         "multi_answer": false,
@@ -2401,21 +2329,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the third largest river in the world by discharge?\")\nanswer_2: str = qa_model(\"The {answer_1} is in what countries?\", answer_1=answer_1)",
     "final_answer": "India; Bangladesh; China; Nepal; Bhutan",
     "intermediate_answers": {
-      "answer_1": "Ganges\u2013Brahmaputra\u2013Meghna River system",
+      "answer_1": "Ganges–Brahmaputra–Meghna River system",
       "answer_2": "India; Bangladesh; China; Nepal; Bhutan"
     },
     "raw_response": "answer:\nIndia; Bangladesh; China; Nepal; Bhutan",
     "qa_chain": [
       {
         "question": "What is the third largest river in the world by discharge?",
-        "answer": "Ganges\u2013Brahmaputra\u2013Meghna River system",
+        "answer": "Ganges–Brahmaputra–Meghna River system",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "The Ganges\u2013Brahmaputra\u2013Meghna River system is in what countries?",
+        "question": "The Ganges–Brahmaputra–Meghna River system is in what countries?",
         "answer": "India; Bangladesh; China; Nepal; Bhutan",
         "variable": "answer_2",
         "multi_answer": false,
@@ -2798,7 +2726,7 @@
     "final_answer": "Gaston Leroux",
     "intermediate_answers": {
       "answer_1": "The Phantom of the Opera",
-      "answer_2": "Le Fant\u00f4me de l\u2019Op\u00e9ra by Gaston Leroux",
+      "answer_2": "Le Fantôme de l’Opéra by Gaston Leroux",
       "answer_3": "Gaston Leroux"
     },
     "raw_response": "answer:\nGaston Leroux",
@@ -2813,14 +2741,14 @@
       },
       {
         "question": "What novel is the show 'The Phantom of the Opera' based on?",
-        "answer": "Le Fant\u00f4me de l\u2019Op\u00e9ra by Gaston Leroux",
+        "answer": "Le Fantôme de l’Opéra by Gaston Leroux",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who wrote the novel 'Le Fant\u00f4me de l\u2019Op\u00e9ra by Gaston Leroux'?",
+        "question": "Who wrote the novel 'Le Fantôme de l’Opéra by Gaston Leroux'?",
         "answer": "Gaston Leroux",
         "variable": "answer_3",
         "multi_answer": false,
@@ -3167,21 +3095,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who is considered the father of modern Hebrew?\")\nanswer_2: str = qa_model(\"Who was the father of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Yehuda Leib Perelman",
     "intermediate_answers": {
-      "answer_1": "Eliezer Ben\u2011Yehuda",
+      "answer_1": "Eliezer Ben‑Yehuda",
       "answer_2": "Yehuda Leib Perelman"
     },
     "raw_response": "answer:\nYehuda Leib Perelman",
     "qa_chain": [
       {
         "question": "Who is considered the father of modern Hebrew?",
-        "answer": "Eliezer Ben\u2011Yehuda",
+        "answer": "Eliezer Ben‑Yehuda",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who was the father of Eliezer Ben\u2011Yehuda?",
+        "question": "Who was the father of Eliezer Ben‑Yehuda?",
         "answer": "Yehuda Leib Perelman",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3420,7 +3348,7 @@
     "final_answer": "Charles Tupper Sr.",
     "intermediate_answers": {
       "answer_1": "",
-      "answer_2": "Please clarify who you are asking about (e.g., \u201cWho was the father of Isaac Newton?\u201d)."
+      "answer_2": "Please clarify who you are asking about (e.g., “Who was the father of Isaac Newton?”)."
     },
     "raw_response": "answer:\nCharles Tupper Sr.",
     "qa_chain": [
@@ -3434,7 +3362,7 @@
       },
       {
         "question": "Who was the father of ?",
-        "answer": "Please clarify who you are asking about (e.g., \u201cWho was the father of Isaac Newton?\u201d).",
+        "answer": "Please clarify who you are asking about (e.g., “Who was the father of Isaac Newton?”).",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -3451,8 +3379,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-04-22",
     "intermediate_answers": {
       "answer_1": "J. Robert Oppenheimer",
@@ -3461,7 +3389,7 @@
     "raw_response": "answer:\n1904-04-22",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "J. Robert Oppenheimer",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3481,7 +3409,7 @@
     "model": "gpt-5.1",
     "timestamp": "2025-12-26 08:29:32",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3671,21 +3599,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
     "final_answer": "1650-02-11",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-02-11"
     },
     "raw_response": "answer:\n1650-02-11",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-02-11",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3779,21 +3707,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2007 Ballon d'Or?\")\nanswer_2: str = qa_model(\"Which club did {answer_1} play for in 2012?\", answer_1=answer_1)",
     "final_answer": "Real Madrid CF",
     "intermediate_answers": {
-      "answer_1": "Kak\u00e1",
+      "answer_1": "Kaká",
       "answer_2": "Real Madrid CF"
     },
     "raw_response": "answer:\nReal Madrid CF",
     "qa_chain": [
       {
         "question": "Who won the 2007 Ballon d'Or?",
-        "answer": "Kak\u00e1",
+        "answer": "Kaká",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Which club did Kak\u00e1 play for in 2012?",
+        "question": "Which club did Kaká play for in 2012?",
         "answer": "Real Madrid CF",
         "variable": "answer_2",
         "multi_answer": false,
@@ -3921,12 +3849,12 @@
     "id": "bamboogle_0109_92684d66",
     "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
     "dsl_string": "answer_1: str = qa_model(\"Which dynasty succeeded the Song dynasty?\")\nanswer_2: str = qa_model(\"Who was the last emperor of the {answer_1} dynasty?\", answer_1=answer_1)",
-    "final_answer": "Toghon Tem\u00fcr",
+    "final_answer": "Toghon Temür",
     "intermediate_answers": {
       "answer_1": "Yuan dynasty",
-      "answer_2": "Toghon Tem\u00fcr"
+      "answer_2": "Toghon Temür"
     },
-    "raw_response": "answer:\nToghon Tem\u00fcr",
+    "raw_response": "answer:\nToghon Temür",
     "qa_chain": [
       {
         "question": "Which dynasty succeeded the Song dynasty?",
@@ -3938,7 +3866,7 @@
       },
       {
         "question": "Who was the last emperor of the Yuan dynasty dynasty?",
-        "answer": "Toghon Tem\u00fcr",
+        "answer": "Toghon Temür",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -3959,21 +3887,21 @@
     "dsl_string": "answer_1: str = qa_model(\"What is the oldest California State university?\")\nanswer_2: str = qa_model(\"What is the motto of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Powering Silicon Valley",
     "intermediate_answers": {
-      "answer_1": "San Jos\u00e9 State University",
+      "answer_1": "San José State University",
       "answer_2": "Powering Silicon Valley"
     },
     "raw_response": "answer:\nPowering Silicon Valley",
     "qa_chain": [
       {
         "question": "What is the oldest California State university?",
-        "answer": "San Jos\u00e9 State University",
+        "answer": "San José State University",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "What is the motto of San Jos\u00e9 State University?",
+        "question": "What is the motto of San José State University?",
         "answer": "Powering Silicon Valley",
         "variable": "answer_2",
         "multi_answer": false,
@@ -4207,7 +4135,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State",
     "intermediate_answers": {
@@ -4427,21 +4355,21 @@
     "dsl_string": "answer_1: str = qa_model(\"Who was the emperor of Japan during World War I?\")\nanswer_2: str = qa_model(\"Who was the mother of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Yanagiwara Naruko",
     "intermediate_answers": {
-      "answer_1": "Emperor Taish\u014d",
+      "answer_1": "Emperor Taishō",
       "answer_2": "Yanagiwara Naruko"
     },
     "raw_response": "answer:\nYanagiwara Naruko",
     "qa_chain": [
       {
         "question": "Who was the emperor of Japan during World War I?",
-        "answer": "Emperor Taish\u014d",
+        "answer": "Emperor Taishō",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "Who was the mother of Emperor Taish\u014d?",
+        "question": "Who was the mother of Emperor Taishō?",
         "answer": "Yanagiwara Naruko",
         "variable": "answer_2",
         "multi_answer": false,

@@ -58,36 +58,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a72b1c25542992359bc3172",
-    "question": "What author has contributed to such works as \"New Statesmen\", \"The Nation\", and \"The Atlantic\", among others, while also being being associated with Dysteleology?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which author is associated with Dysteleology?\")\nanswer_2: str = qa_model(\"Which works, such as 'New Statesmen', 'The Nation', and 'The Atlantic', has {answer_1} contributed to?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is associated with Dysteleology?\")\nanswer_2: str = qa_model(\"Among which publications has {answer_1} contributed?\", answer_1=answer_1)\nanswer_3: list[str] = qa_model(\"Which specific publications has {answer_1} contributed to? New Statesman, The Nation, The Atlantic\", answer_1=answer_1)\nanswer_4: bool = any([publication == \"New Statesman\" for publication in answer_3])\nif not answer_4:\n    answer_4 = any([publication == \"The Nation\" for publication in answer_3])\nif not answer_4:\n    answer_4 = any([publication == \"The Atlantic\" for publication in answer_3])\nassert answer_4, f\"{answer_1} has not been found contributing to 'New Statesman', 'The Nation', or 'The Atlantic'\"\nanswer_5: str = qa_model(\"Who is the author of the contributions found in {answer_3}?\", answer_3=answer_3)",
-    "gold_hops": [
-      "Which author is associated with Dysteleology?",
-      "Which works, such as 'New Statesmen', 'The Nation', and 'The Atlantic', has {answer_1} contributed to?"
-    ],
-    "model_hops": [
-      "Who is associated with Dysteleology?",
-      "Among which publications has {answer_1} contributed?",
-      "Which specific publications has {answer_1} contributed to? New Statesman, The Nation, The Atlantic",
-      "Who is the author of the contributions found in {answer_3}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 4,
-    "hop_ratio": 2.0,
-    "hop_diff": 2,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.5,
-    "recall": 1.0,
-    "f1": 0.6666666666666666,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a7315015542994cef4bc448",
     "question": "What forensic psychiatrist consulted on numbers cases including one for a contract killer associated with the DeCavalcante crime family?",
     "gold_dsl": "answer_1: str = qa_model(\"Who was a contract killer associated with the DeCavalcante crime family?\")\nanswer_2: str = qa_model(\"What forensic psychiatrist consulted on numbers cases for {answer_1}?\", answer_1=answer_1)",
@@ -643,37 +613,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a7a0a965542996c55b2dce7",
-    "question": "The Southern Railway runs from Vienna to Graz and the border with Slovenia at Spielfeld via the first mountain railway built in Europe to use what kind of track?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the first mountain railway built in Europe?\")\nanswer_2: str = qa_model(\"What kind of track was the {answer_1} the first to use?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"From which city does the Southern Railway run in Austria?\")\nanswer_2: str = qa_model(\"To which city does the Southern Railway run in Austria?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At which location does the Southern Railway reach the border with Slovenia?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"Which mountain railway was the first in Europe to use what kind of track?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What kind of track was used by the first mountain railway built in Europe?\", answer_4=answer_4)",
-    "gold_hops": [
-      "What is the first mountain railway built in Europe?",
-      "What kind of track was the {answer_1} the first to use?"
-    ],
-    "model_hops": [
-      "From which city does the Southern Railway run in Austria?",
-      "To which city does the Southern Railway run in Austria?",
-      "At which location does the Southern Railway reach the border with Slovenia?",
-      "Which mountain railway was the first in Europe to use what kind of track?",
-      "What kind of track was used by the first mountain railway built in Europe?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 5,
-    "hop_ratio": 2.5,
-    "hop_diff": 3,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.2,
-    "recall": 0.5,
-    "f1": 0.28571428571428575,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a7a0d665542990783324e14",
     "question": "Who was born first, Joe Manganiello or Kirk Kerkorian?",
     "gold_dsl": "answer_1: str = qa_model(\"When was Joe Manganiello born?\")\nanswer_2: str = qa_model(\"When was Kirk Kerkorian born?\")\nanswer_3: str = qa_model(\"Who was born first, Joe Manganiello (born {answer_1}) or Kirk Kerkorian (born {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
@@ -854,35 +793,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a7ba64c5542995eb53be97b",
-    "question": "For which North American auto racing series launched by the Sports Car Club of America does Jack Baldwin drive a Porsche Cayman S?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which auto racing series does Jack Baldwin drive a Porsche Cayman S?\")\nanswer_2: str = qa_model(\"Which organization launched the {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Which auto racing series was launched by the Sports Car Club of America?\")\nanswer_2: str = qa_model(\"Does Jack Baldwin drive a Porsche Cayman S in '{answer_1}'?\", answer_1=answer_1)\nif answer_2 == \"True\":\n    answer_3: str = qa_model(\"What is the name of this racing series?\",)\nelse:\n    answer_3: NoneType = None",
-    "gold_hops": [
-      "In which auto racing series does Jack Baldwin drive a Porsche Cayman S?",
-      "Which organization launched the {answer_1}?"
-    ],
-    "model_hops": [
-      "Which auto racing series was launched by the Sports Car Club of America?",
-      "Does Jack Baldwin drive a Porsche Cayman S in '{answer_1}'?",
-      "What is the name of this racing series?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "5a7c75a655429935c91b51c4",
     "question": "Where is the company that built Woodvale Historic District located?",
     "gold_dsl": "answer_1: str = qa_model(\"Which company built Woodvale Historic District?\")\nanswer_2: str = qa_model(\"Where is {answer_1} located?\", answer_1=answer_1)",
@@ -909,34 +819,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5a7c7a8f55429907fabeef9c",
-    "question": "Rick Seibold has worked with what artist known for her role in \"Big Time Rush\"?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which artist is known for her role in 'Big Time Rush'?\")\nanswer_2: str = qa_model(\"Has Rick Seibold worked with {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who plays the role of Kendall Knight in Big Time Rush?\")\nanswer_2: str = qa_model(\"With whom has Rick Seibold worked?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which artist is known for her role in 'Big Time Rush'?",
-      "Has Rick Seibold worked with {answer_1}?"
-    ],
-    "model_hops": [
-      "Who plays the role of Kendall Knight in Big Time Rush?",
-      "With whom has Rick Seibold worked?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "5a7ca54c55429935c91b527f",
@@ -1595,34 +1477,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a832d225542990548d0b1bc",
-    "question": "Where is the base of one of the three main British intelligence agencies?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is one of the three main British intelligence agencies?\")\nanswer_2: str = qa_model(\"Where is the base of {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Name one of the three main British intelligence agencies.\")\nanswer_2: str = qa_model(\"What agency among those named has its headquarters in London?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is one of the three main British intelligence agencies?",
-      "Where is the base of {answer_1}?"
-    ],
-    "model_hops": [
-      "Name one of the three main British intelligence agencies.",
-      "What agency among those named has its headquarters in London?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a83cf395542996488c2e4e0",
     "question": "What musical genre was the song that, according to Annet Artani, inspired the Britney Spears song \"Everytime\"?",
     "gold_dsl": "answer_1: str = qa_model(\"According to Annet Artani, what song inspired the Britney Spears song 'Everytime'?\")\nanswer_2: str = qa_model(\"What is the musical genre of the song {answer_1}?\", answer_1=answer_1)",
@@ -2058,39 +1912,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "5a8b10c655429949d91db49c",
-    "question": "Who is the Russian figure skater who danced with a Russian pair skater and in 1988 and 1994.",
-    "gold_dsl": "answer_1: str = qa_model(\"Which Russian figure skating pair competed in both 1988 and 1994?\")\nanswer_2: str = qa_model(\"Who was the partner of the Russian pair skater in {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Name a Russian figure skater.\")\nanswer_2: str = qa_model(\"Did {answer_1} compete in pairs skating?\", answer_1=answer_1)\nif answer_2 == \"Yes\":\n    answer_3: str = qa_model(\"Find another Russian pair skater who competed with {answer_1}.\", answer_1=answer_1)\n    answer_4: str = qa_model(\"In what years did they win medals together?\", answer_1=answer_3, answer_2=answer_1)\nelse:\n    answer_3: str = qa_model(\"Is there any information about {answer_1} partnering with another skater to form a pair during competitions?\", answer_1=answer_1)\n    if answer_3 == \"No\":\n        return None\n    else:\n        answer_4: str = qa_model(\"Who was their partner in those competitions?\", answer_1=answer_3)\n        answer_5: str = qa_model(\"In what years did they win medals together?\", answer_1=answer_4, answer_2=answer_3)",
-    "gold_hops": [
-      "Which Russian figure skating pair competed in both 1988 and 1994?",
-      "Who was the partner of the Russian pair skater in {answer_1}?"
-    ],
-    "model_hops": [
-      "Name a Russian figure skater.",
-      "Did {answer_1} compete in pairs skating?",
-      "Find another Russian pair skater who competed with {answer_1}.",
-      "In what years did they win medals together?",
-      "Is there any information about {answer_1} partnering with another skater to form a pair during competitions?",
-      "Who was their partner in those competitions?",
-      "In what years did they win medals together?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 7,
-    "hop_ratio": 3.5,
-    "hop_diff": 5,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a8ba62d554299240d9c205c",
     "question": "Lendley C. Black is Chancellor of a university offering how many majors?",
     "gold_dsl": "answer_1: str = qa_model(\"Which university is Lendley C. Black the Chancellor of?\")\nanswer_2: str = qa_model(\"How many majors does {answer_1} offer?\", answer_1=answer_1)",
@@ -2414,35 +2235,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5a904e725542995651fb5118",
-    "question": "An edited version of \"Just the Two of Us\" reached number two on the \"Billboard\" Hot 100 behind a song written and composed by Donna Weiss and Jackie DeShannon which spend how many weeks at No. 1 on the \"Billboard\" hot 100?",
-    "gold_dsl": "answer_1: str = qa_model(\"What song was number one on the Billboard Hot 100 when 'Just the Two of Us' was number two?\")\nanswer_2: str = qa_model(\"How many weeks did {answer_1} spend at number one on the Billboard Hot 100?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"What song spent number one on the 'Billboard' Hot 100 before 'Just the Two of Us' reached number two?\")\nanswer_2: str = qa_model(\"Who wrote and composed the song '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"For how many weeks did '{answer_2}' stay at number one on the 'Billboard' Hot 100?\", answer_2=answer_2)",
-    "gold_hops": [
-      "What song was number one on the Billboard Hot 100 when 'Just the Two of Us' was number two?",
-      "How many weeks did {answer_1} spend at number one on the Billboard Hot 100?"
-    ],
-    "model_hops": [
-      "What song spent number one on the 'Billboard' Hot 100 before 'Just the Two of Us' reached number two?",
-      "Who wrote and composed the song '{answer_1}'?",
-      "For how many weeks did '{answer_2}' stay at number one on the 'Billboard' Hot 100?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5a90bd6555429933b8a205cf",
     "question": "What is the nationality of the singer-songwriter who wrote the poetry collection Early Work ?",
     "gold_dsl": "answer_1: str = qa_model(\"Who wrote the poetry collection 'Early Work'?\")\nanswer_2: str = qa_model(\"What is the nationality of {answer_1}?\", answer_1=answer_1)",
@@ -2724,34 +2516,6 @@
     "recall": 0.0,
     "f1": 0.0,
     "equivalent_final": 0
-  },
-  {
-    "id": "5ab381b155429969a97a816b",
-    "question": "What U.S Highway gives access to Zilpo Road, and is also known as Midland Trail?",
-    "gold_dsl": "answer_1: str = qa_model(\"What U.S. Highway is also known as Midland Trail?\")\nanswer_2: str = qa_model(\"What road does {answer_1} give access to?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"What highway is known as Midland Trail?\")\nanswer_2: str = qa_model(\"Does {answer_1} give access to Zilpo Road?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What U.S. Highway is also known as Midland Trail?",
-      "What road does {answer_1} give access to?"
-    ],
-    "model_hops": [
-      "What highway is known as Midland Trail?",
-      "Does {answer_1} give access to Zilpo Road?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 1
   },
   {
     "id": "5ab39701554299233954ff5e",
@@ -3127,43 +2891,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5ab9149d5542991b5579f0e6",
-    "question": "Which airport is closer to Cleaveland, Ohio, Luis Muñoz Marín International Airport or Rickenbacker International Airport?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the distance between Cleaveland, Ohio and Luis Muñoz Marín International Airport?\")\nanswer_2: str = qa_model(\"What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?\")\nanswer_3: str = qa_model(\"Which is a shorter distance, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model_dsl": "answer_1: str = qa_model(\"Find the location of Cleveland, Ohio.\")\nlatitude_cleveland: float = eval(qa_model(\"What is the latitude of {answer_1}?\", answer_1=answer_1))\nlongitude_cleveland: float = eval(qa_model(\"What is the longitude of {answer_1}?\", answer_1=answer_1))\n\nairport_lmm: str = qa_model(\"Find the location of Luis Muñoz Marín International Airport.\")\nlatitude_lmm: float = eval(qa_model(\"What is the latitude of {airport_lmm}?\", airport_lmm=airport_lmm))\nlongitude_lmm: float = eval(qa_model(\"What is the longitude of {airport_lmm}?\", airport_lmm=airport_lmm))\n\nairport_rickenbacker: str = qa_model(\"Find the location of Rickenbacker International Airport.\")\nlatitude_rickenbacker: float = eval(qa_model(\"What is the latitude of {airport_rickenbacker}?\", airport_rickenbacker=airport_rickenbacker))\nlongitude_rickenbacker: float = eval(qa_model(\"What is the longitude of {airport_rickenbacker}?\", airport_rickenbacker=airport_rickenbacker))\n\ndistance_to_lmm: float = calculate_distance([latitude_cleveland, longitude_cleveland], [latitude_lmm, longitude_lmm])\ndistance_to_rickenbacker: float = calculate_distance([latitude_cleveland, longitude_cleveland], [latitude_rickenbacker, longitude_rickenbacker])\n\nclosest_airport: str = \"\"\nif distance_to_lmm < distance_to_rickenbacker:\n    closest_airport = \"Luis Muñoz Marín International Airport\"\nelse:\n    closest_airport = \"Rickenbacker International Airport\"\n\nanswer_2: str = qa_model(\"Which airport is closer to Cleaveland, Ohio: {closest_airport} or Rickenbacker International Airport?\", closest_airport=closest_airport)",
-    "gold_hops": [
-      "What is the distance between Cleaveland, Ohio and Luis Muñoz Marín International Airport?",
-      "What is the distance between Cleaveland, Ohio and Rickenbacker International Airport?",
-      "Which is a shorter distance, {answer_1} or {answer_2}?"
-    ],
-    "model_hops": [
-      "Find the location of Cleveland, Ohio.",
-      "What is the latitude of {answer_1}?",
-      "What is the longitude of {answer_1}?",
-      "Find the location of Luis Muñoz Marín International Airport.",
-      "What is the latitude of {airport_lmm}?",
-      "What is the longitude of {airport_lmm}?",
-      "Find the location of Rickenbacker International Airport.",
-      "What is the latitude of {airport_rickenbacker}?",
-      "What is the longitude of {airport_rickenbacker}?",
-      "Which airport is closer to Cleaveland, Ohio: {closest_airport} or Rickenbacker International Airport?"
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 10,
-    "hop_ratio": 3.3333333333333335,
-    "hop_diff": 7,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 3\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 3
-    },
-    "matches": 3,
-    "precision": 0.3,
-    "recall": 1.0,
-    "f1": 0.4615384615384615,
-    "equivalent_final": 0
   },
   {
     "id": "5ab99943554299131ca42391",
@@ -3778,34 +3505,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "5ac141dd5542991316484a9b",
-    "question": "The End of the Innocence was a single by which former member of the Eagles?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who released the single 'The End of the Innocence'?\")\nanswer_2: str = qa_model(\"Which band was {answer_1} a member of?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Which band is the song 'The End of the Innocence' associated with?\")\nanswer_2: str = qa_model(\"Who sang the lead vocals on 'The End of the Innocence' within the '{answer_1}' band?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who released the single 'The End of the Innocence'?",
-      "Which band was {answer_1} a member of?"
-    ],
-    "model_hops": [
-      "Which band is the song 'The End of the Innocence' associated with?",
-      "Who sang the lead vocals on 'The End of the Innocence' within the '{answer_1}' band?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
-  },
-  {
     "id": "5ac15df95542994d76dccded",
     "question": "Which actress played the part of fictitious character Kimberly Ann Hart, in the franchise built around a live action superhero television series taking much of its footage from the Japanese tokusatsu 'Super Sentai'?",
     "gold_dsl": "answer_1: str = qa_model(\"What is the name of the franchise built around a live action superhero television series that takes much of its footage from the Japanese tokusatsu 'Super Sentai'?\")\nanswer_2: str = qa_model(\"Which actress played the part of Kimberly Ann Hart in the {answer_1} franchise?\", answer_1=answer_1)",
@@ -4005,37 +3704,6 @@
     "precision": 0.5,
     "recall": 1.0,
     "f1": 0.6666666666666666,
-    "equivalent_final": 0
-  },
-  {
-    "id": "5ac25c9055429951e9e68580",
-    "question": "Who has more scope of profession, Richard Ford or Robert E. Howard?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the profession of Richard Ford?\")\nanswer_2: str = qa_model(\"What is the profession of Robert E. Howard?\")\nanswer_3: str = qa_model(\"Between a {answer_1} and a {answer_2}, which has a wider scope of profession?\", answer_1=answer_1, answer_2=answer_2)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Richard Ford?\")\nanswer_2: str = qa_model(\"Who is Robert E. Howard?\")\nanswer_3: str = qa_model(\"In what professions are both {answer_1} and {answer_2} known for?\")\nanswer_4: str = qa_model(\"Compare the scopes of their professional careers in terms of popularity and impact.\")",
-    "gold_hops": [
-      "What is the profession of Richard Ford?",
-      "What is the profession of Robert E. Howard?",
-      "Between a {answer_1} and a {answer_2}, which has a wider scope of profession?"
-    ],
-    "model_hops": [
-      "Who is Richard Ford?",
-      "Who is Robert E. Howard?",
-      "In what professions are both {answer_1} and {answer_2} known for?",
-      "Compare the scopes of their professional careers in terms of popularity and impact."
-    ],
-    "gold_hop_count": 3,
-    "model_hop_count": 4,
-    "hop_ratio": 1.3333333333333333,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.25,
-    "recall": 0.3333333333333333,
-    "f1": 0.28571428571428575,
     "equivalent_final": 0
   },
   {
@@ -4450,35 +4118,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "5ac52b495542994611c8b3de",
-    "question": "what is the connection between Peter O'Meara and Norman Dike?",
-    "gold_dsl": "answer_1: str = qa_model(\"In which TV series is Norman Dike a character?\")\nanswer_2: str = qa_model(\"Who played the role of Norman Dike in {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is Peter O'Meara?\")\nanswer_2: str = qa_model(\"Who is Norman Dike?\",)\nanswer_3: str = qa_model(\"Are {answer_1} and {answer_2} related by blood or marriage?\", answer_1=answer_1, answer_2=answer_2)",
-    "gold_hops": [
-      "In which TV series is Norman Dike a character?",
-      "Who played the role of Norman Dike in {answer_1}?"
-    ],
-    "model_hops": [
-      "Who is Peter O'Meara?",
-      "Who is Norman Dike?",
-      "Are {answer_1} and {answer_2} related by blood or marriage?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 0,\n  \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
-    "equivalent_final": 0
   },
   {
     "id": "5adc1309554299438c868d3b",

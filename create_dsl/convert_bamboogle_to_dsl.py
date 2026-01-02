@@ -201,14 +201,21 @@ def process_bamboogle_questions(
     output_file: Path | str,
     limit: int | None = None,
     debug: bool = False,
+    resume: bool = True,
 ) -> None:
     """Run DSL generation for the specified Bamboogle questions file."""
 
     records = prepare_bamboogle_records(input_file, limit)
     print(f"Loaded {len(records)} total questions.")
 
-    existing_results, processed_ids = load_existing_results(output_file)
-    results = existing_results.copy()
+    if resume:
+        existing_results, processed_ids = load_existing_results(output_file)
+        results = existing_results.copy()
+    else:
+        existing_results, processed_ids = [], set()
+        results = []
+        if Path(output_file).exists():
+            print(f"Ignoring existing output file {output_file} because resume=False.")
 
     remaining = [record for record in records if record["id"] not in processed_ids]
     print(f"Converting {len(remaining)} remaining questions to DSL format...")
@@ -297,15 +304,28 @@ def main() -> None:
         action="store_true",
         help="Print each question and generated DSL.",
     )
+    parser.add_argument(
+        "--resume",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Resume from existing output (default: True). Use --no-resume to regenerate all.",
+    )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Alias for --no-resume (kept for backward compatibility).",
+    )
 
     args = parser.parse_args()
 
     try:
+        resume = args.resume and not args.overwrite
         process_bamboogle_questions(
             input_file=args.input,
             output_file=args.output,
             limit=args.limit,
             debug=args.debug,
+            resume=resume,
         )
     except KeyboardInterrupt:
         print("\n⏹️  Process interrupted by user")

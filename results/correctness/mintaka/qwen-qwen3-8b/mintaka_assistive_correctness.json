@@ -35,17 +35,9 @@
     "correct": 0,
     "reasoning": "The gold answer specifies '5-Apr-02' (April 5, 2002), while the prediction states '2023-04-02' (April 2, 2023). Both the day and the year are different, and calendar dates must match exactly."
   },
-  "0baba6f0": {
-    "correct": 0,
-    "reasoning": "The gold answer is 56 and the prediction is 63. For naturally drifting values like age, the difference must be within a 1-5.5 percentage-point window. The percentage difference is |56 - 63| / max(56, 63) = 7 / 63 ≈ 11.11%, which is outside the allowed tolerance."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": -1,
-    "reasoning": "The prediction 'No' is a refusal and does not provide an answer to the question, making it not meaningful."
   },
   "0d5042b0": {
     "correct": 0,
@@ -1170,5 +1162,33 @@
   "f7dcfbde": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
+  },
+  "0d0d5bac": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'4\"' converts to approximately 1.6256 meters (5 feet * 0.3048 m/ft + 4 inches * 0.0254 m/inch = 1.524 m + 0.1016 m = 1.6256 m). The prediction is 1.85 meters. According to Rule 2 (Numeric expressions), the absolute difference |a - b| must be less than or equal to max(0.5, 1% of the reference). Here, the absolute difference is |1.85 - 1.6256| = 0.2244. 1% of the reference (1.6256) is 0.016256. The tolerance is max(0.5, 0.016256) = 0.5. Since 0.2244 <= 0.5, the prediction falls within the allowed tolerance."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'yes' is identical to the gold answer 'Yes', ignoring case."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "6fcc9216": {
+    "correct": 1,
+    "reasoning": "The prediction 'yes' is identical to the gold answer 'Yes', ignoring case. Both affirm the question."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'false' is equivalent to the gold answer 'No' for a yes/no question."
+  },
+  "f54d1a2f": {
+    "correct": 1,
+    "reasoning": "The prediction includes the gold answer 'Petronas Towers' and adds 'Menara KL'. Since the question asks 'What are the tallest buildings' (plural) and doesn't specify 'all' or 'top k', providing additional correct information alongside the gold answer is acceptable under the subset allowance and extra detail rules, as there is no contradiction."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'. Both convey the same negative response to the question."
   }
 }

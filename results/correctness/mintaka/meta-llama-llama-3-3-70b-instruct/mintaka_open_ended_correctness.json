@@ -67,17 +67,9 @@
     "correct": 0,
     "reasoning": "The gold answer states the birthplace is 'Prague'. The prediction states the birthplace is 'New York City' and incorrectly identifies the author of the second book to win the prize as Don DeLillo instead of Ivan Klíma. This is a direct contradiction of the key fact."
   },
-  "0baba6f0": {
-    "correct": 0,
-    "reasoning": "The prediction identifies the wrong manager (Rob Thomson manages the Toronto Blue Jays, not the Philadelphia Phillies) and therefore provides an incorrect age for the manager of the Philadelphia Phillies. The gold answer of 56 refers to Rob Thomson, but the question is about the Philadelphia Phillies manager. The current manager of the Philadelphia Phillies is Rob Thomson (born August 16, 1963), who would be 60 or 61 depending on the exact date. The gold answer of 56 is incorrect for Rob Thomson as of 2022-10-04 (he would be 59). The gold answer is likely referring to a different manager or an outdated age. However, the prediction explicitly names 'Rob Thomson' and gives his age as 59, which is correct for Rob Thomson as of 2022-10-04. The core issue is that Rob Thomson is *not* the manager of the Philadelphia Phillies. The current manager of the Philadelphia Phillies is Kevin Long (born 1966), who would be 56 or 57. The gold answer of 56 matches Kevin Long's age if the question was asked in 2022. The prediction is incorrect because it identifies the wrong person as the manager of the Philadelphia Phillies."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 1,
-    "reasoning": "The prediction is identical to the gold answer."
   },
   "0d0d5bac": {
     "correct": 1,
@@ -1162,5 +1154,37 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The gold answer '8-Mar-11' and the prediction '2011-03-08' represent the exact same calendar date (March 8, 2011), just in different formats. Dates must match exactly, and they do."
+  },
+  "0e274298": {
+    "correct": 1,
+    "reasoning": "The gold answer is 44 and the prediction is 45. For naturally drifting values like age, the rule states to compute the percentage difference as |a - b| / max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent. The percentage difference is |45 - 44| / max(45, 44) = 1 / 45 ≈ 0.0222 or 2.22%. Since 2.22% falls within the 1-5.5% window, the prediction is considered equivalent."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "540c6b11": {
+    "correct": 0,
+    "reasoning": "The gold answer states 'Petronas Tower' is the tallest building, while the prediction states 'Merdeka PNB118'. These are two different buildings, and thus the prediction contradicts the specific fact provided in the gold answer regarding the identity of the tallest building. Although Merdeka PNB118 is currently the tallest building in Malaysia, the evaluation is based on consistency with the provided gold answer."
+  },
+  "6fcc9216": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' directly matches the gold answer 'Yes'. Rule 6 (Yes/No) applies."
+  },
+  "ab026d77": {
+    "correct": 0,
+    "reasoning": "The prediction states 'South Africa' as the country, while the gold answer specifies 'Orange Free State (England)'. While Bloemfontein is in South Africa, and the Orange Free State was a historical entity within it, the gold explicitly associates it with 'England'. The prediction's 'South Africa' contradicts the 'England' part of the gold answer, even if the gold's 'England' might be historically imprecise for the exact time of birth (Tolkien was born in the independent Orange Free State, which later became part of the British Empire and then South Africa). According to Rule 7, if any part of the prediction contradicts the gold fact on the same detail (in this case, the country association), it is incorrect."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' exactly matches the gold answer 'No'."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'. Both convey the same negative response to the question."
   }
 }

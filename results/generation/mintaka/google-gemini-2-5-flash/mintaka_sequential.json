@@ -1402,37 +1402,6 @@
     "intermediate_questions": []
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "59",
-    "explanation": "The current manager's name was identified, and then their age was retrieved.",
-    "intermediate_answers": {
-      "answer_1": "Rob Thomson",
-      "answer_2": "59"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the current manager of the Philadelphia Phillies?",
-        "answer": "Rob Thomson",
-        "raw_completion": "Rob Thomson"
-      },
-      {
-        "variable": "answer_2",
-        "question": "How old is Rob Thomson?",
-        "answer": "59",
-        "raw_completion": "59"
-      }
-    ],
-    "aggregation_raw": "answer:\n59\n\nexplanation:\nThe current manager's name was identified, and then their age was retrieved.",
-    "raw_response": "answer:\n59\n\nexplanation:\nThe current manager's name was identified, and then their age was retrieved.",
-    "model": "google/gemini-2.5-flash",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -2098,11 +2067,11 @@
     "id": "209cec8e",
     "question": "How many square miles is the capital of Alaska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Alaska?\")\nanswer_2: str = qa_model(\"How many square miles is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "3,255 mi\u00b2",
+    "final_answer": "3,255 mi²",
     "explanation": "The capital of Alaska is identified, and its area is then provided.",
     "intermediate_answers": {
       "answer_1": "Juneau",
-      "answer_2": "3,255 mi\u00b2"
+      "answer_2": "3,255 mi²"
     },
     "qa_chain": [
       {
@@ -2114,12 +2083,12 @@
       {
         "variable": "answer_2",
         "question": "How many square miles is Juneau?",
-        "answer": "3,255 mi\u00b2",
-        "raw_completion": "3,255 mi\u00b2"
+        "answer": "3,255 mi²",
+        "raw_completion": "3,255 mi²"
       }
     ],
-    "aggregation_raw": "answer:\n3,255 mi\u00b2\n\nexplanation:\nThe capital of Alaska is identified, and its area is then provided.",
-    "raw_response": "answer:\n3,255 mi\u00b2\n\nexplanation:\nThe capital of Alaska is identified, and its area is then provided.",
+    "aggregation_raw": "answer:\n3,255 mi²\n\nexplanation:\nThe capital of Alaska is identified, and its area is then provided.",
+    "raw_response": "answer:\n3,255 mi²\n\nexplanation:\nThe capital of Alaska is identified, and its area is then provided.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -3019,37 +2988,6 @@
     ],
     "aggregation_raw": "answer:\nRepublican Party\n\nexplanation:\nThe chain identifies the president during Desert Storm and then his political party.",
     "raw_response": "answer:\nRepublican Party\n\nexplanation:\nThe chain identifies the president during Desert Storm and then his political party.",
-    "model": "google/gemini-2.5-flash",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "The Arbiter",
-    "explanation": "The reasoning chain identifies The Arbiter as the second playable character in both the second and third Halo games.",
-    "intermediate_answers": {
-      "answer_1": "The Arbiter",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the second playable character in the second Halo game?",
-        "answer": "The Arbiter",
-        "raw_completion": "The Arbiter"
-      },
-      {
-        "variable": "answer_2",
-        "question": "Is The Arbiter also the second playable character in the third Halo game?",
-        "answer": "Yes",
-        "raw_completion": "Yes"
-      }
-    ],
-    "aggregation_raw": "answer:\nThe Arbiter\n\nexplanation:\nThe reasoning chain identifies The Arbiter as the second playable character in both the second and third Halo games.",
-    "raw_response": "answer:\nThe Arbiter\n\nexplanation:\nThe reasoning chain identifies The Arbiter as the second playable character in both the second and third Halo games.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -4003,28 +3941,28 @@
     "id": "9416adc9",
     "question": "Who was the spouse of the eldest child of King Louis XVI?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Louis Antoine, Duke of Angoul\u00eame",
+    "final_answer": "Louis Antoine, Duke of Angoulême",
     "explanation": "The spouse of the eldest child of King Louis XVI is found by identifying the eldest child and then their spouse from the provided chain.",
     "intermediate_answers": {
-      "answer_1": "Marie Th\u00e9r\u00e8se Charlotte",
-      "answer_2": "Louis Antoine, Duke of Angoul\u00eame"
+      "answer_1": "Marie Thérèse Charlotte",
+      "answer_2": "Louis Antoine, Duke of Angoulême"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the eldest child of King Louis XVI?",
-        "answer": "Marie Th\u00e9r\u00e8se Charlotte",
-        "raw_completion": "Marie Th\u00e9r\u00e8se Charlotte"
+        "answer": "Marie Thérèse Charlotte",
+        "raw_completion": "Marie Thérèse Charlotte"
       },
       {
         "variable": "answer_2",
-        "question": "Who was the spouse of Marie Th\u00e9r\u00e8se Charlotte?",
-        "answer": "Louis Antoine, Duke of Angoul\u00eame",
-        "raw_completion": "Louis Antoine, Duke of Angoul\u00eame"
+        "question": "Who was the spouse of Marie Thérèse Charlotte?",
+        "answer": "Louis Antoine, Duke of Angoulême",
+        "raw_completion": "Louis Antoine, Duke of Angoulême"
       }
     ],
-    "aggregation_raw": "answer:\nLouis Antoine, Duke of Angoul\u00eame\n\nexplanation:\nThe spouse of the eldest child of King Louis XVI is found by identifying the eldest child and then their spouse from the provided chain.",
-    "raw_response": "answer:\nLouis Antoine, Duke of Angoul\u00eame\n\nexplanation:\nThe spouse of the eldest child of King Louis XVI is found by identifying the eldest child and then their spouse from the provided chain.",
+    "aggregation_raw": "answer:\nLouis Antoine, Duke of Angoulême\n\nexplanation:\nThe spouse of the eldest child of King Louis XVI is found by identifying the eldest child and then their spouse from the provided chain.",
+    "raw_response": "answer:\nLouis Antoine, Duke of Angoulême\n\nexplanation:\nThe spouse of the eldest child of King Louis XVI is found by identifying the eldest child and then their spouse from the provided chain.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -4655,27 +4593,27 @@
     "question": "How old is the current manager of Barcelona FC?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of Barcelona FC?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "42",
-    "explanation": "The current manager of Barcelona FC is Xavi Hern\u00e1ndez, who is 42 years old.",
+    "explanation": "The current manager of Barcelona FC is Xavi Hernández, who is 42 years old.",
     "intermediate_answers": {
-      "answer_1": "Xavi Hern\u00e1ndez",
+      "answer_1": "Xavi Hernández",
       "answer_2": "42"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who is the current manager of Barcelona FC?",
-        "answer": "Xavi Hern\u00e1ndez",
-        "raw_completion": "Xavi Hern\u00e1ndez"
+        "answer": "Xavi Hernández",
+        "raw_completion": "Xavi Hernández"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Xavi Hern\u00e1ndez?",
+        "question": "How old is Xavi Hernández?",
         "answer": "42",
         "raw_completion": "42"
       }
     ],
-    "aggregation_raw": "answer:\n42\nexplanation:\nThe current manager of Barcelona FC is Xavi Hern\u00e1ndez, who is 42 years old.",
-    "raw_response": "answer:\n42\nexplanation:\nThe current manager of Barcelona FC is Xavi Hern\u00e1ndez, who is 42 years old.",
+    "aggregation_raw": "answer:\n42\nexplanation:\nThe current manager of Barcelona FC is Xavi Hernández, who is 42 years old.",
+    "raw_response": "answer:\n42\nexplanation:\nThe current manager of Barcelona FC is Xavi Hernández, who is 42 years old.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -4688,19 +4626,19 @@
     "final_answer": "79",
     "explanation": "The winner of the 2020 Nobel Prize in Literature is identified, and their age is then provided.",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "79"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who won the 2020 Nobel Prize in Literature?",
-        "answer": "Louise Gl\u00fcck",
-        "raw_completion": "Louise Gl\u00fcck"
+        "answer": "Louise Glück",
+        "raw_completion": "Louise Glück"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Louise Gl\u00fcck?",
+        "question": "How old is Louise Glück?",
         "answer": "79",
         "raw_completion": "79"
       }
@@ -7320,19 +7258,19 @@
     "final_answer": "1999",
     "explanation": "The first prequel movie was identified, and then the release year of its novelization was found.",
     "intermediate_answers": {
-      "answer_1": "Star Wars: Episode I \u2013 The Phantom Menace",
+      "answer_1": "Star Wars: Episode I – The Phantom Menace",
       "answer_2": "1999"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "What is the first Star Wars prequel movie?",
-        "answer": "Star Wars: Episode I \u2013 The Phantom Menace",
-        "raw_completion": "Star Wars: Episode I \u2013 The Phantom Menace"
+        "answer": "Star Wars: Episode I – The Phantom Menace",
+        "raw_completion": "Star Wars: Episode I – The Phantom Menace"
       },
       {
         "variable": "answer_2",
-        "question": "In what year was the novelization for the movie 'Star Wars: Episode I \u2013 The Phantom Menace' released?",
+        "question": "In what year was the novelization for the movie 'Star Wars: Episode I – The Phantom Menace' released?",
         "answer": "1999",
         "raw_completion": "1999"
       }
@@ -8254,11 +8192,11 @@
     "id": "513f3181",
     "question": "What is the oldest monument in the capital of France?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of France?\")\nanswer_2: str = qa_model(\"What is the oldest monument in {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Ar\u00e8nes de Lut\u00e8ce",
-    "explanation": "The capital of France is Paris, and the oldest monument in Paris is Ar\u00e8nes de Lut\u00e8ce.",
+    "final_answer": "Arènes de Lutèce",
+    "explanation": "The capital of France is Paris, and the oldest monument in Paris is Arènes de Lutèce.",
     "intermediate_answers": {
       "answer_1": "Paris",
-      "answer_2": "Ar\u00e8nes de Lut\u00e8ce"
+      "answer_2": "Arènes de Lutèce"
     },
     "qa_chain": [
       {
@@ -8270,12 +8208,12 @@
       {
         "variable": "answer_2",
         "question": "What is the oldest monument in Paris?",
-        "answer": "Ar\u00e8nes de Lut\u00e8ce",
-        "raw_completion": "Ar\u00e8nes de Lut\u00e8ce"
+        "answer": "Arènes de Lutèce",
+        "raw_completion": "Arènes de Lutèce"
       }
     ],
-    "aggregation_raw": "answer:\nAr\u00e8nes de Lut\u00e8ce\n\nexplanation:\nThe capital of France is Paris, and the oldest monument in Paris is Ar\u00e8nes de Lut\u00e8ce.",
-    "raw_response": "answer:\nAr\u00e8nes de Lut\u00e8ce\n\nexplanation:\nThe capital of France is Paris, and the oldest monument in Paris is Ar\u00e8nes de Lut\u00e8ce.",
+    "aggregation_raw": "answer:\nArènes de Lutèce\n\nexplanation:\nThe capital of France is Paris, and the oldest monument in Paris is Arènes de Lutèce.",
+    "raw_response": "answer:\nArènes de Lutèce\n\nexplanation:\nThe capital of France is Paris, and the oldest monument in Paris is Arènes de Lutèce.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -8634,27 +8572,27 @@
     "question": "In what city was the author of the second book to win the Franz Kafka Prize born?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the second recipient of the Franz Kafka Prize?\")\nanswer_2: str = qa_model(\"In what city was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "Prague",
-    "explanation": "The second recipient of the Franz Kafka Prize was Ivan Kl\u00edma, who was born in Prague.",
+    "explanation": "The second recipient of the Franz Kafka Prize was Ivan Klíma, who was born in Prague.",
     "intermediate_answers": {
-      "answer_1": "Ivan Kl\u00edma",
+      "answer_1": "Ivan Klíma",
       "answer_2": "Prague"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the second recipient of the Franz Kafka Prize?",
-        "answer": "Ivan Kl\u00edma",
-        "raw_completion": "Ivan Kl\u00edma"
+        "answer": "Ivan Klíma",
+        "raw_completion": "Ivan Klíma"
       },
       {
         "variable": "answer_2",
-        "question": "In what city was Ivan Kl\u00edma born?",
+        "question": "In what city was Ivan Klíma born?",
         "answer": "Prague",
         "raw_completion": "Prague"
       }
     ],
-    "aggregation_raw": "answer:\nPrague\n\nexplanation:\nThe second recipient of the Franz Kafka Prize was Ivan Kl\u00edma, who was born in Prague.",
-    "raw_response": "answer:\nPrague\n\nexplanation:\nThe second recipient of the Franz Kafka Prize was Ivan Kl\u00edma, who was born in Prague.",
+    "aggregation_raw": "answer:\nPrague\n\nexplanation:\nThe second recipient of the Franz Kafka Prize was Ivan Klíma, who was born in Prague.",
+    "raw_response": "answer:\nPrague\n\nexplanation:\nThe second recipient of the Franz Kafka Prize was Ivan Klíma, who was born in Prague.",
     "model": "google/gemini-2.5-flash",
     "success": true,
     "timestamp": "",
@@ -8916,7 +8854,7 @@
     "explanation": "The director of the movies based on the fourth Twilight book, 'Breaking Dawn', is Bill Condon.",
     "intermediate_answers": {
       "answer_1": "Breaking Dawn",
-      "answer_2": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
+      "answer_2": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2",
       "answer_3": "Bill Condon"
     },
     "qa_chain": [
@@ -8929,12 +8867,12 @@
       {
         "variable": "answer_2",
         "question": "What is the movie based on the book 'Breaking Dawn'?",
-        "answer": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
-        "raw_completion": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2"
+        "answer": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2",
+        "raw_completion": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2"
       },
       {
         "variable": "answer_3",
-        "question": "Who directed the movie 'The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2'?",
+        "question": "Who directed the movie 'The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2'?",
         "answer": "Bill Condon",
         "raw_completion": "Bill Condon"
       }

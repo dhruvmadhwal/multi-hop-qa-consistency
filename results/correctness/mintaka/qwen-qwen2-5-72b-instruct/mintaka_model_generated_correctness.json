@@ -67,17 +67,9 @@
     "correct": 0,
     "reasoning": "The gold answer states 'Prague' as the birth city of the author of the second book to win the Franz Kafka Prize. The second winner of the Franz Kafka Prize was Ivan Klíma, who was born in Prague. The prediction incorrectly identifies Milan Kundera as the author and states his birth city as 'Brno', which contradicts both the correct author and the correct birth city."
   },
-  "0baba6f0": {
-    "correct": 0,
-    "reasoning": "The gold answer is 56 and the prediction is 57. The difference is 1. The allowed tolerance for numeric expressions is max(0.5, 1% of reference), which is max(0.5, 0.56) = 0.56. Since 1 > 0.56, the prediction is outside the acceptable tolerance."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 0,
-    "reasoning": "The question asks for 'the second playable character' (singular), and the gold answer is 'The Arbiter'. The prediction includes 'Arbiter' which is correct, but also includes 'Cortana', which is an incorrect character for the specified role. The inclusion of an incorrect detail makes the overall prediction incorrect, as it contradicts the specific fact requested."
   },
   "0d0d5bac": {
     "correct": 0,
@@ -1142,5 +1134,45 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The gold and prediction dates represent the same calendar date (March 8, 2011), just in different formats. This falls under normalization and formatting tolerance."
+  },
+  "0d5042b0": {
+    "correct": 1,
+    "reasoning": "The gold answer is 54 and the prediction is 55. For naturally drifting values like age, a tolerance of up to 5.5% difference is allowed. The absolute percentage difference is |(55 - 54) / 54| * 100% = 1.85%, which is within the 5.5% tolerance window."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'."
+  },
+  "15e40e97": {
+    "correct": 0,
+    "reasoning": "The gold answer identifies 'Marion Fay Alford' (also known as Mimi Alford) as the intern. The prediction correctly identifies 'Mimi Alford' but also includes 'Pamela Turnure'. While Pamela Turnure was rumored to have had an affair with JFK, she was not an intern, but rather Jackie Kennedy's press secretary. The question specifically asks for 'the intern', and including someone who was not an intern constitutes a contradiction to the specific detail requested."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'. Rule 6 (Yes/No) applies."
+  },
+  "6fcc9216": {
+    "correct": 0,
+    "reasoning": "The question asks for a 'Yes' or 'No' answer regarding a height comparison. The gold answer provides 'Yes'. The prediction '1.75 m' is a measurement and does not directly answer the yes/no question, thus it does not communicate the same essential fact."
+  },
+  "9d2a6039": {
+    "correct": 1,
+    "reasoning": "The gold answer is 62 and the prediction is 63. For naturally drifting values like age, the rule states to compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent. The absolute percentage difference is (|63 - 62| / 63) * 100% = 1.587%, which falls within the 1-5.5 percentage-point window."
+  },
+  "a896bab1": {
+    "correct": 0,
+    "reasoning": "The gold answer 'Miami Dolphins' is a correct NFL team Nick Saban coached for. The prediction includes 'Miami Dolphins' and 'Cleveland Browns' (where he was a defensive coordinator), both of which are correct. However, the prediction also includes 'New England Patriots', which is factually incorrect as Nick Saban did not coach for the New England Patriots in the NFL. The inclusion of an incorrect fact makes the prediction incorrect, as per Rule 7 (Contradictions)."
+  },
+  "c9ac50f7": {
+    "correct": 0,
+    "reasoning": "The gold answer provides a specific name (Buzz Aldrin, with a minor typo 'Aldin'), while the prediction states 'None', which directly contradicts the gold fact. The first Apollo mission to land on the moon and use a Lunar Module was Apollo 11, and its Lunar Module Pilot was Buzz Aldrin."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' exactly matches the gold answer 'No'."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
   }
 }

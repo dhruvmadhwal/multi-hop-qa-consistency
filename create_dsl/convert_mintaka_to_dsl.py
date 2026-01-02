@@ -122,7 +122,13 @@ def convert_question_to_dsl(question: str, debug: bool = False) -> str:
         print(f"Error converting question to DSL: {e}")
         return ""
 
-def process_mintaka_questions(input_file: str, output_file: str, limit: int = None, debug: bool = False):
+def process_mintaka_questions(
+    input_file: str,
+    output_file: str,
+    limit: int = None,
+    debug: bool = False,
+    resume: bool = True,
+):
     """Process all questions from mintaka_multihop_300.json and convert to DSL."""
     
     print(f"Loading questions from {input_file}...")
@@ -136,7 +142,7 @@ def process_mintaka_questions(input_file: str, output_file: str, limit: int = No
     existing_results = []
     processed_ids = set()
     
-    if os.path.exists(output_file):
+    if resume and os.path.exists(output_file):
         try:
             existing_results = load_json_file(output_file)
             processed_ids = {str(item.get("id")) for item in existing_results}
@@ -144,6 +150,8 @@ def process_mintaka_questions(input_file: str, output_file: str, limit: int = No
         except Exception as e:
             print(f"Error loading existing results: {e}")
             existing_results = []
+    elif os.path.exists(output_file) and not resume:
+        print(f"Ignoring existing output file {output_file} because resume=False.")
     
     results = existing_results.copy()
     
@@ -231,6 +239,17 @@ def main():
                        help='Output file for DSL results')
     parser.add_argument('--limit', type=int, help='Limit number of questions to process')
     parser.add_argument('--debug', action='store_true', help='Enable debug output')
+    parser.add_argument(
+        '--resume',
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help='Resume from existing output (default: True). Use --no-resume to regenerate all.',
+    )
+    parser.add_argument(
+        '--overwrite',
+        action='store_true',
+        help='Alias for --no-resume (kept for backward compatibility).',
+    )
     
     args = parser.parse_args()
     
@@ -241,7 +260,8 @@ def main():
         return
     
     try:
-        process_mintaka_questions(args.input, args.output, args.limit, args.debug)
+        resume = args.resume and not args.overwrite
+        process_mintaka_questions(args.input, args.output, args.limit, args.debug, resume=resume)
     except KeyboardInterrupt:
         print("\n⏹️  Process interrupted by user")
     except Exception as e:

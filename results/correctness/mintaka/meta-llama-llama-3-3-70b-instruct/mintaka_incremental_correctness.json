@@ -67,17 +67,9 @@
     "correct": 0,
     "reasoning": "The prediction 'Newark' directly contradicts the gold answer 'Prague'. These are distinct cities."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The prediction '58' is an age, which is a naturally drifting value. The gold answer is '56'. The percentage difference is |58 - 56| / max(58, 56) = 2 / 58 ≈ 3.45%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, so it is considered equivalent."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 1,
-    "reasoning": "The prediction 'Arbiter Thel 'Vadamee' provides the full name of the character, which includes 'The Arbiter' from the gold answer. This is considered extra detail that does not contradict the gold fact, making it equivalent per Rule 8."
   },
   "0d0d5bac": {
     "correct": 1,
@@ -1158,5 +1150,37 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The gold and prediction represent the exact same date (March 8, 2011), just in different formats. This is considered a match under date normalization."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'."
+  },
+  "32b9d2f8": {
+    "correct": 0,
+    "reasoning": "The gold answer is 78, and the prediction is 77. According to the numeric expressions rule, calendar dates or years must match exactly. An age, being a count of years, falls under this exception. Therefore, 77 is not an exact match for 78."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "6fcc9216": {
+    "correct": 0,
+    "reasoning": "The prediction 'No' directly contradicts the gold answer 'Yes' for a binary question."
+  },
+  "852d9a1a": {
+    "correct": 0,
+    "reasoning": "The gold answer is 5'10\" (70 inches) and the prediction is 6'0\" (72 inches). The absolute difference is 2 inches. The allowed tolerance is max(0.5, 1% of 70) = max(0.5, 0.7) = 0.7 inches. Since 2 inches > 0.7 inches, the prediction is outside the acceptable numeric tolerance."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' exactly matches the gold answer 'No'."
+  },
+  "eda78dda": {
+    "correct": 1,
+    "reasoning": "The prediction '74' is within the allowed 1-5.5 percentage-point window for naturally drifting values (age) compared to the gold '73'. The percentage difference is approximately 1.35% (1/74), which falls within the tolerance."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'. Both convey the same negative response to the question."
   }
 }

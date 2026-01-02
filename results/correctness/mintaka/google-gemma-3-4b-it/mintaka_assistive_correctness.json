@@ -63,17 +63,9 @@
     "correct": 0,
     "reasoning": "The gold answer states 'Prague' while the prediction states 'Paris'. These are distinct cities and directly contradict each other."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The prediction '58' is an age, which is a naturally drifting value. The percentage difference between the gold '56' and the prediction '58' is |56 - 58| / max(56, 58) = 2 / 58 ≈ 3.45%. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, so it is considered equivalent."
-  },
   "0be6fbb1": {
     "correct": 0,
     "reasoning": "The prediction 'Chuck Noll' is a different person than the gold answer 'Don Shula'. This is a direct contradiction of the factual answer."
-  },
-  "0cdc9dbd": {
-    "correct": -1,
-    "reasoning": "The prediction 'true' does not answer the question about the character's name. It is a boolean value and thus not meaningful in this context."
   },
   "0d0d5bac": {
     "correct": 0,
@@ -1146,5 +1138,41 @@
   "fe87e76a": {
     "correct": 0,
     "reasoning": "The gold answer specifies '8-Mar-11' while the prediction states '2011-11-15'. Calendar dates must match exactly, and these dates are different (March vs. November, 8th vs. 15th)."
+  },
+  "07cc7c15": {
+    "correct": 1,
+    "reasoning": "The prediction includes the gold answer 'Johnny Depp' and adds another correct actor, 'Benicio Del Toro'. Since the question does not ask for an exhaustive list or 'all' actors, providing additional correct information that includes the gold fact is acceptable per Rule 9 (Subset allowance)."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'true' is equivalent to the gold answer 'Yes' as per Rule 6 for Yes/No questions."
+  },
+  "3723563b": {
+    "correct": 0,
+    "reasoning": "The gold answer 'No' indicates that Kill Bill: Vol. 1 did not come out after 2004 (it was released in 2003). The prediction 'true' implies that it did come out after 2004, which contradicts the gold answer."
+  },
+  "6fcc9216": {
+    "correct": 1,
+    "reasoning": "The prediction 'Yes' directly matches the gold answer 'Yes'. Rule 6 (Yes/No) applies."
+  },
+  "a83f07fa": {
+    "correct": -1,
+    "reasoning": "The question asks for the age of the singer, which is a numerical value. The gold answer provides an age (35). The prediction provides a birth date (1986-03-28). A birth date is not an age, and thus the prediction does not directly answer the question as per Rule 10."
+  },
+  "ac27f0ef": {
+    "correct": 0,
+    "reasoning": "The gold answer '5'6\"' converts to approximately 1.6764 meters. The prediction '1.8 meters' is significantly different from this value (difference of ~0.1236 meters or ~7.37%), exceeding the allowed numeric tolerance."
+  },
+  "d8eaa37c": {
+    "correct": 0,
+    "reasoning": "The gold answer 'No' indicates that The Matrix did not come out before 1998. The prediction 'true' implies the opposite, that The Matrix did come out before 1998, which is a direct contradiction."
+  },
+  "dc1a55dc": {
+    "correct": 0,
+    "reasoning": "The gold answer 'six foot one inch' converts to approximately 185.42 cm. The prediction is '183 cm'. The absolute difference is 2.42 cm. The numeric tolerance rule allows for a difference of max(0.5, 1% of the reference). 1% of 185.42 cm is 1.8542 cm. Since 2.42 cm is greater than 1.8542 cm, the prediction falls outside the allowed tolerance."
+  },
+  "fef562a9": {
+    "correct": 0,
+    "reasoning": "The gold answer 'No' indicates that Pulp Fiction did not come out before 1992. The prediction 'true' implies that Pulp Fiction *did* come out before 1992, which is a direct contradiction of the gold fact."
   }
 }

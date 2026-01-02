@@ -775,37 +775,6 @@
     "intermediate_questions": []
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "59",
-    "explanation": "The provided reasoning chain first identifies the current manager of the Philadelphia Phillies as Rob Thomson and then states his age.",
-    "intermediate_answers": {
-      "answer_1": "Rob Thomson",
-      "answer_2": "59"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the current manager of the Philadelphia Phillies?",
-        "answer": "Rob Thomson",
-        "raw_completion": "Rob Thomson"
-      },
-      {
-        "variable": "answer_2",
-        "question": "How old is Rob Thomson?",
-        "answer": "59",
-        "raw_completion": "59"
-      }
-    ],
-    "aggregation_raw": "answer:\n59\n\nexplanation:\nThe provided reasoning chain first identifies the current manager of the Philadelphia Phillies as Rob Thomson and then states his age.",
-    "raw_response": "answer:\n59\n\nexplanation:\nThe provided reasoning chain first identifies the current manager of the Philadelphia Phillies as Rob Thomson and then states his age.",
-    "model": "google/gemini-2.5-pro",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -1119,11 +1088,11 @@
     "id": "851dc8e8",
     "question": "What is the oldest house in the largest city in Illinois?",
     "dsl_string": "answer_1: str = qa_model(\"What is the largest city in Illinois?\")\nanswer_2: str = qa_model(\"What is the oldest house in {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Noble\u2013Seymour\u2013Crippen House",
+    "final_answer": "Noble–Seymour–Crippen House",
     "explanation": "The reasoning chain first identifies the largest city in Illinois as Chicago and then finds the oldest house in that city.",
     "intermediate_answers": {
       "answer_1": "Chicago",
-      "answer_2": "Noble\u2013Seymour\u2013Crippen House"
+      "answer_2": "Noble–Seymour–Crippen House"
     },
     "qa_chain": [
       {
@@ -1135,12 +1104,12 @@
       {
         "variable": "answer_2",
         "question": "What is the oldest house in Chicago?",
-        "answer": "Noble\u2013Seymour\u2013Crippen House",
-        "raw_completion": "Noble\u2013Seymour\u2013Crippen House"
+        "answer": "Noble–Seymour–Crippen House",
+        "raw_completion": "Noble–Seymour–Crippen House"
       }
     ],
-    "aggregation_raw": "answer:\nNoble\u2013Seymour\u2013Crippen House\n\nexplanation:\nThe reasoning chain first identifies the largest city in Illinois as Chicago and then finds the oldest house in that city.",
-    "raw_response": "answer:\nNoble\u2013Seymour\u2013Crippen House\n\nexplanation:\nThe reasoning chain first identifies the largest city in Illinois as Chicago and then finds the oldest house in that city.",
+    "aggregation_raw": "answer:\nNoble–Seymour–Crippen House\n\nexplanation:\nThe reasoning chain first identifies the largest city in Illinois as Chicago and then finds the oldest house in that city.",
+    "raw_response": "answer:\nNoble–Seymour–Crippen House\n\nexplanation:\nThe reasoning chain first identifies the largest city in Illinois as Chicago and then finds the oldest house in that city.",
     "model": "google/gemini-2.5-pro",
     "success": true,
     "timestamp": "",
@@ -2204,11 +2173,11 @@
     "id": "304b59eb",
     "question": "Who was the top scorer of the Copa America tournament this year?",
     "dsl_string": "answer_1: str = qa_model(\"What year was the most recent Copa America tournament?\")\nanswer_2: str = qa_model(\"Who was the top scorer of the {answer_1} Copa America?\", answer_1=answer_1)",
-    "final_answer": "Lionel Messi; Luis D\u00edaz",
+    "final_answer": "Lionel Messi; Luis Díaz",
     "explanation": "The reasoning chain identifies the most recent Copa America",
     "intermediate_answers": {
       "answer_1": "2021",
-      "answer_2": "Lionel Messi; Luis D\u00edaz"
+      "answer_2": "Lionel Messi; Luis Díaz"
     },
     "qa_chain": [
       {
@@ -2220,12 +2189,12 @@
       {
         "variable": "answer_2",
         "question": "Who was the top scorer of the 2021 Copa America?",
-        "answer": "Lionel Messi; Luis D\u00edaz",
-        "raw_completion": "Lionel Messi; Luis D\u00edaz"
+        "answer": "Lionel Messi; Luis Díaz",
+        "raw_completion": "Lionel Messi; Luis Díaz"
       }
     ],
-    "aggregation_raw": "answer:\nLionel Messi; Luis D\u00edaz\n\nexplanation:\nThe reasoning chain identifies the most recent Copa America",
-    "raw_response": "answer:\nLionel Messi; Luis D\u00edaz\n\nexplanation:\nThe reasoning chain identifies the most recent Copa America",
+    "aggregation_raw": "answer:\nLionel Messi; Luis Díaz\n\nexplanation:\nThe reasoning chain identifies the most recent Copa America",
+    "raw_response": "answer:\nLionel Messi; Luis Díaz\n\nexplanation:\nThe reasoning chain identifies the most recent Copa America",
     "model": "google/gemini-2.5-pro",
     "success": true,
     "timestamp": "",
@@ -3919,19 +3888,19 @@
     "final_answer": "Prague",
     "explanation": "The reasoning chain identifies the second recipient of the",
     "intermediate_answers": {
-      "answer_1": "Ivan Kl\u00edma",
+      "answer_1": "Ivan Klíma",
       "answer_2": "Prague"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the second recipient of the Franz Kafka Prize?",
-        "answer": "Ivan Kl\u00edma",
-        "raw_completion": "Ivan Kl\u00edma"
+        "answer": "Ivan Klíma",
+        "raw_completion": "Ivan Klíma"
       },
       {
         "variable": "answer_2",
-        "question": "In what city was Ivan Kl\u00edma born?",
+        "question": "In what city was Ivan Klíma born?",
         "answer": "Prague",
         "raw_completion": "Prague"
       }
@@ -5672,11 +5641,11 @@
     "id": "209cec8e",
     "question": "How many square miles is the capital of Alaska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Alaska?\")\nanswer_2: str = qa_model(\"How many square miles is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "3,255 mi\u00b2 explanation: The reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
+    "final_answer": "3,255 mi² explanation: The reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Juneau",
-      "answer_2": "3,255 mi\u00b2"
+      "answer_2": "3,255 mi²"
     },
     "qa_chain": [
       {
@@ -5689,13 +5658,13 @@
       {
         "variable": "answer_2",
         "question": "How many square miles is Juneau?",
-        "answer": "3,255 mi\u00b2",
-        "raw_completion": "3,255 mi\u00b2",
+        "answer": "3,255 mi²",
+        "raw_completion": "3,255 mi²",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\n3,255 mi\u00b2\n\nexplanation:\nThe reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
-    "raw_response": "answer:\n3,255 mi\u00b2\n\nexplanation:\nThe reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
+    "aggregation_raw": "answer:\n3,255 mi²\n\nexplanation:\nThe reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
+    "raw_response": "answer:\n3,255 mi²\n\nexplanation:\nThe reasoning chain first identifies the capital of Alaska as Juneau and then provides its area in square miles.",
     "model": "google/gemini-2.5-pro",
     "success": true,
     "timestamp": "2026-01-01 04:44:02",
@@ -6242,42 +6211,6 @@
     "intermediate_questions": [
       "Who was the first United States president born in the 20th century?",
       "In which branch of the United States military did {answer_1} serve as a Lieutenant?"
-    ]
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "The Arbiter",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Arbiter",
-      "answer_2": "Yes"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the second playable character in the second Halo game?",
-        "answer": "The Arbiter",
-        "raw_completion": "The Arbiter",
-        "multi_answer": false
-      },
-      {
-        "variable": "answer_2",
-        "question": "Is The Arbiter also the second playable character in the third Halo game?",
-        "answer": "Yes",
-        "raw_completion": "Yes",
-        "multi_answer": false
-      }
-    ],
-    "aggregation_raw": "answer:\nThe Arbiter",
-    "raw_response": "answer:\nThe Arbiter",
-    "model": "google/gemini-2.5-pro",
-    "success": true,
-    "timestamp": "2026-01-01 05:02:46",
-    "intermediate_questions": [
-      "Who is the second playable character in the second Halo game?",
-      "Is {answer_1} also the second playable character in the third Halo game?"
     ]
   },
   {
@@ -6950,30 +6883,30 @@
     "id": "9416adc9",
     "question": "Who was the spouse of the eldest child of King Louis XVI?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Louis Antoine, Duke of Angoul\u00eame explanation: The reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
+    "final_answer": "Louis Antoine, Duke of Angoulême explanation: The reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Marie-Th\u00e9r\u00e8se Charlotte of France",
-      "answer_2": "Louis Antoine, Duke of Angoul\u00eame"
+      "answer_1": "Marie-Thérèse Charlotte of France",
+      "answer_2": "Louis Antoine, Duke of Angoulême"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the eldest child of King Louis XVI?",
-        "answer": "Marie-Th\u00e9r\u00e8se Charlotte of France",
-        "raw_completion": "Marie-Th\u00e9r\u00e8se Charlotte of France",
+        "answer": "Marie-Thérèse Charlotte of France",
+        "raw_completion": "Marie-Thérèse Charlotte of France",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "Who was the spouse of Marie-Th\u00e9r\u00e8se Charlotte of France?",
-        "answer": "Louis Antoine, Duke of Angoul\u00eame",
-        "raw_completion": "Louis Antoine, Duke of Angoul\u00eame",
+        "question": "Who was the spouse of Marie-Thérèse Charlotte of France?",
+        "answer": "Louis Antoine, Duke of Angoulême",
+        "raw_completion": "Louis Antoine, Duke of Angoulême",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\nLouis Antoine, Duke of Angoul\u00eame\n\nexplanation:\nThe reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
-    "raw_response": "answer:\nLouis Antoine, Duke of Angoul\u00eame\n\nexplanation:\nThe reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
+    "aggregation_raw": "answer:\nLouis Antoine, Duke of Angoulême\n\nexplanation:\nThe reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
+    "raw_response": "answer:\nLouis Antoine, Duke of Angoulême\n\nexplanation:\nThe reasoning chain first identifies the eldest child of King Louis XVI and then identifies that person's spouse.",
     "model": "google/gemini-2.5-pro",
     "success": true,
     "timestamp": "2026-01-01 05:21:26",
@@ -7321,20 +7254,20 @@
     "final_answer": "42",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Xavi Hern\u00e1ndez",
+      "answer_1": "Xavi Hernández",
       "answer_2": "42"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who is the current manager of Barcelona FC?",
-        "answer": "Xavi Hern\u00e1ndez",
-        "raw_completion": "Xavi Hern\u00e1ndez",
+        "answer": "Xavi Hernández",
+        "raw_completion": "Xavi Hernández",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "How old is Xavi Hern\u00e1ndez?",
+        "question": "How old is Xavi Hernández?",
         "answer": "42",
         "raw_completion": "42",
         "multi_answer": false
@@ -7354,30 +7287,30 @@
     "id": "32b9d2f8",
     "question": "How old is the winner of the 2020 Nobel Prize in Literature?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2020 Nobel Prize in Literature?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "79 explanation: The reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Gl\u00fcck and then states her age.",
+    "final_answer": "79 explanation: The reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Glück and then states her age.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "79"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who won the 2020 Nobel Prize in Literature?",
-        "answer": "Louise Gl\u00fcck",
-        "raw_completion": "Louise Gl\u00fcck",
+        "answer": "Louise Glück",
+        "raw_completion": "Louise Glück",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "How old is Louise Gl\u00fcck?",
+        "question": "How old is Louise Glück?",
         "answer": "79",
         "raw_completion": "79",
         "multi_answer": false
       }
     ],
-    "aggregation_raw": "answer:\n79\n\nexplanation:\nThe reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Gl\u00fcck and then states her age.",
-    "raw_response": "answer:\n79\n\nexplanation:\nThe reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Gl\u00fcck and then states her age.",
+    "aggregation_raw": "answer:\n79\n\nexplanation:\nThe reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Glück and then states her age.",
+    "raw_response": "answer:\n79\n\nexplanation:\nThe reasoning chain first identifies the winner of the 2020 Nobel Prize in Literature as Louise Glück and then states her age.",
     "model": "google/gemini-2.5-pro",
     "success": true,
     "timestamp": "2026-01-01 05:31:39",
@@ -8928,20 +8861,20 @@
     "final_answer": "1999 explanation: The reasoning chain first identifies the first Star Wars prequel movie and then finds the release year of its corresponding novelization.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Star Wars: Episode I \u2013 The Phantom Menace",
+      "answer_1": "Star Wars: Episode I – The Phantom Menace",
       "answer_2": "1999"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "What is the first Star Wars prequel movie?",
-        "answer": "Star Wars: Episode I \u2013 The Phantom Menace",
-        "raw_completion": "Star Wars: Episode I \u2013 The Phantom Menace",
+        "answer": "Star Wars: Episode I – The Phantom Menace",
+        "raw_completion": "Star Wars: Episode I – The Phantom Menace",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "In what year was the novelization for the movie 'Star Wars: Episode I \u2013 The Phantom Menace' released?",
+        "question": "In what year was the novelization for the movie 'Star Wars: Episode I – The Phantom Menace' released?",
         "answer": "1999",
         "raw_completion": "1999",
         "multi_answer": false
@@ -9441,20 +9374,20 @@
     "final_answer": "Herbert Hoover; Franklin D. Roosevelt",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "1929\u20131939",
+      "answer_1": "1929–1939",
       "answer_2": "Herbert Hoover; Franklin D. Roosevelt"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "What years did the Great Depression take place?",
-        "answer": "1929\u20131939",
-        "raw_completion": "1929\u20131939",
+        "answer": "1929–1939",
+        "raw_completion": "1929–1939",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "Who was the US president during 1929\u20131939?",
+        "question": "Who was the US president during 1929–1939?",
         "answer": "Herbert Hoover; Franklin D. Roosevelt",
         "raw_completion": "Herbert Hoover; Franklin D. Roosevelt",
         "multi_answer": false
@@ -9621,20 +9554,20 @@
     "final_answer": "George Lucas explanation: The chain identifies the movie based on the first Star Wars book and then finds its director.",
     "explanation": "",
     "intermediate_answers": {
-      "answer_1": "Star Wars: Episode IV \u2013 A New Hope",
+      "answer_1": "Star Wars: Episode IV – A New Hope",
       "answer_2": "George Lucas"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "What is the name of the movie based on the first Star Wars book?",
-        "answer": "Star Wars: Episode IV \u2013 A New Hope",
-        "raw_completion": "Star Wars: Episode IV \u2013 A New Hope",
+        "answer": "Star Wars: Episode IV – A New Hope",
+        "raw_completion": "Star Wars: Episode IV – A New Hope",
         "multi_answer": false
       },
       {
         "variable": "answer_2",
-        "question": "Who directed the movie 'Star Wars: Episode IV \u2013 A New Hope'?",
+        "question": "Who directed the movie 'Star Wars: Episode IV – A New Hope'?",
         "answer": "George Lucas",
         "raw_completion": "George Lucas",
         "multi_answer": false
@@ -10171,7 +10104,7 @@
     "explanation": "",
     "intermediate_answers": {
       "answer_1": "Breaking Dawn",
-      "answer_2": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
+      "answer_2": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2",
       "answer_3": "Bill Condon; Bill Condon"
     },
     "qa_chain": [
@@ -10185,8 +10118,8 @@
       {
         "variable": "answer_2",
         "question": "What is the movie based on the book 'Breaking Dawn'?",
-        "answer": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
-        "raw_completion": "The Twilight Saga: Breaking Dawn \u2013 Part 1; The Twilight Saga: Breaking Dawn \u2013 Part 2",
+        "answer": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2",
+        "raw_completion": "The Twilight Saga: Breaking Dawn – Part 1; The Twilight Saga: Breaking Dawn – Part 2",
         "multi_answer": false
       },
       {
@@ -10196,8 +10129,8 @@
         "raw_completion": "Bill Condon; Bill Condon",
         "multi_answer": true,
         "resolved_questions": [
-          "Who directed the movie 'The Twilight Saga: Breaking Dawn \u2013 Part 1'?",
-          "Who directed the movie 'The Twilight Saga: Breaking Dawn \u2013 Part 2'?"
+          "Who directed the movie 'The Twilight Saga: Breaking Dawn – Part 1'?",
+          "Who directed the movie 'The Twilight Saga: Breaking Dawn – Part 2'?"
         ],
         "individual_answers": [
           "Bill Condon",

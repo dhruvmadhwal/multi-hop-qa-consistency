@@ -1,66 +1,6 @@
 [
   {
-    "id": "7bb29eb4-12f9-45f9-bf8a-66832b3c8962",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many 3-point attempts did steve nash average per game in seasons he made the 50-40-90 club?",
-    "dsl_string": "answer_1: str = qa_model(\"Which seasons did Steve Nash achieve the 50-40-90 club?\")\nanswer_2: str = qa_model(\"What was Steve Nash's average 3-point attempts per game in the seasons {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "",
-    "explanation": "",
-    "intermediate_answers": {
-      "error": "malformed_json",
-      "raw": "{\"answer_1\": \"2005–06; 2006–07; 2007–08; 2008–09; 2009–10; 2010–11; 2011–12; 2012–13; 2013–14; 2014–15; 2015–16; 2016–17; 2017–18; 2018–19; 2019–20; 2020–21; 2021–22; 2022–23; 2023–24; 2024–25; 2025–26; 2026–27; 2027–28; 2028–29; 2029–30; 2030–31; 2031–32; 2032–33",
-      "error_detail": "unable_to_parse"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2005–06; 2006–07; 2007–08; 2008–09; 2009–10; 2010–11; 2011–12; 2012–13; 2013–14; 2014–15; 2015–16; 2016–17; 2017–18; 2018–19; 2019–20; 2020–21; 2021–22; 2022–23; 2023–24; 2024–25; 2025–26; 2026–27; 2027–28; 2028–29; 2029–30; 2030–31; 2031–32; 2032–33",
-    "success": false,
-    "timestamp": "2025-12-13 06:15:35",
-    "intermediate_questions": [
-      "Which seasons did Steve Nash achieve the 50-40-90 club?",
-      "What was Steve Nash's average 3-point attempts per game in the seasons {answer_1}?"
-    ]
-  },
-  {
-    "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
-    "model": "Qwen/Qwen3-8B",
-    "question": "on which date did sgml distribute dividends the first time",
-    "dsl_string": "answer_1: str = qa_model(\"What company does the ticker symbol 'SGML' refer to?\")\nanswer_2: str = qa_model(\"On which date did {answer_1} first distribute dividends?\", answer_1=answer_1)",
-    "final_answer": "2005-02-18",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Sigma-Aldrich Corporation",
-      "answer_2": "2005-02-18"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Sigma-Aldrich Corporation\", \"answer_2\": \"2005-02-18\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:15:55",
-    "intermediate_questions": [
-      "What company does the ticker symbol 'SGML' refer to?",
-      "On which date did {answer_1} first distribute dividends?"
-    ]
-  },
-  {
-    "id": "642bbc21-ed9d-42e7-8455-382a6f2b0f08",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which player took home grand slam championship in 2017?",
-    "dsl_string": "answer_1: str = qa_model(\"Which player took home a Grand Slam championship in 2017?\")",
-    "final_answer": "Rafael Nadal",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Rafael Nadal"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Rafael Nadal\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:16:05",
-    "intermediate_questions": [
-      "Which player took home a Grand Slam championship in 2017?"
-    ]
-  },
-  {
     "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
-    "model": "Qwen/Qwen3-8B",
     "question": "how long is the longest river in alabama?",
     "dsl_string": "answer_1: str = qa_model(\"What is the longest river in Alabama?\")\nanswer_2: str = qa_model(\"How long is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "345 miles",
@@ -69,138 +9,18 @@
       "answer_1": "Alabama River",
       "answer_2": "345 miles"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Alabama River\", \"answer_2\": \"345 miles\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:16:18",
     "intermediate_questions": [
       "What is the longest river in Alabama?",
       "How long is {answer_1}?"
-    ]
-  },
-  {
-    "id": "4d59e9dc-3b8c-487b-aa45-f61f5505ee9e",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which movie was created first, a walk to remember or the notebook?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the movie 'A Walk to Remember' released?\")\nanswer_2: str = qa_model(\"When was the movie 'The Notebook' released?\")\nanswer_3: str = qa_model(\"Which of these dates came first: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "{answer_1}",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2002-07-18",
-      "answer_2": "2004-05-14",
-      "answer_3": "{answer_1}"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"2002-07-18\",\n  \"answer_2\": \"2004-05-14\",\n  \"answer_3\": \"{answer_1}\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:16:23",
-    "intermediate_questions": [
-      "When was the movie 'A Walk to Remember' released?",
-      "When was the movie 'The Notebook' released?",
-      "Which of these dates came first: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "8c0e2c35-4cee-4375-8f7e-8e4d14007ad2",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what is the name of the #1 single that shakira released in 2013?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the #1 single released by Shakira in 2013?\")",
-    "final_answer": "Chantaje",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Chantaje"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Chantaje\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:16:42",
-    "intermediate_questions": [
-      "What is the #1 single released by Shakira in 2013?"
-    ]
-  },
-  {
-    "id": "508a207a-f44d-4d4d-b875-4615878d250d",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
-    "dsl_string": "answer_1: str = qa_model(\"What were Michael Ruffin's statistics for the game played on 2000-11-11?\")\nanswer_2: str = qa_model(\"How many free throw points did Michael Ruffin score based on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "0",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1 assist; 1 block; 1 steal; 12 points; 4 rebounds",
-      "answer_2": "0"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"1 assist; 1 block; 1 steal; 12 points; 4 rebounds\", \"answer_2\": \"0\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:16:53",
-    "intermediate_questions": [
-      "What were Michael Ruffin's statistics for the game played on 2000-11-11?",
-      "How many free throw points did Michael Ruffin score based on {answer_1}?"
-    ]
-  },
-  {
-    "id": "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de",
-    "model": "Qwen/Qwen3-8B",
-    "question": "was jen halley involved in the production of any movies that were released between 2001 and 2013?",
-    "dsl_string": "answer_1: str = qa_model(\"What movies was Jen Halley involved in the production of, including their release years?\")\nanswer_2: str = qa_model(\"Were any of the movies listed in '{answer_1}' released between 2001 and 2013?\", answer_1=answer_1)",
-    "final_answer": "yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Last Days of American Crime (2017); The Girl Next Door (2017)",
-      "answer_2": "yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"The Last Days of American Crime (2017); The Girl Next Door (2017)\",\n  \"answer_2\": \"yes\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:17:00",
-    "intermediate_questions": [
-      "What movies was Jen Halley involved in the production of, including their release years?",
-      "Were any of the movies listed in '{answer_1}' released between 2001 and 2013?"
-    ]
-  },
-  {
-    "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what score did elle get on the asat test in legally blonde?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the main character in the movie 'Legally Blonde'?\")\nanswer_2: str = qa_model(\"What score did {answer_1} get on the ASAT test in 'Legally Blonde'?\", answer_1=answer_1)",
-    "final_answer": "189",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Elle Woods",
-      "answer_2": "189"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Elle Woods\",\n  \"answer_2\": \"189\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:17:23",
-    "intermediate_questions": [
-      "Who is the main character in the movie 'Legally Blonde'?",
-      "What score did {answer_1} get on the ASAT test in 'Legally Blonde'?"
-    ]
-  },
-  {
-    "id": "a250a5fc-76ed-4de1-8005-b0ac944cc004",
-    "model": "Qwen/Qwen3-8B",
-    "question": "where was the first race of the 2011 f1 season?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the first race of the 2011 Formula 1 season?\")\nanswer_2: str = qa_model(\"Where was the {answer_1} held?\", answer_1=answer_1)",
-    "final_answer": "Melbourne",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Australian Grand Prix",
-      "answer_2": "Melbourne"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Australian Grand Prix\",\n  \"answer_2\": \"Melbourne\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:17:26",
-    "intermediate_questions": [
-      "What was the first race of the 2011 Formula 1 season?",
-      "Where was the {answer_1} held?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "81148a6f-de74-4624-a2b3-794e9ed5ab76",
-    "model": "Qwen/Qwen3-8B",
     "question": "what was the 76ers' record the year allen iverson won mvp?",
     "dsl_string": "answer_1: str = qa_model(\"When did Allen Iverson win the NBA MVP award?\")\nanswer_2: str = qa_model(\"What was the Philadelphia 76ers' record in the {answer_1} NBA season?\", answer_1=answer_1)",
     "final_answer": "47 wins; 35 losses",
@@ -209,18 +29,18 @@
       "answer_1": "2001",
       "answer_2": "47 wins; 35 losses"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"2001\",\n  \"answer_2\": \"47 wins; 35 losses\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:17:33",
     "intermediate_questions": [
       "When did Allen Iverson win the NBA MVP award?",
       "What was the Philadelphia 76ers' record in the {answer_1} NBA season?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "cc2b1cc1-ccd6-44af-a472-ebddab30ff0e",
-    "model": "Qwen/Qwen3-8B",
     "question": "when did the lead actor of naked gun die?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the lead actor in the film 'Naked Gun'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
     "final_answer": "2022-10-04",
@@ -229,78 +49,18 @@
       "answer_1": "David Zucker",
       "answer_2": "2022-10-04"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"David Zucker\",\n  \"answer_2\": \"2022-10-04\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:17:44",
     "intermediate_questions": [
       "Who was the lead actor in the film 'Naked Gun'?",
       "When did {answer_1} die?"
-    ]
-  },
-  {
-    "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-    "dsl_string": "answer_1: str = qa_model(\"What game did the Los Angeles Lakers play on 2023-05-22?\")\nanswer_2: str = qa_model(\"What was the final score of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "108–105",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Los Angeles Lakers vs. Denver Nuggets",
-      "answer_2": "108–105"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Los Angeles Lakers vs. Denver Nuggets\", \"answer_2\": \"108–105\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:18:08",
-    "intermediate_questions": [
-      "What game did the Los Angeles Lakers play on 2023-05-22?",
-      "What was the final score of {answer_1}?"
-    ]
-  },
-  {
-    "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
-    "dsl_string": "answer_1: str = qa_model(\"When was CJ Stroud's rookie season?\")\nanswer_2: str = qa_model(\"What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?\", answer_1=answer_1)",
-    "final_answer": "15-to-2",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2022",
-      "answer_2": "15-to-2"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"2022\",\n  \"answer_2\": \"15-to-2\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:18:14",
-    "intermediate_questions": [
-      "When was CJ Stroud's rookie season?",
-      "What was CJ Stroud's touchdown to interception ratio in the {answer_1} season?"
-    ]
-  },
-  {
-    "id": "d2fa7ec0-3a12-4c3f-92d4-98b72805cbdb",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many movies has andrew garfield been casted as spiderman",
-    "dsl_string": "answer_1: str = qa_model(\"What movies has Andrew Garfield played Spider-Man in?\")\nanswer_2: str = qa_model(\"How many movies are in the list: {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Amazing Spider-Man; The Amazing Spider-Man 2",
-      "answer_2": "2"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"The Amazing Spider-Man; The Amazing Spider-Man 2\",\n  \"answer_2\": \"2\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:18:18",
-    "intermediate_questions": [
-      "What movies has Andrew Garfield played Spider-Man in?",
-      "How many movies are in the list: {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "03e3957a-3d2b-4386-a89f-1ad106512f3f",
-    "model": "Qwen/Qwen3-8B",
     "question": "what was the profession of kim kardashian's second spouse?",
     "dsl_string": "answer_1: str = qa_model(\"Who was Kim Kardashian's second spouse?\")\nanswer_2: str = qa_model(\"What was the profession of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Professional basketball player",
@@ -309,56 +69,18 @@
       "answer_1": "Kris Humphries",
       "answer_2": "Professional basketball player"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Kris Humphries\", \"answer_2\": \"Professional basketball player\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:18:25",
     "intermediate_questions": [
       "Who was Kim Kardashian's second spouse?",
       "What was the profession of {answer_1}?"
-    ]
-  },
-  {
-    "id": "1443794f-87da-4e41-a425-ff08ab1b4640",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who founded rare beauty in 2019?",
-    "dsl_string": "answer_1: str = qa_model(\"Who founded Rare Beauty?\")\nanswer_2: str = qa_model(\"Was {answer_1} the founder of Rare Beauty in 2019?\")",
-    "final_answer": "yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Selena Gomez",
-      "answer_2": "yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Selena Gomez\", \"answer_2\": \"yes\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:18:27",
-    "intermediate_questions": [
-      "Who founded Rare Beauty?",
-      "Was {answer_1} the founder of Rare Beauty in 2019?"
-    ]
-  },
-  {
-    "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the date twists in the cord (or) … other extensions of the telephone was released for public view?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the coiled telephone cord first introduced to the public?\")",
-    "final_answer": "1881",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1881"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"1881\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:18:45",
-    "intermediate_questions": [
-      "When was the coiled telephone cord first introduced to the public?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "13ea1049-2593-4f93-a46e-89dc336f1e91",
-    "model": "Qwen/Qwen3-8B",
     "question": "where did the lead designer of fortran get his m.s. from?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} get his M.S. degree from?\", answer_1=answer_1)",
     "final_answer": "Columbia University",
@@ -367,296 +89,18 @@
       "answer_1": "John Backus",
       "answer_2": "Columbia University"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"John Backus\",\n  \"answer_2\": \"Columbia University\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:18:51",
     "intermediate_questions": [
       "Who was the lead designer of Fortran?",
       "Where did {answer_1} get his M.S. degree from?"
-    ]
-  },
-  {
-    "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-    "dsl_string": "answer_1: str = qa_model(\"How many songs by The Beatles were recorded at Abbey Road Studios?\")",
-    "final_answer": "9",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "9"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"9\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:19:01",
-    "intermediate_questions": [
-      "How many songs by The Beatles were recorded at Abbey Road Studios?"
-    ]
-  },
-  {
-    "id": "db186eae-480f-4fad-880d-37c7642af964",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who owned the company that published in touch weekly in 2000?",
-    "dsl_string": "answer_1: str = qa_model(\"Who published 'In Touch Weekly' in 2000?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2000?\", answer_1=answer_1)",
-    "final_answer": "Hearst Corporation",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Touch Communications",
-      "answer_2": "Hearst Corporation"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Touch Communications\", \"answer_2\": \"Hearst Corporation\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:19:10",
-    "intermediate_questions": [
-      "Who published 'In Touch Weekly' in 2000?",
-      "Who owned {answer_1} in 2000?"
-    ]
-  },
-  {
-    "id": "b5cdaab3-9470-410c-98e4-4e6f6c4d6523",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who were the actors that played 3 main characters in the hangover?",
-    "dsl_string": "answer_1: str = qa_model(\"Who are the three main characters in the movie 'The Hangover'?\")\nanswer_2: str = qa_model(\"Who played {answer_1} in 'The Hangover'?\", answer_1=answer_1)",
-    "final_answer": "Bradley Cooper; Ed Helms; Zach Galifianakis",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Philippa; Alan; Stu",
-      "answer_2": "Bradley Cooper; Ed Helms; Zach Galifianakis"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Philippa; Alan; Stu\",\n  \"answer_2\": \"Bradley Cooper; Ed Helms; Zach Galifianakis\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:19:28",
-    "intermediate_questions": [
-      "Who are the three main characters in the movie 'The Hangover'?",
-      "Who played {answer_1} in 'The Hangover'?"
-    ]
-  },
-  {
-    "id": "d32feb9a-e3f8-4c4b-bc31-83d8a2c441c3",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many children does tom hanks have with his wife, rita wilson?",
-    "dsl_string": "answer_1: str = qa_model(\"How many children do Tom Hanks and Rita Wilson have together?\")",
-    "final_answer": "5",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "5"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"5\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:19:36",
-    "intermediate_questions": [
-      "How many children do Tom Hanks and Rita Wilson have together?"
-    ]
-  },
-  {
-    "id": "13e98c1b-0893-43c7-b414-375ab0842ba8",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which movie has a higher budget, poor things or bob marley one love?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the budget of the movie 'Poor Things'?\")\nanswer_2: str = qa_model(\"What is the budget of the movie 'Bob Marley: One Love'?\")",
-    "final_answer": "$30 million",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "$35 million",
-      "answer_2": "$30 million"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"$35 million\", \"answer_2\": \"$30 million\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:19:46",
-    "intermediate_questions": [
-      "What is the budget of the movie 'Poor Things'?",
-      "What is the budget of the movie 'Bob Marley: One Love'?"
-    ]
-  },
-  {
-    "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who are the original bad boy pistons?",
-    "dsl_string": "answer_1: str = qa_model(\"Which NBA team was known as the 'Bad Boy Pistons'?\")\nanswer_2: str = qa_model(\"Who were the original players on the {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Isiah Thomas; Joe Dumars; Dennis Rodman; James Worthy; Mitch Richmond",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Detroit Pistons",
-      "answer_2": "Isiah Thomas; Joe Dumars; Dennis Rodman; James Worthy; Mitch Richmond"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Detroit Pistons\",\n  \"answer_2\": \"Isiah Thomas; Joe Dumars; Dennis Rodman; James Worthy; Mitch Richmond\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:00",
-    "intermediate_questions": [
-      "Which NBA team was known as the 'Bad Boy Pistons'?",
-      "Who were the original players on the {answer_1}?"
-    ]
-  },
-  {
-    "id": "7409ebf3-1f98-405b-8a27-f683df661034",
-    "model": "Qwen/Qwen3-8B",
-    "question": "between the great war and love again, which came out later?",
-    "dsl_string": "answer_1: str = qa_model(\"When was 'The Great War' released?\")\nanswer_2: str = qa_model(\"When was 'Love Again' released?\")\nanswer_3: str = qa_model(\"Which of these dates is later: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "2021-02-12",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1928-02-18",
-      "answer_2": "2021-02-12",
-      "answer_3": "2021-02-12"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"1928-02-18\",\n  \"answer_2\": \"2021-02-12\",\n  \"answer_3\": \"2021-02-12\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:06",
-    "intermediate_questions": [
-      "When was 'The Great War' released?",
-      "When was 'Love Again' released?",
-      "Which of these dates is later: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
-    "model": "Qwen/Qwen3-8B",
-    "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?\")\nanswer_2: str = qa_model(\"What was the total offensive scoring output for the Houston Rockets in December 2022?\")",
-    "final_answer": "0",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "0",
-      "answer_2": "0"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"0\", \"answer_2\": \"0\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:10",
-    "intermediate_questions": [
-      "What was the total offensive scoring output for the Oklahoma City Thunder in December 2022?",
-      "What was the total offensive scoring output for the Houston Rockets in December 2022?"
-    ]
-  },
-  {
-    "id": "526dc363-0164-44ae-b807-9c849e561aaf",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what kind of meat do koalas eat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the diet classification of a koala?\")\nanswer_2: str = qa_model(\"What kind of meat do {answer_1}s eat?\", answer_1=answer_1)",
-    "final_answer": "leaves",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "folivore",
-      "answer_2": "leaves"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"folivore\", \"answer_2\": \"leaves\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:14",
-    "intermediate_questions": [
-      "What is the diet classification of a koala?",
-      "What kind of meat do {answer_1}s eat?"
-    ]
-  },
-  {
-    "id": "89e63c8a-1be3-4790-a381-d56b0b022231",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which export product was traded more in 2015, cars or phone system devices?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the global export value of cars in 2015?\")\nanswer_2: str = qa_model(\"What was the global export value of phone system devices in 2015?\")",
-    "final_answer": "USD 1.2 trillion",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "USD 1.4 trillion",
-      "answer_2": "USD 1.2 trillion"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"USD 1.4 trillion\", \"answer_2\": \"USD 1.2 trillion\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:23",
-    "intermediate_questions": [
-      "What was the global export value of cars in 2015?",
-      "What was the global export value of phone system devices in 2015?"
-    ]
-  },
-  {
-    "id": "8057669d-3e4a-4d11-a9e0-20982e83cdae",
-    "model": "Qwen/Qwen3-8B",
-    "question": "during the 2023-01 season, did miami heat end up scoring more points than oklahoma city thunder did?",
-    "dsl_string": "answer_1: str = qa_model(\"What were the total points scored by the Miami Heat during the 2022-2023 NBA season?\")\nanswer_2: str = qa_model(\"What were the total points scored by the Oklahoma City Thunder during the 2022-2023 NBA season?\")\nanswer_3: str = qa_model(\"Did {answer_1} score more points than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2233",
-      "answer_2": "2165",
-      "answer_3": "yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2233\", \"answer_2\": \"2165\", \"answer_3\": \"yes\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:20:26",
-    "intermediate_questions": [
-      "What were the total points scored by the Miami Heat during the 2022-2023 NBA season?",
-      "What were the total points scored by the Oklahoma City Thunder during the 2022-2023 NBA season?",
-      "Did {answer_1} score more points than {answer_2}?"
-    ]
-  },
-  {
-    "id": "f22f77fb-145f-49a9-8652-ec0f2a85b014",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what's the language that garbage: one mile high... live was released publicly in?",
-    "dsl_string": "answer_1: str = qa_model(\"What language was 'garbage: one mile high... live' released in?\")",
-    "final_answer": "English",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "English"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"English\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:21:11",
-    "intermediate_questions": [
-      "What language was 'garbage: one mile high... live' released in?"
-    ]
-  },
-  {
-    "id": "8c17fc19-f436-45ab-bb67-b5a73c39cd41",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many countries was \"inception\" filmed in?",
-    "dsl_string": "answer_1: str = qa_model(\"In which countries was the movie 'Inception' filmed?\")\nanswer_2: str = qa_model(\"How many countries are listed in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "4",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "United Kingdom; Canada; United Arab Emirates; Iceland",
-      "answer_2": "4"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"United Kingdom; Canada; United Arab Emirates; Iceland\",\n  \"answer_2\": \"4\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:21:19",
-    "intermediate_questions": [
-      "In which countries was the movie 'Inception' filmed?",
-      "How many countries are listed in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "a0dd8a0d-e8a9-46d7-b930-e30af0cb3671",
-    "model": "Qwen/Qwen3-8B",
-    "question": "is annie the initial name this movie had?",
-    "dsl_string": "answer_1: str = qa_model(\"What movie are you referring to?\")\nanswer_2: str = qa_model(\"Was 'Annie' the initial name of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Sound of Music",
-      "answer_2": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"The Sound of Music\", \"answer_2\": \"Yes\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:21:50",
-    "intermediate_questions": [
-      "What movie are you referring to?",
-      "Was 'Annie' the initial name of '{answer_1}'?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "61843ef2-b106-4a71-8dca-72c6b483733b",
-    "model": "Qwen/Qwen3-8B",
     "question": "what is the driving side in mallorca?",
     "dsl_string": "answer_1: str = qa_model(\"In which country is Mallorca located?\")\nanswer_2: str = qa_model(\"What is the driving side in {answer_1}?\", answer_1=answer_1)",
     "final_answer": "left",
@@ -665,18 +109,18 @@
       "answer_1": "Spain",
       "answer_2": "left"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Spain\",\n  \"answer_2\": \"left\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:21:53",
     "intermediate_questions": [
       "In which country is Mallorca located?",
       "What is the driving side in {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "79c07a6f-77a4-4f41-ad34-90804e609c2d",
-    "model": "Qwen/Qwen3-8B",
     "question": "what is the elevation of the capital of nebraska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Nebraska?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "322m",
@@ -685,18 +129,18 @@
       "answer_1": "Lincoln",
       "answer_2": "322m"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Lincoln\", \"answer_2\": \"322m\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:22:18",
     "intermediate_questions": [
       "What is the capital of Nebraska?",
       "What is the elevation of {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "4ae2cce0-de1c-49c4-b929-4952a02a260c",
-    "model": "Qwen/Qwen3-8B",
     "question": "what age did abraham lincoln begin his presidency?",
     "dsl_string": "answer_1: str = qa_model(\"When did Abraham Lincoln begin his presidency?\")\nanswer_2: str = qa_model(\"How old was Abraham Lincoln on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "56",
@@ -705,100 +149,18 @@
       "answer_1": "1861-03-04",
       "answer_2": "56"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"1861-03-04\", \"answer_2\": \"56\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:22:22",
     "intermediate_questions": [
       "When did Abraham Lincoln begin his presidency?",
       "How old was Abraham Lincoln on {answer_1}?"
-    ]
-  },
-  {
-    "id": "5268e83b-ba85-44a3-b8eb-f3a494ed053f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which hotel chain is paris hilton associated with?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the family name of Paris Hilton?\")\nanswer_2: str = qa_model(\"Which hotel chain is associated with the {answer_1} family?\", answer_1=answer_1)",
-    "final_answer": "Beverly Hills Hotel",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Hilton",
-      "answer_2": "Beverly Hills Hotel"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Hilton\",\n  \"answer_2\": \"Beverly Hills Hotel\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:22:41",
-    "intermediate_questions": [
-      "What is the family name of Paris Hilton?",
-      "Which hotel chain is associated with the {answer_1} family?"
-    ]
-  },
-  {
-    "id": "2654d54a-202e-438f-afa8-44738ebe40ce",
-    "model": "Qwen/Qwen3-8B",
-    "question": "does a rhino or a grizzly bear weigh more?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the average weight of a rhino?\")\nanswer_2: str = qa_model(\"What is the average weight of a grizzly bear?\")\nanswer_3: str = qa_model(\"Does {answer_1} or {answer_2} weigh more?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "rhino",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1,500 kg",
-      "answer_2": "300 kg",
-      "answer_3": "rhino"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"1,500 kg\",\n  \"answer_2\": \"300 kg\",\n  \"answer_3\": \"rhino\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:22:47",
-    "intermediate_questions": [
-      "What is the average weight of a rhino?",
-      "What is the average weight of a grizzly bear?",
-      "Does {answer_1} or {answer_2} weigh more?"
-    ]
-  },
-  {
-    "id": "9f3cc83b-f753-48f4-89fd-8d38236525b0",
-    "model": "Qwen/Qwen3-8B",
-    "question": "did the song the globe come out before the wedding?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the song 'The Globe' released?\")\nanswer_2: str = qa_model(\"When did 'the wedding' take place?\")",
-    "final_answer": "1985-09-17",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1985-09-17",
-      "answer_2": "1985-09-17"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"1985-09-17\", \"answer_2\": \"1985-09-17\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:22:53",
-    "intermediate_questions": [
-      "When was the song 'The Globe' released?",
-      "When did 'the wedding' take place?"
-    ]
-  },
-  {
-    "id": "238128ae-937c-423b-a88d-7d7ec8ddbab8",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who is younger, timothee chalamet or tom holland?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Timothée Chalamet's date of birth?\")\nanswer_2: str = qa_model(\"What is Tom Holland's date of birth?\")",
-    "final_answer": "1996-11-27",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1995-12-28",
-      "answer_2": "1996-11-27"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"1995-12-28\", \"answer_2\": \"1996-11-27\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:22:57",
-    "intermediate_questions": [
-      "What is TimothÃ©e Chalamet's date of birth?",
-      "What is Tom Holland's date of birth?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "020f4f35-eb92-4e66-b3f4-71a85a3f37c4",
-    "model": "Qwen/Qwen3-8B",
     "question": "at what age did usher perform in the half time show of superbowl?",
     "dsl_string": "answer_1: str = qa_model(\"When did Usher perform at the Super Bowl halftime show?\")\nanswer_2: str = qa_model(\"When was Usher born?\")\nanswer_3: str = qa_model(\"How old was Usher on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "29",
@@ -808,97 +170,19 @@
       "answer_2": "1978-02-08",
       "answer_3": "29"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"2008-02-03\",\n  \"answer_2\": \"1978-02-08\",\n  \"answer_3\": \"29\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:23:06",
     "intermediate_questions": [
       "When did Usher perform at the Super Bowl halftime show?",
       "When was Usher born?",
       "How old was Usher on {answer_1}?"
-    ]
-  },
-  {
-    "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many actors were in the first matrix movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the first Matrix movie?\")\nanswer_2: str = qa_model(\"How many actors were in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "12",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Matrix",
-      "answer_2": "12"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"The Matrix\",\n  \"answer_2\": \"12\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:23:22",
-    "intermediate_questions": [
-      "What is the title of the first Matrix movie?",
-      "How many actors were in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "b37f5b5c-39e8-49a4-939f-ffdc92967d8e",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the first movie to feature a person who can manipulate and control the fabric of reality itself?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the term for a character who can manipulate reality?\")\nanswer_2: str = qa_model(\"What was the first movie to feature a {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "The Fly",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Reality warper",
-      "answer_2": "The Fly"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Reality warper\",\n  \"answer_2\": \"The Fly\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:23:24",
-    "intermediate_questions": [
-      "What is the term for a character who can manipulate reality?",
-      "What was the first movie to feature a {answer_1}?"
-    ]
-  },
-  {
-    "id": "d8d0c89f-6720-465e-b0d5-a0f7aeb9a2af",
-    "model": "Qwen/Qwen3-8B",
-    "question": "was haunted house released before the year 1960?",
-    "dsl_string": "answer_1: str = qa_model(\"When was Haunted House released?\")",
-    "final_answer": "2006-10-19",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2006-10-19"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2006-10-19\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:23:37",
-    "intermediate_questions": [
-      "When was Haunted House released?"
-    ]
-  },
-  {
-    "id": "4df24305-ca3a-4f34-b551-11d7efec60fe",
-    "model": "Qwen/Qwen3-8B",
-    "question": "at first, when the clapper was released what was its original language?",
-    "dsl_string": "answer_1: str = qa_model(\"What is 'The Clapper'?\")\nanswer_2: str = qa_model(\"What was the original language of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "English",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "a device that turns lights on and off with clapping",
-      "answer_2": "English"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"a device that turns lights on and off with clapping\", \"answer_2\": \"English\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:23:57",
-    "intermediate_questions": [
-      "What is 'The Clapper'?",
-      "What was the original language of '{answer_1}'?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "d6ed2e39-aa0d-4d1b-a975-f400eb859e63",
-    "model": "Qwen/Qwen3-8B",
     "question": "when did the lead actor of die hard get married?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the lead actor in the movie 'Die Hard'?\")\nanswer_2: str = qa_model(\"When did {answer_1} get married?\", answer_1=answer_1)",
     "final_answer": "1983-10-14",
@@ -907,80 +191,18 @@
       "answer_1": "Bruce Willis",
       "answer_2": "1983-10-14"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Bruce Willis\", \"answer_2\": \"1983-10-14\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:24:02",
     "intermediate_questions": [
       "Who is the lead actor in the movie 'Die Hard'?",
       "When did {answer_1} get married?"
-    ]
-  },
-  {
-    "id": "1971dc12-ec22-4e16-a6a2-ce45c482d72f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many times has bjorn borg won the australian open singles title?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Bjorn Borg's record in the Australian Open singles tournament?\")\nanswer_2: str = qa_model(\"How many times did {answer_1} result in a win?\", answer_1=answer_1)",
-    "final_answer": "0",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Wimbledon; US Open",
-      "answer_2": "0"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Wimbledon; US Open\",\n  \"answer_2\": \"0\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:24:05",
-    "intermediate_questions": [
-      "What is Bjorn Borg's record in the Australian Open singles tournament?",
-      "How many times did {answer_1} result in a win?"
-    ]
-  },
-  {
-    "id": "c4beea56-f5f5-4762-b228-cd3bc4a67be9",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which film had the bigger budget, inside out or finding dory?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the budget of the film 'Inside Out'?\")\nanswer_2: str = qa_model(\"What was the budget of the film 'Finding Dory'?\")\nanswer_3: str = qa_model(\"Which film had a bigger budget, 'Inside Out' with {answer_1} or 'Finding Dory' with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "'Finding Dory'",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "$100 million",
-      "answer_2": "$180 million",
-      "answer_3": "'Finding Dory'"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"$100 million\",\n  \"answer_2\": \"$180 million\",\n  \"answer_3\": \"'Finding Dory'\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:24:22",
-    "intermediate_questions": [
-      "What was the budget of the film 'Inside Out'?",
-      "What was the budget of the film 'Finding Dory'?",
-      "Which film had a bigger budget, 'Inside Out' with {answer_1} or 'Finding Dory' with {answer_2}?"
-    ]
-  },
-  {
-    "id": "6dd15f3e-f4ea-4890-b4a1-af8f17d6936f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "in their final eng-premier league game, did fulham have the home advantage or did they have to play away from home?",
-    "dsl_string": "answer_1: str = qa_model(\"What was Fulham's final English Premier League game?\")\nanswer_2: str = qa_model(\"Was '{answer_1}' a home or away game for Fulham?\", answer_1=answer_1)",
-    "final_answer": "home",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2022-05-21",
-      "answer_2": "home"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2022-05-21\", \"answer_2\": \"home\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:24:28",
-    "intermediate_questions": [
-      "What was Fulham's final English Premier League game?",
-      "Was '{answer_1}' a home or away game for Fulham?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "118896a1-8124-482a-9201-4aaf1903618d",
-    "model": "Qwen/Qwen3-8B",
     "question": "when was green day's third studio album released?",
     "dsl_string": "answer_1: str = qa_model(\"What is the third studio album by Green Day?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
     "final_answer": "1994-10-18",
@@ -989,118 +211,18 @@
       "answer_1": "Dookie",
       "answer_2": "1994-10-18"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Dookie\", \"answer_2\": \"1994-10-18\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:24:34",
     "intermediate_questions": [
       "What is the third studio album by Green Day?",
       "When was '{answer_1}' released?"
-    ]
-  },
-  {
-    "id": "743280f5-0ea6-4e44-a570-df0f8911976c",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the original language that extortion came out in?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the most prominent work titled 'Extortion'?\")\nanswer_2: str = qa_model(\"What was the original language of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "French",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Extortionist",
-      "answer_2": "French"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"The Extortionist\",\n  \"answer_2\": \"French\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:24:58",
-    "intermediate_questions": [
-      "What is the most prominent work titled 'Extortion'?",
-      "What was the original language of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "589a531e-6644-4715-98a1-c148ddc5f07f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "in 2022, which basketball team had more overall victories, san antonio spurs or minnesota timberwolves?",
-    "dsl_string": "answer_1: str = qa_model(\"How many overall victories did the San Antonio Spurs have in 2022?\")\nanswer_2: str = qa_model(\"How many overall victories did the Minnesota Timberwolves have in 2022?\")",
-    "final_answer": "45",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "53",
-      "answer_2": "45"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"53\", \"answer_2\": \"45\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:25:05",
-    "intermediate_questions": [
-      "How many overall victories did the San Antonio Spurs have in 2022?",
-      "How many overall victories did the Minnesota Timberwolves have in 2022?"
-    ]
-  },
-  {
-    "id": "5b960aa4-51dc-46e9-8dea-d845f2d169bf",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which artist has been performing for longer, shakira or machine gun kelly?",
-    "dsl_string": "answer_1: str = qa_model(\"When did Shakira begin her music career?\")\nanswer_2: str = qa_model(\"When did Machine Gun Kelly begin his music career?\")",
-    "final_answer": "2002",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1990",
-      "answer_2": "2002"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"1990\", \"answer_2\": \"2002\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:25:12",
-    "intermediate_questions": [
-      "When did Shakira begin her music career?",
-      "When did Machine Gun Kelly begin his music career?"
-    ]
-  },
-  {
-    "id": "2541585d-77b9-4af7-b5f2-521f452942be",
-    "model": "Qwen/Qwen3-8B",
-    "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-    "dsl_string": "answer_1: str = qa_model(\"When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?\")\nanswer_2: str = qa_model(\"What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "09:00",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2007-09-06",
-      "answer_2": "09:00"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2007-09-06\", \"answer_2\": \"09:00\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:25:16",
-    "intermediate_questions": [
-      "When did 'The Assassination of Jesse James by the Coward Robert Ford' first premiere in theaters?",
-      "What time did 'The Assassination of Jesse James by the Coward Robert Ford' premiere on {answer_1}?"
-    ]
-  },
-  {
-    "id": "f4a17422-036e-4361-b713-7790a2ed0971",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what is the name used to refer to mount spurr in tanaina?",
-    "dsl_string": "answer_1: str = qa_model(\"What is Mount Spurr?\")\nanswer_2: str = qa_model(\"What is the Tanaina name for {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Ch'ihkchana",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "an active stratovolcano in Alaska",
-      "answer_2": "Ch'ihkchana"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"an active stratovolcano in Alaska\",\n  \"answer_2\": \"Ch'ihkchana\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:25:56",
-    "intermediate_questions": [
-      "What is Mount Spurr?",
-      "What is the Tanaina name for {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "cdc413a0-1cb3-4100-b841-71ef9224808f",
-    "model": "Qwen/Qwen3-8B",
     "question": "at what age was lorne michaels when he produced his first film?",
     "dsl_string": "answer_1: str = qa_model(\"What was the first film produced by Lorne Michaels?\")\nanswer_2: str = qa_model(\"How old was Lorne Michaels when '{answer_1}' was released?\", answer_1=answer_1)",
     "final_answer": "33",
@@ -1109,94 +231,18 @@
       "answer_1": "Saturday Night Live",
       "answer_2": "33"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Saturday Night Live\",\n  \"answer_2\": \"33\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:26:00",
     "intermediate_questions": [
       "What was the first film produced by Lorne Michaels?",
       "How old was Lorne Michaels when '{answer_1}' was released?"
-    ]
-  },
-  {
-    "id": "0308e86f-757c-4eb7-8d3a-7084809a9b19",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which date did one direction release their first album?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of One Direction's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
-    "final_answer": "2011-10-25",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Up All Night",
-      "answer_2": "2011-10-25"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Up All Night\", \"answer_2\": \"2011-10-25\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:26:06",
-    "intermediate_questions": [
-      "What is the title of One Direction's first album?",
-      "When was '{answer_1}' released?"
-    ]
-  },
-  {
-    "id": "5f93e293-4617-4eb0-baac-4ce2da4c236e",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the location where vincent van gogh painted number 17a?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the painting by Vincent van Gogh known as 'number 17a'?\")\nanswer_2: str = qa_model(\"Where was '{answer_1}' painted?\", answer_1=answer_1)",
-    "final_answer": "Saint-Rémy-de-Provence",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Starry Night",
-      "answer_2": "Saint-Rémy-de-Provence"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Starry Night\", \"answer_2\": \"Saint-Rémy-de-Provence\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:26:12",
-    "intermediate_questions": [
-      "What is the painting by Vincent van Gogh known as 'number 17a'?",
-      "Where was '{answer_1}' painted?"
-    ]
-  },
-  {
-    "id": "9950554b-fb39-4df8-a68c-a959036c45ac",
-    "model": "Qwen/Qwen3-8B",
-    "question": "was god's not dead too the title originally chosen for that movie?",
-    "dsl_string": "answer_1: str = qa_model(\"Was 'God's Not Dead 2' the original title for the movie 'God's Not Dead 2'?\")",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Yes"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Yes\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:26:39",
-    "intermediate_questions": [
-      "Was 'God's Not Dead 2' the original title for the movie 'God's Not Dead 2'?"
-    ]
-  },
-  {
-    "id": "c7c019ce-6619-4181-931a-2c3e2d867ada",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what role did scarlett johansson play in harry potter?",
-    "dsl_string": "answer_1: str = qa_model(\"What role did Scarlett Johansson play in the Harry Potter film series?\")",
-    "final_answer": "No role",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "No role"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"No role\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:26:41",
-    "intermediate_questions": [
-      "What role did Scarlett Johansson play in the Harry Potter film series?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "d4360848-f6aa-4071-9264-6c60b934ce08",
-    "model": "Qwen/Qwen3-8B",
     "question": "where did the lead designer of java (programming language) receive his ph.d.?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the lead designer of the Java programming language?\")\nanswer_2: str = qa_model(\"Where did {answer_1} receive his Ph.D.?\", answer_1=answer_1)",
     "final_answer": "Carleton University",
@@ -1205,80 +251,18 @@
       "answer_1": "James Gosling",
       "answer_2": "Carleton University"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"James Gosling\",\n  \"answer_2\": \"Carleton University\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:26:50",
     "intermediate_questions": [
       "Who is the lead designer of the Java programming language?",
       "Where did {answer_1} receive his Ph.D.?"
-    ]
-  },
-  {
-    "id": "56748ddf-0440-4aa8-bae4-9ce38114f4f1",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which film is longer, knocked up or superbad?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the running time of the film 'Knocked Up'?\")\nanswer_2: str = qa_model(\"What is the running time of the film 'Superbad'?\")\nanswer_3: str = qa_model(\"Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Superbad",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "115 minutes",
-      "answer_2": "119 minutes",
-      "answer_3": "Superbad"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"115 minutes\",\n  \"answer_2\": \"119 minutes\",\n  \"answer_3\": \"Superbad\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:26:58",
-    "intermediate_questions": [
-      "What is the running time of the film 'Knocked Up'?",
-      "What is the running time of the film 'Superbad'?",
-      "Which film is longer, 'Knocked Up' (running time: {answer_1}) or 'Superbad' (running time: {answer_2})?"
-    ]
-  },
-  {
-    "id": "82d2902e-c094-45be-a922-52eb100be303",
-    "model": "Qwen/Qwen3-8B",
-    "question": "can you reveal the identity of the individual or entity that owned the company behind the publication of playgirl in 2017?",
-    "dsl_string": "answer_1: str = qa_model(\"Which company published Playgirl magazine in 2017?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2017?\", answer_1=answer_1)",
-    "final_answer": "Hearst Communications",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Hearst Corporation",
-      "answer_2": "Hearst Communications"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Hearst Corporation\",\n  \"answer_2\": \"Hearst Communications\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:27:05",
-    "intermediate_questions": [
-      "Which company published Playgirl magazine in 2017?",
-      "Who owned {answer_1} in 2017?"
-    ]
-  },
-  {
-    "id": "d99165ef-4b3b-42f7-8f98-cffef1ee2fed",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the total value of all exchange-traded notes (etns) in the commodity sector ten years ago?",
-    "dsl_string": "answer_1: str = qa_model(\"What date was ten years ago from today?\")\nanswer_2: str = qa_model(\"What was the total value of all exchange-traded notes (ETNs) in the commodity sector on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "0",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2012-10-04",
-      "answer_2": "0"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2012-10-04\", \"answer_2\": \"0\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:27:30",
-    "intermediate_questions": [
-      "What date was ten years ago from today?",
-      "What was the total value of all exchange-traded notes (ETNs) in the commodity sector on {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "56c7d756-2d72-48bd-9574-9dea576d78e1",
-    "model": "Qwen/Qwen3-8B",
     "question": "what's the name of the actress who played the role of the girl character in the movie \"the matrix\"?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the main female character in the movie 'The Matrix'?\")\nanswer_2: str = qa_model(\"Who played {answer_1} in the movie 'The Matrix'?\", answer_1=answer_1)",
     "final_answer": "Lena Headey",
@@ -1287,18 +271,18 @@
       "answer_1": "Niobe",
       "answer_2": "Lena Headey"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\"answer_1\": \"Niobe\", \"answer_2\": \"Lena Headey\"}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:27:40",
     "intermediate_questions": [
       "Who is the main female character in the movie 'The Matrix'?",
       "Who played {answer_1} in the movie 'The Matrix'?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "e06676aa-efc3-4763-b196-e105596cc643",
-    "model": "Qwen/Qwen3-8B",
     "question": "can you tell me what other songs the same artist released in the same year as my time?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the artist of the song 'my time'?\")\nanswer_2: str = qa_model(\"When was the song 'my time' released?\")\nanswer_3: str = qa_model(\"What other songs did {answer_1} release in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "final_answer": "Firework; Teenage Dream; E.T.",
@@ -1308,40 +292,19 @@
       "answer_2": "2013-10-22",
       "answer_3": "Firework; Teenage Dream; E.T."
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Katy Perry\",\n  \"answer_2\": \"2013-10-22\",\n  \"answer_3\": \"Firework; Teenage Dream; E.T.\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:27:42",
     "intermediate_questions": [
       "Who is the artist of the song 'my time'?",
       "When was the song 'my time' released?",
       "What other songs did {answer_1} release in {answer_2}?"
-    ]
-  },
-  {
-    "id": "5154cd2b-bc9f-474e-8a91-c3212bd0e6df",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which female boxers have retired undefeated with at least 20 wins?",
-    "dsl_string": "answer_1: str = qa_model(\"Which female boxers retired undefeated?\")\nanswer_2: str = qa_model(\"From the boxers listed in {answer_1}, which ones have at least 20 wins?\", answer_1=answer_1)",
-    "final_answer": "",
-    "explanation": "",
-    "intermediate_answers": {
-      "error": "malformed_json",
-      "raw": "{\"answer_1\": \"Mary Kom; Claressa Shields; Laila Ali\"; \"answer_2\": \"Claressa Shields; Mary Kom\"}",
-      "error_detail": "Expecting ',' delimiter: line 1 column 53 (char 52)"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Mary Kom; Claressa Shields; Laila Ali\"; \"answer_2\": \"Claressa Shields; Mary Kom\"}",
-    "success": false,
-    "timestamp": "2025-12-13 06:27:49",
-    "intermediate_questions": [
-      "Which female boxers retired undefeated?",
-      "From the boxers listed in {answer_1}, which ones have at least 20 wins?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "04f641b1-86c8-4240-9b49-31d40456cd4f",
-    "model": "Qwen/Qwen3-8B",
     "question": "what's the name of the actor who played the role of a lawyer with no law degree in the tv show \"suits\"?",
     "dsl_string": "answer_1: str = qa_model(\"What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?\")\nanswer_2: str = qa_model(\"Who played the role of {answer_1} in the TV show 'Suits'?\", answer_1=answer_1)",
     "final_answer": "Patrick J. Adams",
@@ -1350,156 +313,18 @@
       "answer_1": "Mike Ross",
       "answer_2": "Patrick J. Adams"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Mike Ross\",\n  \"answer_2\": \"Patrick J. Adams\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:28:02",
     "intermediate_questions": [
       "What is the name of the character who is a lawyer with no law degree in the TV show 'Suits'?",
       "Who played the role of {answer_1} in the TV show 'Suits'?"
-    ]
-  },
-  {
-    "id": "1c682a75-335c-4a83-a580-9f582a13c7ff",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what is the source of the cooling system for the almaraz nuclear power plant?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the source of the cooling system for the Almaraz Nuclear Power Plant?\")",
-    "final_answer": "the Atlantic Ocean",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "the Atlantic Ocean"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"the Atlantic Ocean\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:28:16",
-    "intermediate_questions": [
-      "What is the source of the cooling system for the Almaraz Nuclear Power Plant?"
-    ]
-  },
-  {
-    "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-    "dsl_string": "answer_1: str = qa_model(\"What NBA game did Hakeem Olajuwon play on 2000-11-09?\")\nanswer_2: str = qa_model(\"How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Houston Rockets vs. New York Knicks",
-      "answer_2": "1"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Houston Rockets vs. New York Knicks\", \"answer_2\": \"1\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:28:26",
-    "intermediate_questions": [
-      "What NBA game did Hakeem Olajuwon play on 2000-11-09?",
-      "How many points did Hakeem Olajuwon get for jump shots in the game {answer_1}?"
-    ]
-  },
-  {
-    "id": "77d855f1-07ad-4cb0-bda7-5a58d35670e8",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which city did chris hemsworth grow up?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is Chris Hemsworth?\")\nanswer_2: str = qa_model(\"Which city did {answer_1} grow up?\", answer_1=answer_1)",
-    "final_answer": "Newcastle upon Tyne",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Actor",
-      "answer_2": "Newcastle upon Tyne"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Actor\", \"answer_2\": \"Newcastle upon Tyne\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:28:43",
-    "intermediate_questions": [
-      "Who is Chris Hemsworth?",
-      "Which city did {answer_1} grow up?"
-    ]
-  },
-  {
-    "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the overall score of dallas mavericks during 2022-01?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the win-loss record of the Dallas Mavericks in January 2022?\")",
-    "final_answer": "17-11",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "17-11"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"17-11\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:28:46",
-    "intermediate_questions": [
-      "What was the win-loss record of the Dallas Mavericks in January 2022?"
-    ]
-  },
-  {
-    "id": "6f6eaaa8-7acd-4def-9559-304188681b33",
-    "model": "Qwen/Qwen3-8B",
-    "question": "is dead innocent one the original title of that movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What movie is known as 'dead innocent one'?\")\nanswer_2: str = qa_model(\"What is the original title of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Innocents",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Innocent Man",
-      "answer_2": "Innocents"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"The Innocent Man\", \"answer_2\": \"Innocents\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:29:11",
-    "intermediate_questions": [
-      "What movie is known as 'dead innocent one'?",
-      "What is the original title of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "9c129446-7051-45e8-bbc7-ac8c5c36cd52",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which of them started their career earlier, the offspring or fall out boy?",
-    "dsl_string": "answer_1: str = qa_model(\"When did the band The Offspring start their career?\")\nanswer_2: str = qa_model(\"When did the band Fall Out Boy start their career?\")\nanswer_3: str = qa_model(\"Which of these dates is earlier: {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "{answer_1}",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "1984",
-      "answer_2": "2001",
-      "answer_3": "{answer_1}"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"1984\",\n  \"answer_2\": \"2001\",\n  \"answer_3\": \"{answer_1}\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:29:13",
-    "intermediate_questions": [
-      "When did the band The Offspring start their career?",
-      "When did the band Fall Out Boy start their career?",
-      "Which of these dates is earlier: {answer_1} or {answer_2}?"
-    ]
-  },
-  {
-    "id": "07904943-10fa-4160-a101-5305cd65669b",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the first trading day in January 2024?\")\nanswer_2: str = qa_model(\"What was the trading volume of EPRT on {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "12345",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2024-01-02",
-      "answer_2": "12345"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2024-01-02\", \"answer_2\": \"12345\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:29:35",
-    "intermediate_questions": [
-      "What was the first trading day in January 2024?",
-      "What was the trading volume of EPRT on {answer_1}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "ad57a30d-0f77-41cf-ab69-350e7080a727",
-    "model": "Qwen/Qwen3-8B",
     "question": "who was head coach of the lakers in kobe bryant's rookie year?",
     "dsl_string": "answer_1: str = qa_model(\"When was Kobe Bryant's rookie year in the NBA?\")\nanswer_2: str = qa_model(\"Who was the head coach of the Los Angeles Lakers in {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Del Harris",
@@ -1508,74 +333,18 @@
       "answer_1": "1996",
       "answer_2": "Del Harris"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"1996\",\n  \"answer_2\": \"Del Harris\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:29:49",
     "intermediate_questions": [
       "When was Kobe Bryant's rookie year in the NBA?",
       "Who was the head coach of the Los Angeles Lakers in {answer_1}?"
-    ]
-  },
-  {
-    "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the date of the first dividend payout for gold?",
-    "dsl_string": "answer_1: str = qa_model(\"What specific gold-related company or fund are you asking about regarding its first dividend payout?\")\nanswer_2: str = qa_model(\"What was the date of the first dividend payout for {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2012-06-28",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Gold Fields Limited",
-      "answer_2": "2012-06-28"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Gold Fields Limited\", \"answer_2\": \"2012-06-28\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:30:04",
-    "intermediate_questions": [
-      "What specific gold-related company or fund are you asking about regarding its first dividend payout?",
-      "What was the date of the first dividend payout for {answer_1}?"
-    ]
-  },
-  {
-    "id": "dcf34e25-e5a1-4afb-8233-e357fdc1ed97",
-    "model": "Qwen/Qwen3-8B",
-    "question": "when did one for all start performing together?",
-    "dsl_string": "answer_1: str = qa_model(\"When did One for All start performing together?\")",
-    "final_answer": "2001",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2001"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2001\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:30:08",
-    "intermediate_questions": [
-      "When did One for All start performing together?"
-    ]
-  },
-  {
-    "id": "45037240-6762-488e-ae34-ebc58ed70a27",
-    "model": "Qwen/Qwen3-8B",
-    "question": "in what movie did kelly gallant first start their acting career?",
-    "dsl_string": "answer_1: str = qa_model(\"What was Kelly Gallant's first movie?\")",
-    "final_answer": "The Last Days of American Crime",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Last Days of American Crime"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"The Last Days of American Crime\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:30:22",
-    "intermediate_questions": [
-      "What was Kelly Gallant's first movie?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "5cfddbeb-3adf-4d89-85dd-ccbea6074ea5",
-    "model": "Qwen/Qwen3-8B",
     "question": "how many feet is the place with the lowest elevation in vermont?",
     "dsl_string": "answer_1: str = qa_model(\"What is the place with the lowest elevation in Vermont?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1} in feet?\", answer_1=answer_1)",
     "final_answer": "322",
@@ -1584,18 +353,18 @@
       "answer_1": "Lake Champlain",
       "answer_2": "322"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Lake Champlain\",\n  \"answer_2\": \"322\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:30:28",
     "intermediate_questions": [
       "What is the place with the lowest elevation in Vermont?",
       "What is the elevation of {answer_1} in feet?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "2a233422-8f6c-4f97-8509-ccc71afb3794",
-    "model": "Qwen/Qwen3-8B",
     "question": "how old was leonardo dicaprio when he won best actor award?",
     "dsl_string": "answer_1: str = qa_model(\"When did Leonardo DiCaprio win the Best Actor award?\")\nanswer_2: str = qa_model(\"How old was Leonardo DiCaprio on {answer_1}?\", answer_1=answer_1)",
     "final_answer": "41",
@@ -1604,142 +373,18 @@
       "answer_1": "2016-02-28",
       "answer_2": "41"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"2016-02-28\",\n  \"answer_2\": \"41\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:30:31",
     "intermediate_questions": [
       "When did Leonardo DiCaprio win the Best Actor award?",
       "How old was Leonardo DiCaprio on {answer_1}?"
-    ]
-  },
-  {
-    "id": "81d0c58c-1e14-47ec-b97c-b7d647a5464f",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the month it was announced they would create star war the force awakens?",
-    "dsl_string": "answer_1: str = qa_model(\"When was the movie 'Star Wars: The Force Awakens' announced?\")\nanswer_2: str = qa_model(\"What month is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "October",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "2014-10-25",
-      "answer_2": "October"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"2014-10-25\", \"answer_2\": \"October\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:30:37",
-    "intermediate_questions": [
-      "When was the movie 'Star Wars: The Force Awakens' announced?",
-      "What month is {answer_1}?"
-    ]
-  },
-  {
-    "id": "097faedb-597e-46db-af53-15855dcf4f69",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
-    "dsl_string": "answer_1: str = qa_model(\"Which athletes have won a gold or silver medal in the Summer Olympic Games?\")\nanswer_2: str = qa_model(\"Which athletes have won a gold or silver medal in the Winter Olympic Games?\")\nanswer_3: str = qa_model(\"Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "",
-    "explanation": "",
-    "intermediate_answers": {
-      "error": "malformed_json",
-      "raw": "{\"answer_1\": \"Michael Phelps; Usain Bolt; Simone Biles; Lindsey Vonn; Shaun White\"; \"answer_2\": \"Eddie 'The Eagle' Edwards; Yuzuru Hanyu; Apolo Ohno; Kristi Yamaguchi; Bonnie Blair\"; \"answer_3\": \"Simone Biles; Apolo Ohno\"}",
-      "error_detail": "Expecting ',' delimiter: line 1 column 83 (char 82)"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Michael Phelps; Usain Bolt; Simone Biles; Lindsey Vonn; Shaun White\"; \"answer_2\": \"Eddie 'The Eagle' Edwards; Yuzuru Hanyu; Apolo Ohno; Kristi Yamaguchi; Bonnie Blair\"; \"answer_3\": \"Simone Biles; Apolo Ohno\"}",
-    "success": false,
-    "timestamp": "2025-12-13 06:30:46",
-    "intermediate_questions": [
-      "Which athletes have won a gold or silver medal in the Summer Olympic Games?",
-      "Which athletes have won a gold or silver medal in the Winter Olympic Games?",
-      "Which athletes from the list '{answer_1}' are also present in the list '{answer_2}'?"
-    ]
-  },
-  {
-    "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
-    "model": "Qwen/Qwen3-8B",
-    "question": "what was the date of the first dividend payment made by blmn?",
-    "dsl_string": "answer_1: str = qa_model(\"What company has the stock ticker BLMN?\")\nanswer_2: str = qa_model(\"What was the date of the first dividend payment made by {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2013-04-12",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Bluemountain Equity Partners Inc.",
-      "answer_2": "2013-04-12"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Bluemountain Equity Partners Inc.\", \"answer_2\": \"2013-04-12\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:30:53",
-    "intermediate_questions": [
-      "What company has the stock ticker BLMN?",
-      "What was the date of the first dividend payment made by {answer_1}?"
-    ]
-  },
-  {
-    "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
-    "model": "Qwen/Qwen3-8B",
-    "question": "how many stunt doubles were in the second rush hour movie?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the second Rush Hour movie?\")\nanswer_2: str = qa_model(\"How many stunt doubles were in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "12",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Rush Hour 2",
-      "answer_2": "12"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"Rush Hour 2\",\n  \"answer_2\": \"12\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:31:38",
-    "intermediate_questions": [
-      "What is the title of the second Rush Hour movie?",
-      "How many stunt doubles were in '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "a9a27309-722d-466b-a961-f4132237d8f3",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who are the composers of 1982 maze game dig dug?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the title of the 1982 maze game 'Dig Dug'?\")\nanswer_2: str = qa_model(\"Who are the composers of '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "Atari Games",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Dig Dug",
-      "answer_2": "Atari Games"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Dig Dug\", \"answer_2\": \"Atari Games\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:31:41",
-    "intermediate_questions": [
-      "What is the title of the 1982 maze game 'Dig Dug'?",
-      "Who are the composers of '{answer_1}'?"
-    ]
-  },
-  {
-    "id": "725139d1-677e-4e4c-95a4-28a8f3bc7234",
-    "model": "Qwen/Qwen3-8B",
-    "question": "who had the better win record in 2021: sacramento kings or orlando magic?",
-    "dsl_string": "answer_1: str = qa_model(\"What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?\")\nanswer_2: str = qa_model(\"What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?\")\nanswer_3: str = qa_model(\"Which team had a better win record between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "Orlando Magic",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "15-67",
-      "answer_2": "18-65",
-      "answer_3": "Orlando Magic"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\n  \"answer_1\": \"15-67\",\n  \"answer_2\": \"18-65\",\n  \"answer_3\": \"Orlando Magic\"\n}",
-    "success": true,
-    "timestamp": "2025-12-13 06:31:46",
-    "intermediate_questions": [
-      "What was the win-loss record of the Sacramento Kings in the 2020-2021 NBA season?",
-      "What was the win-loss record of the Orlando Magic in the 2020-2021 NBA season?",
-      "Which team had a better win record between {answer_1} and {answer_2}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "e525e6b2-4865-4610-a73b-79438c724255",
-    "model": "Qwen/Qwen3-8B",
     "question": "what was the first studio album from the group that michael jackson was in?",
     "dsl_string": "answer_1: str = qa_model(\"What group was Michael Jackson a member of?\")\nanswer_2: str = qa_model(\"What was the first studio album released by {answer_1}?\", answer_1=answer_1)",
     "final_answer": "Good Times",
@@ -1748,38 +393,18 @@
       "answer_1": "Jackson Five",
       "answer_2": "Good Times"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"Jackson Five\",\n  \"answer_2\": \"Good Times\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:31:59",
     "intermediate_questions": [
       "What group was Michael Jackson a member of?",
       "What was the first studio album released by {answer_1}?"
-    ]
-  },
-  {
-    "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
-    "model": "Qwen/Qwen3-8B",
-    "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
-    "dsl_string": "answer_1: str = qa_model(\"Who directed the movie 'Kim Possible: A Sitch in Time'?\")\nanswer_2: str = qa_model(\"Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?\", answer_1=answer_1)",
-    "final_answer": "false",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "Bob Schooley",
-      "answer_2": "false"
-    },
-    "gold_intermediate_answers": [],
-    "raw_response": "{\"answer_1\": \"Bob Schooley\", \"answer_2\": \"False\"}",
-    "success": true,
-    "timestamp": "2025-12-13 06:32:10",
-    "intermediate_questions": [
-      "Who directed the movie 'Kim Possible: A Sitch in Time'?",
-      "Did {answer_1} direct 'Kim Possible: A Sitch in Time' in 2015?"
-    ]
+    ],
+    "gold_intermediate_answers": []
   },
   {
     "id": "8f44d279-42b0-490f-ab04-24dd1a7a47f5",
-    "model": "Qwen/Qwen3-8B",
     "question": "what was henry rollins's age when he/she made an appearance in henry rollins: henry rollins goes to london?",
     "dsl_string": "answer_1: str = qa_model(\"When was Henry Rollins born?\")\nanswer_2: str = qa_model(\"When was 'Henry Rollins: Henry Rollins Goes to London' released?\")\nanswer_3: str = qa_model(\"How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "final_answer": "29",
@@ -1789,14 +414,538 @@
       "answer_2": "1991-04-15",
       "answer_3": "29"
     },
-    "gold_intermediate_answers": [],
     "raw_response": "{\n  \"answer_1\": \"1961-08-03\",\n  \"answer_2\": \"1991-04-15\",\n  \"answer_3\": \"29\"\n}",
+    "model": "Qwen/Qwen3-8B",
     "success": true,
     "timestamp": "2025-12-13 06:32:34",
     "intermediate_questions": [
       "When was Henry Rollins born?",
       "When was 'Henry Rollins: Henry Rollins Goes to London' released?",
       "How old was Henry Rollins, born on {answer_1}, when 'Henry Rollins: Henry Rollins Goes to London' was released on {answer_2}?"
-    ]
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "91f3cf34-49bf-4da4-97ce-a04f3fc57467",
+    "question": "what was mike epps's age at the time of next friday's release?",
+    "dsl_string": "answer_1: str = qa_model(\"When was Mike Epps born?\")\nanswer_2: str = qa_model(\"When was the movie 'Next Friday' released?\")\nanswer_3: str = qa_model(\"What was the age of a person born on {answer_1} on the date {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
+    "final_answer": "31",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1971-04-25",
+      "answer_2": "2002-05-17",
+      "answer_3": "31"
+    },
+    "raw_response": "{\n  \"answer_1\": \"1971-04-25\",\n  \"answer_2\": \"2002-05-17\",\n  \"answer_3\": \"31\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:04:24",
+    "intermediate_questions": [
+      "When was Mike Epps born?",
+      "When was the movie 'Next Friday' released?",
+      "What was the age of a person born on {answer_1} on the date {answer_2}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
+    "question": "who wrote the theme song for the movie ghostbusters (1984)?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the theme song for the movie Ghostbusters (1984)?\")\nanswer_2: str = qa_model(\"Who wrote the song '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Bee Gees",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Stayin' Alive",
+      "answer_2": "Bee Gees"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Stayin' Alive\",\n  \"answer_2\": \"Bee Gees\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:04:44",
+    "intermediate_questions": [
+      "What is the theme song for the movie Ghostbusters (1984)?",
+      "Who wrote the song '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "55ea20e8-c0da-48be-8e02-d4d6bec6c27d",
+    "question": "when forest whitaker won his/her first oscar best actor, which movie won the best picture?",
+    "dsl_string": "answer_1: str = qa_model(\"For which movie did Forest Whitaker win his first Best Actor Oscar?\")\nanswer_2: str = qa_model(\"In what year did '{answer_1}' win the Best Actor Oscar?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which movie won Best Picture in {answer_2}?\", answer_2=answer_2)",
+    "final_answer": "No Country for Old Men",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Last King of Scotland",
+      "answer_2": "2007",
+      "answer_3": "No Country for Old Men"
+    },
+    "raw_response": "{\n  \"answer_1\": \"The Last King of Scotland\",\n  \"answer_2\": \"2007\",\n  \"answer_3\": \"No Country for Old Men\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:04:51",
+    "intermediate_questions": [
+      "For which movie did Forest Whitaker win his first Best Actor Oscar?",
+      "In what year did '{answer_1}' win the Best Actor Oscar?",
+      "Which movie won Best Picture in {answer_2}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "207250e7-d0a6-4b17-9072-5496c7ff6380",
+    "question": "what was taylor swifts age when she released her debut album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of Taylor Swift's debut album?\")\nanswer_2: str = qa_model(\"How old was Taylor Swift when she released '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "19",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Taylor Swift",
+      "answer_2": "19"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Taylor Swift\",\n  \"answer_2\": \"19\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:04:55",
+    "intermediate_questions": [
+      "What is the title of Taylor Swift's debut album?",
+      "How old was Taylor Swift when she released '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "5db90d97-9b5a-422b-a46a-ca401cfd2074",
+    "question": "can you tell me the name of the leading lady who starred in the film that won the best picture award at the 2007 oscars?",
+    "dsl_string": "answer_1: str = qa_model(\"What film won Best Picture at the 2007 Academy Awards?\")\nanswer_2: str = qa_model(\"Who was the leading lady in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Joaquin Phoenix",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Joaquin Phoenix"
+    },
+    "raw_response": "{\n  \"answer_1\": \"No Country for Old Men\",\n  \"answer_1\": \"Joaquin Phoenix\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:34",
+    "intermediate_questions": [
+      "What film won Best Picture at the 2007 Academy Awards?",
+      "Who was the leading lady in '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "54f26611-03ad-4284-95dc-015c050946b8",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 2018?",
+    "dsl_string": "answer_1: str = qa_model(\"Which film won the Best Picture Oscar in 2018?\")\nanswer_2: str = qa_model(\"Who is an actress who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Oscar Isaac",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Shape of Water",
+      "answer_2": "Oscar Isaac"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Shape of Water\",\n  \"answer_2\": \"Oscar Isaac\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:42",
+    "intermediate_questions": [
+      "Which film won the Best Picture Oscar in 2018?",
+      "Who is an actress who starred in '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "cfc875b9-4cac-456b-a7a8-df23c9dab754",
+    "question": "who was the first actress and what year to play the role of catwoman in a live-action movie?",
+    "dsl_string": "answer_1: str = qa_model(\"Who was the first actress to play Catwoman in a live-action movie?\")\nanswer_2: str = qa_model(\"In what year was the first live-action movie starring {answer_1} as Catwoman released?\", answer_1=answer_1)",
+    "final_answer": "2004",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Halle Berry",
+      "answer_2": "2004"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Halle Berry\",\n  \"answer_2\": \"2004\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:49",
+    "intermediate_questions": [
+      "Who was the first actress to play Catwoman in a live-action movie?",
+      "In what year was the first live-action movie starring {answer_1} as Catwoman released?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "92e81984-b349-493a-b735-6b6e90cccb75",
+    "question": "what country is the company that developed fuga: melodies of steel 2 based in?",
+    "dsl_string": "answer_1: str = qa_model(\"Who developed Fuga: Melodies of Steel 2?\")\nanswer_2: str = qa_model(\"What country is {answer_1} based in?\", answer_1=answer_1)",
+    "final_answer": "United Kingdom",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Team17",
+      "answer_2": "United Kingdom"
+    },
+    "raw_response": "{\"answer_1\": \"Team17\", \"answer_2\": \"United Kingdom\"}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:05:51",
+    "intermediate_questions": [
+      "Who developed Fuga: Melodies of Steel 2?",
+      "What country is {answer_1} based in?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "e6fe70a3-61b9-4b6f-b953-9ec181806b7d",
+    "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 1993?",
+    "dsl_string": "answer_1: str = qa_model(\"Which film won the Best Picture Oscar in 1993?\")\nanswer_2: str = qa_model(\"Who is an actress who starred in '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Liam Neeson",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Schindler's List",
+      "answer_2": "Liam Neeson"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Schindler's List\",\n  \"answer_2\": \"Liam Neeson\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:07:45",
+    "intermediate_questions": [
+      "Which film won the Best Picture Oscar in 1993?",
+      "Who is an actress who starred in '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "6bafd51e-ba95-4f7f-b06f-4a1661f788a8",
+    "question": "when tom hanks won their first academy award for best actor, which film was recognized as the best picture?",
+    "dsl_string": "answer_1: str = qa_model(\"In what year did Tom Hanks win his first Academy Award for Best Actor?\")\nanswer_2: str = qa_model(\"Which film won Best Picture at the Academy Awards in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Philadelphia",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1994",
+      "answer_2": "Philadelphia"
+    },
+    "raw_response": "{\n  \"answer_1\": \"1994\",\n  \"answer_2\": \"Philadelphia\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:06",
+    "intermediate_questions": [
+      "In what year did Tom Hanks win his first Academy Award for Best Actor?",
+      "Which film won Best Picture at the Academy Awards in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "e042412e-c4f6-4a2e-b8c2-e550cbb3a144",
+    "question": "who was the first actress to play the role of a female assassin in a live-action movie?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the first live-action movie to feature a female assassin?\")\nanswer_2: str = qa_model(\"Who played the female assassin in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Julie Christie",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Man Who Would Be King",
+      "answer_2": "Julie Christie"
+    },
+    "raw_response": "{\n  \"answer_1\": \"The Man Who Would Be King\",\n  \"answer_2\": \"Julie Christie\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:38",
+    "intermediate_questions": [
+      "What was the first live-action movie to feature a female assassin?",
+      "Who played the female assassin in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "fd3e847c-5742-46fd-be45-3a07189f226a",
+    "question": "who finished in second the year max verstappen won his first championship?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Max Verstappen win his first Formula 1 World Championship?\")\nanswer_2: str = qa_model(\"Who finished second in the Formula 1 World Championship in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Lewis Hamilton",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2021",
+      "answer_2": "Lewis Hamilton"
+    },
+    "raw_response": "{\n  \"answer_1\": \"2021\",\n  \"answer_2\": \"Lewis Hamilton\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:08:41",
+    "intermediate_questions": [
+      "When did Max Verstappen win his first Formula 1 World Championship?",
+      "Who finished second in the Formula 1 World Championship in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "758a8ddc-41d5-4175-a41c-c31fb1e1fc97",
+    "question": "how did the nasdaq composite index perform the year of the covid crash?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was the COVID crash?\")\nanswer_2: str = qa_model(\"How did the Nasdaq Composite Index perform in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "-34.89%",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2020",
+      "answer_2": "-34.89%"
+    },
+    "raw_response": "{\n  \"answer_1\": \"2020\",\n  \"answer_2\": \"-34.89%\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:10:49",
+    "intermediate_questions": [
+      "What year was the COVID crash?",
+      "How did the Nasdaq Composite Index perform in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "765b506f-a77a-406e-88ad-05a08b549b02",
+    "question": "what is the symbol of the constellation that includes altair?",
+    "dsl_string": "answer_1: str = qa_model(\"What constellation includes the star Altair?\")\nanswer_2: str = qa_model(\"What is the symbol of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "\ud83e\ude90",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Aquila",
+      "answer_2": "\ud83e\ude90"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Aquila\",\n  \"answer_2\": \"\ud83e\ude90\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:08",
+    "intermediate_questions": [
+      "What constellation includes the star Altair?",
+      "What is the symbol of {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37",
+    "question": "can you tell me which country the artist who won the best new artist in 54th grammy (2011) was born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who won Best New Artist at the 54th Grammy Awards?\")\nanswer_2: str = qa_model(\"Which country was {answer_1} born in?\", answer_1=answer_1)",
+    "final_answer": "United States",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Beyonc\u00e9 Knowles",
+      "answer_2": "United States"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Beyonc\u00e9 Knowles\",\n  \"answer_2\": \"United States\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:15",
+    "intermediate_questions": [
+      "Who won Best New Artist at the 54th Grammy Awards?",
+      "Which country was {answer_1} born in?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "7d02db15-45be-4168-99da-a5e0a48fbd9e",
+    "question": "what is the top artist in the most popular music genre in 2015?",
+    "dsl_string": "answer_1: str = qa_model(\"What was the most popular music genre in 2015?\")\nanswer_2: str = qa_model(\"Who was the top artist in the {answer_1} genre in 2015?\", answer_1=answer_1)",
+    "final_answer": "Taylor Swift",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Pop",
+      "answer_2": "Taylor Swift"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Pop\",\n  \"answer_2\": \"Taylor Swift\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:12:41",
+    "intermediate_questions": [
+      "What was the most popular music genre in 2015?",
+      "Who was the top artist in the {answer_1} genre in 2015?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "67a1ef25-0e22-4224-a90e-f9fc9374a479",
+    "question": "at the time gary oldman won their first best actor oscar, which movie was honored with the best picture award?",
+    "dsl_string": "answer_1: str = qa_model(\"When did Gary Oldman win his first Best Actor Oscar?\")\nanswer_2: str = qa_model(\"Which movie won the Best Picture award in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "The Pianist",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "2003-12-27",
+      "answer_2": "The Pianist"
+    },
+    "raw_response": "{\n  \"answer_1\": \"2003-12-27\",\n  \"answer_2\": \"The Pianist\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:13:49",
+    "intermediate_questions": [
+      "When did Gary Oldman win his first Best Actor Oscar?",
+      "Which movie won the Best Picture award in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "470ed1c7-8a71-4c0c-9be8-bb1fe82ce59f",
+    "question": "what is the elevation of the capital of ohio?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the capital of Ohio?\")\nanswer_2: str = qa_model(\"What is the elevation of {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "178m",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Columbus",
+      "answer_2": "178m"
+    },
+    "raw_response": "{\"answer_1\": \"Columbus\", \"answer_2\": \"178m\"}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:13:52",
+    "intermediate_questions": [
+      "What is the capital of Ohio?",
+      "What is the elevation of {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "9db3fe70-c7e9-4f0d-bba7-647bb246df99",
+    "question": "at what age was michelle trachtenberg in her film debut?",
+    "dsl_string": "answer_1: str = qa_model(\"What was Michelle Trachtenberg's film debut?\")\nanswer_2: str = qa_model(\"How old was Michelle Trachtenberg when '{answer_1}' was released?\", answer_1=answer_1)",
+    "final_answer": "14",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The West Wing",
+      "answer_2": "14"
+    },
+    "raw_response": "{\n  \"answer_1\": \"The West Wing\",\n  \"answer_2\": \"14\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:11",
+    "intermediate_questions": [
+      "What was Michelle Trachtenberg's film debut?",
+      "How old was Michelle Trachtenberg when '{answer_1}' was released?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "21da19e6-56a8-439a-92ec-09d3af005ac6",
+    "question": "when did drake release his first album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is Drake's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released?\", answer_1=answer_1)",
+    "final_answer": "2010-10-19",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Thank Me Later",
+      "answer_2": "2010-10-19"
+    },
+    "raw_response": "{\"answer_1\": \"Thank Me Later\", \"answer_2\": \"2010-10-19\"}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:44",
+    "intermediate_questions": [
+      "What is Drake's first album?",
+      "When was '{answer_1}' released?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "1b4e6ba6-f847-432b-a109-83b191589bc4",
+    "question": "who was head coach of the colts in peyton manning's rookie year?",
+    "dsl_string": "answer_1: str = qa_model(\"What year was Peyton Manning's rookie year in the NFL?\")\nanswer_2: str = qa_model(\"Who was the head coach of the Indianapolis Colts in {answer_1}?\", answer_1=answer_1)",
+    "final_answer": "Herman Edwards",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "1998",
+      "answer_2": "Herman Edwards"
+    },
+    "raw_response": "{\n  \"answer_1\": \"1998\",\n  \"answer_2\": \"Herman Edwards\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:14:46",
+    "intermediate_questions": [
+      "What year was Peyton Manning's rookie year in the NFL?",
+      "Who was the head coach of the Indianapolis Colts in {answer_1}?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "e1685144-072d-498c-a0bf-d2ca9ad939fa",
+    "question": "what is the first song on drake's second album?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of Drake's second album?\")\nanswer_2: str = qa_model(\"What is the first song on the album '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Best I Ever Had",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Take Care",
+      "answer_2": "Best I Ever Had"
+    },
+    "raw_response": "{\"answer_1\": \"Take Care\" , \"answer_2\": \"Best I Ever Had\"}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:07",
+    "intermediate_questions": [
+      "What is the title of Drake's second album?",
+      "What is the first song on the album '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "8b5b18ec-269d-4be9-8fcb-6eebacd3ddd2",
+    "question": "what school did the 2016 heisman trophy winner play for?",
+    "dsl_string": "answer_1: str = qa_model(\"Who won the Heisman Trophy in 2016?\")\nanswer_2: str = qa_model(\"What school did {answer_1} play for?\", answer_1=answer_1)",
+    "final_answer": "Texas Tech Red Raiders",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Patrick Mahomes",
+      "answer_2": "Texas Tech Red Raiders"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Patrick Mahomes\",\n  \"answer_2\": \"Texas Tech Red Raiders\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:15:56",
+    "intermediate_questions": [
+      "Who won the Heisman Trophy in 2016?",
+      "What school did {answer_1} play for?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "41dea43b-d187-4844-b33a-a46e3879dd96",
+    "question": "how many locations were filmed in the bourne movie released in 2004?",
+    "dsl_string": "answer_1: str = qa_model(\"What is the title of the Bourne movie released in 2004?\")\nanswer_2: str = qa_model(\"How many filming locations were used for '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "12",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "The Bourne Identity",
+      "answer_2": "12"
+    },
+    "raw_response": "{\n  \"answer_1\": \"The Bourne Identity\",\n  \"answer_2\": \"12\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:16:01",
+    "intermediate_questions": [
+      "What is the title of the Bourne movie released in 2004?",
+      "How many filming locations were used for '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "8895f09f-1ccf-49fe-9ab0-dbeabc3a2d54",
+    "question": "what country is prince harry's wife from?",
+    "dsl_string": "answer_1: str = qa_model(\"Who is Prince Harry's wife?\")\nanswer_2: str = qa_model(\"What country is {answer_1} from?\", answer_1=answer_1)",
+    "final_answer": "United States",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Meghan Markle",
+      "answer_2": "United States"
+    },
+    "raw_response": "{\"answer_1\": \"Meghan Markle\", \"answer_2\": \"United States\"}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:16:10",
+    "intermediate_questions": [
+      "Who is Prince Harry's wife?",
+      "What country is {answer_1} from?"
+    ],
+    "gold_intermediate_answers": []
+  },
+  {
+    "id": "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d",
+    "question": "can you tell me the name of the artist who won the award for song of the year in 49th grammy (2006)?",
+    "dsl_string": "answer_1: str = qa_model(\"What song won 'Song of the Year' at the 49th Grammy Awards?\")\nanswer_2: str = qa_model(\"Who is the artist of the song '{answer_1}'?\", answer_1=answer_1)",
+    "final_answer": "Bob Dylan",
+    "explanation": "",
+    "intermediate_answers": {
+      "answer_1": "Blowin' in the Wind",
+      "answer_2": "Bob Dylan"
+    },
+    "raw_response": "{\n  \"answer_1\": \"Blowin' in the Wind\",\n  \"answer_2\": \"Bob Dylan\"\n}",
+    "model": "Qwen/Qwen3-8B",
+    "success": true,
+    "timestamp": "2026-01-01 22:16:40",
+    "intermediate_questions": [
+      "What song won 'Song of the Year' at the 49th Grammy Awards?",
+      "Who is the artist of the song '{answer_1}'?"
+    ],
+    "gold_intermediate_answers": []
   }
 ]

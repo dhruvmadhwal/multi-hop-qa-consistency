@@ -67,17 +67,9 @@
     "correct": 0,
     "reasoning": "The prediction 'Kyoto' directly contradicts the gold answer 'Prague'. These are distinct cities."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The prediction exactly matches the gold answer."
-  },
   "0be6fbb1": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
-  },
-  "0cdc9dbd": {
-    "correct": 0,
-    "reasoning": "The gold answer 'The Arbiter' is the correct second playable character in Halo 2. The prediction lists 'Cortana' who is not a playable character, and 'Master Chief' who is the primary (first) playable character, not the second. Therefore, the prediction is incorrect."
   },
   "0d5042b0": {
     "correct": 1,
@@ -1150,5 +1142,45 @@
   "fe87e76a": {
     "correct": 1,
     "reasoning": "The gold and prediction dates represent the same calendar date (March 8, 2011), just in different formats. This falls under normalization and formatting tolerance."
+  },
+  "0d0d5bac": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'4\"' converts to approximately 1.6256 meters (5 feet * 0.3048 m/foot + 4 inches * 0.0254 m/inch = 1.524 m + 0.1016 m = 1.6256 m). The prediction is '1.65 m'. The absolute difference is |1.65 - 1.6256| = 0.0244 m. According to the numeric tolerance rule, 'Accept |a − b| ≤ max(0.5, 1% of the reference)'. Here, 1% of the reference (1.6256 m) is 0.016256 m. The maximum of 0.5 and 0.016256 is 0.5. Since the difference (0.0244 m) is less than or equal to 0.5 m, the prediction is considered correct."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "The prediction 'yes' is identical to the gold answer 'Yes', ignoring case."
+  },
+  "234caafb": {
+    "correct": 1,
+    "reasoning": "The prediction includes the gold fact 'Toronto' (normalized to 'Toronto, Ontario') and adds extra, non-contradictory information ('Honolulu, Hawaii'). Since the question 'Where did X grow up?' can have multiple valid locations, the additional detail does not contradict the gold fact."
+  },
+  "3723563b": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
+  },
+  "6fcc9216": {
+    "correct": 1,
+    "reasoning": "The prediction 'yes' is identical to the gold answer 'Yes', ignoring case. Both affirm the question."
+  },
+  "7d128d9d": {
+    "correct": 0,
+    "reasoning": "The gold answer is 5'9\" (69 inches) and the prediction is 5'11\" (71 inches). The absolute difference is 2 inches. The allowed tolerance is max(0.5, 1% of 69) = max(0.5, 0.69) = 0.69 inches. Since 2 inches > 0.69 inches, the values are not within the acceptable numeric tolerance."
+  },
+  "ac27f0ef": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'6\"' converts to approximately 1.6764 meters. The prediction is '1.75 m'. The absolute difference is |1.75 - 1.6764| = 0.0736 meters. The percentage difference relative to the gold value is (0.0736 / 1.6764) * 100% = 4.39%. According to the numeric expressions rule for naturally drifting values (like height), values within a 1–5.5 percentage-point window are considered equivalent. Since 4.39% falls within this window, the prediction is correct."
+  },
+  "d8eaa37c": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' exactly matches the gold answer 'No'."
+  },
+  "eda78dda": {
+    "correct": 1,
+    "reasoning": "The gold answer is 73 and the prediction is 74. For naturally drifting values like ages, the numeric expression rule allows for a difference if the relative difference is within a 5.5 percentage-point window. The relative difference is |74 - 73| / max(73, 74) = 1 / 74 ≈ 0.0135 or 1.35%. Since 1.35% is less than 5.5%, the values are considered equivalent."
+  },
+  "fef562a9": {
+    "correct": 1,
+    "reasoning": "The prediction 'No' directly matches the gold answer 'No'."
   }
 }

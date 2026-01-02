@@ -480,35 +480,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"On what date was {answer_1} born?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How old would {answer_2} be if they were alive today?\", answer_2=answer_2)",
-    "gold_hops": [
-      "Who is the current manager of the Philadelphia Phillies?",
-      "How old is {answer_1}?"
-    ],
-    "model_hops": [
-      "Who is the current manager of the Philadelphia Phillies?",
-      "On what date was {answer_1} born?",
-      "How old would {answer_2} be if they were alive today?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 3,
-    "hop_ratio": 1.5,
-    "hop_diff": 1,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 0.6666666666666666,
-    "recall": 1.0,
-    "f1": 0.8,
-    "equivalent_final": 1
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "gold_dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -535,34 +506,6 @@
     "precision": 0.3333333333333333,
     "recall": 0.5,
     "f1": 0.4,
-    "equivalent_final": 0
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"What are the names of the two games after the original Halo game?\")\nanswer_2: str = qa_model(\"Who is the second playable character in '{answer_1}'\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who is the second playable character in the second Halo game?",
-      "Is {answer_1} also the second playable character in the third Halo game?"
-    ],
-    "model_hops": [
-      "What are the names of the two games after the original Halo game?",
-      "Who is the second playable character in '{answer_1}'"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 0\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 0
-    },
-    "matches": 0,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": 0.0,
     "equivalent_final": 0
   },
   {

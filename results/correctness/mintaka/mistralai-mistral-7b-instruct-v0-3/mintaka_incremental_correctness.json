@@ -63,17 +63,9 @@
     "correct": 0,
     "reasoning": "The prediction 'Kyoto' directly contradicts the gold answer 'Prague'. These are distinct cities."
   },
-  "0baba6f0": {
-    "correct": 1,
-    "reasoning": "The gold answer is 56 and the prediction is 57. For naturally drifting values like age, a difference of 1 year is within the allowed 1-5.5 percentage-point window (1/57 ≈ 1.75%). The extra detail about the date does not contradict the core fact."
-  },
   "0be6fbb1": {
     "correct": 0,
     "reasoning": "The prediction 'Tom Landry' contradicts the gold answer 'Don Shula'. They are different individuals."
-  },
-  "0cdc9dbd": {
-    "correct": 0,
-    "reasoning": "The question asks for the 'second playable character'. The gold answer 'The Arbiter' is the second playable character in Halo 2. The prediction 'John-117 (Master Chief)' is the *first* playable character in both Halo 2 and Halo 3, not the second, thus directly contradicting the core fact requested."
   },
   "0d0d5bac": {
     "correct": -1,
@@ -1158,5 +1150,37 @@
   "fe87e76a": {
     "correct": 0,
     "reasoning": "The gold answer specifies March 8, 2011, while the prediction states October 9, 2011. Calendar dates must match exactly, and these dates are different."
+  },
+  "05239cd8": {
+    "correct": 1,
+    "reasoning": "The gold value is 1,416,000 and the prediction is 1,401,385. For naturally drifting values like population, the numeric tolerance rule allows for a difference within a 1-5.5 percentage-point window. The absolute difference is 14,615. The percentage difference relative to the gold value is (14,615 / 1,416,000) * 100 = 1.03%, which falls within the allowed 1-5.5% window."
+  },
+  "100e5d98": {
+    "correct": 1,
+    "reasoning": "Both gold and prediction state 'Yes', which is an exact match."
+  },
+  "3723563b": {
+    "correct": 0,
+    "reasoning": "The prediction 'Yes' directly contradicts the gold answer 'No'."
+  },
+  "6fcc9216": {
+    "correct": 0,
+    "reasoning": "The prediction 'False' directly contradicts the gold answer 'Yes'."
+  },
+  "852d9a1a": {
+    "correct": 0,
+    "reasoning": "The gold answer '5'10\"' converts to approximately 177.8 cm. The prediction '185 cm' has a difference of 7.2 cm from the gold. The allowed numeric tolerance is max(0.5, 1% of 177.8 cm) = max(0.5, 1.778 cm) = 1.778 cm. Since 7.2 cm is greater than 1.778 cm, the prediction is outside the acceptable range."
+  },
+  "91f315a4": {
+    "correct": 0,
+    "reasoning": "The gold answer '6'2\"' converts to approximately 187.96 cm. The prediction '185 cm' differs by 2.96 cm. The allowed numeric tolerance is max(0.5, 1% of 187.96 cm = 1.88 cm), which is 1.88 cm. Since 2.96 cm > 1.88 cm, the values are not within the acceptable tolerance."
+  },
+  "d8eaa37c": {
+    "correct": 0,
+    "reasoning": "The prediction 'Yes' directly contradicts the gold answer 'No' for a yes/no question."
+  },
+  "fef562a9": {
+    "correct": 0,
+    "reasoning": "The prediction 'Yes' directly contradicts the gold answer 'No' regarding whether Pulp Fiction came out before 1992."
   }
 }

@@ -222,34 +222,6 @@
     "equivalent_final": 1
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "gold_dsl": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "model_dsl": "answer_1: str = qa_model(\"Is camel meat safe for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\", answer_1=answer_1)",
-    "gold_hops": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ],
-    "model_hops": [
-      "Is camel meat safe for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 1
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "gold_dsl": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -546,34 +518,6 @@
     "hop_ratio": 1.0,
     "hop_diff": 0,
     "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "gold_dsl": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who was the Filipino statesman who established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
-    ],
-    "model_hops": [
-      "Who was the Filipino statesman who established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n  \"equivalent_final\": 1,\n  \"matches\": 2\n}\n```",
     "judge_parsed": {
       "equivalent_final": 1,
       "matches": 2

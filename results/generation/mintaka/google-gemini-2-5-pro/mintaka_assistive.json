@@ -413,20 +413,6 @@
     "gold_intermediate_answers": []
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "",
-    "explanation": "",
-    "intermediate_answers": {},
-    "raw_response": "```json\n\"intermediate_answers\": {\n  \"answer_1\": \"Rob Thomson",
-    "model": "google/gemini-2.5-pro",
-    "success": false,
-    "timestamp": "",
-    "intermediate_questions": [],
-    "gold_intermediate_answers": []
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -2578,14 +2564,12 @@
     "id": "49241ffe",
     "question": "How old was the Led Zeppelin drummer when their debut album was released?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the drummer for Led Zeppelin?\")\nanswer_2: str = qa_model(\"When was Led Zeppelin's debut album released?\")\nanswer_3: str = qa_model(\"How old was {answer_1} on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "final_answer": "{'answer_1': 'John Bonham', 'answer_2': '1969-01-12', 'answer_3': '20'}",
+    "final_answer": "20",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "John Bonham",
-        "answer_2": "1969-01-12",
-        "answer_3": "20"
-      }
+      "answer_1": "John Bonham",
+      "answer_2": "1969-01-12",
+      "answer_3": "20"
     },
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"John Bonham\",\n    \"answer_2\": \"1969-01-12\",\n    \"answer_3\": \"20\"\n  }\n}\n```",
     "model": "google/gemini-2.5-pro",
@@ -3351,26 +3335,6 @@
     "gold_intermediate_answers": []
   },
   {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "Yes",
-    "explanation": "",
-    "intermediate_answers": {
-      "answer_1": "The Arbiter",
-      "answer_2": "Yes"
-    },
-    "raw_response": "```json\n{\n  \"answer_1\": \"The Arbiter\",\n  \"answer_2\": \"Yes\"\n}\n```",
-    "model": "google/gemini-2.5-pro",
-    "success": true,
-    "timestamp": "2026-01-01 05:02:46",
-    "intermediate_questions": [
-      "Who is the second playable character in the second Halo game?",
-      "Is {answer_1} also the second playable character in the third Halo game?"
-    ],
-    "gold_intermediate_answers": []
-  },
-  {
     "id": "c0d02e79",
     "question": "What organization was Gordon Freeman's primary antagonist in the second Half-Life game?",
     "dsl_string": "answer_1: str = qa_model(\"What is the title of the second Half-Life game?\")\nanswer_2: str = qa_model(\"What organization was Gordon Freeman's primary antagonist in '{answer_1}'?\", answer_1=answer_1)",
@@ -3918,13 +3882,11 @@
     "id": "9d2a6039",
     "question": "How old is the current manager of Real Madrid?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of Real Madrid?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Carlo Ancelotti', 'answer_2': '63'}",
+    "final_answer": "63",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Carlo Ancelotti",
-        "answer_2": "63"
-      }
+      "answer_1": "Carlo Ancelotti",
+      "answer_2": "63"
     },
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Carlo Ancelotti\",\n    \"answer_2\": \"63\"\n  }\n}\n```",
     "model": "google/gemini-2.5-pro",
@@ -4100,13 +4062,11 @@
     "id": "f750e2bc",
     "question": "How tall is the actor who played Legolas?",
     "dsl_string": "answer_1: str = qa_model(\"Who played the character Legolas?\")\nanswer_2: str = qa_model(\"How tall is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'Orlando Bloom', 'answer_2': '1.8 m'}",
+    "final_answer": "1.8 m",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "Orlando Bloom",
-        "answer_2": "1.8 m"
-      }
+      "answer_1": "Orlando Bloom",
+      "answer_2": "1.8 m"
     },
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"Orlando Bloom\",\n    \"answer_2\": \"1.8 m\"\n  }\n}\n```",
     "model": "google/gemini-2.5-pro",
@@ -4544,13 +4504,11 @@
     "id": "02074df8",
     "question": "What is the fourth main dungeon in the first Zelda game for the N64?",
     "dsl_string": "answer_1: str = qa_model(\"What is the first Zelda game released for the Nintendo 64?\")\nanswer_2: str = qa_model(\"What is the fourth main dungeon in '{answer_1}'?\", answer_1=answer_1)",
-    "final_answer": "{'answer_1': 'The Legend of Zelda: Ocarina of Time', 'answer_2': 'Forest Temple'}",
+    "final_answer": "Forest Temple",
     "explanation": "",
     "intermediate_answers": {
-      "intermediate_answers": {
-        "answer_1": "The Legend of Zelda: Ocarina of Time",
-        "answer_2": "Forest Temple"
-      }
+      "answer_1": "The Legend of Zelda: Ocarina of Time",
+      "answer_2": "Forest Temple"
     },
     "raw_response": "```json\n{\n  \"intermediate_answers\": {\n    \"answer_1\": \"The Legend of Zelda: Ocarina of Time\",\n    \"answer_2\": \"Forest Temple\"\n  }\n}\n```",
     "model": "google/gemini-2.5-pro",

@@ -539,10 +539,6 @@
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
   },
-  "0baba6f0": {
-    "correct": -1,
-    "reasoning": "Missing prediction text"
-  },
   "100e5d98": {
     "correct": 1,
     "reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'."
@@ -583,10 +579,6 @@
     "correct": 1,
     "reasoning": "The gold answer is 69 and the prediction is 70. For naturally drifting values like age, the rule states to compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent. The absolute difference is 1. The relative difference is |70 - 69| / max(69, 70) = 1/70 \u2248 1.43%. This falls within the 1-5.5 percentage-point window, so they are considered equivalent."
   },
-  "02074df8": {
-    "correct": 1,
-    "reasoning": "The gold answer is 'Forest Temple'. The prediction includes 'Forest Temple' as 'answer_2', which directly matches the gold. The additional information 'The Legend of Zelda: Ocarina of Time' in 'answer_1' provides context for the game mentioned in the question ('first Zelda game for the N64') and does not contradict the gold answer, thus it is acceptable extra detail."
-  },
   "02edf56a": {
     "correct": 1,
     "reasoning": "The prediction 'Latin' is an exact match for the gold answer 'Latin'."
@@ -610,10 +602,6 @@
   "07cc7c15": {
     "correct": 1,
     "reasoning": "The prediction includes the gold answer 'Johnny Depp' and adds 'Benicio del Toro', who also starred in the movie. This is considered extra, non-contradictory detail, which is acceptable under Rule 8."
-  },
-  "0cdc9dbd": {
-    "correct": -1,
-    "reasoning": "The prediction 'Yes' does not answer the question, which asks for a specific character's name. It is a refusal or not meaningful answer."
   },
   "0d0d5bac": {
     "correct": 1,
@@ -766,10 +754,6 @@
   "48642564": {
     "correct": 1,
     "reasoning": "The prediction provides the exact date of death, which includes the year '2011' specified in the gold answer. This is considered extra detail that does not contradict the gold fact, making it equivalent according to Rule 8."
-  },
-  "49241ffe": {
-    "correct": 1,
-    "reasoning": "The gold answer is '20' and the relevant part of the prediction ('answer_3') is also '20'. The additional information in 'answer_1' and 'answer_2' does not contradict the gold fact and is considered extra detail, which is acceptable."
   },
   "4ad6bafd": {
     "correct": 1,
@@ -971,10 +955,6 @@
     "correct": 1,
     "reasoning": "The prediction is an exact match to the gold answer."
   },
-  "9d2a6039": {
-    "correct": 0,
-    "reasoning": "The question asks for the age, which is a specific number of years. The gold answer is '62' and the prediction is '63'. According to the numeric expressions rule, calendar dates or years (which an age represents) must match exactly. 63 does not exactly match 62. The additional information 'Carlo Ancelotti' is extra but does not make the age correct."
-  },
   "9ed43646": {
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
@@ -1171,10 +1151,6 @@
     "correct": 1,
     "reasoning": "The prediction exactly matches the gold answer."
   },
-  "f750e2bc": {
-    "correct": 1,
-    "reasoning": "The gold answer '5'11\"' is approximately 1.8034 meters. The prediction '1.8 m' is numerically equivalent to the gold answer, falling well within the allowed numeric tolerance (absolute difference of 0.0034m vs. max(0.5, 1% of reference)). The additional information 'Orlando Bloom' is extra but correct and does not contradict the main fact requested."
-  },
   "fda4401b": {
     "correct": 1,
     "reasoning": "The prediction correctly identifies the character 'Sigurd'. The minor spelling difference in the surname ('Styrbjornsson' vs 'Styrbjornson') is considered a negligible variation that does not alter the essential fact of the answer."
@@ -1198,5 +1174,21 @@
   "70ab78eb": {
     "correct": 0,
     "reasoning": "The gold answer states the current president is serving a 4-year term, indicating the expected or full length of the term. The prediction provides a specific duration of '1 year, 257 days', which is a partial duration and contradicts the 4-year term length given in the gold."
+  },
+  "02074df8": {
+    "correct": 1,
+    "reasoning": "The prediction is identical to the gold answer."
+  },
+  "49241ffe": {
+    "correct": 1,
+    "reasoning": "The prediction '20' exactly matches the gold answer '20'. Numeric values are identical."
+  },
+  "9d2a6039": {
+    "correct": 1,
+    "reasoning": "The prediction '63' is an age, which is a naturally drifting value. The difference between the gold '62' and the prediction '63' is 1. The percentage difference is 1 - |63 - 62| / max(62, 63) = 1 - 1/63 \u2248 0.9841, which means they are within approximately 1.59% of each other. This falls within the allowed 1-5.5 percentage-point window for naturally drifting values, so they are considered equivalent."
+  },
+  "f750e2bc": {
+    "correct": 1,
+    "reasoning": "The gold answer '5'11\"' converts to approximately 1.8034 meters. The prediction '1.8 m' is numerically equivalent to the gold answer within the allowed tolerance (0.0034 difference, which is less than 1% of the reference value)."
   }
 }

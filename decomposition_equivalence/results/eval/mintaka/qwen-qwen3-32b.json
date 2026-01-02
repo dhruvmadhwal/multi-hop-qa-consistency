@@ -479,34 +479,6 @@
     "equivalent_final": 0
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who is the current manager of the Philadelphia Phillies?",
-      "How old is {answer_1}?"
-    ],
-    "model_hops": [
-      "Who is the current manager of the Philadelphia Phillies?",
-      "How old is {answer_1}?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 1,\n \"matches\": 2\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 1,
-      "matches": 2
-    },
-    "matches": 2,
-    "precision": 1.0,
-    "recall": 1.0,
-    "f1": 1.0,
-    "equivalent_final": 1
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "gold_dsl": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -533,34 +505,6 @@
     "recall": 1.0,
     "f1": 1.0,
     "equivalent_final": 1
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "gold_dsl": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "model_dsl": "answer_1: str = qa_model(\"What is the name of the second playable character in Halo 2?\")\nanswer_2: str = qa_model(\"Is {answer_1} also one of the playable characters in Halo 3?\", answer_1=answer_1)",
-    "gold_hops": [
-      "Who is the second playable character in the second Halo game?",
-      "Is {answer_1} also the second playable character in the third Halo game?"
-    ],
-    "model_hops": [
-      "What is the name of the second playable character in Halo 2?",
-      "Is {answer_1} also one of the playable characters in Halo 3?"
-    ],
-    "gold_hop_count": 2,
-    "model_hop_count": 2,
-    "hop_ratio": 1.0,
-    "hop_diff": 0,
-    "judge_raw": "```json\n{\n \"equivalent_final\": 0,\n \"matches\": 1\n}\n```",
-    "judge_parsed": {
-      "equivalent_final": 0,
-      "matches": 1
-    },
-    "matches": 1,
-    "precision": 0.5,
-    "recall": 0.5,
-    "f1": 0.5,
-    "equivalent_final": 0
   },
   {
     "id": "0d0d5bac",

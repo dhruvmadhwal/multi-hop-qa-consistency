@@ -1,80 +1,8 @@
 [
   {
-    "id": "7bb29eb4-12f9-45f9-bf8a-66832b3c8962",
-    "question": "how many 3-point attempts did steve nash average per game in seasons he made the 50-40-90 club?",
-    "dsl": "answer_1: str = qa_model(\"In which seasons did Steve Nash achieve the 50-40-90 club?\")\nanswer_2: str = qa_model(\"What were Steve Nash's statistics in those '{answer_1}' seasons?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was Steve Nash's average number of 3-point attempts per game in those '{answer_1}' seasons?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "31f7aaad-f732-45b9-8cf8-5563974ba2ac",
-    "question": "on which date did sgml distribute dividends the first time",
-    "dsl": "answer_1: str = qa_model(\"What is SGML?\")\nanswer_2: str = qa_model(\"Is {answer_1} a publicly traded company?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"When did {answer_1} first distribute dividends?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "642bbc21-ed9d-42e7-8455-382a6f2b0f08",
-    "question": "which player took home grand slam championship in 2017?",
-    "dsl": "answer_1: str = qa_model(\"Which Grand Slam championships were held in 2017?\")\nanswer_2: str = qa_model(\"Who won the {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "551d685a-1536-4c51-87f5-a73dc1f8b3c5",
     "question": "how long is the longest river in alabama?",
     "dsl": "answer_1: str = qa_model(\"What is the longest river in Alabama?\")\nanswer_2: str = qa_model(\"How long is {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4d59e9dc-3b8c-487b-aa45-f61f5505ee9e",
-    "question": "which movie was created first, a walk to remember or the notebook?",
-    "dsl": "answer_1: str = qa_model(\"What year was the movie 'A Walk to Remember' released?\")\nanswer_2: str = qa_model(\"What year was the movie 'The Notebook' released?\")\nanswer_3: str = qa_model(\"Which year comes first, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"Which movie was released in {answer_3}, 'A Walk to Remember' or 'The Notebook'?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8c0e2c35-4cee-4375-8f7e-8e4d14007ad2",
-    "question": "what is the name of the #1 single that shakira released in 2013?",
-    "dsl": "answer_1: str = qa_model(\"What singles did Shakira release in 2013?\")\nanswer_2: str = qa_model(\"Which one of {answer_1} reached number 1?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "508a207a-f44d-4d4d-b875-4615878d250d",
-    "question": "how many points did michael ruffin score for free throws in the game on 2000-11-11?",
-    "dsl": "answer_1: str = qa_model(\"Did Michael Ruffin play in an NBA game on 2000-11-11?\")\nanswer_2: str = qa_model(\"How many free throw attempts did Michael Ruffin make in the game on 2000-11-11?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many of his free throw attempts did Michael Ruffin make in the game on 2000-11-11?\", answer_2=answer_2) \nanswer_4: str = qa_model(\"How many points are awarded per made free throw in basketball?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is {answer_3} multiplied by {answer_4}?\", answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "58c1d9cb-83b5-46fa-a6a1-82b82b9b50de",
-    "question": "was jen halley involved in the production of any movies that were released between 2001 and 2013?",
-    "dsl": "answer_1: str = qa_model(\"What movies was Jen Halley involved in the production of?\")\nanswer_2: str = qa_model(\"What are the release years of the movies mentioned in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Were any of the release years found in '{answer_2}' between 2001 and 2013?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "35d9f1d3-9b51-4d69-9add-2adf20928b1b",
-    "question": "what score did elle get on the asat test in legally blonde?",
-    "dsl": "answer_1: str = qa_model(\"What test did Elle take to get into law school in Legally Blonde?\")\nanswer_2: str = qa_model(\"What score did Elle Woods get on the {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a250a5fc-76ed-4de1-8005-b0ac944cc004",
-    "question": "where was the first race of the 2011 f1 season?",
-    "dsl": "answer_1: str = qa_model(\"What was the first race of the 2011 F1 season?\")\nanswer_2: str = qa_model(\"Where was the '{answer_1}' held?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -96,30 +24,6 @@
     "success": true
   },
   {
-    "id": "c4dd5fa1-17a0-463e-84a6-510924cedb4d",
-    "question": "what was the final score of los angeles lakers's game on 2023-05-22?",
-    "dsl": "answer_1: str = qa_model(\"Did the Los Angeles Lakers play a game on 2023-05-22?\")\nanswer_2: str = qa_model(\"What was the opponent of the Los Angeles Lakers on 2023-05-22?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the final score of the Los Angeles Lakers vs {answer_2} game on 2023-05-22?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "2d866dcc-5a48-429d-8fc5-9117dfd4395f",
-    "question": "what was cj stroud's touchdown to interception ratio in his rookie season?",
-    "dsl": "answer_1: str = qa_model(\"Who is CJ Stroud?\")\nanswer_2: str = qa_model(\"What team drafted CJ Stroud?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What year was CJ Stroud's rookie season?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"How many touchdowns did CJ Stroud throw in his rookie season?\", answer_1=answer_1, answer_3=answer_3)\nanswer_5: str = qa_model(\"How many interceptions did CJ Stroud throw in his rookie season?\", answer_1=answer_1, answer_3=answer_3)\nanswer_6: str = qa_model(\"What is the touchdown to interception ratio of {answer_4} to {answer_5}?\", answer_4=answer_4, answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d2fa7ec0-3a12-4c3f-92d4-98b72805cbdb",
-    "question": "how many movies has andrew garfield been casted as spiderman",
-    "dsl": "answer_1: str = qa_model(\"Who plays Spider-Man in the Marvel Cinematic Universe starring Andrew Garfield?\")\nanswer_2: str = qa_model(\"How many movies has {answer_1} appeared in as Spider-Man?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"How many times was Andrew Garfield cast as Spider-man in those movies?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "03e3957a-3d2b-4386-a89f-1ad106512f3f",
     "question": "what was the profession of kim kardashian's second spouse?",
     "dsl": "answer_1: str = qa_model(\"Who is Kim Kardashian's second spouse?\")\nanswer_2: str = qa_model(\"What is the profession of {answer_1}?\", answer_1=answer_1)",
@@ -128,137 +32,9 @@
     "success": true
   },
   {
-    "id": "1443794f-87da-4e41-a425-ff08ab1b4640",
-    "question": "who founded rare beauty in 2019?",
-    "dsl": "answer_1: str = qa_model(\"What company is known as Rare Beauty?\")\nanswer_2: str = qa_model(\"Who founded {answer_1} in 2019?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f6ec3079-f18e-4360-bee2-e60bff63df8e",
-    "question": "what was the date twists in the cord (or) … other extensions of the telephone was released for public view?",
-    "dsl": "answer_1: str = qa_model(\"What are some notable extensions of the telephone?\")\nanswer_2: str = qa_model(\"When were 'Twists in the Cord' or other extensions like it available for public viewing?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "13ea1049-2593-4f93-a46e-89dc336f1e91",
     "question": "where did the lead designer of fortran get his m.s. from?",
     "dsl": "answer_1: str = qa_model(\"Who is the lead designer of Fortran?\")\nanswer_2: str = qa_model(\"Where did {answer_1} receive their Master's degree?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4a2872d3-db18-4242-b565-cbf87ebc1c92",
-    "question": "how many songs has the band the beatles released that have been recorded at abbey road studios?",
-    "dsl": "answer_1: str = qa_model(\"At which studio did The Beatles record most of their music?\")\nanswer_2: str = qa_model(\"Is {answer_1} also known as Abbey Road Studios?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many songs did The Beatles record at Abbey Road Studios?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "db186eae-480f-4fad-880d-37c7642af964",
-    "question": "who owned the company that published in touch weekly in 2000?",
-    "dsl": "answer_1: str = qa_model(\"What company published In Touch Weekly in 2000?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2000?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "b5cdaab3-9470-410c-98e4-4e6f6c4d6523",
-    "question": "who were the actors that played 3 main characters in the hangover?",
-    "dsl": "answer_1: str = qa_model(\"What are the names of the three main characters in the movie 'The Hangover'?\")\nanswer_2: str = qa_model(\"Who played the character '{answer_1.split(',')[0]}' in 'The Hangover'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who played the character '{answer_1.split(',')[1]}' in 'The Hangover'?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"Who played the character '{answer_1.split(',')[2]}' in 'The Hangover'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d32feb9a-e3f8-4c4b-bc31-83d8a2c441c3",
-    "question": "how many children does tom hanks have with his wife, rita wilson?",
-    "dsl": "answer_1: str = qa_model(\"Is Tom Hanks married to Rita Wilson?\")\nanswer_2: str = qa_model(\"How many children do Tom Hanks and Rita Wilson have together?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "13e98c1b-0893-43c7-b414-375ab0842ba8",
-    "question": "which movie has a higher budget, poor things or bob marley one love?",
-    "dsl": "answer_1: str = qa_model(\"What is the budget of the movie 'Poor Things'?\")\nanswer_2: str = qa_model(\"What is the budget of the movie 'Bob Marley: One Love'?\")\nanswer_3: str = qa_model(\"Which number is larger, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"If {answer_3} is {answer_1}, what movie had this budget?\", answer_1=answer_1, answer_3=answer_3)\nanswer_5: str = qa_model(\"If {answer_3} is {answer_2}, what movie had this budget?\", answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "2027d9ef-b0c4-425a-a22c-fb19f4582313",
-    "question": "who are the original bad boy pistons?",
-    "dsl": "answer_1: str = qa_model(\"What NBA team were known as the 'Bad Boys'?\")\nanswer_2: str = qa_model(\"Who were the original players on the '{answer_1}' team known as the 'Bad Boys'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "7409ebf3-1f98-405b-8a27-f683df661034",
-    "question": "between the great war and love again, which came out later?",
-    "dsl": "answer_1: str = qa_model(\"When was 'The Great War' by Sabaton released?\")\nanswer_2: str = qa_model(\"When was 'Love Again' by Dua Lipa released?\")\nanswer_3: str = qa_model(\"Which year comes later, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "1622c61a-c116-4623-8c0c-ba7265cfab0c",
-    "question": "was oklahoma city thunder's total offensive scoring output in 2022-12 more than houston rockets?",
-    "dsl": "answer_1: str = qa_model(\"What was Oklahoma City Thunder's total offensive scoring output in the 2021-2022 season?\")\nanswer_2: str = qa_model(\"What was Houston Rockets' total offensive scoring output in the 2021-2022 season?\")\nanswer_3: str = qa_model(\"Is {answer_1} greater than {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "526dc363-0164-44ae-b807-9c849e561aaf",
-    "question": "what kind of meat do koalas eat?",
-    "dsl": "answer_1: str = qa_model(\"What do koalas primarily eat?\")\nanswer_2: str = qa_model(\"Is {answer_1} a type of meat?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"If not, what kind of meat do koalas eat?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "89e63c8a-1be3-4790-a381-d56b0b022231",
-    "question": "which export product was traded more in 2015, cars or phone system devices?",
-    "dsl": "answer_1: str = qa_model(\"What were the total exports of cars in 2015?\")\nanswer_2: str = qa_model(\"What were the total exports of phone system devices in 2015?\")\nanswer_3: str = qa_model(\"Which is greater, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8057669d-3e4a-4d11-a9e0-20982e83cdae",
-    "question": "during the 2023-01 season, did miami heat end up scoring more points than oklahoma city thunder did?",
-    "dsl": "answer_1: str = qa_model(\"How many points did Miami Heat score during the 2023-01 season?\")\nanswer_2: str = qa_model(\"How many points did Oklahoma City Thunder score during the 2023-01 season?\")\nanswer_3: str = qa_model(\"Did {answer_1} exceed {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f22f77fb-145f-49a9-8652-ec0f2a85b014",
-    "question": "what's the language that garbage: one mile high... live was released publicly in?",
-    "dsl": "answer_1: str = qa_model(\"What album is 'Garbage: One Mile High... Live'?\")\nanswer_2: str = qa_model(\"In what languages were the tracks on '{answer_1}' sung?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8c17fc19-f436-45ab-bb67-b5a73c39cd41",
-    "question": "how many countries was \"inception\" filmed in?",
-    "dsl": "answer_1: str = qa_model(\"Where was the movie 'Inception' filmed?\")\nanswer_2: str = qa_model(\"How many countries are listed in {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a0dd8a0d-e8a9-46d7-b930-e30af0cb3671",
-    "question": "is annie the initial name this movie had?",
-    "dsl": "answer_1: str = qa_model(\"What is the original title of the movie Annie?\")\nanswer_2: str = qa_model(\"Was '{answer_1}' the initial name of the movie?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -288,73 +64,9 @@
     "success": true
   },
   {
-    "id": "5268e83b-ba85-44a3-b8eb-f3a494ed053f",
-    "question": "which hotel chain is paris hilton associated with?",
-    "dsl": "answer_1: str = qa_model(\"Who is Paris Hilton?\")\nanswer_2: str = qa_model(\"Which hotel chain is {answer_1} associated with?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "2654d54a-202e-438f-afa8-44738ebe40ce",
-    "question": "does a rhino or a grizzly bear weigh more?",
-    "dsl": "answer_1: str = qa_model(\"How much does a rhino typically weigh?\")\nanswer_2: str = qa_model(\"How much does a grizzly bear typically weigh?\")\nanswer_3: str = qa_model(\"Which weighs more, {answer_1} kg or {answer_2} kg?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "9f3cc83b-f753-48f4-89fd-8d38236525b0",
-    "question": "did the song the globe come out before the wedding?",
-    "dsl": "answer_1: str = qa_model(\"What is the release date of the song 'The Globe'?\")\nanswer_2: str = qa_model(\"What is the release date of the song 'The Wedding'?\")\nanswer_3: str = qa_model(\"Did {answer_1} come before {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "238128ae-937c-423b-a88d-7d7ec8ddbab8",
-    "question": "who is younger, timothee chalamet or tom holland?",
-    "dsl": "answer_1: str = qa_model(\"How old is Timothée Chalamet?\")\nanswer_2: str = qa_model(\"How old is Tom Holland?\")\nanswer_3: str = qa_model(\"Who is younger, someone who is {answer_1} years old or someone who is {answer_2} years old?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "020f4f35-eb92-4e66-b3f4-71a85a3f37c4",
     "question": "at what age did usher perform in the half time show of superbowl?",
     "dsl": "answer_1: str = qa_model(\"In what year did Usher perform in the Super Bowl halftime show?\")\nanswer_2: str = qa_model(\"How old was Usher in {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "2f05c8ec-33d1-4b2a-a73e-162385c50144",
-    "question": "how many actors were in the first matrix movie?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the first Matrix movie?\")\nanswer_2: str = qa_model(\"How many actors were in the cast of '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "b37f5b5c-39e8-49a4-939f-ffdc92967d8e",
-    "question": "what was the first movie to feature a person who can manipulate and control the fabric of reality itself?",
-    "dsl": "answer_1: str = qa_model(\"What is the term for a person who can manipulate and control the fabric of reality itself?\")\nanswer_2: str = qa_model(\"What movies feature a character with {answer_1} abilities?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the earliest release among the movies listed in {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d8d0c89f-6720-465e-b0d5-a0f7aeb9a2af",
-    "question": "was haunted house released before the year 1960?",
-    "dsl": "answer_1: str = qa_model(\"When was the Haunted House film released?\")\nanswer_2: str = qa_model(\"Was {answer_1} before the year 1960?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4df24305-ca3a-4f34-b551-11d7efec60fe",
-    "question": "at first, when the clapper was released what was its original language?",
-    "dsl": "answer_1: str = qa_model(\"What is the Clapper?\")\nanswer_2: str = qa_model(\"When was the Clapper initially released?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the original language of the Clapper upon its release {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -368,73 +80,9 @@
     "success": true
   },
   {
-    "id": "1971dc12-ec22-4e16-a6a2-ce45c482d72f",
-    "question": "how many times has bjorn borg won the australian open singles title?",
-    "dsl": "answer_1: str = qa_model(\"Who is Bjorn Borg?\")\nanswer_2: str = qa_model(\"How many Australian Open singles titles did {answer_1} win?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c4beea56-f5f5-4762-b228-cd3bc4a67be9",
-    "question": "which film had the bigger budget, inside out or finding dory?",
-    "dsl": "answer_1: str = qa_model(\"What was the budget for the film 'Inside Out'?\")\nanswer_2: str = qa_model(\"What was the budget for the film 'Finding Dory'?\")\nanswer_3: str = qa_model(\"Which film has a larger budget, one with ${answer_1} or one with ${answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6dd15f3e-f4ea-4890-b4a1-af8f17d6936f",
-    "question": "in their final eng-premier league game, did fulham have the home advantage or did they have to play away from home?",
-    "dsl": "answer_1: str = qa_model(\"Who did Fulham play in their last English Premier League game?\")\nanswer_2: str = qa_model(\"Was the match between Fulham and {answer_1} played at Craven Cottage or somewhere else?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"Is Craven Cottage the home stadium of Fulham?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"Did Fulham have home advantage if the match against {answer_1} took place at their home ground?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "118896a1-8124-482a-9201-4aaf1903618d",
     "question": "when was green day's third studio album released?",
     "dsl": "answer_1: str = qa_model(\"What is the name of Green Day's third studio album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' released by Green Day?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "743280f5-0ea6-4e44-a570-df0f8911976c",
-    "question": "what was the original language that extortion came out in?",
-    "dsl": "answer_1: str = qa_model(\"What is the origin of the word 'extortion'?\")\nanswer_2: str = qa_model(\"What language did the word '{answer_1}' originally come from?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "589a531e-6644-4715-98a1-c148ddc5f07f",
-    "question": "in 2022, which basketball team had more overall victories, san antonio spurs or minnesota timberwolves?",
-    "dsl": "answer_1: str = qa_model(\"What were the total wins for the San Antonio Spurs in the 2022 season?\")\nanswer_2: str = qa_model(\"What were the total wins for the Minnesota Timberwolves in the 2022 season?\")\nanswer_3: str = qa_model(\"Which number is higher, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"Which team had {answer_3} wins in 2022, San Antonio Spurs or Minnesota Timberwolves?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5b960aa4-51dc-46e9-8dea-d845f2d169bf",
-    "question": "which artist has been performing for longer, shakira or machine gun kelly?",
-    "dsl": "answer_1: str = qa_model(\"When did Shakira start her music career?\")\nanswer_2: str = qa_model(\"When did Machine Gun Kelly start his music career?\")\nanswer_3: str = qa_model(\"Who has been performing longer, someone who started in {answer_1} or someone who started in {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "2541585d-77b9-4af7-b5f2-521f452942be",
-    "question": "wt what time did the assassination of jesse james by the coward robert ford first premiere in theaters?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the film about Jesse James' assassination?\")\nanswer_2: str = qa_model(\"When did '{answer_1}' first premiere in theaters?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"At what time did '{answer_1}' first premiere in theaters on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f4a17422-036e-4361-b713-7790a2ed0971",
-    "question": "what is the name used to refer to mount spurr in tanaina?",
-    "dsl": "answer_1: str = qa_model(\"What language do the Tanaina people speak?\")\nanswer_2: str = qa_model(\"What is Mount Spurr called in the {answer_1} language?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -448,65 +96,9 @@
     "success": true
   },
   {
-    "id": "0308e86f-757c-4eb7-8d3a-7084809a9b19",
-    "question": "which date did one direction release their first album?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of One Direction's first album?\")\nanswer_2: str = qa_model(\"When was '{answer_1}' by One Direction released?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5f93e293-4617-4eb0-baac-4ce2da4c236e",
-    "question": "what was the location where vincent van gogh painted number 17a?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of painting Number 17A by Vincent Van Gogh?\")\nanswer_2: str = qa_model(\"Where did Vincent Van Gogh paint '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "9950554b-fb39-4df8-a68c-a959036c45ac",
-    "question": "was god's not dead too the title originally chosen for that movie?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the sequel to the movie 'God's Not Dead'?\")\nanswer_2: str = qa_model(\"Was '{answer_1}' the original title chosen for 'God\\'s Not Dead 2'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c7c019ce-6619-4181-931a-2c3e2d867ada",
-    "question": "what role did scarlett johansson play in harry potter?",
-    "dsl": "answer_1: str = qa_model(\"What movies has Scarlett Johansson been in?\")\nanswer_2: str = qa_model(\"Is 'Harry Potter' in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What character did Scarlett Johansson play in 'Harry Potter'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "d4360848-f6aa-4071-9264-6c60b934ce08",
     "question": "where did the lead designer of java (programming language) receive his ph.d.?",
     "dsl": "answer_1: str = qa_model(\"Who is the lead designer of Java programming language?\")\nanswer_2: str = qa_model(\"Where did {answer_1} receive their Ph.D.?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "56748ddf-0440-4aa8-bae4-9ce38114f4f1",
-    "question": "which film is longer, knocked up or superbad?",
-    "dsl": "answer_1: str = qa_model(\"What is the runtime of the film 'Knocked Up'?\")\nanswer_2: str = qa_model(\"What is the runtime of the film 'Superbad'?\")\nanswer_3: str = qa_model(\"Which film is longer, one with {answer_1} minutes or one with {answer_2} minutes?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "82d2902e-c094-45be-a922-52eb100be303",
-    "question": "can you reveal the identity of the individual or entity that owned the company behind the publication of playgirl in 2017?",
-    "dsl": "answer_1: str = qa_model(\"What company published Playgirl in 2017?\")\nanswer_2: str = qa_model(\"Who owned {answer_1} in 2017?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d99165ef-4b3b-42f7-8f98-cffef1ee2fed",
-    "question": "what was the total value of all exchange-traded notes (etns) in the commodity sector ten years ago?",
-    "dsl": "answer_1: str = qa_model(\"What were the exchange-traded notes (ETNs) in the commodity sector ten years ago?\")\nanswer_2: str = qa_model(\"What was the total value of each ETN in {answer_1} ten years ago?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the sum of the values found in {answer_2}?\", answer_2=answer_2)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -528,14 +120,6 @@
     "success": true
   },
   {
-    "id": "5154cd2b-bc9f-474e-8a91-c3212bd0e6df",
-    "question": "which female boxers have retired undefeated with at least 20 wins?",
-    "dsl": "answer_1: str = qa_model(\"What female boxers have retired undefeated?\")\nanswer_2: str = qa_model(\"Which of {answer_1} have at least 20 wins?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "04f641b1-86c8-4240-9b49-31d40456cd4f",
     "question": "what's the name of the actor who played the role of a lawyer with no law degree in the tv show \"suits\"?",
     "dsl": "answer_1: str = qa_model(\"What TV show features a character who is a lawyer without a law degree?\")\nanswer_2: str = qa_model(\"What is the name of the character who is a lawyer without a law degree in '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Who plays the role of {answer_2} in the TV series?\", answer_2=answer_2)",
@@ -544,89 +128,9 @@
     "success": true
   },
   {
-    "id": "1c682a75-335c-4a83-a580-9f582a13c7ff",
-    "question": "what is the source of the cooling system for the almaraz nuclear power plant?",
-    "dsl": "answer_1: str = qa_model(\"Where is the Almaraz Nuclear Power Plant located?\")\nanswer_2: str = qa_model(\"What body of water is near {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is {answer_2} used as the source of the cooling system for the Almaraz Nuclear Power Plant?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4954ba06-1661-43cd-b565-cc3e76239e8e",
-    "question": "how many points did hakeem olajuwon get for jump shots in the game on 2000-11-09?",
-    "dsl": "answer_1: str = qa_model(\"What team did Hakeem Olajuwon play for on 2000-11-09?\")\nanswer_2: str = qa_model(\"What was the opponent of {answer_1} on 2000-11-09?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Did Hakeem Olajuwon play in the game between {answer_1} and {answer_2} on 2000-11-09?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points did Hakeem Olajuwon score from jump shots in the game on 2000-11-09?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "77d855f1-07ad-4cb0-bda7-5a58d35670e8",
-    "question": "which city did chris hemsworth grow up?",
-    "dsl": "answer_1: str = qa_model(\"Who is Chris Hemsworth?\")\nanswer_2: str = qa_model(\"Where did {answer_1} grow up?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "56f7ecd9-4344-4fbf-8c71-a563fbe60208",
-    "question": "what was the overall score of dallas mavericks during 2022-01?",
-    "dsl": "answer_1: str = qa_model(\"What were the scores of all Dallas Mavericks games in January 2022?\")\nanswer_2: str = qa_model(\"What is the sum of the points scored by the Dallas Mavericks in each game listed in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the sum of the points scored against the Dallas Mavericks in each game listed in {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What is {answer_2} - {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6f6eaaa8-7acd-4def-9559-304188681b33",
-    "question": "is dead innocent one the original title of that movie?",
-    "dsl": "answer_1: str = qa_model(\"What is the original title of the movie 'Dead Innocent'?\") \nanswer_2: str = qa_model(\"Is '{answer_1}' the same as 'Dead Innocent'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "9c129446-7051-45e8-bbc7-ac8c5c36cd52",
-    "question": "which of them started their career earlier, the offspring or fall out boy?",
-    "dsl": "answer_1: str = qa_model(\"When did The Offspring start their music career?\")\nanswer_2: str = qa_model(\"When did Fall Out Boy start their music career?\")\nanswer_3: str = qa_model(\"Which year came first, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "07904943-10fa-4160-a101-5305cd65669b",
-    "question": "what was the trading volume of eprt on the first day of trading in january 2024?",
-    "dsl": "answer_1: str = qa_model(\"What was the date of the first trading day in January 2024?\")\nanswer_2: str = qa_model(\"What was the trading volume of EPRT on {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "ad57a30d-0f77-41cf-ab69-350e7080a727",
     "question": "who was head coach of the lakers in kobe bryant's rookie year?",
     "dsl": "answer_1: str = qa_model(\"What year was Kobe Bryant's rookie year?\")\nanswer_2: str = qa_model(\"Who was the head coach of the Los Angeles Lakers in {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "b7421160-40eb-4cbe-8ccc-ae5cd79d7491",
-    "question": "what was the date of the first dividend payout for gold?",
-    "dsl": "answer_1: str = qa_model(\"What is the stock symbol for Gold?\")\nanswer_2: str = qa_model(\"When did {answer_1} pay its first dividend?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "dcf34e25-e5a1-4afb-8233-e357fdc1ed97",
-    "question": "when did one for all start performing together?",
-    "dsl": "answer_1: str = qa_model(\"What type of group is One For All?\")\nanswer_2: str = qa_model(\"When did the jazz ensemble One For All start performing together?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "45037240-6762-488e-ae34-ebc58ed70a27",
-    "question": "in what movie did kelly gallant first start their acting career?",
-    "dsl": "answer_1: str = qa_model(\"Who is Kelly Gallant?\")\nanswer_2: str = qa_model(\"What was Kelly Gallant's first acting role?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what movie did {answer_1} play the role of {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -648,65 +152,9 @@
     "success": true
   },
   {
-    "id": "81d0c58c-1e14-47ec-b97c-b7d647a5464f",
-    "question": "what was the month it was announced they would create star war the force awakens?",
-    "dsl": "answer_1: str = qa_model(\"What year was Star Wars: The Force Awakens announced?\")\nanswer_2: str = qa_model(\"In what month of {answer_1} was Star Wars: The Force Awakens announced?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "097faedb-597e-46db-af53-15855dcf4f69",
-    "question": "which athletes have won olympic gold or silver medals in both the summer and winter games?",
-    "dsl": "answer_1: str = qa_model(\"What Olympic sports are held in both Summer and Winter Games?\")\nanswer_2: str = qa_model(\"Which athletes have won Olympic medals in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Among {answer_2}, who has won gold or silver medals in both Summer and Winter Olympics?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f70020ff-753f-47f8-8b80-c51508dcf516",
-    "question": "what was the date of the first dividend payment made by blmn?",
-    "dsl": "answer_1: str = qa_model(\"What is the stock symbol for Bloomin' Brands Inc.?\")\nanswer_2: str = qa_model(\"When did {answer_1} make its first dividend payment?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f1571f1a-8def-4587-833e-5e79a67ea063",
-    "question": "how many stunt doubles were in the second rush hour movie?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the second Rush Hour movie?\")\nanswer_2: str = qa_model(\"How many stunt doubles were used in the filming of '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a9a27309-722d-466b-a961-f4132237d8f3",
-    "question": "who are the composers of 1982 maze game dig dug?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the 1982 maze game?\")\nanswer_2: str = qa_model(\"Who composed the music for '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "725139d1-677e-4e4c-95a4-28a8f3bc7234",
-    "question": "who had the better win record in 2021: sacramento kings or orlando magic?",
-    "dsl": "answer_1: str = qa_model(\"What was the Sacramento Kings' win-loss record in 2021?\")\nanswer_2: str = qa_model(\"What was the Orlando Magic's win-loss record in 2021?\")\nanswer_3: str = qa_model(\"Which team had a better win record in 2021: a team with {answer_1} or a team with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "e525e6b2-4865-4610-a73b-79438c724255",
     "question": "what was the first studio album from the group that michael jackson was in?",
     "dsl": "answer_1: str = qa_model(\"What music group was Michael Jackson part of?\")\nanswer_2: str = qa_model(\"What was the first studio album by {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4d65b22f-367d-48a9-987d-dac5a07accb2",
-    "question": "which person in the year of 2015 directed kim possible: a sitch in time?",
-    "dsl": "answer_1: str = qa_model(\"Who directed Kim Possible: A Sitch in Time?\")\n \n# Since we need to confirm it happened in 2015 but given the nature of the query this might already provide sufficient information.\n# However if more details were required:\nanswer_2: str = qa_model(\"In what year was Kim Possible: A Sitch in Time released?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -728,57 +176,9 @@
     "success": true
   },
   {
-    "id": "ef6a5c59-5008-40f1-aeef-849b81701755",
-    "question": "what percentage of the year was adele's album number one on the billboard 200 in 2016?",
-    "dsl": "answer_1: str = qa_model(\"What was the name of Adele's album that topped the Billboard 200 in 2016?\")\nanswer_2: str = qa_model(\"How many weeks was '{answer_1}' at number one on the Billboard 200 in 2016?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What percentage is {answer_2} out of 52 weeks?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f37ed44a-20bb-4332-8d42-8d21494327d7",
-    "question": "what is the language that the man who lost himself was released in?",
-    "dsl": "answer_1: str = qa_model(\"Who is the author of the book 'The Man Who Lost Himself'?\")\nanswer_2: str = qa_model(\"What language was '{answer_1}' originally written in?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3008a669-e457-462b-ae7c-4b91ad9a3ed8",
-    "question": "what album did toby keith release in 1997, which included the songs \"dream walkin'\" and \"tired\"?",
-    "dsl": "answer_1: str = qa_model(\"What albums did Toby Keith release in 1997?\")\nanswer_2: str = qa_model(\"Which of Toby Keith's 1997 albums include the song 'Dream Walkin''?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Does the album '{answer_2}' by Toby Keith also include the song 'Tired'?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "eaebaede-1574-457b-8b1f-447ce62c3e12",
-    "question": "what is the height difference between allal al fassi dam and foum gleita dam in meters?",
-    "dsl": "answer_1: str = qa_model(\"What is the height of Allal Al Fassi Dam in meters?\")\nanswer_2: str = qa_model(\"What is the height of Foum Gleita Dam in meters?\")\nanswer_3: str = qa_model(\"What is the absolute difference between {answer_1} and {answer_2} in meters?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d08e40e3-86ee-407c-89a2-1f7105aa285f",
-    "question": "on 2022-10-11, how many points did bulls put up in their game?",
-    "dsl": "answer_1: str = qa_model(\"Which teams played against the Bulls on 2022-10-11?\")\nanswer_2: str = qa_model(\"What were the results of the game between the Bulls and {answer_1} on 2022-10-11?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many points did the Bulls score in their game on 2022-10-11 according to '{answer_2}'?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "75e54c83-f11b-413e-aebc-909bf3d436da",
     "question": "who wrote the theme song for the movie ghostbusters (1984)?",
     "dsl": "answer_1: str = qa_model(\"What is the title of the theme song for the movie Ghostbusters (1984)?\")\nanswer_2: str = qa_model(\"Who wrote '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "085c41f2-1a18-4dbf-9f6f-f415a0ec7689",
-    "question": "how many times has jennifer lawrence been named as one of the highest-paid actresses in the world by forbes?",
-    "dsl": "answer_1: str = qa_model(\"Who are the highest-paid actresses in the world according to Forbes?\")\nanswer_2: str = qa_model(\"How many times has Jennifer Lawrence been listed as one of the highest-paid actresses by Forbes?\", answer_1=answer_1) \nanswer_2 can also be rephrased for better results:\nanswer_2: str = qa_model(\"How many years has Jennifer Lawrence been named one of the highest-paid actresses by Forbes?\")",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -800,62 +200,6 @@
     "success": true
   },
   {
-    "id": "5007fea5-84da-4362-b24e-1217e7dca0b6",
-    "question": "what was the total number of shares traded for special opportunities fund during the first week of february?",
-    "dsl": "answer_1: str = qa_model(\"What is the ticker symbol for the Special Opportunities Fund?\")\nanswer_2: str = qa_model(\"What were the trading dates for the first week of February?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the total number of shares traded for {answer_1} between {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3472d7a6-0360-402f-96cd-64a3006e1572",
-    "question": "what percentage of the year was \"black beatles\" the number one song on the billboard 100 in 2016?",
-    "dsl": "answer_1: str = qa_model(\"Was 'Black Beatles' the number one song on Billboard 100 in 2016?\")\nanswer_2: str = qa_model(\"For how many weeks was 'Black Beatles' the number one song on Billboard 100 in 2016?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What percentage is {answer_2} weeks out of 52 weeks in a year?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a99f8520-87cf-4e64-aa92-c60bcb36a12e",
-    "question": "what album did maroon five release in 2010, which included the songs \"moves like jagger\" and \"misery\"?",
-    "dsl": "answer_1: str = qa_model(\"What album by Maroon 5 includes the song 'Moves Like Jagger'?\")\nanswer_2: str = qa_model(\"What album by Maroon 5 includes the song 'Misery'?\")\nanswer_3: str = qa_model(\"Is '{answer_1}' the same as '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"In what year was '{answer_1}' released?\", answer_1=answer_1) \nanswer_5: str = qa_model(\"Does '{answer_4}' equal 2010?\", answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "ac5eed9a-4646-4c92-830f-dc83da0252e0",
-    "question": "what was the date of liverpool's final game in eng-premier league?",
-    "dsl": "answer_1: str = qa_model(\"What year did Liverpool last play in the English Premier League?\")\nanswer_2: str = qa_model(\"What was the date of Liverpool's final game in the {answer_1}-{answer_1+1} English Premier League season?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "e6b1f088-a55e-41bd-93ce-0576af64f007",
-    "question": "what was the average opening weekend sales for the black panther movies?",
-    "dsl": "answer_1: str = qa_model(\"What are the titles of all the Black Panther movies?\")\nanswer_2: str = qa_model(\"What were the opening weekend sales for each of the Black Panther movies listed in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the average of the opening weekend sales figures listed in {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5c4c4d6c-4973-42f1-b68e-a05a02aa9b0f",
-    "question": "can you tell me the date that westw paid out its initial dividend?",
-    "dsl": "answer_1: str = qa_model(\"What is the stock symbol for Westwater?\")\nanswer_2: str = qa_model(\"When did {answer_1} pay its initial dividend?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4143558e-4cdd-4718-8893-00dd31597c41",
-    "question": "is paneer drinkable?",
-    "dsl": "answer_1: str = qa_model(\"What is paneer?\")\nanswer_2: str = qa_model(\"Is {answer_1} a liquid?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Can {answer_1} be consumed as a beverage if it is not a liquid?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "5db90d97-9b5a-422b-a46a-ca401cfd2074",
     "question": "can you tell me the name of the leading lady who starred in the film that won the best picture award at the 2007 oscars?",
     "dsl": "answer_1: str = qa_model(\"What film won the Best Picture award at the 2007 Oscars?\")\nanswer_2: str = qa_model(\"Who were the leading ladies in the film '{answer_1}'?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"Which actress among {answer_2} had the leading role in '{answer_1}'?\", answer_1=answer_1, answer_2=answer_2)",
@@ -864,33 +208,9 @@
     "success": true
   },
   {
-    "id": "4aaae29d-1ea7-431c-948b-01ce9b7255ef",
-    "question": "how many gold medals has michael phelps won in the winter olympic games?",
-    "dsl": "answer_1: str = qa_model(\"Has Michael Phelps participated in the Winter Olympic Games?\")\nanswer_2: str = qa_model(\"How many gold medals has Michael Phelps won in the Winter Olympics?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c3939582-d199-415a-ae6e-b6d9428fe2d4",
-    "question": "how many points did michael olowokandi get for free throws in the game on 2000-11-13?",
-    "dsl": "answer_1: str = qa_model(\"Which team did Michael Olowokandi play for in 2000?\")\nanswer_2: str = qa_model(\"What teams played against each other in the NBA game on 2000-11-13 involving {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What were the stats for Michael Olowokandi in the game on 2000-11-13?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points did Michael Olowokandi score from free throws given his stats '{answer_3}'?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "54f26611-03ad-4284-95dc-015c050946b8",
     "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 2018?",
     "dsl": "answer_1: str = qa_model(\"What film won the Best Picture Oscar in 2018?\")\nanswer_2: str = qa_model(\"Who starred in the film '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "37c0f80e-9239-4120-bb5f-54f4a7540579",
-    "question": "who won the nobel prize in physics in 2022 from usa",
-    "dsl": "answer_1: str = qa_model(\"Who won the Nobel Prize in Physics in 2022?\")\nanswer_2: str = qa_model(\"Which of the winners of the Nobel Prize in Physics in 2022 were from the USA?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -912,78 +232,6 @@
     "success": true
   },
   {
-    "id": "1315f9d3-4e85-4d25-bba2-8a00111438b1",
-    "question": "in 2022-01, what was the total point haul for new orleans pelicans?",
-    "dsl": "answer_1: str = qa_model(\"What were the scores of all New Orleans Pelicans games in January 2022?\")\nanswer_2: str = qa_model(\"What is the sum of points scored by the New Orleans Pelicans and points conceded to them across those games listed in {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "20bdd3d1-9613-4ec7-9d17-b2349bea3fa4",
-    "question": "can you tell me the original language of the pact?",
-    "dsl": "answer_1: str = qa_model(\"What pact are you referring to?\")\nanswer_2: str = qa_model(\"What is the original language of the {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "7cb140ae-971a-43ae-a4ab-f07d8ee5d04f",
-    "question": "by how many points did the san francisco 49ers win the 2020 super bowl?",
-    "dsl": "answer_1: str = qa_model(\"Did the San Francisco 49ers win Super Bowl 2020?\")\nanswer_2: str = qa_model(\"What was the final score of Super Bowl 2020?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"By how many points did the winning team win in the score {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c6fa5bdd-ff66-442e-96c1-41f624396b38",
-    "question": "which movie has a longer runtime, the lord of the rings: the return of the king or ben-hur?",
-    "dsl": "answer_1: str = qa_model(\"What is the runtime of the movie 'The Lord of the Rings: The Return of the King'?\")\nanswer_2: str = qa_model(\"What is the runtime of the movie 'Ben-Hur'?\")\nanswer_3: str = qa_model(\"Which movie has a longer runtime, one with {answer_1} minutes or one with {answer_2} minutes?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "bcc1b26d-c642-4df4-8262-a913f5a94371",
-    "question": "what is the market cap of tesla when they did their most recent stock split",
-    "dsl": "answer_1: str = qa_model(\"When did Tesla do its most recent stock split?\")\nanswer_2: str = qa_model(\"What was the market capitalization of Tesla on {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "480bd505-54b7-4150-aa41-8408fdd00a1e",
-    "question": "which basketball team came out on top in terms of total victories in 2022, miami heat or chicago bulls?",
-    "dsl": "answer_1: str = qa_model(\"What were the total wins for the Miami Heat in 2022?\")\nanswer_2: str = qa_model(\"What were the total wins for the Chicago Bulls in 2022?\")\nanswer_3: str = qa_model(\"Which team had more wins, the team with {answer_1} wins or the team with {answer_2} wins?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5c727dee-a307-4c15-a03e-b4bbb87ad7f5",
-    "question": "how many meters taller is wadi wishka dam than wadi kaam dam?",
-    "dsl": "answer_1: str = qa_model(\"How tall is Wadi Wishka Dam?\")\nanswer_2: str = qa_model(\"How tall is Wadi Kaam Dam?\")\nanswer_3: str = qa_model(\"What is {answer_1} - {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d5d3d46b-cde4-43a2-9d5a-49c3c2d46cab",
-    "question": "what movies did craig robinson appear in for 2013?",
-    "dsl": "answer_1: str = qa_model(\"What movies were released in 2013 that featured Craig Robinson?\")\n \n(Note: This can directly provide the list of movies featuring Craig Robinson in 2013.)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "e04341c6-c7f6-415f-bd2b-e2a6d3f9f395",
-    "question": "which team's home arena has more capacity, the new york knicks or the chicago bulls?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the New York Knicks' home arena?\")\nanswer_2: str = qa_model(\"What is the seating capacity of {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the name of the Chicago Bulls' home arena?\")\nanswer_4: str = qa_model(\"What is the seating capacity of {answer_3}?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Which number is larger, {answer_2} or {answer_4}?\", answer_2=answer_2, answer_4=answer_4)\nanswer_6: str = qa_model(\"If {answer_5} is {answer_2}, then which team's home arena has more capacity, the New York Knicks or the Chicago Bulls?\", answer_2=answer_2, answer_5=answer_5) \nanswer_7: str = qa_model(\"If {answer_5} is {answer_4}, then which team's home arena has more capacity, the New York Knicks or the Chicago Bulls?\", answer_4=answer_4, answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "e6fe70a3-61b9-4b6f-b953-9ec181806b7d",
     "question": "can you tell me the name of the actress who starred in the film that won the best picture oscar in 1993?",
     "dsl": "answer_1: str = qa_model(\"What film won the Best Picture Oscar in 1993?\")\nanswer_2: str = qa_model(\"Who starred in the film '{answer_1}'?\", answer_1=answer_1)",
@@ -992,73 +240,9 @@
     "success": true
   },
   {
-    "id": "24695d99-530d-4096-a1ea-2d9295dc06d3",
-    "question": "when did roger taylor play drums for the band u2?",
-    "dsl": "answer_1: str = qa_model(\"Who is the drummer for the band U2?\")\nanswer_2: str = qa_model(\"Has Roger Taylor ever played drums for U2?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If yes, when did Roger Taylor play drums for U2?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ecf9e6b-2630-421a-8297-68f5873510ef",
-    "question": "on which date did kth distribute dividends the first time",
-    "dsl": "answer_1: str = qa_model(\"What is the full form of KTH?\")\nanswer_2: str = qa_model(\"When was KTH established?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Has {answer_1} ever distributed dividends?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"On which date did {answer_1} distribute dividends for the first time?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c5a83340-c95a-4b9d-9470-4f5238b10111",
-    "question": "what was the trading volume of glst on the first trading day of 2024?",
-    "dsl": "answer_1: str = qa_model(\"What was the first trading day of 2024?\")\nanswer_2: str = qa_model(\"What was the trading volume of GLST on {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "98890ab7-3e71-4e94-8b44-afd672c23662",
-    "question": "which date saw the final game of crystal palace in eng-premier league?",
-    "dsl": "answer_1: str = qa_model(\"In what year was Crystal Palace most recently relegated from the English Premier League?\")\nanswer_2: str = qa_model(\"What was the last matchday of the English Premier League season {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"On what date did the final match of Crystal Palace in the English Premier League during the {answer_1} season take place?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "bd59f4e9-e5eb-49f1-af0a-333bca58c48c",
-    "question": "how much did the more popular wholesale store make in 2020?",
-    "dsl": "answer_1: str = qa_model(\"What are the two most popular wholesale stores?\")\nanswer_2: str = qa_model(\"Which of the wholesale stores mentioned in {answer_1} is more popular?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How much did {answer_2} make in 2020?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "6bafd51e-ba95-4f7f-b06f-4a1661f788a8",
     "question": "when tom hanks won their first academy award for best actor, which film was recognized as the best picture?",
     "dsl": "answer_1: str = qa_model(\"When did Tom Hanks win his first Academy Award for Best Actor?\")\nanswer_2: str = qa_model(\"What year were the awards held for the ceremony where Tom Hanks won for {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What film won the Best Picture award at the Oscars in {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "725f8e6c-0731-48fc-a867-67f3be3899ef",
-    "question": "which film was more expensive to shoot, tangled or justice league?",
-    "dsl": "answer_1: str = qa_model(\"What was the production budget for the film 'Tangled'?\")\nanswer_2: str = qa_model(\"What was the production budget for the film 'Justice League'?\")\nanswer_3: str = qa_model(\"Which film had a higher production budget, one with ${answer_1} or one with ${answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "461bb1ce-c717-4522-8ec0-cb20671c5bb1",
-    "question": "for how long did rihanna take a break from making music?",
-    "dsl": "answer_1: str = qa_model(\"When did Rihanna stop releasing music?\")\nanswer_2: str = qa_model(\"When did Rihanna start releasing music again after her break?\")\nanswer_3: str = qa_model(\"For how long is the period between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "abe0b63e-9f44-496b-a668-a10bf85cbb85",
-    "question": "what is the language movie  came in originally?",
-    "dsl": "answer_1: str = qa_model(\"What is the original title of the movie?\")\nanswer_2: str = qa_model(\"In which language was '{answer_1}' originally filmed?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1080,177 +264,9 @@
     "success": true
   },
   {
-    "id": "27e0cabb-842e-49f4-87a9-4438230e058a",
-    "question": "how many dog life spans are in a single human life span?",
-    "dsl": "answer_1: str = qa_model(\"What is the average lifespan of a dog?\")\nanswer_2: str = qa_model(\"What is the average human lifespan?\")\nanswer_3: str = qa_model(\"How many times does {answer_1} fit into {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "1a61961d-ff2b-4b7f-aceb-05a58428c95d",
-    "question": "has joel embiid ever played in all regular season games of any season?",
-    "dsl": "answer_1: str = qa_model(\"Has Joel Embiid ever played a full NBA season?\")\nanswer_2: str = qa_model(\"What is considered a full NBA season for a player?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Did Joel Embiid play in every regular season game in any year?\", answer_1=answer_1, answer_2=answer_2) \nanswer_4: str = qa_model(\"If so what seasons did he do this\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "278fe73e-7fb1-4cac-a42b-969a5957dbd8",
-    "question": "which stock had higher pretax income in the 4th quarter of 2023? apple or microsoft",
-    "dsl": "answer_1: str = qa_model(\"What was Apple's pretax income in the 4th quarter of 2023?\")\nanswer_2: str = qa_model(\"What was Microsoft's pretax income in the 4th quarter of 2023?\")\nanswer_3: str = qa_model(\"Which company had a higher pretax income, Apple with {answer_1} or Microsoft with {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a2e7c886-58b7-49e8-977a-d5a343981d3f",
-    "question": "how many nations does mount takahe stretch across?",
-    "dsl": "answer_1: str = qa_model(\"What mountain is Mount Takahe?\")\nanswer_2: str = qa_model(\"How many countries does {answer_1} stretch across?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3dbed55e-66a3-4dcd-907d-096f49387e41",
-    "question": "is microsoft office 2019 available in a greater number of languages than microsoft office 2013?",
-    "dsl": "answer_1: str = qa_model(\"In how many languages is Microsoft Office 2013 available?\")\nanswer_2: str = qa_model(\"In how many languages is Microsoft Office 2019 available?\")\nanswer_3: str = qa_model(\"Is {answer_2} greater than {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "096bba0f-0cc3-4c8f-b775-6dfb9b8b6786",
-    "question": "can you tell me the original language of jane austen's mafia!?",
-    "dsl": "answer_1: str = qa_model(\"What is 'Jane Austen's Mafia!'?\")\nanswer_2: str = qa_model(\"What is the original language of '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "a794bc1d-82e5-4711-b91c-0a4243d38590",
-    "question": "on which date did opp distribute dividends the first time",
-    "dsl": "answer_1: str = qa_model(\"What is the stock symbol of OPP?\")\nanswer_2: str = qa_model(\"When did {answer_1} first distribute dividends?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3a8c8685-73ee-467b-9e26-119ebd5bb17d",
-    "question": "who has been in more critically acclaimed tv shows, viola davis or meryl streep?",
-    "dsl": "answer_1: str = qa_model(\"What TV shows has Viola Davis been in?\")\nanswer_2: str = qa_model(\"What TV shows has Meryl Streep been in?\")\nanswer_3: str = qa_model(\"What are the critical acclaim ratings of the TV shows in {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What are the critical acclaim ratings of the TV shows in {answer_2}?\", answer_2=answer_2)\nanswer_5: str = qa_model(\"Who has been in more critically acclaimed TV shows, someone with {answer_3} ratings or someone with {answer_4} ratings?\", answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5ea388a2-e93b-4056-ab17-945e29f75aa6",
-    "question": "how many meters taller is vajont dam than grand ethiopian renaissance dam?",
-    "dsl": "answer_1: str = qa_model(\"How tall is the Vajont Dam?\")\nanswer_2: str = qa_model(\"How tall is the Grand Ethiopian Renaissance Dam?\")\nanswer_3: str = qa_model(\"What is {answer_1} - {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3c9ced00-7204-4bae-b218-a03917b014e6",
-    "question": "what was the time gap of the release dates of matrix 1 and matrix 2 movies?",
-    "dsl": "answer_1: str = qa_model(\"What is the release date of the Matrix 1 movie?\")\nanswer_2: str = qa_model(\"What is the release date of the Matrix 2 movie?\")\nanswer_3: str = qa_model(\"What is the time difference between {answer_1} and {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "dca3fb08-48e8-4be0-b2bc-1e7c60536360",
-    "question": "what was the distance traveled if it went at a speed of 87 miles per hour in 30 minutes?",
-    "dsl": "answer_1: str = qa_model(\"How many hours are in 30 minutes?\")\nanswer_2: str = qa_model(\"What is the distance traveled at 87 miles per hour for {answer_1} hours?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5242efe2-5991-4022-8d41-250b2242f6a0",
-    "question": "which movie has a higher number of original songs, grease or la la land?",
-    "dsl": "answer_1: str = qa_model(\"How many original songs are in the movie Grease?\")\nanswer_2: str = qa_model(\"How many original songs are in the movie La La Land?\")\nanswer_3: str = qa_model(\"Which number is higher, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2) \nanswer_4: str = qa_model(\"Which movie has {answer_3} original songs, Grease or La La Land?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "b93bb968-3cc4-40c4-b11e-7fc5418cb9b5",
-    "question": "how many points did darius miles get for free throws in the game on 2000-11-02?",
-    "dsl": "answer_1: str = qa_model(\"Who played in the NBA game on 2000-11-02?\")\nanswer_2: str = qa_model(\"Did Darius Miles play in the game on 2000-11-02?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What were the stats for Darius Miles in the game on 2000-11-02?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points did Darius Miles score from free throws in the game on 2000-11-02?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8b7c2e34-b210-4a0a-aaaa-eeeada61dae5",
-    "question": "when was elton john the keyboardist for the band pink floyd?",
-    "dsl": "answer_1: str = qa_model(\"Was Elton John ever the keyboardist for Pink Floyd?\")\nanswer_2: str = qa_model(\"If so, during what time period was Elton John the keyboardist for Pink Floyd?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "fd057d6e-392e-4a36-bd6b-a87eef8ea009",
-    "question": "how many gold medals has michael phelps won in the olympic 100m breaststroke event?",
-    "dsl": "answer_1: str = qa_model(\"How many gold medals has Michael Phelps won in total?\")\nanswer_2: str = qa_model(\"In which Olympic events has Michael Phelps won gold medals?\")\nanswer_3: str = qa_model(\"Has Michael Phelps won any gold medals in the 100m breaststroke event?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If so, how many gold medals has Michael Phelps won in the 100m breaststroke event?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8a109816-86fe-470b-b578-40ce7750447d",
-    "question": "what were the total in sales for the worldwide box office for beats?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the film about the origins of the Beats headphone company?\")\nanswer_2: str = qa_model(\"What were the total worldwide box office sales for '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f85c8bbf-e588-4050-9498-c82bb263adce",
-    "question": "what is the other language georgetown came out in originally?",
-    "dsl": "answer_1: str = qa_model(\"What languages was Georgetown originally released in?\")\n \nNote: Since we don't know if there will be multiple languages, let's assume it might return more than one.\nHowever, given your prompt seems to expect just \"the other\" language, I'll proceed under that assumption for simplicity.\n\nanswer_2: str = qa_model(\"What is the primary language Georgetown was released in?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Given {answer_1} includes {answer_2}, what other language is included in {answer_1}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "aaee6095-17ca-47d6-8ff5-1f275c3cb0ea",
-    "question": "how many free throws did timofey mozgov get score in game on 2014-10-21?",
-    "dsl": "answer_1: str = qa_model(\"Which teams played on 2014-10-21?\")\nanswer_2: str = qa_model(\"Did Timofey Mozgov play on 2014-10-21?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What team did Timofey Mozgov play for on 2014-10-21?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"What was the boxscore for Timofey Mozgov on 2014-10-21?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"How many free throws did Timofey Mozgov make according to his boxscore on 2014-10-21?\", answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "758a8ddc-41d5-4175-a41c-c31fb1e1fc97",
     "question": "how did the nasdaq composite index perform the year of the covid crash?",
     "dsl": "answer_1: str = qa_model(\"What year did the COVID-19 stock market crash occur?\")\nanswer_2: str = qa_model(\"How did the NASDAQ Composite Index perform in {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "9ef005c2-cb7e-48db-8461-b0e1e75f72c2",
-    "question": "what are the five highest-grossing movies at the box office directed by nancy meyers?",
-    "dsl": "answer_1: str = qa_model(\"What movies has Nancy Meyers directed?\")\nanswer_2: str = qa_model(\"What are the box office grossings of each movie in {answer_1}?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What are the top 5 highest-grossing movies from {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "b6116610-58fc-4b8d-9c63-987c98d0e1c1",
-    "question": "which of these actors if younger in age, willow johnson or stephen graham?",
-    "dsl": "answer_1: str = qa_model(\"How old is Willow Johnson?\")\nanswer_2: str = qa_model(\"How old is Stephen Graham?\")\nanswer_3: str = qa_model(\"Who is younger, someone who is {answer_1} years old or someone who is {answer_2} years old?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "40feef80-732c-49dd-a521-db8a041a18c6",
-    "question": "how many grammys did baby blue receive until 62nd grammy (2019)?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the artist known as 'Baby Blue'?\")\nanswer_2: str = qa_model(\"How many Grammys did {answer_1} win before the 62nd Grammy Awards in 2020?\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1264,22 +280,6 @@
     "success": true
   },
   {
-    "id": "82f96187-432e-407d-a793-79cbc5aa713c",
-    "question": "how many jump shots did darius miles score with in the game on 2000-11-08?",
-    "dsl": "answer_1: str = qa_model(\" Which team did Darius Miles play for in 2000?\")\nanswer_2: str = qa_model(\"What was the opponent of {answer_1} on 2000-11-08?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Did Darius Miles play in the game between {answer_1} and {answer_2} on 2000-11-08?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points did Darius Miles score in the game on 2000-11-08?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"How many of Darius Miles' points in the game on 2000-11-08 were from jump shots?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "847ecdc7-6623-4186-b77e-7fc9a287ec22",
-    "question": "on what date did the remake of the wizard of gore first hit theaters?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the remake of the film 'The Wizard of Gore'?\")\nanswer_2: str = qa_model(\"On what date did '{answer_1}' first hit theaters?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "bdaa3dcc-1673-4425-9f11-a2e81bcd3e37",
     "question": "can you tell me which country the artist who won the best new artist in 54th grammy (2011) was born?",
     "dsl": "answer_1: str = qa_model(\"Who won the Best New Artist award at the 54th Grammy Awards in 2012?\")\nanswer_2: str = qa_model(\"In which country was {answer_1} born?\", answer_1=answer_1)",
@@ -1288,137 +288,9 @@
     "success": true
   },
   {
-    "id": "556c5117-6344-4588-b95f-a92f641617ad",
-    "question": "what is the total screentime of emma watson in the 9 original harry potter movies?",
-    "dsl": "answer_1: str = qa_model(\"What are the titles of the 9 original Harry Potter movies?\")\nanswer_2: str = qa_model(\"What is the total runtime of each of the '{answer_1}' movies?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What scenes feature Emma Watson in each of the '{answer_1}' movies?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What is the total screentime of Emma Watson in each scene from '{answer_3}'?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"What is the sum of all screentimes from '{answer_4}'?\", answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c333a50d-cb70-4680-b52f-c8a0666221ee",
-    "question": "can you tell me the year yellowhammer was designated as the state bird of florida?",
-    "dsl": "answer_1: str = qa_model(\"What is the state bird of Florida?\")\nanswer_2: str = qa_model(\"When was the Yellowhammer designated as the state bird of Alabama?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is the Yellowhammer the state bird of Florida?\", answer_1=answer_1, answer_2=answer_2) \nanswer_4: str = qa_model(\"What year was {answer_1} designated as the state bird of Florida if it is indeed so?\", answer_1=answer_1, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6fbabf39-5b5a-45f1-bdb9-f5d113ebd3ae",
-    "question": "in 2022, which team came out on top in terms of total wins, phoenix suns or san antonio spurs?",
-    "dsl": "answer_1: str = qa_model(\"What were the total wins for the Phoenix Suns in the 2022 season?\")\nanswer_2: str = qa_model(\"What were the total wins for the San Antonio Spurs in the 2022 season?\")\nanswer_3: str = qa_model(\"Which team had more wins, the team with {answer_1} wins or the team with {answer_2} wins?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "725b1236-3426-43f8-9fa0-c162e4eae35b",
-    "question": "how much did toyota invest in tesla stock in may 2010?",
-    "dsl": "answer_1: str = qa_model(\"How much did Toyota invest in Tesla in May 2010?\")\n \nAlternatively, if more specific information about the investment is required:\n \nanswer_1: str = qa_model(\"Did Toyota invest in Tesla stock in May 2010?\")\nanswer_2: str = qa_model(\"How much did Toyota invest in Tesla stock in May 2010?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "da801ccb-1aa8-4499-a410-cc7596f0669f",
-    "question": "which movie had the larger budget, jurassic park or star wars: episode iv - a new hope?",
-    "dsl": "answer_1: str = qa_model(\"What was the budget for the movie 'Jurassic Park'?\")\nanswer_2: str = qa_model(\"What was the budget for the movie 'Star Wars: Episode IV - A New Hope'?\")\nanswer_3: str = qa_model(\"Which number is larger, {answer_1} or {answer_2}?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"If {answer_3} is {answer_1}, then what movie had the larger budget, 'Jurassic Park' or 'Star Wars: Episode IV - A New Hope'?\", answer_3=answer_3, answer_1=answer_1) \nanswer_5: str = qa_model(\"If {answer_3} is {answer_2}, then what movie had the larger budget, 'Jurassic Park' or 'Star Wars: Episode IV - A New Hope'?\", answer_3=answer_3, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "1c559535-021d-4424-a1e8-fce00e4beae5",
-    "question": "is alvin and the squirrels the original title of that cinema?",
-    "dsl": "answer_1: str = qa_model(\"What is the original title of the cinematic franchise about chipmunks?\")\nanswer_2: str = qa_model(\"Is '{answer_1}' also known as 'Alvin and the Squirrels'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6592cf9e-13cb-4be4-9548-1f3be30764ec",
-    "question": "what album did outkast release in 2000, which included the songs \"ms. jackson\" and \"so fresh, so clean\"?",
-    "dsl": "answer_1: str = qa_model(\"What OutKast album includes the song 'Ms. Jackson'?\")\nanswer_2: str = qa_model(\"Does '{answer_1}' also include the song 'So Fresh, So Clean'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"In what year was '{answer_1}' released?\", answer_1=answer_1) \nanswer_4: str = qa_model(\"Is {answer_3} equal to 2000?\", answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "80edf63b-3e26-480b-8acd-14dd05e1e30a",
-    "question": "who is the oldest member of nickelback?",
-    "dsl": "answer_1: str = qa_model(\"Who are the members of the band Nickelback?\")\nanswer_2: str = qa_model(\"Who is the oldest among {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "7d02db15-45be-4168-99da-a5e0a48fbd9e",
     "question": "what is the top artist in the most popular music genre in 2015?",
     "dsl": "answer_1: str = qa_model(\"What was the most popular music genre in 2015?\")\nanswer_2: str = qa_model(\"Who was the top artist in the '{answer_1}' genre in 2015?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "59241775-8bcd-436b-9c99-04ced1031345",
-    "question": "how many seasons in his career did tony romo play and start in every game?",
-    "dsl": "answer_1: str = qa_model(\"How many seasons did Tony Romo play in the NFL?\")\nanswer_2: str = qa_model(\"In how many of those seasons did Tony Romo start every game?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6883ee02-a25b-4c7e-9d95-a38b3c60ab4f",
-    "question": "for polar, what was the original language used?",
-    "dsl": "answer_1: str = qa_model(\"What is Polar?\")\nanswer_2: str = qa_model(\"What was the original language used for {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8b99c68d-1422-4a25-aed6-da67e3010a39",
-    "question": "what color was mr. incredibles suit at the beginning of the first incredibles movie?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the superhero father in the first Incredibles movie?\")\nanswer_2: str = qa_model(\"What color was {answer_1}'s suit at the beginning of the first Incredibles movie?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8b8e04d5-a26a-4d6d-9b2d-080473391fd7",
-    "question": "when was prince, brother of michael jackson, born?",
-    "dsl": "answer_1: str = qa_model(\"Who is the brother of Michael Jackson?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "152ac37f-9b4b-4fe9-8df0-1a2bf51a22d2",
-    "question": "who was the lead actor in stranger things in 2024?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the main character in Stranger Things?\")\nanswer_2: str = qa_model(\"Who plays {answer_1} in Stranger Things?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Was {answer_2} still part of the cast in 2024?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If so, who was the lead actor playing {answer_1} in 2024?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8a1e02c0-4f7e-415d-afc3-63771ca1a9bd",
-    "question": "why does tom hanks play so many parts in polar express?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the main actor in the Polar Express film?\")\nanswer_2: str = qa_model(\"Why does {answer_1} play multiple roles in The Polar Express?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f8fc2c1a-4bcb-48be-857c-1b0dcf07034e",
-    "question": "what is the other language between heaven and hell came out in originally?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the album 'Between Heaven and Hell' by?\")\nanswer_2: str = qa_model(\"What languages were used to create the original version of the song from the album '{answer_1}' titled 'The Other Language' or more specifically 'A Tout le Monde' alternative title being Between Heaven And Hell?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6bc7a0ef-f5be-4dc0-bbd1-1bf39c5c2584",
-    "question": "why is the movie review rating for \"inception\" 60%?",
-    "dsl": "answer_1: str = qa_model(\"What is the movie review rating for 'Inception'?\")\nanswer_2: str = qa_model(\"Why did 'Inception' receive a rating of {answer_1}%\", answer_1=answer_1)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1440,97 +312,9 @@
     "success": true
   },
   {
-    "id": "2118bc07-be93-4f0c-a5b7-f6556b4c99bc",
-    "question": "at what year did roddy rich sing \"don't stop believing\"?",
-    "dsl": "answer_1: str = qa_model(\"Who sang the song 'Don't Stop Believin''?\")\nanswer_2: str = qa_model(\"Is Roddy Ricch the singer of 'Don't Stop Believin''?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If not {answer_1}, then who is Roddy Ricch?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What songs has {answer_3} sung?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Did {answer_3} ever sing 'Don't Stop Believin''?\", answer_3=answer_3, answer_4=answer_4)\nanswer_6: str = qa_model(\"What year did Journey release 'Don't Stop Believin''?\", answer_1=answer_1)\nanswer_7: str = qa_model(\"Has Roddy Rich ever covered 'Don't Stop Believin'' by Journey?\", answer_6=answer_6)\nanswer_8: str = qa_model(\"If so what year did Roddy Rich cover it\", answer_7=answer_7)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "05b6bfd4-e39f-456a-a299-30f677ea6441",
-    "question": "in 2022, which basketball team had more overall wins, new york knicks or dallas mavericks?",
-    "dsl": "answer_1: str = qa_model(\"What were the New York Knicks' win-loss records for the 2022 season?\")\nanswer_2: str = qa_model(\"What were the Dallas Mavericks' win-loss records for the 2022 season?\")\nanswer_3: str = qa_model(\"Which team had more overall wins in 2022, a team with {answer_1} wins or a team with {answer_2} wins?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "31349920-bbc4-423d-a166-0af294c61490",
-    "question": "who has won more nba titles as a player and coach, steve kerr or phil jackson?",
-    "dsl": "answer_1: str = qa_model(\"How many NBA titles did Steve Kerr win as a player?\")\nanswer_2: str = qa_model(\"How many NBA titles did Steve Kerr win as a coach?\")\nanswer_3: str = qa_model(\"How many NBA titles did Phil Jackson win as a player?\")\nanswer_4: str = qa_model(\"How many NBA titles did Phil Jackson win as a coach?\")\nanswer_5: str = qa_model(\"Who has more combined NBA titles as a player and coach, someone with {answer_1} + {answer_2} titles or someone with {answer_3} + {answer_4} titles?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "e2a1bb5b-c274-4c7a-8fbf-734bbe86d3c6",
-    "question": "what's the trading volume does agrify corporation's stock have on the day it distributed dividends the last time?",
-    "dsl": "answer_1: str = qa_model(\"What is the stock symbol of Agrify Corporation?\")\nanswer_2: str = qa_model(\"When did {answer_1} last distribute dividends?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What was the trading volume of {answer_1} on {answer_2}?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c4f62d39-f289-4ab5-9ca7-92e3606f76da",
-    "question": "what is the price of microsoft when they ipo?",
-    "dsl": "answer_1: str = qa_model(\"When did Microsoft IPO?\")\nanswer_2: str = qa_model(\"What was the initial public offering price of Microsoft on {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "5532c0f7-add9-40d9-a178-407a5e317bb3",
-    "question": "when did tom cruise win their first academy award?",
-    "dsl": "answer_1: str = qa_model(\"Has Tom Cruise won an Academy Award?\")\nanswer_2: str = qa_model(\"When did Tom Cruise win his first Academy Award?\", ) \nanswer_2: str = qa_model(\"In what year did Tom Cruise first win an Oscar?\" , )",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c94b089a-3007-4843-b113-89bfc27160cd",
-    "question": "how many artist are in the \"we are the world\" song?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the charity song featuring multiple artists?\")\nanswer_2: str = qa_model(\"What artists were involved in recording '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many artists participated in the song '{answer_1}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "9db3fe70-c7e9-4f0d-bba7-647bb246df99",
     "question": "at what age was michelle trachtenberg in her film debut?",
     "dsl": "answer_1: str = qa_model(\"What was Michelle Trachtenberg's film debut?\")\nanswer_2: str = qa_model(\"At what age did Michelle Trachtenberg appear in '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "da48e9e3-f71b-498d-af6b-d0d53dd6930a",
-    "question": "during 2015, which movie was awarded the oscar for its visual effects?",
-    "dsl": "answer_1: str = qa_model(\"Which movies were nominated for the Oscar for Visual Effects in 2015?\")\nanswer_2: str = qa_model(\"Which of these films won the Oscar for Visual Effects in 2015: {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "294bc587-4511-4770-a666-dcee5065df46",
-    "question": "during the time of 2023-01, how many of their games as home team did denver nuggets lose?",
-    "dsl": "answer_1: str = qa_model(\"What were the Denver Nuggets' home games results in January 2023?\")\nanswer_2: str = qa_model(\"How many losses do {answer_1} show?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "528ad580-4462-45f6-a152-d783d80069eb",
-    "question": "for the fall of saigon, can you tell me who was the main director?",
-    "dsl": "answer_1: str = qa_model(\"What is the name of the documentary about the Fall of Saigon?\")\nanswer_2: str = qa_model(\"Who directed the documentary '{answer_1}'?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "ddcb4224-dc1e-4d5c-bc00-d6b91c56b189",
-    "question": "how many jump shots did antonio davis score with in the game on 2000-11-04?",
-    "dsl": "answer_1: str = qa_model(\"Which team did Antonio Davis play for on 2000-11-04?\")\nanswer_2: str = qa_model(\"What was the opponent of {answer_1} on 2000-11-04?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What were the stats of Antonio Davis in the game between {answer_1} and {answer_2} on 2000-11-04?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many jump shots did Antonio Davis make according to his stats in the game on 2000-11-04 as mentioned in {answer_3}?\", answer_3=answer_3)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1552,65 +336,9 @@
     "success": true
   },
   {
-    "id": "fb88f9d9-068b-4c7f-b9fb-8aa45910059c",
-    "question": "on which date did the new york yankees win the 2020 super bowl?",
-    "dsl": "answer_1: str = qa_model(\"Did the New York Yankees participate in the 2020 Super Bowl?\")\nanswer_2: str = qa_model(\"If so, what sport do the New York Yankees play?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Which teams participated in the 2020 Super Bowl?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"On which date was the 2020 Super Bowl played?\", answer_3=answer_3) \nanswer_5: str = qa_model(\"Did the New York Yankees win the championship in their respective sport in 2020?\", answer_1=answer_1, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "aaaab7df-4fa8-48fb-a665-92e69517402d",
-    "question": "what was average gross for the first three pixar movies in the us and canada?",
-    "dsl": "answer_1: str = qa_model(\"What were the titles of the first three Pixar movies?\")\nanswer_2: str = qa_model(\"What were the US and Canada box office grosses for '{answer_1[0]}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What were the US and Canada box office grosses for '{answer_1[1]}'?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What were the US and Canada box office grosses for '{answer_1[2]}'?\", answer_1=answer_1)\nanswer_5: str = qa_model(\"What is the average of {answer_2}, {answer_3}, and {answer_4}?\", answer_2=answer_2, answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3f2e079f-7e7e-42f5-afdd-769827463a34",
-    "question": "what time did the noto earthquake in japan happened in january of 2022",
-    "dsl": "answer_1: str = qa_model(\"Was there an earthquake in Japan in January 2022?\")\nanswer_2: str = qa_model(\"What was the name of the earthquake that occurred in Japan in January 2022?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"At what time did the '{answer_2}' earthquake occur?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4bc68379-b1eb-46b1-8504-1d5aa799871c",
-    "question": "what dance movie were jessica alba and nicki minaj in together?",
-    "dsl": "answer_1: str = qa_model(\"What movies has Jessica Alba been in?\")\nanswer_2: str = qa_model(\"What movies has Nicki Minaj been in?\")\nanswer_3: str = qa_model(\"Which dance movie features both {answer_1} and {answer_2} cast members?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "90b1defb-9141-464e-a2fc-0c697129a0bf",
-    "question": "when was stevie wonder the keyboardist for the band the rolling stones?",
-    "dsl": "answer_1: str = qa_model(\"Was Stevie Wonder ever the keyboardist for The Rolling Stones?\")\n \n(Note: This will likely result in an answer indicating Stevie Wonder was never the keyboardist for The Rolling Stones, so further questioning may not yield meaningful results.)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "e1685144-072d-498c-a0bf-d2ca9ad939fa",
     "question": "what is the first song on drake's second album?",
     "dsl": "answer_1: str = qa_model(\"What is the title of Drake's second album?\")\nanswer_2: str = qa_model(\"What is the tracklist of '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What is the first song on the tracklist of '{answer_1}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "8617a58c-73c6-4751-9a6e-4b6333b75afe",
-    "question": "how many actors did it take to star in both heavy metal: louder than life and metallica: cunning stunts?",
-    "dsl": "answer_1: str = qa_model(\"What are the names of the actors starring in 'Heavy Metal: Louder Than Life'?\")\nanswer_2: str = qa_model(\"What are the names of the actors starring in 'Metallica: Cunning Stunts'?\")\nanswer_3: str = qa_model(\"How many unique actors appear in both '{answer_1}' and '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "9f6ac80b-541d-433a-a296-8cd76227a4f9",
-    "question": "why is amsterdam generally considered the smallest city of the netherlands?",
-    "dsl": "answer_1: str = qa_model(\"What are the criteria to determine the size of a city in the Netherlands?\")\nanswer_2: str = qa_model(\"How do these criteria apply to Amsterdam?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is Amsterdam the smallest city according to these criteria?\", answer_2=answer_2) \nanswer_4: str = qa_model(\"Why is {answer_3} true if it is indeed the case?\", answer_3=answer_3)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1624,41 +352,9 @@
     "success": true
   },
   {
-    "id": "6ffd040c-b9d2-4e64-b8d6-4bd2bea20af4",
-    "question": "how many actors had roles in both life stinks and city slickers?",
-    "dsl": "answer_1: str = qa_model(\"What are the cast members of the movie 'Life Stinks'?\")\nanswer_2: str = qa_model(\"What are the cast members of the movie 'City Slickers'?\")\nanswer_3: str = qa_model(\"How many actors appear in both '{answer_1}' and '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "41dea43b-d187-4844-b33a-a46e3879dd96",
     "question": "how many locations were filmed in the bourne movie released in 2004?",
     "dsl": "answer_1: str = qa_model(\"What is the title of the Bourne movie released in 2004?\")\nanswer_2: str = qa_model(\"What locations were used to film '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many locations are there in {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "4965a083-a358-4ce5-8a0a-7d4b6a59b4f8",
-    "question": "when did elon musk step down from ceo of tesla?",
-    "dsl": "answer_1: str = qa_model(\"Is Elon Musk still CEO of Tesla?\")\nanswer_2: str = qa_model(\"When did Elon Musk step down as CEO of Tesla?\", answer_1=\"No\") \nanswer_3: str = qa_model(\"When did Elon Musk leave his position as CEO at Tesla if he has?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "249f3e3f-b42c-45c4-bd59-cb82da716a18",
-    "question": "was the song winter wonderland released prior to 2018?",
-    "dsl": "answer_1: str = qa_model(\"When was the song 'Winter Wonderland' released?\")\nanswer_2: str = qa_model(\"Is {answer_1} before 2018?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "6a3a0484-ffd2-4b57-8e1b-32b84962ee2f",
-    "question": "can you tell me if this is the original title, the fast and the fierce?",
-    "dsl": "answer_1: str = qa_model(\"What is the original title of the movie 'The Fast and the Fierce'?\")",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true
@@ -1672,105 +368,9 @@
     "success": true
   },
   {
-    "id": "acdc0d6c-a361-4c4e-af11-86c86a6956b0",
-    "question": "how many jump shots did vlade divac score with in the game on 2000-11-06?",
-    "dsl": "answer_1: str = qa_model(\"What team did Vlade Divac play for on 2000-11-06?\")\nanswer_2: str = qa_model(\"What was the opponent of {answer_1} on 2000-11-06?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Did Vlade Divac play in the game between {answer_1} and {answer_2} on 2000-11-06?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many points did Vlade Divac score in the game on 2000-11-06?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"How many of Vlade Divac's points in the game on 2000-11-06 were from jump shots?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3, answer_4=answer_4)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "1638f232-833c-4a56-b6c8-81985760e973",
-    "question": "which movie won the academy award for best picture in 2018, categorized under the fantasy genre?",
-    "dsl": "answer_1: str = qa_model(\"Which movie won the Academy Award for Best Picture in 2018?\")\nanswer_2: str = qa_model(\"What is the genre of the movie '{answer_1}'?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Is '{answer_1}' categorized under the fantasy genre if its genre is '{answer_2}'?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "53e50e7b-7ba0-4227-9467-ff14e401c8fb",
-    "question": "how long chad smith play drums for the band queen?",
-    "dsl": "answer_1: str = qa_model(\"Who is the drummer for the Red Hot Chili Peppers?\")\nanswer_2: str = qa_model(\"Has {answer_1} ever played drums for the band Queen?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"If so, how long did {answer_1} play drums for Queen?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "655d2141-1090-4aab-8180-39c2aea5a724",
-    "question": "how many successful bands was chris cornell in?",
-    "dsl": "answer_1: str = qa_model(\"What bands was Chris Cornell a part of?\")\nanswer_2: str = qa_model(\"Which of {answer_1} were successful bands?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"How many bands are in {answer_2}?\", answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
     "id": "bc1da7f4-87e3-4f8d-9cf0-f48345f2aa8d",
     "question": "can you tell me the name of the artist who won the award for song of the year in 49th grammy (2006)?",
     "dsl": "answer_1: str = qa_model(\"What year were the 49th Grammy Awards held?\")\nanswer_2: str = qa_model(\"Who won Song of the Year at the 49th Grammy Awards?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "f61f65c6-3fc6-484c-b77c-087f4fa4a148",
-    "question": "how many free throw points did damian jones score in the game on 2022-10-03?",
-    "dsl": "answer_1: str = qa_model(\"Did Damian Jones play in an NBA game on 2022-10-03?\")\nanswer_2: str = qa_model(\"How many minutes did Damian Jones play in the game on 2022-10-03?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"What were Damian Jones' stats in the game on 2022-10-03?\", answer_1=answer_1, answer_2=answer_2)\nanswer_4: str = qa_model(\"How many free throws did Damian Jones make in the game on 2022-10-03?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3)\nanswer_5: str = qa_model(\"How many points are awarded per made free throw in basketball?\", answer_1=answer_1, answer_2=answer_2, answer_3=answer_3, answer_4=answer_4)\nanswer_6: str = qa_model(\"What is {answer_4} multiplied by {answer_5}?\", answer_4=answer_4, answer_5=answer_5)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "cca073d8-5e32-4594-ab27-453612701000",
-    "question": "who sang the chorus in the song \"no church in the wild\"?",
-    "dsl": "answer_1: str = qa_model(\"Who are the artists featured on the song 'No Church in the Wild'?\")\nanswer_2: str = qa_model(\"Who sang the chorus in the song 'No Church in the Wild' by {answer_1}?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "e1c2208c-e2f0-42b4-8d29-685c32cde2c8",
-    "question": "how many years older is khloé kardashian compared to her youngest sister?",
-    "dsl": "answer_1: str = qa_model(\"Who is Khloé Kardashian's youngest sister?\")\nanswer_2: str = qa_model(\"How old is Khloé Kardashian?\")\nanswer_3: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)\nanswer_4: str = qa_model(\"What is {answer_2} - {answer_3}?\", answer_2=answer_2, answer_3=answer_3)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "ff48957c-4a01-4d6d-a454-403af4ba4093",
-    "question": "when did miley cyrus win grammy best new artist award?",
-    "dsl": "answer_1: str = qa_model(\"Did Miley Cyrus win the Grammy Best New Artist award?\")\nanswer_2: str = qa_model(\"When did Miley Cyrus win the Grammy Best New Artist award?\", answer_1=answer_1) \nHowever since we don't know if she won it, this should instead be:\nanswer_1: str = qa_model(\"Has Miley Cyrus won the Grammy Best New Artist award?\")\nanswer_2: str = qa_model(\"In what year did Miley Cyrus win the Grammy Best New Artist award?\" , answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "aa127476-2ba7-4109-9a32-a07c3822d529",
-    "question": "what year did ant-man and the wasp win the most academy awards in a single year?",
-    "dsl": "answer_1: str = qa_model(\"What is the title of the Ant-Man film also starring The Wasp?\")\nanswer_2: str = qa_model(\"What year did '{answer_1}' win the most Academy Awards?\", answer_1=answer_1)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "c44cd2d7-fbcb-41a2-9e70-d9ea18bb2823",
-    "question": "how many receiving touchdowns does kawhi leonard have?",
-    "dsl": "answer_1: str = qa_model(\"Is Kawhi Leonard a football player?\")\nanswer_2: str = qa_model(\"What sport does Kawhi Leonard play?\", answer_1=answer_1)\nanswer_3: str = qa_model(\"Does {answer_2} involve receiving touchdowns?\", answer_2=answer_2)\nanswer_4: str = qa_model(\"If so, what position would Kawhi Leonard need to play to achieve receiving touchdowns?\", answer_3=answer_3)\nanswer_5: str = qa_model(\"Has Kawhi Leonard ever played {answer_4} professionally?\", answer_4=answer_4)\nanswer_6: str = qa_model(\"If yes, then how many games has he played at this position?\", answer_5=answer_5)\nanswer_7: str = qa_model(\"And finally, if applicable, how many receiving touchdowns has Kawhi achieved across his career?\", answer_6=answer_6)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "d7bcbd24-a0fb-4139-8028-66125de6634d",
-    "question": "which track runner ran a faster 100m, bolt or lewis?",
-    "dsl": "answer_1: str = qa_model(\"What is Usain Bolt's fastest recorded time in the 100m dash?\")\nanswer_2: str = qa_model(\"What is Carl Lewis's fastest recorded time in the 100m dash?\")\nanswer_3: str = qa_model(\"Who ran faster, the person with {answer_1} seconds or the person with {answer_2} seconds?\", answer_1=answer_1, answer_2=answer_2)",
-    "model": "meta-llama/Llama-3.3-70B-Instruct",
-    "model_slug": "meta-llama-llama-3-3-70b-instruct",
-    "success": true
-  },
-  {
-    "id": "3a777c4a-61d7-4c95-bdec-021849a76791",
-    "question": "what language is the music never stopped originally in?",
-    "dsl": "answer_1: str = qa_model(\"What is the original song 'The Music Never Stopped' by?\")\nanswer_2: str = qa_model(\"What language were {answer_1}'s songs originally in?\", answer_1=answer_1) \nanswer_3: str = qa_model(\"What language is 'The Music Never Stopped' originally in?\", answer_1=answer_1, answer_2=answer_2)",
     "model": "meta-llama/Llama-3.3-70B-Instruct",
     "model_slug": "meta-llama-llama-3-3-70b-instruct",
     "success": true

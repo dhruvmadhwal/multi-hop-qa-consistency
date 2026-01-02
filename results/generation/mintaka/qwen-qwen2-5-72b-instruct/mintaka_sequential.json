@@ -1402,37 +1402,6 @@
     "intermediate_questions": []
   },
   {
-    "id": "0baba6f0",
-    "question": "How old is the current manager for the Philadelphia Phillies?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the current manager of the Philadelphia Phillies?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "56",
-    "explanation": "The chain directly provides the age of the current manager, Rob Thomson.",
-    "intermediate_answers": {
-      "answer_1": "Rob Thomson",
-      "answer_2": "56 years old"
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the current manager of the Philadelphia Phillies?",
-        "answer": "Rob Thomson",
-        "raw_completion": "Rob Thomson"
-      },
-      {
-        "variable": "answer_2",
-        "question": "How old is Rob Thomson?",
-        "answer": "56 years old",
-        "raw_completion": "56 years old"
-      }
-    ],
-    "aggregation_raw": "answer:\n56\n\nexplanation:\nThe chain directly provides the age of the current manager, Rob Thomson.",
-    "raw_response": "answer:\n56\n\nexplanation:\nThe chain directly provides the age of the current manager, Rob Thomson.",
-    "model": "Qwen/Qwen2.5-72B-Instruct",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
     "id": "0be6fbb1",
     "question": "Who was the head coach of the team that won Super Bowl 7?",
     "dsl_string": "answer_1: str = qa_model(\"Which team won Super Bowl 7?\")\nanswer_2: str = qa_model(\"Who was the head coach of the {answer_1} when they won Super Bowl 7?\", answer_1=answer_1)",
@@ -2098,11 +2067,11 @@
     "id": "209cec8e",
     "question": "How many square miles is the capital of Alaska?",
     "dsl_string": "answer_1: str = qa_model(\"What is the capital of Alaska?\")\nanswer_2: str = qa_model(\"How many square miles is {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "2716.7 mi\u00b2",
+    "final_answer": "2716.7 mi²",
     "explanation": "The area of Juneau, which is the capital of Alaska, is directly used from the chain.",
     "intermediate_answers": {
       "answer_1": "Juneau",
-      "answer_2": "2716.7 mi\u00b2"
+      "answer_2": "2716.7 mi²"
     },
     "qa_chain": [
       {
@@ -2114,12 +2083,12 @@
       {
         "variable": "answer_2",
         "question": "How many square miles is Juneau?",
-        "answer": "2716.7 mi\u00b2",
-        "raw_completion": "2716.7 mi\u00b2"
+        "answer": "2716.7 mi²",
+        "raw_completion": "2716.7 mi²"
       }
     ],
-    "aggregation_raw": "answer:\n2716.7 mi\u00b2\n\nexplanation:\nThe area of Juneau, which is the capital of Alaska, is directly used from the chain.",
-    "raw_response": "answer:\n2716.7 mi\u00b2\n\nexplanation:\nThe area of Juneau, which is the capital of Alaska, is directly used from the chain.",
+    "aggregation_raw": "answer:\n2716.7 mi²\n\nexplanation:\nThe area of Juneau, which is the capital of Alaska, is directly used from the chain.",
+    "raw_response": "answer:\n2716.7 mi²\n\nexplanation:\nThe area of Juneau, which is the capital of Alaska, is directly used from the chain.",
     "model": "Qwen/Qwen2.5-72B-Instruct",
     "success": true,
     "timestamp": "",
@@ -3019,37 +2988,6 @@
     ],
     "aggregation_raw": "answer:\nRepublican Party\n\nexplanation:\nThe chain identifies George H.W. Bush as the president during Desert Storm and his affiliation with the Republican Party.",
     "raw_response": "answer:\nRepublican Party\n\nexplanation:\nThe chain identifies George H.W. Bush as the president during Desert Storm and his affiliation with the Republican Party.",
-    "model": "Qwen/Qwen2.5-72B-Instruct",
-    "success": true,
-    "timestamp": "",
-    "intermediate_questions": []
-  },
-  {
-    "id": "0cdc9dbd",
-    "question": "Who is the second playable character in the second and third Halo games?",
-    "dsl_string": "answer_1: str = qa_model(\"Who is the second playable character in the second Halo game?\")\nanswer_2: str = qa_model(\"Is {answer_1} also the second playable character in the third Halo game?\", answer_1=answer_1)",
-    "final_answer": "Cortana; Master Chief",
-    "explanation": "The chain shows Cortana for the second game and Master Chief for the third.",
-    "intermediate_answers": {
-      "answer_1": "Cortana",
-      "answer_2": "No; Master Chief is primary."
-    },
-    "qa_chain": [
-      {
-        "variable": "answer_1",
-        "question": "Who is the second playable character in the second Halo game?",
-        "answer": "Cortana",
-        "raw_completion": "Cortana"
-      },
-      {
-        "variable": "answer_2",
-        "question": "Is Cortana also the second playable character in the third Halo game?",
-        "answer": "No; Master Chief is primary.",
-        "raw_completion": "No; Master Chief is primary."
-      }
-    ],
-    "aggregation_raw": "answer:\nCortana; Master Chief\n\nexplanation:\nThe chain shows Cortana for the second game and Master Chief for the third.",
-    "raw_response": "answer:\nCortana; Master Chief\n\nexplanation:\nThe chain shows Cortana for the second game and Master Chief for the third.",
     "model": "Qwen/Qwen2.5-72B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4003,28 +3941,28 @@
     "id": "9416adc9",
     "question": "Who was the spouse of the eldest child of King Louis XVI?",
     "dsl_string": "answer_1: str = qa_model(\"Who was the eldest child of King Louis XVI?\")\nanswer_2: str = qa_model(\"Who was the spouse of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "Marie Ad\u00e9la\u00efde of Savoy",
-    "explanation": "The eldest child of King Louis XVI was Louis Joseph Xavier Fran\u00e7ois de France, whose spouse was Marie Ad\u00e9la\u00efde of Savoy.",
+    "final_answer": "Marie Adélaïde of Savoy",
+    "explanation": "The eldest child of King Louis XVI was Louis Joseph Xavier François de France, whose spouse was Marie Adélaïde of Savoy.",
     "intermediate_answers": {
-      "answer_1": "Louis Joseph Xavier Fran\u00e7ois de France",
-      "answer_2": "Marie Ad\u00e9la\u00efde of Savoy"
+      "answer_1": "Louis Joseph Xavier François de France",
+      "answer_2": "Marie Adélaïde of Savoy"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who was the eldest child of King Louis XVI?",
-        "answer": "Louis Joseph Xavier Fran\u00e7ois de France",
-        "raw_completion": "Louis Joseph Xavier Fran\u00e7ois de France"
+        "answer": "Louis Joseph Xavier François de France",
+        "raw_completion": "Louis Joseph Xavier François de France"
       },
       {
         "variable": "answer_2",
-        "question": "Who was the spouse of Louis Joseph Xavier Fran\u00e7ois de France?",
-        "answer": "Marie Ad\u00e9la\u00efde of Savoy",
-        "raw_completion": "Marie Ad\u00e9la\u00efde of Savoy"
+        "question": "Who was the spouse of Louis Joseph Xavier François de France?",
+        "answer": "Marie Adélaïde of Savoy",
+        "raw_completion": "Marie Adélaïde of Savoy"
       }
     ],
-    "aggregation_raw": "answer:\nMarie Ad\u00e9la\u00efde of Savoy\n\nexplanation:\nThe eldest child of King Louis XVI was Louis Joseph Xavier Fran\u00e7ois de France, whose spouse was Marie Ad\u00e9la\u00efde of Savoy.",
-    "raw_response": "answer:\nMarie Ad\u00e9la\u00efde of Savoy\n\nexplanation:\nThe eldest child of King Louis XVI was Louis Joseph Xavier Fran\u00e7ois de France, whose spouse was Marie Ad\u00e9la\u00efde of Savoy.",
+    "aggregation_raw": "answer:\nMarie Adélaïde of Savoy\n\nexplanation:\nThe eldest child of King Louis XVI was Louis Joseph Xavier François de France, whose spouse was Marie Adélaïde of Savoy.",
+    "raw_response": "answer:\nMarie Adélaïde of Savoy\n\nexplanation:\nThe eldest child of King Louis XVI was Louis Joseph Xavier François de France, whose spouse was Marie Adélaïde of Savoy.",
     "model": "Qwen/Qwen2.5-72B-Instruct",
     "success": true,
     "timestamp": "",
@@ -4657,19 +4595,19 @@
     "final_answer": "42",
     "explanation": "The current manager's age is directly provided.",
     "intermediate_answers": {
-      "answer_1": "Xavi Hern\u00e1ndez",
+      "answer_1": "Xavi Hernández",
       "answer_2": "42 years old"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who is the current manager of Barcelona FC?",
-        "answer": "Xavi Hern\u00e1ndez",
-        "raw_completion": "Xavi Hern\u00e1ndez"
+        "answer": "Xavi Hernández",
+        "raw_completion": "Xavi Hernández"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Xavi Hern\u00e1ndez?",
+        "question": "How old is Xavi Hernández?",
         "answer": "42 years old",
         "raw_completion": "42 years old"
       }
@@ -4686,27 +4624,27 @@
     "question": "How old is the winner of the 2020 Nobel Prize in Literature?",
     "dsl_string": "answer_1: str = qa_model(\"Who won the 2020 Nobel Prize in Literature?\")\nanswer_2: str = qa_model(\"How old is {answer_1}?\", answer_1=answer_1)",
     "final_answer": "79",
-    "explanation": "The age of Louise Gl\u00fcck, the 2020 Nobel Prize in Literature winner, is directly provided.",
+    "explanation": "The age of Louise Glück, the 2020 Nobel Prize in Literature winner, is directly provided.",
     "intermediate_answers": {
-      "answer_1": "Louise Gl\u00fcck",
+      "answer_1": "Louise Glück",
       "answer_2": "79 years old"
     },
     "qa_chain": [
       {
         "variable": "answer_1",
         "question": "Who won the 2020 Nobel Prize in Literature?",
-        "answer": "Louise Gl\u00fcck",
-        "raw_completion": "Louise Gl\u00fcck"
+        "answer": "Louise Glück",
+        "raw_completion": "Louise Glück"
       },
       {
         "variable": "answer_2",
-        "question": "How old is Louise Gl\u00fcck?",
+        "question": "How old is Louise Glück?",
         "answer": "79 years old",
         "raw_completion": "79 years old"
       }
     ],
-    "aggregation_raw": "answer:\n79\n\nexplanation:\nThe age of Louise Gl\u00fcck, the 2020 Nobel Prize in Literature winner, is directly provided.",
-    "raw_response": "answer:\n79\n\nexplanation:\nThe age of Louise Gl\u00fcck, the 2020 Nobel Prize in Literature winner, is directly provided.",
+    "aggregation_raw": "answer:\n79\n\nexplanation:\nThe age of Louise Glück, the 2020 Nobel Prize in Literature winner, is directly provided.",
+    "raw_response": "answer:\n79\n\nexplanation:\nThe age of Louise Glück, the 2020 Nobel Prize in Literature winner, is directly provided.",
     "model": "Qwen/Qwen2.5-72B-Instruct",
     "success": true,
     "timestamp": "",

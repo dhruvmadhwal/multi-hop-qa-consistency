@@ -294,42 +294,6 @@
     ]
   },
   {
-    "id": "bamboogle_0009_55b66085",
-    "question": "Can people who have celiac eat camel meat?",
-    "dsl_string": "answer_1: str = qa_model(\"What is the dietary restriction for people with celiac disease?\")\nanswer_2: str = qa_model(\"Does camel meat contain gluten?\")",
-    "final_answer": "Yes explanation: Camel meat does not contain gluten, which is avoided by people with celiac disease.",
-    "intermediate_answers": {
-      "answer_1": "Avoiding gluten-containing foods.",
-      "answer_2": "No"
-    },
-    "raw_response": "answer: Yes  \nexplanation: Camel meat does not contain gluten, which is avoided by people with celiac disease.",
-    "qa_chain": [
-      {
-        "question": "What is the dietary restriction for people with celiac disease?",
-        "answer": "Avoiding gluten-containing foods.",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "Does camel meat contain gluten?",
-        "answer": "No",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-19 18:45:21",
-    "intermediate_questions": [
-      "What is the dietary restriction for people with celiac disease?",
-      "Does camel meat contain gluten?"
-    ]
-  },
-  {
     "id": "bamboogle_0010_1a9c312e",
     "question": "What was the final book written by the author of On the Origin of Species?",
     "dsl_string": "answer_1: str = qa_model(\"Who is the author of 'On the Origin of Species'?\")\nanswer_2: str = qa_model(\"What was the final book written by {answer_1}?\", answer_1=answer_1)",
@@ -745,42 +709,6 @@
     "intermediate_questions": [
       "What is the primary male hormone?",
       "What is {answer_1} derived from?"
-    ]
-  },
-  {
-    "id": "bamboogle_0021_5eaf31d9",
-    "question": "The Filipino statesman who established the government-in-exile during the outbreak of World War II was also the mayor of what city?",
-    "dsl_string": "answer_1: str = qa_model(\"Which Filipino statesman established the government-in-exile during the outbreak of World War II?\")\nanswer_2: str = qa_model(\"What city was {answer_1} the mayor of?\", answer_1=answer_1)",
-    "final_answer": "Manila explanation: The reasoning chain identifies Manuel L. Quezon as the Filipino statesman who established the government-in-exile and confirms he was the mayor of Manila.",
-    "intermediate_answers": {
-      "answer_1": "Manuel L. Quezon",
-      "answer_2": "Manila"
-    },
-    "raw_response": "answer: Manila  \nexplanation: The reasoning chain identifies Manuel L. Quezon as the Filipino statesman who established the government-in-exile and confirms he was the mayor of Manila.",
-    "qa_chain": [
-      {
-        "question": "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-        "answer": "Manuel L. Quezon",
-        "variable": "answer_1",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      },
-      {
-        "question": "What city was Manuel L. Quezon the mayor of?",
-        "answer": "Manila",
-        "variable": "answer_2",
-        "multi_answer": false,
-        "resolved_questions": [],
-        "individual_answers": []
-      }
-    ],
-    "success": true,
-    "model": "Qwen/Qwen3-8B",
-    "timestamp": "2025-11-19 18:45:54",
-    "intermediate_questions": [
-      "Which Filipino statesman established the government-in-exile during the outbreak of World War II?",
-      "What city was {answer_1} the mayor of?"
     ]
   },
   {
@@ -1559,12 +1487,12 @@
     "id": "bamboogle_0043_d65a05e7",
     "question": "The most populous city in Punjab is how large (area wise)?",
     "dsl_string": "answer_1: str = qa_model(\"What is the most populous city in Punjab?\")\nanswer_2: str = qa_model(\"What is the area of {answer_1}?\", answer_1=answer_1)",
-    "final_answer": "1,568 km\u00b2 explanation: The area of Lahore, the most populous city in Punjab, is 1,568 km\u00b2.",
+    "final_answer": "1,568 km² explanation: The area of Lahore, the most populous city in Punjab, is 1,568 km².",
     "intermediate_answers": {
       "answer_1": "Lahore",
-      "answer_2": "1,568 km\u00b2"
+      "answer_2": "1,568 km²"
     },
-    "raw_response": "answer: 1,568 km\u00b2  \nexplanation: The area of Lahore, the most populous city in Punjab, is 1,568 km\u00b2.",
+    "raw_response": "answer: 1,568 km²  \nexplanation: The area of Lahore, the most populous city in Punjab, is 1,568 km².",
     "qa_chain": [
       {
         "question": "What is the most populous city in Punjab?",
@@ -1576,7 +1504,7 @@
       },
       {
         "question": "What is the area of Lahore?",
-        "answer": "1,568 km\u00b2",
+        "answer": "1,568 km²",
         "variable": "answer_2",
         "multi_answer": false,
         "resolved_questions": [],
@@ -3507,8 +3435,8 @@
   },
   {
     "id": "bamboogle_0096_df47c5e5",
-    "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
-    "dsl_string": "answer_1: str = qa_model(\"Who said the quote \u201cNow, I am become Death, the destroyer of worlds.\u201d?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
+    "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+    "dsl_string": "answer_1: str = qa_model(\"Who said the quote “Now, I am become Death, the destroyer of worlds.”?\")\nanswer_2: str = qa_model(\"When was {answer_1} born?\", answer_1=answer_1)",
     "final_answer": "1904-08-22 explanation: The person who said the quote was identified as Robert Oppenheimer, and his birthdate was determined.",
     "intermediate_answers": {
       "answer_1": "Robert Oppenheimer",
@@ -3517,7 +3445,7 @@
     "raw_response": "answer: 1904-08-22  \nexplanation: The person who said the quote was identified as Robert Oppenheimer, and his birthdate was determined.",
     "qa_chain": [
       {
-        "question": "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+        "question": "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
         "answer": "Robert Oppenheimer",
         "variable": "answer_1",
         "multi_answer": false,
@@ -3537,7 +3465,7 @@
     "model": "Qwen/Qwen3-8B",
     "timestamp": "2025-11-19 18:49:28",
     "intermediate_questions": [
-      "Who said the quote \u00e2\u0080\u009cNow, I am become Death, the destroyer of worlds.\u00e2\u0080\u009d?",
+      "Who said the quote âNow, I am become Death, the destroyer of worlds.â?",
       "When was {answer_1} born?"
     ]
   },
@@ -3725,23 +3653,23 @@
     "id": "bamboogle_0102_b0751786",
     "question": "When did the person who said \"Cogito, ergo sum.\" die?",
     "dsl_string": "answer_1: str = qa_model(\"Who said 'Cogito, ergo sum.'?\")\nanswer_2: str = qa_model(\"When did {answer_1} die?\", answer_1=answer_1)",
-    "final_answer": "1650-11-11 explanation: The person who said \"Cogito, ergo sum\" was Ren\u00e9 Descartes, who died on 1650-11-11.",
+    "final_answer": "1650-11-11 explanation: The person who said \"Cogito, ergo sum\" was René Descartes, who died on 1650-11-11.",
     "intermediate_answers": {
-      "answer_1": "Ren\u00e9 Descartes",
+      "answer_1": "René Descartes",
       "answer_2": "1650-11-11"
     },
-    "raw_response": "answer: 1650-11-11  \nexplanation: The person who said \"Cogito, ergo sum\" was Ren\u00e9 Descartes, who died on 1650-11-11.",
+    "raw_response": "answer: 1650-11-11  \nexplanation: The person who said \"Cogito, ergo sum\" was René Descartes, who died on 1650-11-11.",
     "qa_chain": [
       {
         "question": "Who said 'Cogito, ergo sum.'?",
-        "answer": "Ren\u00e9 Descartes",
+        "answer": "René Descartes",
         "variable": "answer_1",
         "multi_answer": false,
         "resolved_questions": [],
         "individual_answers": []
       },
       {
-        "question": "When did Ren\u00e9 Descartes die?",
+        "question": "When did René Descartes die?",
         "answer": "1650-11-11",
         "variable": "answer_2",
         "multi_answer": false,
@@ -4279,7 +4207,7 @@
   },
   {
     "id": "bamboogle_0117_dfe819b3",
-    "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
+    "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
     "dsl_string": "answer_1: str = qa_model(\"In which state is the 'Avocado Capital of the World' located?\")\nanswer_2: str = qa_model(\"What is the nickname of {answer_1}?\", answer_1=answer_1)",
     "final_answer": "The Golden State explanation: The state hosting the \"Avocado Capital of the World\" is California, whose nickname is The Golden State.",
     "intermediate_answers": {
