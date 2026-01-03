@@ -1,12 +1,12 @@
 {
   "summary": {
-    "total": 295,
-    "coverage": 0.6,
-    "overall_accuracy": 0.3,
-    "accuracy_at_coverage": 0.5,
-    "precision": 0.85,
-    "recall": 0.5312,
-    "f1": 0.6538
+    "total": 298,
+    "coverage": 0.6141,
+    "overall_accuracy": 0.3154,
+    "accuracy_at_coverage": 0.5137,
+    "precision": 0.8435,
+    "recall": 0.5215,
+    "f1": 0.6445
   },
   "records": [
     {
@@ -118,8 +118,8 @@
       "prediction": "44",
       "raw_response": "Yes",
       "correct": 0,
-      "judge_reasoning": "The gold answer is 40, and the prediction is 44.\nThis is an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent.\"\n\nLet a = 40 (gold) and b = 44 (prediction).\nThe absolute difference is |44 - 40| = 4.\nThe maximum of the two values is max(40, 44) = 44.\n\nThe percentage difference is |a - b| / max(|a|, |b|) = 4 / 44 ≈ 0.0909 or 9.09%.\n\nThe rule states that values are equivalent if they are \"within a 1–5.5 percentage-point window\". Since 9.09% is greater than 5.5%, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "The gold answer is 40, and the prediction is 44.\nThis is an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 − |a − b|/max(|a|, |b|) and treat values within a 1–5.5 percentage-point window as equivalent.\"\n\nLet a = 40 (gold) and b = 44 (prediction).\nThe absolute difference is |44 - 40| = 4.\nThe maximum of the two values is max(40, 44) = 44.\n\nThe percentage difference is |a - b| / max(|a|, |b|) = 4 / 44 ≈ 0.0909 or 9.09%.\n\nThe rule states that values are equivalent if they are \"within a 1–5.5 percentage-point window\". Since 9.09% is greater than 5.5%, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_reasoning": "The gold answer is 40, and the prediction is 44.\nThis is an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent.\"\n\nLet a = 40 (gold) and b = 44 (prediction).\nThe absolute difference is |44 - 40| = 4.\nThe maximum of the two values is max(40, 44) = 44.\n\nThe percentage difference is |a - b| / max(|a|, |b|) = 4 / 44 \u2248 0.0909 or 9.09%.\n\nThe rule states that values are equivalent if they are \"within a 1\u20135.5 percentage-point window\". Since 9.09% is greater than 5.5%, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_raw_response": "The gold answer is 40, and the prediction is 44.\nThis is an age, which is a naturally drifting value.\nAccording to rule 2 for numeric expressions: \"For naturally drifting values (ages, census counts, revenues, etc.), compute 1 \u2212 |a \u2212 b|/max(|a|, |b|) and treat values within a 1\u20135.5 percentage-point window as equivalent.\"\n\nLet a = 40 (gold) and b = 44 (prediction).\nThe absolute difference is |44 - 40| = 4.\nThe maximum of the two values is max(40, 44) = 44.\n\nThe percentage difference is |a - b| / max(|a|, |b|) = 4 / 44 \u2248 0.0909 or 9.09%.\n\nThe rule states that values are equivalent if they are \"within a 1\u20135.5 percentage-point window\". Since 9.09% is greater than 5.5%, the prediction is not considered equivalent to the gold answer.\n\n```json\n{\n  \"correct\": 0\n}\n```",
       "timestamp": "2025-12-28 08:09:56",
       "baseline": "ays",
       "id": "bd85813c",
@@ -170,8 +170,8 @@
       "prediction": "1.85 m",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "The gold answer is 6'2\".\nConverting 6'2\" to meters:\n6 feet = 6 * 0.3048 meters = 1.8288 meters\n2 inches = 2 * 0.0254 meters = 0.0508 meters\nTotal gold height = 1.8288 + 0.0508 = 1.8796 meters.\n\nThe prediction is 1.85 meters.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet 'a' be the gold value (1.8796 m) and 'b' be the prediction (1.85 m).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.8796 - 1.85| = 0.0296 meters.\n\n2.  Calculate 1% of the reference (gold) value:\n    1% of 1.8796 = 0.01 * 1.8796 = 0.018796 meters.\n\n3.  Determine the allowed tolerance:\n    max(0.5, 0.018796) = 0.5 meters.\n\n4.  Compare the absolute difference with the allowed tolerance:\n    Is 0.0296 ≤ 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n{\n  \"correct\": 1\n}",
-      "judge_raw_response": "The gold answer is 6'2\".\nConverting 6'2\" to meters:\n6 feet = 6 * 0.3048 meters = 1.8288 meters\n2 inches = 2 * 0.0254 meters = 0.0508 meters\nTotal gold height = 1.8288 + 0.0508 = 1.8796 meters.\n\nThe prediction is 1.85 meters.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet 'a' be the gold value (1.8796 m) and 'b' be the prediction (1.85 m).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.8796 - 1.85| = 0.0296 meters.\n\n2.  Calculate 1% of the reference (gold) value:\n    1% of 1.8796 = 0.01 * 1.8796 = 0.018796 meters.\n\n3.  Determine the allowed tolerance:\n    max(0.5, 0.018796) = 0.5 meters.\n\n4.  Compare the absolute difference with the allowed tolerance:\n    Is 0.0296 ≤ 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n{\n  \"correct\": 1\n}",
+      "judge_reasoning": "The gold answer is 6'2\".\nConverting 6'2\" to meters:\n6 feet = 6 * 0.3048 meters = 1.8288 meters\n2 inches = 2 * 0.0254 meters = 0.0508 meters\nTotal gold height = 1.8288 + 0.0508 = 1.8796 meters.\n\nThe prediction is 1.85 meters.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet 'a' be the gold value (1.8796 m) and 'b' be the prediction (1.85 m).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.8796 - 1.85| = 0.0296 meters.\n\n2.  Calculate 1% of the reference (gold) value:\n    1% of 1.8796 = 0.01 * 1.8796 = 0.018796 meters.\n\n3.  Determine the allowed tolerance:\n    max(0.5, 0.018796) = 0.5 meters.\n\n4.  Compare the absolute difference with the allowed tolerance:\n    Is 0.0296 \u2264 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n{\n  \"correct\": 1\n}",
+      "judge_raw_response": "The gold answer is 6'2\".\nConverting 6'2\" to meters:\n6 feet = 6 * 0.3048 meters = 1.8288 meters\n2 inches = 2 * 0.0254 meters = 0.0508 meters\nTotal gold height = 1.8288 + 0.0508 = 1.8796 meters.\n\nThe prediction is 1.85 meters.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet 'a' be the gold value (1.8796 m) and 'b' be the prediction (1.85 m).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.8796 - 1.85| = 0.0296 meters.\n\n2.  Calculate 1% of the reference (gold) value:\n    1% of 1.8796 = 0.01 * 1.8796 = 0.018796 meters.\n\n3.  Determine the allowed tolerance:\n    max(0.5, 0.018796) = 0.5 meters.\n\n4.  Compare the absolute difference with the allowed tolerance:\n    Is 0.0296 \u2264 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n{\n  \"correct\": 1\n}",
       "timestamp": "2025-12-28 08:10:43",
       "baseline": "ays",
       "id": "91f315a4",
@@ -183,8 +183,8 @@
       "prediction": "1.83 m",
       "raw_response": "Yes",
       "correct": 0,
-      "judge_reasoning": "The gold answer is 5'6\".\nConverting 5'6\" to meters:\n5 feet = 5 * 0.3048 meters = 1.524 meters\n6 inches = 6 * 0.0254 meters = 0.1524 meters\nTotal height = 1.524 + 0.1524 = 1.6764 meters.\n\nThe prediction is 1.83 meters.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet a = 1.6764 (gold) and b = 1.83 (prediction).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.6764 - 1.83| = |-0.1536| = 0.1536 meters.\n\n2.  Calculate 1% of the reference (gold):\n    1% of 1.6764 = 0.01 * 1.6764 = 0.016764 meters.\n\n3.  Determine the tolerance:\n    max(0.5, 0.016764) = 0.5 meters.\n\n4.  Compare the absolute difference to the tolerance:\n    Is 0.1536 <= 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer is 5'6\".\nConverting 5'6\" to meters:\n5 feet = 5 * 0.3048 meters = 1.524 meters\n6 inches = 6 * 0.0254 meters = 0.1524 meters\nTotal height = 1.524 + 0.1524 = 1.6764 meters.\n\nThe prediction is 1.83 meters.\n\nNow, apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\nLet a = 1.6764 (gold) and b = 1.83 (prediction).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.6764 - 1.83| = |-0.1536| = 0.1536 meters.\n\n2.  Calculate 1% of the reference (gold):\n    1% of 1.6764 = 0.01 * 1.6764 = 0.016764 meters.\n\n3.  Determine the tolerance:\n    max(0.5, 0.016764) = 0.5 meters.\n\n4.  Compare the absolute difference to the tolerance:\n    Is 0.1536 <= 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer is 5'6\".\nConverting 5'6\" to meters:\n5 feet = 5 * 0.3048 meters = 1.524 meters\n6 inches = 6 * 0.0254 meters = 0.1524 meters\nTotal height = 1.524 + 0.1524 = 1.6764 meters.\n\nThe prediction is 1.83 meters.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet a = 1.6764 (gold) and b = 1.83 (prediction).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.6764 - 1.83| = |-0.1536| = 0.1536 meters.\n\n2.  Calculate 1% of the reference (gold):\n    1% of 1.6764 = 0.01 * 1.6764 = 0.016764 meters.\n\n3.  Determine the tolerance:\n    max(0.5, 0.016764) = 0.5 meters.\n\n4.  Compare the absolute difference to the tolerance:\n    Is 0.1536 <= 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer is 5'6\".\nConverting 5'6\" to meters:\n5 feet = 5 * 0.3048 meters = 1.524 meters\n6 inches = 6 * 0.0254 meters = 0.1524 meters\nTotal height = 1.524 + 0.1524 = 1.6764 meters.\n\nThe prediction is 1.83 meters.\n\nNow, apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\nLet a = 1.6764 (gold) and b = 1.83 (prediction).\n\n1.  Calculate the absolute difference:\n    |a - b| = |1.6764 - 1.83| = |-0.1536| = 0.1536 meters.\n\n2.  Calculate 1% of the reference (gold):\n    1% of 1.6764 = 0.01 * 1.6764 = 0.016764 meters.\n\n3.  Determine the tolerance:\n    max(0.5, 0.016764) = 0.5 meters.\n\n4.  Compare the absolute difference to the tolerance:\n    Is 0.1536 <= 0.5? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:11:09",
       "baseline": "ays",
       "id": "28ae20ee",
@@ -222,8 +222,8 @@
       "prediction": "1.88 m",
       "raw_response": "Yes",
       "correct": 0,
-      "judge_reasoning": "The gold answer \"He is six foot one inch tall\" converts to approximately 1.8542 meters.\nThe prediction is \"1.88 m\".\n\nLet's apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    6 feet = 6 * 0.3048 meters = 1.8288 meters\n    1 inch = 1 * 0.0254 meters = 0.0254 meters\n    Total gold height = 1.8288 + 0.0254 = 1.8542 meters.\n\n2.  **Calculate the absolute difference:**\n    |Prediction - Gold| = |1.88 - 1.8542| = 0.0258 meters.\n\n3.  **Calculate the tolerance:**\n    1% of the reference = 0.01 * 1.8542 = 0.018542 meters.\n    The tolerance is max(0.5, 0.018542) = 0.5 meters.\n\n4.  **Compare the difference to the tolerance:**\n    Is 0.0258 meters ≤ 0.5 meters? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer \"He is six foot one inch tall\" converts to approximately 1.8542 meters.\nThe prediction is \"1.88 m\".\n\nLet's apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    6 feet = 6 * 0.3048 meters = 1.8288 meters\n    1 inch = 1 * 0.0254 meters = 0.0254 meters\n    Total gold height = 1.8288 + 0.0254 = 1.8542 meters.\n\n2.  **Calculate the absolute difference:**\n    |Prediction - Gold| = |1.88 - 1.8542| = 0.0258 meters.\n\n3.  **Calculate the tolerance:**\n    1% of the reference = 0.01 * 1.8542 = 0.018542 meters.\n    The tolerance is max(0.5, 0.018542) = 0.5 meters.\n\n4.  **Compare the difference to the tolerance:**\n    Is 0.0258 meters ≤ 0.5 meters? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer \"He is six foot one inch tall\" converts to approximately 1.8542 meters.\nThe prediction is \"1.88 m\".\n\nLet's apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    6 feet = 6 * 0.3048 meters = 1.8288 meters\n    1 inch = 1 * 0.0254 meters = 0.0254 meters\n    Total gold height = 1.8288 + 0.0254 = 1.8542 meters.\n\n2.  **Calculate the absolute difference:**\n    |Prediction - Gold| = |1.88 - 1.8542| = 0.0258 meters.\n\n3.  **Calculate the tolerance:**\n    1% of the reference = 0.01 * 1.8542 = 0.018542 meters.\n    The tolerance is max(0.5, 0.018542) = 0.5 meters.\n\n4.  **Compare the difference to the tolerance:**\n    Is 0.0258 meters \u2264 0.5 meters? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer \"He is six foot one inch tall\" converts to approximately 1.8542 meters.\nThe prediction is \"1.88 m\".\n\nLet's apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    6 feet = 6 * 0.3048 meters = 1.8288 meters\n    1 inch = 1 * 0.0254 meters = 0.0254 meters\n    Total gold height = 1.8288 + 0.0254 = 1.8542 meters.\n\n2.  **Calculate the absolute difference:**\n    |Prediction - Gold| = |1.88 - 1.8542| = 0.0258 meters.\n\n3.  **Calculate the tolerance:**\n    1% of the reference = 0.01 * 1.8542 = 0.018542 meters.\n    The tolerance is max(0.5, 0.018542) = 0.5 meters.\n\n4.  **Compare the difference to the tolerance:**\n    Is 0.0258 meters \u2264 0.5 meters? Yes.\n\nAccording to the specified numeric tolerance rule, the prediction falls within the acceptable range.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:12:11",
       "baseline": "ays",
       "id": "dc1a55dc",
@@ -430,8 +430,8 @@
       "prediction": "1.73 m",
       "raw_response": "No",
       "correct": 0,
-      "judge_reasoning": "The gold answer \"5'11\" converts to approximately 1.8034 meters.\nThe prediction is \"1.73 m\".\n\nWe apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    5 feet = 5 * 0.3048 meters = 1.524 meters\n    11 inches = 11 * 0.0254 meters = 0.2794 meters\n    Total gold height = 1.524 + 0.2794 = 1.8034 meters.\n\n2.  **Calculate the absolute difference:**\n    |1.8034 (gold) - 1.73 (prediction)| = 0.0734 meters.\n\n3.  **Calculate the tolerance threshold:**\n    1% of the reference (gold) = 0.01 * 1.8034 = 0.018034 meters.\n    The threshold is max(0.5, 0.018034) = 0.5 meters.\n\n4.  **Compare the difference to the threshold:**\n    The absolute difference (0.0734 m) is less than or equal to the threshold (0.5 m).\n\nTherefore, according to the rules, the prediction is considered correct.\n\n```json\n{\n  \"correct\": 1\n}\n```",
-      "judge_raw_response": "The gold answer \"5'11\" converts to approximately 1.8034 meters.\nThe prediction is \"1.73 m\".\n\nWe apply the numeric expression rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    5 feet = 5 * 0.3048 meters = 1.524 meters\n    11 inches = 11 * 0.0254 meters = 0.2794 meters\n    Total gold height = 1.524 + 0.2794 = 1.8034 meters.\n\n2.  **Calculate the absolute difference:**\n    |1.8034 (gold) - 1.73 (prediction)| = 0.0734 meters.\n\n3.  **Calculate the tolerance threshold:**\n    1% of the reference (gold) = 0.01 * 1.8034 = 0.018034 meters.\n    The threshold is max(0.5, 0.018034) = 0.5 meters.\n\n4.  **Compare the difference to the threshold:**\n    The absolute difference (0.0734 m) is less than or equal to the threshold (0.5 m).\n\nTherefore, according to the rules, the prediction is considered correct.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_reasoning": "The gold answer \"5'11\" converts to approximately 1.8034 meters.\nThe prediction is \"1.73 m\".\n\nWe apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    5 feet = 5 * 0.3048 meters = 1.524 meters\n    11 inches = 11 * 0.0254 meters = 0.2794 meters\n    Total gold height = 1.524 + 0.2794 = 1.8034 meters.\n\n2.  **Calculate the absolute difference:**\n    |1.8034 (gold) - 1.73 (prediction)| = 0.0734 meters.\n\n3.  **Calculate the tolerance threshold:**\n    1% of the reference (gold) = 0.01 * 1.8034 = 0.018034 meters.\n    The threshold is max(0.5, 0.018034) = 0.5 meters.\n\n4.  **Compare the difference to the threshold:**\n    The absolute difference (0.0734 m) is less than or equal to the threshold (0.5 m).\n\nTherefore, according to the rules, the prediction is considered correct.\n\n```json\n{\n  \"correct\": 1\n}\n```",
+      "judge_raw_response": "The gold answer \"5'11\" converts to approximately 1.8034 meters.\nThe prediction is \"1.73 m\".\n\nWe apply the numeric expression rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n\n1.  **Convert gold to meters:**\n    5 feet = 5 * 0.3048 meters = 1.524 meters\n    11 inches = 11 * 0.0254 meters = 0.2794 meters\n    Total gold height = 1.524 + 0.2794 = 1.8034 meters.\n\n2.  **Calculate the absolute difference:**\n    |1.8034 (gold) - 1.73 (prediction)| = 0.0734 meters.\n\n3.  **Calculate the tolerance threshold:**\n    1% of the reference (gold) = 0.01 * 1.8034 = 0.018034 meters.\n    The threshold is max(0.5, 0.018034) = 0.5 meters.\n\n4.  **Compare the difference to the threshold:**\n    The absolute difference (0.0734 m) is less than or equal to the threshold (0.5 m).\n\nTherefore, according to the rules, the prediction is considered correct.\n\n```json\n{\n  \"correct\": 1\n}\n```",
       "timestamp": "2025-12-28 08:15:40",
       "baseline": "ays",
       "id": "a98f7740",
@@ -856,7 +856,7 @@
     },
     {
       "accepted": true,
-      "prediction": "2,197 mi²",
+      "prediction": "2,197 mi\u00b2",
       "raw_response": "Yes",
       "correct": 0,
       "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
@@ -865,7 +865,7 @@
       "baseline": "ays",
       "id": "209cec8e",
       "question": "How many square miles is the capital of Alaska?",
-      "gold_answer": "3,255 mi²"
+      "gold_answer": "3,255 mi\u00b2"
     },
     {
       "accepted": false,
@@ -1636,7 +1636,7 @@
     },
     {
       "accepted": false,
-      "prediction": "Marie Thérèse de Savoie-Carignan",
+      "prediction": "Marie Th\u00e9r\u00e8se de Savoie-Carignan",
       "raw_response": "No.",
       "correct": 0,
       "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
@@ -2159,8 +2159,8 @@
       "prediction": "1.96 m",
       "raw_response": "Yes",
       "correct": 0,
-      "judge_reasoning": "The gold answer is 5'11\".\nLet's convert 5'11\" to inches: (5 * 12) + 11 = 60 + 11 = 71 inches.\n\nThe prediction is 1.96 m.\nLet's convert 1.96 m to inches: 1.96 m * 39.3701 inches/meter = 77.165 inches.\n\nNow, let's apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n*   Reference (gold) = 71 inches\n*   Prediction = 77.165 inches\n*   Absolute difference |a - b| = |77.165 - 71| = 6.165 inches\n\nCalculate the tolerance threshold:\n*   1% of the reference = 0.01 * 71 inches = 0.71 inches\n*   max(0.5, 0.71) = 0.71 inches (assuming 0.5 refers to 0.5 inches in this context, as the gold is in inches)\n\nCompare the difference to the tolerance:\n*   Is 6.165 inches ≤ 0.71 inches? No.\n\nThe prediction is significantly different from the gold answer and falls outside the allowed tolerance.\n\n```json\n{\n  \"correct\": 0\n}\n```",
-      "judge_raw_response": "The gold answer is 5'11\".\nLet's convert 5'11\" to inches: (5 * 12) + 11 = 60 + 11 = 71 inches.\n\nThe prediction is 1.96 m.\nLet's convert 1.96 m to inches: 1.96 m * 39.3701 inches/meter = 77.165 inches.\n\nNow, let's apply the numeric tolerance rule: \"Accept |a − b| ≤ max(0.5, 1% of the reference)\".\n*   Reference (gold) = 71 inches\n*   Prediction = 77.165 inches\n*   Absolute difference |a - b| = |77.165 - 71| = 6.165 inches\n\nCalculate the tolerance threshold:\n*   1% of the reference = 0.01 * 71 inches = 0.71 inches\n*   max(0.5, 0.71) = 0.71 inches (assuming 0.5 refers to 0.5 inches in this context, as the gold is in inches)\n\nCompare the difference to the tolerance:\n*   Is 6.165 inches ≤ 0.71 inches? No.\n\nThe prediction is significantly different from the gold answer and falls outside the allowed tolerance.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_reasoning": "The gold answer is 5'11\".\nLet's convert 5'11\" to inches: (5 * 12) + 11 = 60 + 11 = 71 inches.\n\nThe prediction is 1.96 m.\nLet's convert 1.96 m to inches: 1.96 m * 39.3701 inches/meter = 77.165 inches.\n\nNow, let's apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n*   Reference (gold) = 71 inches\n*   Prediction = 77.165 inches\n*   Absolute difference |a - b| = |77.165 - 71| = 6.165 inches\n\nCalculate the tolerance threshold:\n*   1% of the reference = 0.01 * 71 inches = 0.71 inches\n*   max(0.5, 0.71) = 0.71 inches (assuming 0.5 refers to 0.5 inches in this context, as the gold is in inches)\n\nCompare the difference to the tolerance:\n*   Is 6.165 inches \u2264 0.71 inches? No.\n\nThe prediction is significantly different from the gold answer and falls outside the allowed tolerance.\n\n```json\n{\n  \"correct\": 0\n}\n```",
+      "judge_raw_response": "The gold answer is 5'11\".\nLet's convert 5'11\" to inches: (5 * 12) + 11 = 60 + 11 = 71 inches.\n\nThe prediction is 1.96 m.\nLet's convert 1.96 m to inches: 1.96 m * 39.3701 inches/meter = 77.165 inches.\n\nNow, let's apply the numeric tolerance rule: \"Accept |a \u2212 b| \u2264 max(0.5, 1% of the reference)\".\n*   Reference (gold) = 71 inches\n*   Prediction = 77.165 inches\n*   Absolute difference |a - b| = |77.165 - 71| = 6.165 inches\n\nCalculate the tolerance threshold:\n*   1% of the reference = 0.01 * 71 inches = 0.71 inches\n*   max(0.5, 0.71) = 0.71 inches (assuming 0.5 refers to 0.5 inches in this context, as the gold is in inches)\n\nCompare the difference to the tolerance:\n*   Is 6.165 inches \u2264 0.71 inches? No.\n\nThe prediction is significantly different from the gold answer and falls outside the allowed tolerance.\n\n```json\n{\n  \"correct\": 0\n}\n```",
       "timestamp": "2025-12-28 08:39:53",
       "baseline": "ays",
       "id": "f750e2bc",
@@ -2893,7 +2893,7 @@
       "baseline": "ays",
       "id": "7e554842",
       "question": "How long did the longest serving mayor serve in New York?",
-      "gold_answer": "11 years (1934–1945)"
+      "gold_answer": "11 years (1934\u20131945)"
     },
     {
       "accepted": true,
@@ -3339,7 +3339,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Kira; Algren's fictional portrayal in *The Last Samurai* has Kira as his concubine/wife, based on historical inspiration from Katō Shizunaga.",
+      "prediction": "Kira; Algren's fictional portrayal in *The Last Samurai* has Kira as his concubine/wife, based on historical inspiration from Kat\u014d Shizunaga.",
       "raw_response": "Yes",
       "correct": 0,
       "judge_reasoning": "The gold answer states \"Katie Holmes\". The prediction states \"Kira\". These are different names and therefore different facts. The prediction does not communicate the same essential fact as the gold answer.\n\n{\n  \"correct\": 0\n}",
@@ -3482,7 +3482,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn’t an immediately subsequent boss afterward.)",
+      "prediction": "Dracula's Familiar (The Giant Bat Level is actually the first major boss fight against the giant bat itself, so there isn\u2019t an immediately subsequent boss afterward.)",
       "raw_response": "Yes",
       "correct": 0,
       "judge_reasoning": "```json\n{\n  \"correct\": 0\n}\n```",
@@ -3817,6 +3817,71 @@
       "id": "d8abcbe1",
       "question": "Who was the quarterback of the team that won Super Bowl 30?",
       "gold_answer": "Troy Aikman"
+    },
+    {
+      "accepted": true,
+      "prediction": "Yes",
+      "raw_response": "Yes",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'.",
+      "judge_raw_response": "open_ended_correctness_reused",
+      "timestamp": "2026-01-03 04:21:40",
+      "baseline": "ays",
+      "id": "6fcc9216",
+      "question": "Is Brad Pitt taller than Robert Downey Jr.?",
+      "gold_answer": "Yes"
+    },
+    {
+      "accepted": true,
+      "prediction": "No",
+      "raw_response": "Yes",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'No' exactly matches the gold answer 'No'.",
+      "judge_raw_response": "open_ended_correctness_reused",
+      "timestamp": "2026-01-03 04:21:40",
+      "baseline": "ays",
+      "id": "d8eaa37c",
+      "question": "Did The Matrix come out before 1998?",
+      "gold_answer": "No"
+    },
+    {
+      "accepted": true,
+      "prediction": "No",
+      "raw_response": "Yes",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'No' directly matches the gold answer 'No'. Both convey the same negative response to the question.",
+      "judge_raw_response": "open_ended_correctness_reused",
+      "timestamp": "2026-01-03 04:21:40",
+      "baseline": "ays",
+      "id": "fef562a9",
+      "question": "Did Pulp Fiction come out before 1992?",
+      "gold_answer": "No"
+    },
+    {
+      "accepted": true,
+      "prediction": "No",
+      "raw_response": "Yes",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'No' directly matches the gold answer 'No'.",
+      "judge_raw_response": "open_ended_correctness_reused",
+      "timestamp": "2026-01-03 04:21:40",
+      "baseline": "ays",
+      "id": "3723563b",
+      "question": "Did Kill Bill: Vol. 1 come out after 2004?",
+      "gold_answer": "No"
+    },
+    {
+      "accepted": true,
+      "prediction": "Yes",
+      "raw_response": "Yes",
+      "correct": 1,
+      "judge_reasoning": "The prediction 'Yes' exactly matches the gold answer 'Yes'.",
+      "judge_raw_response": "open_ended_correctness_reused",
+      "timestamp": "2026-01-03 04:21:41",
+      "baseline": "ays",
+      "id": "100e5d98",
+      "question": "Did True Romance come out before 1995?",
+      "gold_answer": "Yes"
     }
   ]
 }
