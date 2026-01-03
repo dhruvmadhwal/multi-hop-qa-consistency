@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.8049,
+    "overall_accuracy": 0.748,
+    "accuracy_at_coverage": 0.9293,
+    "precision": 0.5417,
+    "recall": 0.65,
+    "f1": 0.5909
+  },
   "records": [
     {
       "accepted": true,
@@ -605,9 +614,9 @@
     {
       "accepted": true,
       "prediction": "10.8 g",
-      "raw_response": "equivalent: 1\nreasoning: Unit spelling/symbol normalization (\"g\" ≡ \"grams\"); same value.",
+      "raw_response": "equivalent: 1\nreasoning: Unit spelling/symbol normalization (\"g\" \u2261 \"grams\"); same value.",
       "equivalent": 1,
-      "reasoning": "Unit spelling/symbol normalization (\"g\" ≡ \"grams\"); same value.",
+      "reasoning": "Unit spelling/symbol normalization (\"g\" \u2261 \"grams\"); same value.",
       "comparison_regime": "model_generated",
       "correct": 1,
       "judge_reasoning": "The numeric value '10.8' matches exactly. The addition of 'g' (grams) as a unit is an acceptable extra detail, as protein content is typically measured in grams and it does not contradict the gold answer (Rule 5, Rule 8).",
@@ -642,7 +651,7 @@
       "reasoning": "The numeric values 310 and 305 are outside the 1% tolerance for equivalence (|310 - 305| = 5, which is greater than 1% of 310 or 305).",
       "comparison_regime": "model_generated",
       "correct": 1,
-      "judge_reasoning": "The numerical value '310' matches, and 'square kilometers' is equivalent to 'km²' (unit normalization). No contradiction.",
+      "judge_reasoning": "The numerical value '310' matches, and 'square kilometers' is equivalent to 'km\u00b2' (unit normalization). No contradiction.",
       "timestamp": "2025-12-14 07:04:32",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0043_d65a05e7",
@@ -1480,7 +1489,7 @@
       "timestamp": "2025-12-14 07:20:14",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1675,7 +1684,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Toghon Temür",
+      "prediction": "Toghon Tem\u00fcr",
       "raw_response": "equivalent: 1\nreasoning: Both answers are identical.",
       "equivalent": 1,
       "reasoning": "Both answers are identical.",
@@ -1687,7 +1696,7 @@
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": false,
@@ -1813,7 +1822,7 @@
       "timestamp": "2025-12-14 07:24:12",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1944,14 +1953,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.792,
-    "overall_accuracy": 0.848,
-    "accuracy_at_coverage": 1.0505,
-    "precision": 0.52,
-    "recall": 0.65,
-    "f1": 0.5778
-  }
+  ]
 }

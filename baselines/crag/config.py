@@ -25,7 +25,7 @@ BASELINES: Tuple[str, ...] = (
     "self_consistency",
     *PAIRWISE_BASELINES,
 )
-DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "ic_idk")
+DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "ic_idk", "pairwise_assistive", "pairwise_incremental", "pairwise_model_generated")
 
 BASELINE_FILENAMES: Dict[str, str] = {
     "ays": "crag_ays.json",
@@ -41,6 +41,7 @@ DEFAULT_COMBINED_FILENAME = "crag_baselines_full.jsonl"
 
 BASELINE_RESULTS_ROOT = REPO_ROOT / "results" / "baselines" / "crag"
 CORRECTNESS_RESULTS_ROOT = REPO_ROOT / "results" / "correctness" / "crag"
+CONSISTENCY_RESULTS_ROOT = REPO_ROOT / "results" / "consistency" / "crag"
 
 DEFAULT_TEMPERATURE = TEMPERATURE
 DEFAULT_TOP_P = TOP_P

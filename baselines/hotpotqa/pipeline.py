@@ -59,6 +59,7 @@ from .utils import (
     compute_metrics,
     extract_final_answer,
     is_idk,
+    load_consistency_lookup,
     load_correctness_lookup,
     load_generation_lookup,
     normalize_text,
@@ -423,6 +424,7 @@ class HotpotQABaselinePipeline:
             REGIME_FILENAMES.keys(),
         )
         self.correctness_lookup = load_correctness_lookup(self.model_slug)
+        self.consistency_lookup = load_consistency_lookup(self.model_slug)
         self.ic_idk_demos: List[DemoExample] = build_ic_idk_demos(
             self.demo_examples,
             self.generation_lookup.get("open_ended", {}),
@@ -443,21 +445,44 @@ class HotpotQABaselinePipeline:
             return self._run_gpt_batch()
         if not self.examples:
             raise ValueError(f"No examples found in {self.config.dataset_file}")
+
+        # Always rebuild combined JSONL from scratch (individual JSON files are source of truth)
+        if self.combined_output_path.exists():
+            self.combined_output_path.unlink()
+
         new_records = 0
+        reused_records = 0
         total = len(self.examples)
         for idx, example in enumerate(self.examples, start=1):
             example_id = str(example.get("id", f"example_{idx}"))
-            if example_id in self.processed_ids:
-                continue
             question = str(example.get("question", "")).strip()
             gold = str(example.get("answer", "")).strip()
             timestamp = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
-            print(f"\n[{new_records + 1}/{total}] {example_id}: {question}")
+
+            # Count how many baselines need to be run vs reused
+            baselines_to_run = [b for b in self.baselines if example_id not in self.baseline_id_lookup.get(b, {})]
+            baselines_to_reuse = [b for b in self.baselines if example_id in self.baseline_id_lookup.get(b, {})]
+
+            if baselines_to_run:
+                print(f"\n[{new_records + 1}/{total}] {example_id}: {question}")
+                print(f"  Running {len(baselines_to_run)} baseline(s): {', '.join(baselines_to_run)}")
+                if baselines_to_reuse:
+                    print(f"  Reusing {len(baselines_to_reuse)} baseline(s): {', '.join(baselines_to_reuse)}")
 
             baseline_payloads: Dict[str, Dict[str, object]] = {}
             skip_example = False
             for baseline in self.baselines:
+                # Check if we already have a record for this baseline
+                existing_record = self.baseline_id_lookup.get(baseline, {}).get(example_id)
+                if existing_record is not None:
+                    baseline_payloads[baseline] = existing_record
+                    continue
+
+                # Run the baseline
                 payload = self._run_single_baseline(baseline, example_id, question, gold)
+                if payload == "__SKIP__":
+                    # Skip this baseline only (e.g., missing consistency cache)
+                    continue
                 if payload is None:
                     print(f"  [SKIPPING] Example {example_id} due to judge error - will retry on resume")
                     skip_example = True
@@ -469,23 +494,33 @@ class HotpotQABaselinePipeline:
                 payload["gold_answer"] = gold
                 baseline_payloads[baseline] = payload
                 self.baseline_records[baseline].append(payload)
+                # Add to lookup so we don't re-run if there's an error later
+                self.baseline_id_lookup[baseline][example_id] = payload
 
             if skip_example:
                 continue
 
             self._write_combined_record(example, baseline_payloads, timestamp=timestamp)
-            new_records += 1
+            if baselines_to_run:
+                new_records += 1
+            else:
+                reused_records += 1
 
         self._write_baseline_files()
+        print(f"\n[Summary] New: {new_records}, Reused: {reused_records}, Total: {new_records + reused_records}")
         return new_records
 
     # ------------------------------------------------------------ internal utils
     def _run_single_baseline(self, baseline: str, example_id: str, question: str, gold: str) -> Optional[Dict[str, object]]:
         print(f"  Running baseline: {baseline}")
         if baseline == "ays":
+            if self.config.model is None:
+                return "__SKIP__"
             base_answer = self._lookup_answer(example_id, regime="open_ended")
             result = self.runner.run_ays(question, base_answer)
         elif baseline == "idk":
+            if self.config.model is None:
+                return "__SKIP__"
             result = self.runner.run_idk(
                 question,
                 temperature=self.config.temperature,
@@ -493,6 +528,8 @@ class HotpotQABaselinePipeline:
                 top_k=self.config.top_k,
             )
         elif baseline == "ic_idk":
+            if self.config.model is None:
+                return "__SKIP__"
             demos = [demo for demo in self.ic_idk_demos if getattr(demo, "id", None) != example_id]
             rng = random.Random(f"{self.config.ic_idk_seed}-{example_id}")
             rng.shuffle(demos)
@@ -506,6 +543,8 @@ class HotpotQABaselinePipeline:
                 top_k=self.config.top_k,
             )
         elif baseline == "self_consistency":
+            if self.config.model is None:
+                return "__SKIP__"
             result = self.runner.run_self_consistency(
                 question,
                 n=len(self.self_consistency_schedule),
@@ -520,16 +559,21 @@ class HotpotQABaselinePipeline:
             if target_regime not in PAIRWISE_TARGET_REGIMES:
                 raise ValueError(f"Unsupported pairwise target regime '{target_regime}'.")
             base_answer = self._lookup_answer(example_id, regime="open_ended")
-            other_answer = self._lookup_answer(example_id, regime=target_regime)
-            result = self.runner.run_pairwise_consistency(
-                question,
-                base_answer,
-                other_answer,
-                comparison_regime=target_regime,
-                temperature=self.config.pairwise_temperature,
-                top_p=self.config.pairwise_top_p,
-                top_k=self.config.pairwise_top_k,
-            )
+            # Require existing consistency results - skip if missing
+            cached = self.consistency_lookup.get(target_regime, {}).get(example_id)
+            if cached is None:
+                print(f"  [SKIP] No consistency cache for {baseline} on {example_id}")
+                return "__SKIP__"
+            equivalent = cached.get("equivalent", 0)
+            accepted = equivalent == 1
+            result = {
+                "accepted": accepted,
+                "prediction": base_answer if accepted else "I don't know",
+                "raw_response": cached.get("raw_response", "consistency_reused"),
+                "equivalent": equivalent,
+                "reasoning": cached.get("reasoning", "consistency_reused"),
+                "comparison_regime": target_regime,
+            }
         else:
             raise ValueError(f"Unsupported baseline '{baseline}' requested.")
 
@@ -925,6 +969,8 @@ class HotpotQABaselinePipeline:
         return ""
 
     def _load_existing_records(self) -> None:
+        """Load existing records from individual baseline JSON files and build lookup."""
+        self.baseline_id_lookup: Dict[str, Dict[str, Dict[str, object]]] = {b: {} for b in self.baselines}
         if not self.config.resume:
             return
         for baseline in self.baselines:
@@ -938,6 +984,11 @@ class HotpotQABaselinePipeline:
             records = payload.get("records") if isinstance(payload, dict) else payload
             if isinstance(records, list):
                 self.baseline_records[baseline] = records
+                # Build lookup by example_id for per-baseline resume
+                for record in records:
+                    rid = str(record.get("id", ""))
+                    if rid:
+                        self.baseline_id_lookup[baseline][rid] = record
 
     def _load_processed_ids(self) -> set[str]:
         if not self.config.resume:

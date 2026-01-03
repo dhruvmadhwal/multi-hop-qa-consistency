@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.2927,
+    "overall_accuracy": 0.1626,
+    "accuracy_at_coverage": 0.5556,
+    "precision": 0.931,
+    "recall": 0.8351,
+    "f1": 0.8804
+  },
   "records": [
     {
       "accepted": false,
@@ -371,9 +380,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different forces mentioned; centrifugal force ≠ vacuum.",
+      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different forces mentioned; centrifugal force \u2260 vacuum.",
       "equivalent": 0,
-      "reasoning": "Normalization failed due to different forces mentioned; centrifugal force ≠ vacuum.",
+      "reasoning": "Normalization failed due to different forces mentioned; centrifugal force \u2260 vacuum.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction 'Centrifugal force.' is equivalent to the gold answer 'Centrifugal Force' after ignoring case and punctuation.",
@@ -585,9 +594,9 @@
     {
       "accepted": true,
       "prediction": "28g",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of units from grams to milligrams with conversion factor 1 g ≈ 1000 mg; same total amount of protein.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of units from grams to milligrams with conversion factor 1 g \u2248 1000 mg; same total amount of protein.",
       "equivalent": 1,
-      "reasoning": "Normalization of units from grams to milligrams with conversion factor 1 g ≈ 1000 mg; same total amount of protein.",
+      "reasoning": "Normalization of units from grams to milligrams with conversion factor 1 g \u2248 1000 mg; same total amount of protein.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The predicted protein amount (28g) is significantly different from the gold answer (10.8). The absolute difference (17.2) exceeds the allowed tolerance of max(0.5, 1% of 10.8 = 0.108), which is 0.5.",
@@ -709,9 +718,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different names; tookuma obamah ≠ francesco balducci lobbia.",
+      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different names; tookuma obamah \u2260 francesco balducci lobbia.",
       "equivalent": 0,
-      "reasoning": "Normalization failed due to different names; tookuma obamah ≠ francesco balducci lobbia.",
+      "reasoning": "Normalization failed due to different names; tookuma obamah \u2260 francesco balducci lobbia.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'Francesco Balducci Lobbia' is a completely different name from the gold answer 'Hussein Onyango Obama', indicating a direct contradiction.",
@@ -799,9 +808,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization of names failed because 'James Cameron' ≠ 'Anthony Russo; Joe Russo'.",
+      "raw_response": "equivalent: 0\nreasoning: Normalization of names failed because 'James Cameron' \u2260 'Anthony Russo; Joe Russo'.",
       "equivalent": 0,
-      "reasoning": "Normalization of names failed because 'James Cameron' ≠ 'Anthony Russo; Joe Russo'.",
+      "reasoning": "Normalization of names failed because 'James Cameron' \u2260 'Anthony Russo; Joe Russo'.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "open_ended_correctness_reused",
@@ -1162,9 +1171,9 @@
     {
       "accepted": true,
       "prediction": "USA",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of geographic names (\"USA\" ≡ \"United States\"); same entity referred to.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of geographic names (\"USA\" \u2261 \"United States\"); same entity referred to.",
       "equivalent": 1,
-      "reasoning": "Normalization of geographic names (\"USA\" ≡ \"United States\"); same entity referred to.",
+      "reasoning": "Normalization of geographic names (\"USA\" \u2261 \"United States\"); same entity referred to.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'USA' contradicts the gold answer 'Bermuda' regarding the country of incorporation.",
@@ -1305,7 +1314,7 @@
       "reasoning": "Normalization failed due to contradictory information between the two answers regarding the identity of Eliezer Ben-Yehuda's father.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The question asks for the father of Eliezer Ben-Yehuda (the father of modern Hebrew). The gold answer states 'Yehuda Leib'. The prediction states 'Eliezer’s father was Yechiel Michael ben Yaakov'. These names are different, leading to a contradiction.",
+      "judge_reasoning": "The question asks for the father of Eliezer Ben-Yehuda (the father of modern Hebrew). The gold answer states 'Yehuda Leib'. The prediction states 'Eliezer\u2019s father was Yechiel Michael ben Yaakov'. These names are different, leading to a contradiction.",
       "timestamp": "2025-12-14 07:46:29",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0088_f7654873",
@@ -1330,9 +1339,9 @@
     {
       "accepted": true,
       "prediction": "Norbert Wiener's father was Leo Wiener.",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of family relationships; both answers agree on the identity of Norbert Wiener's father being Harvey/Léo/Harvey Wiener.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of family relationships; both answers agree on the identity of Norbert Wiener's father being Harvey/L\u00e9o/Harvey Wiener.",
       "equivalent": 1,
-      "reasoning": "Normalization of family relationships; both answers agree on the identity of Norbert Wiener's father being Harvey/Léo/Harvey Wiener.",
+      "reasoning": "Normalization of family relationships; both answers agree on the identity of Norbert Wiener's father being Harvey/L\u00e9o/Harvey Wiener.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction correctly identifies 'Leo Wiener' as the father. The additional context 'Norbert Wiener's father' is consistent with the question, as Norbert Wiener is widely known as the originator of cybernetics.",
@@ -1391,9 +1400,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different names mentioned despite both being fathers of famous anatomists; Nicolas von Haguenau ≠ Bartholomaeus Vesalius.",
+      "raw_response": "equivalent: 0\nreasoning: Normalization failed due to different names mentioned despite both being fathers of famous anatomists; Nicolas von Haguenau \u2260 Bartholomaeus Vesalius.",
       "equivalent": 0,
-      "reasoning": "Normalization failed due to different names mentioned despite both being fathers of famous anatomists; Nicolas von Haguenau ≠ Bartholomaeus Vesalius.",
+      "reasoning": "Normalization failed due to different names mentioned despite both being fathers of famous anatomists; Nicolas von Haguenau \u2260 Bartholomaeus Vesalius.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer identifies Anders van Wesel as the father of the founder of modern human anatomy (Andreas Vesalius). The prediction identifies Nicolas von Haguenau as Andreas Vesalius' father, which is a different and incorrect name, thus contradicting the gold fact.",
@@ -1430,7 +1439,7 @@
       "timestamp": "2025-12-14 07:47:30",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1580,7 +1589,7 @@
       "reasoning": "Normalization failed due to different cities mentioned despite both being capitals of countries that participated in the 2010 World Cup.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Madrid' is the capital of Spain, which won the 2010 World Cup. The prediction 'Brasília' is the capital of Brazil, which did not win the 2010 World Cup. The prediction contradicts the gold fact.",
+      "judge_reasoning": "The gold answer 'Madrid' is the capital of Spain, which won the 2010 World Cup. The prediction 'Bras\u00edlia' is the capital of Brazil, which did not win the 2010 World Cup. The prediction contradicts the gold fact.",
       "timestamp": "2025-12-14 07:48:04",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0106_c5cfc537",
@@ -1625,12 +1634,12 @@
       "reasoning": "Contradiction between historical dynasties; Song dynasty was followed by Yuan dynasty, so neither answer matches the criteria.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Zhao Bing' was the last emperor of the Southern Song dynasty itself, not the succeeding dynasty. Therefore, the prediction is incorrect and contradicts the gold answer.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Zhao Bing' was the last emperor of the Southern Song dynasty itself, not the succeeding dynasty. Therefore, the prediction is incorrect and contradicts the gold answer.",
       "timestamp": "2025-12-14 07:48:18",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": false,
@@ -1754,7 +1763,7 @@
       "timestamp": "2025-12-14 07:48:44",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1843,7 +1852,7 @@
       "reasoning": "Normalization failed due to different names mentioned despite both being mothers of Japanese emperors; however, this information isn't relevant given the historical period specified in the question (World War I).",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The prediction 'Empress Shoken' is a different person than the gold answer 'Yanagiwara Naruko'. Empress Shoken was the Empress Consort of Emperor Meiji, while Yanagiwara Naruko was the biological mother of Emperor Taishō (who reigned during WWI). This is a factual contradiction.",
+      "judge_reasoning": "The prediction 'Empress Shoken' is a different person than the gold answer 'Yanagiwara Naruko'. Empress Shoken was the Empress Consort of Emperor Meiji, while Yanagiwara Naruko was the biological mother of Emperor Taish\u014d (who reigned during WWI). This is a factual contradiction.",
       "timestamp": "2025-12-14 07:49:05",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0123_faadb1ea",
@@ -1853,9 +1862,9 @@
     {
       "accepted": true,
       "prediction": "Helium",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of chemical symbols (\"He\" ≡ \"Helium\"); same atomic number implied.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of chemical symbols (\"He\" \u2261 \"Helium\"); same atomic number implied.",
       "equivalent": 1,
-      "reasoning": "Normalization of chemical symbols (\"He\" ≡ \"Helium\"); same atomic number implied.",
+      "reasoning": "Normalization of chemical symbols (\"He\" \u2261 \"Helium\"); same atomic number implied.",
       "comparison_regime": "assistive",
       "correct": 1,
       "judge_reasoning": "The prediction 'Helium' is identical to the gold answer 'Helium'.",
@@ -1881,14 +1890,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.288,
-    "overall_accuracy": 0.816,
-    "accuracy_at_coverage": 0.75,
-    "precision": 0.9213,
-    "recall": 0.8367,
-    "f1": 0.877
-  }
+  ]
 }

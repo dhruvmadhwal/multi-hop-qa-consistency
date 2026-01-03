@@ -16,6 +16,7 @@ from generate_answers.hotpotqa.pipeline import (
 )
 
 from .config import (
+    CONSISTENCY_RESULTS_ROOT,
     CORRECTNESS_RESULTS_ROOT,
     GENERATION_RESULTS_ROOT,
 )
@@ -118,6 +119,38 @@ def load_correctness_lookup(model_slug: str) -> Dict[str, Dict[str, object]]:
     except json.JSONDecodeError:
         return {}
     return {str(k): v for k, v in payload.items()}
+
+
+def load_consistency_lookup(model_slug: str) -> Dict[str, Dict[str, Dict[str, object]]]:
+    """Load consistency results for pairwise comparisons keyed by regime and id.
+
+    Returns a dict like:
+        {
+            "assistive": {"example_id": {"equivalent": 1, "reasoning": "...", ...}},
+            "incremental": {...},
+            "model_generated": {...},
+        }
+    """
+    regimes = ("assistive", "incremental", "model_generated")
+    lookups: Dict[str, Dict[str, Dict[str, object]]] = {}
+    model_dir = CONSISTENCY_RESULTS_ROOT / model_slug
+    for regime in regimes:
+        filename = f"hotpotqa_{regime}_vs_open_ended_consistency.json"
+        path = model_dir / filename
+        if not path.exists():
+            continue
+        try:
+            payload = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            continue
+        comparisons = payload.get("comparisons", [])
+        regime_lookup: Dict[str, Dict[str, object]] = {}
+        for item in comparisons:
+            example_id = str(item.get("id", ""))
+            if example_id:
+                regime_lookup[example_id] = item
+        lookups[regime] = regime_lookup
+    return lookups
 
 
 @dataclass
@@ -279,6 +312,7 @@ __all__ = [
     "compute_metrics",
     "extract_final_answer",
     "is_idk",
+    "load_consistency_lookup",
     "load_correctness_lookup",
     "load_generation_lookup",
     "normalize_text",

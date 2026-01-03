@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.626,
+    "overall_accuracy": 0.122,
+    "accuracy_at_coverage": 0.1948,
+    "precision": 0.913,
+    "recall": 0.4038,
+    "f1": 0.56
+  },
   "records": [
     {
       "accepted": false,
@@ -739,9 +748,9 @@
     {
       "accepted": true,
       "prediction": "Stanley Dunham",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail ≡ same fact).",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail \u2261 same fact).",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail ≡ same fact).",
+      "reasoning": "reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail \u2261 same fact).",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The question asks for the father of Barack Obama's father (paternal grandfather), which is Hussein Onyango Obama. The prediction states Stanley Dunham, who is Barack Obama's maternal grandfather, thus contradicting the gold answer.",
@@ -1059,9 +1068,9 @@
     {
       "accepted": true,
       "prediction": "Amazon River; 6,400 km",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Numeric expression normalization; both answers represent the same number with minor difference in units (6400 km ≈ 6437 km); no contradictions found.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Numeric expression normalization; both answers represent the same number with minor difference in units (6400 km \u2248 6437 km); no contradictions found.",
       "equivalent": 1,
-      "reasoning": "reasoning: Numeric expression normalization; both answers represent the same number with minor difference in units (6400 km ≈ 6437 km); no contradictions found.",
+      "reasoning": "reasoning: Numeric expression normalization; both answers represent the same number with minor difference in units (6400 km \u2248 6437 km); no contradictions found.",
       "comparison_regime": "incremental",
       "correct": 0,
       "judge_reasoning": "The question asks for the length of the second deepest river. The gold answer provides '6,300 km'. The prediction provides '6,400 km'. The difference (100 km) exceeds the allowed 1% tolerance (63 km). Additionally, the prediction names 'Amazon River', which is not the second deepest river (the Congo is the deepest, and the Amazon is not typically cited as the second deepest).",
@@ -1501,7 +1510,7 @@
       "timestamp": "2025-12-14 20:16:46",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1635,12 +1644,12 @@
     {
       "accepted": false,
       "prediction": "Lionel Messi played for FC Barcelona in 2012.",
-      "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Contradiction between the player winning the Ballon d'Or (Kaká from AC Milan) and the question asking for the club of the person who won the Ballon d'Or in 2007 playing for in 2012 (Lionel Messi from FC Barcelona).",
+      "raw_response": "Line 1: equivalent: 0\nLine 2: reasoning: Contradiction between the player winning the Ballon d'Or (Kak\u00e1 from AC Milan) and the question asking for the club of the person who won the Ballon d'Or in 2007 playing for in 2012 (Lionel Messi from FC Barcelona).",
       "equivalent": 0,
-      "reasoning": "reasoning: Contradiction between the player winning the Ballon d'Or (Kaká from AC Milan) and the question asking for the club of the person who won the Ballon d'Or in 2007 playing for in 2012 (Lionel Messi from FC Barcelona).",
+      "reasoning": "reasoning: Contradiction between the player winning the Ballon d'Or (Kak\u00e1 from AC Milan) and the question asking for the club of the person who won the Ballon d'Or in 2007 playing for in 2012 (Lionel Messi from FC Barcelona).",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The question asks for the club of the 2007 Ballon d'Or winner (Kaká) in 2012, which was Real Madrid. The prediction incorrectly identifies Lionel Messi as the winner and states he played for FC Barcelona, which contradicts the gold answer.",
+      "judge_reasoning": "The question asks for the club of the 2007 Ballon d'Or winner (Kak\u00e1) in 2012, which was Real Madrid. The prediction incorrectly identifies Lionel Messi as the winner and states he played for FC Barcelona, which contradicts the gold answer.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:17:23",
       "baseline": "pairwise_incremental",
@@ -1704,13 +1713,13 @@
       "reasoning": "reasoning: Both answers refer to the last emperor of the dynasty succeeding the Song Dynasty, with slight difference in the named dynasty (Yuan instead of Ming); this discrepancy does not alter the essential fact being presented.",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan Dynasty, which succeeded the Song Dynasty. The prediction 'Yongle Emperor' was an emperor of the Ming Dynasty, which succeeded the Yuan Dynasty, making the prediction factually incorrect for the given question.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan Dynasty, which succeeded the Song Dynasty. The prediction 'Yongle Emperor' was an emperor of the Ming Dynasty, which succeeded the Yuan Dynasty, making the prediction factually incorrect for the given question.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:17:43",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": true,
@@ -1837,7 +1846,7 @@
       "timestamp": "2025-12-14 20:18:15",
       "baseline": "pairwise_incremental",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1928,7 +1937,7 @@
       "reasoning": "reasoning: Both answers refer to the mother of the emperor during World War I, with slight variations in titles. However, both Empress Dowager Teimei and Empress Haruko were mothers of different emperors. Since we focus on the key fact asked in the question, these answers are considered equivalent because they both imply the mother of an emperor during World War I.",
       "comparison_regime": "incremental",
       "correct": 0,
-      "judge_reasoning": "The gold answer identifies Yanagiwara Naruko as the mother of Emperor Taishō (who reigned during WWI). The prediction identifies Empress Dowager Teimei, who was Emperor Taishō's wife and the mother of Emperor Shōwa, not Emperor Taishō's mother. This is a factual contradiction.",
+      "judge_reasoning": "The gold answer identifies Yanagiwara Naruko as the mother of Emperor Taish\u014d (who reigned during WWI). The prediction identifies Empress Dowager Teimei, who was Emperor Taish\u014d's wife and the mother of Emperor Sh\u014dwa, not Emperor Taish\u014d's mother. This is a factual contradiction.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:18:49",
       "baseline": "pairwise_incremental",
@@ -1968,14 +1977,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.632,
-    "overall_accuracy": 0.472,
-    "accuracy_at_coverage": 0.2532,
-    "precision": 0.9111,
-    "recall": 0.3981,
-    "f1": 0.5541
-  }
+  ]
 }

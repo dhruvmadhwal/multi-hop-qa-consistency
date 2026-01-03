@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.7561,
+    "overall_accuracy": 0.0732,
+    "accuracy_at_coverage": 0.0968,
+    "precision": 0.9333,
+    "recall": 0.25,
+    "f1": 0.3944
+  },
   "records": [
     {
       "accepted": false,
@@ -531,9 +540,9 @@
     {
       "accepted": true,
       "prediction": "Talos",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of names (\"Alexander the Great\" ≡ \"Talos\"). Both refer to the same person, fulfilling the prompt's request about the founder of the city where he resided.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of names (\"Alexander the Great\" \u2261 \"Talos\"). Both refer to the same person, fulfilling the prompt's request about the founder of the city where he resided.",
       "equivalent": 1,
-      "reasoning": "reasoning: Normalization of names (\"Alexander the Great\" ≡ \"Talos\"). Both refer to the same person, fulfilling the prompt's request about the founder of the city where he resided.",
+      "reasoning": "reasoning: Normalization of names (\"Alexander the Great\" \u2261 \"Talos\"). Both refer to the same person, fulfilling the prompt's request about the founder of the city where he resided.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer states 'Alexander the Great' as the founder of Alexandria (where Euclid, the founder of geometry, lived). The prediction 'Talos' is a mythological figure and is incorrect, directly contradicting the gold fact.",
@@ -563,9 +572,9 @@
     {
       "accepted": false,
       "prediction": "Hamburg",
-      "raw_response": "Line 1: equivalent: 0\nLine 2: Reasoning: Normalization reveals that ‘Hamburg’ and ‘Köln’ refer to different cities.",
+      "raw_response": "Line 1: equivalent: 0\nLine 2: Reasoning: Normalization reveals that \u2018Hamburg\u2019 and \u2018K\u00f6ln\u2019 refer to different cities.",
       "equivalent": 0,
-      "reasoning": "Reasoning: Normalization reveals that ‘Hamburg’ and ‘Köln’ refer to different cities.",
+      "reasoning": "Reasoning: Normalization reveals that \u2018Hamburg\u2019 and \u2018K\u00f6ln\u2019 refer to different cities.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer identifies 'Colonia Claudia Ara Agrippinensium' as the original name of the fourth largest city in Germany (Cologne). The prediction 'Hamburg' is a different city and not its original name, thus contradicting the gold fact.",
@@ -643,9 +652,9 @@
     {
       "accepted": true,
       "prediction": "361 sq km",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Units normalized ('sq km' ≡ 'square kilometers'); both answers represent the same area size.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Units normalized ('sq km' \u2261 'square kilometers'); both answers represent the same area size.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Units normalized ('sq km' ≡ 'square kilometers'); both answers represent the same area size.",
+      "reasoning": "Reasoning: Units normalized ('sq km' \u2261 'square kilometers'); both answers represent the same area size.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The numerical values for the area (310 vs 361) are significantly different. The absolute difference is 51, which is much greater than the allowed 1% tolerance of the gold value (3.1). The percentage difference is approximately 16.45%, which is outside the acceptable range for naturally drifting values.",
@@ -674,7 +683,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Hurricane Mitch – 11000",
+      "prediction": "Hurricane Mitch \u2013 11000",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Normalization of numbers; both represent the same death toll.",
       "equivalent": 1,
       "reasoning": "No reasoning provided",
@@ -947,9 +956,9 @@
     {
       "accepted": true,
       "prediction": "South Korea",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of country names (\"South Korea\" ≡ \"India\"). Both answers identify the correct country.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of country names (\"South Korea\" \u2261 \"India\"). Both answers identify the correct country.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Normalization of country names (\"South Korea\" ≡ \"India\"). Both answers identify the correct country.",
+      "reasoning": "Reasoning: Normalization of country names (\"South Korea\" \u2261 \"India\"). Both answers identify the correct country.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'South Korea' directly contradicts the gold answer 'China' regarding the country where the second tallest statue is located.",
@@ -1155,9 +1164,9 @@
     {
       "accepted": true,
       "prediction": "George III answer:",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Both names refer to the same person – King George VI succeeded King George III as the longest-reigning British monarch. No contradictory information exists between the answers.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Both names refer to the same person \u2013 King George VI succeeded King George III as the longest-reigning British monarch. No contradictory information exists between the answers.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Both names refer to the same person – King George VI succeeded King George III as the longest-reigning British monarch. No contradictory information exists between the answers.",
+      "reasoning": "Reasoning: Both names refer to the same person \u2013 King George VI succeeded King George III as the longest-reigning British monarch. No contradictory information exists between the answers.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer correctly identifies George VI as the predecessor of Queen Elizabeth II (the longest-reigning British monarch). The prediction states George III, which is incorrect and contradicts the gold fact.",
@@ -1362,7 +1371,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Moses Ben Mosehe ben Mosis בֶּן מוֹסֵי בן מֹשֶׁה",
+      "prediction": "Moses Ben Mosehe ben Mosis \u05d1\u05b6\u05bc\u05df \u05de\u05d5\u05b9\u05e1\u05b5\u05d9 \u05d1\u05df \u05de\u05b9\u05e9\u05b6\u05c1\u05d4",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of Hebrew names; both answers identify the same person based on genealogical relationship.",
       "equivalent": 1,
       "reasoning": "reasoning: Normalization of Hebrew names; both answers identify the same person based on genealogical relationship.",
@@ -1395,9 +1404,9 @@
     {
       "accepted": true,
       "prediction": "Norbert Wiener",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Both answers state the same person – Norbert Wiener – as the father of the originator of cybernetics. There isn't contradictory information between the responses.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Both answers state the same person \u2013 Norbert Wiener \u2013 as the father of the originator of cybernetics. There isn't contradictory information between the responses.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Both answers state the same person – Norbert Wiener – as the father of the originator of cybernetics. There isn't contradictory information between the responses.",
+      "reasoning": "Reasoning: Both answers state the same person \u2013 Norbert Wiener \u2013 as the father of the originator of cybernetics. There isn't contradictory information between the responses.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer correctly identifies Leo Wiener as the father of Norbert Wiener (the originator of cybernetics). The prediction identifies Norbert Wiener himself, not his father, making it incorrect.",
@@ -1501,7 +1510,7 @@
       "timestamp": "2025-12-14 06:57:43",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1570,13 +1579,13 @@
     },
     {
       "accepted": true,
-      "prediction": "Ankara–Kemerovo Tunnel answer:\n1337 m",
+      "prediction": "Ankara\u2013Kemerovo Tunnel answer:\n1337 m",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Numerical normalization; both answers represent the same elevation value.",
       "equivalent": 1,
       "reasoning": "No reasoning provided",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The predicted elevation (1337 m) is significantly different from the gold elevation (312 m), exceeding the numerical tolerance. The additional text 'Ankara–Kemerovo Tunnel answer:' is extra information but does not change the core numerical mismatch.",
+      "judge_reasoning": "The predicted elevation (1337 m) is significantly different from the gold elevation (312 m), exceeding the numerical tolerance. The additional text 'Ankara\u2013Kemerovo Tunnel answer:' is extra information but does not change the core numerical mismatch.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:57:55",
       "baseline": "pairwise_model_generated",
@@ -1635,12 +1644,12 @@
     {
       "accepted": true,
       "prediction": "Lionel Messi",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names and abbreviations ('Messi' ≡ 'Lionel'); comparison of two distinct clubs identified in answer\\_b via semicolons.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names and abbreviations ('Messi' \u2261 'Lionel'); comparison of two distinct clubs identified in answer\\_b via semicolons.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Normalization of names and abbreviations ('Messi' ≡ 'Lionel'); comparison of two distinct clubs identified in answer\\_b via semicolons.",
+      "reasoning": "Reasoning: Normalization of names and abbreviations ('Messi' \u2261 'Lionel'); comparison of two distinct clubs identified in answer\\_b via semicolons.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The question asks for the club, but the prediction provides a player's name. The winner of the 2007 Ballon d'Or was Kaká, who played for Real Madrid in 2012. Lionel Messi is neither the correct player nor a club.",
+      "judge_reasoning": "The question asks for the club, but the prediction provides a player's name. The winner of the 2007 Ballon d'Or was Kak\u00e1, who played for Real Madrid in 2012. Lionel Messi is neither the correct player nor a club.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:58:05",
       "baseline": "pairwise_model_generated",
@@ -1704,17 +1713,17 @@
       "reasoning": "reasoning: Normalization of names; both answers identify Puyi as the last emperor of the Qing Dynasty, which followed the Song Dynasty.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Puyi' was the last emperor of the Qing dynasty, which is a different and much later dynasty.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Puyi' was the last emperor of the Qing dynasty, which is a different and much later dynasty.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:58:14",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": true,
-      "prediction": "Lux et Veritas (“Light and Truth”)",
+      "prediction": "Lux et Veritas (\u201cLight and Truth\u201d)",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of Latin phrases; both answers express the same motto with reversed word order.",
       "equivalent": 1,
       "reasoning": "Reasoning: Normalization of Latin phrases; both answers express the same motto with reversed word order.",
@@ -1837,7 +1846,7 @@
       "timestamp": "2025-12-14 06:58:29",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1922,7 +1931,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Ascension Tenno’s mother was Meiko Shimazu.",
+      "prediction": "Ascension Tenno\u2019s mother was Meiko Shimazu.",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names (Ascension Tenno -> Emperor of Japan); both answers identify Empress Kojin as the mother.",
       "equivalent": 1,
       "reasoning": "Reasoning: Normalization of names (Ascension Tenno -> Emperor of Japan); both answers identify Empress Kojin as the mother.",
@@ -1968,14 +1977,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.752,
-    "overall_accuracy": 0.296,
-    "accuracy_at_coverage": 0.1277,
-    "precision": 0.9032,
-    "recall": 0.2478,
-    "f1": 0.3889
-  }
+  ]
 }

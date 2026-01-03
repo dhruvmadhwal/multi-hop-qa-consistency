@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.1951,
+    "overall_accuracy": 0.0976,
+    "accuracy_at_coverage": 0.5,
+    "precision": 0.9697,
+    "recall": 0.8889,
+    "f1": 0.9275
+  },
   "records": [
     {
       "accepted": false,
@@ -320,9 +329,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction in founding dates; 1946-10-07 ≠ 1908-10-07. Calendar dates must match exactly according to Rule 2.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction in founding dates; 1946-10-07 \u2260 1908-10-07. Calendar dates must match exactly according to Rule 2.",
       "equivalent": 0,
-      "reasoning": "Contradiction in founding dates; 1946-10-07 ≠ 1908-10-07. Calendar dates must match exactly according to Rule 2.",
+      "reasoning": "Contradiction in founding dates; 1946-10-07 \u2260 1908-10-07. Calendar dates must match exactly according to Rule 2.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The predicted date (1946-10-07) does not match the gold date (March 23, 1868). Calendar dates must match exactly.",
@@ -618,7 +627,7 @@
       "reasoning": "0 reasoning: One answer provides a numerical value while the other indicates uncertainty (\"Unknown\") , resulting in a contradiction regarding the factual knowledge about the area size of the most populous city in Punjab.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km²' are equivalent.",
+      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km\u00b2' are equivalent.",
       "timestamp": "2025-12-14 06:51:32",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0043_d65a05e7",
@@ -886,9 +895,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Answers differ by 2 years, exceeding the 1–5.5 percentage-point tolerance for numeric values.",
+      "raw_response": "equivalent: 0\nreasoning: Answers differ by 2 years, exceeding the 1\u20135.5 percentage-point tolerance for numeric values.",
       "equivalent": 0,
-      "reasoning": "Answers differ by 2 years, exceeding the 1–5.5 percentage-point tolerance for numeric values.",
+      "reasoning": "Answers differ by 2 years, exceeding the 1\u20135.5 percentage-point tolerance for numeric values.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction '1914' contradicts the gold answer '1935'. Years must match exactly according to Rule 2.",
@@ -1023,9 +1032,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction regarding the same fact; the third largest stadium in the world is located in Brazil (Maracanã Stadium), not India or Mexico.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction regarding the same fact; the third largest stadium in the world is located in Brazil (Maracan\u00e3 Stadium), not India or Mexico.",
       "equivalent": 0,
-      "reasoning": "Contradiction regarding the same fact; the third largest stadium in the world is located in Brazil (Maracanã Stadium), not India or Mexico.",
+      "reasoning": "Contradiction regarding the same fact; the third largest stadium in the world is located in Brazil (Maracan\u00e3 Stadium), not India or Mexico.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'India' directly contradicts the gold answer 'United States' regarding the country where the third largest stadium is located.",
@@ -1425,7 +1434,7 @@
       "timestamp": "2025-12-14 06:55:03",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1618,12 +1627,12 @@
       "reasoning": "Contradiction; Huang Taiji founded the Qing dynasty, which succeeded the Ming dynasty, not the Song dynasty. Kublai Khan founded the Yuan dynasty, which preceded the Ming dynasty. Neither correctly identifies the successor to the Song dynasty.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
       "timestamp": "2025-12-14 06:55:58",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": false,
@@ -1743,7 +1752,7 @@
       "timestamp": "2025-12-14 06:56:25",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1830,7 +1839,7 @@
       "reasoning": "0 reasoning: Contradiction regarding the identity of the mother of the emperor of Japan during World War I. Answer A refers to Empress Dowager Haruko of Kishihara while Answer B refers to Empress Dowager Shoken , which are distinct historical figures.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taishō, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taishō, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
+      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taish\u014d, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taish\u014d, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
       "timestamp": "2025-12-14 06:56:48",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0123_faadb1ea",
@@ -1869,14 +1878,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.2,
-    "overall_accuracy": 0.864,
-    "accuracy_at_coverage": 0.64,
-    "precision": 0.96,
-    "recall": 0.8807,
-    "f1": 0.9187
-  }
+  ]
 }

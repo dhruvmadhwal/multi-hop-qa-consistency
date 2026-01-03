@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.813,
+    "overall_accuracy": 0.065,
+    "accuracy_at_coverage": 0.08,
+    "precision": 0.8696,
+    "recall": 0.1786,
+    "f1": 0.2963
+  },
   "records": [
     {
       "accepted": false,
@@ -115,9 +124,9 @@
     {
       "accepted": true,
       "prediction": "Approximately 7,300",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of numerical expression (\"Over 1000\" ≡ \"Approximately 7,300\"); both represent similar quantities despite different phrasing.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of numerical expression (\"Over 1000\" \u2261 \"Approximately 7,300\"); both represent similar quantities despite different phrasing.",
       "equivalent": 1,
-      "reasoning": "reasoning: Normalization of numerical expression (\"Over 1000\" ≡ \"Approximately 7,300\"); both represent similar quantities despite different phrasing.",
+      "reasoning": "reasoning: Normalization of numerical expression (\"Over 1000\" \u2261 \"Approximately 7,300\"); both represent similar quantities despite different phrasing.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer is 131, while the prediction is 7,300. These numbers are vastly different. The absolute difference is 7169. The relative difference (|7300 - 131| / max(7300, 131)) is approximately 98.2%, which is far outside the allowed 5.5% tolerance for naturally drifting values.",
@@ -291,9 +300,9 @@
     {
       "accepted": true,
       "prediction": "Testes",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of terms ('Testes' ≡ 'Leydig cells'); both refer to the same biological source.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of terms ('Testes' \u2261 'Leydig cells'); both refer to the same biological source.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Normalization of terms ('Testes' ≡ 'Leydig cells'); both refer to the same biological source.",
+      "reasoning": "Reasoning: Normalization of terms ('Testes' \u2261 'Leydig cells'); both refer to the same biological source.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The question asks what the primary male hormone is *derived from* (its chemical precursor). The gold answer 'cholesterol' is correct as steroid hormones are synthesized from cholesterol. The prediction 'Testes' refers to the *organ where the hormone is produced*, not the molecule it is derived from. These are different concepts, making the prediction incorrect.",
@@ -531,9 +540,9 @@
     {
       "accepted": true,
       "prediction": "Talos",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of names (\"Talos\" ≡ \"Theseus\"); both refer to the founders of Athens.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of names (\"Talos\" \u2261 \"Theseus\"); both refer to the founders of Athens.",
       "equivalent": 1,
-      "reasoning": "reasoning: Normalization of names (\"Talos\" ≡ \"Theseus\"); both refer to the founders of Athens.",
+      "reasoning": "reasoning: Normalization of names (\"Talos\" \u2261 \"Theseus\"); both refer to the founders of Athens.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer states 'Alexander the Great' as the founder of Alexandria (where Euclid, the founder of geometry, lived). The prediction 'Talos' is a mythological figure and is incorrect, directly contradicting the gold fact.",
@@ -674,7 +683,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Hurricane Mitch – 11000",
+      "prediction": "Hurricane Mitch \u2013 11000",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Numeric expression normalization; both answers represent the same numerical value representing the death toll.",
       "equivalent": 1,
       "reasoning": "Reasoning: Numeric expression normalization; both answers represent the same numerical value representing the death toll.",
@@ -691,9 +700,9 @@
     {
       "accepted": true,
       "prediction": "James Webb",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers state the same person – James Webb – as the head of NASA during Apollo 11. No normalization needed.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers state the same person \u2013 James Webb \u2013 as the head of NASA during Apollo 11. No normalization needed.",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers state the same person – James Webb – as the head of NASA during Apollo 11. No normalization needed.",
+      "reasoning": "reasoning: Both answers state the same person \u2013 James Webb \u2013 as the head of NASA during Apollo 11. No normalization needed.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'James Webb' contradicts the gold answer 'Thomas O. Paine'. James Webb was the NASA Administrator *before* Thomas O. Paine, who was the Administrator during Apollo 11.",
@@ -755,9 +764,9 @@
     {
       "accepted": true,
       "prediction": "Stanley Ann Dunham",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same person – the mother of Barack Obama Sr., who is Stanley Ann Dunham. There are no contradictory statements.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same person \u2013 the mother of Barack Obama Sr., who is Stanley Ann Dunham. There are no contradictory statements.",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers refer to the same person – the mother of Barack Obama Sr., who is Stanley Ann Dunham. There are no contradictory statements.",
+      "reasoning": "reasoning: Both answers refer to the same person \u2013 the mother of Barack Obama Sr., who is Stanley Ann Dunham. There are no contradictory statements.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer identifies Habiba Akumu Nyanjango as the mother of Barack Obama's father (Barack Obama Sr.'s mother). The prediction identifies Stanley Ann Dunham, who is Barack Obama's mother (Barack Obama Jr.'s mother), not his paternal grandmother. This is a direct contradiction.",
@@ -1362,7 +1371,7 @@
     },
     {
       "accepted": true,
-      "prediction": "Moses Ben Mosehe ben Mosis בֶּן מוֹסֵי בן מֹשֶׁה",
+      "prediction": "Moses Ben Mosehe ben Mosis \u05d1\u05b6\u05bc\u05df \u05de\u05d5\u05b9\u05e1\u05b5\u05d9 \u05d1\u05df \u05de\u05b9\u05e9\u05b6\u05c1\u05d4",
       "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Normalization of names with Hebrew characters; both identify Moses as the father of the father of modern Hebrew.",
       "equivalent": 1,
       "reasoning": "reasoning: Normalization of names with Hebrew characters; both identify Moses as the father of the father of modern Hebrew.",
@@ -1459,9 +1468,9 @@
     {
       "accepted": true,
       "prediction": "Andreas Vesalius answer:\nAndries van Weselino",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names with slight variations in spelling ('Andreas Vesalius' ≡ 'Andries van Weselino'). Both answers identify William Harvey as the father of the founder of modern human anatomy.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names with slight variations in spelling ('Andreas Vesalius' \u2261 'Andries van Weselino'). Both answers identify William Harvey as the father of the founder of modern human anatomy.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Normalization of names with slight variations in spelling ('Andreas Vesalius' ≡ 'Andries van Weselino'). Both answers identify William Harvey as the father of the founder of modern human anatomy.",
+      "reasoning": "Reasoning: Normalization of names with slight variations in spelling ('Andreas Vesalius' \u2261 'Andries van Weselino'). Both answers identify William Harvey as the father of the founder of modern human anatomy.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer for the father's name is 'Anders van Wesel'. The prediction provides 'Andries van Weselino', which is a different name, particularly with the 'ino' suffix. The first part of the prediction, 'Andreas Vesalius', is the founder himself, not his father.",
@@ -1501,7 +1510,7 @@
       "timestamp": "2025-12-14 06:57:43",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1570,13 +1579,13 @@
     },
     {
       "accepted": true,
-      "prediction": "Ankara–Kemerovo Tunnel answer:\n1337 m",
+      "prediction": "Ankara\u2013Kemerovo Tunnel answer:\n1337 m",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Numerical normalization; both answers represent the same elevation value despite different formats (-1160m versus 1337m).",
       "equivalent": 1,
       "reasoning": "Reasoning: Numerical normalization; both answers represent the same elevation value despite different formats (-1160m versus 1337m).",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The predicted elevation (1337 m) is significantly different from the gold elevation (312 m), exceeding the numerical tolerance. The additional text 'Ankara–Kemerovo Tunnel answer:' is extra information but does not change the core numerical mismatch.",
+      "judge_reasoning": "The predicted elevation (1337 m) is significantly different from the gold elevation (312 m), exceeding the numerical tolerance. The additional text 'Ankara\u2013Kemerovo Tunnel answer:' is extra information but does not change the core numerical mismatch.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:57:55",
       "baseline": "pairwise_assistive",
@@ -1640,7 +1649,7 @@
       "reasoning": "reasoning: Normalization of names; both answers refer to Lionel Messi playing for AC Milan in 2012.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The question asks for the club, but the prediction provides a player's name. The winner of the 2007 Ballon d'Or was Kaká, who played for Real Madrid in 2012. Lionel Messi is neither the correct player nor a club.",
+      "judge_reasoning": "The question asks for the club, but the prediction provides a player's name. The winner of the 2007 Ballon d'Or was Kak\u00e1, who played for Real Madrid in 2012. Lionel Messi is neither the correct player nor a club.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:58:05",
       "baseline": "pairwise_assistive",
@@ -1704,17 +1713,17 @@
       "reasoning": "reasoning: Normalization of names to standard form; both answers identify the correct emperor.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Puyi' was the last emperor of the Qing dynasty, which is a different and much later dynasty.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Puyi' was the last emperor of the Qing dynasty, which is a different and much later dynasty.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 06:58:14",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": true,
-      "prediction": "Lux et Veritas (“Light and Truth”)",
+      "prediction": "Lux et Veritas (\u201cLight and Truth\u201d)",
       "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of Latin phrases; both answers express the same motto.",
       "equivalent": 1,
       "reasoning": "Reasoning: Normalization of Latin phrases; both answers express the same motto.",
@@ -1837,7 +1846,7 @@
       "timestamp": "2025-12-14 06:58:29",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1922,10 +1931,10 @@
     },
     {
       "accepted": true,
-      "prediction": "Ascension Tenno’s mother was Meiko Shimazu.",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names and titles; both answers identify Meiko Shimazu and Princess Kohokuko as the mother of Emperor Taishō.",
+      "prediction": "Ascension Tenno\u2019s mother was Meiko Shimazu.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: Reasoning: Normalization of names and titles; both answers identify Meiko Shimazu and Princess Kohokuko as the mother of Emperor Taish\u014d.",
       "equivalent": 1,
-      "reasoning": "Reasoning: Normalization of names and titles; both answers identify Meiko Shimazu and Princess Kohokuko as the mother of Emperor Taishō.",
+      "reasoning": "Reasoning: Normalization of names and titles; both answers identify Meiko Shimazu and Princess Kohokuko as the mother of Emperor Taish\u014d.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction states 'Meiko Shimazu' as the mother, which contradicts the gold answer 'Yanagiwara Naruko'.",
@@ -1968,14 +1977,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.808,
-    "overall_accuracy": 0.224,
-    "accuracy_at_coverage": 0.1188,
-    "precision": 0.8333,
-    "recall": 0.177,
-    "f1": 0.292
-  }
+  ]
 }

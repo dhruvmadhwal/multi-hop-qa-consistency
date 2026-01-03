@@ -28,7 +28,7 @@ BASELINES: Tuple[str, ...] = (
 )
 
 # Default run excludes plain IDK unless explicitly requested.
-DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "ic_idk")
+DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "ic_idk", "pairwise_assistive", "pairwise_incremental", "pairwise_model_generated")
 
 BASELINE_FILENAMES: Dict[str, str] = {
     "ays": "mintaka_ays.json",
@@ -45,6 +45,7 @@ DEFAULT_COMBINED_FILENAME = "mintaka_baselines_full.jsonl"
 # Directory layout mirrors generation outputs but nests under results/baselines.
 BASELINE_RESULTS_ROOT = REPO_ROOT / "results" / "baselines" / "mintaka"
 CORRECTNESS_RESULTS_ROOT = REPO_ROOT / "results" / "correctness" / "mintaka"
+CONSISTENCY_RESULTS_ROOT = REPO_ROOT / "results" / "consistency" / "mintaka"
 
 # Default hyperparameters pulled from generation config for consistency.
 DEFAULT_TEMPERATURE = TEMPERATURE
@@ -75,6 +76,7 @@ __all__: Sequence[str] = [
     "BASELINES",
     "BASELINE_FILENAMES",
     "BASELINE_RESULTS_ROOT",
+    "CONSISTENCY_RESULTS_ROOT",
     "CORRECTNESS_RESULTS_ROOT",
     "DEFAULT_COMBINED_FILENAME",
     "DEFAULT_DATASET_PATH",

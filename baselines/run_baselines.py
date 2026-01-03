@@ -229,6 +229,11 @@ def parse_args(argv: list[str] | None = None) -> Tuple[argparse.Namespace, Datas
         default=13,
         help="Seed for IC-IDK pool generation and demo shuffling (default: 13).",
     )
+    parser.add_argument(
+        "--no-model",
+        action="store_true",
+        help="Skip model initialization (use only cached results, no model calls).",
+    )
     args = parser.parse_args(argv)
     return args, DATASET_SPECS[args.dataset]
 
@@ -288,7 +293,10 @@ def main(argv: list[str] | None = None) -> None:
     args, spec = parse_args(argv)
     baselines = args.baselines or list(spec.config.BASELINES)
 
-    with spec.cli.setup_model_from_args(args) as (model, launching_server):
+    def run_pipeline(model, launching_server=False):
+        # Always resolve model choice to get correct model_name for slug computation
+        # (needed for --no-model to match existing directory names)
+        spec.cli._resolve_model_choice(args)
         model_slug = spec.cli.make_model_slug(args.model_choice, args.model_name)
         output_dir = spec.config.ensure_baseline_dir(model_slug)
         combined_output = Path(args.output) if args.output else output_dir / spec.config.DEFAULT_COMBINED_FILENAME
@@ -296,7 +304,9 @@ def main(argv: list[str] | None = None) -> None:
 
         print(f"Dataset: {args.dataset}")
         print(f"Selected model preset: {args.model_choice}")
-        if getattr(args, "use_vertex", False):
+        if args.no_model:
+            print("Skipping model initialization (--no-model). Using cached results only.")
+        elif getattr(args, "use_vertex", False):
             print("Using Vertex AI endpoint for Gemini model.")
         elif args.model_choice and args.model_choice.lower() == "gpt5":
             print("Using OpenAI GPT-5.1 (batch-capable).")
@@ -331,9 +341,9 @@ def main(argv: list[str] | None = None) -> None:
             ic_idk_k=args.ic_idk_k,
             ic_idk_d=args.ic_idk_d,
             ic_idk_prompt_file=ensure_ic_idk_pool_path(args, spec, model_slug)
-            if "ic_idk" in baselines
+            if "ic_idk" in baselines and not args.no_model
             else None,
-            run_judge=not args.skip_judge,
+            run_judge=not args.skip_judge and not args.no_model,
             pairwise_temperature=args.pairwise_temperature,
             pairwise_top_p=args.pairwise_top_p,
             pairwise_top_k=args.pairwise_top_k,
@@ -342,6 +352,13 @@ def main(argv: list[str] | None = None) -> None:
         pipeline = spec.pipeline_cls(config)
         new_records = pipeline.run()
         print(f"\nSaved {new_records} new baseline records to {output_dir}")
+
+    if args.no_model:
+        # Skip model initialization entirely
+        run_pipeline(None, launching_server=False)
+    else:
+        with spec.cli.setup_model_from_args(args) as (model, launching_server):
+            run_pipeline(model, launching_server)
 
 
 if __name__ == "__main__":

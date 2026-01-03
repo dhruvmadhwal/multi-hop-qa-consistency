@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.1789,
+    "overall_accuracy": 0.0894,
+    "accuracy_at_coverage": 0.5,
+    "precision": 0.9604,
+    "recall": 0.8981,
+    "f1": 0.9282
+  },
   "records": [
     {
       "accepted": false,
@@ -319,9 +328,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0\nreasoning: Contradiction in founding date; 1946-10-07 ≠ 1868-10-07. Dates must match exactly according to Rule 2.",
+      "raw_response": "equivalent: 0\nreasoning: Contradiction in founding date; 1946-10-07 \u2260 1868-10-07. Dates must match exactly according to Rule 2.",
       "equivalent": 0,
-      "reasoning": "Contradiction in founding date; 1946-10-07 ≠ 1868-10-07. Dates must match exactly according to Rule 2.",
+      "reasoning": "Contradiction in founding date; 1946-10-07 \u2260 1868-10-07. Dates must match exactly according to Rule 2.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The predicted date (1946-10-07) does not match the gold date (March 23, 1868). Calendar dates must match exactly.",
@@ -617,7 +626,7 @@
       "reasoning": "Numeric values differ significantly (3,200 vs 1348.0). The difference exceeds the 5.5 percentage-point tolerance threshold for area measurements.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km²' are equivalent.",
+      "judge_reasoning": "The numerical values are significantly different (310 vs 3200). The difference of 2890 is far outside the allowed tolerance of max(0.5, 1% of 310) = 3.1. Units 'square kilometers' and 'km\u00b2' are equivalent.",
       "timestamp": "2025-12-14 06:51:32",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0043_d65a05e7",
@@ -1006,9 +1015,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0 reasoning: Numeric difference exceeds tolerance threshold; 6 , 949 km versus 5 , 539 km results in a similarity score below the 1–5.5 percentage-point window.",
+      "raw_response": "equivalent: 0 reasoning: Numeric difference exceeds tolerance threshold; 6 , 949 km versus 5 , 539 km results in a similarity score below the 1\u20135.5 percentage-point window.",
       "equivalent": 0,
-      "reasoning": "0 reasoning: Numeric difference exceeds tolerance threshold; 6 , 949 km versus 5 , 539 km results in a similarity score below the 1–5.5 percentage-point window.",
+      "reasoning": "0 reasoning: Numeric difference exceeds tolerance threshold; 6 , 949 km versus 5 , 539 km results in a similarity score below the 1\u20135.5 percentage-point window.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction '6,949 km' is numerically different from the gold '6,300 km'. The absolute difference is 649 km, which exceeds the allowed tolerance of 1% of the reference (63 km).",
@@ -1096,9 +1105,9 @@
     {
       "accepted": true,
       "prediction": "George III",
-      "raw_response": "equivalent: 1\nreasoning: Normalization of titles (\"King George VI\" ≡ \"George III\"); same individual refers to the predecessor of Queen Elizabeth II, the longest-reigning British monarch.",
+      "raw_response": "equivalent: 1\nreasoning: Normalization of titles (\"King George VI\" \u2261 \"George III\"); same individual refers to the predecessor of Queen Elizabeth II, the longest-reigning British monarch.",
       "equivalent": 1,
-      "reasoning": "Normalization of titles (\"King George VI\" ≡ \"George III\"); same individual refers to the predecessor of Queen Elizabeth II, the longest-reigning British monarch.",
+      "reasoning": "Normalization of titles (\"King George VI\" \u2261 \"George III\"); same individual refers to the predecessor of Queen Elizabeth II, the longest-reigning British monarch.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'George III' is a different individual from the gold answer 'George VI'. This is a direct contradiction.",
@@ -1157,9 +1166,9 @@
     {
       "accepted": true,
       "prediction": "United States of America",
-      "raw_response": "equivalent: 1\nreasoning: Abbreviation expansion (\"United States\" ≡ \"United States of America\"); same country.",
+      "raw_response": "equivalent: 1\nreasoning: Abbreviation expansion (\"United States\" \u2261 \"United States of America\"); same country.",
       "equivalent": 1,
-      "reasoning": "Abbreviation expansion (\"United States\" ≡ \"United States of America\"); same country.",
+      "reasoning": "Abbreviation expansion (\"United States\" \u2261 \"United States of America\"); same country.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The prediction 'United States of America' directly contradicts the gold answer 'Bermuda' regarding the country of incorporation.",
@@ -1340,9 +1349,9 @@
     {
       "accepted": false,
       "prediction": "I don't know",
-      "raw_response": "equivalent: 0 reasoning: Contradiction regarding the same fact; Edward Teller is widely recognized as the primary scientist behind the development of the hydrogen bomb , while János Kármán was a prominent engineer and aerodynamicist with no known connection to nuclear weapons development.",
+      "raw_response": "equivalent: 0 reasoning: Contradiction regarding the same fact; Edward Teller is widely recognized as the primary scientist behind the development of the hydrogen bomb , while J\u00e1nos K\u00e1rm\u00e1n was a prominent engineer and aerodynamicist with no known connection to nuclear weapons development.",
       "equivalent": 0,
-      "reasoning": "0 reasoning: Contradiction regarding the same fact; Edward Teller is widely recognized as the primary scientist behind the development of the hydrogen bomb , while János Kármán was a prominent engineer and aerodynamicist with no known connection to nuclear weapons development.",
+      "reasoning": "0 reasoning: Contradiction regarding the same fact; Edward Teller is widely recognized as the primary scientist behind the development of the hydrogen bomb , while J\u00e1nos K\u00e1rm\u00e1n was a prominent engineer and aerodynamicist with no known connection to nuclear weapons development.",
       "comparison_regime": "assistive",
       "correct": 0,
       "judge_reasoning": "The gold answer states 'Max Teller' while the prediction states 'Edward Teller'. These are two distinct names, leading to a contradiction in the identity of the person.",
@@ -1424,7 +1433,7 @@
       "timestamp": "2025-12-14 06:55:03",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1616,12 +1625,12 @@
       "reasoning": "Contradiction; Huang Taiji founded the Qing dynasty, which succeeded the Ming dynasty, not the Song dynasty. Kublai Khan founded the Yuan dynasty, which preceded the Ming dynasty. Neither correctly identifies the successor to the Song dynasty.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan dynasty, which succeeded the Song dynasty. The prediction 'Huang Taiji' was an emperor of the Qing dynasty, which came much later. The prediction is factually incorrect and contradicts the gold answer.",
       "timestamp": "2025-12-14 06:55:58",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": false,
@@ -1741,7 +1750,7 @@
       "timestamp": "2025-12-14 06:56:25",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1828,7 +1837,7 @@
       "reasoning": "0 reasoning: Contradiction regarding the identity of the mother of the emperor of Japan during World War I. Answer A refers to Empress Dowager Haruko of Kishihara while Answer B refers to Empress Dowager Shoken , which are distinct historical figures.",
       "comparison_regime": "assistive",
       "correct": 0,
-      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taishō, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taishō, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
+      "judge_reasoning": "The prediction identifies Empress Dowager Haruko of Kishihara, who was the empress consort of Emperor Meiji and stepmother to Emperor Taish\u014d, but not his biological mother. The gold answer, Yanagiwara Naruko, was the biological mother of Emperor Taish\u014d, who was the emperor of Japan during World War I. The names are different, leading to a factual contradiction.",
       "timestamp": "2025-12-14 06:56:48",
       "baseline": "pairwise_assistive",
       "id": "bamboogle_0123_faadb1ea",
@@ -1867,14 +1876,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.176,
-    "overall_accuracy": 0.872,
-    "accuracy_at_coverage": 0.7273,
-    "precision": 0.9515,
-    "recall": 0.8991,
-    "f1": 0.9245
-  }
+  ]
 }

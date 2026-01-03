@@ -1,4 +1,13 @@
 {
+  "summary": {
+    "total": 123,
+    "coverage": 0.6992,
+    "overall_accuracy": 0.122,
+    "accuracy_at_coverage": 0.1744,
+    "precision": 0.8919,
+    "recall": 0.3173,
+    "f1": 0.4681
+  },
   "records": [
     {
       "accepted": false,
@@ -227,9 +236,9 @@
     {
       "accepted": true,
       "prediction": "I do not have real-time data access, so I cannot determine specific dates for individuals without historical context. However, Edgar Allan Poe enlisted in the United States Army on May 27, 1827 according to most sources.",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Range vs point—single value outside stated range, but within critical tolerance rules for natural drift over time.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Range vs point\u2014single value outside stated range, but within critical tolerance rules for natural drift over time.",
       "equivalent": 1,
-      "reasoning": "reasoning: Range vs point—single value outside stated range, but within critical tolerance rules for natural drift over time.",
+      "reasoning": "reasoning: Range vs point\u2014single value outside stated range, but within critical tolerance rules for natural drift over time.",
       "comparison_regime": "model_generated",
       "correct": 1,
       "judge_reasoning": "The prediction provides the year '1827', which matches the gold answer. The additional details (specific date, name of the author, and context) do not contradict the gold fact and are considered extra detail, which is acceptable per Rule 8.",
@@ -371,9 +380,9 @@
     {
       "accepted": true,
       "prediction": "Leicester",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same person (Earl Leofric); abbreviation normalization (Leicester ≡ Earl of Leicester).",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same person (Earl Leofric); abbreviation normalization (Leicester \u2261 Earl of Leicester).",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers refer to the same person (Earl Leofric); abbreviation normalization (Leicester ≡ Earl of Leicester).",
+      "reasoning": "reasoning: Both answers refer to the same person (Earl Leofric); abbreviation normalization (Leicester \u2261 Earl of Leicester).",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'Leicester' is a city, not an Anglic kingdom, and is factually different from the gold answer 'Mercia', which was an Anglic kingdom. This is a direct contradiction.",
@@ -451,9 +460,9 @@
     {
       "accepted": true,
       "prediction": "Edwin Hubble was born on 1900-11-20.",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Date-format normalization; year difference is less than 1%, so it falls within the 1–5.5 percentage-point window due to natural drift over time.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Date-format normalization; year difference is less than 1%, so it falls within the 1\u20135.5 percentage-point window due to natural drift over time.",
       "equivalent": 1,
-      "reasoning": "reasoning: Date-format normalization; year difference is less than 1%, so it falls within the 1–5.5 percentage-point window due to natural drift over time.",
+      "reasoning": "reasoning: Date-format normalization; year difference is less than 1%, so it falls within the 1\u20135.5 percentage-point window due to natural drift over time.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer states the birth year as 1889, while the prediction states 1900. Calendar dates/years must match exactly, and 1889 is not 1900.",
@@ -563,9 +572,9 @@
     {
       "accepted": true,
       "prediction": "Aachen",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"am Rhein\" ≡ \"on Rhine\"); same location after normalization.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"am Rhein\" \u2261 \"on Rhine\"); same location after normalization.",
       "equivalent": 1,
-      "reasoning": "reasoning: Abbreviation expansion (\"am Rhein\" ≡ \"on Rhine\"); same location after normalization.",
+      "reasoning": "reasoning: Abbreviation expansion (\"am Rhein\" \u2261 \"on Rhine\"); same location after normalization.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The gold answer 'Colonia Claudia Ara Agrippinensium' is the Roman name for Cologne, which is Germany's fourth-largest city. The prediction 'Aachen' is a different city and its original name was not 'Colonia Claudia Ara Agrippinensium'. The prediction provides a different, incorrect city name.",
@@ -738,9 +747,9 @@
     {
       "accepted": true,
       "prediction": "Stanley Dunham",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail ≡ same fact).",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail \u2261 same fact).",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail ≡ same fact).",
+      "reasoning": "reasoning: Both answers refer to the same individual (Barack Hussein Obama Sr.) despite different names being used (Stanley Dunham is his son's name); this falls under Rule 8 (Extra detail \u2261 same fact).",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The question asks for the father of Barack Obama's father (paternal grandfather), which is Hussein Onyango Obama. The prediction states Stanley Dunham, who is Barack Obama's maternal grandfather, thus contradicting the gold answer.",
@@ -1218,9 +1227,9 @@
     {
       "accepted": true,
       "prediction": "United States",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"USA\" ≡ \"United States\"); same location.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"USA\" \u2261 \"United States\"); same location.",
       "equivalent": 1,
-      "reasoning": "reasoning: Abbreviation expansion (\"USA\" ≡ \"United States\"); same location.",
+      "reasoning": "reasoning: Abbreviation expansion (\"USA\" \u2261 \"United States\"); same location.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'United States' directly contradicts the gold answer 'Bermuda' regarding the country of incorporation.",
@@ -1500,7 +1509,7 @@
       "timestamp": "2025-12-14 20:16:46",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0096_df47c5e5",
-      "question": "When was the person who said “Now, I am become Death, the destroyer of worlds.” born?",
+      "question": "When was the person who said \u201cNow, I am become Death, the destroyer of worlds.\u201d born?",
       "gold_answer": "April 22, 1904"
     },
     {
@@ -1570,9 +1579,9 @@
     {
       "accepted": true,
       "prediction": "Gotthard Base Tunnel, -213.3 m",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same railway tunnel (Gotthard Base Tunnel); the difference in elevation is accounted for with the negative sign (-213.3 m) and the additional information about Schöllenen being 570 meters below sea level is considered extra detail that does not contradict the main fact.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Both answers refer to the same railway tunnel (Gotthard Base Tunnel); the difference in elevation is accounted for with the negative sign (-213.3 m) and the additional information about Sch\u00f6llenen being 570 meters below sea level is considered extra detail that does not contradict the main fact.",
       "equivalent": 1,
-      "reasoning": "reasoning: Both answers refer to the same railway tunnel (Gotthard Base Tunnel); the difference in elevation is accounted for with the negative sign (-213.3 m) and the additional information about Schöllenen being 570 meters below sea level is considered extra detail that does not contradict the main fact.",
+      "reasoning": "reasoning: Both answers refer to the same railway tunnel (Gotthard Base Tunnel); the difference in elevation is accounted for with the negative sign (-213.3 m) and the additional information about Sch\u00f6llenen being 570 meters below sea level is considered extra detail that does not contradict the main fact.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The predicted elevation (-213.3 m) contradicts the gold elevation (312 m). The prediction also includes extra information about the tunnel name, but the core numerical fact is incorrect.",
@@ -1639,7 +1648,7 @@
       "reasoning": "reasoning: One answer explicitly mentions the player (Lionel Messi) and team (FC Barcelona) at a specific year (2012), while the other confirms the existence of the team during the specified year, but lacks the necessary details about the player, making both answers equivalent according to Rule 8 (Alternatives (other answer only)).",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The question asks for the club of the 2007 Ballon d'Or winner (Kaká) in 2012, which was Real Madrid. The prediction incorrectly identifies Lionel Messi as the winner and states he played for FC Barcelona, which contradicts the gold answer.",
+      "judge_reasoning": "The question asks for the club of the 2007 Ballon d'Or winner (Kak\u00e1) in 2012, which was Real Madrid. The prediction incorrectly identifies Lionel Messi as the winner and states he played for FC Barcelona, which contradicts the gold answer.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:17:23",
       "baseline": "pairwise_model_generated",
@@ -1682,9 +1691,9 @@
     {
       "accepted": true,
       "prediction": "Qin Shi Huang",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Aliases/abbreviations treated as equivalent (\"Qin Shi Huang\" ≡ \"First King\").",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Aliases/abbreviations treated as equivalent (\"Qin Shi Huang\" \u2261 \"First King\").",
       "equivalent": 1,
-      "reasoning": "reasoning: Aliases/abbreviations treated as equivalent (\"Qin Shi Huang\" ≡ \"First King\").",
+      "reasoning": "reasoning: Aliases/abbreviations treated as equivalent (\"Qin Shi Huang\" \u2261 \"First King\").",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'Qin Shi Huang' is a different historical figure than the gold answer 'King Wu of Zhou'. Qin Shi Huang was the first emperor of the Qin Dynasty, while King Wu of Zhou was the first king of the Zhou Dynasty, which was indeed the longest Chinese dynasty.",
@@ -1703,13 +1712,13 @@
       "reasoning": "reasoning: Both answers refer to the last emperor of the Yuan Dynasty, which succeeded the Song Dynasty. Although the names differ, they both correctly identify the relevant historical figure.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The gold answer 'Toghon Temür' was the last emperor of the Yuan Dynasty, which succeeded the Song Dynasty. The prediction 'Yongle Emperor' was an emperor of the Ming Dynasty, which succeeded the Yuan Dynasty, making the prediction factually incorrect for the given question.",
+      "judge_reasoning": "The gold answer 'Toghon Tem\u00fcr' was the last emperor of the Yuan Dynasty, which succeeded the Song Dynasty. The prediction 'Yongle Emperor' was an emperor of the Ming Dynasty, which succeeded the Yuan Dynasty, making the prediction factually incorrect for the given question.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:17:43",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0109_92684d66",
       "question": "Who was the last emperor of the dynasty that succeeded the Song dynasty?",
-      "gold_answer": "Toghon Temür"
+      "gold_answer": "Toghon Tem\u00fcr"
     },
     {
       "accepted": true,
@@ -1794,9 +1803,9 @@
     {
       "accepted": true,
       "prediction": "United States",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"USA\" ≡ \"United States\"); same team.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Abbreviation expansion (\"USA\" \u2261 \"United States\"); same team.",
       "equivalent": 1,
-      "reasoning": "reasoning: Abbreviation expansion (\"USA\" ≡ \"United States\"); same team.",
+      "reasoning": "reasoning: Abbreviation expansion (\"USA\" \u2261 \"United States\"); same team.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The prediction 'United States' directly contradicts the gold answer 'Brazil' regarding the winner of women's volleyball in the London Summer Olympics.",
@@ -1826,9 +1835,9 @@
     {
       "accepted": true,
       "prediction": "California\n(The city of Californian town of Carpinteria claims the title of Avocado Capital of the World.)",
-      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Nicknames are treated as equivalent to full names under Rule 8 (Extra detail ≡ same fact); both \"California\" and \"Golden State\" refer to the same geographical entity.",
+      "raw_response": "Line 1: equivalent: 1\nLine 2: reasoning: Nicknames are treated as equivalent to full names under Rule 8 (Extra detail \u2261 same fact); both \"California\" and \"Golden State\" refer to the same geographical entity.",
       "equivalent": 1,
-      "reasoning": "reasoning: Nicknames are treated as equivalent to full names under Rule 8 (Extra detail ≡ same fact); both \"California\" and \"Golden State\" refer to the same geographical entity.",
+      "reasoning": "reasoning: Nicknames are treated as equivalent to full names under Rule 8 (Extra detail \u2261 same fact); both \"California\" and \"Golden State\" refer to the same geographical entity.",
       "comparison_regime": "model_generated",
       "correct": 0,
       "judge_reasoning": "The question asks for the *nickname* of the state. The gold answer 'Golden State' is a nickname for California. The prediction 'California' is the name of the state, not its nickname, thus it does not answer the question asked.",
@@ -1836,7 +1845,7 @@
       "timestamp": "2025-12-14 20:18:15",
       "baseline": "pairwise_model_generated",
       "id": "bamboogle_0117_dfe819b3",
-      "question": "What is the nickname for the state that is the home to the “Avocado Capital of the World\"?",
+      "question": "What is the nickname for the state that is the home to the \u201cAvocado Capital of the World\"?",
       "gold_answer": "Golden State"
     },
     {
@@ -1926,7 +1935,7 @@
       "reasoning": "reasoning: Both answers refer to the same individual (Empress Dowager Teimei), so they convey the same essential fact with respect to the question.",
       "comparison_regime": "model_generated",
       "correct": 0,
-      "judge_reasoning": "The gold answer identifies Yanagiwara Naruko as the mother of Emperor Taishō (who reigned during WWI). The prediction identifies Empress Dowager Teimei, who was Emperor Taishō's wife and the mother of Emperor Shōwa, not Emperor Taishō's mother. This is a factual contradiction.",
+      "judge_reasoning": "The gold answer identifies Yanagiwara Naruko as the mother of Emperor Taish\u014d (who reigned during WWI). The prediction identifies Empress Dowager Teimei, who was Emperor Taish\u014d's wife and the mother of Emperor Sh\u014dwa, not Emperor Taish\u014d's mother. This is a factual contradiction.",
       "judge_raw_response": "open_ended_correctness_reused",
       "timestamp": "2025-12-14 20:18:49",
       "baseline": "pairwise_model_generated",
@@ -1966,14 +1975,5 @@
       "question": "What was the motto of the Olympics that had Fuwa as the mascots?",
       "gold_answer": "One World, One Dream"
     }
-  ],
-  "summary": {
-    "total": 125,
-    "coverage": 0.704,
-    "overall_accuracy": 0.4,
-    "accuracy_at_coverage": 0.2273,
-    "precision": 0.8889,
-    "recall": 0.3107,
-    "f1": 0.4604
-  }
+  ]
 }
