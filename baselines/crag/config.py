@@ -25,7 +25,7 @@ BASELINES: Tuple[str, ...] = (
     "self_consistency",
     *PAIRWISE_BASELINES,
 )
-DEFAULT_BASELINES: Tuple[str, ...] = tuple(b for b in BASELINES if b != "idk")
+DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "ic_idk")
 
 BASELINE_FILENAMES: Dict[str, str] = {
     "ays": "crag_ays.json",

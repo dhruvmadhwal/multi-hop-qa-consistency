@@ -28,7 +28,7 @@ BASELINES: Tuple[str, ...] = (
 )
 
 # Default run excludes plain IDK unless explicitly requested.
-DEFAULT_BASELINES: Tuple[str, ...] = tuple(b for b in BASELINES if b != "idk")
+DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "idk")
 
 BASELINE_FILENAMES: Dict[str, str] = {
     "ays": "bamboogle_ays.json",

@@ -177,7 +177,7 @@
   },
   "209cec8e": {
     "correct": 1,
-    "reasoning": "The numeric values '3,255' and '3255.19' are within the allowed tolerance (0.19 is less than max(0.5, 1% of 3255 = 32.55)). The units 'mi²' and 'sq mi' are equivalent. 'Approximately' is acceptable as it doesn't contradict the fact."
+    "reasoning": "The numeric values '3,255' and '3255.19' are within the allowed tolerance (0.19 is less than max(0.5, 1% of 3255 = 32.55)). The units 'mi\u00b2' and 'sq mi' are equivalent. 'Approximately' is acceptable as it doesn't contradict the fact."
   },
   "234caafb": {
     "correct": 0,
@@ -253,7 +253,7 @@
   },
   "304b59eb": {
     "correct": 0,
-    "reasoning": "The prediction names Sébastien Haller and Thiago Almada as top scorers, which directly contradicts the gold answer naming Lionel Messi and Luis Diaz."
+    "reasoning": "The prediction names S\u00e9bastien Haller and Thiago Almada as top scorers, which directly contradicts the gold answer naming Lionel Messi and Luis Diaz."
   },
   "30880c95": {
     "correct": 1,
@@ -417,7 +417,7 @@
   },
   "5c5e4201": {
     "correct": 1,
-    "reasoning": "The gold answer 5'4\" converts to approximately 1.6256 meters. The prediction is 1.60 meters. The absolute difference is |1.6256 - 1.60| = 0.0256 meters. According to the numeric tolerance rule, the difference must be ≤ max(0.5, 1% of the reference). Here, 1% of 1.6256 is 0.016256. So, max(0.5, 0.016256) = 0.5. Since 0.0256 is ≤ 0.5, the prediction is within the acceptable tolerance. The word 'About' further supports this approximation."
+    "reasoning": "The gold answer 5'4\" converts to approximately 1.6256 meters. The prediction is 1.60 meters. The absolute difference is |1.6256 - 1.60| = 0.0256 meters. According to the numeric tolerance rule, the difference must be \u2264 max(0.5, 1% of the reference). Here, 1% of 1.6256 is 0.016256. So, max(0.5, 0.016256) = 0.5. Since 0.0256 is \u2264 0.5, the prediction is within the acceptable tolerance. The word 'About' further supports this approximation."
   },
   "5cb83719": {
     "correct": 0,
@@ -537,7 +537,7 @@
   },
   "750c7822": {
     "correct": 1,
-    "reasoning": "The question asks for the population of the largest city. The gold provides '8.5 million residents in New York City'. The prediction provides 'Approximately 8,804,190 people.' The numeric values are considered equivalent under the 'naturally drifting values' rule: 8,500,000 vs 8,804,190. The percentage difference is |8,804,190 - 8,500,000| / max(8,804,190, 8,500,000) = 304,190 / 8,804,190 ≈ 3.455%, which falls within the allowed 1-5.5% window. The prediction omits the city name, but since the question primarily asks for the population and the number is correct for the implied city, this is acceptable under the subset allowance rule."
+    "reasoning": "The question asks for the population of the largest city. The gold provides '8.5 million residents in New York City'. The prediction provides 'Approximately 8,804,190 people.' The numeric values are considered equivalent under the 'naturally drifting values' rule: 8,500,000 vs 8,804,190. The percentage difference is |8,804,190 - 8,500,000| / max(8,804,190, 8,500,000) = 304,190 / 8,804,190 \u2248 3.455%, which falls within the allowed 1-5.5% window. The prediction omits the city name, but since the question primarily asks for the population and the number is correct for the implied city, this is acceptable under the subset allowance rule."
   },
   "78a31f7a": {
     "correct": -1,
@@ -549,7 +549,7 @@
   },
   "7987cd85": {
     "correct": 1,
-    "reasoning": "The prediction 'Cincinnati, Ohio.' is equivalent to the gold answer 'Cincinnati, OH' due to common abbreviation normalization ('OH' ≡ 'Ohio') and ignoring punctuation."
+    "reasoning": "The prediction 'Cincinnati, Ohio.' is equivalent to the gold answer 'Cincinnati, OH' due to common abbreviation normalization ('OH' \u2261 'Ohio') and ignoring punctuation."
   },
   "7a5e5ab0": {
     "correct": 0,
@@ -637,7 +637,7 @@
   },
   "8a6a8515": {
     "correct": 1,
-    "reasoning": "The prediction '40' is within the acceptable 1-5.5 percentage-point window for naturally drifting values (age) compared to the gold '41'. The absolute percentage difference is |41-40|/41 = 1/41 ≈ 2.44%, which falls within the tolerance."
+    "reasoning": "The prediction '40' is within the acceptable 1-5.5 percentage-point window for naturally drifting values (age) compared to the gold '41'. The absolute percentage difference is |41-40|/41 = 1/41 \u2248 2.44%, which falls within the tolerance."
   },
   "8aea53b1": {
     "correct": 0,
@@ -677,7 +677,7 @@
   },
   "9416adc9": {
     "correct": 0,
-    "reasoning": "The gold answer correctly identifies Louis Antoine of France as the spouse of Marie Thérèse Charlotte (the eldest child of Louis XVI). The prediction, Marie Antoinette, was the mother of the eldest child, not the spouse, making the prediction factually incorrect."
+    "reasoning": "The gold answer correctly identifies Louis Antoine of France as the spouse of Marie Th\u00e9r\u00e8se Charlotte (the eldest child of Louis XVI). The prediction, Marie Antoinette, was the mother of the eldest child, not the spouse, making the prediction factually incorrect."
   },
   "94c7609e": {
     "correct": 1,
@@ -1153,7 +1153,7 @@
   },
   "802fbd23": {
     "correct": 1,
-    "reasoning": "The gold answer is 70, and the prediction is 71. For naturally drifting values like age, a difference of 1 is within the acceptable 1-5.5 percentage-point window (1/70 ≈ 1.4%) as per Numeric Expressions Rule 2. The extra detail about the date does not contradict the core fact."
+    "reasoning": "The gold answer is 70, and the prediction is 71. For naturally drifting values like age, a difference of 1 is within the acceptable 1-5.5 percentage-point window (1/70 \u2248 1.4%) as per Numeric Expressions Rule 2. The extra detail about the date does not contradict the core fact."
   },
   "a896bab1": {
     "correct": 0,
@@ -1170,5 +1170,25 @@
   "fef562a9": {
     "correct": 1,
     "reasoning": "The prediction 'No' directly matches the gold answer 'No'. Both convey the same negative response to the question."
+  },
+  "1be89328": {
+    "correct": 0,
+    "reasoning": "The gold answer specifies 'Herbert Hoover' as the US president during the Great Depression. The prediction names 'Franklin D. Roosevelt'. While both presidents served during the Great Depression, the prediction provides a different specific individual than the gold answer, and thus does not communicate the same essential fact."
+  },
+  "3a402e68": {
+    "correct": 0,
+    "reasoning": "The gold answer '1.059 million' refers to the population of Rhode Island, which features the city of Newport. The prediction correctly identifies Rhode Island and states its population as '1.097 million', which is numerically equivalent to the gold answer within the 5.5% tolerance for naturally drifting values (difference is 3.46%). However, the prediction then introduces Washington state (which also has a Newport) and concludes by stating 'The combined population would be roughly 9.32 million people' as its final answer. This final combined population directly contradicts the gold fact, which refers to a single state's population."
+  },
+  "8e04963e": {
+    "correct": 0,
+    "reasoning": "The question asks for 'the first' senator, implying a single, unique individual. The gold answer correctly identifies 'John Glenn'. The prediction includes 'John Glenn' but also lists other names ('Bill Nelson', 'Harrison Schmitt', 'Jake Garn'), which contradicts the 'first' aspect of the question, as only one person can be 'the first'."
+  },
+  "bccd1dde": {
+    "correct": 1,
+    "reasoning": "The prediction provides the correct birth year, which is a significant and essential part of the birth date requested by 'When was he born?'. While the gold provides the full date, the prediction is not contradictory and provides accurate information, falling under the allowance for less specific but correct answers when the question doesn't demand full precision."
+  },
+  "f54d1a2f": {
+    "correct": 0,
+    "reasoning": "The gold answer states 'Petronas Towers' are the tallest buildings, while the prediction states 'Merdeka PNB118' is the tallest. These are different buildings, and the prediction contradicts the gold answer regarding the identity of the tallest building(s)."
   }
 }

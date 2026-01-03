@@ -434,6 +434,8 @@ class HotpotQABaselinePipeline:
 
         self.self_consistency_schedule = self._build_self_consistency_schedule()
         self.processed_ids = self._load_processed_ids()
+        if self.config.resume:
+            print(f"[Resume] Loaded {len(self.processed_ids)} processed IDs from {self.combined_output_path}")
 
     # ------------------------------------------------------------------- pipeline
     def run(self) -> int:

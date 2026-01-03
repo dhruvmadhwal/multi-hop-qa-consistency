@@ -1,7 +1,7 @@
 {
   "5a7272eb5542997f827839d7": {
     "correct": 0,
-    "reasoning": "The gold answer states the protagonist is '16-year-old', while the prediction states '37 years old'. These are different numerical values and fall outside the allowed tolerance for numeric expressions (|37 - 16| = 21, which is not ≤ max(0.5, 1% of 16)). This is a direct contradiction."
+    "reasoning": "The gold answer states the protagonist is '16-year-old', while the prediction states '37 years old'. These are different numerical values and fall outside the allowed tolerance for numeric expressions (|37 - 16| = 21, which is not \u2264 max(0.5, 1% of 16)). This is a direct contradiction."
   },
   "5a72a00d5542991f9a20c53c": {
     "correct": -1,
@@ -233,7 +233,7 @@
   },
   "5a8766cb5542996e4f3087d6": {
     "correct": 0,
-    "reasoning": "The prediction 'The Vandals' contradicts the gold answer 'Fu Manchu' regarding the band that covered Blue Öyster Cult's Godzilla."
+    "reasoning": "The prediction 'The Vandals' contradicts the gold answer 'Fu Manchu' regarding the band that covered Blue \u00d6yster Cult's Godzilla."
   },
   "5a879ab05542996e4f30887e": {
     "correct": 1,
@@ -241,7 +241,7 @@
   },
   "5a89372855429951533612e6": {
     "correct": 1,
-    "reasoning": "The gold value is 6.213 km and the prediction is 6.058 km. The absolute difference is |6.213 - 6.058| = 0.155. The tolerance is max(0.5, 1% of 6.213) = max(0.5, 0.06213) = 0.5. Since 0.155 ≤ 0.5, the values are considered equivalent according to the numeric expression rule."
+    "reasoning": "The gold value is 6.213 km and the prediction is 6.058 km. The absolute difference is |6.213 - 6.058| = 0.155. The tolerance is max(0.5, 1% of 6.213) = max(0.5, 0.06213) = 0.5. Since 0.155 \u2264 0.5, the values are considered equivalent according to the numeric expression rule."
   },
   "5a8a1eb755429970aeb70261": {
     "correct": 0,
@@ -533,7 +533,7 @@
   },
   "5ac3bf5e5542995ef918c20f": {
     "correct": 0,
-    "reasoning": "The gold answer states 19 miles. The prediction gives 56 kilometers (approximately 34.8 miles) or 35 miles. Both predicted distances are significantly different from the gold distance and fall outside the allowed numeric tolerance of |a − b| ≤ max(0.5, 1% of the reference), which for 19 miles would be 19 ± 0.5 miles (18.5 to 19.5 miles)."
+    "reasoning": "The gold answer states 19 miles. The prediction gives 56 kilometers (approximately 34.8 miles) or 35 miles. Both predicted distances are significantly different from the gold distance and fall outside the allowed numeric tolerance of |a \u2212 b| \u2264 max(0.5, 1% of the reference), which for 19 miles would be 19 \u00b1 0.5 miles (18.5 to 19.5 miles)."
   },
   "5ac3e8c65542997ea680c993": {
     "correct": 0,
@@ -565,7 +565,7 @@
   },
   "5adccafb5542992c1e3a2401": {
     "correct": 0,
-    "reasoning": "The prediction 'François Truffaut' directly contradicts the gold answer 'Isabelle Mergault' regarding the person who chaired the ceremony."
+    "reasoning": "The prediction 'Fran\u00e7ois Truffaut' directly contradicts the gold answer 'Isabelle Mergault' regarding the person who chaired the ceremony."
   },
   "5adcd95d5542990d50227d45": {
     "correct": 0,
@@ -577,7 +577,7 @@
   },
   "5add624c5542992200553adf": {
     "correct": 0,
-    "reasoning": "The prediction 'Alejandro González Iñárritu' contradicts the gold answer 'David Ayer'. These are two different individuals, and the question asks for a specific person."
+    "reasoning": "The prediction 'Alejandro Gonz\u00e1lez I\u00f1\u00e1rritu' contradicts the gold answer 'David Ayer'. These are two different individuals, and the question asks for a specific person."
   },
   "5add85b65542997545bbbd61": {
     "correct": 0,
@@ -1082,5 +1082,13 @@
   "5ae8067d5542994a481bbe8d": {
     "correct": -1,
     "reasoning": "The prediction 'No.' is a refusal and does not answer the question, making it not meaningful according to rule 10."
+  },
+  "5abab7af554299232ef4a384": {
+    "correct": 1,
+    "reasoning": "The gold answer 'magazine' is a specific type of 'media outlet'. The prediction 'Media outlets' is a broader category that implicitly contains the gold fact. According to Rule 8, if the prediction states a fact that is implicitly contained in the gold answer and does not contradict it, it should be treated as equivalent."
+  },
+  "5ab99943554299131ca42391": {
+    "correct": 0,
+    "reasoning": "The gold answer specifies 'England', which is a constituent country of the United Kingdom. While Liverpool is indeed in the United Kingdom, 'England' is the more specific and direct answer to the question 'in which country?' for a city located within one of the UK's constituent countries. The prediction 'United Kingdom' is a broader geographical and political entity, and thus does not communicate the same level of specificity as the gold answer."
   }
 }
