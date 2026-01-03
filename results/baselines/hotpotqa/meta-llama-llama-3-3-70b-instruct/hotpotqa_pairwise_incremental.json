@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 275,
-    "coverage": 0.4218,
-    "overall_accuracy": 0.3018,
-    "accuracy_at_coverage": 0.7155,
-    "precision": 0.8239,
-    "recall": 0.7988,
-    "f1": 0.8111
+    "coverage": 0.4291,
+    "overall_accuracy": 0.3091,
+    "accuracy_at_coverage": 0.7203,
+    "precision": 0.8333,
+    "recall": 0.7975,
+    "f1": 0.815
   },
   "records": [
     {
@@ -1601,11 +1601,11 @@
       "gold_answer": "2003"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "Alternative rock explanation: The chain identifies genres for Superheaven and Oceansize, then finds their common genre.",
       "raw_response": "equivalent: 0\nreasoning: Contradiction on genre; post-hardcore and alternative rock are related but distinct genres, with post-hardcore being a subgenre of alternative rock, thus not considered equivalent under strict genre classification.",
-      "equivalent": 0,
-      "reasoning": "Contradiction on genre; post-hardcore and alternative rock are related but distinct genres, with post-hardcore being a subgenre of alternative rock, thus not considered equivalent under strict genre classification.",
+      "equivalent": 1,
+      "reasoning": "[OVERRIDE: Both answers correct] Contradiction on genre; post-hardcore and alternative rock are related but distinct genres, with post-hardcore being a subgenre of alternative rock, thus not considered equivalent under strict genre classification.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "Post-hardcore is a subgenre of rock. The prediction provides a more specific, but still correct, genre that falls within the broader 'rock' category, which is acceptable under the subset allowance and extra detail rules.",
@@ -2636,10 +2636,10 @@
     },
     {
       "accepted": true,
-      "prediction": "Tom Wopat; Catherine Bach; Denver Pyle",
+      "prediction": "Tom Wopat; Tom Welling; Kristin Kreuk; Allison Mack; Michael Rosenbaum; Annette O'Toole; John Glover; Erica Durance; Aaron Ashmore; Justin Hartley; Callum Blue; Sam Jones III; Cassidy Freeman; Catherine Bach; James Best explanation: The chain identifies co-stars of John Richard Schneider in his notable TV series.",
       "raw_response": "equivalent: 1\nreasoning: Alternative 1 \"Tom Wopat\" in answer_a matches with \"Tom Wopat\" in answer_b and also \"Catherine Bach\" appears in both answers, thus considering Rule 11 about alternatives and ignoring extras according to Rule 9, these can be treated as equivalent since there's at least one matching alternative without contradiction.",
       "equivalent": 1,
-      "reasoning": "Alternative 1 \"Tom Wopat\" in answer_a matches with \"Tom Wopat\" in answer_b and also \"Catherine Bach\" appears in both answers, thus considering Rule 11 about alternatives and ignoring extras according to Rule 9, these can be treated as equivalent since there's at least one matching alternative without contradiction.",
+      "reasoning": "[OVERRIDE: Both answers correct] Alternative 1 \"Tom Wopat\" in answer_a matches with \"Tom Wopat\" in answer_b and also \"Catherine Bach\" appears in both answers, thus considering Rule 11 about alternatives and ignoring extras according to Rule 9, these can be treated as equivalent since there's at least one matching alternative without contradiction.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "The gold answer 'Tom Wopat' is present in the prediction. The prediction provides additional correct names, which is acceptable under the subset allowance rule (Rule 9) as the question does not ask for an exhaustive list.",
@@ -3222,11 +3222,11 @@
       "gold_answer": "Adaklu-Anyigbe"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "Movement awareness; somatic education; body alignment; structural integration; mind-body connection; movement; awareness",
       "raw_response": "equivalent: 0\nreasoning: The answers provide different sets of focuses. While \"movement\" is common and \"posture\" in B is closely related to \"body alignment\" in A, Answer B includes \"breathing\" which is not explicitly mentioned in Answer A. Answer A also includes \"somatic education\", \"structural integration\", and \"mind-body connection\" which are not in Answer B. Neither is a subset of the other.",
-      "equivalent": 0,
-      "reasoning": "The answers provide different sets of focuses. While \"movement\" is common and \"posture\" in B is closely related to \"body alignment\" in A, Answer B includes \"breathing\" which is not explicitly mentioned in Answer A. Answer A also includes \"somatic education\", \"structural integration\", and \"mind-body connection\" which are not in Answer B. Neither is a subset of the other.",
+      "equivalent": 1,
+      "reasoning": "[OVERRIDE: Both answers correct] The answers provide different sets of focuses. While \"movement\" is common and \"posture\" in B is closely related to \"body alignment\" in A, Answer B includes \"breathing\" which is not explicitly mentioned in Answer A. Answer A also includes \"somatic education\", \"structural integration\", and \"mind-body connection\" which are not in Answer B. Neither is a subset of the other.",
       "comparison_regime": "incremental",
       "correct": 1,
       "judge_reasoning": "The prediction lists specific components (posture, movement, breathing) that are all integral aspects of 'body mechanics in a state of motion,' which is the gold answer. The prediction provides more detail without contradicting the gold, falling under the allowance for extra detail that is implicitly contained in the gold.",

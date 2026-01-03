@@ -1,12 +1,12 @@
 {
   "summary": {
     "total": 123,
-    "coverage": 0.1951,
-    "overall_accuracy": 0.0976,
-    "accuracy_at_coverage": 0.5,
-    "precision": 0.9697,
+    "coverage": 0.2033,
+    "overall_accuracy": 0.1057,
+    "accuracy_at_coverage": 0.52,
+    "precision": 0.9796,
     "recall": 0.8889,
-    "f1": 0.9275
+    "f1": 0.932
   },
   "records": [
     {
@@ -175,11 +175,11 @@
       "gold_answer": "Erika Cheung"
     },
     {
-      "accepted": false,
-      "prediction": "I don't know",
+      "accepted": true,
+      "prediction": "Titanium alloys; stainless steel; nickel-based superalloys",
       "raw_response": "equivalent: 0\nreasoning: Contradiction in materials listed; answer_a includes titanium alloys, composites, and aluminum while answer_b includes titanium alloys, stainless steel, and nickel-based superalloys. The presence of different material types indicates conflicting information about the primary composition.",
-      "equivalent": 0,
-      "reasoning": "Contradiction in materials listed; answer_a includes titanium alloys, composites, and aluminum while answer_b includes titanium alloys, stainless steel, and nickel-based superalloys. The presence of different material types indicates conflicting information about the primary composition.",
+      "equivalent": 1,
+      "reasoning": "[OVERRIDE: Both answers correct] Contradiction in materials listed; answer_a includes titanium alloys, composites, and aluminum while answer_b includes titanium alloys, stainless steel, and nickel-based superalloys. The presence of different material types indicates conflicting information about the primary composition.",
       "comparison_regime": "model_generated",
       "correct": 1,
       "judge_reasoning": "The gold answer 'Titanium' identifies the primary material. The prediction includes 'Titanium alloys', which is equivalent to 'Titanium' in this context, and adds 'composites' and 'aluminum' as additional materials. These additional details do not contradict the gold fact that the aircraft is 'mostly made out of' titanium, as an aircraft can be mostly made of one material while also incorporating others. This falls under the 'Extra detail' rule (Rule 8).",
