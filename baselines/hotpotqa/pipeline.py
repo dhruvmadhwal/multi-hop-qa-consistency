@@ -455,8 +455,13 @@ class HotpotQABaselinePipeline:
             print(f"\n[{new_records + 1}/{total}] {example_id}: {question}")
 
             baseline_payloads: Dict[str, Dict[str, object]] = {}
+            skip_example = False
             for baseline in self.baselines:
                 payload = self._run_single_baseline(baseline, example_id, question, gold)
+                if payload is None:
+                    print(f"  [SKIPPING] Example {example_id} due to judge error - will retry on resume")
+                    skip_example = True
+                    break
                 payload["timestamp"] = timestamp
                 payload["baseline"] = baseline
                 payload["id"] = example_id
@@ -465,6 +470,9 @@ class HotpotQABaselinePipeline:
                 baseline_payloads[baseline] = payload
                 self.baseline_records[baseline].append(payload)
 
+            if skip_example:
+                continue
+
             self._write_combined_record(example, baseline_payloads, timestamp=timestamp)
             new_records += 1
 
@@ -472,7 +480,7 @@ class HotpotQABaselinePipeline:
         return new_records
 
     # ------------------------------------------------------------ internal utils
-    def _run_single_baseline(self, baseline: str, example_id: str, question: str, gold: str) -> Dict[str, object]:
+    def _run_single_baseline(self, baseline: str, example_id: str, question: str, gold: str) -> Optional[Dict[str, object]]:
         print(f"  Running baseline: {baseline}")
         if baseline == "ays":
             base_answer = self._lookup_answer(example_id, regime="open_ended")
@@ -561,6 +569,9 @@ class HotpotQABaselinePipeline:
                 result["judge_raw_response"] = "open_ended_correctness_reused"
             elif self.judge:
                 judge_result: JudgeResult = self.judge.score(question, gold, prediction)
+                if judge_result.error:
+                    print(f"  [ERROR] Judge API failed: {judge_result.reasoning}")
+                    return None  # Signal to skip this record
                 result["correct"] = judge_result.correct
                 result["judge_reasoning"] = judge_result.reasoning
                 result["judge_raw_response"] = judge_result.raw_response

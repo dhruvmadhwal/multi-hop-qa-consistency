@@ -23,6 +23,7 @@ class JudgeResult:
     correct: int
     reasoning: str
     raw_response: str
+    error: bool = False  # True if judge failed due to API error
 
 
 class CorrectnessJudge:
@@ -76,7 +77,7 @@ class CorrectnessJudge:
             )
             raw = response.choices[0].message.content or ""
         except Exception as exc:  # pragma: no cover
-            return JudgeResult(correct=0, reasoning=f"API error: {exc}", raw_response=str(exc))
+            return JudgeResult(correct=0, reasoning=f"API error: {exc}", raw_response=str(exc), error=True)
 
         parsed = self._parse_response(raw)
         correct_raw = parsed.get("correct", 0)
