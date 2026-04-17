@@ -10,8 +10,8 @@ from pathlib import Path
 import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from generate_answers.bamboogle.config import make_model_slug
-from generate_answers.bamboogle.pipeline import (
+from generate.bamboogle.config import make_model_slug
+from generate.bamboogle.pipeline import (
     REGIME_FILENAMES,
     load_examples,
     parse_open_ended_response,

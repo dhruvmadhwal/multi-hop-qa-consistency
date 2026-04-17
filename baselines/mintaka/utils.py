@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-from generate_answers.mintaka.pipeline import (
+from generate.mintaka.pipeline import (
     REGIME_FILENAMES,
     parse_open_ended_response,
     strip_think_tags,

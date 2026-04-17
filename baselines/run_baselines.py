@@ -20,9 +20,9 @@ from baselines.hotpotqa import config as hotpotqa_config  # noqa: E402
 from baselines.hotpotqa.pipeline import HotpotQABaselineConfig, HotpotQABaselinePipeline  # noqa: E402
 from baselines.mintaka import config as mintaka_config  # noqa: E402
 from baselines.mintaka.pipeline import MintakaBaselineConfig, MintakaBaselinePipeline  # noqa: E402
-from generate_answers.crag import cli as crag_cli  # noqa: E402
-from generate_answers.hotpotqa import cli as hotpotqa_cli  # noqa: E402
-from generate_answers.mintaka import cli as mintaka_cli  # noqa: E402
+from generate.crag import cli as crag_cli  # noqa: E402
+from generate.hotpotqa import cli as hotpotqa_cli  # noqa: E402
+from generate.mintaka import cli as mintaka_cli  # noqa: E402
 
 # Optional bamboogle support (not always present in all checkouts)
 _BAMBOOGLE_AVAILABLE = True
@@ -32,7 +32,7 @@ try:
         BamboogleBaselineConfig,
         BamboogleBaselinePipeline,
     )
-    from generate_answers.bamboogle import cli as bamboogle_cli  # type: ignore  # noqa: E402
+    from generate.bamboogle import cli as bamboogle_cli  # type: ignore  # noqa: E402
 except ImportError:
     _BAMBOOGLE_AVAILABLE = False
 

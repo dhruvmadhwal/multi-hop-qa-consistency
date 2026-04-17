@@ -7,7 +7,7 @@ import os
 from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
-from correctness_evaluation.hotpotqa_correctness import build_vertex_client
+from evaluation.correctness.hotpotqa_correctness import build_vertex_client
 from openai import OpenAI
 from prompts.correctness.hotpotqa.correctness_prompt import (
     create_correctness_system_prompt,

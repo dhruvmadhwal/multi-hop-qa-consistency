@@ -19,11 +19,11 @@ if repo_str in sys.path:
 sys.path.insert(0, repo_str)
 
 from baselines.crag.judge import CorrectnessJudge  # noqa: E402
-from generate_answers.crag.cli import add_shared_generation_args, setup_model_from_args  # noqa: E402
-from generate_answers.crag.config import make_model_slug  # noqa: E402
+from generate.crag.cli import add_shared_generation_args, setup_model_from_args  # noqa: E402
+from generate.crag.config import make_model_slug  # noqa: E402
 from prompts.crag.prompts import create_open_ended_system_prompt, create_open_ended_user_prompt
-from generate_answers.crag.pipeline import parse_open_ended_response, strip_think_tags
-from generate_answers.crag.config import TEMPERATURE, TOP_K, TOP_P
+from generate.crag.pipeline import parse_open_ended_response, strip_think_tags
+from generate.crag.config import TEMPERATURE, TOP_K, TOP_P
 
 
 def load_raw(path: Path, start: int, limit: int | None) -> List[dict]:

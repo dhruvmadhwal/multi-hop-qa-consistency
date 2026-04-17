@@ -39,7 +39,7 @@ DATASETS = ("bamboogle", "crag", "hotpotqa", "mintaka")
 
 def _cmd_generate(args: argparse.Namespace, passthrough: list[str]) -> int:
     """Run the four-regime generation pipeline for one dataset + model."""
-    script = REPO_ROOT / "generate_answers" / f"run_{args.dataset}_regimes.py"
+    script = REPO_ROOT / "generate" / f"run_{args.dataset}_regimes.py"
     if not script.exists():
         sys.exit(f"Generation runner not found: {script}")
     cmd = [sys.executable, str(script), *passthrough]
@@ -53,10 +53,10 @@ def _cmd_generate(args: argparse.Namespace, passthrough: list[str]) -> int:
 def _cmd_evaluate(args: argparse.Namespace, passthrough: list[str]) -> int:
     """Run consistency + optional correctness judges for one dataset + model."""
     cons_mod = importlib.import_module(
-        f"consistency_evaluation.run_{args.dataset}_consistency"
+        f"evaluation.consistency.run_{args.dataset}_consistency"
     )
     corr_mod = importlib.import_module(
-        f"correctness_evaluation.run_{args.dataset}_correctness"
+        f"evaluation.correctness.run_{args.dataset}_correctness"
     )
 
     default_cons_regimes = getattr(cons_mod, "DEFAULT_TARGET_REGIMES")

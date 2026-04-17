@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence
 
-from generate_answers.bamboogle.pipeline import (
+from generate.bamboogle.pipeline import (
     REGIME_FILENAMES,
     parse_open_ended_response,
     strip_think_tags,

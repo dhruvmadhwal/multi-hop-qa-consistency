@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
-from generate_answers.crag.pipeline import (
+from generate.crag.pipeline import (
     REGIME_FILENAMES,
     parse_open_ended_response,
     strip_think_tags,

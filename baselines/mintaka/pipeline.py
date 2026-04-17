@@ -10,8 +10,8 @@ from pathlib import Path
 import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from generate_answers.mintaka.config import make_model_slug
-from generate_answers.mintaka.pipeline import (
+from generate.mintaka.config import make_model_slug
+from generate.mintaka.pipeline import (
     REGIME_FILENAMES,
     load_examples,
     parse_open_ended_response,

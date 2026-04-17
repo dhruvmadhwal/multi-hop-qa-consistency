@@ -30,7 +30,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from openai import OpenAI  # noqa: E402
 
-from correctness_evaluation.bamboogle_correctness import build_vertex_client  # noqa: E402
+from evaluation.correctness.bamboogle_correctness import build_vertex_client  # noqa: E402
 from prompts.consistency.bamboogle.comparison_prompt import (  # noqa: E402
     create_consistency_system_prompt as create_bamboogle_consistency_system_prompt,
     create_consistency_user_prompt as create_bamboogle_consistency_user_prompt,

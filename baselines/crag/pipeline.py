@@ -10,8 +10,8 @@ from pathlib import Path
 import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from generate_answers.crag.config import make_model_slug
-from generate_answers.crag.pipeline import (
+from generate.crag.config import make_model_slug
+from generate.crag.pipeline import (
     REGIME_FILENAMES,
     load_examples,
     parse_open_ended_response,

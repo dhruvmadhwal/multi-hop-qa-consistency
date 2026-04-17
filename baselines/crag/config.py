@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Dict, Sequence, Tuple
 
-from generate_answers.crag.config import (
+from generate.crag.config import (
     DEFAULT_DATASET_PATH,
     DEFAULT_RESULTS_ROOT as GENERATION_RESULTS_ROOT,
     REFERENCE_DATE,

@@ -19,11 +19,11 @@ if repo_str in sys.path:
 sys.path.insert(0, repo_str)
 
 from baselines.hotpotqa.judge import CorrectnessJudge  # noqa: E402
-from generate_answers.hotpotqa.cli import add_shared_generation_args, setup_model_from_args  # noqa: E402
-from generate_answers.hotpotqa.config import make_model_slug  # noqa: E402
+from generate.hotpotqa.cli import add_shared_generation_args, setup_model_from_args  # noqa: E402
+from generate.hotpotqa.config import make_model_slug  # noqa: E402
 from prompts.hotpotqa.prompts import create_open_ended_system_prompt, create_open_ended_user_prompt
-from generate_answers.hotpotqa.pipeline import parse_open_ended_response, strip_think_tags
-from generate_answers.hotpotqa.config import TEMPERATURE, TOP_K, TOP_P
+from generate.hotpotqa.pipeline import parse_open_ended_response, strip_think_tags
+from generate.hotpotqa.config import TEMPERATURE, TOP_K, TOP_P
 
 
 def load_raw(path: Path, start: int, limit: int | None) -> List[dict]:

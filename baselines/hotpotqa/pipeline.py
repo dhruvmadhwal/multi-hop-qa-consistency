@@ -10,8 +10,8 @@ from pathlib import Path
 import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from generate_answers.hotpotqa.config import make_model_slug
-from generate_answers.hotpotqa.pipeline import (
+from generate.hotpotqa.config import make_model_slug
+from generate.hotpotqa.pipeline import (
     REGIME_FILENAMES,
     load_examples,
     parse_open_ended_response,
