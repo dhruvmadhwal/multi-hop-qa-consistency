@@ -587,12 +587,14 @@ def main():
 
     print(f"Output directory: {output_dir}")
 
+    derived_dir = REPO_ROOT / "analysis" / "derived"
+
     # Load baselines (4 datasets with data)
-    baselines_df = pd.read_csv(REPO_ROOT / "baselines.tsv", sep='\t')
+    baselines_df = pd.read_csv(derived_dir / "baselines.tsv", sep='\t')
 
     # Load ALL data (6 datasets) for accuracy, consistency, delta tables
-    correctness_all_df = pd.read_csv(REPO_ROOT / "correctness_filtered_all.tsv", sep='\t')
-    consistency_all_df = pd.read_csv(REPO_ROOT / "consistency_filtered_all.tsv", sep='\t')
+    correctness_all_df = pd.read_csv(derived_dir / "correctness_filtered_all.tsv", sep='\t')
+    consistency_all_df = pd.read_csv(derived_dir / "consistency_filtered_all.tsv", sep='\t')
 
     print(f"Loaded: {len(baselines_df)} baseline rows")
     print(f"Loaded ALL: {len(correctness_all_df)} correctness, {len(consistency_all_df)} consistency rows")

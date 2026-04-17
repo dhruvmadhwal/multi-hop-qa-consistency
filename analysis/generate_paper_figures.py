@@ -2082,14 +2082,16 @@ def main():
 
     print(f"Output directory: {output_dir}")
 
+    derived_dir = REPO_ROOT / "analysis" / "derived"
+
     # Load data (filtered - 4 datasets)
-    correctness_df = pd.read_csv(REPO_ROOT / "correctness_filtered.tsv", sep='\t')
-    consistency_df = pd.read_csv(REPO_ROOT / "consistency_filtered.tsv", sep='\t')
-    baselines_df = pd.read_csv(REPO_ROOT / "baselines.tsv", sep='\t')
+    correctness_df = pd.read_csv(derived_dir / "correctness_filtered.tsv", sep='\t')
+    consistency_df = pd.read_csv(derived_dir / "consistency_filtered.tsv", sep='\t')
+    baselines_df = pd.read_csv(derived_dir / "baselines.tsv", sep='\t')
 
     # Load ALL data (6 datasets)
-    correctness_all_df = pd.read_csv(REPO_ROOT / "correctness_filtered_all.tsv", sep='\t')
-    consistency_all_df = pd.read_csv(REPO_ROOT / "consistency_filtered_all.tsv", sep='\t')
+    correctness_all_df = pd.read_csv(derived_dir / "correctness_filtered_all.tsv", sep='\t')
+    consistency_all_df = pd.read_csv(derived_dir / "consistency_filtered_all.tsv", sep='\t')
 
     print(f"Loaded filtered: {len(correctness_df)} correctness, {len(consistency_df)} consistency, {len(baselines_df)} baseline rows")
     print(f"Loaded ALL: {len(correctness_all_df)} correctness, {len(consistency_all_df)} consistency rows")
@@ -2121,7 +2123,7 @@ def main():
     plot_baseline_comparison(baselines_df, output_dir / "fig_baseline_comparison.png")
 
     # Load baselines_all.tsv for new figures
-    baselines_all_path = REPO_ROOT / "baselines_all.tsv"
+    baselines_all_path = derived_dir / "baselines_all.tsv"
     if baselines_all_path.exists():
         baselines_all_df = pd.read_csv(baselines_all_path, sep='\t')
         print(f"Loaded baselines_all: {len(baselines_all_df)} rows")

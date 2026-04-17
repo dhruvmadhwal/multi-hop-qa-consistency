@@ -230,7 +230,9 @@ def generate_table(df, models, include_ensemble, caption, label):
 
 def main():
     # Load data
-    df = load_data('/home/antonxue/david/multi-hop-qa-consistency/baselines_all.tsv')
+    from pathlib import Path
+    repo_root = Path(__file__).resolve().parents[1]
+    df = load_data(str(repo_root / 'analysis' / 'derived' / 'baselines_all.tsv'))
 
     # Debug: show what we have
     print("Models found:", df['model_display'].dropna().unique())

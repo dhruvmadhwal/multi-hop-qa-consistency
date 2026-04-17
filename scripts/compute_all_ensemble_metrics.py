@@ -8,7 +8,8 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-BASE_DIR = Path('/home/antonxue/david/multi-hop-qa-consistency')
+BASE_DIR = Path(__file__).resolve().parents[1]
+DERIVED_DIR = BASE_DIR / "analysis" / "derived"
 
 # Standard datasets with JSONL format
 STANDARD_DATASETS = ['bamboogle', 'crag', 'hotpotqa', 'mintaka']
@@ -217,7 +218,7 @@ def main():
         print(f"\nComputed {len(df)} new ensemble rows")
 
         # Load existing data
-        existing_df = pd.read_csv(BASE_DIR / 'baselines_all.tsv', sep='\t')
+        existing_df = pd.read_csv(DERIVED_DIR / 'baselines_all.tsv', sep='\t')
 
         # Remove any existing entries for these model/dataset/baseline combinations
         for _, row in df.iterrows():
@@ -230,7 +231,7 @@ def main():
         combined = pd.concat([existing_df, df], ignore_index=True)
 
         # Save
-        combined.to_csv(BASE_DIR / 'baselines_all.tsv', sep='\t', index=False)
+        combined.to_csv(DERIVED_DIR / 'baselines_all.tsv', sep='\t', index=False)
         print(f"Updated baselines_all.tsv (total rows: {len(combined)})")
 
         # Print summary

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Generate two separate balanced accuracy figures with Anthropic-style colors."""
 
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
 # Read data and filter out gemma
-df = pd.read_csv('/home/antonxue/david/multi-hop-qa-consistency/baselines_all.tsv', sep='\t')
+REPO_ROOT = Path(__file__).resolve().parents[1]
+df = pd.read_csv(REPO_ROOT / 'analysis' / 'derived' / 'baselines_all.tsv', sep='\t')
 df = df[~df['model'].str.contains('gemma', case=False)]
 
 # Standardize baseline names
