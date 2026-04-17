@@ -41,10 +41,16 @@ ENV/
 *.log
 logs/
 outputs/
-results/*.txt
-results/*.json
+results/token_usage_log.jsonl
+
+# One-shot result blobs at results/ top level (keep structured subdirs tracked)
+results/inconsistency_analysis*.json
+results/both_correct_consistent_updates.json
 
 # Local creds/configs
+.env
+.env.*
+*.env
 vertex-express.json
 
 # OS
@@ -56,11 +62,6 @@ tmp/
 temp/
 *.tmp
 
-# Local environment files (never commit secrets)
-.env
-.env.*
-*.env
-
 # Model checkpoints and cache
 *.pt
 *.pth
@@ -68,13 +69,5 @@ temp/
 .cache/
 checkpoints/
 
-# Data (uncomment if you don't want to track large data files)
-# data/raw/
-# data/processed/
-
-# Experiment results (uncomment if results are too large)
-# experiments/results/
-
-
-results/token_usage_log.jsonl
-
+# Local archive (preserved on disk, excluded from public release)
+archive/
