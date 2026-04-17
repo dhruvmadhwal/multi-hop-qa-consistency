@@ -1,6 +1,13 @@
-from .utils import *  # Re-export utility functions (e.g., add_common_args, fix_qwen3_spacing, etc.)
-from .data_loader import *  # Optional convenience re-exports
-from .model_interface import *  # Optional convenience re-exports for downstream imports
+from .utils import *  # Re-export utility helpers (e.g. fix_qwen3_spacing)
+from .model_interface import *  # Re-export model clients
 
-__all__ = []  # allow star import pass-through
+# data_loader.py depends on optional external packages (fanoutqa, ...) that
+# are only needed for archived datasets; import lazily so a standard install
+# doesn't require them.
+try:
+    from .data_loader import *  # noqa: F401,F403
+except Exception:  # pragma: no cover
+    pass
+
+__all__ = []
 
