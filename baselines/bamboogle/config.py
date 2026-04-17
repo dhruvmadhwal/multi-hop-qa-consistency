@@ -19,16 +19,23 @@ PAIRWISE_TARGET_REGIMES: Tuple[str, ...] = ("assistive", "incremental", "model_g
 PAIRWISE_BASELINES: Tuple[str, ...] = tuple(f"pairwise_{regime}" for regime in PAIRWISE_TARGET_REGIMES)
 
 # Baseline names mirror generation regime naming.
-# Bamboogle runs exclude IC-IDK (only AYS/IDK/self-consistency + pairwise).
+# Bamboogle runs include IC-IDK (reusing the Mintaka IC-IDK pool by default).
 BASELINES: Tuple[str, ...] = (
     "ays",
     "idk",
+    "ic_idk",
     "self_consistency",
     *PAIRWISE_BASELINES,
 )
 
 # Default run excludes plain IDK unless explicitly requested.
-DEFAULT_BASELINES: Tuple[str, ...] = ("ays", "idk", "pairwise_assistive", "pairwise_incremental", "pairwise_model_generated")
+DEFAULT_BASELINES: Tuple[str, ...] = (
+    "ays",
+    "ic_idk",
+    "pairwise_assistive",
+    "pairwise_incremental",
+    "pairwise_model_generated",
+)
 
 BASELINE_FILENAMES: Dict[str, str] = {
     "ays": "bamboogle_ays.json",
@@ -46,6 +53,7 @@ DEFAULT_COMBINED_FILENAME = "bamboogle_baselines_full.jsonl"
 BASELINE_RESULTS_ROOT = REPO_ROOT / "results" / "baselines" / "bamboogle"
 CORRECTNESS_RESULTS_ROOT = REPO_ROOT / "results" / "correctness" / "bamboogle"
 CONSISTENCY_RESULTS_ROOT = REPO_ROOT / "results" / "consistency" / "bamboogle"
+IC_IDK_POOL_ROOT = REPO_ROOT / "results" / "baselines" / "mintaka" / "ic_idk_pools"
 
 # Default hyperparameters pulled from generation config for consistency.
 DEFAULT_TEMPERATURE = TEMPERATURE
@@ -82,6 +90,7 @@ __all__: Sequence[str] = [
     "DEFAULT_DATASET_PATH",
     "DEFAULT_IC_IDK_D",
     "DEFAULT_IC_IDK_K",
+    "IC_IDK_POOL_ROOT",
     "DEFAULT_PAIRWISE_TEMPERATURE",
     "DEFAULT_PAIRWISE_TOP_K",
     "DEFAULT_PAIRWISE_TOP_P",

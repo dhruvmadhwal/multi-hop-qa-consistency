@@ -45,6 +45,7 @@ from .config import (
     DEFAULT_PAIRWISE_TEMPERATURE,
     DEFAULT_PAIRWISE_TOP_K,
     DEFAULT_PAIRWISE_TOP_P,
+    IC_IDK_POOL_ROOT,
     PAIRWISE_TARGET_REGIMES,
     REFERENCE_DATE,
     ensure_baseline_dir,
@@ -402,7 +403,7 @@ class BamboogleBaselinePipeline:
         self.examples = load_examples(config.dataset_file, config.limit)
         self.example_lookup = {str(ex.get("id")): ex for ex in self.examples if ex.get("id") is not None}
         # Use a dedicated IC-IDK prompt pool when provided (preferred to avoid reusing eval questions).
-        default_pool = BASELINE_RESULTS_ROOT / "ic_idk_pools" / f"{self.model_slug}.json"
+        default_pool = IC_IDK_POOL_ROOT / f"{self.model_slug}.json"
         ic_idk_source = config.ic_idk_prompt_file or (default_pool if default_pool.exists() else config.dataset_file)
         if config.ic_idk_prompt_file and not ic_idk_source.exists():
             raise FileNotFoundError(
@@ -411,7 +412,7 @@ class BamboogleBaselinePipeline:
         if not config.ic_idk_prompt_file and not default_pool.exists():
             print(
                 "IC-IDK prompt pool not found; defaulting to the evaluation dataset. "
-                "Run baselines/bamboogle/build_ic_idk_pool.py to materialize held-out prompts."
+                f"Provide a Mintaka pool at {default_pool} or override via --ic-idk-prompt-file."
             )
         if ic_idk_source.suffix.lower() == ".json":
             raw_demo_payload = json.loads(ic_idk_source.read_text())

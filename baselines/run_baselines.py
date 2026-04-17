@@ -248,8 +248,11 @@ def ensure_ic_idk_pool_path(
             raise FileNotFoundError(f"IC-IDK prompt file {args.ic_idk_prompt_file} not found.")
         return args.ic_idk_prompt_file
 
-    default_pool = Path("results") / "baselines" / spec.key / "ic_idk_pools" / f"{model_slug}.json"
-    if default_pool.exists() or args.no_auto_ic_idk_pool:
+    internal_pool_root = Path("results") / "baselines" / spec.key / "ic_idk_pools"
+    default_pool_root = getattr(spec.config, "IC_IDK_POOL_ROOT", internal_pool_root)
+    default_pool = default_pool_root / f"{model_slug}.json"
+    external_pool = default_pool_root != internal_pool_root
+    if default_pool.exists() or args.no_auto_ic_idk_pool or external_pool:
         return default_pool if default_pool.exists() else None
 
     build_script = spec.ic_idk_build_script
