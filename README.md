@@ -1,8 +1,7 @@
 # Multi-Hop QA Consistency
 
 Code and data for **"Decomposed Prompting Does Not Fix Knowledge Gaps,
-But Helps Models Say 'I Don't Know'"** [ACL 2026 Findings]
-(Madhwal, Zhang, Roth, Wolfson, Gupta — arXiv:2602.04853).
+But Helps Models Say 'I Don't Know'"** [ACL 2026 Findings].
 We probe LLM reliability on multi-hop QA by eliciting the
 same question under three execution interfaces — **Direct / Assistive /
 Incremental** — and treating disagreement across interfaces as a signal
