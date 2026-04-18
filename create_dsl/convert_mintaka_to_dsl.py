@@ -20,7 +20,8 @@ if str(REPO_ROOT) not in sys.path:
 from utils.model_interface import GeminiModel  # noqa: E402
 
 DEFAULT_MODEL_NAME = os.environ.get("DSL_MODEL_NAME", "google/gemini-2.5-pro")
-model = GeminiModel(DEFAULT_MODEL_NAME)
+# Lazy: instantiated by main() so importing the module does not require Vertex creds.
+model: GeminiModel | None = None
 
 DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
@@ -231,7 +232,11 @@ def process_mintaka_questions(
 
 def main():
     import argparse
-    
+
+    global model
+    if model is None:
+        model = GeminiModel(DEFAULT_MODEL_NAME)
+
     parser = argparse.ArgumentParser(description='Convert Mintaka questions to DSL format')
     parser.add_argument('--input', default='mintaka_multihop_300.json', 
                        help='Input file with questions')

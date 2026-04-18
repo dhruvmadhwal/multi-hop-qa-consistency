@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from analysis.summary_utils import load_baseline_reject_overlap
+from analyze.summary_utils import load_baseline_reject_overlap
 
 
 DEFAULT_ORDER = [
@@ -66,7 +66,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("analysis/figures"),
+        default=Path("analyze/figures"),
         help="Directory to save heatmaps.",
     )
     parser.add_argument(

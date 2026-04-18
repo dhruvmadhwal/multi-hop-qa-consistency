@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -29,7 +30,8 @@ DEFAULT_MODEL_NAME = os.environ.get("DSL_MODEL_NAME", "google/gemini-2.5-pro")
 DEFAULT_INPUT = Path("data/raw/bamboogle/bamboogle_dev.json")
 DEFAULT_OUTPUT = Path("data/processed/bamboogle/bamboogle_dsl.json")
 
-model = GeminiModel(DEFAULT_MODEL_NAME)
+# Lazy: instantiated by main() so importing the module does not require Vertex creds.
+model: GeminiModel | None = None
 
 DSL_SYSTEM_PROMPT = """You convert a single natural-language question into a sequence of intermediate questions written in a Python-flavored DSL using:
 
@@ -281,6 +283,9 @@ def process_bamboogle_questions(
 
 
 def main() -> None:
+    global model
+    if model is None:
+        model = GeminiModel(DEFAULT_MODEL_NAME)
     parser = argparse.ArgumentParser(
         description="Convert Bamboogle questions to DSL format."
     )
