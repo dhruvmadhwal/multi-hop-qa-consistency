@@ -7,7 +7,7 @@ import os
 from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
-from evaluation.correctness.mintaka_correctness import build_vertex_client
+from evaluation.judge import build_vertex_client
 from openai import OpenAI
 from prompts.correctness.mintaka.correctness_prompt import (
     create_correctness_system_prompt,

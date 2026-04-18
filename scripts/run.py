@@ -52,21 +52,18 @@ def _cmd_generate(args: argparse.Namespace, passthrough: list[str]) -> int:
 
 def _cmd_evaluate(args: argparse.Namespace, passthrough: list[str]) -> int:
     """Run consistency + optional correctness judges for one dataset + model."""
-    cons_mod = importlib.import_module(
-        f"evaluation.consistency.run_{args.dataset}_consistency"
+    from evaluation.consistency import (
+        DEFAULT_TARGET_REGIMES as DEFAULT_CONS_REGIMES,
+        run_comparisons,
     )
-    corr_mod = importlib.import_module(
-        f"evaluation.correctness.run_{args.dataset}_correctness"
-    )
-
-    default_cons_regimes = getattr(cons_mod, "DEFAULT_TARGET_REGIMES")
-    all_corr_regimes = getattr(corr_mod, "REGIME_CHOICES")
-    default_dsl = getattr(corr_mod, "DEFAULT_DSL")
+    from evaluation.correctness import REGIME_CHOICES as ALL_CORR_REGIMES
+    from evaluation.correctness import run_correctness_batch
+    from evaluation.specs import get_spec
 
     if not args.skip_consistency:
-        regimes = args.consistency_regimes or default_cons_regimes
-        _call_with_optional_resume(
-            cons_mod.run_comparisons,
+        regimes = args.consistency_regimes or DEFAULT_CONS_REGIMES
+        run_comparisons(
+            args.dataset,
             args.model,
             regimes,
             args.consistency_limit,
@@ -76,10 +73,10 @@ def _cmd_evaluate(args: argparse.Namespace, passthrough: list[str]) -> int:
         print("Skipping consistency evaluation (use without --skip-consistency to enable).")
 
     if args.run_correctness:
-        regimes = args.correctness_regimes or all_corr_regimes
-        dsl_path = Path(args.dsl or default_dsl).resolve()
-        _call_with_optional_resume(
-            corr_mod.run_correctness_batch,
+        regimes = args.correctness_regimes or ALL_CORR_REGIMES
+        dsl_path = Path(args.dsl).resolve() if args.dsl else get_spec(args.dataset).dsl_path
+        run_correctness_batch(
+            args.dataset,
             args.model,
             regimes,
             dsl_path,
