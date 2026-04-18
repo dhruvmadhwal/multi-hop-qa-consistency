@@ -211,12 +211,16 @@ Ten LLMs spanning three providers:
 
 ## Citation
 
+Preprint: <https://arxiv.org/abs/2602.04853>
+
 ```bibtex
-@inproceedings{consistency-multi-hop-qa-2026,
-  title     = {Consistency in Multi-Hop Question Answering},
-  author    = {...},
-  booktitle = {Proceedings of ACL},
-  year      = {2026},
+@misc{consistency-multi-hop-qa-2026,
+  title         = {Consistency in Multi-Hop Question Answering},
+  year          = {2026},
+  eprint        = {2602.04853},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2602.04853},
 }
 ```
 
