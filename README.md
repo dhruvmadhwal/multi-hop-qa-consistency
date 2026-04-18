@@ -1,7 +1,9 @@
 # Multi-Hop QA Consistency
 
-Code and data for **"Consistency in Multi-Hop Question Answering"**
-(ACL 2026). We probe LLM reliability on multi-hop QA by eliciting the
+Code and data for **"Decomposed Prompting Does Not Fix Knowledge Gaps,
+But Helps Models Say 'I Don't Know'"** (Madhwal, Zhang, Roth, Wolfson,
+Gupta — [arXiv:2602.04853](https://arxiv.org/abs/2602.04853)).
+We probe LLM reliability on multi-hop QA by eliciting the
 same question under three execution interfaces — **Direct / Assistive /
 Incremental** — and treating disagreement across interfaces as a signal
 of fragile grounding. The repository reproduces the paper's accuracy,
@@ -214,8 +216,11 @@ Ten LLMs spanning three providers:
 Preprint: <https://arxiv.org/abs/2602.04853>
 
 ```bibtex
-@misc{consistency-multi-hop-qa-2026,
-  title         = {Consistency in Multi-Hop Question Answering},
+@misc{madhwal2026decomposed,
+  title         = {Decomposed Prompting Does Not Fix Knowledge Gaps,
+                   But Helps Models Say "{I} Don't Know"},
+  author        = {Madhwal, Dhruv and Zhang, Lyuxin David and
+                   Roth, Dan and Wolfson, Tomer and Gupta, Vivek},
   year          = {2026},
   eprint        = {2602.04853},
   archivePrefix = {arXiv},
