@@ -1,8 +1,8 @@
 # Multi-Hop QA Consistency
 
 Code and data for **"Decomposed Prompting Does Not Fix Knowledge Gaps,
-But Helps Models Say 'I Don't Know'"** (Madhwal, Zhang, Roth, Wolfson,
-Gupta — [arXiv:2602.04853](https://arxiv.org/abs/2602.04853)).
+But Helps Models Say 'I Don't Know'"** [ACL 2026 Findings]
+(Madhwal, Zhang, Roth, Wolfson, Gupta — arXiv:2602.04853).
 We probe LLM reliability on multi-hop QA by eliciting the
 same question under three execution interfaces — **Direct / Assistive /
 Incremental** — and treating disagreement across interfaces as a signal
@@ -216,16 +216,14 @@ Ten LLMs spanning three providers:
 Preprint: <https://arxiv.org/abs/2602.04853>
 
 ```bibtex
-@misc{madhwal2026decomposed,
-  title         = {Decomposed Prompting Does Not Fix Knowledge Gaps,
-                   But Helps Models Say "{I} Don't Know"},
-  author        = {Madhwal, Dhruv and Zhang, Lyuxin David and
-                   Roth, Dan and Wolfson, Tomer and Gupta, Vivek},
-  year          = {2026},
-  eprint        = {2602.04853},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CL},
-  url           = {https://arxiv.org/abs/2602.04853},
+@inproceedings{madhwal2026decomposed,
+  title     = {Decomposed Prompting Does Not Fix Knowledge Gaps,
+               But Helps Models Say "{I} Don't Know"},
+  author    = {Madhwal, Dhruv and Zhang, Lyuxin David and
+               Roth, Dan and Wolfson, Tomer and Gupta, Vivek},
+  year      = {2026},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  url       = {https://arxiv.org/abs/2602.04853},
 }
 ```
 
