@@ -34,7 +34,6 @@ Bamboogle, CRAG, HotpotQA, and Mintaka.
 ├── scripts/
 │   ├── run.py            Single entry point for generate/evaluate/baseline.
 │   ├── compute_all_ensemble_metrics.py
-│   ├── generate_baseline_figures_v3.py
 │   ├── generate_efficiency_{method_comparison,overhead}_table.py
 │   ├── generate_appendix_baseline_tables.py
 │   ├── self_consistency_semantic_sweep.py
@@ -162,9 +161,6 @@ python scripts/generate_efficiency_method_comparison_table.py
 python scripts/self_consistency_semantic_sweep.py             # -> TSV
 python scripts/format_self_consistency_semantic_sweep_table.py   # -> .tex
 
-# Balanced-accuracy baseline figures
-python scripts/generate_baseline_figures_v3.py
-
 # (Re)compute ensemble metrics into analyze/derived/baselines_all.tsv
 python scripts/compute_all_ensemble_metrics.py
 ```
@@ -175,7 +171,7 @@ python scripts/compute_all_ensemble_metrics.py
 |---|---|
 | Fig. 1 — accuracy / consistency by model × regime | `analyze/generate_paper_figures.py::plot_accuracy_heatmaps` / `plot_consistency_heatmaps` |
 | Fig. 2 — P(correct \| m) vs agreement score | `analyze/generate_paper_figures.py::plot_accuracy_vs_consistency` |
-| Fig. 3 — risk–coverage curves | `scripts/generate_baseline_figures_v3.py` |
+| Fig. 3 — risk–coverage curves | `analyze/generate_paper_figures.py::plot_baseline_comparison` |
 | Table 1 — accuracy by model / regime | `analyze/generate_tables.py::generate_accuracy_table` |
 | Table 2 — consistency by model / regime | `analyze/generate_tables.py::generate_consistency_table` |
 | Table 3 — decomposition equivalence | `analyze/decomposition_equivalence_summary.py` |
