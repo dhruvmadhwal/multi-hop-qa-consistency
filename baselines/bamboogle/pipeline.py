@@ -601,33 +601,31 @@ class BamboogleBaselinePipeline:
             lookup_correct = None
 
         accepted = bool(result.get("accepted"))
-        payload = {**result}
-
+        prediction = str(result.get("prediction") or "").strip()
         if baseline.startswith("pairwise_"):
-            payload["correct"] = lookup_correct if lookup_correct is not None else 0
-            payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+            result["correct"] = lookup_correct if lookup_correct is not None else 0
+            result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
             if accepted:
-                payload["judge_raw_response"] = "open_ended_correctness_reused"
+                result["judge_raw_response"] = "open_ended_correctness_reused"
         else:
             if lookup_correct is not None:
-                payload["correct"] = lookup_correct
-                payload["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
-                payload["judge_raw_response"] = "open_ended_correctness_reused"
-            elif self.judge and baseline in {"ays", "ic_idk", "self_consistency"}:
-                correctness = self.judge.score(question, gold, result.get("prediction", ""))
-                if correctness.error:
-                    print(f"  [ERROR] Judge API failed: {correctness.reasoning}")
+                result["correct"] = lookup_correct
+                result["judge_reasoning"] = correctness_info.get("reasoning", "open_ended_correctness_reused")
+                result["judge_raw_response"] = "open_ended_correctness_reused"
+            elif self.judge:
+                judge_result = self.judge.score(question, gold, prediction)
+                if judge_result.error:
+                    print(f"  [ERROR] Judge API failed: {judge_result.reasoning}")
                     return None  # Signal to skip this record
-                payload["correct"] = correctness.correct
-                payload["judge_reasoning"] = correctness.reasoning
-                payload["judge_raw_response"] = correctness.raw_response
+                result["correct"] = judge_result.correct
+                result["judge_reasoning"] = judge_result.reasoning
+                result["judge_raw_response"] = judge_result.raw_response
             else:
-                payload["correct"] = None
-                payload["judge_reasoning"] = payload.get("judge_reasoning", "skipped")
-            if not accepted and "judge_reasoning" not in payload:
-                payload["judge_reasoning"] = "Rejected or abstained"
-
-        return payload
+                result["correct"] = None
+                result["judge_reasoning"] = "skipped"
+            if not accepted and "judge_reasoning" not in result:
+                result["judge_reasoning"] = "Rejected or abstained"
+        return result
 
     def _run_gpt_batch(self) -> int:
         if not self.examples:
